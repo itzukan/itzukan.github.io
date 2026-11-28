@@ -15,13 +15,14 @@
     ['sql_intro_group_by', 'group_by'],
   ]);
   const lesson = lessonSources.get(query.get('from'));
+  const fromHome = query.get('from') === 'sql_home';
   const storageKey = 'itzukan_sql_reel_trial';
   const qa = window.itzukanAnalyticsOptOut || query.get('utm_medium') === 'qa' ||
     query.get('utm_source') === 'itzukan_qa' || navigator.globalPrivacyControl || navigator.doNotTrack === '1';
   let active = tagged;
   try {
     if (tagged) sessionStorage.setItem(storageKey, String(Date.now()));
-    else if (query.has('utm_source') || query.has('utm_campaign') || lesson) {
+    else if (query.has('utm_source') || query.has('utm_campaign') || lesson || fromHome) {
       sessionStorage.removeItem(storageKey);
     }
     else active = Date.now() - Number(sessionStorage.getItem(storageKey)) < 30 * 60 * 1000;
@@ -38,8 +39,9 @@
   link.href = destination.href;
   if (qa || location.origin !== 'https://free.itzukan.com' || typeof window.gtag !== 'function') return;
 
-  if (lesson && !active) {
-    const track = step => window.gtag('event', `sql_lesson_${lesson}_${step}`);
+  if ((lesson || fromHome) && !active) {
+    const prefix = fromHome ? 'sql_home' : `sql_lesson_${lesson}`;
+    const track = step => window.gtag('event', `${prefix}_${step}`);
     track('trial_view');
     window.addEventListener('itzukan:learning', event => {
       if (event.detail?.name === 'sql_demo_finished') track('trial_complete');

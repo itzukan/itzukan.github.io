@@ -20,6 +20,10 @@
 .category-grid span { flex: none; }
 .compact-links small { display: inline-block; flex: 0 0 7.8rem; color: #8beaf6; font-weight: 650; }
 .section-link { display: inline-flex; align-items: center; min-height: 44px; color: #8beaf6; }
+.home-sql-trial { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; padding: 12px 14px; border: 1px solid #3c5672; border-radius: 10px; background: #142239; }
+.home-sql-trial h2 { margin-bottom: 2px; }
+.home-sql-trial p { margin: 0; color: #cbd5e1; }
+.home-sql-trial .section-link { font-weight: 750; }
 .all-materials-link { margin: 18px 0 0; }
 .all-materials-link .button { max-width: 320px; }
 .routes > summary { cursor: pointer; font-weight: 750; }
