@@ -15,6 +15,11 @@
   <script defer src="/assets/material-feedback.js"></script>
   <link rel="stylesheet" href="/assets/related-materials.css">
   <style>
+    .join-comparison { margin-top: 0; align-items: start; }
+    .join-comparison caption { color: #b8f6ff; }
+    .join-comparison tfoot td { padding: 8px 4px; background: #1d3049; font-weight: 750; }
+    .join-comparison .unmatched-note { color: #ffd8a0; }
+    .join-comparison .retained-note { color: #b8f6ff; }
     .sql-trial-link {
       display: inline-flex;
       align-items: center;
@@ -38,14 +43,17 @@
     <h1>LEFT JOINで残る行</h1>
     <p class="lead">顧客一覧から、注文した人も注文がない人も含めて確認したいときに、LEFT JOINを使えます。</p>
     <section class="panel" aria-labelledby="diagram-title">
-      <h2 id="diagram-title">🔗 左の顧客は全員残る</h2>
+      <h2 id="diagram-title">🔗 INNER JOINとLEFT JOINの違い</h2>
       <div class="duo">
         <table class="fe-table"><caption>左 · 顧客</caption><thead><tr><th scope="col">顧客ID</th><th scope="col">名前</th></tr></thead><tbody><tr><td>1</td><td>佐藤</td></tr><tr><td>2</td><td>山田</td></tr></tbody></table>
         <table class="fe-table"><caption>右 · 注文</caption><thead><tr><th scope="col">顧客ID</th><th scope="col">注文ID</th></tr></thead><tbody><tr><td>1</td><td>201</td></tr><tr><td>1</td><td>202</td></tr></tbody></table>
       </div>
-      <p class="join-arrow" aria-hidden="true">↓</p>
-      <table class="fe-table"><caption>顧客IDでLEFT JOINした結果</caption><thead><tr><th scope="col">顧客ID</th><th scope="col">名前</th><th scope="col">注文ID</th></tr></thead><tbody><tr><td>1</td><td>佐藤</td><td>201</td></tr><tr><td>1</td><td>佐藤</td><td>202</td></tr><tr><td>2</td><td>山田</td><td class="one">NULL</td></tr></tbody></table>
-      <p class="callout">右に一致する行が複数あればその数だけ行ができ、一致しない場合も左の行は残ります。対応する右の列は<strong>NULL（値なし）</strong>です。</p>
+      <p class="join-arrow">↓ 顧客IDでつなぐ ↓</p>
+      <div class="duo join-comparison">
+        <table class="fe-table"><caption>INNER JOIN · 2行</caption><thead><tr><th scope="col">顧客ID</th><th scope="col">名前</th><th scope="col">注文ID</th></tr></thead><tbody><tr><td>1</td><td>佐藤</td><td>201</td></tr><tr><td>1</td><td>佐藤</td><td>202</td></tr></tbody><tfoot><tr><td colspan="3" class="unmatched-note">山田の行は出ない</td></tr></tfoot></table>
+        <table class="fe-table"><caption>LEFT JOIN · 3行</caption><thead><tr><th scope="col">顧客ID</th><th scope="col">名前</th><th scope="col">注文ID</th></tr></thead><tbody><tr><td>1</td><td>佐藤</td><td>201</td></tr><tr><td>1</td><td>佐藤</td><td>202</td></tr><tr><td class="one">2</td><td class="one">山田</td><td class="one">NULL</td></tr></tbody><tfoot><tr><td colspan="3" class="retained-note">山田の行も残る</td></tr></tfoot></table>
+      </div>
+      <p class="callout"><strong>INNER JOINは注文と一致した顧客だけ。</strong> LEFT JOINは左の顧客を全員残すので、山田の注文IDは<strong>NULL（値なし）</strong>になります。佐藤のように注文が2件あれば、どちらも2行になります。</p>
     </section>
     <section class="panel" aria-labelledby="quiz-title">
       <h2 id="quiz-title">確認問題</h2>
@@ -75,7 +83,7 @@
     <section class="panel" aria-labelledby="left-join-trial">
       <h2 id="left-join-trial">注文がない顧客をSQLで探してみよう</h2>
       <p>顧客表と注文表をつなぎ、注文がない顧客だけを抽出します。ブラウザでSQLを書いて、答え合わせまでできます。</p>
-      <p><a class="sql-trial-link" href="/materials/sql/training-demo/?mission=11&amp;from=sql_intro_left_join" data-analytics-event="material_click" data-material-id="sql-demo" data-click-location="sql_intro_left_join">SQLを無料で3問試す →</a></p>
+      <p><a class="sql-trial-link" href="/materials/sql/training-demo/?mission=11&amp;from=sql_intro_left_join" data-dojo-sql-trial data-analytics-event="material_click" data-material-id="sql-demo" data-click-location="sql_intro_left_join">SQLを無料で3問試す →</a></p>
     </section>
     <p class="next-lesson"><a href="/materials/fe/practice/">基本情報道場でランダムに解く →</a></p>
 

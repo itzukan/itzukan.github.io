@@ -6,6 +6,9 @@
   const form = get('practice-question');
   const review = get('review');
   const previewContainer = get('review-content');
+  const studyLinks = get('practice-study-links');
+  const studyLesson = get('practice-lesson');
+  const studySqlTrial = get('practice-sql-trial');
   const parser = new DOMParser();
   const course = document.body.dataset.dojo;
   const series = ['fe', 'fe-b', 'fe-b-security'].includes(course) ? course : 'it-passport';
@@ -329,11 +332,13 @@
     form.querySelector('button').hidden = false;
     get('result').hidden = true;
     get('next').hidden = true;
+    if (studyLinks) studyLinks.hidden = true;
     review.open = false;
     review.hidden = Boolean(question.code || question.context.length);
     previewContainer.replaceChildren();
     get('source').href = question.path;
     get('source').textContent = question.title + 'の教材ページを開く';
+    get('source').hidden = false;
     get('progress').focus();
     if (answers[index] !== undefined) showAnswer(answers[index]);
   }
@@ -392,7 +397,9 @@
     preview.head.append(style);
     const main = preview.createElement('main');
     main.className = 'wrap';
-    main.append(...question.sections.map(section => preview.importNode(section, true)));
+    main.append(...question.sections
+      .filter(section => !studyLinks || !section.querySelector('[data-dojo-sql-trial]'))
+      .map(section => preview.importNode(section, true)));
     for (const element of main.querySelectorAll('script, form, iframe')) element.remove();
     for (const input of main.querySelectorAll('input, button, select, textarea')) input.disabled = true;
     preview.body.append(main);
@@ -417,6 +424,20 @@
     get('result').hidden = false;
     get('next').textContent = index + 1 === questions.length ? '結果を見る' : '次の問題';
     get('next').hidden = false;
+    if (studyLinks) {
+      get('source').hidden = true;
+      studyLesson.href = question.path;
+      studyLesson.dataset.materialId = question.page.querySelector('main')?.dataset.feedbackMaterial || '';
+      const trial = question.page.querySelector('[data-dojo-sql-trial]');
+      if (trial) {
+        const url = new URL(trial.getAttribute('href'), location.origin);
+        // Keep the exercise selection without counting the dojo as a lesson referral.
+        url.searchParams.delete('from');
+        studySqlTrial.href = url.pathname + url.search;
+      }
+      studySqlTrial.hidden = !trial;
+      studyLinks.hidden = false;
+    }
     review.hidden = false;
     review.open = true;
   }
