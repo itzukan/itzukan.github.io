@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WHEREとHAVINGの違い｜注文表で図解 | IT図鑑</title>
+  <meta name="description" content="WHEREは集計前の注文を、HAVINGは集計後の商品グループを絞ります。同じ注文表を使い、SQLと結果を図で見比べます。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/sql/where-having/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/fe-lesson.css">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+  <style>
+    .filter-key-point { border-color: #b59852; border-inline-start: 4px solid #f8d381; background: #222033; }
+    .filter-key-point h2, .filter-key-point .filter-step strong { color: #ffe09b; }
+    .filter-figure { margin: 12px 0 0; }
+    .filter-figure > figcaption { margin-top: 10px; }
+    .filter-flows { gap: 8px clamp(8px, 3vw, 16px); }
+    .filter-lane { display: grid; grid-template-rows: auto auto 1fr auto 1fr; gap: 8px; min-width: 0; padding: 5px; border: 1px solid #496886; border-radius: 10px; }
+    .filter-lane-title { margin: 0; padding: 6px; border-radius: 5px; background: #1d3049; color: #b8f6ff; text-align: center; font-size: 1rem; }
+    .filter-lane-title span { display: block; margin-top: 2px; color: #eef5ff; font-size: .875rem; font-weight: 500; }
+    @supports (grid-template-rows: subgrid) {
+      .filter-lane { grid-row: span 5; grid-template-rows: subgrid; }
+    }
+    .filter-step { min-width: 0; padding: clamp(7px, 2vw, 14px); border: 1px solid #496886; border-radius: 8px; background: #0e192c; }
+    .filter-step.is-filter { border-color: #8beaf6; }
+    .filter-step h3, .filter-step h4 { margin: 0; font-size: 1rem; }
+    .filter-step p { margin-top: 5px; font-size: .875rem; }
+    .filter-step strong { color: #b8f6ff; }
+    .filter-arrow { color: #8beaf6; text-align: center; line-height: 1; }
+    .filter-excluded { color: #ffd8a0; }
+    .filter-sql { margin-top: 14px; }
+    .filter-sql summary { min-height: 44px; padding-block: 8px; color: #8beaf6; cursor: pointer; }
+    .filter-sql pre { padding: 10px; overflow-x: auto; border-radius: 8px; background: #0e192c; font-size: .9rem; }
+    .filter-sql mark { background: #174457; color: #b8f6ff; }
+    .filter-trial { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border-radius: 8px; background: #8beaf6; color: #0b1120; font-weight: 800; }
+  </style>
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/categories/#data">SQL・データベースの教材</a>
+  </header>
+  <main class="wrap" data-feedback-material="sql-where-having">
+    <p class="topic">SQL入門</p>
+    <h1>WHEREとHAVINGの違い</h1>
+    <section class="panel filter-key-point" aria-labelledby="choose-filter-title">
+      <h2 id="choose-filter-title"><span aria-hidden="true">💡 </span>まず、何を絞り込むか決める</h2>
+      <div class="duo">
+        <div class="filter-step">
+          <h3>WHERE</h3>
+          <p><strong>集計前の注文を絞る</strong></p>
+          <p>例：300円以上の注文だけを集計したい。</p>
+        </div>
+        <div class="filter-step">
+          <h3>HAVING</h3>
+          <p><strong>集計後の商品を絞る</strong></p>
+          <p>例：合計が300円以上の商品だけを表示したい。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="filter-title">
+      <h2 id="filter-title">🔎 絞り込みは集計の前？ 後？</h2>
+      <p><strong>左右とも、商品ごとに注文金額を足します。</strong> <code>SUM</code> が足し算、<code>WHERE</code> と <code>HAVING</code> が絞り込みです。</p>
+      <figure class="filter-figure">
+        <table class="fe-table">
+          <caption>注文表 <code>orders</code></caption>
+          <thead><tr><th scope="col">注文番号</th><th scope="col">商品</th><th scope="col">注文金額</th></tr></thead>
+          <tbody>
+            <tr><td>101</td><td>りんご</td><td>300円</td></tr>
+            <tr><td>102</td><td>りんご</td><td>400円</td></tr>
+            <tr><td>103</td><td>みかん</td><td>250円</td></tr>
+            <tr><td>104</td><td>みかん</td><td>100円</td></tr>
+          </tbody>
+        </table>
+        <div class="duo filter-flows">
+          <div class="filter-lane" role="group" aria-labelledby="amount-where">
+            <h3 class="filter-lane-title" id="amount-where">WHEREの使いどころ<span>注文1件ずつの金額で絞りたいとき</span></h3>
+            <p class="filter-arrow" aria-hidden="true">↓</p>
+            <div class="filter-step is-filter">
+              <h4>① WHEREで絞る</h4>
+              <p><strong>注文1件が300円以上</strong></p>
+              <p>りんごの300円・400円の注文が残る</p>
+              <p class="filter-excluded">みかんの注文2件を除外</p>
+            </div>
+            <p class="filter-arrow" aria-hidden="true">↓</p>
+            <div class="filter-step">
+              <h4>② 商品ごとに足す</h4>
+              <p>りんご 300＋400<br>＝<strong>700円</strong></p>
+            </div>
+          </div>
+          <div class="filter-lane" role="group" aria-labelledby="amount-having">
+            <h3 class="filter-lane-title" id="amount-having">HAVINGの使いどころ<span>商品ごとの合計金額で絞りたいとき</span></h3>
+            <p class="filter-arrow" aria-hidden="true">↓</p>
+            <div class="filter-step">
+              <h4>① 商品ごとに足す</h4>
+              <p>りんご 300＋400<br>＝700円</p>
+              <p>みかん 250＋100<br>＝350円</p>
+            </div>
+            <p class="filter-arrow" aria-hidden="true">↓</p>
+            <div class="filter-step is-filter">
+              <h4>② HAVINGで絞る</h4>
+              <p><strong>商品ごとの合計が300円以上</strong></p>
+              <p>りんご <strong>700円</strong><br>みかん <strong>350円</strong></p>
+            </div>
+          </div>
+        </div>
+        <figcaption class="callout">みかんは1件ずつ見ると両方とも300円未満。先に足すと350円になるので、右の結果には残ります。</figcaption>
+      </figure>
+      <details class="filter-sql">
+        <summary>図と同じSQLを見る</summary>
+        <p><strong>WHERE</strong>で300円以上の注文を選び、商品ごとに合計する</p>
+        <pre><code>SELECT product, SUM(amount) AS total
+FROM orders
+<mark>WHERE amount &gt;= 300</mark>
+GROUP BY product;</code></pre>
+        <p><strong>HAVING</strong>で合計が300円以上の商品を選ぶ</p>
+        <pre><code>SELECT product, SUM(amount) AS total
+FROM orders
+GROUP BY product
+<mark>HAVING SUM(amount) &gt;= 300</mark>;</code></pre>
+        <p>どちらのSQLも <code>GROUP BY product</code> で商品ごとに集計します。</p>
+      </details>
+    </section>
+
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="having" data-correct="正解。商品ごとに合計してから絞るのでHAVINGを使います。" data-retry="300円と比べるのは、注文1件の金額と商品ごとの合計のどちらでしょう？">
+        <fieldset>
+          <legend>商品ごとの売上合計が300円以上の商品だけを表示します。どちらで絞りますか？</legend>
+          <label><input type="radio" name="answer" value="where" required>WHERE</label>
+          <label><input type="radio" name="answer" value="having" required>HAVING</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+    </section>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li><a href="/materials/sql/#chapter-8" data-analytics-event="material_click" data-material-id="sql-intro" data-click-location="related_lessons"><strong>WHEREで絞り込む</strong><span>条件に合う行だけを取り出す。</span></a></li>
+        <li><a href="/materials/sql/#chapter-12" data-analytics-event="material_click" data-material-id="sql-intro" data-click-location="related_lessons"><strong>GROUP BYで商品別に集計</strong><span>商品ごとに売上を合計する。</span></a></li>
+        <li><a href="/materials/fe/left-join/" data-analytics-event="material_click" data-material-id="fe-left-join" data-click-location="related_lessons"><strong>INNER JOINとLEFT JOINの違い</strong><span>顧客表と注文表をつなぎ、残る行を比べる。</span></a></li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+
+    <section class="panel" aria-labelledby="trial-title">
+      <h2 id="trial-title">⌨️ 商品別の売上ランキングを作ってみよう</h2>
+      <p>第14問では、商品ごとに売上を集計し、金額の多い順に並べます。</p>
+      <p><a class="filter-trial" href="/materials/sql/training-demo/?mission=14" data-analytics-event="material_click" data-material-id="sql-demo" data-click-location="sql_where_having">SQLを無料で3問試す →</a></p>
+    </section>
+  </main>
+</body>
+</html>
