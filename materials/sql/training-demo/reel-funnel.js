@@ -9,20 +9,20 @@
     utm_content: 'profile_link',
   };
   const tagged = Object.entries(campaign).every(([name, value]) => query.get(name) === value);
-  const lessonSources = new Map([
+  const sources = new Map([
     ['sql_intro_primary_foreign_key', 'keys'],
     ['sql_intro_left_join', 'left_join'],
     ['sql_intro_group_by', 'group_by'],
+    ['sql_home', 'home'],
   ]);
-  const lesson = lessonSources.get(query.get('from'));
-  const fromHome = query.get('from') === 'sql_home';
+  const source = sources.get(query.get('from'));
   const storageKey = 'itzukan_sql_reel_trial';
   const qa = window.itzukanAnalyticsOptOut || query.get('utm_medium') === 'qa' ||
     query.get('utm_source') === 'itzukan_qa' || navigator.globalPrivacyControl || navigator.doNotTrack === '1';
   let active = tagged;
   try {
     if (tagged) sessionStorage.setItem(storageKey, String(Date.now()));
-    else if (query.has('utm_source') || query.has('utm_campaign') || lesson || fromHome) {
+    else if (query.has('utm_source') || query.has('utm_campaign') || source) {
       sessionStorage.removeItem(storageKey);
     }
     else active = Date.now() - Number(sessionStorage.getItem(storageKey)) < 30 * 60 * 1000;
@@ -32,15 +32,15 @@
   const destination = new URL(link.href);
   if (active) {
     for (const [name, value] of Object.entries(campaign)) destination.searchParams.set(name, value);
-  } else if (lesson) {
-    destination.searchParams.set('sql_lesson', lesson);
+  } else if (source) {
+    destination.searchParams.set('sql_lesson', source);
   }
   if (qa) destination.searchParams.set('it_admin', '1');
   link.href = destination.href;
   if (qa || location.origin !== 'https://free.itzukan.com' || typeof window.gtag !== 'function') return;
 
-  if ((lesson || fromHome) && !active) {
-    const prefix = fromHome ? 'sql_home' : `sql_lesson_${lesson}`;
+  if (source && !active) {
+    const prefix = source === 'home' ? 'sql_home' : `sql_lesson_${source}`;
     const track = step => window.gtag('event', `${prefix}_${step}`);
     track('trial_view');
     window.addEventListener('itzukan:learning', event => {
