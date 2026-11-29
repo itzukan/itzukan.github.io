@@ -31,6 +31,7 @@
   const syncPanel = get('dojo-sync');
   const syncImport = document.querySelector('[data-sync-import]');
   const sync = window.dojoSync;
+  const exam = window.createItPassportExam?.({ sync, shuffled, showSetup });
   const transferPrefix = '#resume=v1.';
   let transferToken = location.hash.startsWith('#resume=') ? location.hash : '';
   if (transferToken) history.replaceState(history.state, '', location.pathname + location.search);
@@ -105,6 +106,9 @@
           || (link.hasAttribute('data-dojo-source') && /^\/materials\/topics\/[a-z0-9-]+\/$/.test(path));
       });
       const paths = [...new Set(sources.map(link => link.getAttribute('href')))];
+      const subjects = exam && new Map(sources.map(link => [
+        link.getAttribute('href'), link.closest('.subject').querySelector('.subject-title')?.textContent.trim(),
+      ]));
       const loaded = await Promise.allSettled(paths.map(async path => readQuestions(await readPage(path), path)));
       const unique = new Map();
       for (const lesson of loaded) {
@@ -115,6 +119,7 @@
       bank = [...unique.values()];
       countButtons.forEach(button => { button.disabled = Number(button.dataset.count) > bank.length; });
       const partial = loaded.some(lesson => lesson.status === 'rejected');
+      exam?.setBank(partial ? [] : bank.map(question => ({ ...question, subject: subjects.get(question.path) })));
       const availability = countButtons.some(button => button.disabled) ? '問題が揃うと選べる問題数が増えます。' : '出題順は毎回ランダムです。';
       get('bank-status').textContent = '出題できる問題は現在' + bank.length + '問です。'
         + (partial ? '一部の教材を読み込めませんでした。' : availability);

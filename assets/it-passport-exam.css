@@ -1,0 +1,27 @@
+.exam-mode { border-top: 1px solid #344a66; margin-top: 20px; padding-top: 16px; }
+.exam-mode h3, .exam-mode p { margin: 0; }
+#exam-saved:empty { display: none; }
+#exam-saved:not(:empty) { margin-top: 8px; }
+#exam-prompt { overflow-wrap: anywhere; }
+#exam-exercise pre, #exam-answer-review pre { overflow: auto; padding: 8px; background: #0e192c; }
+.exam-navigation { margin-top: 20px; padding-top: 14px; border-top: 1px solid #344a66; }
+.exam-navigation label { display: block; font-weight: 700; }
+.exam-navigation select { max-width: 100%; min-height: 44px; margin-top: 4px; padding: 4px 8px; border: 1px solid #536782; border-radius: 6px; background: #0e192c; color: inherit; font: inherit; }
+.exam-total { font-size: clamp(1.4rem, 4vw, 2rem); font-weight: 800; color: #8beaf6; }
+.exam-subjects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 8px; padding: 0; margin-top: 8px; list-style: none; }
+.exam-subjects li { display: grid; gap: 2px; border: 1px solid #496886; border-radius: 8px; padding: 10px 12px; }
+.exam-subjects strong { font-size: 1.45rem; color: #8beaf6; }
+#exam-answer-review details { border-bottom: 1px solid #344a66; }
+#exam-answer-review summary { min-height: 44px; padding-block: 8px; cursor: pointer; color: #8beaf6; }
+#exam-answer-review ol > li { margin-bottom: 12px; padding: 8px; overflow-wrap: anywhere; background: #0e192c; }
+#exam-answer-review li p { margin: 4px 0; }
+#exam-answer-review [data-correct="true"] { color: #a4ead2; }
+#exam-answer-review [data-correct="false"] { color: #ffd1c9; }
+#exam-results .practice-review-materials li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+#exam-results .practice-review-materials a { overflow-wrap: anywhere; }
+#exam-results .practice-review-materials span { font-size: .8rem; color: #c1d0e4; }
+@media (max-width: 560px) {
+  .exam-subjects { grid-template-columns: 1fr; }
+  .exam-subjects li { grid-template-columns: minmax(0, 1fr) 3rem 6.5rem; align-items: baseline; gap: 4px; }
+  .exam-subjects li span:last-child { text-align: right; font-size: .875rem; }
+}

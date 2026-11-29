@@ -4,14 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ITパスポート道場｜無料問題・図解つき | IT図鑑</title>
-  <meta name="description" content="ITパスポートの無料問題を10問・20問・30問から選んで演習。答え合わせのあとに教材の図解を読み、間違えた問題だけ解き直せます。">
+  <meta name="description" content="ITパスポートの無料問題を10問・20問・30問で練習。100問通しでは最後に採点し、分野別の正解率と復習する教材を確認できます。">
   <link rel="canonical" href="https://free.itzukan.com/materials/it-passport/practice/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/it-passport-lesson.css">
   <script defer src="/assets/dojo-sync.js?v=5"></script>
-  <script defer src="/assets/it-passport-practice.js?v=15"></script>
+  <script defer src="/assets/it-passport-exam.js?v=1"></script>
+  <script defer src="/assets/it-passport-practice.js?v=16"></script>
   <script defer src="/assets/analytics.js"></script>
   <link rel="stylesheet" href="/assets/practice-dojo.css?v=7">
+  <link rel="stylesheet" href="/assets/it-passport-exam.css?v=1">
 <link rel="stylesheet" href="/assets/materials-header.css?v=7"><script defer src="/assets/materials-header.js?v=7"></script><script defer src="/assets/material-pin-sync.js?v=13"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
 <body data-dojo="it-passport">
   <header data-library-header class="wrap">
@@ -21,7 +23,7 @@
   </header>
   <main class="wrap">
     <h1>ITパスポート道場</h1>
-    <p class="lead">試験に向けて、まずは10問。間違えた問題は図解で復習し、あとで解き直せます。</p>
+    <p class="lead">10・20・30問の練習から、100問通しの演習まで。間違えた問題は教材の図解で復習できます。</p>
     <section id="setup" class="panel" aria-labelledby="setup-title">
       <div class="resume" id="transfer-panel" hidden>
         <h2>別の端末からの続き</h2>
@@ -53,7 +55,65 @@
         <button type="button" data-count="30" disabled>30問</button>
         <button type="button" id="retry" class="secondary" hidden>再読み込み</button>
       </div>
+      <div class="exam-mode">
+        <h3>100問通し</h3>
+        <p class="note">答え合わせは最後にまとめて。分野ごとの正解率と、復習する教材がわかります。</p>
+        <div class="actions">
+          <button type="button" id="exam-open" disabled>100問通しを始める</button>
+          <button type="button" id="exam-restart" class="secondary" hidden>最初から解く</button>
+        </div>
+        <p id="exam-saved" class="note" role="status"></p>
+      </div>
       <noscript><p>問題を解くにはJavaScriptを有効にしてください。</p></noscript>
+    </section>
+    <section id="exam-exercise" class="panel" aria-labelledby="exam-progress" hidden>
+      <h2 id="exam-progress" tabindex="-1"></h2>
+      <p id="exam-answered" class="note" role="status"></p>
+      <form id="exam-question" class="quiz">
+        <fieldset>
+          <legend id="exam-prompt"></legend>
+          <ul id="exam-context" hidden></ul>
+          <pre id="exam-code" hidden></pre>
+          <div id="exam-choices"></div>
+        </fieldset>
+      </form>
+      <div class="actions">
+        <button type="button" id="exam-next">次の問題</button>
+        <button type="button" id="exam-previous" class="secondary">前の問題</button>
+      </div>
+      <div class="exam-navigation">
+        <label for="exam-jump">問題番号</label>
+        <select id="exam-jump"></select>
+        <div class="actions">
+          <button type="button" id="exam-unanswered" class="secondary">次の未回答へ</button>
+          <button type="button" id="exam-submit" hidden>100問を採点する</button>
+        </div>
+      </div>
+      <p id="exam-storage" class="note" role="status"></p>
+      <div class="actions">
+        <button type="button" id="exam-exit" class="secondary">問題数の選択に戻る</button>
+      </div>
+    </section>
+    <section id="exam-results" class="panel" aria-labelledby="exam-results-title" hidden>
+      <h2 id="exam-results-title" tabindex="-1">100問通しの結果</h2>
+      <p id="exam-total" class="exam-total"></p>
+      <h3>分野ごとの正解率</h3>
+      <ul id="exam-subjects" class="exam-subjects"></ul>
+      <p class="note">この道場の100問での結果です。分野の問題数や採点方法は実際の試験と異なります。</p>
+      <div class="practice-review-guide">
+        <h3><span aria-hidden="true">💡 </span>復習する教材</h3>
+        <p id="exam-review-note"></p>
+        <ul id="exam-materials" class="practice-review-materials"></ul>
+        <details id="exam-more-materials" hidden>
+          <summary id="exam-more-materials-label"></summary>
+          <ul id="exam-other-materials" class="practice-review-materials"></ul>
+        </details>
+      </div>
+      <h3>全問の答え合わせ</h3>
+      <div id="exam-answer-review"></div>
+      <div class="actions">
+        <button type="button" id="exam-results-exit" class="secondary">問題数の選択に戻る</button>
+      </div>
     </section>
     <section id="exercise" aria-labelledby="progress" hidden>
       <div class="panel">
