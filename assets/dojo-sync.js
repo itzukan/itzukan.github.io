@@ -20,9 +20,9 @@
   let queue = Promise.resolve();
   let pending;
 
-  async function request(route, method = 'GET', body) {
+  async function request(route, method = 'GET', body, session = sessionKey) {
     const headers = { Accept: 'application/json' };
-    if (sessionKey) headers['X-Dojo-Session'] = sessionKey;
+    if (session) headers['X-Dojo-Session'] = session;
     if (body !== undefined) headers['Content-Type'] = 'application/json';
     const response = await fetch(endpoint + route, {
       method, headers, cache: 'no-store', credentials: 'include', signal: AbortSignal.timeout(8000),
@@ -166,6 +166,15 @@
   const ready = syncAccount();
   window.dojoSync = {
     signedIn: () => !!sessionKey, snapshot: () => snapshot, save,
+    async examClient() {
+      await ready;
+      const session = sessionKey;
+      if (!session) return null;
+      return (method, body) => {
+        if (session !== sessionKey) return Promise.reject(new Error('Account changed'));
+        return request('progress/it-passport-exam', method, body, session);
+      };
+    },
     async reviewStorageKey() {
       await ready;
       if (!sessionKey) return 'itzukan.it-passport.review.v1.guest';

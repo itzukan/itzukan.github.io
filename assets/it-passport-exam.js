@@ -10,10 +10,16 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
   const results = get('exam-results');
   const jump = get('exam-jump');
   const submit = get('exam-submit');
+  const reload = get('exam-sync-reload');
+  const clear = get('exam-clear');
   let bank = new Map();
   let state = null;
   let key = null;
   let revision = 0;
+  let cloud = null;
+  let pending = false;
+  let edits = 0;
+  let storageAvailable = false;
 
   function element(tag, text) {
     const node = document.createElement(tag);
@@ -21,60 +27,148 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
     return node;
   }
 
-  function restore() {
-    if (!key) return null;
-    try {
-      const saved = JSON.parse(localStorage.getItem(key));
-      if (!saved || !Array.isArray(saved.round) || saved.round.length !== count
-          || !Array.isArray(saved.answers) || saved.answers.length !== count
-          || !Number.isInteger(saved.index) || saved.index < 0 || saved.index >= count
-          || typeof saved.finished !== 'boolean'
-          || (saved.finished && saved.answers.includes(null))) return null;
-      const seen = new Set();
-      for (const [index, entry] of saved.round.entries()) {
-        if (!Array.isArray(entry)) return null;
-        const [id, order] = entry;
-        const question = bank.get(id);
-        if (!question || seen.has(id) || !Array.isArray(order)
-            || order.length !== question.choices.length || new Set(order).size !== order.length
-            || !question.choices.every(choice => order.includes(choice.value))
-            || (saved.answers[index] !== null && !order.includes(saved.answers[index]))) return null;
-        seen.add(id);
-      }
-      return saved;
-    } catch {
-      return null;
+  function validated(saved) {
+    if (!saved || !Array.isArray(saved.round) || saved.round.length !== count
+        || !Array.isArray(saved.answers) || saved.answers.length !== count
+        || !Number.isInteger(saved.index) || saved.index < 0 || saved.index >= count
+        || typeof saved.finished !== 'boolean'
+        || (saved.finished && saved.answers.includes(null))) return null;
+    const seen = new Set();
+    for (const [index, entry] of saved.round.entries()) {
+      if (!Array.isArray(entry)) return null;
+      const [id, order] = entry;
+      const question = bank.get(id);
+      if (!question || seen.has(id) || !Array.isArray(order)
+          || order.length !== question.choices.length || new Set(order).size !== order.length
+          || !question.choices.every(choice => order.includes(choice.value))
+          || (saved.answers[index] !== null && !order.includes(saved.answers[index]))) return null;
+      seen.add(id);
     }
+    return saved;
+  }
+
+  function storeLocally() {
+    storageAvailable = false;
+    try {
+      if (!key) return;
+      if (state) localStorage.setItem(key, JSON.stringify({ exam: state, pending, version: cloud?.version }));
+      else localStorage.removeItem(key);
+      storageAvailable = true;
+    } catch { /* The cloud copy can still be used when browser storage is unavailable. */ }
+  }
+
+  function updateStatus() {
+    const local = storageAvailable ? 'このブラウザーに保存しました。' : 'このページを開いたままにしてください。';
+    const message = !cloud ? local
+      : cloud.conflict ? '別の端末で記録が更新されました。問題数の選択に戻ると、同期した記録を読み直せます。'
+      : cloud.error ? '端末間の同期ができませんでした。' + local
+      : cloud.loading || cloud.saving || pending ? '端末間で同期中…'
+      : '同期しました。同じGoogleアカウントで別の端末から開けます。';
+    get('exam-storage').textContent = message;
+    get('exam-result-storage').textContent = message;
+    const setupStatus = get('exam-sync-status');
+    setupStatus.textContent = state || cloud?.loading || cloud?.error || cloud?.conflict ? message : '';
+    setupStatus.hidden = !setupStatus.textContent;
+    reload.hidden = !cloud || !(cloud.conflict || cloud.error);
+    reload.disabled = Boolean(cloud?.loading || cloud?.saving);
+    clear.hidden = !cloud || !state || cloud.version == null;
+    clear.disabled = Boolean(cloud?.loading || cloud?.saving || cloud?.conflict || cloud?.error);
   }
 
   function save() {
+    edits++;
+    pending = Boolean(cloud);
+    storeLocally();
+    updateStatus();
+    if (cloud) void flush(cloud);
+  }
+
+  async function flush(connection) {
+    if (connection.saving || connection.loading || connection.conflict || connection.error || !pending) return;
+    connection.saving = true;
+    updateStatus();
     try {
-      if (!key) throw new Error('Storage unavailable');
-      localStorage.setItem(key, JSON.stringify(state));
-      get('exam-storage').textContent = '途中経過はこのブラウザーに自動保存されます。';
+      while (cloud === connection && pending) {
+        const written = edits;
+        const { version } = await connection.request('PUT', { version: connection.version, snapshot: state });
+        if (cloud !== connection) return;
+        connection.version = version;
+        pending = written !== edits;
+        storeLocally();
+      }
+    } catch (error) {
+      connection.conflict = error.status === 409;
+      connection.error = !connection.conflict;
+    } finally {
+      connection.saving = false;
+      if (cloud === connection) updateStatus();
+    }
+  }
+
+  async function refresh(discardLocal = false) {
+    const connection = cloud;
+    if (!connection || connection.loading || connection.saving) return;
+    connection.loading = true;
+    renderSetup();
+    try {
+      const { version, snapshot } = await connection.request('GET');
+      if (cloud !== connection) return;
+      connection.error = false;
+      connection.conflict = false;
+      if (pending && JSON.stringify(snapshot) === JSON.stringify(state)) pending = false;
+      if (pending && !discardLocal && !(connection.version === undefined ? version === null : connection.version === version)) {
+        connection.conflict = true;
+      } else {
+        connection.version = version;
+        if (!pending || discardLocal) {
+          state = validated(snapshot);
+          pending = false;
+        }
+        storeLocally();
+      }
     } catch {
-      get('exam-storage').textContent = '途中経過を保存できません。続けるにはこのページを開いたままにしてください。';
+      connection.error = true;
+    } finally {
+      connection.loading = false;
+      if (cloud === connection) {
+        renderSetup();
+        void flush(connection);
+      }
     }
   }
 
   function renderSetup() {
     open.textContent = state?.finished ? '前回の結果を見る' : state ? '100問の続きから' : '100問通しを始める';
     restart.hidden = !state;
-    open.disabled = bank.size < count;
+    restart.disabled = Boolean(cloud?.loading);
+    open.disabled = bank.size < count || Boolean(cloud?.loading);
     get('exam-saved').textContent = state && !state.finished
       ? state.answers.filter(answer => answer !== null).length + ' / ' + count + '問 回答済み'
       : '';
+    updateStatus();
   }
 
   async function loadSavedState() {
     const current = ++revision;
     open.disabled = true;
     restart.hidden = true;
-    const accountKey = await sync?.reviewStorageKey().catch(() => null);
+    if (bank.size < count) return;
+    const [accountKey, request] = await Promise.all([
+      sync?.reviewStorageKey().catch(() => null),
+      sync?.examClient?.().catch(() => null),
+    ]);
     if (revision !== current) return;
     key = accountKey ? accountKey + '.exam' : null;
-    state = restore();
-    renderSetup();
+    let saved;
+    try {
+      saved = key ? JSON.parse(localStorage.getItem(key)) : null;
+      storageAvailable = Boolean(key);
+    } catch { storageAvailable = false; }
+    state = validated(saved?.exam ?? saved);
+    pending = Boolean(request && state && (saved.pending ?? true));
+    cloud = request ? { request, version: saved?.version } : null;
+    if (cloud) await refresh();
+    else renderSetup();
   }
 
   function start() {
@@ -209,6 +303,7 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
     results.hidden = true;
     renderSetup();
     showSetup();
+    if (cloud && !pending && !cloud.conflict && !cloud.error) void refresh();
   }
 
   open.addEventListener('click', () => {
@@ -239,6 +334,34 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
   });
   get('exam-exit').addEventListener('click', exit);
   get('exam-results-exit').addEventListener('click', exit);
+  reload.addEventListener('click', () => {
+    if (!cloud?.conflict || window.confirm('この端末で同期できていない回答を破棄して、同期済みの記録を読み直しますか？')) {
+      void refresh(Boolean(cloud?.conflict));
+    }
+  });
+  clear.addEventListener('click', async () => {
+    if (!window.confirm('100問通しの同期した記録を削除しますか？')) return;
+    const connection = cloud;
+    connection.loading = true;
+    renderSetup();
+    try {
+      const { version } = await connection.request('DELETE', { version: connection.version });
+      if (cloud !== connection) return;
+      connection.version = version;
+      state = null;
+      pending = false;
+      storeLocally();
+    } catch (error) {
+      connection.conflict = error.status === 409;
+      connection.error = !connection.conflict;
+    } finally {
+      connection.loading = false;
+      if (cloud === connection) renderSetup();
+    }
+  });
+  window.addEventListener('focus', () => {
+    if (!get('setup').hidden && !pending && !cloud?.conflict) void refresh();
+  });
   get('dojo-sync')?.addEventListener('dojo-sync-change', () => {
     exercise.hidden = true;
     results.hidden = true;
@@ -248,6 +371,8 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
     for (const id of ['exam-subjects', 'exam-materials', 'exam-other-materials', 'exam-answer-review']) get(id).replaceChildren();
     state = null;
     key = null;
+    cloud = null;
+    pending = false;
     get('exam-saved').textContent = '';
     void loadSavedState();
   });

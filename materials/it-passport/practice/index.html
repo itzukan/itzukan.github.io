@@ -8,8 +8,8 @@
   <link rel="canonical" href="https://free.itzukan.com/materials/it-passport/practice/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/it-passport-lesson.css">
-  <script defer src="/assets/dojo-sync.js?v=5"></script>
-  <script defer src="/assets/it-passport-exam.js?v=1"></script>
+  <script defer src="/assets/dojo-sync.js?v=6"></script>
+  <script defer src="/assets/it-passport-exam.js?v=2"></script>
   <script defer src="/assets/it-passport-practice.js?v=16"></script>
   <script defer src="/assets/analytics.js"></script>
   <link rel="stylesheet" href="/assets/practice-dojo.css?v=7">
@@ -58,11 +58,15 @@
       <div class="exam-mode">
         <h3>100問通し</h3>
         <p class="note">答え合わせは最後にまとめて。分野ごとの正解率と、復習する教材がわかります。</p>
+        <p class="note">Googleでログインすると、PCやスマホで続きから解けます。</p>
         <div class="actions">
           <button type="button" id="exam-open" disabled>100問通しを始める</button>
           <button type="button" id="exam-restart" class="secondary" hidden>最初から解く</button>
+          <button type="button" id="exam-sync-reload" class="secondary" hidden>同期した記録を読み直す</button>
+          <button type="button" id="exam-clear" class="secondary" hidden>同期した記録を削除</button>
         </div>
         <p id="exam-saved" class="note" role="status"></p>
+        <p id="exam-sync-status" class="note" role="status" hidden></p>
       </div>
       <noscript><p>問題を解くにはJavaScriptを有効にしてください。</p></noscript>
     </section>
@@ -111,6 +115,7 @@
       </div>
       <h3>全問の答え合わせ</h3>
       <div id="exam-answer-review"></div>
+      <p id="exam-result-storage" class="note" role="status"></p>
       <div class="actions">
         <button type="button" id="exam-results-exit" class="secondary">問題数の選択に戻る</button>
       </div>
