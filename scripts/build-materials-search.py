@@ -63,7 +63,7 @@ class LessonHeadings(HTMLParser):
             self.current = None
 
 
-def build(root):
+def build(root, *, check=False):
     catalogue = Catalogue()
     catalogue.feed((root / "materials/all/index.html").read_text(encoding="utf-8"))
     if not catalogue.entries:
@@ -83,11 +83,19 @@ def build(root):
         entries.append({"path": path, "title": card["title"], "searchText": " ".join(search_text.split())})
 
     output = root / "assets/materials-search-index.json"
-    output.write_text(json.dumps(entries, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    content = json.dumps(entries, ensure_ascii=False, indent=2) + "\n"
+    if check:
+        if not output.is_file() or output.read_text(encoding="utf-8") != content:
+            raise SystemExit("検索インデックスが未更新です。python scripts/build-materials-search.py を実行してください。")
+        print(f"Search index matches {len(entries)} catalogue entries")
+        return
+    output.write_text(content, encoding="utf-8")
     print(f"Indexed {len(entries)} materials")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("site", nargs="?", type=Path, default=Path(__file__).resolve().parents[1])
-    build(parser.parse_args().site.resolve())
+    parser.add_argument("--check", action="store_true", help="compare without writing")
+    args = parser.parse_args()
+    build(args.site.resolve(), check=args.check)

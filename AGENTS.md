@@ -34,6 +34,12 @@
 - 重要ポイントは必ず見出しで明示し、💡などのアイコン、強調色、囲みのいずれかを併用する。色だけに頼らず、太字や見出しの文言でも重要性が分かるようにする。
 - PC幅とスマートフォン幅で、本文や手順を読み始める前に重要ポイントが目に入ることを確認する。
 
+## 無料の個別教材を追加・更新する
+
+- `materials/<分野>/<教材>/index.html` に新しい公開教材を追加したら、`materials/all/index.html` の教材カード、`sitemap.xml` の本番URL、関連教材へのリンクを確認する。
+- ITパスポート・基本情報の専用フォルダに追加する教材は、`materials/categories/index.html` の道場の出題対象と `form[data-answer]` の確認問題を揃える。一般の `topics` 教材も出題する場合は、確認問題に `data-dojo-series`、分野内リンクに `data-dojo-source` を付ける。
+- 公開差分に対して `python scripts/check-materials.py --base <変更前のコミット>`、`python scripts/build-materials-search.py --check`、`python scripts/build-related-materials.py --check` を実行する。未コミットの追加を確認する場合の基準は `HEAD`。GitHub Actionsの「Check free materials」でも実行する。
+
 ## 図解の情報密度を原本と一致させる（重要・再発防止）
 - PDF図解をHTMLに移植する前に、原本の各図の「登場する機器」「機器の役割」「矢印の向きと本数」「プロトコル名」「通信・検証・応答の説明」「注釈・具体例」を列挙し、HTML側に一対一で対応する表示要素があるか照合する。
 - 例：HTTPS図ではPC→Webサイトの矢印だけに簡略化しない。「HTTPS / TLS」「証明書を検証して接続」「通信を保護（途中の機器も通過）」を通信経路の近くに置く。

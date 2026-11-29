@@ -1,0 +1,44 @@
+name: Check free materials
+
+on:
+  pull_request:
+    paths:
+      - 'materials/**'
+      - 'assets/materials-search-index.json'
+      - 'sitemap.xml'
+      - 'scripts/**'
+      - '.github/workflows/check-materials.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'materials/**'
+      - 'assets/materials-search-index.json'
+      - 'sitemap.xml'
+      - 'scripts/**'
+      - '.github/workflows/check-materials.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify catalogue, sitemap and dojo
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -z "$BASE_SHA" ] || [ "$BASE_SHA" = "0000000000000000000000000000000000000000" ]; then
+            BASE_SHA=HEAD^
+          fi
+          python3 scripts/check-materials.py --base "$BASE_SHA"
+      - name: Verify generated search index
+        if: ${{ !cancelled() }}
+        run: python3 scripts/build-materials-search.py --check
+      - name: Verify generated related lessons
+        if: ${{ !cancelled() }}
+        run: python3 scripts/build-related-materials.py --check
