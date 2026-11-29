@@ -31,7 +31,7 @@
   const syncPanel = get('dojo-sync');
   const syncImport = document.querySelector('[data-sync-import]');
   const sync = window.dojoSync;
-  const exam = window.createItPassportExam?.({ sync, shuffled, showSetup });
+  const exam = window.createItPassportExam?.({ sync, shuffled, showSetup, startTenFromQuick });
   const transferPrefix = '#resume=v1.';
   let transferToken = location.hash.startsWith('#resume=') ? location.hash : '';
   if (transferToken) history.replaceState(history.state, '', location.pathname + location.search);
@@ -404,6 +404,15 @@
     openExercise();
     saveProgress(true);
     trackPractice('it_passport_dojo_start');
+  }
+
+  function startTenFromQuick() {
+    const signedIn = sync?.signedIn();
+    if (!signedIn) localResume();
+    const saved = signedIn ? sync.snapshot() : savedRaw;
+    if (saved && !window.confirm('通常コースの途中経過を置き換えて、新しく10問を始めますか？')) return false;
+    start(10);
+    return true;
   }
 
   function resizeReview() {

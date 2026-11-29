@@ -9,8 +9,8 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/it-passport-lesson.css">
   <script defer src="/assets/dojo-sync.js?v=6"></script>
-  <script defer src="/assets/it-passport-exam.js?v=9"></script>
-  <script defer src="/assets/it-passport-practice.js?v=18"></script>
+  <script defer src="/assets/it-passport-exam.js?v=10"></script>
+  <script defer src="/assets/it-passport-practice.js?v=19"></script>
   <script defer src="/assets/analytics.js"></script>
   <link rel="stylesheet" href="/assets/practice-dojo.css?v=7">
   <link rel="stylesheet" href="/assets/it-passport-exam.css?v=4">
@@ -150,10 +150,23 @@
       </div>
       <div class="actions">
         <button type="button" id="exam-review-next" hidden>次の復習問題</button>
+        <button type="button" id="quick-result-open" hidden>結果を見る</button>
         <button type="button" id="exam-review-prev" class="secondary" hidden>前の問題</button>
         <button type="button" id="exam-review-back" class="secondary">100問通しの結果に戻る</button>
       </div>
       <p id="exam-review-storage" class="note" role="status"></p>
+    </section>
+    <section id="quick-result" class="panel" aria-labelledby="quick-result-title" hidden>
+      <h2 id="quick-result-title" tabindex="-1">3問練習の結果</h2>
+      <p id="quick-result-score" class="exam-total"></p>
+      <p id="quick-result-added"></p>
+      <div class="actions">
+        <button type="button" id="quick-result-retry" hidden></button>
+        <button type="button" id="quick-result-ten" hidden>10問に進む</button>
+        <button type="button" id="quick-result-last" class="secondary">最後の問題に戻る</button>
+        <button type="button" id="quick-result-exit" class="secondary">道場トップへ戻る</button>
+      </div>
+      <p id="quick-result-storage" class="note" role="status"></p>
     </section>
     <section id="exercise" aria-labelledby="progress" hidden>
       <div class="panel">
