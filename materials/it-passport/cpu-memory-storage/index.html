@@ -34,13 +34,13 @@
     <section class="panel" aria-labelledby="restart-title">
       <h2 id="restart-title">電源を切っても残るのは？</h2>
       <ul class="cards">
-        <li><span class="visual-icon" aria-hidden="true">📋</span><strong>メモリ（RAM・主記憶）</strong>作業中のデータを置く場所。電源を切ると内容が消える。</li>
-        <li><span class="visual-icon" aria-hidden="true">🗂️</span><strong>ストレージ（SSDなど・補助記憶）</strong>保存したファイルを置く場所。電源を切っても残る。</li>
+        <li><span class="visual-icon" aria-hidden="true">📋</span><strong>主記憶（メモリ／RAM）</strong>作業中のデータを置く場所。電源を切ると内容が消える。</li>
+        <li><span class="visual-icon" aria-hidden="true">🗂️</span><strong>補助記憶（ストレージ）</strong>SSDなど、保存したファイルを置く場所。電源を切っても残る。</li>
       </ul>
     </section>
     <section class="panel" aria-labelledby="quiz-title">
       <h2 id="quiz-title">確認問題</h2>
-      <form class="quiz" data-answer="1" data-correct="正解。保存済みの写真はストレージに残り、メモリにだけあった変更は失われます。" data-retry="元の写真と編集中の変更が、それぞれどこに置かれていたかを考えましょう。">
+      <form class="quiz" data-answer="1" data-correct="正解。保存済みの写真は補助記憶（ストレージ）に残り、主記憶（メモリ／RAM）にだけあった変更は失われます。" data-retry="元の写真と編集中の変更が、それぞれどこに置かれていたかを考えましょう。">
         <fieldset>
           <legend>自動保存のないアプリで、明るさを変更したあと、保存する前に電源が切れました。次に開くと何が見えますか？</legend>
           <label><input type="radio" name="answer" value="1" required>明るさを変える前の、保存してあった写真</label>
@@ -60,7 +60,7 @@
         <button type="submit">答えを確認</button>
         <output aria-live="polite"></output>
       </form>
-      <form class="quiz" data-answer="3" data-correct="正解。主記憶に当たるメモリ（RAM）は作業中のデータを一時的に保持します。SSDは保存先、CPUは計算や処理を担当します。" data-retry="図の「開く」の行で、SSDからデータがどこへ移るかを確認しましょう。">
+      <form class="quiz" data-answer="3" data-correct="正解。主記憶（メモリ／RAM）は作業中のデータを一時的に保持します。SSDは保存先、CPUは計算や処理を担当します。" data-retry="図の「開く」の行で、SSDからデータがどこへ移るかを確認しましょう。">
         <fieldset>
           <legend>写真ファイルを開いて編集する前に、そのデータをSSDから読み込みます。編集中のデータを一時的に置く主記憶はどれですか？</legend>
           <label><input type="radio" name="answer" value="1" required>CPU</label>

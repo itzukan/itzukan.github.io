@@ -78,16 +78,16 @@
           <p class="transaction-arrow" aria-hidden="true">↓</p>
           <div class="transaction-card success">
             <h3><span aria-hidden="true">✅ </span>両方できた</h3>
-            <p class="transaction-state"><code>COMMIT</code> で確定</p>
+            <p class="transaction-state">確定（コミット） <code>COMMIT</code></p>
             <dl><dt>注文 #101</dt><dd>あり</dd><dt>在庫</dt><dd>2個</dd></dl>
           </div>
           <div class="transaction-card rollback">
             <h3><span aria-hidden="true">↩ </span>在庫更新に失敗</h3>
-            <p class="transaction-state"><code>ROLLBACK</code> で取り消す</p>
+            <p class="transaction-state">取り消し（ロールバック） <code>ROLLBACK</code></p>
             <dl><dt>注文 #101</dt><dd>なしに戻る</dd><dt>在庫</dt><dd>3個のまま</dd></dl>
           </div>
         </div>
-        <figcaption class="callout">失敗した場合は、先に実行した注文登録も取り消します。これで「注文はあるのに在庫が減っていない」という状態を防げます。</figcaption>
+        <figcaption class="callout">在庫更新に失敗した場合は、ロールバックで先に実行した注文登録も取り消します。これで「注文はあるのに在庫が減っていない」という状態を防げます。</figcaption>
       </figure>
       <details class="transaction-sql">
         <summary>SQLの書き方を見る</summary>
@@ -98,13 +98,13 @@ VALUES (101, 7);
 UPDATE inventory SET stock = stock - 1
 WHERE product_id = 7;
 COMMIT;</code></pre>
-        <p>更新できなかった場合は、確定せずに <code>ROLLBACK;</code> を実行します。アプリでは、在庫を更新できたかを確認してから確定します。 <a href="https://www.postgresql.org/docs/current/tutorial-transactions.html">PostgreSQL公式の解説</a></p>
+        <p>更新できたことを確認してから <code>COMMIT;</code> で確定します。失敗した場合は <code>ROLLBACK;</code> で取り消します。 <a href="https://www.postgresql.org/docs/current/tutorial-transactions.html">PostgreSQL公式の解説</a></p>
       </details>
     </section>
 
     <section class="panel" aria-labelledby="transaction-quiz-title">
       <h2 id="transaction-quiz-title">確認問題</h2>
-      <form class="quiz" data-answer="rollback" data-correct="正解。ROLLBACKすると、このトランザクションで先に登録した注文も取り消されます。在庫は3個のままです。" data-retry="注文登録と在庫更新をセットにしたので、失敗したときは両方が元の状態に戻る操作を選びます。">
+      <form class="quiz" data-answer="rollback" data-correct="正解。取り消し（ロールバック）には ROLLBACK を使います。このトランザクションで先に登録した注文も取り消されます。在庫は3個のままです。" data-retry="注文登録と在庫更新をセットにしたので、失敗したときは両方が元の状態に戻る操作を選びます。">
         <fieldset>
           <legend>確定する前に在庫の更新が失敗しました。先に行った注文登録も取り消すには？</legend>
           <label><input type="radio" name="answer" value="commit" required>COMMITする</label>

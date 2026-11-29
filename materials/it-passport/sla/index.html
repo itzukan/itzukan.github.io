@@ -69,10 +69,10 @@
       <figure class="diagram">
         <div class="agreement">
           <p><span class="icon" aria-hidden="true">☁️</span><strong>提供会社</strong>サービス提供</p>
-          <p class="shared"><span class="icon" aria-hidden="true">🤝</span><strong>SLA</strong>サービスレベル合意</p>
+          <p class="shared"><span class="icon" aria-hidden="true">🤝</span><strong>SLA</strong>サービスレベル合意書</p>
           <p><span class="icon" aria-hidden="true">🏪</span><strong>お店</strong>サービス利用</p>
         </div>
-        <figcaption class="diagram-note">SLAでは、<strong>品質の目標・測り方・目標を下回ったときの対応</strong>を取り決めます。</figcaption>
+        <figcaption class="diagram-note">サービスレベル合意書（SLA、Service Level Agreement）では、<strong>品質の目標・測り方・目標を下回ったときの対応</strong>を取り決めます。</figcaption>
       </figure>
     </section>
     <section class="panel" aria-labelledby="comparison-title">
@@ -106,7 +106,7 @@
     </section>
     <section class="panel" aria-labelledby="quiz-title">
       <h2 id="quiz-title">確認問題</h2>
-      <form class="quiz" data-answer="apply" data-correct="正解。実測値99.7%が目標値99.9%を下回っています。対応の内容はSLAに書かれた条件で決まります。" data-retry="実測値の99.7%と目標値の99.9%を見比べましょう。目標を下回ったときの対応は、提供会社とお店の約束で確かめます。">
+      <form class="quiz" data-answer="apply" data-correct="正解。実測値99.7%が目標値99.9%を下回っています。対応の内容はサービスレベル合意書（SLA）に書かれた条件で決まります。" data-retry="実測値の99.7%と目標値の99.9%を見比べましょう。目標を下回ったときの対応は、提供会社とお店の約束で確かめます。">
         <fieldset>
           <legend>注文サービスの翌月の実測値が99.7%でした。目標は99.9%以上です。お店はどう判断しますか？</legend>
           <label><input type="radio" name="answer" value="met" required>目標を達成したと判断する</label>
@@ -116,7 +116,7 @@
         <button type="submit">答えを確認</button>
         <output aria-live="polite"></output>
       </form>
-      <form class="quiz" data-answer="3" data-correct="正解。月間稼働率は、品質を測る指標（SLI）です。その指標で達成したい値がSLO、提供会社と利用者の合意がSLAです。" data-retry="目標値や契約ではなく、何を測るかを選びましょう。">
+      <form class="quiz" data-answer="3" data-correct="正解。月間稼働率はサービスレベル指標（SLI）です。この指標で達成したい値がサービスレベル目標（SLO）、合意した条件を記すのがサービスレベル合意書（SLA）です。" data-retry="目標値や契約ではなく、何を測るかを選びましょう。">
         <fieldset>
           <legend>注文サービスの品質を確かめるために「1か月のうちサービスを使えた時間の割合」を測ります。この測り方を表す言葉はどれですか？</legend>
           <label><input type="radio" name="answer" value="1" required>SLA（サービスレベル合意）</label>
@@ -126,7 +126,7 @@
         <button type="submit">答えを確認</button>
         <output aria-live="polite"></output>
       </form>
-      <form class="quiz" data-answer="2" data-correct="正解。99.9%以上は達成したい目標なのでSLOです。ここで測っている指標（SLI）は月間稼働率です。" data-retry="「99.9%以上」は、実際に測って得た値か、あらかじめ決めた目標かを考えましょう。">
+      <form class="quiz" data-answer="2" data-correct="正解。99.9%以上はサービスレベル目標（SLO）です。ここで測っているサービスレベル指標（SLI）は月間稼働率です。" data-retry="「99.9%以上」は、実際に測って得た値か、あらかじめ決めた目標かを考えましょう。">
         <fieldset>
           <legend>提供会社とお店が合意した「月間稼働率99.9%以上」という値は、品質を測るうえで何に当たりますか？</legend>
           <label><input type="radio" name="answer" value="1" required>SLI（サービスレベル指標）</label>

@@ -60,13 +60,13 @@
       <h2 id="calculation-title">計算で何杯かを求める</h2>
       <ol class="cards">
         <li><strong>① 1杯売ると残る金額</strong>300円 − 100円 ＝ 200円</li>
-        <li><strong>② 出店料を回収する杯数</strong>3,000円 ÷ 200円 ＝ 15杯</li>
+        <li><strong>② 損益分岐点（BEP）</strong>3,000円 ÷ 200円 ＝ 15杯</li>
       </ol>
-      <p>1杯売るたびに、材料とカップ代を引いた200円を出店料の回収に回せます。15杯で出店料を回収し、利益が0円になります。この境目を<strong>損益分岐点</strong>と呼びます。売上高で表すと15杯 × 300円で<strong>4,500円</strong>です。</p>
+      <p>1杯売るたびに、材料とカップ代を引いた200円を出店料の回収に回せます。15杯で出店料を回収し、利益が0円になります。この境目が<strong>損益分岐点（BEP、Break-Even Point）</strong>です。売上高で表すと15杯 × 300円で<strong>4,500円</strong>です。</p>
     </section>
     <section class="panel" aria-labelledby="quiz-title">
       <h2 id="quiz-title">確認問題</h2>
-      <form class="quiz" data-answer="20" data-correct="正解。1杯あたり200円が残るので、4,000円 ÷ 200円 ＝ 20杯です。" data-retry="販売価格300円から1杯分の材料とカップ代100円を引き、その金額で出店料を割ってみましょう。">
+      <form class="quiz" data-answer="20" data-correct="正解。1杯あたり200円が残るので、損益分岐点（BEP）は4,000円 ÷ 200円 ＝ 20杯です。" data-retry="販売価格300円から1杯分の材料とカップ代100円を引き、その金額で出店料を割ってみましょう。">
         <fieldset>
           <legend>ジュースの販売価格は1杯300円、材料とカップ代は1杯100円、出店料は4,000円です。何杯売ると利益が0円になりますか？</legend>
           <label><input type="radio" name="answer" value="15" required>15杯</label>
@@ -153,7 +153,7 @@
       fields.cost.textContent = yen(cost);
       fields.profit.dataset.state = state;
       fields['profit-amount'].textContent = (profit < 0 ? '−' : '') + yen(Math.abs(profit));
-      fields['profit-status'].textContent = { loss: '赤字', gain: '黒字', even: '損益分岐点' }[state];
+      fields['profit-status'].textContent = { loss: '赤字', gain: '黒字', even: '損益分岐点（BEP）' }[state];
     }
     cups.addEventListener('input', showEstimate);
     showEstimate();

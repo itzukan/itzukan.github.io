@@ -40,7 +40,7 @@
       <ol class="comparison-flow">
         <li><strong>📄 注文ファイル</strong><span>商品名・配送先</span><small>そのまま開くと読める</small></li>
         <li><strong>🔒 鍵を使って暗号化</strong><span>注文ファイルが暗号文になる</span><small>復号に必要な鍵がないと読めない</small></li>
-        <li><strong>🔑 配送担当者が復号</strong><span>鍵で元のファイルに戻す</span><small>商品名・配送先が読める</small></li>
+        <li><strong>🔑 配送担当者が復号（Decrypt）</strong><span>鍵で元のファイルに戻す</span><small>商品名・配送先が読める</small></li>
       </ol>
     </section>
 
@@ -56,7 +56,7 @@
 
     <section class="panel" aria-labelledby="quiz-title">
       <h2 id="quiz-title">確認問題</h2>
-      <form class="quiz" data-answer="2" data-correct="正解。受け取った担当者が中身を読むため、鍵で元に戻せる暗号化を使います。" data-retry="配送担当者は、受け取ったファイルの中身を読む必要があります。">
+      <form class="quiz" data-answer="2" data-correct="正解。暗号化した内容を、受け取った担当者が鍵で復号（Decrypt）すると読めます。" data-retry="配送担当者は、受け取ったファイルの中身を読む必要があります。">
         <fieldset>
           <legend>注文ファイルの中身を、復号に必要な鍵を持つ配送担当者だけに読ませたい。何を使いますか？</legend>
           <label><input type="radio" name="answer" value="1" required>ハッシュ化</label>

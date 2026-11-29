@@ -26,15 +26,15 @@
     <section class="panel" aria-labelledby="diagram-title">
       <h2 id="diagram-title">📋 注文台帳に必要な3つのこと</h2>
       <ol class="visual-steps">
-        <li><span class="visual-icon" aria-hidden="true">🔒</span><div><strong>機密性</strong>許可された人だけが見られる<br><small>注文台帳を担当者だけに公開する</small></div></li>
-        <li><span class="visual-icon" aria-hidden="true">🛡️</span><div><strong>完全性</strong>内容が正しく、勝手に書き換えられない<br><small>注文数や配送先の不正な変更を防ぐ</small></div></li>
-        <li><span class="visual-icon" aria-hidden="true">✅</span><div><strong>可用性</strong>必要なときに使える<br><small>障害時にも予備の仕組みで注文台帳を使う</small></div></li>
+        <li><span class="visual-icon" aria-hidden="true">🔒</span><div><strong>機密性（C）</strong>許可された人だけが見られる<br><small>注文台帳を担当者だけに公開する</small></div></li>
+        <li><span class="visual-icon" aria-hidden="true">🛡️</span><div><strong>完全性（I）</strong>内容が正しく、勝手に書き換えられない<br><small>注文数や配送先の不正な変更を防ぐ</small></div></li>
+        <li><span class="visual-icon" aria-hidden="true">✅</span><div><strong>可用性（A）</strong>必要なときに使える<br><small>障害時にも予備の仕組みで注文台帳を使う</small></div></li>
       </ol>
       <p class="callout">機密性（Confidentiality）、完全性（Integrity）、可用性（Availability）の頭文字を取ってCIAと呼びます。</p>
     </section>
     <section class="panel" aria-labelledby="quiz-title">
       <h2 id="quiz-title">確認問題</h2>
-      <form class="quiz" data-answer="3" data-correct="正解。必要なときに台帳を利用できるようにしたので、主に可用性を高めています。" data-retry="故障しても「使える」ようにした点に注目しましょう。">
+      <form class="quiz" data-answer="3" data-correct="正解。必要なときに台帳を利用できるようにしたので、主に可用性（Availability、CIAのA）を高めています。" data-retry="故障しても「使える」ようにした点に注目しましょう。">
         <fieldset>
           <legend>注文台帳のサーバーが故障しても、担当者が予備サーバーで配送先を確認できるようにしました。主に高めたのはどれですか？</legend>
           <label><input type="radio" name="answer" value="1" required>機密性</label>
@@ -44,7 +44,7 @@
         <button type="submit">答えを確認</button>
         <output aria-live="polite"></output>
       </form>
-      <form class="quiz" data-answer="1" data-correct="正解。不正な書き換えを防ぎ、情報を正しい状態に保つ目的なので、主に完全性を高めています。" data-retry="「読める人を制限する」場合と「正しい内容を保つ」場合の違いを考えましょう。">
+      <form class="quiz" data-answer="1" data-correct="正解。不正な書き換えを防ぎ、情報を正しい状態に保つ目的なので、主に完全性（Integrity、CIAのI）を高めています。" data-retry="「読める人を制限する」場合と「正しい内容を保つ」場合の違いを考えましょう。">
         <fieldset>
           <legend>注文台帳の配送先を担当者以外が勝手に書き換えられないようにしました。主に高めたのはどれですか？</legend>
           <label><input type="radio" name="answer" value="1" required>完全性</label>
@@ -54,7 +54,7 @@
         <button type="submit">答えを確認</button>
         <output aria-live="polite"></output>
       </form>
-      <form class="quiz" data-answer="1" data-correct="正解。許可された人だけが読める状態を作るので、主に機密性を高めています。" data-retry="この対策は台帳の内容を読める人を制限しています。">
+      <form class="quiz" data-answer="1" data-correct="正解。許可された人だけが読める状態を作るので、主に機密性（Confidentiality、CIAのC）を高めています。" data-retry="この対策は台帳の内容を読める人を制限しています。">
         <fieldset>
           <legend>配送先が入った注文台帳を、配送担当者だけが閲覧できるようにしました。主に高めたのはどれですか？</legend>
           <label><input type="radio" name="answer" value="1" required>機密性</label>

@@ -27,9 +27,9 @@
       <h2>💻 接続の準備と、サイトを開くとき</h2>
       <ol class="visual-steps">
         <li><span class="visual-icon" aria-hidden="true">📶</span><div><strong>接続の準備 · DHCP</strong>DHCPサーバー → PCに <code>192.168.1.23</code><br><small>つないだPCが自分のIPアドレスなどの設定を自動で受け取ります。</small></div></li>
-        <li><span class="visual-icon" aria-hidden="true">🔎</span><div><strong>サイトを開く · DNS</strong>PCから名前を問い合わせる → DNSが <code>192.0.2.10</code> を返す<br><small>開きたいサイトの名前から、接続先のIPアドレスを調べます。</small></div></li>
+        <li><span class="visual-icon" aria-hidden="true">🔎</span><div><strong>サイトを開く · DNS</strong>PCから名前を問い合わせる → DNSが <code>192.0.2.10</code> を返す<br><small>サイトの名前からIPアドレスを調べる「名前解決」です。</small></div></li>
       </ol>
-      <p class="callout"><strong>自分の設定を受け取るのがDHCP、相手の名前を調べるのがDNS。</strong> IPアドレスは説明用の例です。</p>
+      <p class="callout"><strong>PC自身の設定を自動で受け取るのがDHCP、接続先の名前解決をするのがDNS。</strong> IPアドレスは説明用の例です。</p>
     </section>
     <section class="panel">
       <h2>確認問題</h2>
@@ -43,7 +43,7 @@
         <button type="submit">答えを確認</button>
         <output aria-live="polite"></output>
       </form>
-      <form class="quiz" data-answer="2" data-correct="正解。DNSで、接続先の名前に対応するIPアドレスを調べます。" data-retry="DNSで、接続先の名前に対応するIPアドレスを調べます。">
+      <form class="quiz" data-answer="2" data-correct="正解。DNSで接続先の名前からIPアドレスを調べます。この操作を名前解決と呼びます。" data-retry="DNSで、接続先の名前に対応するIPアドレスを調べます。">
         <fieldset>
           <legend>PCが、開きたいサイトの名前に対応するIPアドレスを問い合わせました。この仕組みはどれ？</legend>
           <label><input type="radio" name="answer" value="1" required>DHCP</label>

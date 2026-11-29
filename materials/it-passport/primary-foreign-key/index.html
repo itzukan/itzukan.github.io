@@ -63,7 +63,7 @@
           <div class="data-card">
             <table>
               <caption>🧾 注文表</caption>
-              <thead><tr><th scope="col">注文ID<small>主キー</small></th><th scope="col">商品ID<small>外部キー</small></th></tr></thead>
+              <thead><tr><th scope="col">注文ID<small>主キー（PK）</small></th><th scope="col">商品ID<small>外部キー（FK）</small></th></tr></thead>
               <tbody><tr><td>501</td><td class="match">101</td></tr><tr><td>502</td><td>102</td></tr><tr><td>503</td><td class="match">101</td></tr></tbody>
             </table>
           </div>
@@ -71,22 +71,22 @@
           <div class="data-card">
             <table>
               <caption>🍎 商品表</caption>
-              <thead><tr><th scope="col">商品ID<small>主キー</small></th><th scope="col">商品名</th></tr></thead>
+              <thead><tr><th scope="col">商品ID<small>主キー（PK）</small></th><th scope="col">商品名</th></tr></thead>
               <tbody><tr><td class="match">101</td><td class="match">りんご</td></tr><tr><td>102</td><td>みかん</td></tr></tbody>
             </table>
           </div>
         </div>
-        <figcaption>注文501と注文503は、どちらも商品表の101（りんご）を指しています。</figcaption>
+        <figcaption>注文501と503の外部キー（FK）は、どちらも商品表の主キー（PK）の101（りんご）を指します。</figcaption>
       </figure>
       <dl class="meanings">
-        <div><dt>主キー</dt><dd>その表の行を1件に特定します。主キーの値は重複できず、値なし（NULL）にもできません。</dd></div>
-        <div><dt>外部キー</dt><dd>この例では別の表の主キーを指します。複数の注文で同じ商品IDを使えます。</dd></div>
+        <div><dt>主キー（PK）</dt><dd>SQLでは <code>PRIMARY KEY</code>。その表の行を1件に特定します。主キーの値は重複できず、値なし（NULL）にもできません。</dd></div>
+        <div><dt>外部キー（FK）</dt><dd>SQLでは <code>FOREIGN KEY</code>。この例では別の表の主キーを指します。複数の注文で同じ商品IDを使えます。</dd></div>
       </dl>
     </section>
 
     <section class="panel" aria-labelledby="quiz-title">
       <h2 id="quiz-title">確認問題</h2>
-      <form id="quiz" data-answer="product" data-correct="正解！ 注文IDには504、商品IDには商品表のみかんを指す102を入れます。" data-retry="もう一度。注文IDは今回の注文を特定する番号です。商品表の102を参照する列を選びましょう。">
+      <form id="quiz" data-answer="product" data-correct="正解！ 注文ID（主キー／PK）には504を入れ、商品ID（外部キー／FK）には商品表のみかんを指す102を入れます。" data-retry="もう一度。注文IDは今回の注文を特定する番号です。商品表の102を参照する列を選びましょう。">
         <fieldset>
           <legend>商品表で「みかん」の商品IDは102です。新しい注文の注文IDは504です。注文表で102を入れる列はどれですか？</legend>
           <label><input type="radio" name="answer" value="order" required> 注文ID（主キー）</label>

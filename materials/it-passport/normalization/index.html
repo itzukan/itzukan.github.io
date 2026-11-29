@@ -105,14 +105,14 @@
             </table>
           </div>
         </div>
-        <figcaption>501と503は、どちらも商品表の101を参照します。101の商品名を1か所変えると、両方の注文から新しい名前を参照できます。</figcaption>
+        <figcaption>注文501と503の外部キー（FK）は、どちらも商品表の主キー（PK）の101を参照します。101の商品名を1か所変えると、両方の注文から新しい名前を参照できます。</figcaption>
       </figure>
-      <p><strong>正規化</strong>とは、データの関係を整理して表を分け、同じ情報の重複や更新時の食い違いを減らすことです。この例では、注文に関する情報は注文表に、商品名は商品表に置き、<a href="/materials/it-passport/primary-foreign-key/">主キーと外部キー</a>でつなぎます。</p>
+      <p><strong>正規化</strong>とは、データの関係を整理して表を分け、同じ情報の重複や更新時の食い違いを減らすことです。この例では、注文に関する情報は注文表に、商品名は商品表に置き、<a href="/materials/it-passport/primary-foreign-key/">主キー（PK）と外部キー（FK）</a>でつなぎます。</p>
     </section>
 
     <section class="panel" aria-labelledby="quiz-title">
       <h2 id="quiz-title">確認問題</h2>
-      <form id="quiz" data-answer="product" data-correct="正解！ 商品表の102を変更すると、注文502から新しい商品名を参照できます。" data-retry="もう一度。商品名が入っている列を、正規化後の2つの表から探してみましょう。">
+      <form id="quiz" data-answer="product" data-correct="正解！ 商品表で主キー（PK）が102の行を変更します。注文502の外部キー（FK）がその行を指すので、新しい商品名を参照できます。" data-retry="もう一度。商品名が入っている列を、正規化後の2つの表から探してみましょう。">
         <fieldset>
           <legend>注文表の注文502には商品ID 102が入っています。商品ID 102の「みかん」を「温州みかん」に改名するとき、どの行を編集しますか？</legend>
           <label><input type="radio" name="answer" value="order" required> 注文表の注文ID 502の行</label>

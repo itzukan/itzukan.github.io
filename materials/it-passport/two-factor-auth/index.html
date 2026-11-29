@@ -84,7 +84,7 @@
             <li><strong>① パスワードを入力</strong><span class="mock-field" aria-hidden="true">••••••••</span><span class="kind">🧠 知識</span></li>
             <li><span class="down" aria-hidden="true">↓</span><strong>② 覚えている暗証番号を入力</strong><span class="mock-field" aria-hidden="true">••••</span><span class="kind">🧠 知識</span></li>
           </ol>
-          <p class="outcome">2段階・1種類 → 二段階認証</p>
+          <p class="outcome">2段階・1種類 → 二段階認証（2-Step Verification）</p>
         </section>
         <section class="case" aria-labelledby="case-b">
           <h3 id="case-b">B　パスワードと認証アプリ</h3>
@@ -92,15 +92,15 @@
             <li><strong>① パスワードを入力</strong><span class="mock-field" aria-hidden="true">••••••••</span><span class="kind">🧠 知識</span></li>
             <li><span class="down" aria-hidden="true">↓</span><strong>② 登録済みスマホの認証アプリで表示したコードを入力</strong><span class="mock-field" aria-hidden="true">381 624</span><span class="kind device">📱 所持</span></li>
           </ol>
-          <p class="outcome two">2段階・2種類 → 二段階認証 ＋ 二要素認証</p>
+          <p class="outcome two">2段階・2種類 → 二段階認証 ＋ 二要素認証（2FA）</p>
         </section>
       </div>
-      <p class="hint"><strong>二段階認証</strong>は本人確認の手順が2回。<strong>二要素認証</strong>は異なる種類の要素を2つ使います。異なる要素を2つ以上使う方法を<strong>多要素認証（MFA）</strong>と呼びます。</p>
+      <p class="hint"><strong>二段階認証</strong>は本人確認の手順が2回。<strong>二要素認証（2FA）</strong>は異なる種類の要素を2つ使います。異なる要素を2つ以上使う方法を<strong>多要素認証（MFA）</strong>と呼びます。</p>
     </section>
 
     <section class="panel" aria-labelledby="quiz-title">
       <h2 id="quiz-title">確認問題</h2>
-      <form id="quiz" class="quiz" data-answer="both" data-correct="正解！ パスワードで知識を、認証アプリのコードで登録済みスマホの所持を確認します。2段階で異なる要素を2種類使っています。" data-retry="もう一度。本人確認の回数と、使った要素が何種類あるかを別々に数えてみましょう。">
+      <form id="quiz" class="quiz" data-answer="both" data-correct="正解！ パスワードで知識を、認証アプリのコードで登録済みスマホの所持を確認します。手順は2段階で、知識と所持の2種類を使うので二要素認証（2FA）でもあります。2FAは多要素認証（MFA）の一種です。" data-retry="もう一度。本人確認の回数と、使った要素が何種類あるかを別々に数えてみましょう。">
         <fieldset>
           <legend>パスワードを入力したあと、登録済みスマホの認証アプリに表示されたコードを入力しました。どれに当てはまりますか？</legend>
           <label><input type="radio" name="answer" value="steps" required> 二段階認証だけ</label>

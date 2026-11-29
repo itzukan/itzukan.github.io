@@ -26,16 +26,16 @@
     <h1>二分探索の手順</h1>
     <p class="lead">昇順に並んだ棚番号から「42」を見つけます。中央を調べるたびに、探す範囲を絞れます。</p>
     <section class="panel" aria-labelledby="diagram-title">
-      <h2 id="diagram-title">🔎 中央を調べ、片側に絞る</h2>
+      <h2 id="diagram-title">🔎 二分探索（バイナリサーチ）</h2>
       <ol class="trace">
         <li><strong>① 中央の28を調べる</strong><div class="number-row"><span>12</span><span>18</span><span>24</span><mark>28</mark><span>35</span><span>42</span><span>60</span></div><p>42は28より大きいので、右側の35・42・60だけに絞る。</p></li>
         <li><strong>② 右側の中央を調べる</strong><div class="number-row"><span>35</span><mark>42</mark><span>60</span></div><p>中央が42と一致。ここで探索終了。</p></li>
       </ol>
-      <p class="callout"><strong>二分探索の前提は整列済み。</strong> 昇順では、探す値が中央より小さければ左、大きければ右へ進みます。</p>
+      <p class="callout"><strong>二分探索（バイナリサーチ）では、整列済みのデータを使います。</strong> 昇順では、探す値が中央より小さければ左、大きければ右へ進みます。</p>
     </section>
     <section class="panel" aria-labelledby="quiz-title">
       <h2 id="quiz-title">確認問題</h2>
-      <form class="quiz" data-answer="1" data-correct="正解。12は中央の26より小さいので、26より左にある5・12・18だけを調べます。" data-retry="配列は昇順です。探す値と中央の値を比べて、結果があり得る側を選びましょう。">
+      <form class="quiz" data-answer="1" data-correct="正解。二分探索（バイナリサーチ）では、12が中央の26より小さいので、左にある5・12・18だけに絞ります。" data-retry="配列は昇順です。探す値と中央の値を比べて、結果があり得る側を選びましょう。">
         <fieldset>
           <legend>昇順の配列 [5, 12, 18, 26, 39, 44, 57] から12を二分探索します。最初に中央の26を調べた直後、次に調べる範囲はどれですか？</legend>
           <label><input type="radio" name="answer" value="1" required>[5, 12, 18]</label>
