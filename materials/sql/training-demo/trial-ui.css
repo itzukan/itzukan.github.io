@@ -77,5 +77,27 @@ body[data-view="mission"] #progress{grid-column:3;grid-row:1;justify-self:end;ma
 .trial-completion-price strong { color: #f0dfba; margin-inline-start: .3em; }
 .trial-completion .trial-buy { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 14px; border-radius: 9px; background: #e4c582; color: #172033; font-weight: 800; }
 .trial-completion .trial-buy:focus-visible { outline: 2px solid #e4c582; outline-offset: 3px; }
+
+.trial-first-correct { margin-top: 12px; }
+.trial-first-correct .primary { min-height: 44px; }
+.trial-first-correct .trial-first-offer {
+  display: grid;
+  gap: 2px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #42516b;
+  color: #cbd5e1;
+  font-size: .9rem;
+}
+.trial-first-offer p { margin: 0; }
+.trial-first-offer a {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+  color: #f0dfba;
+  text-underline-offset: .2em;
+}
+#gradeGuide:empty { display: none; }
 .trial-chapter-link { color: #e0e8f7; display: flex; align-items: center; }
 #chapterBottom.trial-chapter-link { justify-content: center; }

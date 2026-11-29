@@ -10,6 +10,7 @@ const doneKey = 'itzukan-sql-course-preview-completed-v1';
 const legacyKey = 'itzukan-sql-course-preview-correct-sql-v1';
 const trialIds = problems.map(problem => problem.id);
 let current = 0, worker, seq = 0, ready = false, last = null, executedSql = null;
+let unsavedCompletion = null;
 
 function stored(key, fallback) {
   try { return JSON.parse(localStorage.getItem(key) ?? 'null') ?? fallback; }
@@ -19,6 +20,7 @@ function stored(key, fallback) {
 function read(key) {
   const data = stored(key, key === doneKey ? [] : {});
   if (key === doneKey) {
+    if (unsavedCompletion) return { ...unsavedCompletion };
     return Object.fromEntries((Array.isArray(data) ? data : [])
       .filter(id => trialIds.includes(id)).map(id => [id, true]));
   }
@@ -30,8 +32,12 @@ function store(key, value) {
     localStorage.setItem(key, JSON.stringify(key === doneKey
       ? trialIds.filter(id => value[id])
       : value));
+    if (key === doneKey) unsavedCompletion = null;
     return true;
-  } catch { return false; }
+  } catch {
+    if (key === doneKey) unsavedCompletion = { ...value };
+    return false;
+  }
 }
 
 function getDraft(id) {
@@ -71,7 +77,7 @@ function clearRunError(){$('sql').classList.remove('sql-error');$('sql').removeA
 function gradeState(){const valid=ready&&last&&executedSql===$('sql').value.trim();$('grade').disabled=!valid;$('gradeGuide').textContent=valid?'結果の列名・値・並び順を確認したら、採点しましょう。':'先にSQLを実行してください。実行結果を確認すると採点できます。'}
 function completionState(){const done=!!read(doneKey)[String(problems[current].id)];$('completionState').textContent=done?'✓ 正解済み':'未クリア';$('completionState').className=done?'is-done':''}
 const referenceTables={orders:{columns:['order_id','customer_id','product_id','quantity','unit_price','order_date'],labels:['注文番号','顧客番号','商品番号','個数','注文時点の単価','注文日'],rows:[[101,1,1,2,150,'2026-10-01'],[102,2,2,3,100,'2026-10-15'],[103,1,1,1,150,'2026-11-03']]},products:{columns:['product_id','name','price'],labels:['商品番号','商品名','現在の商品価格'],rows:[[1,'りんご',150],[2,'みかん',100],[3,'ぶどう',400]]},customers:{columns:['customer_id','name','region'],labels:['顧客番号','顧客名','地域'],rows:[[1,'田中','東京'],[2,'佐藤','大阪'],[3,'鈴木',null]]}};function fillReference(p){const host=$('referenceData');host.replaceChildren();const names=[...p.sql.matchAll(/(?:FROM|JOIN)\s+(orders|products|customers)\b/gi)].map(m=>m[1].toLowerCase());for(const name of [...new Set(names)]){const t=referenceTables[name],rows=t.rows,heading=document.createElement('h3');heading.textContent=name+'（全'+rows.length+'件）';const wrap=document.createElement('div');wrap.className='data';const table=document.createElement('table'),head=document.createElement('tr');for(let i=0;i<t.columns.length;i++){const th=document.createElement('th');th.textContent=t.columns[i]+'（'+t.labels[i]+'）';head.append(th)}const thead=document.createElement('thead');thead.append(head);table.append(thead);const body=document.createElement('tbody');for(const row of rows){const tr=document.createElement('tr');for(const v of row){const td=document.createElement('td');td.textContent=v===null?'NULL（値なし）':String(v);tr.append(td)}body.append(tr)}table.append(body);wrap.append(table);host.append(heading,wrap)}const note=document.createElement('p');note.className='muted';note.textContent='この問題で使う学習用の固定データです。表は枠内で横にスクロールできます。NULLは値がない状態です。';host.append(note)};
-function show(i){current=i;$('lessonTabs').hidden=false;fillLesson();$('readLesson').hidden=true;switchMode('exercise');completionState();const activeChapter=chapterIndex(problems[i].id);updateConceptDiagram(problems[i].id);last=null;executedSql=null;clearRunError();gradeState();const p=problems[i];fillReference(p);$('number').textContent='問題 '+String(p.id).padStart(2,'0');$('chapterName').textContent=chapters[activeChapter].name;$('title').textContent=p.title;$('learningSupport').textContent=['ガイド付き：列や条件を手がかりに、SQLの形に慣れましょう。','結合の練習：必要な表と対応するIDを自分で選びましょう。','集計の練習：何を1行にまとめ、何を数えるか考えましょう。','判断の練習：未入力・重複・注文なしの違いを考えましょう。','実務チャレンジ：依頼と出力仕様からSQLを組み立てましょう。'][activeChapter]+' 困ったらヒントを開けます。';$('request').textContent=p.request;$('task').textContent=p.task;$('expectedColumns').textContent='結果の列名（左から）：'+p.columns.join(' / ')+'。採点は列名・値・行の順序を照合します。';$('hint').textContent=thinkingHints[String(p.id)];$('syntaxHint').hidden=false;$('syntaxHintText').textContent=p.hint;$('explain').textContent=p.explain;$('answer').textContent=p.sql;document.querySelectorAll('#missionView details').forEach(el=>el.open=false);$('sql').value=getDraft(p.id);$('result').replaceChildren();$('feedback').textContent='';$('feedback').className='';$('status').textContent=ready?'SQLを入力して実行しましょう。':'SQLiteを準備しています…';gradeState();for(const id of ['prevMission','prevMissionBottom'])$(id).disabled=i===0;for(const id of ['nextMission','nextMissionBottom'])$(id).disabled=i===problems.length-1}
+function show(i){current=i;$('trialFirstCorrect').hidden=true;$('lessonTabs').hidden=false;fillLesson();$('readLesson').hidden=true;switchMode('exercise');completionState();const activeChapter=chapterIndex(problems[i].id);updateConceptDiagram(problems[i].id);last=null;executedSql=null;clearRunError();gradeState();const p=problems[i];fillReference(p);$('number').textContent='問題 '+String(p.id).padStart(2,'0');$('chapterName').textContent=chapters[activeChapter].name;$('title').textContent=p.title;$('learningSupport').textContent=['ガイド付き：列や条件を手がかりに、SQLの形に慣れましょう。','結合の練習：必要な表と対応するIDを自分で選びましょう。','集計の練習：何を1行にまとめ、何を数えるか考えましょう。','判断の練習：未入力・重複・注文なしの違いを考えましょう。','実務チャレンジ：依頼と出力仕様からSQLを組み立てましょう。'][activeChapter]+' 困ったらヒントを開けます。';$('request').textContent=p.request;$('task').textContent=p.task;$('expectedColumns').textContent='結果の列名（左から）：'+p.columns.join(' / ')+'。採点は列名・値・行の順序を照合します。';$('hint').textContent=thinkingHints[String(p.id)];$('syntaxHint').hidden=false;$('syntaxHintText').textContent=p.hint;$('explain').textContent=p.explain;$('answer').textContent=p.sql;document.querySelectorAll('#missionView details').forEach(el=>el.open=false);$('sql').value=getDraft(p.id);$('result').replaceChildren();$('feedback').textContent='';$('feedback').className='';$('status').textContent=ready?'SQLを入力して実行しましょう。':'SQLiteを準備しています…';gradeState();for(const id of ['prevMission','prevMissionBottom'])$(id).disabled=i===0;for(const id of ['nextMission','nextMissionBottom'])$(id).disabled=i===problems.length-1}
 function progress() {
   completionState();
   const done = read(doneKey);
@@ -119,5 +125,38 @@ for (const id of ['prevMission', 'prevMissionBottom']) {
 for (const id of ['nextMission', 'nextMissionBottom']) {
   $(id).addEventListener('click', () => selectMission(trialIds[current + 1]));
 }
+$('nextFreeMission').addEventListener('click', () => {
+  const done = read(doneKey);
+  const next = [...trialIds.slice(current + 1), ...trialIds.slice(0, current)].find(id => !done[id]);
+  if (next !== undefined) selectMission(next);
+});
 window.addEventListener('popstate', route);
-$('sql').addEventListener('input',()=>{draft();last=null;executedSql=null;clearRunError();gradeState();$('feedback').textContent='';$('feedback').className='';$('result').replaceChildren();$('status').textContent=ready?'SQLを編集しました。再実行してください。':'SQLiteを準備しています…'});$('clear').addEventListener('click',()=>{$('sql').value='';draft();last=null;executedSql=null;clearRunError();gradeState();$('result').replaceChildren();$('feedback').textContent='';$('feedback').className='';$('status').textContent='SQLをクリアしました。';$('sql').focus()});$('load').addEventListener('click',()=>{$('sql').value=problems[current].sql;draft();last=null;executedSql=null;clearRunError();gradeState();$('feedback').textContent='';$('feedback').className='';$('result').replaceChildren();$('status').textContent='模範解答を入力しました。実行してください。';$('sql').focus()});function render(result){const table=document.createElement('table'),head=document.createElement('tr');result.columns.forEach(c=>{const th=document.createElement('th');th.textContent=c;head.append(th)});table.append(head);result.values.forEach(row=>{const tr=document.createElement('tr');row.forEach(v=>{const td=document.createElement('td');td.textContent=v===null?'NULL':String(v);tr.append(td)});table.append(tr)});$('result').replaceChildren(table)}function send(type,sql){return new Promise((resolve,reject)=>{const id=++seq;const timer=setTimeout(()=>{worker.removeEventListener('message',onMessage);worker.terminate();ready=false;reject(Error('実行がタイムアウトしました。ページを再読み込みしてください。'))},5000);const onMessage=e=>{if(e.data.id!==id)return;worker.removeEventListener('message',onMessage);clearTimeout(timer);e.data.ok?resolve(e.data):reject(Error(e.data.error))};worker.addEventListener('message',onMessage);worker.postMessage({id,type,sql,problemId:problems[current].id})})}async function run(){if(!ready)return;const sql=$('sql').value.trim(),index=current;if(!sql||sql.length>5000){$('status').textContent='SQLは1〜5000文字で入力してください。';return}$('run').disabled=$('grade').disabled=true;$('status').textContent='SQLを実行中…';last=null;executedSql=null;clearRunError();gradeState();$('feedback').textContent='';try{const msg=await send('run',sql);if(current!==index||$('sql').value.trim()!==sql){if(current===index)$('status').textContent='入力が変わったため実行結果を破棄しました。';return}last=msg.result;executedSql=sql;render(last);$('status').textContent='実行成功：'+last.values.length+'行';window.dispatchEvent(new CustomEvent('itzukan:learning',{detail:{name:'sql_run',mission_id:String(problems[index].id).padStart(2,'0')}}))}catch(e){if(current===index&&$('sql').value.trim()===sql){$('result').replaceChildren();$('sql').classList.add('sql-error');$('sql').setAttribute('aria-invalid','true');$('status').classList.add('run-error');$('status').textContent='実行エラー：'+e.message}}finally{$('run').disabled=!ready;gradeState()}}$('run').addEventListener('click',run);$('grade').addEventListener('click',()=>{if(!last||executedSql!==$('sql').value.trim()){$('feedback').textContent='先に現在のSQLを実行してください。';return}const p=problems[current];const ok=JSON.stringify(last.columns)===JSON.stringify(p.columns)&&JSON.stringify(last.values)===JSON.stringify(p.rows);$('feedback').className=ok?'ok':'err';$('feedback').textContent=ok?'✓ 正解！列名・値・並び順が一致しました。':'まだ一致していません。列名・行数・値・並び順を確認してください。';if(ok){const d=read(doneKey);const wasCorrect=Boolean(d[p.id]);d[p.id]=true;store(doneKey,d);reportProgress(p.id,d,wasCorrect);progress();$('readLesson').hidden=false;$('gradeGuide').textContent='正解です！下の「次の問題」へ進むか、SQLを書き換えて復習できます。'}});route();worker=new Worker('./worker.js?v=trial-parity-1');send('init').then(()=>{ready=true;$('run').disabled=false;gradeState();$('status').textContent='準備完了'}).catch(e=>{$('status').textContent='SQLiteの読み込みに失敗しました：'+e.message});})();
+$('sql').addEventListener('input',()=>{draft();last=null;executedSql=null;clearRunError();gradeState();$('feedback').textContent='';$('feedback').className='';$('result').replaceChildren();$('status').textContent=ready?'SQLを編集しました。再実行してください。':'SQLiteを準備しています…'});$('clear').addEventListener('click',()=>{$('sql').value='';draft();last=null;executedSql=null;clearRunError();gradeState();$('result').replaceChildren();$('feedback').textContent='';$('feedback').className='';$('status').textContent='SQLをクリアしました。';$('sql').focus()});$('load').addEventListener('click',()=>{$('sql').value=problems[current].sql;draft();last=null;executedSql=null;clearRunError();gradeState();$('feedback').textContent='';$('feedback').className='';$('result').replaceChildren();$('status').textContent='模範解答を入力しました。実行してください。';$('sql').focus()});function render(result){const table=document.createElement('table'),head=document.createElement('tr');result.columns.forEach(c=>{const th=document.createElement('th');th.textContent=c;head.append(th)});table.append(head);result.values.forEach(row=>{const tr=document.createElement('tr');row.forEach(v=>{const td=document.createElement('td');td.textContent=v===null?'NULL':String(v);tr.append(td)});table.append(tr)});$('result').replaceChildren(table)}function send(type,sql){return new Promise((resolve,reject)=>{const id=++seq;const timer=setTimeout(()=>{worker.removeEventListener('message',onMessage);worker.terminate();ready=false;reject(Error('実行がタイムアウトしました。ページを再読み込みしてください。'))},5000);const onMessage=e=>{if(e.data.id!==id)return;worker.removeEventListener('message',onMessage);clearTimeout(timer);e.data.ok?resolve(e.data):reject(Error(e.data.error))};worker.addEventListener('message',onMessage);worker.postMessage({id,type,sql,problemId:problems[current].id})})}async function run(){if(!ready)return;const sql=$('sql').value.trim(),index=current;if(!sql||sql.length>5000){$('status').textContent='SQLは1〜5000文字で入力してください。';return}$('run').disabled=$('grade').disabled=true;$('status').textContent='SQLを実行中…';last=null;executedSql=null;clearRunError();gradeState();$('feedback').textContent='';try{const msg=await send('run',sql);if(current!==index||$('sql').value.trim()!==sql){if(current===index)$('status').textContent='入力が変わったため実行結果を破棄しました。';return}last=msg.result;executedSql=sql;render(last);$('status').textContent='実行成功：'+last.values.length+'行';window.dispatchEvent(new CustomEvent('itzukan:learning',{detail:{name:'sql_run',mission_id:String(problems[index].id).padStart(2,'0')}}))}catch(e){if(current===index&&$('sql').value.trim()===sql){$('result').replaceChildren();$('sql').classList.add('sql-error');$('sql').setAttribute('aria-invalid','true');$('status').classList.add('run-error');$('status').textContent='実行エラー：'+e.message}}finally{$('run').disabled=!ready;gradeState()}}$('run').addEventListener('click',run);
+$('grade').addEventListener('click', () => {
+  if (!last || executedSql !== $('sql').value.trim()) {
+    $('feedback').textContent = '先に現在のSQLを実行してください。';
+    return;
+  }
+  const problem = problems[current];
+  const correct = JSON.stringify(last.columns) === JSON.stringify(problem.columns) &&
+    JSON.stringify(last.values) === JSON.stringify(problem.rows);
+  $('feedback').className = correct ? 'ok' : 'err';
+  $('feedback').textContent = correct ? '✓ 正解！列名・値・並び順が一致しました。'
+    : 'まだ一致していません。列名・行数・値・並び順を確認してください。';
+  if (!correct) {
+    $('trialFirstCorrect').hidden = true;
+    return;
+  }
+  const done = read(doneKey);
+  const wasCorrect = Boolean(done[problem.id]);
+  const firstCorrect = !trialIds.some(id => done[id]);
+  done[problem.id] = true;
+  store(doneKey, done);
+  reportProgress(problem.id, done, wasCorrect);
+  progress();
+  $('readLesson').hidden = false;
+  if (firstCorrect) $('trialFirstCorrect').hidden = false;
+  $('gradeGuide').textContent = $('trialFirstCorrect').hidden
+    ? '正解です！次の問題に進むか、SQLを書き換えて復習できます。' : '';
+});
+route();worker=new Worker('./worker.js?v=trial-parity-1');send('init').then(()=>{ready=true;$('run').disabled=false;gradeState();$('status').textContent='準備完了'}).catch(e=>{$('status').textContent='SQLiteの読み込みに失敗しました：'+e.message});})();

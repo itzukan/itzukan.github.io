@@ -29,14 +29,16 @@
   } catch { /* The tagged landing URL is still usable without storage. */ }
 
   const link = document.querySelector('#trialContinuation a');
-  const destination = new URL(link.href);
-  if (active) {
-    for (const [name, value] of Object.entries(campaign)) destination.searchParams.set(name, value);
-  } else if (source) {
-    destination.searchParams.set('sql_lesson', source);
+  for (const offer of [link, document.querySelector('#trialFirstCorrect a')]) {
+    const destination = new URL(offer.href);
+    if (active) {
+      for (const [name, value] of Object.entries(campaign)) destination.searchParams.set(name, value);
+    } else if (source) {
+      destination.searchParams.set('sql_lesson', source);
+    }
+    if (qa) destination.searchParams.set('it_admin', '1');
+    offer.href = destination.href;
   }
-  if (qa) destination.searchParams.set('it_admin', '1');
-  link.href = destination.href;
   if (qa || location.origin !== 'https://free.itzukan.com' || typeof window.gtag !== 'function') return;
 
   if (source && !active) {
