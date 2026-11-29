@@ -70,6 +70,7 @@
   function getTopics() {
     if (topicRequest) return topicRequest;
     const sources = [
+      ['/materials/', 'main .category-grid a[data-search-title]'],
       ['/materials/categories/', 'main a[data-material-id], main a[href="/materials/topics/"]'],
       ['/materials/topics/', 'main section a[data-material-id]'],
       ['/materials/practice/', 'main .series-start'],
@@ -93,7 +94,7 @@
           ? 'Git実務トレーニング 無料2問' : link.textContent.trim();
         const heading = section?.querySelector('h2,h3')?.textContent
           || (link.matches('.series-start') ? link.closest('article')?.querySelector('h2')?.textContent : null);
-        const title = (heading || text).replace(/\s+/g, ' ').trim();
+        const title = (heading || link.dataset.searchTitle || text).replace(/\s+/g, ' ').trim();
         if (!title) return [];
         return [{title, path: target.pathname + target.hash, searchText: normalize(title + ' ' + text)}];
       });
