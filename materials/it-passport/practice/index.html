@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ITパスポート道場｜無料問題・図解つき | IT図鑑</title>
-  <meta name="description" content="ITパスポートの無料問題を10問・20問・30問で練習。100問通しでは最後に採点し、分野別の正解率と復習する教材を確認できます。">
+  <meta name="description" content="ITパスポートの無料問題を3問から練習。100問通しでは最後に採点し、分野別の正解率と復習する教材を確認できます。">
   <link rel="canonical" href="https://free.itzukan.com/materials/it-passport/practice/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/it-passport-lesson.css">
   <script defer src="/assets/dojo-sync.js?v=6"></script>
-  <script defer src="/assets/it-passport-exam.js?v=6"></script>
-  <script defer src="/assets/it-passport-practice.js?v=17"></script>
+  <script defer src="/assets/it-passport-exam.js?v=9"></script>
+  <script defer src="/assets/it-passport-practice.js?v=18"></script>
   <script defer src="/assets/analytics.js"></script>
   <link rel="stylesheet" href="/assets/practice-dojo.css?v=7">
-  <link rel="stylesheet" href="/assets/it-passport-exam.css?v=3">
+  <link rel="stylesheet" href="/assets/it-passport-exam.css?v=4">
 <link rel="stylesheet" href="/assets/materials-header.css?v=7"><script defer src="/assets/materials-header.js?v=7"></script><script defer src="/assets/material-pin-sync.js?v=13"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
 <body data-dojo="it-passport">
   <header data-library-header class="wrap">
@@ -23,10 +23,10 @@
   </header>
   <main class="wrap">
     <h1>ITパスポート道場</h1>
-    <p class="lead">10・20・30問の練習から、100問通しの演習まで。間違えた問題は教材の図解で復習できます。</p>
+    <p class="lead">3問の練習から100問通しの演習まで。間違えた問題は教材の図解で復習できます。</p>
     <section id="setup" class="panel" aria-labelledby="setup-title">
       <section id="exam-daily" class="practice-review-guide exam-daily" aria-labelledby="exam-daily-title" hidden>
-        <h2 id="exam-daily-title"><span aria-hidden="true">💡 </span>今日の復習3問</h2>
+        <h2 id="exam-daily-title"><span aria-hidden="true">💡 </span><span id="exam-daily-label">今日の復習3問</span></h2>
         <p id="exam-daily-count" class="note"></p>
         <div class="actions"><button type="button" id="exam-daily-open"></button></div>
       </section>
@@ -82,7 +82,7 @@
       <form id="exam-question" class="quiz">
         <fieldset>
           <legend id="exam-prompt"></legend>
-          <ul id="exam-context" hidden></ul>
+          <ul id="exam-context" class="dojo-question-conditions" hidden></ul>
           <pre id="exam-code" hidden></pre>
           <div id="exam-choices"></div>
         </fieldset>
@@ -133,11 +133,11 @@
     </section>
     <section id="exam-review-exercise" class="panel" aria-labelledby="exam-review-title" hidden>
       <h2 id="exam-review-title" tabindex="-1"></h2>
-      <p id="exam-review-remaining" class="note" role="status"></p>
+      <p id="exam-review-remaining" class="note" role="status" tabindex="-1"></p>
       <form id="exam-review-question" class="quiz">
         <fieldset id="exam-review-fields">
           <legend id="exam-review-prompt"></legend>
-          <ul id="exam-review-context" hidden></ul>
+          <ul id="exam-review-context" class="dojo-question-conditions" hidden></ul>
           <pre id="exam-review-code" hidden></pre>
           <div id="exam-review-choices"></div>
         </fieldset>
@@ -150,6 +150,7 @@
       </div>
       <div class="actions">
         <button type="button" id="exam-review-next" hidden>次の復習問題</button>
+        <button type="button" id="exam-review-prev" class="secondary" hidden>前の問題</button>
         <button type="button" id="exam-review-back" class="secondary">100問通しの結果に戻る</button>
       </div>
       <p id="exam-review-storage" class="note" role="status"></p>
@@ -160,6 +161,7 @@
         <form id="practice-question" class="quiz">
           <fieldset>
             <legend id="prompt"></legend>
+            <ul id="question-context" class="dojo-question-conditions" hidden></ul>
             <div id="choices"></div>
           </fieldset>
           <button type="submit">答えを確認</button>

@@ -75,6 +75,7 @@
         const prompt = quiz.querySelector('legend')?.textContent.trim();
         const code = quiz.querySelector('.question-code')?.textContent.trim();
         const context = [...quiz.querySelectorAll('.question-context li')].map(item => item.textContent.trim());
+        const conditions = [...quiz.querySelectorAll('.dojo-question-conditions li')].map(item => item.textContent.trim());
         const { answer, correct } = quiz.dataset;
         const choices = [...quiz.querySelectorAll('label:has(input[name="answer"])')].map(label => ({
           text: label.textContent.trim(),
@@ -85,7 +86,8 @@
             && new Set(choices.map(choice => choice.value)).size === choices.length) {
           const explanation = correct.replace(/^正解[。！!]\s*/, '');
           const id = questionId(path, prompt, answer, choices, code, context);
-          found.push({ id, title, path, prompt, code, context, answer, explanation, choices, page, sections: [...sections] });
+          // Display conditions without changing the IDs used by previously saved attempts.
+          found.push({ id, title, path, prompt, code, context, conditions, answer, explanation, choices, page, sections: [...sections] });
         }
       }
     }
@@ -322,12 +324,13 @@
     get('prompt').textContent = question.prompt;
     const context = get('question-context');
     if (context) {
-      context.replaceChildren(...question.context.map(text => {
+      const details = [...question.conditions, ...question.context];
+      context.replaceChildren(...details.map(text => {
         const item = document.createElement('li');
         item.textContent = text;
         return item;
       }));
-      context.hidden = !question.context.length;
+      context.hidden = !details.length;
     }
     const code = get('question-code');
     if (code) {

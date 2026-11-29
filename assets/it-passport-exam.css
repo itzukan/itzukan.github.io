@@ -2,6 +2,8 @@
 .exam-daily { margin: 0 0 20px; }
 .exam-daily h2 { margin: 0 0 4px; font-size: 1.15rem; color: #ffe09b; }
 .exam-daily p { margin: 0; }
+.dojo-question-conditions { margin: 10px 0 12px; padding: 8px 12px 8px 30px; border-left: 3px solid #8beaf6; background: #0e192c; border-radius: 4px; }
+.dojo-question-conditions li + li { margin-top: 4px; }
 .exam-mode h3, .exam-mode p { margin: 0; }
 #exam-saved:empty { display: none; }
 #exam-saved:not(:empty) { margin-top: 8px; }

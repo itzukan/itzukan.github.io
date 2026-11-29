@@ -62,6 +62,10 @@
       <form class="quiz" data-answer="1" data-correct="正解。積集合（共通部分）は、両方の条件に当てはまる人です。円が重なる場所のユイだけです。" data-retry="2つの円の重なるところを見ましょう。">
         <fieldset>
           <legend>図書館の例で、マンガも小説も借りた人（A ∩ B）は誰ですか？</legend>
+          <ul class="dojo-question-conditions">
+            <li>A｜マンガを借りた人はアキとユイ</li>
+            <li>B｜小説を借りた人はユイとレン</li>
+          </ul>
           <label><input type="radio" name="answer" value="1" required>ユイ</label>
           <label><input type="radio" name="answer" value="2" required>アキとレン</label>
           <label><input type="radio" name="answer" value="3" required>アキ・ユイ・レン</label>
@@ -72,6 +76,10 @@
       <form class="quiz" data-answer="2" data-correct="正解。和集合には片方だけ借りた人と両方借りた人が入ります。アキ・ユイ・レンの3人です。" data-retry="円の外の人を除き、重なる場所にいる人は1回だけ数えます。">
         <fieldset>
           <legend>図書館の例で、マンガか小説を少なくとも片方借りた人（A ∪ B）は何人ですか？</legend>
+          <ul class="dojo-question-conditions">
+            <li>A｜マンガを借りた人はアキとユイ</li>
+            <li>B｜小説を借りた人はユイとレン</li>
+          </ul>
           <label><input type="radio" name="answer" value="1" required>2人</label>
           <label><input type="radio" name="answer" value="2" required>3人</label>
           <label><input type="radio" name="answer" value="3" required>4人</label>
@@ -82,6 +90,10 @@
       <form class="quiz" data-answer="3" data-correct="正解。Aの補集合は、調べた4人の中でマンガの円の外にいる人です。小説だけのレンと、どちらも借りていないミオが入ります。" data-retry="長方形の中で、マンガの円から外れている人を探します。">
         <fieldset>
           <legend>調べた4人のうち、マンガを借りなかった人（Aの補集合）は誰ですか？</legend>
+          <ul class="dojo-question-conditions">
+            <li>調べた4人はアキ・ユイ・レン・ミオ</li>
+            <li>A｜マンガを借りた人はアキとユイ</li>
+          </ul>
           <label><input type="radio" name="answer" value="1" required>ミオだけ</label>
           <label><input type="radio" name="answer" value="2" required>レンだけ</label>
           <label><input type="radio" name="answer" value="3" required>レンとミオ</label>

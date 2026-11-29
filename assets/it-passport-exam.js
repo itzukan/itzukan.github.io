@@ -29,7 +29,9 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
   let pending = false;
   let edits = 0;
   let storageAvailable = false;
-  let dailyMode = false;
+  let batchMode = null;
+  let quickView = null;
+  let quickPosition = 0;
 
   function element(tag, text) {
     const node = document.createElement(tag);
@@ -74,7 +76,18 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
   }
 
   function snapshotOfState() {
-    return practice ? { ...state, practiceReview: practice } : state;
+    if (!practice) return state;
+    const { missed, daily, quick } = practice;
+    return { ...state, practiceReview: { missed, daily, quick } };
+  }
+
+  function restoreBatch(batch, eligible, minTotal = 1) {
+    if (!batch || !Array.isArray(batch.queue) || !Number.isInteger(batch.total) || batch.total < minTotal || batch.total > 3) return;
+    const queue = [...new Set(batch.queue.filter(id => eligible.has(id)))].slice(0, batch.total);
+    if (!queue.length) return;
+    const draft = queue[0] === batch.queue[0] && bank.get(queue[0]).choices.some(choice => choice.value === batch.draft)
+      ? batch.draft : null;
+    return { queue, total: batch.total, draft };
   }
 
   function restoreSnapshot(snapshot) {
@@ -87,15 +100,14 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
       ...legacy, queue: legacy.queue.map(position => state.round[position][0]),
     });
     if (legacy) delete state.review.daily;
-    if (!daily || !Array.isArray(daily.queue) || !Number.isInteger(daily.total) || daily.total < 1 || daily.total > 3) return;
-    const due = new Set(dueIds());
-    const queue = [...new Set(daily.queue.filter(id => due.has(id)))].slice(0, daily.total);
-    if (!queue.length) return;
-    practice ??= { missed: [] };
-    practice.daily = {
-      queue, total: daily.total,
-      draft: queue[0] === daily.queue[0] && bank.get(queue[0]).choices.some(choice => choice.value === daily.draft) ? daily.draft : null,
-    };
+    const dailyBatch = restoreBatch(daily, new Set(dueIds()));
+    const quickBatch = restoreBatch(stored?.quick, bank, 3);
+    if (quickBatch) {
+      const answered = Array.isArray(stored.quick.history) ? stored.quick.history : [];
+      quickBatch.history = answered.filter(entry => Array.isArray(entry) && !quickBatch.queue.includes(entry[0])
+        && bank.get(entry[0])?.choices.some(choice => choice.value === entry[1])).slice(0, 3 - quickBatch.queue.length);
+    }
+    if (dailyBatch || quickBatch) practice = { ...practice, missed: practice?.missed || [], daily: dailyBatch, quick: quickBatch };
   }
 
   function importPreviousPractice(accountKey) {
@@ -136,8 +148,8 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
     setupStatus.hidden = !setupStatus.textContent;
     reload.hidden = !cloud || !(cloud.conflict || cloud.error);
     reload.disabled = Boolean(cloud?.loading || cloud?.saving);
-    clear.hidden = !cloud || !(state || practice?.missed.length) || cloud.version == null;
-    clear.textContent = state ? '同期した記録を削除' : '同期した復習を削除';
+    clear.hidden = !cloud || !(state || practice?.missed.length || practice?.quick) || cloud.version == null;
+    clear.textContent = state ? '同期した記録を削除' : '同期した練習・復習を削除';
     clear.disabled = Boolean(cloud?.loading || cloud?.saving || cloud?.conflict || cloud?.error);
   }
 
@@ -211,13 +223,19 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
     reviewResume.hidden = state?.review?.current == null;
     reviewResume.disabled = open.disabled;
     const remaining = dueIds().length;
+    const quick = practice?.quick;
     const daily = practice?.daily;
-    dailyCard.hidden = !remaining;
+    const mode = quick || !remaining ? 'quick' : 'daily';
+    const active = practice?.[mode];
+    dailyCard.hidden = loadingAccount || bank.size < count;
     dailyOpen.disabled = open.disabled;
-    dailyOpen.textContent = daily ? '今日の復習の続きから' : '復習を' + Math.min(3, remaining) + '問解く';
-    get('exam-daily-count').textContent = daily
-      ? '今回の復習はあと' + daily.queue.length + '問。'
-      : '復習が' + remaining + '問残っています。';
+    get('exam-daily-label').textContent = mode === 'quick' ? '3問で練習' : '今日の復習3問';
+    dailyOpen.textContent = mode === 'quick'
+      ? (quick ? '3問の練習の続きから' : 'まず3問解く')
+      : (daily ? '今日の復習の続きから' : '復習を' + Math.min(3, remaining) + '問解く');
+    get('exam-daily-count').textContent = active
+      ? '今回の' + (mode === 'quick' ? '練習' : '復習') + 'はあと' + active.queue.length + '問。'
+      : mode === 'quick' ? 'ランダムに出題し、1問ずつ答え合わせできます。' : '復習が' + remaining + '問残っています。';
     get('exam-saved').textContent = state && !state.finished
       ? state.answers.filter(answer => answer !== null).length + ' / ' + count + '問 回答済み'
       : '';
@@ -298,8 +316,9 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
   function renderQuestion(prefix, question, order, selected) {
     get(prefix + '-prompt').textContent = question.prompt;
     const context = get(prefix + '-context');
-    context.replaceChildren(...question.context.map(text => element('li', text)));
-    context.hidden = !question.context.length;
+    const details = [...question.conditions, ...question.context];
+    context.replaceChildren(...details.map(text => element('li', text)));
+    context.hidden = !details.length;
     const code = get(prefix + '-code');
     code.textContent = question.code || '';
     code.hidden = !question.code;
@@ -394,11 +413,22 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
   }
 
   function advanceDaily(id) {
-    const daily = practice?.daily;
-    if (!daily?.queue.includes(id)) return;
-    if (daily.queue[0] === id) daily.draft = null;
-    daily.queue = daily.queue.filter(item => item !== id);
-    if (!daily.queue.length) delete practice.daily;
+    advanceBatch('daily', id);
+  }
+
+  function advanceBatch(mode, id) {
+    const batch = practice?.[mode];
+    if (!batch?.queue.includes(id)) return;
+    if (batch.queue[0] === id) batch.draft = null;
+    batch.queue = batch.queue.filter(item => item !== id);
+    if (!batch.queue.length) delete practice[mode];
+  }
+
+  function addMissed(id) {
+    practice ??= { missed: [] };
+    if (practice.missed.includes(id)) return false;
+    practice.missed.push(id);
+    return true;
   }
 
   function clearQuestion(id) {
@@ -439,58 +469,91 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
     get('exam-retry-subjects').replaceChildren(...buttons);
   }
 
-  function showReviewQuestion(fromDaily = false) {
-    dailyMode = fromDaily;
-    const daily = practice?.daily;
-    const id = dailyMode ? daily.queue[0] : state.round[state.review.current][0];
+  function showReviewQuestion(mode = null) {
+    batchMode = mode;
+    const batch = mode && practice[mode];
+    const id = batch ? batch.queue[0] : state.round[state.review.current][0];
     const question = bank.get(id);
     const order = state?.round.find(entry => entry[0] === id)?.[1] ?? question.choices.map(choice => choice.value);
-    const draft = dailyMode ? daily.draft : state.review.draft;
+    const draft = batch ? batch.draft : state.review.draft;
+    if (mode === 'quick') {
+      quickView = batch;
+      quickPosition = quickView.history.length;
+    }
     get('setup').hidden = true;
     results.hidden = true;
     reviewExercise.hidden = false;
-    get('exam-review-title').textContent = dailyMode ? '今日の復習3問' : question.subject + 'の解き直し';
-    get('exam-review-remaining').textContent = dailyMode
-      ? '第' + (daily.total - daily.queue.length + 1) + '問 / ' + daily.total + '問'
+    get('exam-review-title').textContent = batch ? (mode === 'quick' ? '3問で練習' : '今日の復習3問') : question.subject + 'の解き直し';
+    get('exam-review-remaining').textContent = batch
+      ? '第' + (batch.total - batch.queue.length + 1) + '問 / ' + batch.total + '問'
       : '残り' + remainingQuestions().filter(item => item.question.subject === question.subject).length + '問';
-    get('exam-review-back').textContent = dailyMode ? '道場トップへ戻る' : '100問通しの結果に戻る';
+    get('exam-review-back').textContent = batch ? '道場トップへ戻る' : '100問通しの結果に戻る';
     renderQuestion('exam-review', question, order, draft);
     get('exam-review-fields').disabled = false;
     reviewForm.querySelector('button').hidden = false;
     get('exam-review-feedback').hidden = true;
     get('exam-review-next').hidden = true;
+    get('exam-review-prev').hidden = mode !== 'quick' || quickPosition === 0;
     get('exam-review-title').focus();
+  }
+
+  function showQuickHistory(position) {
+    if (position === quickView.history.length) {
+      showReviewQuestion('quick');
+      return;
+    }
+    quickPosition = position;
+    const [id, answer] = quickView.history[position];
+    const question = bank.get(id);
+    const order = state?.round.find(entry => entry[0] === id)?.[1] ?? question.choices.map(choice => choice.value);
+    const number = quickView.total - quickView.queue.length - quickView.history.length + position + 1;
+    get('exam-review-remaining').textContent = '第' + number + '問 / ' + quickView.total + '問・回答済み';
+    renderQuestion('exam-review', question, order, answer);
+    get('exam-review-prev').hidden = position === 0;
+    const next = get('exam-review-next');
+    next.hidden = !quickView.queue.length && position === quickView.history.length - 1;
+    next.textContent = '次の問題';
+    showReviewFeedback(question, answer === question.answer);
+    get('exam-review-remaining').focus();
   }
 
   function gradeReview(event) {
     event.preventDefault();
-    const daily = practice?.daily;
+    if (get('exam-review-fields').disabled) return;
+    const batch = batchMode && practice?.[batchMode];
     const current = state?.review?.current;
-    const id = dailyMode ? daily?.queue[0] : state?.round[current]?.[0];
-    const draft = dailyMode ? daily?.draft : state?.review?.draft;
+    const id = batchMode ? batch?.queue[0] : state?.round[current]?.[0];
+    const draft = batchMode ? batch?.draft : state?.review?.draft;
     if (!id || draft == null) return;
     const question = bank.get(id);
     const correct = question.answer === draft;
-    if (correct) clearQuestion(id);
-    else if (dailyMode) advanceDaily(id);
-    else advanceSubject(current, question.subject);
+    const removed = correct && clearQuestion(id);
+    if (batchMode === 'quick' && !correct) addMissed(id);
+    if (batchMode === 'quick') batch.history.push([id, draft]);
+    if (batchMode) advanceBatch(batchMode, id);
+    else if (!correct) advanceSubject(current, question.subject);
     save();
+    get('exam-review-remaining').textContent = batch
+      ? (batch.total - batch.queue.length) + ' / ' + batch.total + '問 回答済み'
+      : '残り' + remainingQuestions().filter(item => item.question.subject === question.subject).length + '問';
+    const nextButton = get('exam-review-next');
+    nextButton.hidden = batchMode ? !practice[batchMode] : state.review.current === null;
+    nextButton.textContent = batchMode === 'quick' ? '次の問題'
+      : !batchMode && state.review.current === current ? 'もう一度解く' : '次の復習問題';
+    showReviewFeedback(question, correct, removed);
+    get('exam-review-feedback').focus();
+  }
+
+  function showReviewFeedback(question, correct, removed = false) {
     get('exam-review-fields').disabled = true;
     reviewForm.querySelector('button').hidden = true;
-    get('exam-review-remaining').textContent = dailyMode
-      ? (daily.total - daily.queue.length) + ' / ' + daily.total + '問 解き直し済み'
-      : '残り' + remainingQuestions().filter(item => item.question.subject === question.subject).length + '問';
-    get('exam-review-verdict').textContent = correct ? '正解。復習リストから外しました。'
+    get('exam-review-verdict').textContent = correct ? (removed ? '正解。復習リストから外しました。' : '正解。')
       : '不正解。正解は「' + question.choices.find(choice => choice.value === question.answer).text + '」です。';
     get('exam-review-explanation').textContent = question.explanation;
     get('exam-review-lesson').href = question.path;
-    const nextButton = get('exam-review-next');
-    nextButton.hidden = dailyMode ? !practice.daily : state.review.current === null;
-    nextButton.textContent = !dailyMode && state.review.current === current ? 'もう一度解く' : '次の復習問題';
     const feedback = get('exam-review-feedback');
     feedback.dataset.correct = String(correct);
     feedback.hidden = false;
-    feedback.focus();
   }
 
   function renderAnswer({ question, index, picked, correct }) {
@@ -498,9 +561,11 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
     item.value = index + 1;
     const choiceText = value => question.choices.find(choice => choice.value === value).text;
     item.append(element('strong', question.prompt));
-    if (question.context.length) {
+    const details = [...question.conditions, ...question.context];
+    if (details.length) {
       const context = document.createElement('ul');
-      context.append(...question.context.map(text => element('li', text)));
+      context.className = 'dojo-question-conditions';
+      context.append(...details.map(text => element('li', text)));
       item.append(context);
     }
     if (question.code) item.append(element('pre', question.code));
@@ -528,23 +593,30 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
   });
   dailyOpen.addEventListener('click', () => {
     practice ??= { missed: [] };
-    if (!practice.daily) {
-      const queue = dueIds().slice(0, 3);
+    const due = dueIds();
+    const mode = practice.quick || !due.length ? 'quick' : 'daily';
+    if (!practice[mode]) {
+      const queue = mode === 'quick' ? shuffled([...bank.keys()]).slice(0, 3) : due.slice(0, 3);
       if (!queue.length) return;
-      practice.daily = { queue, total: queue.length, draft: null };
+      practice[mode] = { queue, total: queue.length, draft: null };
+      if (mode === 'quick') practice.quick.history = [];
       save();
     }
-    showReviewQuestion(true);
+    showReviewQuestion(mode);
   });
   reviewResume.addEventListener('click', () => showReviewQuestion());
   reviewForm.addEventListener('change', event => {
-    const progress = dailyMode ? practice.daily : state.review;
+    const progress = batchMode ? practice[batchMode] : state.review;
     progress.draft = event.target.value;
     save();
   });
   reviewForm.addEventListener('submit', gradeReview);
-  get('exam-review-next').addEventListener('click', () => showReviewQuestion(dailyMode));
-  get('exam-review-back').addEventListener('click', () => dailyMode ? exit() : showResults());
+  get('exam-review-next').addEventListener('click', () => {
+    if (batchMode === 'quick') showQuickHistory(quickPosition + 1);
+    else showReviewQuestion(batchMode);
+  });
+  get('exam-review-prev').addEventListener('click', () => showQuickHistory(quickPosition - 1));
+  get('exam-review-back').addEventListener('click', () => batchMode ? exit() : showResults());
   restart.addEventListener('click', () => {
     if (window.confirm('前回の100問通しの記録を消して、最初から解きますか？')) start();
   });
@@ -574,7 +646,7 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
     }
   });
   clear.addEventListener('click', async () => {
-    const message = state ? '100問通しと復習の同期した記録を削除しますか？' : '同期した復習リストを削除しますか？';
+    const message = state ? '100問通しと同期した練習・復習の記録を削除しますか？' : '同期した練習・復習の記録を削除しますか？';
     if (!window.confirm(message)) return;
     const connection = cloud;
     connection.loading = true;
@@ -634,11 +706,7 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
       if (revision !== current || !bank.has(id)) return;
       if (correct) {
         if (!clearQuestion(id)) return;
-      } else {
-        practice ??= { missed: [] };
-        if (practice.missed.includes(id)) return;
-        practice.missed.push(id);
-      }
+      } else if (!addMissed(id)) return;
       save();
     },
     async pendingPracticeIds(ids) {
