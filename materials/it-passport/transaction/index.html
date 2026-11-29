@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>トランザクションとは？ COMMITとROLLBACKを注文と在庫で図解 | IT図鑑</title>
+  <meta name="description" content="注文だけ登録されて在庫が減らなかったら？ データベースのトランザクションとCOMMIT・ROLLBACKの違いを図解と確認問題で学びます。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/it-passport/transaction/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/fe-lesson.css">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+  <style>
+    .transaction-key { border-color: #b59852; border-inline-start: 4px solid #f8d381; background: #222033; }
+    .transaction-key h2, .transaction-key strong { color: #ffe09b; }
+    .transaction-flow { margin: 12px 0 0; }
+    .transaction-card { min-width: 0; padding: 10px; border: 1px solid #496886; border-radius: 8px; background: #0e192c; }
+    .transaction-card dt { margin-top: 6px; color: #c1d0e4; font-size: .86rem; }
+    .transaction-card dd { margin: 0; font-weight: 750; }
+    .transaction-card h3 { margin: 0; font-size: 1rem; }
+    .transaction-card dl { margin: 6px 0 0; }
+    .transaction-flow figcaption { margin-top: 10px; }
+    .transaction-steps { margin: 12px 0; padding-inline-start: 24px; }
+    .transaction-steps li + li { margin-top: 6px; }
+    .transaction-arrow { margin-block: 8px; color: #8beaf6; text-align: center; }
+    .transaction-outcomes { margin-top: 0; }
+    .transaction-outcomes .transaction-arrow { margin-block: 0; }
+    .transaction-state { margin-top: 6px; font-size: .9rem; }
+    .transaction-card.success { border-color: #77c5ab; }
+    .transaction-card.success h3 { color: #a4ead2; }
+    .transaction-card.rollback { border-color: #d5a775; }
+    .transaction-card.rollback h3 { color: #ffd8a0; }
+    .transaction-sql { margin-top: 12px; }
+    .transaction-sql summary { min-height: 44px; padding-block: 8px; color: #8beaf6; cursor: pointer; }
+    .transaction-sql pre { overflow-x: auto; padding: 10px; background: #0e192c; border-radius: 8px; }
+    .transaction-next { display: inline-flex; align-items: center; min-height: 44px; padding: 7px 14px; border-radius: 8px; background: #8beaf6; color: #0b1120; font-weight: 800; }
+  </style>
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/categories/#data">SQL・データベースの教材</a>
+  </header>
+  <main class="wrap" data-feedback-material="sql-transaction">
+    <p class="topic">ITパスポート・基本情報・SQL</p>
+    <h1>トランザクションとは？</h1>
+    <p class="lead">ネットショップでコーヒーミルが1個売れました。注文は登録できたのに、在庫が減らなかったらどうなるでしょう？</p>
+
+    <section class="panel transaction-key" aria-labelledby="transaction-key-title">
+      <h2 id="transaction-key-title"><span aria-hidden="true">💡 </span>注文と在庫をセットで更新する</h2>
+      <p>複数の処理をひとまとまりにして、<strong>すべて確定するか、まとめて取り消す</strong>仕組みがトランザクションです。この性質を<strong>原子性</strong>と呼びます。</p>
+    </section>
+
+    <section class="panel" aria-labelledby="transaction-flow-title">
+      <h2 id="transaction-flow-title">🛒 注文できたとき・途中で失敗したとき</h2>
+      <figure class="transaction-flow">
+        <div class="transaction-card">
+          <h3>はじめの状態</h3>
+          <p>注文 #101 なし ／ コーヒーミルの在庫 3個</p>
+        </div>
+        <p class="transaction-arrow" aria-hidden="true">↓</p>
+        <div class="transaction-card">
+          <h3>BEGINで開始</h3>
+          <ol class="transaction-steps">
+            <li>注文表に注文 #101 を登録する</li>
+            <li>在庫表のコーヒーミルを1個減らす</li>
+          </ol>
+        </div>
+        <div class="duo transaction-outcomes">
+          <p class="transaction-arrow" aria-hidden="true">↓</p>
+          <p class="transaction-arrow" aria-hidden="true">↓</p>
+          <div class="transaction-card success">
+            <h3><span aria-hidden="true">✅ </span>両方できた</h3>
+            <p class="transaction-state"><code>COMMIT</code> で確定</p>
+            <dl><dt>注文 #101</dt><dd>あり</dd><dt>在庫</dt><dd>2個</dd></dl>
+          </div>
+          <div class="transaction-card rollback">
+            <h3><span aria-hidden="true">↩ </span>在庫更新に失敗</h3>
+            <p class="transaction-state"><code>ROLLBACK</code> で取り消す</p>
+            <dl><dt>注文 #101</dt><dd>なしに戻る</dd><dt>在庫</dt><dd>3個のまま</dd></dl>
+          </div>
+        </div>
+        <figcaption class="callout">失敗した場合は、先に実行した注文登録も取り消します。これで「注文はあるのに在庫が減っていない」という状態を防げます。</figcaption>
+      </figure>
+      <details class="transaction-sql">
+        <summary>SQLの書き方を見る</summary>
+        <p>注文表と在庫表がある場合の例です。</p>
+        <pre><code>BEGIN;
+INSERT INTO orders (id, product_id)
+VALUES (101, 7);
+UPDATE inventory SET stock = stock - 1
+WHERE product_id = 7;
+COMMIT;</code></pre>
+        <p>更新できなかった場合は、確定せずに <code>ROLLBACK;</code> を実行します。アプリでは、在庫を更新できたかを確認してから確定します。 <a href="https://www.postgresql.org/docs/current/tutorial-transactions.html">PostgreSQL公式の解説</a></p>
+      </details>
+    </section>
+
+    <section class="panel" aria-labelledby="transaction-quiz-title">
+      <h2 id="transaction-quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="rollback" data-correct="正解。ROLLBACKすると、このトランザクションで先に登録した注文も取り消されます。在庫は3個のままです。" data-retry="注文登録と在庫更新をセットにしたので、失敗したときは両方が元の状態に戻る操作を選びます。">
+        <fieldset>
+          <legend>確定する前に在庫の更新が失敗しました。先に行った注文登録も取り消すには？</legend>
+          <label><input type="radio" name="answer" value="commit" required>COMMITする</label>
+          <label><input type="radio" name="answer" value="rollback" required>ROLLBACKする</label>
+          <label><input type="radio" name="answer" value="select" required>SELECTする</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+    </section>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li><a href="/materials/it-passport/primary-foreign-key/" data-analytics-event="material_click" data-material-id="it-passport-keys" data-click-location="related_lessons"><strong>主キーと外部キーの違い</strong><span>注文表の商品IDから商品名をたどる。</span></a></li>
+        <li><a href="/materials/fe/left-join/" data-analytics-event="material_click" data-material-id="fe-left-join" data-click-location="related_lessons"><strong>INNER JOINとLEFT JOINの違い</strong><span>顧客と注文をつないだときに残る行を比べる。</span></a></li>
+        <li><a href="/materials/sql/where-having/" data-analytics-event="material_click" data-material-id="sql-where-having" data-click-location="related_lessons"><strong>WHEREとHAVINGの違い</strong><span>注文を絞る順番で、売上の集計結果がどう変わるか。</span></a></li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+
+    <section class="panel" aria-labelledby="transaction-next-title">
+      <h2 id="transaction-next-title">登録された注文をSQLで読み取ろう</h2>
+      <p>無料体験の第8問では、注文表と商品表をつないで、商品名と売上を表示します。</p>
+      <p><a class="transaction-next" href="/materials/sql/training-demo/?mission=8" data-analytics-event="material_click" data-material-id="sql-demo" data-click-location="sql_transaction">SQLを無料で3問試す →</a></p>
+    </section>
+  </main>
+</body>
+</html>
