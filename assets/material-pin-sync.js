@@ -198,11 +198,26 @@
   }));
 
   logout?.addEventListener('click', () => run(async () => {
+    let premiumConfirmed = true;
+    if (premiumOrigin && sessionKey && location.origin === 'https://free.itzukan.com') {
+      try {
+        const response = await fetch(new URL('/auth/free/logout', premiumOrigin), {
+          method: 'POST', credentials: 'include', cache: 'no-store', signal: AbortSignal.timeout(5000),
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ freeSessionKey: sessionKey }),
+        });
+        premiumConfirmed = response.ok;
+      } catch {
+        premiumConfirmed = false;
+      }
+    }
     try {
       await request('logout', 'POST');
       sessionKey = accountInitial = accountEmail = saved = null;
       window.dispatchEvent(new Event('free-account-change'));
-      report('ログアウトしました。このブラウザーのピン留めを表示します。');
+      report(premiumConfirmed
+        ? 'ログアウトしました。このブラウザーのピン留めを表示します。'
+        : '無料版からログアウトしました。有料版の状態は確認できなかったため、有料版でもログアウトしてください。');
     } catch {
       await readAccount();
     }
