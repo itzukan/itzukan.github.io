@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>個人情報保護法とは？ 予約フォームで学ぶ基本｜ITパスポート | IT図鑑</title>
+  <meta name="description" content="美容室の予約を例に、個人情報と個人データ、利用目的、安全管理措置、第三者提供の基本を図解します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/it-passport/personal-data-protection/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css?v=2">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="it-passport-personal-data-protection">
+    <p class="topic">ITパスポート入門・ストラテジ系・法務</p>
+    <h1>個人情報保護法とは？ 予約フォームで学ぶ基本</h1>
+    <p class="lead">美容室の予約フォームに名前とメールアドレスを入力します。お店は予約のために受け取った情報を、何に使え、誰に渡せるのでしょうか。</p>
+    <section class="panel" aria-labelledby="types-title">
+      <h2 id="types-title">📋 個人情報と個人データを見分ける</h2>
+      <p class="callout"><strong>💡 名前を消しても、手元の予約台帳などとすぐ照合して本人が分かるなら、個人情報に当たります。</strong></p>
+      <ul class="cards">
+        <li><strong>🧍 個人情報</strong>生きている特定の人が分かる情報。名前と連絡先が書かれた申込票など。</li>
+        <li><strong>🗂️ 個人データ</strong>個人情報のうち、検索できる予約台帳などの個人情報データベースを構成するもの。</li>
+      </ul>
+      <p class="note">法令で定める個人識別符号を含む情報も、個人情報に当たります。</p>
+    </section>
+    <section class="panel" aria-labelledby="handling-title">
+      <h2 id="handling-title">🔒 予約フォームで集めてからの流れ</h2>
+      <p class="callout"><strong>💡 予約で集めるなら、何に使うかを先に示し、その目的に必要な範囲で使います。</strong></p>
+      <ol class="visual-steps lesson-flow">
+        <li><span aria-hidden="true">📝</span><div><strong>① 利用目的を示す</strong><small>フォームに「予約確認・変更のご連絡に使用します」と書く。</small></div></li>
+        <li><span aria-hidden="true">📩</span><div><strong>② 目的の範囲で使う</strong><small>予約の確認を送る。予約と無関係な宣伝などに使う前には、原則として本人の同意を得る。</small></div></li>
+        <li><span aria-hidden="true">🔐</span><div><strong>③ 安全に管理する</strong><small>予約情報は担当者だけが見られるようにする。これが安全管理措置の一例。</small></div></li>
+      </ol>
+    </section>
+    <section class="panel" aria-labelledby="sharing-title">
+      <h2 id="sharing-title">📤 予約者リストを、別の会社に渡す場合</h2>
+      <ul class="cards">
+        <li><strong>✅ 美容室 → 予約した本人</strong>予約確認を送る。フォームに示した利用目的の範囲内。</li>
+        <li><strong>⚠️ 美容室 → 別会社</strong>別会社が広告に使うために予約者リストを渡す。個人データの第三者提供に当たり、原則として事前に本人の同意が必要。</li>
+      </ul>
+      <p class="note">法令に基づく場合など、本人の同意が不要になる例外もあります。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="2" data-correct="正解。他の情報と容易に照合して特定の人が分かる場合も、個人情報に当たります。" data-retry="表に直接名前があるかだけで判断せず、店が別の台帳で何を特定できるか考えましょう。">
+        <fieldset>
+          <legend>予約表を番号だけにしました。お店は別の台帳で番号から本人をすぐ調べられます。この予約表について正しいのはどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>名前がないので個人情報に当たらない</label>
+          <label><input type="radio" name="answer" value="2" required>容易に照合して本人が分かるので個人情報に当たる</label>
+          <label><input type="radio" name="answer" value="3" required>番号があるだけで要配慮個人情報になる</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。個人情報データベースなどを構成する個人情報を、個人データと呼びます。" data-retry="予約台帳は、お客さんごとの情報を探せるように整理されています。">
+        <fieldset>
+          <legend>お客さんの名前や連絡先を、検索できる予約台帳で管理します。台帳を構成するこれらの情報を、個人情報保護法では何と呼びますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>個人データ</label>
+          <label><input type="radio" name="answer" value="2" required>個人識別符号</label>
+          <label><input type="radio" name="answer" value="3" required>匿名加工情報</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。ウェブフォームで本人から直接取得する場合は、原則として事前に利用目的を明示します。" data-retry="本人は、情報を送る前に何に使われるか確認できるでしょうか。">
+        <fieldset>
+          <legend>予約フォームで本人から名前とメールアドレスを取得する際、利用目的をどう示しますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>予約完了から1か月後にだけ知らせる</label>
+          <label><input type="radio" name="answer" value="2" required>店内で担当者だけが確認できるようにする</label>
+          <label><input type="radio" name="answer" value="3" required>入力時に「予約確認・変更連絡に使用」と本人に示す</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。個人データの第三者提供には、原則としてあらかじめ本人の同意が必要です。この例では、別会社が自社の広告に利用します。" data-retry="別会社に渡す前に、連絡先の持ち主に確認する必要があるか考えましょう。">
+        <fieldset>
+          <legend>別会社の広告に使うため、予約台帳の連絡先をその会社に渡すことになりました。法令上の例外に当たらないとき、原則として何が必要ですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>渡す前に本人の同意を得る</label>
+          <label><input type="radio" name="answer" value="2" required>渡した後に店内でだけ記録する</label>
+          <label><input type="radio" name="answer" value="3" required>店長が同意すれば本人の同意は省ける</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="next-lesson"><a href="/materials/it-passport/practice/#setup-title" data-analytics-event="material_click" data-material-id="it-passport-dojo" data-click-location="lesson_end" data-learning-route="it-passport">ITパスポート道場で問題を解く →</a></p>
+    <p class="next-lesson"><a href="/materials/categories/#it-passport">ITパスポートの教材一覧へ</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/it-passport/intellectual-property/" data-analytics-event="material_click" data-material-id="it-passport-intellectual-property" data-click-location="related_lessons">
+            <strong>知的財産権とは？ 特許・著作権など5つの違い</strong>
+            <span>コーヒーミルを例に、特許権・実用新案権・意匠権・商標権・著作権がそれぞれ何を守るか図解します。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/security-cia/" data-analytics-event="material_click" data-material-id="it-passport-security-cia" data-click-location="related_lessons">
+            <strong>情報セキュリティの3要素</strong>
+            <span>ネットショップの注文台帳を守ります。漏えい、書き換え、使えない状態を、それぞれどう防ぐでしょうか。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe-b-security/redact-document/" data-analytics-event="material_click" data-material-id="fe-b-security-redact-document" data-click-location="related_lessons">
+            <strong>社外に出すPDFから隠した情報を除く</strong>
+            <span>見た目の黒塗りと、PDFから元の文字を削除する操作の違いを学びます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/">無料教材一覧</a> · <a href="https://www.ipa.go.jp/shiken/syllabus/omgdg50000005kn1-att/syllabus_ip_ver6_5.pdf#page=14">ITパスポート試験の公式出題範囲（PDF）</a> · <a href="https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/">個人情報保護委員会のガイドライン（通則編）</a></footer>
+</body>
+</html>

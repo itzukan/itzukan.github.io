@@ -156,9 +156,15 @@ GROUPS = {
         telework/vpn-youtube telework/room-wifi telework/meeting-audio
         topics/public-wifi-and-https fe-b-security/guest-wifi topics/zero-trust
     ''',
+    '企業の法務': '''
+        it-passport/rfi-rfp it-passport/swot it-passport/security-cia fe-b-security/redact-document
+        it-passport/intellectual-property it-passport/personal-data-protection
+    ''',
 }
 
 OVERRIDES = {
+    'it-passport/intellectual-property': ['it-passport/personal-data-protection', 'it-passport/swot', 'it-passport/rfi-rfp'],
+    'it-passport/personal-data-protection': ['it-passport/intellectual-property', 'it-passport/security-cia', 'fe-b-security/redact-document'],
     'it-passport/rfi-rfp': ['topics/acceptance-criteria', 'topics/as-is-to-be-gap', 'it-passport/waterfall-agile'],
     'it-passport/waterfall-agile': ['topics/mvp', 'topics/ut-it-st-uat', 'it-passport/project-schedule'],
     'it-passport/raid-0-1': ['it-passport/cpu-memory-storage', 'fe-b-security/backup-restore', 'topics/single-point-of-failure'],
