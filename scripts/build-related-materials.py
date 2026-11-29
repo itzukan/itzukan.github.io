@@ -98,6 +98,7 @@ GROUPS = {
     '運用と可用性': '''
         it-passport/sla fe/availability-mtbf-mttr topics/single-point-of-failure
         it-passport/incident-problem topics/prevent-detect-recover
+        it-passport/bcp it-passport/change-release-management it-passport/system-audit
     ''',
     '経営・計画': '''
         it-passport/swot it-passport/kgi-kpi it-passport/break-even
@@ -154,6 +155,9 @@ GROUPS = {
 }
 
 OVERRIDES = {
+    'it-passport/bcp': ['it-passport/incident-problem', 'it-passport/sla', 'fe-b-security/backup-restore'],
+    'it-passport/change-release-management': ['it-passport/incident-problem', 'it-passport/project-schedule', 'it-passport/sla'],
+    'it-passport/system-audit': ['fe-b-security/offboarding-access', 'it-passport/change-release-management', 'it-passport/incident-problem'],
     'it-passport/ppm': ['it-passport/swot', 'it-passport/kgi-kpi', 'it-passport/break-even'],
     'it-passport/swot': ['it-passport/ppm', 'it-passport/kgi-kpi', 'it-passport/break-even'],
     'topics/jwt-and-session': [MANUAL, 'fe-b-security/session-revoke', 'topics/oauth-and-oidc'],

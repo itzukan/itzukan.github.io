@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>システム監査とは？｜ITパスポート | IT図鑑</title>
+  <meta name="description" content="退職者のアカウントを例に、システム監査の計画・証拠の確認・報告とフォローアップを図解します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/it-passport/system-audit/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css?v=2">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="it-passport-system-audit">
+    <p class="topic">ITパスポート入門・マネジメント系</p>
+    <h1>システム監査とは？</h1>
+    <p class="lead">退職した人のアカウントは、退職日に使えなくする決まりです。本当にその決まりが守られているか、誰が何を見て確かめるのでしょうか。</p>
+    <section class="panel" aria-labelledby="flow-title">
+      <h2 id="flow-title">アカウント停止を監査する流れ</h2>
+      <p class="callout"><strong>💡 システム監査では、運用から独立した立場で証拠を確認し、リスクへの対応が適切か評価します。</strong></p>
+      <ol class="visual-steps lesson-flow">
+        <li><span aria-hidden="true">🗂️</span><div><strong>① 計画する</strong><small>退職者のアカウントが停止されているかを確認すると決める。調べる期間や対象を選ぶ。</small></div></li>
+        <li><span aria-hidden="true">🔎</span><div><strong>② 証拠を確認して評価する</strong><small>退職日とアカウントの停止記録を照合。退職日を過ぎてから停止した例を見つける。</small></div></li>
+        <li><span aria-hidden="true">📝</span><div><strong>③ 報告し、改善状況を確かめる</strong><small>停止が遅れた事実と改善案を報告。後日、運用担当の改善状況を確認する。</small></div></li>
+      </ol>
+      <p>監査人が証拠を確認して改善を提案し、運用担当が手順を見直します。後日、監査人が改善状況を確かめるのがフォローアップです。</p>
+      <p class="note">監査人は社内にいる場合もあります。監査対象の運用や判断に関与せず、客観的に評価できる立場が重要です。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="1" data-correct="正解。実際に退職日までに止めたかは、退職日と停止日時の記録を照合すると分かります。" data-retry="ルールがあるかではなく、実際に何日に停止したかを確かめます。">
+        <fieldset>
+          <legend>退職日にアカウントを停止したかを確認するため、直接照合する資料の組み合わせはどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>退職日の一覧とアカウント停止の記録</label>
+          <label><input type="radio" name="answer" value="2" required>申請フォームの画面と社員向けの研修資料</label>
+          <label><input type="radio" name="answer" value="3" required>アカウント停止の手順書と翌月の勤務予定</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。監査対象の設計や運用に関与していない立場の人なら、客観的に評価しやすくなります。" data-retry="監査対象となる業務や判断に関与していない人を選びましょう。">
+        <fieldset>
+          <legend>アカウント停止のシステム監査を担当する人として、独立性を保ちやすいのは誰ですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>停止作業を担当した本人</label>
+          <label><input type="radio" name="answer" value="2" required>停止手順を設計し、例外を承認している責任者</label>
+          <label><input type="radio" name="answer" value="3" required>停止業務に関与していない監査担当者</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="2" data-correct="正解。報告後に改善が実施されたか確かめるのがフォローアップです。" data-retry="報告前・報告後のどちらの確認かに注目しましょう。">
+        <fieldset>
+          <legend>停止遅れを報告したあと、運用担当は手順を改善しました。監査人が後日その状況を確認する活動はどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>監査計画の策定</label>
+          <label><input type="radio" name="answer" value="2" required>フォローアップ</label>
+          <label><input type="radio" name="answer" value="3" required>定期バックアップ</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="next-lesson"><a href="/materials/it-passport/practice/#setup-title" data-analytics-event="material_click" data-material-id="it-passport-dojo" data-click-location="lesson_end" data-learning-route="it-passport">ITパスポート道場で問題を解く →</a></p>
+    <p class="next-lesson"><a href="/materials/categories/#it-passport">ITパスポートの教材一覧へ</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/fe-b-security/offboarding-access/" data-analytics-event="material_click" data-material-id="fe-b-security-offboarding-access" data-click-location="related_lessons">
+            <strong>契約終了時にアクセス権を見直す</strong>
+            <span>退場する担当者のアクセスを止めつつ、他の担当者の業務を続けられるようにします。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/change-release-management/" data-analytics-event="material_click" data-material-id="it-passport-change-release-management" data-click-location="related_lessons">
+            <strong>変更管理とリリース管理の違い</strong>
+            <span>ネットショップの更新を例に、変更管理の承認とリリース・展開管理の公開準備を時系列で見分けます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/incident-problem/" data-analytics-event="material_click" data-material-id="it-passport-incident-problem" data-click-location="related_lessons">
+            <strong>インシデント管理と問題管理の違い</strong>
+            <span>ネットショップで決済が止まりました。早く使えるようにする対応と、同じ障害を防ぐ対応を見比べます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/">無料教材一覧</a> · <a href="https://www.ipa.go.jp/shiken/syllabus/gaiyou.html">IPAの試験要綱・シラバス</a></footer>
+</body>
+</html>
