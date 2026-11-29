@@ -160,9 +160,16 @@ GROUPS = {
         it-passport/rfi-rfp it-passport/swot it-passport/security-cia fe-b-security/redact-document
         it-passport/intellectual-property it-passport/personal-data-protection
     ''',
+    '離散数学': '''
+        fe/bit-operations topics/mb-and-mib
+        it-passport/sets-venn it-passport/logic-operations it-passport/base-conversion
+    ''',
 }
 
 OVERRIDES = {
+    'it-passport/sets-venn': ['it-passport/logic-operations', 'fe/bit-operations', 'it-passport/base-conversion'],
+    'it-passport/logic-operations': ['it-passport/sets-venn', 'fe/bit-operations', 'it-passport/base-conversion'],
+    'it-passport/base-conversion': ['it-passport/logic-operations', 'fe/bit-operations', 'topics/mb-and-mib'],
     'it-passport/intellectual-property': ['it-passport/personal-data-protection', 'it-passport/swot', 'it-passport/rfi-rfp'],
     'it-passport/personal-data-protection': ['it-passport/intellectual-property', 'it-passport/security-cia', 'fe-b-security/redact-document'],
     'it-passport/rfi-rfp': ['topics/acceptance-criteria', 'topics/as-is-to-be-gap', 'it-passport/waterfall-agile'],

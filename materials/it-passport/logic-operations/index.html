@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>論理演算とは？ AND・OR・NOT・XORを条件検索で読む｜ITパスポート | IT図鑑</title>
+  <meta name="description" content="図書館の本を絞り込む例で、AND・OR・NOT・XORがどの組み合わせを残すか、真理値表で図解します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/it-passport/logic-operations/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css?v=2">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <style>
+    .truth { text-align: center; table-layout: fixed; }
+    .truth th, .truth td { padding-inline: 2px; font-size: clamp(.75rem, 3vw, .95rem); }
+    .truth td.pass { background: #215047; font-weight: 750; color: #b7f4dc; }
+  </style>
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="it-passport-logic-operations">
+    <p class="topic">ITパスポート入門・テクノロジ系・基礎理論</p>
+    <h1>論理演算とは？ AND・OR・NOT・XORを条件検索で読む</h1>
+    <p class="lead">図書館の本を「マンガ」「今借りられる」という条件で探します。「両方」「少なくとも片方」「片方だけ」で、検索結果がどう変わるか見比べましょう。</p>
+    <section class="panel" aria-labelledby="truth-title">
+      <h2 id="truth-title">📋 真理値表で、残る本を見比べる</h2>
+      <p class="callout"><strong>💡 ANDは両方。ORは少なくとも片方。XORは片方だけ。NOTは指定した条件を反転します。</strong></p>
+      <table class="swot truth">
+        <caption>条件Aは「マンガ」、条件Bは「今借りられる」</caption>
+        <thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">AND</th><th scope="col">OR</th><th scope="col">XOR</th><th scope="col">NOT A</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>1</td><td class="pass">1</td><td class="pass">1</td><td>0</td><td>0</td></tr>
+          <tr><td>1</td><td>0</td><td>0</td><td class="pass">1</td><td class="pass">1</td><td>0</td></tr>
+          <tr><td>0</td><td>1</td><td>0</td><td class="pass">1</td><td class="pass">1</td><td class="pass">1</td></tr>
+          <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="pass">1</td></tr>
+        </tbody>
+      </table>
+      <p class="note">1は当てはまる（真）、0は当てはまらない（偽）。真理値表では、左のA・Bを見て行を選び、演算の列で結果を読みます。</p>
+      <ul class="cards">
+        <li><strong>AND（論理積）</strong>マンガで、今借りられる本。</li>
+        <li><strong>OR（論理和）</strong>マンガか、今借りられる本。両方に当てはまる本も含む。</li>
+        <li><strong>XOR（排他的論理和）</strong>2条件の片方だけを満たす本。</li>
+        <li><strong>NOT（否定）</strong>NOT Aならマンガ以外。Bの値で結果は変わらない。</li>
+      </ul>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="1" data-correct="正解。AND（論理積）は両方が真のときだけ1になります。AもBも1の本が残ります。" data-retry="条件を2つとも満たす演算を選びましょう。">
+        <fieldset>
+          <legend>マンガで、なおかつ今借りられる本だけを見つける条件はどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>A AND B</label>
+          <label><input type="radio" name="answer" value="2" required>A OR B</label>
+          <label><input type="radio" name="answer" value="3" required>A XOR B</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。どちらも当てはまる行ではOR（論理和）は1です。XOR（排他的論理和）は片方だけが当てはまるときに1なので、この行は0です。" data-retry="真理値表のA＝1、B＝1の行を見比べましょう。">
+        <fieldset>
+          <legend>マンガで、今借りられる本について、A OR BとA XOR Bの結果はどうなりますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>ORは0、XORは1</label>
+          <label><input type="radio" name="answer" value="2" required>ORもXORも1</label>
+          <label><input type="radio" name="answer" value="3" required>ORは1、XORは0</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="2" data-correct="正解。NOT（否定）は指定した条件を反転します。NOT Aは「マンガではない」なので、借りられるかどうかは関係ありません。" data-retry="何を反転するか、NOTの直後の文字を見ましょう。">
+        <fieldset>
+          <legend>Aが「マンガ」のとき、NOT Aで残る本はどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>今借りられるマンガ</label>
+          <label><input type="radio" name="answer" value="2" required>マンガ以外の本</label>
+          <label><input type="radio" name="answer" value="3" required>今借りられない本すべて</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。NOT（否定）はAの0を1にします。XOR（排他的論理和）はBだけが1なので結果は1です。" data-retry="NOT AはAだけを反転します。XORはAとBのうち何個が1かを見ます。">
+        <fieldset>
+          <legend>小説で今借りられる本では、A＝0、B＝1です。NOT AとA XOR Bはそれぞれいくつですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>NOT Aは1、XORは1</label>
+          <label><input type="radio" name="answer" value="2" required>NOT Aは0、XORは1</label>
+          <label><input type="radio" name="answer" value="3" required>NOT Aは1、XORは0</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="next-lesson"><a href="/materials/it-passport/practice/#setup-title" data-analytics-event="material_click" data-material-id="it-passport-dojo" data-click-location="lesson_end" data-learning-route="it-passport">ITパスポート道場で問題を解く →</a></p>
+    <p class="next-lesson"><a href="/materials/categories/#it-passport">ITパスポートの教材一覧へ</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/it-passport/sets-venn/" data-analytics-event="material_click" data-material-id="it-passport-sets-venn" data-click-location="related_lessons">
+            <strong>集合とは？ ベン図で積集合・和集合・補集合を読む</strong>
+            <span>図書館で本を借りた人を例に、ベン図の重なり・両方の円・円の外から、積集合・和集合・補集合を見分けます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/bit-operations/" data-analytics-event="material_click" data-material-id="fe-bit-operations" data-click-location="related_lessons">
+            <strong>AND・OR・XORの違い</strong>
+            <span>ビット列を演算するときは、左から同じ位置の0・1を1組ずつ見比べます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/base-conversion/" data-analytics-event="material_click" data-material-id="it-passport-base-conversion" data-click-location="related_lessons">
+            <strong>基数変換とは？ 2進数・10進数・16進数の変え方</strong>
+            <span>桁の重みと4桁ずつのグループを図にして、2進数・10進数・16進数の整数を相互に変換する方法を学びます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/">無料教材一覧</a> · <a href="https://www.ipa.go.jp/shiken/syllabus/omgdg50000005kn1-att/syllabus_ip_ver6_5.pdf#page=39">ITパスポート試験の公式出題範囲（PDF）</a></footer>
+</body>
+</html>

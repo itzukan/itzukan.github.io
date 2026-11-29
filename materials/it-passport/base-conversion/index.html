@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>基数変換とは？ 2進数・10進数・16進数の変え方｜ITパスポート | IT図鑑</title>
+  <meta name="description" content="桁の重みと4桁ずつのグループを図にして、2進数・10進数・16進数の整数を相互に変換する方法を学びます。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/it-passport/base-conversion/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css?v=2">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <style>
+    .place-values { text-align: center; table-layout: fixed; }
+    .place-values th, .place-values td { padding-inline: 3px; font-size: clamp(.78rem, 3vw, 1rem); }
+    .place-values th[scope=row] { width: 4rem; }
+    .place-values td.active { background: #215047; color: #b7f4dc; font-weight: 750; }
+    .base-groups { display: grid; max-width: 28rem; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-inline: auto; text-align: center; }
+    .base-groups div { padding: 8px; border-radius: 8px; background: #1d3049; }
+    .base-groups b, .base-groups code { display: block; }
+  </style>
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="it-passport-base-conversion">
+    <p class="topic">ITパスポート入門・テクノロジ系・基礎理論</p>
+    <h1>基数変換とは？ 2進数・10進数・16進数の変え方</h1>
+    <p class="lead">同じ13でも、普段は「13」、2進数では「1101」、16進数では「D」と書けます。見た目が違っても同じ数になる理由を、桁を並べて確かめます。</p>
+    <section class="panel" aria-labelledby="places-title">
+      <h2 id="places-title">🔢 2進数は、1が入った桁の重みを足す</h2>
+      <p class="callout"><strong>💡 2進数の桁の重みは、右から1、2、4、8と倍になります。0の桁は足さず、1の桁だけ足します。</strong></p>
+      <table class="swot place-values">
+        <caption>2進数の 1101 を10進数にする</caption>
+        <thead><tr><td>重み</td><th scope="col">8</th><th scope="col">4</th><th scope="col">2</th><th scope="col">1</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">数字</th><td class="active">1</td><td class="active">1</td><td>0</td><td class="active">1</td></tr>
+          <tr><th scope="row">足す数</th><td class="active">8</td><td class="active">4</td><td>0</td><td class="active">1</td></tr>
+        </tbody>
+      </table>
+      <p>8 ＋ 4 ＋ 1 ＝ <strong>13</strong>。逆に10進数の13を2進数にするときは、大きい重みから使えるものを選びます。8を引くと5、4を引くと1。2は使わず、最後に1を使うので <strong>1101</strong> です。</p>
+      <p class="note">基数は、桁が1つ左に移るたびに重みが何倍になるかを表します。10進数は右から1・10・100、16進数は1・16・256です。</p>
+    </section>
+    <section class="panel" aria-labelledby="hex-title">
+      <h2 id="hex-title">🧩 2進数4桁で、16進数1桁</h2>
+      <p class="callout"><strong>💡 2進数を右から4桁ずつ区切ります。左の桁が足りなければ、左に0を足します。</strong></p>
+      <figure class="diagram">
+        <div class="base-groups">
+          <div><code>0010</code><span aria-hidden="true">↓</span><b>2</b></div>
+          <div><code>1101</code><span aria-hidden="true">↓</span><b>D</b></div>
+        </div>
+        <figcaption>2進数 <code>101101</code> → <code>0010 1101</code> → 16進数 <strong>2D</strong>。逆に戻すときは、2を<code>0010</code>、Dを<code>1101</code>に戻してつなぎます。</figcaption>
+      </figure>
+      <p class="note">16進数の A・B・C・D・E・F は、10進数で順に10・11・12・13・14・15です。16進数の2Dを10進数にすると、2 × 16 ＋ 13 ＝ 45。逆に10進数から16進数へは、先に2進数にして、右から4桁ずつ区切れます。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="2" data-correct="正解。1010は8の桁と2の桁が1なので、8＋2＝10です。" data-retry="右から1・2・4・8と書き、1の位置の重みだけを足しましょう。">
+        <fieldset>
+          <legend>2進数の 1010 を10進数にするといくつですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>8</label>
+          <label><input type="radio" name="answer" value="2" required>10</label>
+          <label><input type="radio" name="answer" value="3" required>12</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。11は8＋2＋1です。8・4・2・1の順に、使う桁を1、使わない桁を0にすると1011になります。" data-retry="8を引いた残りを、4・2・1の順に考えましょう。">
+        <fieldset>
+          <legend>10進数の 11 を2進数にするとどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>1011</label>
+          <label><input type="radio" name="answer" value="2" required>1101</label>
+          <label><input type="radio" name="answer" value="3" required>1110</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。右から4桁ずつ区切ると0011と1010です。0011は3、1010は10進数の10にあたるAなので、16進数の3Aです。" data-retry="右の4桁を先に区切り、左のグループの先頭に0を補いましょう。">
+        <fieldset>
+          <legend>2進数の 111010 を16進数にするとどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>7A</label>
+          <label><input type="radio" name="answer" value="2" required>E2</label>
+          <label><input type="radio" name="answer" value="3" required>3A</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="2" data-correct="正解。16進数では右の桁の重みが1、左の桁が16です。Fは15なので、1×16＋15＝31です。" data-retry="1は16の桁にあり、右端のFは10進数の15を表します。">
+        <fieldset>
+          <legend>16進数の 1F を10進数にするといくつですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>16</label>
+          <label><input type="radio" name="answer" value="2" required>31</label>
+          <label><input type="radio" name="answer" value="3" required>46</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="next-lesson"><a href="/materials/it-passport/practice/#setup-title" data-analytics-event="material_click" data-material-id="it-passport-dojo" data-click-location="lesson_end" data-learning-route="it-passport">ITパスポート道場で問題を解く →</a></p>
+    <p class="next-lesson"><a href="/materials/categories/#it-passport">ITパスポートの教材一覧へ</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/it-passport/logic-operations/" data-analytics-event="material_click" data-material-id="it-passport-logic-operations" data-click-location="related_lessons">
+            <strong>論理演算とは？ AND・OR・NOT・XORを条件検索で読む</strong>
+            <span>図書館の本を絞り込む例で、AND・OR・NOT・XORがどの組み合わせを残すか、真理値表で図解します。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/bit-operations/" data-analytics-event="material_click" data-material-id="fe-bit-operations" data-click-location="related_lessons">
+            <strong>AND・OR・XORの違い</strong>
+            <span>ビット列を演算するときは、左から同じ位置の0・1を1組ずつ見比べます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/topics/mb-and-mib/" data-analytics-event="material_click" data-material-id="topic-mb-and-mib" data-click-location="related_lessons">
+            <strong>MBとMiBの違い</strong>
+            <span>同じファイルでも、単位の基準が違うと表示上の数値がずれます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/">無料教材一覧</a> · <a href="https://www.ipa.go.jp/shiken/syllabus/omgdg50000005kn1-att/syllabus_ip_ver6_5.pdf#page=39">ITパスポート試験の公式出題範囲（PDF）</a></footer>
+</body>
+</html>

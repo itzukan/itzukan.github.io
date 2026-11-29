@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>集合とは？ ベン図で積集合・和集合・補集合を読む｜ITパスポート | IT図鑑</title>
+  <meta name="description" content="図書館で本を借りた人を例に、ベン図の重なり・両方の円・円の外から、積集合・和集合・補集合を見分けます。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/it-passport/sets-venn/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css?v=2">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <style>
+    .venn { position: relative; isolation: isolate; max-width: 34rem; aspect-ratio: 2 / 1; margin-inline: auto; border: 1px solid #587390; border-radius: 10px; background: #0e192c; }
+    .venn::before, .venn::after { content: ""; position: absolute; z-index: -1; top: 5%; width: 44%; aspect-ratio: 1; border: 2px solid; border-radius: 50%; }
+    .venn::before { left: 12%; border-color: #8beaf6; background: #3aafc34d; }
+    .venn::after { right: 12%; border-color: #e1bafb; background: #ae78da4d; }
+    .venn span { position: absolute; transform: translateX(-50%); text-align: center; font-size: clamp(.75rem, 3.5vw, 1rem); line-height: 1.35; }
+    .venn .label { top: 18%; font-weight: 750; }
+    .venn .left { left: 30%; }
+    .venn .right { left: 70%; }
+    .venn .member { top: 49%; }
+    .venn .both { left: 50%; }
+    .venn .outside { bottom: 5%; left: 91%; }
+  </style>
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="it-passport-sets-venn">
+    <p class="topic">ITパスポート入門・テクノロジ系・基礎理論</p>
+    <h1>集合とは？ ベン図で積集合・和集合・補集合を読む</h1>
+    <p class="lead">図書館で、マンガを借りた人と小説を借りた人を調べます。「両方借りた人」と「少なくとも片方を借りた人」は、図のどこにいるでしょうか。</p>
+    <section class="panel" aria-labelledby="venn-title">
+      <h2 id="venn-title">📚 借りた本ごとに円に入れる</h2>
+      <p class="callout"><strong>💡 集合は、決まった条件で集めたもののまとまり。ベン図では、条件に当てはまる人を円の中に置きます。</strong></p>
+      <figure class="diagram">
+        <div class="venn" aria-hidden="true">
+          <span class="label left">A マンガ</span><span class="label right">B 小説</span>
+          <span class="member left">アキ</span><span class="member both">ユイ</span><span class="member right">レン</span>
+          <span class="outside">ミオ</span>
+        </div>
+        <figcaption>長方形の全体集合は、調べた4人です。アキはマンガだけ、ユイは両方、レンは小説だけ、ミオはどちらも借りていません。</figcaption>
+      </figure>
+      <ul class="cards">
+        <li><strong>∩ 積集合（共通部分）</strong>両方の円の重なり。A ∩ B はユイだけ。</li>
+        <li><strong>∪ 和集合</strong>2つの円の内側すべて。A ∪ B はアキ・ユイ・レン。重なりのユイは1人として数える。</li>
+        <li><strong>補集合</strong>長方形の中で、その円の外側。Aの補集合はレンとミオ。</li>
+      </ul>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="1" data-correct="正解。積集合（共通部分）は、両方の条件に当てはまる人です。円が重なる場所のユイだけです。" data-retry="2つの円の重なるところを見ましょう。">
+        <fieldset>
+          <legend>図書館の例で、マンガも小説も借りた人（A ∩ B）は誰ですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>ユイ</label>
+          <label><input type="radio" name="answer" value="2" required>アキとレン</label>
+          <label><input type="radio" name="answer" value="3" required>アキ・ユイ・レン</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="2" data-correct="正解。和集合には片方だけ借りた人と両方借りた人が入ります。アキ・ユイ・レンの3人です。" data-retry="円の外の人を除き、重なる場所にいる人は1回だけ数えます。">
+        <fieldset>
+          <legend>図書館の例で、マンガか小説を少なくとも片方借りた人（A ∪ B）は何人ですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>2人</label>
+          <label><input type="radio" name="answer" value="2" required>3人</label>
+          <label><input type="radio" name="answer" value="3" required>4人</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。Aの補集合は、調べた4人の中でマンガの円の外にいる人です。小説だけのレンと、どちらも借りていないミオが入ります。" data-retry="長方形の中で、マンガの円から外れている人を探します。">
+        <fieldset>
+          <legend>調べた4人のうち、マンガを借りなかった人（Aの補集合）は誰ですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>ミオだけ</label>
+          <label><input type="radio" name="answer" value="2" required>レンだけ</label>
+          <label><input type="radio" name="answer" value="3" required>レンとミオ</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="2" data-correct="正解。和集合の人数は6＋5−2＝9人です。6人と5人を足すと、両方借りた2人を二重に数えるので、1回分を引きます。" data-retry="2つの人数に、両方借りた人がそれぞれ含まれていることに注目しましょう。">
+        <fieldset>
+          <legend>別のクラスでは、マンガを借りた人が6人、小説を借りた人が5人、両方借りた人が2人です。少なくとも片方を借りた人は何人ですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>7人</label>
+          <label><input type="radio" name="answer" value="2" required>9人</label>
+          <label><input type="radio" name="answer" value="3" required>11人</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="next-lesson"><a href="/materials/it-passport/practice/#setup-title" data-analytics-event="material_click" data-material-id="it-passport-dojo" data-click-location="lesson_end" data-learning-route="it-passport">ITパスポート道場で問題を解く →</a></p>
+    <p class="next-lesson"><a href="/materials/categories/#it-passport">ITパスポートの教材一覧へ</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/it-passport/logic-operations/" data-analytics-event="material_click" data-material-id="it-passport-logic-operations" data-click-location="related_lessons">
+            <strong>論理演算とは？ AND・OR・NOT・XORを条件検索で読む</strong>
+            <span>図書館の本を絞り込む例で、AND・OR・NOT・XORがどの組み合わせを残すか、真理値表で図解します。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/bit-operations/" data-analytics-event="material_click" data-material-id="fe-bit-operations" data-click-location="related_lessons">
+            <strong>AND・OR・XORの違い</strong>
+            <span>ビット列を演算するときは、左から同じ位置の0・1を1組ずつ見比べます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/base-conversion/" data-analytics-event="material_click" data-material-id="it-passport-base-conversion" data-click-location="related_lessons">
+            <strong>基数変換とは？ 2進数・10進数・16進数の変え方</strong>
+            <span>桁の重みと4桁ずつのグループを図にして、2進数・10進数・16進数の整数を相互に変換する方法を学びます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/">無料教材一覧</a> · <a href="https://www.ipa.go.jp/shiken/syllabus/omgdg50000005kn1-att/syllabus_ip_ver6_5.pdf#page=39">ITパスポート試験の公式出題範囲（PDF）</a></footer>
+</body>
+</html>
