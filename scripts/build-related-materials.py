@@ -172,7 +172,12 @@ GROUPS = {
         it-passport/sets-venn it-passport/logic-operations it-passport/kgi-kpi it-passport/break-even
         it-passport/probability it-passport/basic-statistics
     ''',
+    '利益・損益の計算': 'it-passport/profit-statement it-passport/break-even it-passport/kgi-kpi it-passport/ppm',
+    '発注・在庫の基礎': 'it-passport/reorder-point it-passport/break-even it-passport/kgi-kpi it-passport/basic-statistics',
+    'データを届けるルール': 'it-passport/tcp-udp network/port-number it-passport/dhcp-dns network/firewall',
+    '探索と処理回数': 'fe/time-complexity fe/binary-search fe/breadth-first-search fe/stack-queue',
 }
+
 
 OVERRIDES = {
     'it-passport/probability': ['it-passport/basic-statistics', 'it-passport/sets-venn', 'it-passport/logic-operations'],

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>時間計算量とは？ O(n)とO(n²)を回数で比べる｜IT図鑑</title>
+  <meta name="description" content="注文ラベルを1枚ずつ見る作業と、全件を照合する作業を比べて、データが増えたときの処理回数を読みます。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe/time-complexity/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+  <link rel="stylesheet" href="/assets/related-materials.css">
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="fe-time-complexity">
+    <p class="topic">基本情報 科目A・テクノロジ系・アルゴリズム</p>
+    <h1>時間計算量とは？ O(n)とO(n²)を回数で比べる</h1>
+    <p class="lead">注文が4件から8件に増えたとき、確認作業も2倍でしょうか。各注文を1回見る場合と、注文と発送記録を全組み合わせで照合する場合を比べます。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">🔁 データ数が2倍になったときの回数を比べる</h2>
+      <p class="callout"><strong>💡 nはデータの件数。1件ずつならn回、n件のそれぞれに対してn件をすべて照合するならn×n回です。</strong></p>
+      <table class="swot">
+        <caption>n件の注文を確認するときの処理回数</caption>
+        <thead><tr><th scope="col">確認する範囲</th><th scope="col">4件</th><th scope="col">8件</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">📋 注文を1回ずつ<br>O(n)</th><td>4回</td><td><strong>8回（2倍）</strong></td></tr>
+          <tr><th scope="row">🔁 各注文と全発送記録<br>O(n²)</th><td>4 × 4 ＝ 16回</td><td><strong>8 × 8 ＝ 64回（4倍）</strong></td></tr>
+        </tbody>
+      </table>
+      <p><strong>時間計算量</strong>は、入力が増えると処理時間がどの程度増えるかを、処理回数などで表す目安です。<strong>オーダー記法（O、ビッグオー）</strong>で、主な増え方を書きます。</p>
+      <p>n件を数える処理のあとにもう一度n件を確認する場合は、回数を足して2n回なのでO(n)です。<strong>順番に2周する場合は足す、各件で全体をもう1周する場合は掛ける</strong>と見分けます。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="2" data-correct="正解。注文1件に対し1回なので、n件ならn回です。nに比例するためO(n)です。" data-retry="注文を1件増やすと確認が何回増えるかを考えます。">
+        <fieldset>
+          <legend>n件の注文ラベルを先頭から末尾まで1回ずつ確認します。確認回数の増え方はどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>O(n²)</label>
+          <label><input type="radio" name="answer" value="2" required>O(n)</label>
+          <label><input type="radio" name="answer" value="3" required>O(1)</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。注文1件につき5回を、5件の注文で行うので5 × 5 ＝ 25回です。" data-retry="1件の注文につき何回照合するかを先に数えます。">
+        <fieldset>
+          <legend>5件の注文それぞれを、5件の発送記録すべてと照合します。照合回数は何回ですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>5回</label>
+          <label><input type="radio" name="answer" value="2" required>10回</label>
+          <label><input type="radio" name="answer" value="3" required>25回</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。2周は順番に実行するためn ＋ n ＝ 2n回です。nに比例するのでO(n)です。" data-retry="1周の中で毎回もう1周するわけか、2周を順番に行うかを見分けます。">
+        <fieldset>
+          <legend>n件の一覧を順に1周して集計し、最初に戻ってもう1周して表示します。主な増え方はどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>O(n)</label>
+          <label><input type="radio" name="answer" value="2" required>O(n²)</label>
+          <label><input type="radio" name="answer" value="3" required>O(1)</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="note"><a href="https://www.ipa.go.jp/shiken/syllabus/gaiyou.html">試験の公式出題範囲（IPA）</a></p>
+    <p class="next-lesson"><a href="/materials/fe/practice/" data-analytics-event="material_click" data-material-id="fe-dojo" data-click-location="lesson_end">基本情報道場 科目Aで問題を解く →</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/fe/binary-search/" data-analytics-event="material_click" data-material-id="fe-binary-search" data-click-location="related_lessons">
+            <strong>二分探索の手順</strong>
+            <span>昇順に並んだ棚番号から「42」を見つけます。中央を調べるたびに、探す範囲を絞れます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/breadth-first-search/" data-analytics-event="material_click" data-material-id="fe-breadth-first-search" data-click-location="related_lessons">
+            <strong>幅優先探索で最少の区間数を求める</strong>
+            <span>駅Aから駅Eまで、移動する区間が最も少ない経路を探します。幅優先探索（BFS）は、出発点から1区間、2区間と近い順に調べる方法です。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/stack-queue/" data-analytics-event="material_click" data-material-id="fe-stack-queue" data-click-location="related_lessons">
+            <strong>スタックとキューの違い</strong>
+            <span>同じ順番でA、B、Cを入れたとき、最初に取り出せるものは入れ物によって変わります。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/">分野別の教材一覧</a></footer>
+</body>
+</html>

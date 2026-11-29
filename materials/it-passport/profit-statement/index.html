@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>粗利と営業利益の違いをカフェの売上で学ぶ｜IT図鑑</title>
+  <meta name="description" content="カフェの売上から、売上原価とお店を運営する費用を順番に引き、粗利と営業利益を図で見比べます。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/it-passport/profit-statement/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+  <link rel="stylesheet" href="/assets/related-materials.css">
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="it-passport-profit-statement">
+    <p class="topic">ITパスポート・基本情報 科目A・会計・財務</p>
+    <h1>粗利と営業利益の違いをカフェの売上で学ぶ</h1>
+    <p class="lead">カフェで今月20万円売れました。仕入れ代を引くといくら残るか、家賃まで引くといくら残るかを計算してみましょう。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">☕ 売上から費用を2段階で引く</h2>
+      <p class="callout"><strong>💡 売上原価を引くと粗利。そこから販売・管理の費用を引くと営業利益。</strong></p>
+      <ol class="cards visual-steps lesson-flow" aria-label="売上から営業利益まで">
+        <li><strong>🧾 売上 20万円</strong>コーヒーなどを売った金額</li>
+        <li><strong>☕ 粗利 12万円</strong>売上 20万円 − 売上原価 8万円</li>
+        <li><strong>🏠 営業利益 2万円</strong>粗利 12万円 − 販売費及び一般管理費 10万円</li>
+      </ol>
+      <p>粗利（あらり）の正式な表記は<strong>売上総利益</strong>です。この例では、売れた商品に使った豆やミルクなどを売上原価とします。</p>
+      <p>家賃や広告費など、お店の販売・管理にかかった費用は<strong>販売費及び一般管理費（販管費）</strong>です。売上から利益までを並べた表を<strong>損益計算書（P/L）</strong>と呼びます。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="2" data-correct="正解。粗利は売上から売上原価を引いた金額です。20 − 8 ＝ 12万円です。" data-retry="粗利を求める段階で、売上から何を引くかを思い出しましょう。">
+        <fieldset>
+          <legend>売上が20万円、売上原価が8万円、販管費が10万円です。売上総利益（粗利）はいくらですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>2万円</label>
+          <label><input type="radio" name="answer" value="2" required>12万円</label>
+          <label><input type="radio" name="answer" value="3" required>20万円</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。粗利から販管費を引きます。12 − 10 ＝ 2万円です。" data-retry="粗利がすでに分かっています。そこから販管費を引きます。">
+        <fieldset>
+          <legend>売上総利益が12万円、販管費が10万円です。営業利益はいくらですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>10万円</label>
+          <label><input type="radio" name="answer" value="2" required>22万円</label>
+          <label><input type="radio" name="answer" value="3" required>2万円</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。広告費は販管費なので粗利はそのままです。営業利益は2 − 3 ＝ −1万円です。" data-retry="広告費を引く段階と、元の営業利益から引く金額を分けて考えます。">
+        <fieldset>
+          <legend>売上と売上原価が同じまま、広告費（販管費）だけが3万円増えました。元の営業利益が2万円なら、変更後はどうなりますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>粗利は変わらず、営業利益は1万円の赤字</label>
+          <label><input type="radio" name="answer" value="2" required>粗利が3万円減り、営業利益は2万円</label>
+          <label><input type="radio" name="answer" value="3" required>粗利も営業利益も変わらない</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="note"><a href="https://www.ipa.go.jp/shiken/syllabus/gaiyou.html">試験の公式出題範囲（IPA）</a></p>
+    <p class="next-lesson"><a href="/materials/it-passport/practice/" data-analytics-event="material_click" data-material-id="it-passport-dojo" data-click-location="lesson_end" data-learning-route="it-passport">ITパスポート道場で問題を解く →</a></p>
+    <p class="next-lesson"><a href="/materials/fe/practice/" data-analytics-event="material_click" data-material-id="fe-dojo" data-click-location="lesson_end">基本情報道場 科目Aで問題を解く →</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/it-passport/break-even/" data-analytics-event="material_click" data-material-id="it-passport-break-even" data-click-location="related_lessons">
+            <strong>損益分岐点とは？</strong>
+            <span>文化祭のジュース屋さんを例に、固定費・変動費と損益分岐点を図解。売れる杯数を動かして、赤字と黒字の境目を確かめます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/kgi-kpi/" data-analytics-event="material_click" data-material-id="it-passport-kgi-kpi" data-click-location="related_lessons">
+            <strong>KGIとKPIの違い</strong>
+            <span>オンライン書店が月の注文数を増やしたい。何を測れば途中で改善でき、最後に成果を確かめられるでしょうか。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/ppm/" data-analytics-event="material_click" data-material-id="it-passport-ppm" data-click-location="related_lessons">
+            <strong>PPM（ピーピーエム）分析とは？</strong>
+            <span>PPM分析の花形・金のなる木・問題児・負け犬を、市場成長率と相対的な市場シェアの4マスで図解。ITパスポート向け確認問題つき。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/">分野別の教材一覧</a></footer>
+</body>
+</html>
