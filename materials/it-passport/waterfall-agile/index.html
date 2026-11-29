@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ウォーターフォールとアジャイルの違い｜ITパスポート | IT図鑑</title>
+  <meta name="description" content="社内備品の予約アプリを例に、工程を順に進めるウォーターフォールと、短い単位で作って改善するアジャイルを図解します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/it-passport/waterfall-agile/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css?v=2">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="it-passport-waterfall-agile">
+    <p class="topic">ITパスポート入門・マネジメント系</p>
+    <h1>ウォーターフォールとアジャイルの違い</h1>
+    <p class="lead">社内の備品を予約できるアプリを作ります。先に必要な機能をまとめて設計する場合と、まず予約できる版を試してもらう場合を比べます。</p>
+    <section class="panel" aria-labelledby="development-title">
+      <h2 id="development-title">同じ予約アプリを、2つの進め方で作る</h2>
+      <p class="callout"><strong>💡 ウォーターフォールは工程を順に進めます。アジャイルは動く機能を短いサイクルで作り、反応を次の計画に反映します。</strong></p>
+      <h3>ウォーターフォールモデル</h3>
+      <ol class="visual-steps lesson-flow">
+        <li><span aria-hidden="true">📋</span><div><strong>① 要件定義・設計</strong><small>予約、変更、取り消しの条件を確認し、画面やデータを設計する。</small></div></li>
+        <li><span aria-hidden="true">🛠️</span><div><strong>② 実装</strong><small>設計に沿って機能を作る。</small></div></li>
+        <li><span aria-hidden="true">✅</span><div><strong>③ テスト・導入</strong><small>機能を組み合わせて動作を確かめ、利用開始に向けて準備する。</small></div></li>
+      </ol>
+      <h3>アジャイル開発</h3>
+      <ol class="visual-steps lesson-flow">
+        <li><span aria-hidden="true">🛠️</span><div><strong>① 予約機能を作って試す</strong><small>備品を選んで予約できる、動く版を用意する。</small></div></li>
+        <li><span aria-hidden="true">💬</span><div><strong>② 利用者の反応を聞く</strong><small>「予約の取り消しより、まず空き時間が一覧で見たい」と分かる。</small></div></li>
+        <li><span aria-hidden="true">🔁</span><div><strong>③ 次の計画に反映する</strong><small>空き時間の一覧を先に作る。追加した版を試してもらい、また計画に反映する。</small></div></li>
+      </ol>
+      <p class="note">スクラムはアジャイル開発で使われる枠組みの一つです。スクラムでは、短い開発の区切りをスプリントと呼びます。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="2" data-correct="正解。工程を順に進める考え方はウォーターフォールモデルです。" data-retry="工程ごとに順を追う流れか、短いサイクルで動くものを試す流れかを見ましょう。">
+        <fieldset>
+          <legend>要件定義、設計、実装、テストと、工程を順に進める開発の進め方はどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>アジャイル開発</label>
+          <label><input type="radio" name="answer" value="2" required>ウォーターフォールモデル</label>
+          <label><input type="radio" name="answer" value="3" required>スプリント</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。動く機能を早く試し、反応を次の計画に反映するのがアジャイル開発の特徴です。" data-retry="作った版を見せて終わりか、反応を次に生かしているかに注目しましょう。">
+        <fieldset>
+          <legend>予約できる版を試してもらい、次に作る機能の順番を利用者の意見で変えました。この進め方はどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>アジャイル開発</label>
+          <label><input type="radio" name="answer" value="2" required>ウォーターフォールモデル</label>
+          <label><input type="radio" name="answer" value="3" required>受入れ・検収だけを行う開発</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。スクラムでは、短い開発の区切りをスプリントと呼びます。" data-retry="動く見本や節目の名前より、開発を行う期間の名前を選びましょう。">
+        <fieldset>
+          <legend>チームがスクラムで進めます。スクラムで短い開発の区切りを何と呼びますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>プロトタイプ</label>
+          <label><input type="radio" name="answer" value="2" required>マイルストーン</label>
+          <label><input type="radio" name="answer" value="3" required>スプリント</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="next-lesson"><a href="/materials/it-passport/practice/#setup-title" data-analytics-event="material_click" data-material-id="it-passport-dojo" data-click-location="lesson_end" data-learning-route="it-passport">ITパスポート道場で問題を解く →</a></p>
+    <p class="next-lesson"><a href="/materials/categories/#it-passport">ITパスポートの教材一覧へ</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/topics/mvp/" data-analytics-event="material_click" data-material-id="topic-mvp" data-click-location="related_lessons">
+            <strong>MVP開発とは？最小限で仮説を確かめる</strong>
+            <span>在庫通知を使いたい人がいるか、まずメール通知だけで試します。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/topics/ut-it-st-uat/" data-analytics-event="material_click" data-material-id="topic-ut-it-st-uat" data-click-location="related_lessons">
+            <strong>UT・IT・ST・UATの違い</strong>
+            <span>ネットショップの購入機能を、部品から業務まで4段階で確かめます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/project-schedule/" data-analytics-event="material_click" data-material-id="it-passport-project-schedule" data-click-location="related_lessons">
+            <strong>アローダイアグラムで作業日程を読む</strong>
+            <span>新メニューの公開準備を図にして、並行作業の完了まで何日かかるか、クリティカルパスを使って考えます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/">無料教材一覧</a> · <a href="https://www.ipa.go.jp/shiken/syllabus/gaiyou.html">IPAの試験要綱・シラバス</a> · <a href="https://agilemanifesto.org/iso/ja/principles.html">アジャイル宣言の原則</a> · <a href="https://scrumguides.org/scrum-guide.html">スクラムガイド</a></footer>
+</body>
+</html>

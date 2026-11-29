@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAID 0とRAID 1の違いとは？｜ITパスポート | IT図鑑</title>
+  <meta name="description" content="2台のディスクにデータを分けるRAID 0と、同じデータを置くRAID 1を比較。故障時と削除時の違いも確認できます。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/it-passport/raid-0-1/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css?v=2">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="it-passport-raid-0-1">
+    <p class="topic">ITパスポート入門・テクノロジ系</p>
+    <h1>RAID 0とRAID 1の違いとは？</h1>
+    <p class="lead">RAID（レイド）は、複数のディスクをまとめて使う仕組みです。写真を2台に置くとき、同じデータを両方に置く場合と分けて置く場合で、片方が壊れたときに何が残るでしょうか。</p>
+    <section class="panel" aria-labelledby="disks-title">
+      <h2 id="disks-title">同じデータ A・B・C・D を2台に置く</h2>
+      <p class="callout"><strong>💡 RAID 0は分けて置くストライピング。RAID 1は同じ内容を置くミラーリング。</strong></p>
+      <table class="swot">
+        <thead><tr><td>状態</td><th scope="col">RAID 0<br>ストライピング</th><th scope="col">RAID 1<br>ミラーリング</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">正常</th><td><strong>💽 1台目</strong>A・C<br><strong>💽 2台目</strong>B・D</td><td><strong>💽 1台目</strong>A・B・C・D<br><strong>💽 2台目</strong>A・B・C・D</td></tr>
+          <tr><th scope="row">1台目<br>が故障</th><td><strong>⚠️ B・Dだけ</strong>A・Cを失い、元のデータを読めない</td><td><strong>✅ A〜Dが残る</strong>2台目で元のデータを読める</td></tr>
+        </tbody>
+      </table>
+      <p class="note">A〜Dは1つのデータを分けた断片です。RAID 0の「B・Dだけ」は、残ったディスクにある断片を表しています。RAID 0は複数台で並行に読み書きでき、速度向上が見込めます。</p>
+    </section>
+    <section class="panel" aria-labelledby="copy-title">
+      <h2 id="copy-title">誤って削除したとき、別のコピーはある？</h2>
+      <p class="callout"><strong>💡 RAID 1はディスク故障に備える仕組みです。削除前に戻すには、別に保存したバックアップが必要です。</strong></p>
+      <ol class="visual-steps lesson-flow">
+        <li><span aria-hidden="true">💽</span><div><strong>① 2台に同じ写真がある</strong><small>RAID 1で同じ内容を保つ。</small></div></li>
+        <li><span aria-hidden="true">🗑️</span><div><strong>② 写真を誤って削除する</strong><small>削除が2台に反映される。</small></div></li>
+        <li><span aria-hidden="true">📦</span><div><strong>③ 別のバックアップから復元</strong><small>削除前の写真が別に残っていれば、そこから取り戻せる。</small></div></li>
+      </ol>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="3" data-correct="正解。分けて置くストライピングがRAID 0です。元のデータを読むには両方の断片が必要です。" data-retry="2台に同じ内容を置いているか、別々の断片を置いているかを確認しましょう。">
+        <fieldset>
+          <legend>データを2台に分けて並行に読み書きし、片方が壊れると全体を読めなくなる方式はどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>RAID 1</label>
+          <label><input type="radio" name="answer" value="2" required>別のディスクへのバックアップ</label>
+          <label><input type="radio" name="answer" value="3" required>RAID 0</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。RAID 1はミラーリングです。2台目に同じ内容が残るため、1台故障しても読み出せます。" data-retry="残り1台だけで、元のデータがそろっているかを見ましょう。">
+        <fieldset>
+          <legend>2台に同じ内容を記録しました。片方の故障時にもう片方から読めるこの方式はどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>RAID 1</label>
+          <label><input type="radio" name="answer" value="2" required>RAID 0</label>
+          <label><input type="radio" name="answer" value="3" required>ストライピング</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="2" data-correct="正解。RAID 1のミラーリングでは削除も両方に反映されます。削除前のバックアップが別にあれば、そこから復元できます。" data-retry="ディスクが壊れた場合と、削除操作が両方に反映された場合を分けて考えましょう。">
+        <fieldset>
+          <legend>RAID 1に保存した写真を誤って削除しました。削除前の写真を取り戻すのに役立つものはどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>同じRAID 1の2台目のディスクだけ</label>
+          <label><input type="radio" name="answer" value="2" required>削除前の写真を別に保存したバックアップ</label>
+          <label><input type="radio" name="answer" value="3" required>RAID 0への切り替え</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="next-lesson"><a href="/materials/it-passport/practice/#setup-title" data-analytics-event="material_click" data-material-id="it-passport-dojo" data-click-location="lesson_end" data-learning-route="it-passport">ITパスポート道場で問題を解く →</a></p>
+    <p class="next-lesson"><a href="/materials/categories/#it-passport">ITパスポートの教材一覧へ</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/it-passport/cpu-memory-storage/" data-analytics-event="material_click" data-material-id="it-passport-cpu-memory-storage" data-click-location="related_lessons">
+            <strong>CPU・メモリ・ストレージの違い</strong>
+            <span>写真を開く・編集する・保存する流れで、CPU、メモリ（RAM）、ストレージ（SSDなど）の役割を見分けます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe-b-security/backup-restore/" data-analytics-event="material_click" data-material-id="fe-b-security-backup-restore" data-click-location="related_lessons">
+            <strong>ランサムウェアから安全にデータを戻す</strong>
+            <span>バックアップの時刻と状態を見比べて、復旧元と復旧先を選びます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/topics/single-point-of-failure/" data-analytics-event="material_click" data-material-id="topic-single-point-of-failure" data-click-location="related_lessons">
+            <strong>SPOFとは？サーバーが2台でもサービスが止まる理由</strong>
+            <span>Webサーバーが2台あるのに、共通のDBが止まると注文を受けられません。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/">無料教材一覧</a> · <a href="https://www.ipa.go.jp/shiken/syllabus/gaiyou.html">IPAの試験要綱・シラバス</a> · <a href="https://cloud.ibm.com/docs/bare-metal?topic=bare-metal-bm-raid-levels">IBM CloudのRAID解説</a></footer>
+</body>
+</html>

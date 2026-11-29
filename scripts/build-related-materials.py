@@ -104,6 +104,10 @@ GROUPS = {
         it-passport/swot it-passport/kgi-kpi it-passport/break-even
         it-passport/project-schedule topics/as-is-to-be-gap it-passport/ppm
     ''',
+    '調達・開発・可用性': '''
+        topics/acceptance-criteria topics/mvp topics/single-point-of-failure
+        it-passport/rfi-rfp it-passport/waterfall-agile it-passport/raid-0-1
+    ''',
     '検索とデータ構造': '''
         fe-b/first-match fe/binary-search fe-b/binary-boundary fe-b/insertion-position
         fe/stack-queue fe-b/stack-top fe-b/circular-queue fe/breadth-first-search
@@ -155,6 +159,9 @@ GROUPS = {
 }
 
 OVERRIDES = {
+    'it-passport/rfi-rfp': ['topics/acceptance-criteria', 'topics/as-is-to-be-gap', 'it-passport/waterfall-agile'],
+    'it-passport/waterfall-agile': ['topics/mvp', 'topics/ut-it-st-uat', 'it-passport/project-schedule'],
+    'it-passport/raid-0-1': ['it-passport/cpu-memory-storage', 'fe-b-security/backup-restore', 'topics/single-point-of-failure'],
     'it-passport/bcp': ['it-passport/incident-problem', 'it-passport/sla', 'fe-b-security/backup-restore'],
     'it-passport/change-release-management': ['it-passport/incident-problem', 'it-passport/project-schedule', 'it-passport/sla'],
     'it-passport/system-audit': ['fe-b-security/offboarding-access', 'it-passport/change-release-management', 'it-passport/incident-problem'],
