@@ -164,9 +164,14 @@ GROUPS = {
         fe/bit-operations topics/mb-and-mib
         it-passport/sets-venn it-passport/logic-operations it-passport/base-conversion
     ''',
+    '利用者向け画面の設計': '''
+        topics/acceptance-criteria topics/as-is-to-be-gap it-passport/personal-data-protection
+        it-passport/information-design-accessibility
+    ''',
 }
 
 OVERRIDES = {
+    'it-passport/information-design-accessibility': ['topics/acceptance-criteria', 'topics/as-is-to-be-gap', 'it-passport/personal-data-protection'],
     'it-passport/sets-venn': ['it-passport/logic-operations', 'fe/bit-operations', 'it-passport/base-conversion'],
     'it-passport/logic-operations': ['it-passport/sets-venn', 'fe/bit-operations', 'it-passport/base-conversion'],
     'it-passport/base-conversion': ['it-passport/logic-operations', 'fe/bit-operations', 'topics/mb-and-mib'],

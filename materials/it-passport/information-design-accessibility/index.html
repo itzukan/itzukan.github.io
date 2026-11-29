@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>情報デザインとアクセシビリティ｜改善前・改善後で学ぶITパスポート | IT図鑑</title>
+  <meta name="description" content="図書館の予約画面を改善前と改善後で比較。近接・整列・反復・対比と、色に頼らないエラー表示、入力ラベル、キーボード操作を学びます。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/it-passport/information-design-accessibility/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <style>
+    .screen-comparison { margin: 14px 0 0; }
+    .screens { display: grid; gap: 12px; }
+    .screen { display: grid; grid-template-rows: auto 1fr; min-width: 0; border: 1px solid #536e8c; border-radius: 12px; overflow: hidden; }
+    .screen h3 { margin: 0; padding: 7px 12px; font-size: .95rem; background: #27394e; }
+    .screen.after h3 { background: #164f59; color: #ecfbff; }
+    .mock { display: grid; gap: 9px; align-content: start; padding: 12px; background: #eff5fa; color: #182d42; font-size: .9rem; }
+    .mock-head { padding-bottom: 5px; border-bottom: 1px solid #bacee0; font-weight: 750; }
+    .mock-title { font-size: 1.14rem; line-height: 1.35; }
+    .mock-facts { display: grid; gap: 3px; margin: 0; padding: 8px; border-radius: 6px; background: #dfeefa; }
+    .mock-facts div { display: grid; grid-template-columns: 2.8em 1fr; gap: 4px; }
+    .mock-facts dt { font-weight: 750; }
+    .mock-facts dd { margin: 0; }
+    .mock-cta { display: block; justify-self: start; padding: 6px 12px; border-radius: 6px; background: #174a63; color: #fff; font-weight: 750; text-align: center; }
+    .mock .vague { background: #dbe5ee; color: #26394c; }
+    .mock-field { padding: 7px 9px; border: 2px solid #a42e39; border-radius: 6px; background: #fff; overflow-wrap: anywhere; }
+    .mock-error { color: #8b2531; font-weight: 750; }
+    .mock-label { font-weight: 750; }
+    .control-example { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .control-option { padding: 4px 8px; border: 1px solid #69839a; border-radius: 5px; background: #fff; }
+    .control-option.focused { outline: 3px solid #155882; outline-offset: 2px; }
+    .screen-comparison figcaption { margin-top: 8px; color: #c1d0e4; font-size: .92rem; }
+    .principles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 360px) { .principles { grid-template-columns: 1fr; } }
+    @media (min-width: 580px) { .screens { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  </style>
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="it-passport-information-design-accessibility">
+    <p class="topic">ITパスポート入門・テクノロジ系</p>
+    <h1>情報デザインとアクセシビリティ</h1>
+    <p class="lead">図書館のスマホ相談会を予約します。日時や会場はすぐ見つかる？ 入力で間違えたら直せる？ 同じ画面の改善前と改善後を見比べましょう。</p>
+
+    <section class="panel" aria-labelledby="booking-title">
+      <h2 id="booking-title">📅 日時と会場をすぐ見つける</h2>
+      <p class="callout"><strong>💡 情報デザインでは、必要な情報を見つけて使えるように、順番や見せ方を整えます。</strong></p>
+      <figure class="screen-comparison">
+        <div class="screens">
+          <div class="screen">
+            <h3>改善前</h3>
+            <div class="mock">
+              <p class="mock-head">図書館のお知らせ</p>
+              <p>参加無料</p>
+              <p>スマホ相談会は12月12日（土）の14:00からです。</p>
+              <p class="mock-cta vague">こちら</p>
+              <p>会場は中央図書館 2階です。</p>
+            </div>
+          </div>
+          <div class="screen after">
+            <h3>改善後</h3>
+            <div class="mock">
+              <p class="mock-head">図書館のお知らせ</p>
+              <p class="mock-title"><strong>スマホ相談会</strong></p>
+              <dl class="mock-facts">
+                <div><dt>日時</dt><dd>12月12日（土）14:00</dd></div>
+                <div><dt>会場</dt><dd>中央図書館 2階</dd></div>
+                <div><dt>料金</dt><dd>無料</dd></div>
+              </dl>
+              <p class="mock-cta">相談会を予約する</p>
+            </div>
+          </div>
+        </div>
+        <figcaption>画面例です。改善後は、開催情報をまとめ、予約する操作が分かる名前にしました。</figcaption>
+      </figure>
+      <ul class="cards principles">
+        <li><strong>近接</strong>日時・会場・料金を近くにまとめる。</li>
+        <li><strong>整列</strong>「日時」「会場」「料金」の左端を揃える。</li>
+        <li><strong>反復</strong>「項目名 → 内容」の同じ並びを各行で使う。</li>
+        <li><strong>対比</strong>イベント名を大きく太くし、補足情報と区別する。</li>
+      </ul>
+    </section>
+
+    <section class="panel" aria-labelledby="error-title">
+      <h2 id="error-title">✉️ どこをどう直すか伝える</h2>
+      <p class="callout"><strong>💡 アクセシビリティを高めるには、色の見え方や操作方法が違っても、情報を受け取り操作できるようにします。</strong></p>
+      <figure class="screen-comparison">
+        <div class="screens">
+          <div class="screen">
+            <h3>改善前</h3>
+            <div class="mock">
+              <p class="mock-head">予約フォーム</p>
+              <p class="mock-field">aki.example.com</p>
+              <p class="mock-cta vague">次へ</p>
+            </div>
+          </div>
+          <div class="screen after">
+            <h3>改善後</h3>
+            <div class="mock">
+              <p class="mock-head">予約フォーム</p>
+              <p class="mock-label">メールアドレス（必須）</p>
+              <p class="mock-field">aki.example.com</p>
+              <p class="mock-error"><span aria-hidden="true">⚠ </span>@ を入れてください。例 aki@example.com</p>
+              <p class="mock-cta">予約内容を確認</p>
+            </div>
+          </div>
+        </div>
+        <figcaption>どちらも同じ入力ミスです。改善後は、入力中も欄の名前（ラベル）が残り、枠の色に加えて直し方が文字で分かります。</figcaption>
+      </figure>
+    </section>
+
+    <section class="panel" aria-labelledby="focus-title">
+      <h2 id="focus-title">⌨️ キーボードで今いる場所が分かる</h2>
+      <p class="callout"><strong>💡 フォーカスは、今キーボードで操作できる場所です。Tabキーで操作先が移ったら、今の場所が分かる枠を表示します。</strong></p>
+      <figure class="screen-comparison">
+        <div class="screens">
+          <div class="screen">
+            <h3>改善前</h3>
+            <div class="mock">
+              <p class="mock-head">Tabキーを押したあと</p>
+              <div class="control-example"><span class="control-option">戻る</span><span class="control-option">予約内容を確認</span></div>
+              <p>どちらが選ばれているか見分けにくい</p>
+            </div>
+          </div>
+          <div class="screen after">
+            <h3>改善後</h3>
+            <div class="mock">
+              <p class="mock-head">Tabキーを押したあと</p>
+              <div class="control-example"><span class="control-option">戻る</span><span class="control-option focused">予約内容を確認</span></div>
+              <p>枠のある「予約内容を確認」が選ばれている</p>
+            </div>
+          </div>
+        </div>
+        <figcaption>実際の画面では、キーボードで順番に操作できることと、現在の操作先が見えることを両方確かめます。</figcaption>
+      </figure>
+    </section>
+
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="1" data-correct="正解。近接は、関係する情報同士を近くに置く原則です。日時と会場をまとめると、開催概要として見つけやすくなります。" data-retry="今回変えたのは、関連する情報同士の距離です。">
+        <fieldset>
+          <legend>相談会の日時と会場を、互いに離れた位置から1つの「開催概要」にまとめました。どの原則が最も直接関係しますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>近接</label>
+          <label><input type="radio" name="answer" value="2" required>反復</label>
+          <label><input type="radio" name="answer" value="3" required>対比</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="2" data-correct="正解。反復は、同じ役割の情報を同じルールで示す原則です。表示がそろうと、次の行でもどこを見ればよいか予想できます。" data-retry="「同じ役割に同じ表示を使い続ける」という点に注目しましょう。">
+        <fieldset>
+          <legend>予約一覧のすべての行で、日時のラベル、位置、書き方を同じパターンにしました。画面内で決まったパターンを繰り返す原則は何ですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>対比</label>
+          <label><input type="radio" name="answer" value="2" required>反復</label>
+          <label><input type="radio" name="answer" value="3" required>近接</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。対比は、文字の大きさや太さなどに差をつけて、何に注目すべきか伝える原則です。" data-retry="同じ見た目にそろえる操作か、違いを目立たせる操作かを考えましょう。">
+        <fieldset>
+          <legend>相談会の画面で、補足説明と同じ大きさだったイベント名を大きく太くしました。情報の重要度の違いを見せる原則は何ですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>整列</label>
+          <label><input type="radio" name="answer" value="2" required>反復</label>
+          <label><input type="radio" name="answer" value="3" required>対比</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="2" data-correct="正解。色に加えて、誤りのある欄と直し方を文字で示します。色の違いが見分けにくくても、どこをどう直すか分かります。" data-retry="色が見分けられなくても誤りに気づける方法を選びましょう。">
+        <fieldset>
+          <legend>メールアドレスの入力に誤りがあるとき、赤い枠だけが出ます。直す場所と内容を伝えるために、何を追加しますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>枠をもっと濃い赤にする</label>
+          <label><input type="radio" name="answer" value="2" required>欄の近くに「メールアドレスに @ を入れてください」と表示する</label>
+          <label><input type="radio" name="answer" value="3" required>送信ボタンも赤くする</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。入力欄の外にラベルを置くと、入力中も欄の名前が分かります。フォームを実装するときは、そのラベルと入力欄を関連づけます。" data-retry="入力した後も残る案内を選びましょう。">
+        <fieldset>
+          <legend>入力を始めた人にも、何を書く欄か分かる表示はどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>入力欄の上に「メールアドレス」と表示し続ける</label>
+          <label><input type="radio" name="answer" value="2" required>入力を始めると消える案内だけを欄の中に置く</label>
+          <label><input type="radio" name="answer" value="3" required>欄の枠の色で入力内容を区別する</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。フォーカスは、今キーボードで操作できる場所です。フォーカスの枠を見せると、Enterを押したときにどこが操作されるか分かります。" data-retry="移動後に、どの操作が選ばれているか見える方法を選びましょう。">
+        <fieldset>
+          <legend>マウスを使わずにTabキーで「予約内容を確認」へ移動しました。Enterを押す前に、今選ばれている場所を分かりやすくするには？</legend>
+          <label><input type="radio" name="answer" value="1" required>すべてのボタンを同じ色にする</label>
+          <label><input type="radio" name="answer" value="2" required>ボタンの文字を小さくする</label>
+          <label><input type="radio" name="answer" value="3" required>今選ばれている操作にだけ目立つ枠を表示する</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="next-lesson"><a href="/materials/it-passport/practice/#setup-title" data-analytics-event="material_click" data-material-id="it-passport-dojo" data-click-location="lesson_end" data-learning-route="it-passport">ITパスポート道場で問題を解く →</a></p>
+    <p class="next-lesson"><a href="/materials/categories/#it-passport">ITパスポートの教材一覧へ</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/topics/acceptance-criteria/" data-analytics-event="material_click" data-material-id="topic-acceptance-criteria" data-click-location="related_lessons">
+            <strong>要件定義と受入条件とは？</strong>
+            <span>注文を取り消す機能で、発送前と発送済みで結果を決めます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/topics/as-is-to-be-gap/" data-analytics-event="material_click" data-material-id="topic-as-is-to-be-gap" data-click-location="related_lessons">
+            <strong>As-Is・To-Be・Gapで要件を整理する</strong>
+            <span>注文から発送までの手入力を減らしたいとき、どう整理するかを学びます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/personal-data-protection/" data-analytics-event="material_click" data-material-id="it-passport-personal-data-protection" data-click-location="related_lessons">
+            <strong>個人情報保護法とは？ 予約フォームで学ぶ基本</strong>
+            <span>美容室の予約を例に、個人情報と個人データ、利用目的、安全管理措置、第三者提供の基本を図解します。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/">無料教材一覧</a> · <a href="https://www.ipa.go.jp/shiken/syllabus/omgdg50000005kn1-att/syllabus_ip_ver6_5.pdf#page=52">ITパスポート試験の公式出題範囲（PDF）</a> · <a href="https://www.w3.org/TR/WCAG22/">W3Cのアクセシビリティ指針（WCAG 2.2）</a></footer>
+</body>
+</html>
