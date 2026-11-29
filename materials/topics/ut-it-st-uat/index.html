@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>UT・IT・ST・UATの違い | IT図鑑</title>
-  <meta name="description" content="ネットショップの購入機能を、部品から業務まで4段階で確かめます。">
+  <title>単体・結合・システム・受入テストの違い（UT・IT・ST・UAT）｜ITパスポート | IT図鑑</title>
+  <meta name="description" content="ネットショップを例に、単体テスト（UT）、結合テスト（IT）、システムテスト（ST）、受入テスト（UAT）が何を確かめるか図解します。">
   <link rel="canonical" href="https://free.itzukan.com/materials/topics/ut-it-st-uat/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/it-passport-lesson.css">
@@ -21,25 +21,30 @@
     <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
   </header>
   <main class="wrap" data-feedback-material="topic-ut-it-st-uat">
-    <p class="topic">開発・運用</p>
-    <h1>UT・IT・ST・UATの違い</h1>
-    <p class="lead">ネットショップの購入機能を、部品から業務まで4段階で確かめます。</p>
+    <p class="topic">開発・運用・ITパスポート マネジメント系</p>
+    <h1>単体・結合・システム・受入テストの違い</h1>
+    <p class="lead">ネットショップの注文機能を公開する前に、送料の計算から発送までを試します。テストごとに「何を確かめるか」を見比べましょう。</p>
     <section class="panel topic-figure" aria-labelledby="diagram-title">
-      <h2 id="diagram-title">図で仕組みを理解しよう</h2>
-      <ul class="parallel">
-        <li><span class="topic-icon" aria-hidden="true">🧮</span><strong>UT</strong><small>送料計算</small></li>
-        <li><span class="topic-icon" aria-hidden="true">🔗</span><strong>IT</strong><small>注文と在庫の連携</small></li>
-        <li><span class="topic-icon" aria-hidden="true">🛒</span><strong>ST</strong><small>購入全体</small></li>
-        <li><span class="topic-icon" aria-hidden="true">👤</span><strong>UAT</strong><small>担当者が実際に受け入れられるか</small></li>
-      </ul>
+      <h2 id="diagram-title">🛒 部品・つなぎ目・全体・業務を確かめる</h2>
+      <p class="callout"><strong>💡 単体は部品、結合はつなぎ目、システムは全体の動作、受入は実際の業務で使えるかを見ます。</strong></p>
+      <figure class="diagram">
+        <ol class="sequential">
+          <li><span class="topic-icon" aria-hidden="true">🧮</span><strong>単体テスト（UT）</strong><small>送料の計算だけ。5,000円なら送料が0円になる？</small></li>
+          <li><span class="topic-icon" aria-hidden="true">🔗</span><strong>結合テスト（IT）</strong><small>注文 → 在庫。商品IDと注文数が正しく渡る？</small></li>
+          <li><span class="topic-icon" aria-hidden="true">🛒</span><strong>システムテスト（ST）</strong><small>カート → 注文 → 確認メール。購入全体が仕様どおり？</small></li>
+          <li><span class="topic-icon" aria-hidden="true">👤</span><strong>ユーザー受入テスト（UAT）</strong><small>受注担当者が普段の手順で注文 → 発送を試し、業務に使えるか判断する。</small></li>
+        </ol>
+        <figcaption class="note">矢印は、部品から業務へ確認の範囲や目的が変わることを表します。実施する順番や担当はプロジェクトによって変わります。</figcaption>
+      </figure>
     </section>
     <section class="panel" aria-labelledby="point-title">
-      <h2 id="point-title">ポイント</h2>
-      <p>UTは単体、ITは結合、STはシステム、UATはユーザー受入テストです。名称・担当・境界の定義は組織ごとに確認します。</p>
+      <h2 id="point-title">同じ操作でも、確かめる目的で見分ける</h2>
+      <p>システムテスト（ST）では、注文の一連の動きが仕様どおりかを見ます。ユーザー受入テスト（UAT）では、利用する側が普段の仕事に使えるかを判断します。</p>
+      <p class="note">ITパスポート試験の公式出題範囲では「統合テスト」「受入れテスト」という表記も使われます。職場では結合テスト（IT）など、呼び方や確認範囲をチーム内で確認しましょう。</p>
     </section>
     <section class="panel" aria-labelledby="quiz-title">
       <h2 id="quiz-title">確認問題</h2>
-      <form class="quiz" data-answer="2" data-correct="正解。UTは単体、ITは結合、STはシステム、UATはユーザー受入テストです。名称・担当・境界の定義は組織ごとに確認します。" data-retry="図とポイントを見返して、もう一度考えてみましょう。">
+      <form class="quiz" data-answer="2" data-correct="正解。受注担当者が普段の手順で試し、業務に使えるか判断するのはユーザー受入テスト（UAT）です。" data-retry="送料だけの計算結果と、業務で使えるかの判断では、確かめる対象が違います。">
         <fieldset>
           <legend>受注担当が普段の業務手順で確認するのは？</legend>
           <label><input type="radio" name="answer" value="1" required>送料の計算だけを対象にしたUT</label>
@@ -48,9 +53,89 @@
         <button type="submit">答えを確認</button>
         <output aria-live="polite"></output>
       </form>
-      <noscript><details><summary>答えを見る</summary><p>UAT</p></details></noscript>
+      <form class="quiz" data-answer="1" data-correct="正解。送料の計算という部品だけを切り離して確かめるので、単体テスト（UT）です。" data-retry="確かめる対象は、送料の計算だけですか。それとも注文画面などとの連携までですか？">
+        <fieldset>
+          <legend>注文金額を送料の計算処理だけに渡し、4,999円なら送料500円、5,000円なら送料0円になるかを確かめます。これはどのテストですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>単体テスト（UT）</label>
+          <label><input type="radio" name="answer" value="2" required>結合テスト（IT）</label>
+          <label><input type="radio" name="answer" value="3" required>システムテスト（ST）</label>
+          <label><input type="radio" name="answer" value="4" required>受入テスト（UAT）</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。注文機能と在庫機能のつなぎ目で、データが正しく渡るかを見るので、結合テスト（IT）です。試験では統合テストとも表記されます。" data-retry="注文と在庫、2つの機能の間で何を確かめるか考えましょう。">
+        <fieldset>
+          <legend>注文機能から在庫機能へ商品IDと注文数を渡し、対象の商品だけ在庫が減るか確かめます。これはどのテストですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>受入テスト（UAT）</label>
+          <label><input type="radio" name="answer" value="2" required>システムテスト（ST）</label>
+          <label><input type="radio" name="answer" value="3" required>結合テスト（IT）</label>
+          <label><input type="radio" name="answer" value="4" required>単体テスト（UT）</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="4" data-correct="正解。購入全体が仕様どおりに動くか確かめるので、システムテスト（ST）です。" data-retry="一部の機能の連携か、最初から最後までの動作かを見ましょう。">
+        <fieldset>
+          <legend>テスト担当者が「カートに入れる → 注文する → 在庫が減る → 確認メールが届く」を通しで試し、仕様どおりかを確かめます。これはどのテストですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>結合テスト（IT）</label>
+          <label><input type="radio" name="answer" value="2" required>受入テスト（UAT）</label>
+          <label><input type="radio" name="answer" value="3" required>単体テスト（UT）</label>
+          <label><input type="radio" name="answer" value="4" required>システムテスト（ST）</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="2" data-correct="正解。利用者側が普段の手順で試し、実際に業務で使えるか判断するのは、ユーザー受入テスト（UAT）です。" data-retry="システム全体が仕様どおりか、仕事の手順に合っているか。何を判断しているでしょうか。">
+        <fieldset>
+          <legend>ショップの受注担当者が、注文を受けてから発送するまでの普段の手順で試し、実際の業務に使えるかを判断します。これはどのテストですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>システムテスト（ST）</label>
+          <label><input type="radio" name="answer" value="2" required>受入テスト（UAT）</label>
+          <label><input type="radio" name="answer" value="3" required>結合テスト（IT）</label>
+          <label><input type="radio" name="answer" value="4" required>単体テスト（UT）</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。①は全体が仕様どおりかを見るシステムテスト（ST）です。②は実際の仕事で使えるかを利用部門が判断するユーザー受入テスト（UAT）です。" data-retry="操作する画面が同じでも、確認の目的を比べます。">
+        <fieldset>
+          <legend>同じ注文画面で、①テスト担当が仕様どおり動くかを通しで確認し、②利用部門が返品の手順も含めて業務で使えるか判断します。①と②はそれぞれ何ですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>① 受入テスト、② システムテスト</label>
+          <label><input type="radio" name="answer" value="2" required>① 結合テスト、② 単体テスト</label>
+          <label><input type="radio" name="answer" value="3" required>① システムテスト、② 受入テスト</label>
+          <label><input type="radio" name="answer" value="4" required>① 単体テスト、② 結合テスト</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。計算処理と注文機能の間で結果が渡るかを確かめるので、結合テスト（IT）です。" data-retry="計算そのものと、計算結果を別の機能に渡すところを分けて考えましょう。">
+        <fieldset>
+          <legend>送料の計算を単独で試すと500円になります。しかし注文画面では0円と表示されました。まず注文機能に計算結果が正しく渡るかを見るのは、どのテストですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>結合テスト（IT）</label>
+          <label><input type="radio" name="answer" value="2" required>単体テスト（UT）</label>
+          <label><input type="radio" name="answer" value="3" required>受入テスト（UAT）</label>
+          <label><input type="radio" name="answer" value="4" required>システムテスト（ST）</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <noscript>
+        <details>
+          <summary>答えを見る</summary>
+          <ol>
+            <li>ユーザー受入テスト（UAT）</li>
+            <li>単体テスト（UT）</li>
+            <li>結合テスト（IT）</li>
+            <li>システムテスト（ST）</li>
+            <li>ユーザー受入テスト（UAT）</li>
+            <li>① システムテスト、② 受入テスト</li>
+            <li>結合テスト（IT）</li>
+          </ol>
+        </details>
+      </noscript>
     </section>
-    <p><a href="/materials/topics/#development">開発・運用のほかの教材を見る →</a></p>
+    <p class="next-lesson"><a href="/materials/it-passport/practice/#setup-title" data-analytics-event="material_click" data-material-id="it-passport-dojo" data-click-location="lesson_end" data-learning-route="it-passport">ITパスポート道場で問題を解く →</a></p>
+    <p class="next-lesson"><a href="/materials/topics/#development">開発・運用のほかの教材を見る →</a></p>
 
     <!-- related-materials:start -->
     <section class="related-materials" aria-labelledby="related-title">
@@ -79,6 +164,6 @@
     </section>
     <!-- related-materials:end -->
   </main>
-  <footer class="wrap"><a href="/materials/">無料教材一覧</a></footer>
+  <footer class="wrap"><a href="/materials/">無料教材一覧</a> · <a href="https://www.ipa.go.jp/shiken/syllabus/omgdg50000005kn1-att/syllabus_ip_ver6_5.pdf#page=31">ITパスポート試験の公式出題範囲（PDF）</a></footer>
 </body>
 </html>

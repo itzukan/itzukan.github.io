@@ -99,8 +99,12 @@
     try {
       const catalogue = await readPage('/materials/categories/');
       const links = catalogue.querySelectorAll('#' + series + ' .subject a[data-material-id]');
-      const paths = [...new Set([...links].map(link => link.getAttribute('href')))]
-        .filter(path => /^\/materials\/(fe|fe-b|fe-b-security|it-passport)\/(?!practice\/)[a-z0-9-]+\/$/.test(path));
+      const sources = [...links].filter(link => {
+        const path = link.getAttribute('href');
+        return /^\/materials\/(fe|fe-b|fe-b-security|it-passport)\/(?!practice\/)[a-z0-9-]+\/$/.test(path)
+          || (link.hasAttribute('data-dojo-source') && /^\/materials\/topics\/[a-z0-9-]+\/$/.test(path));
+      });
+      const paths = [...new Set(sources.map(link => link.getAttribute('href')))];
       const loaded = await Promise.allSettled(paths.map(async path => readQuestions(await readPage(path), path)));
       const unique = new Map();
       for (const lesson of loaded) {
