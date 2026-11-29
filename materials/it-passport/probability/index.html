@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>確率とは？ くじとコインで考える｜ITパスポート | IT図鑑</title>
+  <meta name="description" content="図書館のしおりとコイン投げを例に、確率の求め方、戻さず引くときの変化、余事象、順列と組合せを図解します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/it-passport/probability/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css?v=2">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <style>
+    .bookmark-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+    .bookmark-grid li { display: grid; place-items: center; padding: 6px 2px; border: 1px solid #4a6683; border-radius: 7px; background: #223953; }
+    .bookmark-grid li.gold { border-color: #f7d679; color: #ffe59a; background: #40351d; }
+    .bookmark-shape { width: 14px; height: 19px; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 73%, 0 100%); }
+    .bookmark-grid .blue .bookmark-shape { background: #77c9ff; }
+    .bookmark-grid .white .bookmark-shape { background: #f3f6fa; }
+    .bookmark-grid .gold .bookmark-shape { background: #f7d679; }
+    .probability-result { margin-top: 10px; text-align: center; color: #aaf2f8; font-weight: 750; }
+    .coin-table { text-align: center; }
+    .coin-table td.match { background: #215047; color: #c2f9e4; font-weight: 750; }
+    .probability-pairs > li { text-align: center; }
+  </style>
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="it-passport-probability">
+    <p class="topic">ITパスポート入門・テクノロジ系・基礎理論</p>
+    <h1>確率とは？ くじとコインで考える</h1>
+    <p class="lead">図書館で、箱からしおりを1枚引きます。金色を引く可能性はどのくらいでしょうか。まず箱の中身を並べて、分母と分子を決めます。</p>
+    <section class="panel" aria-labelledby="draw-title">
+      <h2 id="draw-title">🔖 箱に6枚。金は何枚？</h2>
+      <p class="callout"><strong>💡 どの1枚も同じ確率で引けるなら、確率は「条件に合う枚数 ÷ 全部の枚数」です。</strong></p>
+      <figure class="diagram">
+        <ul class="bookmark-grid">
+          <li class="blue"><span class="bookmark-shape" aria-hidden="true"></span>青</li>
+          <li class="blue"><span class="bookmark-shape" aria-hidden="true"></span>青</li>
+          <li class="blue"><span class="bookmark-shape" aria-hidden="true"></span>青</li>
+          <li class="white"><span class="bookmark-shape" aria-hidden="true"></span>白</li>
+          <li class="white"><span class="bookmark-shape" aria-hidden="true"></span>白</li>
+          <li class="gold"><span class="bookmark-shape" aria-hidden="true"></span>金</li>
+        </ul>
+        <figcaption class="probability-result">金は1枚 ／ 全部で6枚 → 金を引く確率は 1/6</figcaption>
+      </figure>
+      <p>「青または金」のように、1枚のしおりが両方の色に当てはまらない場合は、青3枚＋金1枚で4枚。確率は4/6です。</p>
+    </section>
+    <section class="panel" aria-labelledby="replacement-title">
+      <h2 id="replacement-title">↪️ 引いたしおりを戻すかで、次が変わる</h2>
+      <p class="callout"><strong>💡 1枚目が青だったと分かっているとき、戻すなら元の枚数、戻さないなら残った枚数を使います。</strong></p>
+      <ul class="cards">
+        <li><strong>↩️ 青を箱に戻す</strong>青3枚 ＋ 白2枚 ＋ 金1枚<br>次が青の確率は <strong>3/6</strong></li>
+        <li><strong>✋ 青を箱に戻さない</strong>青2枚 ＋ 白2枚 ＋ 金1枚<br>次が青の確率は <strong>2/5</strong></li>
+      </ul>
+      <p class="note">引いたものを戻す方法を復元抽出、戻さない方法を非復元抽出と呼びます。この例では、どちらも箱を混ぜ直し、残っているしおりは同じ確率で引けます。</p>
+    </section>
+    <section class="panel" aria-labelledby="complement-title">
+      <h2 id="complement-title">🪙 1回でも表なら、裏だけの組を除く</h2>
+      <p class="callout"><strong>💡 「少なくとも1回表」の反対は「1回も表が出ない」。反対の結果を余事象と呼びます。</strong></p>
+      <table class="swot coin-table">
+        <caption>公平なコインを独立に2回投げると、4通りは同じ確率</caption>
+        <thead><tr><td></td><th scope="col">2回目が表</th><th scope="col">2回目が裏</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1回目が表</th><td class="match">表・表 ✓</td><td class="match">表・裏 ✓</td></tr>
+          <tr><th scope="row">1回目が裏</th><td class="match">裏・表 ✓</td><td>裏・裏</td></tr>
+        </tbody>
+      </table>
+      <p>「独立に」は、1回目の結果が2回目の確率に影響しないという意味です。裏・裏だけを除くと、4通りのうち3通り。余事象を使うと <strong>1 − 1/4 ＝ 3/4</strong> と計算できます。</p>
+    </section>
+    <section class="panel" aria-labelledby="order-title">
+      <h2 id="order-title">🎨 選ぶだけか、並べるか</h2>
+      <p class="callout"><strong>💡 組合せは何を選ぶか。順列はどの順に並べるかまで区別します。</strong></p>
+      <p>青・白・金から別々の色を2つ選んで、しおりに帯をつけます。</p>
+      <ul class="cards probability-pairs">
+        <li><strong>組合せ · 2色を選ぶ</strong>青と白 ／ 青と金 ／ 白と金<br><b>3通り</b></li>
+        <li><strong>順列 · 左右に並べる</strong>青＋白と白＋青を区別。3つの組にそれぞれ2順序。<br><b>6通り</b></li>
+      </ul>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="2" data-correct="正解。金は1枚、全部は6枚なので確率は1/6です。色の種類ではなく、同じ確率で引けるしおりの枚数を数えます。" data-retry="3種類あることと、全部で何枚あるかを区別しましょう。">
+        <fieldset>
+          <legend>青3枚、白2枚、金1枚のしおりから、どの1枚も同じ確率で引けます。金を引く確率は？</legend>
+          <label><input type="radio" name="answer" value="1" required>1/3</label>
+          <label><input type="radio" name="answer" value="2" required>1/6</label>
+          <label><input type="radio" name="answer" value="3" required>1/5</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。青3枚と金1枚は重複しないので、合計4枚が条件に合います。全部は6枚なので確率は4/6です。" data-retry="青の枚数と金の枚数をどちらも数えます。">
+        <fieldset>
+          <legend>青3枚、白2枚、金1枚から同じ確率で1枚引きます。青または金を引く確率は？</legend>
+          <label><input type="radio" name="answer" value="1" required>4/6</label>
+          <label><input type="radio" name="answer" value="2" required>3/6</label>
+          <label><input type="radio" name="answer" value="3" required>1/6</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。青が1枚減って2枚、全体も1枚減って5枚です。次に青を引く確率は2/5になります。" data-retry="取り出した青1枚を、青の枚数と全体の枚数の両方から引きましょう。">
+        <fieldset>
+          <legend>青3枚、白2枚、金1枚から最初に青を引き、箱に戻しません。残りから同じ確率で1枚引くとき、次も青の確率は？</legend>
+          <label><input type="radio" name="answer" value="1" required>3/6</label>
+          <label><input type="radio" name="answer" value="2" required>2/6</label>
+          <label><input type="radio" name="answer" value="3" required>2/5</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="2" data-correct="正解。少なくとも1回表が出る結果は、表・表、表・裏、裏・表の3通りです。余事象の裏・裏だけを除いて1−1/4＝3/4です。" data-retry="「少なくとも1回」には、2回とも表も含まれます。">
+        <fieldset>
+          <legend>公平なコインを独立に2回投げるとき、少なくとも1回表が出る確率は？</legend>
+          <label><input type="radio" name="answer" value="1" required>1/4</label>
+          <label><input type="radio" name="answer" value="2" required>3/4</label>
+          <label><input type="radio" name="answer" value="3" required>1/2</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。順番を区別しない組合せなので、青と白、青と金、白と金の3通りです。左右を区別する順列なら6通りです。" data-retry="「青、白」と「白、青」を別に数えるかを考えましょう。">
+        <fieldset>
+          <legend>青・白・金の3色から、異なる2色を選びます。左右の順番を区別しない選び方は何通りですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>2通り</label>
+          <label><input type="radio" name="answer" value="2" required>6通り</label>
+          <label><input type="radio" name="answer" value="3" required>3通り</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="next-lesson"><a href="/materials/it-passport/practice/#setup-title" data-analytics-event="material_click" data-material-id="it-passport-dojo" data-click-location="lesson_end" data-learning-route="it-passport">ITパスポート道場で問題を解く →</a></p>
+    <p class="next-lesson"><a href="/materials/categories/#it-passport">ITパスポートの教材一覧へ</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/it-passport/basic-statistics/" data-analytics-event="material_click" data-material-id="it-passport-basic-statistics" data-click-location="related_lessons">
+            <strong>統計の基本｜平均値・中央値・最頻値とヒストグラム</strong>
+            <span>カフェの待ち時間を並べて平均値・中央値・最頻値を比較。ヒストグラムでの度数の読み方と、標準偏差が示すばらつきも学びます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/sets-venn/" data-analytics-event="material_click" data-material-id="it-passport-sets-venn" data-click-location="related_lessons">
+            <strong>集合とは？ ベン図で積集合・和集合・補集合を読む</strong>
+            <span>図書館で本を借りた人を例に、ベン図の重なり・両方の円・円の外から、積集合・和集合・補集合を見分けます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/logic-operations/" data-analytics-event="material_click" data-material-id="it-passport-logic-operations" data-click-location="related_lessons">
+            <strong>論理演算とは？ AND・OR・NOT・XORを条件検索で読む</strong>
+            <span>図書館の本を絞り込む例で、AND・OR・NOT・XORがどの組み合わせを残すか、真理値表で図解します。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/">無料教材一覧</a> · <a href="https://www.ipa.go.jp/shiken/syllabus/omgdg50000005kn1-att/syllabus_ip_ver6_5.pdf#page=39">ITパスポート試験の公式出題範囲（PDF）</a></footer>
+</body>
+</html>

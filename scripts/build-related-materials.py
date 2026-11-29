@@ -168,9 +168,15 @@ GROUPS = {
         topics/acceptance-criteria topics/as-is-to-be-gap it-passport/personal-data-protection
         it-passport/information-design-accessibility
     ''',
+    '確率と統計': '''
+        it-passport/sets-venn it-passport/logic-operations it-passport/kgi-kpi it-passport/break-even
+        it-passport/probability it-passport/basic-statistics
+    ''',
 }
 
 OVERRIDES = {
+    'it-passport/probability': ['it-passport/basic-statistics', 'it-passport/sets-venn', 'it-passport/logic-operations'],
+    'it-passport/basic-statistics': ['it-passport/probability', 'it-passport/kgi-kpi', 'it-passport/break-even'],
     'it-passport/information-design-accessibility': ['topics/acceptance-criteria', 'topics/as-is-to-be-gap', 'it-passport/personal-data-protection'],
     'it-passport/sets-venn': ['it-passport/logic-operations', 'fe/bit-operations', 'it-passport/base-conversion'],
     'it-passport/logic-operations': ['it-passport/sets-venn', 'fe/bit-operations', 'it-passport/base-conversion'],

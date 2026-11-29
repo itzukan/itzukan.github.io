@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>統計の基本｜平均値・中央値・最頻値とヒストグラム｜ITパスポート | IT図鑑</title>
+  <meta name="description" content="カフェの待ち時間を並べて平均値・中央値・最頻値を比較。ヒストグラムでの度数の読み方と、標準偏差が示すばらつきも学びます。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/it-passport/basic-statistics/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css?v=2">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <style>
+    .stat-values { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; padding: 0; margin: 12px 0; list-style: none; }
+    .stat-values li { text-align: center; padding-block: 5px; border-radius: 5px; background: #213751; font-weight: 750; }
+    .stat-values .middle { color: #b7f5e3; border: 1px solid #68cdb2; background: #1b473e; }
+    .histogram { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 12px; padding: 0; list-style: none; }
+    .histogram li { display: grid; grid-template-rows: 6rem auto; min-width: 0; text-align: center; }
+    .histogram .column { display: grid; align-items: end; margin-inline: 1px; border-bottom: 2px solid #87a3ba; background: repeating-linear-gradient(to top, #132036 0 23px, #2f4661 23px 24px); }
+    .histogram .bar { height: calc(var(--count) * 25%); background: #297c90; color: #fff; font-weight: 800; border-radius: 4px 4px 0 0; }
+    .histogram .zero { background: transparent; height: auto; }
+    .histogram small { padding: 4px 2px; font-size: .72rem; }
+    .spread { width: 100%; table-layout: fixed; text-align: center; font-size: .87rem; border-spacing: 3px; }
+    .spread th[scope=row] { width: 3rem; }
+    .spread td { padding-block: 4px; border-radius: 5px; background: #1d3049; color: #aaf2f8; overflow-wrap: anywhere; }
+  </style>
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="it-passport-basic-statistics">
+    <p class="topic">ITパスポート入門・テクノロジ系・基礎理論</p>
+    <h1>統計の基本｜平均値・中央値・最頻値とヒストグラム</h1>
+    <p class="lead">カフェで注文してから受け取るまで、何分くらい待つのでしょうか。8人の待ち時間を並べて、数字の中心とばらつきを見てみます。</p>
+    <section class="panel" aria-labelledby="center-title">
+      <h2 id="center-title">☕ 待ち時間8件を、小さい順に並べる</h2>
+      <p class="callout"><strong>💡 平均値は合計を件数で割った値。中央値は並べた真ん中。最頻値は最もよく出る値です。</strong></p>
+      <figure class="diagram">
+        <ol class="stat-values" aria-label="待ち時間を小さい順に並べた8件、単位は分">
+          <li>2</li><li>4</li><li>4</li><li class="middle">5</li><li class="middle">6</li><li>7</li><li>9</li><li>19</li>
+        </ol>
+        <figcaption>単位は分。8件なので、枠で囲った4番目と5番目の間が真ん中です。</figcaption>
+      </figure>
+      <ul class="cards">
+        <li><strong>平均値 · 7分</strong>合計56分 ÷ 8件。</li>
+        <li><strong>中央値（メジアン） · 5.5分</strong>真ん中の2件を平均する。 (5＋6) ÷ 2。</li>
+        <li><strong>最頻値（モード） · 4分</strong>4分が2件で最多。</li>
+      </ul>
+      <p>19分のような長い待ち時間があると、平均値は引き上げられます。中央値は順番で決まるので、この例では影響を受けにくい値です。</p>
+    </section>
+    <section class="panel" aria-labelledby="histogram-title">
+      <h2 id="histogram-title">📊 5分ごとに分けると、どの時間帯が多い？</h2>
+      <p class="callout"><strong>💡 ヒストグラムでは、横が値の区間、縦が件数を表します。この図は区間の幅を5分で揃えています。</strong></p>
+      <figure class="diagram">
+        <ul class="histogram" aria-label="カフェの待ち時間のヒストグラム">
+          <li><div class="column"><span class="bar" style="--count: 3">3件</span></div><small>0〜5分未満</small></li>
+          <li><div class="column"><span class="bar" style="--count: 4">4件</span></div><small>5〜10分未満</small></li>
+          <li><div class="column"><span class="bar zero">0件</span></div><small>10〜15分未満</small></li>
+          <li><div class="column"><span class="bar" style="--count: 1">1件</span></div><small>15〜20分未満</small></li>
+        </ul>
+        <figcaption>「5〜10分未満」は5分を含み、10分を含みません。5・6・7・9分の4件が入ります。</figcaption>
+      </figure>
+    </section>
+    <section class="panel" aria-labelledby="spread-title">
+      <h2 id="spread-title">📍 平均が同じでも、ばらつきは違う</h2>
+      <p class="callout"><strong>💡 標準偏差は、値が平均の周りにどれくらい散らばっているかを表します。</strong></p>
+      <table class="spread">
+        <caption>別の日の待ち時間 · 1つの●が1件</caption>
+        <thead><tr><td>分</td><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Aの日</th><td></td><td></td><td></td><td aria-label="3件">●<br>●<br>●</td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Bの日</th><td aria-label="1件">●</td><td></td><td></td><td aria-label="1件">●</td><td></td><td></td><td aria-label="1件">●</td></tr>
+        </tbody>
+      </table>
+      <p>どちらも平均は5分です。Aはすべて平均と同じなので標準偏差は0。Bは2分と8分にも分かれているので、標準偏差はAより大きくなります。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="3" data-correct="正解。合計は56分、データは8件なので、平均値は56 ÷ 8＝7分です。" data-retry="真ん中を探すのではなく、すべて足して件数で割ります。">
+        <fieldset>
+          <legend>待ち時間が2・4・4・5・6・7・9・19分でした。平均値は何分ですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>5.5分</label>
+          <label><input type="radio" name="answer" value="2" required>4分</label>
+          <label><input type="radio" name="answer" value="3" required>7分</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。8件なら真ん中は4番目と5番目の間です。中央値（メジアン）は (5＋6) ÷ 2＝5.5分です。" data-retry="偶数件なので、中央に最も近い2件を使います。">
+        <fieldset>
+          <legend>待ち時間が2・4・4・5・6・7・9・19分でした。中央値（メジアン）は何分ですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>5.5分</label>
+          <label><input type="radio" name="answer" value="2" required>5分</label>
+          <label><input type="radio" name="answer" value="3" required>7分</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="2" data-correct="正解。最頻値（モード）は、最も多く出る値です。4分だけが2件あり、ほかは1件ずつなので4分です。" data-retry="値の大きさではなく、同じ値が何回出たかを数えましょう。">
+        <fieldset>
+          <legend>待ち時間が2・4・4・5・6・7・9・19分でした。最頻値（モード）は何分ですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>7分</label>
+          <label><input type="radio" name="answer" value="2" required>4分</label>
+          <label><input type="radio" name="answer" value="3" required>19分</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="2" data-correct="正解。5・6・7・9分が該当するので4件です。5は含み、10は含まない区間です。" data-retry="5分ちょうどを含めて、10分より小さい値を拾います。">
+        <fieldset>
+          <legend>待ち時間が2・4・4・5・6・7・9・19分でした。ヒストグラムの「5分以上10分未満」に入るのは何件ですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>3件</label>
+          <label><input type="radio" name="answer" value="2" required>4件</label>
+          <label><input type="radio" name="answer" value="3" required>5件</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。平均はどちらも5分ですが、Bの日は平均から離れた値があるため、標準偏差が大きくなります。" data-retry="平均の大きさではなく、平均の周りにどれくらい散らばっているかを見ます。">
+        <fieldset>
+          <legend>Aの日は5・5・5分。Bの日は2・5・8分でした。標準偏差が大きいのはどちらですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>Aの日</label>
+          <label><input type="radio" name="answer" value="2" required>どちらも同じ</label>
+          <label><input type="radio" name="answer" value="3" required>Bの日</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="next-lesson"><a href="/materials/it-passport/practice/#setup-title" data-analytics-event="material_click" data-material-id="it-passport-dojo" data-click-location="lesson_end" data-learning-route="it-passport">ITパスポート道場で問題を解く →</a></p>
+    <p class="next-lesson"><a href="/materials/categories/#it-passport">ITパスポートの教材一覧へ</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/it-passport/probability/" data-analytics-event="material_click" data-material-id="it-passport-probability" data-click-location="related_lessons">
+            <strong>確率とは？ くじとコインで考える</strong>
+            <span>図書館のしおりとコイン投げを例に、確率の求め方、戻さず引くときの変化、余事象、順列と組合せを図解します。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/kgi-kpi/" data-analytics-event="material_click" data-material-id="it-passport-kgi-kpi" data-click-location="related_lessons">
+            <strong>KGIとKPIの違い</strong>
+            <span>オンライン書店が月の注文数を増やしたい。何を測れば途中で改善でき、最後に成果を確かめられるでしょうか。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/break-even/" data-analytics-event="material_click" data-material-id="it-passport-break-even" data-click-location="related_lessons">
+            <strong>損益分岐点とは？</strong>
+            <span>文化祭のジュース屋さんを例に、固定費・変動費と損益分岐点を図解。売れる杯数を動かして、赤字と黒字の境目を確かめます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/">無料教材一覧</a> · <a href="https://www.ipa.go.jp/shiken/syllabus/omgdg50000005kn1-att/syllabus_ip_ver6_5.pdf#page=39">ITパスポート試験の公式出題範囲（PDF）</a> · <a href="https://www.stat.go.jp/naruhodo/5_tokucho/chushin.html">総務省統計局の代表値の解説</a> · <a href="https://www.stat.go.jp/dstart/point/seminar/02/3-3-1.html">総務省統計局の記述統計量の解説</a></footer>
+</body>
+</html>
