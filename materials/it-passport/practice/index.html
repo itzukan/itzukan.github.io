@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ITパスポート道場｜無料問題・図解つき | IT図鑑</title>
-  <meta name="description" content="ITパスポートのオリジナル問題を無料で10問・20問・30問。ランダムに出題し、答え合わせのあとに図解で復習できます。">
+  <meta name="description" content="ITパスポートの無料問題を10問・20問・30問から選んで演習。答え合わせのあとに教材の図解を読み、間違えた問題だけ解き直せます。">
   <link rel="canonical" href="https://free.itzukan.com/materials/it-passport/practice/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/it-passport-lesson.css">
-  <script defer src="/assets/dojo-sync.js?v=4"></script>
-  <script defer src="/assets/it-passport-practice.js?v=11"></script>
+  <script defer src="/assets/dojo-sync.js?v=5"></script>
+  <script defer src="/assets/it-passport-practice.js?v=14"></script>
   <script defer src="/assets/analytics.js"></script>
-  <link rel="stylesheet" href="/assets/practice-dojo.css?v=4">
+  <link rel="stylesheet" href="/assets/practice-dojo.css?v=7">
 <link rel="stylesheet" href="/assets/materials-header.css?v=7"><script defer src="/assets/materials-header.js?v=7"></script><script defer src="/assets/material-pin-sync.js?v=13"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
 <body data-dojo="it-passport">
   <header data-library-header class="wrap">
@@ -21,7 +21,7 @@
   </header>
   <main class="wrap">
     <h1>ITパスポート道場</h1>
-    <p class="lead">問題を1問ずつ解いて、気になるところは教材の図解で復習できます。</p>
+    <p class="lead">試験に向けて、まずは10問。間違えた問題は図解で復習し、あとで解き直せます。</p>
     <section id="setup" class="panel" aria-labelledby="setup-title">
       <div class="resume" id="transfer-panel" hidden>
         <h2>別の端末からの続き</h2>
@@ -39,6 +39,10 @@
           <button type="button" data-sync-import class="secondary" hidden>このブラウザーの続きから再開して同期</button>
           <button type="button" data-sync-delete class="secondary" hidden>同期した途中経過を削除</button>
         </div>
+      </div>
+      <div class="resume" id="saved-practice-review" hidden>
+        <h2>前回の復習</h2>
+        <div class="actions"><button type="button" id="retry-saved-questions"></button></div>
       </div>
       <h2 id="setup-title" tabindex="-1">何問解きますか？</h2>
       <p id="bank-status" class="note" role="status">教材の確認問題を読み込み中…</p>
@@ -67,7 +71,7 @@
         </div>
         <div class="actions"><button type="button" id="next" hidden>次の問題</button></div>
       </div>
-      <div class="practice-continuity">
+      <div id="practice-continuity" class="practice-continuity">
         <div class="continuity-row">
           <p class="note" id="storage-status" role="status"></p>
           <button type="button" id="copy-progress">続きのリンクをコピー</button>
@@ -80,13 +84,27 @@
         <div id="review-content"></div>
         <a id="source">教材ページを開く</a>
       </details>
+      <div class="actions">
+        <button type="button" id="exit-practice-review" class="secondary" hidden>練習メニューに戻る</button>
+      </div>
     </section>
     <section id="summary" class="panel" aria-labelledby="summary-title" hidden>
       <h2 id="summary-title" tabindex="-1">結果</h2>
       <p id="score"></p>
+      <p id="practice-target" class="practice-target"></p>
+      <div id="practice-review-guide" class="practice-review-guide" aria-labelledby="practice-review-title">
+        <h3 id="practice-review-title"><span aria-hidden="true">💡 </span>次にやること</h3>
+        <p id="practice-review-note"></p>
+        <div class="actions">
+          <button type="button" id="retry-missed-questions" hidden></button>
+          <button type="button" id="practice-next-ten">もう10問解く</button>
+        </div>
+        <p class="note" id="practice-review-storage" hidden>このブラウザで、次に開いたときも解き直せます。</p>
+        <ul id="practice-review-materials" class="practice-review-materials"></ul>
+      </div>
       <p id="summary-sync-status" class="note" role="status"></p>
       <div class="actions">
-        <button type="button" id="again">もう一度解く</button>
+        <button type="button" id="again" class="secondary">同じ問題数で練習する</button>
         <button type="button" id="choose" class="secondary">問題数を選び直す</button>
       </div>
     </section>

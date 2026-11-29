@@ -14,6 +14,15 @@
 .practice-result[data-correct="false"] { color: #ffd1c9; }
 .practice-study-links:not([hidden]) { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 8px; }
 .practice-study-links a:not([hidden]) { display: inline-flex; align-items: center; min-height: 44px; }
+.practice-target { color: #ffe09b; font-weight: 750; }
+.practice-review-guide { margin-top: 14px; padding: 14px; border: 1px solid #b59852; border-inline-start: 4px solid #f8d381; border-radius: 10px; background: #222033; }
+.practice-review-guide h3 { margin: 0 0 4px; color: #ffe09b; font-size: 1.1rem; }
+.practice-review-materials { display: grid; gap: 8px; padding: 0; list-style: none; }
+.practice-review-materials:empty { display: none; }
+.practice-review-materials li { padding: 6px 10px; border: 1px solid #496886; border-radius: 8px; background: #0e192c; }
+.practice-review-materials li a { display: flex; align-items: center; min-height: 44px; font-weight: 750; }
+.practice-review-materials summary { min-height: 44px; padding-block: 8px; color: #c1d0e4; cursor: pointer; }
+.practice-review-materials details p { margin-bottom: 8px; overflow-wrap: anywhere; }
 #review { margin-top: 6px; }
 #review summary { min-height: 44px; padding-block: 8px; color: #8beaf6; cursor: pointer; }
 #review iframe { display: block; width: 100%; min-height: 140px; margin-block: 8px; border: 1px solid #344a66; border-radius: 8px; background: #0b1120; }

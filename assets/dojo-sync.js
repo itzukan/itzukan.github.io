@@ -12,6 +12,7 @@
   const endpoint = location.origin === 'https://free.itzukan.com'
     ? 'https://sync.itzukan.com/api/dojo-sync/' : '/api/dojo-sync/';
   let sessionKey = null;
+  let accountEmail = null;
   let version = null;
   let snapshot = null;
   let busy = false;
@@ -46,6 +47,7 @@
 
   function restoreGuest(message) {
     sessionKey = version = snapshot = null;
+    accountEmail = null;
     blocked = false;
     status.textContent = message;
     changed();
@@ -140,6 +142,7 @@
           return;
         }
         sessionKey = current.sessionKey;
+        accountEmail = current.accountEmail ?? null;
         version = snapshot = null;
         await readProgress();
         status.textContent = '';
@@ -160,6 +163,16 @@
     if (document.visibilityState === 'visible') syncAccount();
   });
 
-  window.dojoSync = { signedIn: () => !!sessionKey, snapshot: () => snapshot, save };
-  syncAccount();
+  const ready = syncAccount();
+  window.dojoSync = {
+    signedIn: () => !!sessionKey, snapshot: () => snapshot, save,
+    async reviewStorageKey() {
+      await ready;
+      if (!sessionKey) return 'itzukan.it-passport.review.v1.guest';
+      if (!accountEmail || !window.crypto?.subtle) return null;
+      const data = new TextEncoder().encode(accountEmail.trim().toLowerCase());
+      const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', data));
+      return 'itzukan.it-passport.review.v1.' + Array.from(digest, byte => byte.toString(16).padStart(2, '0')).join('');
+    },
+  };
 })();

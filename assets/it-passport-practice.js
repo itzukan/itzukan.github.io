@@ -9,6 +9,7 @@
   const studyLinks = get('practice-study-links');
   const studyLesson = get('practice-lesson');
   const studySqlTrial = get('practice-sql-trial');
+  const reviewGuide = get('practice-review-guide');
   const parser = new DOMParser();
   const course = document.body.dataset.dojo;
   const series = ['fe', 'fe-b', 'fe-b-security'].includes(course) ? course : 'it-passport';
@@ -22,6 +23,11 @@
   let savedRaw = null;
   let resumable = null;
   let imported = null;
+  let reviewing = false;
+  let reviewEntry = '';
+  let reviewBatch = [];
+  let accountRevision = 0;
+  let savedReview = Promise.resolve(false);
   const syncPanel = get('dojo-sync');
   const syncImport = document.querySelector('[data-sync-import]');
   const sync = window.dojoSync;
@@ -111,6 +117,7 @@
       get('retry').hidden = !partial && bank.length > 0;
       showResume();
       showTransfer();
+      void showSavedReview();
     } catch {
       get('bank-status').textContent = '問題を読み込めませんでした。再読み込みを試してください。';
       get('retry').hidden = false;
@@ -257,6 +264,7 @@
   }
 
   function saveProgress(replace = false) {
+    if (reviewing) return;
     const status = get('storage-status');
     if (sync?.signedIn()) {
       syncImport.hidden = true;
@@ -343,7 +351,12 @@
     if (answers[index] !== undefined) showAnswer(answers[index]);
   }
 
-  function openExercise() {
+  function openExercise(isReview = false) {
+    reviewing = isReview;
+    if (reviewGuide) {
+      get('practice-continuity').hidden = isReview;
+      get('exit-practice-review').hidden = !isReview;
+    }
     get('setup').hidden = true;
     get('summary').hidden = true;
     get('exercise').hidden = false;
@@ -355,13 +368,21 @@
     const params = new URLSearchParams(location.search);
     if (params.get('utm_source')?.toLowerCase() === 'itzukan_qa' ||
         params.get('utm_medium')?.toLowerCase() === 'qa') return;
-    window.gtag?.('event', event, { question_count: questions.length });
+    window.gtag?.('event', event, {
+      question_count: questions.length,
+      ...(reviewing ? { review_entry: reviewEntry } : {}),
+    });
   }
 
-  function start(count) {
+  function start(count, avoidPrevious = false) {
     if (count > bank.length) return;
     closeTransfer();
-    questions = shuffled(bank).slice(0, count).map(question => ({
+    const candidates = shuffled(bank);
+    if (avoidPrevious) {
+      const previous = new Set(questions.map(question => question.id));
+      candidates.sort((left, right) => Number(previous.has(left.id)) - Number(previous.has(right.id)));
+    }
+    questions = candidates.slice(0, count).map(question => ({
       ...question,
       choices: shuffled(question.choices),
     }));
@@ -456,9 +477,109 @@
     draft = null;
     saveProgress();
     showAnswer(selected);
-    if (answers.length === questions.length) trackPractice('it_passport_dojo_complete');
+    if (answers.length === questions.length) {
+      if (reviewGuide) savedReview = saveReview();
+      trackPractice(reviewing ? 'it_passport_dojo_review_complete' : 'it_passport_dojo_complete');
+    }
     get('result').focus();
   });
+
+  async function showSavedReview() {
+    if (!reviewGuide) return;
+    const panel = get('saved-practice-review');
+    const button = get('retry-saved-questions');
+    const revision = accountRevision;
+    panel.hidden = true;
+    button.onclick = null;
+    try {
+      await savedReview;
+      const key = await sync?.reviewStorageKey();
+      if (!key || revision !== accountRevision) return;
+      const ids = JSON.parse(localStorage.getItem(key));
+      if (!Array.isArray(ids)) return;
+      const saved = bank.filter(question => ids.includes(question.id));
+      if (!saved.length) return;
+      button.textContent = '前回間違えた' + saved.length + '問を解き直す';
+      button.onclick = () => startReview(saved, 'saved_review');
+      panel.hidden = false;
+    } catch { /* The regular practice is available without browser storage. */ }
+  }
+
+  async function saveReview() {
+    const revision = accountRevision;
+    const missed = questions.filter((question, position) => answers[position] !== question.answer);
+    const fromReview = reviewing;
+    const solved = new Set(questions.filter(question => !missed.includes(question)).map(question => question.id));
+    try {
+      const key = await sync?.reviewStorageKey();
+      if (!key || revision !== accountRevision) return;
+      const saved = fromReview ? JSON.parse(localStorage.getItem(key)) : [];
+      const pending = fromReview
+        ? (Array.isArray(saved) ? saved.filter(id => !solved.has(id)) : [])
+        : missed.map(question => question.id);
+      if (pending.length) localStorage.setItem(key, JSON.stringify(pending));
+      else localStorage.removeItem(key);
+      return pending.length > 0;
+    } catch { /* Immediate review remains available from the result screen. */ }
+    return false;
+  }
+
+  function startReview(items, entry) {
+    if (!items.length) return;
+    closeTransfer();
+    questions = items.map(question => ({ ...question, choices: shuffled(question.choices) }));
+    index = 0;
+    answers = [];
+    draft = null;
+    reviewEntry = entry;
+    openExercise(true);
+    trackPractice('it_passport_dojo_review_start');
+  }
+
+  function showReviewGuide(missed) {
+    reviewBatch = missed;
+    const grouped = new Map();
+    for (const question of missed) {
+      if (!grouped.has(question.path)) grouped.set(question.path, []);
+      grouped.get(question.path).push(question);
+    }
+    get('practice-review-note').textContent = missed.length
+      ? '今回間違えた問題から、読み直す教材をまとめました。'
+      : '全問正解！ 次は別の問題に挑戦しましょう。';
+    const ranked = [...grouped.values()].sort((left, right) => right.length - left.length);
+    get('practice-review-materials').replaceChildren(...ranked.map(items => {
+      const [{ title, path }] = items;
+      const card = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = path;
+      link.textContent = title;
+      const details = document.createElement('details');
+      const heading = document.createElement('summary');
+      heading.textContent = '間違えた問題を確認する（' + items.length + '問）';
+      details.append(heading);
+      for (const question of items) {
+        const prompt = document.createElement('p');
+        prompt.textContent = question.prompt;
+        const answer = document.createElement('p');
+        answer.textContent = '正解は「' + question.choices.find(choice => choice.value === question.answer).text + '」。' + question.explanation;
+        details.append(prompt, answer);
+      }
+      card.append(link, details);
+      return card;
+    }));
+    const sameSize = questions.length === 10;
+    get('again').hidden = sameSize || reviewing;
+    get('retry-missed-questions').hidden = !missed.length;
+    get('retry-missed-questions').textContent = '間違えた' + missed.length + '問を解き直す';
+    get('practice-next-ten').classList.toggle('secondary', missed.length > 0);
+    get('practice-next-ten').disabled = bank.length < 10;
+    const storageNote = get('practice-review-storage');
+    storageNote.hidden = true;
+    const revision = accountRevision;
+    void savedReview.then(saved => {
+      if (revision === accountRevision && reviewBatch === missed && missed.length && saved) storageNote.hidden = false;
+    });
+  }
 
   get('next').addEventListener('click', () => {
     if (get('next').hidden) return;
@@ -467,30 +588,45 @@
       saveProgress();
       return;
     }
-    if (sync?.signedIn()) {
+    if (!reviewing && sync?.signedIn()) {
       const status = get('summary-sync-status');
       if (!sync.save(null, message => {
         status.textContent = message;
         if (questions.length && !get('setup').hidden) showResume();
       })) status.textContent = '同期できませんでした。';
-    } else {
+    } else if (!reviewing) {
       try {
         if (localStorage.getItem(storageKey) === savedRaw) localStorage.removeItem(storageKey);
       } catch {}
     }
-    const correctCount = answers.filter((answer, position) => answer === questions[position].answer).length;
+    const missed = questions.filter((question, position) => answers[position] !== question.answer);
+    const correctCount = questions.length - missed.length;
     get('exercise').hidden = true;
     get('summary').hidden = false;
     get('score').textContent = questions.length + '問中 ' + correctCount + '問正解';
+    if (reviewGuide) {
+      const target = Math.ceil(questions.length * 0.8);
+      const remaining = target - correctCount;
+      get('practice-target').textContent = reviewing ? '間違えた問題の解き直し'
+        : remaining <= 0 ? '🎯 今回の練習目標クリア'
+        : '🎯 練習目標の' + target + '問まであと' + remaining + '問';
+      showReviewGuide(missed);
+    }
     get('summary-title').focus();
   });
+  get('retry-missed-questions')?.addEventListener('click', () => startReview(reviewBatch, 'result'));
+  get('practice-next-ten')?.addEventListener('click', () => start(10, true));
   get('again').addEventListener('click', () => start(questions.length));
-  get('choose').addEventListener('click', () => {
+  function showSetup() {
     get('summary').hidden = true;
+    get('exercise').hidden = true;
     get('setup').hidden = false;
     showResume();
+    void showSavedReview();
     get('setup-title').focus();
-  });
+  }
+  get('choose').addEventListener('click', showSetup);
+  get('exit-practice-review')?.addEventListener('click', showSetup);
   get('resume').addEventListener('click', () => {
     if (!resumable) return;
     closeTransfer();
@@ -499,6 +635,9 @@
     if (!sync?.signedIn()) saveProgress();
   });
   syncPanel?.addEventListener('dojo-sync-change', () => {
+    accountRevision++;
+    reviewing = false;
+    reviewBatch = [];
     questions = [];
     index = 0;
     answers = [];
@@ -522,6 +661,7 @@
     get('setup').hidden = false;
     showResume();
     showTransfer();
+    void showSavedReview();
   });
   syncImport?.addEventListener('click', () => {
     if (!sync?.signedIn() || sync.snapshot()) return;
