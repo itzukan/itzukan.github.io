@@ -33,9 +33,10 @@
       <ol class="visual-steps lesson-flow">
         <li><span aria-hidden="true">📝</span><div><strong>① 変更を申請する</strong><small>送料の表示方法を変えたいと申請。変更内容を記録する。</small></div></li>
         <li><span aria-hidden="true">✅</span><div><strong>② 変更管理で承認する</strong><small>送料の計算や注文確認画面への影響を調べ、変更してよいか決める。</small></div></li>
-        <li><span aria-hidden="true">📦</span><div><strong>③ リリースを準備して展開する</strong><small>確認済みの変更をまとめ、公開日時と手順を決めて本番に反映する。</small></div></li>
+        <li><span aria-hidden="true">📦</span><div><strong>③ リリース準備と展開（デプロイ）</strong><small>確認済みの変更をまとめ、公開日時と手順を決めて本番に反映する。</small></div></li>
       </ol>
-      <p class="note">本番への反映を「展開」と呼びます。公開前に変更内容を確認し、問題が起きたときの切り戻し手順も準備しておきます。</p>
+      <p class="note">この例の<strong>展開（デプロイ）</strong>は、新しい版を本番環境に反映する作業です。問題が起きたときに前の版へ戻す<strong>切り戻し（ロールバック）</strong>の手順も準備します。</p>
+      <p class="note">IPAのシラバスでは、この範囲を「リリース及び展開管理」と表記しています。</p>
     </section>
     <section class="panel" aria-labelledby="quiz-title">
       <h2 id="quiz-title">確認問題</h2>
@@ -59,7 +60,7 @@
         <button type="submit">答えを確認</button>
         <output aria-live="polite"></output>
       </form>
-      <form class="quiz" data-answer="1" data-correct="正解。変更したものを本番環境へ反映する作業を展開と呼びます。" data-retry="『本番環境に反映』という操作に注目しましょう。">
+      <form class="quiz" data-answer="1" data-correct="正解。確認済みの変更を本番環境に反映する作業が展開（デプロイ）です。" data-retry="『本番環境に反映』という操作に注目しましょう。">
         <fieldset>
           <legend>公開日時になり、確認済みの変更を本番環境に反映しました。この作業を何と呼びますか？</legend>
           <label><input type="radio" name="answer" value="1" required>展開</label>
