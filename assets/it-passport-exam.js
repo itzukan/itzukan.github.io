@@ -359,9 +359,12 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
       if (cloud === connection) renderSetup();
     }
   });
-  window.addEventListener('focus', () => {
-    if (!get('setup').hidden && !pending && !cloud?.conflict) void refresh();
-  });
+  function refreshOnReturn() {
+    if (document.visibilityState === 'visible' && !get('setup').hidden && !pending && !cloud?.conflict) void refresh();
+  }
+  window.addEventListener('focus', refreshOnReturn);
+  window.addEventListener('pageshow', refreshOnReturn);
+  document.addEventListener('visibilitychange', refreshOnReturn);
   get('dojo-sync')?.addEventListener('dojo-sync-change', () => {
     exercise.hidden = true;
     results.hidden = true;
