@@ -101,7 +101,7 @@ GROUPS = {
     ''',
     '経営・計画': '''
         it-passport/swot it-passport/kgi-kpi it-passport/break-even
-        it-passport/project-schedule topics/as-is-to-be-gap
+        it-passport/project-schedule topics/as-is-to-be-gap it-passport/ppm
     ''',
     '検索とデータ構造': '''
         fe-b/first-match fe/binary-search fe-b/binary-boundary fe-b/insertion-position
@@ -154,6 +154,8 @@ GROUPS = {
 }
 
 OVERRIDES = {
+    'it-passport/ppm': ['it-passport/swot', 'it-passport/kgi-kpi', 'it-passport/break-even'],
+    'it-passport/swot': ['it-passport/ppm', 'it-passport/kgi-kpi', 'it-passport/break-even'],
     'topics/jwt-and-session': [MANUAL, 'fe-b-security/session-revoke', 'topics/oauth-and-oidc'],
     'fe-b-security/session-revoke': ['topics/jwt-and-session', 'fe-b-security/offboarding-access', MANUAL],
     'telework/screen-sharing': ['telework/meeting-audio', 'telework/work-files', 'fe-b-security/share-permissions'],
