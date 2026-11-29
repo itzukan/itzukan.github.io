@@ -55,7 +55,9 @@
   } catch (e) {
     // Storage may be disabled. URL flag still works for this page.
   }
-  var excluded = setting === '1';
+  var dojoQa = document.body.dataset.dojo === 'it-passport' &&
+    (query.get('utm_source')?.trim().toLowerCase() === 'itzukan_qa' || query.get('utm_medium')?.trim().toLowerCase() === 'qa');
+  var excluded = setting === '1' || dojoQa;
   if (setting !== '0' && !excluded) {
     try { excluded = window.localStorage.getItem(key) === '1'; } catch (e) {}
   }

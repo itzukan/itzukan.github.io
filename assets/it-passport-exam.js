@@ -1,6 +1,6 @@
 'use strict';
 
-window.createItPassportExam = ({ sync, shuffled, showSetup, startTenFromQuick }) => {
+window.createItPassportExam = ({ sync, shuffled, showSetup, startTenFromQuick, trackDojo, trackLaterReview }) => {
   const get = id => document.getElementById(id);
   const count = 100;
   const subjects = ['ストラテジ系', 'マネジメント系', 'テクノロジ系'];
@@ -543,6 +543,9 @@ window.createItPassportExam = ({ sync, shuffled, showSetup, startTenFromQuick })
     if (batchMode) advanceBatch(batchMode, id);
     else if (!correct) advanceSubject(current, question.subject);
     save();
+    if (batchMode === 'quick' && !practice.quick) {
+      trackDojo('it_passport_quick_complete', { question_count: batch.total });
+    }
     get('exam-review-remaining').textContent = batch
       ? (batch.total - batch.queue.length) + ' / ' + batch.total + '問 回答済み'
       : '残り' + remainingQuestions().filter(item => item.question.subject === question.subject).length + '問';
@@ -638,6 +641,8 @@ window.createItPassportExam = ({ sync, shuffled, showSetup, startTenFromQuick })
       practice[mode] = { queue, total: queue.length, draft: null };
       if (mode === 'quick') practice.quick.history = [];
       save();
+      if (mode === 'quick') trackDojo('it_passport_quick_start', { question_count: queue.length });
+      else trackLaterReview(queue.length);
     }
     showReviewQuestion(mode);
   });
@@ -657,11 +662,15 @@ window.createItPassportExam = ({ sync, shuffled, showSetup, startTenFromQuick })
     }
     practice.daily = { queue, total: queue.length, draft: null };
     save();
+    trackDojo('it_passport_quick_retry_start', { question_count: queue.length });
     quickResult.hidden = true;
     showReviewQuestion('daily');
   });
   get('quick-result-ten').addEventListener('click', () => {
-    if (startTenFromQuick()) quickResult.hidden = true;
+    if (startTenFromQuick()) {
+      quickResult.hidden = true;
+      trackDojo('it_passport_quick_ten_start', { question_count: 10 });
+    }
   });
   get('quick-result-last').addEventListener('click', () => {
     quickResult.hidden = true;

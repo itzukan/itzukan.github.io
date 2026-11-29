@@ -31,7 +31,9 @@
   const syncPanel = get('dojo-sync');
   const syncImport = document.querySelector('[data-sync-import]');
   const sync = window.dojoSync;
-  const exam = window.createItPassportExam?.({ sync, shuffled, showSetup, startTenFromQuick });
+  const exam = window.createItPassportExam?.({ sync, shuffled, showSetup, startTenFromQuick, trackDojo, trackLaterReview });
+  let laterDojoVisit = false;
+  if (series === 'it-passport') window.addEventListener('pageshow', recordDojoVisit);
   const transferPrefix = '#resume=v1.';
   let transferToken = location.hash.startsWith('#resume=') ? location.hash : '';
   if (transferToken) history.replaceState(history.state, '', location.pathname + location.search);
@@ -375,12 +377,35 @@
     showQuestion();
   }
 
-  function trackPractice(event) {
-    if (series !== 'it-passport' || window.itzukanAnalyticsOptOut) return;
+  function dojoAnalyticsEnabled() {
+    if (series !== 'it-passport' || window.itzukanAnalyticsOptOut || typeof window.gtag !== 'function') return false;
     const params = new URLSearchParams(location.search);
-    if (params.get('utm_source')?.toLowerCase() === 'itzukan_qa' ||
-        params.get('utm_medium')?.toLowerCase() === 'qa') return;
-    window.gtag?.('event', event, {
+    return params.get('utm_source')?.trim().toLowerCase() !== 'itzukan_qa' &&
+      params.get('utm_medium')?.trim().toLowerCase() !== 'qa';
+  }
+
+  function recordDojoVisit() {
+    if (!dojoAnalyticsEnabled()) return;
+    const key = 'itzukan.it-passport.dojo-first-day.v1';
+    const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo' }).format(new Date());
+    try {
+      const firstDay = localStorage.getItem(key);
+      const valid = /^\d{4}-\d{2}-\d{2}$/.test(firstDay ?? '');
+      laterDojoVisit = valid && firstDay < today;
+      if (!valid || firstDay > today) localStorage.setItem(key, today);
+    } catch { /* The review still works when browser storage is unavailable. */ }
+  }
+
+  function trackDojo(event, data) {
+    if (dojoAnalyticsEnabled()) window.gtag('event', event, data);
+  }
+
+  function trackLaterReview(count) {
+    if (laterDojoVisit) trackDojo('it_passport_daily_review_return', { question_count: count });
+  }
+
+  function trackPractice(event) {
+    trackDojo(event, {
       question_count: questions.length,
       ...(reviewing ? { review_entry: reviewEntry } : {}),
     });
