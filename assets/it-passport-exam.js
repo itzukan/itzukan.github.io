@@ -19,8 +19,12 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
   const clear = get('exam-clear');
   let bank = new Map();
   let state = null;
+  let practice = null;
+  let importLegacy = false;
   let key = null;
   let revision = 0;
+  let ready = Promise.resolve();
+  let loadingAccount = true;
   let cloud = null;
   let pending = false;
   let edits = 0;
@@ -69,11 +73,49 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
     return saved;
   }
 
+  function snapshotOfState() {
+    return practice ? { ...state, practiceReview: practice } : state;
+  }
+
+  function restoreSnapshot(snapshot) {
+    state = validated(snapshot);
+    const stored = snapshot?.practiceReview;
+    importLegacy = !stored;
+    practice = Array.isArray(stored?.missed) ? { missed: [...new Set(stored.missed.filter(id => bank.has(id)))] } : null;
+    const legacy = state?.review?.daily;
+    const daily = stored?.daily ?? (legacy && {
+      ...legacy, queue: legacy.queue.map(position => state.round[position][0]),
+    });
+    if (legacy) delete state.review.daily;
+    if (!daily || !Array.isArray(daily.queue) || !Number.isInteger(daily.total) || daily.total < 1 || daily.total > 3) return;
+    const due = new Set(dueIds());
+    const queue = [...new Set(daily.queue.filter(id => due.has(id)))].slice(0, daily.total);
+    if (!queue.length) return;
+    practice ??= { missed: [] };
+    practice.daily = {
+      queue, total: daily.total,
+      draft: queue[0] === daily.queue[0] && bank.get(queue[0]).choices.some(choice => choice.value === daily.draft) ? daily.draft : null,
+    };
+  }
+
+  function importPreviousPractice(accountKey) {
+    if (!accountKey || !importLegacy || cloud?.error || cloud?.conflict || (cloud?.version && !state && !practice)) return;
+    try {
+      const ids = JSON.parse(localStorage.getItem(accountKey));
+      if (!Array.isArray(ids)) return;
+      const missed = [...new Set(ids.filter(id => bank.has(id)))];
+      if (!missed.length) return;
+      practice = { ...practice, missed };
+      importLegacy = false;
+      save();
+    } catch { /* The current review remains available without browser storage. */ }
+  }
+
   function storeLocally() {
     storageAvailable = false;
     try {
       if (!key) return;
-      if (state) localStorage.setItem(key, JSON.stringify({ exam: state, pending, version: cloud?.version }));
+      if (state || practice) localStorage.setItem(key, JSON.stringify({ exam: snapshotOfState(), pending, version: cloud?.version }));
       else localStorage.removeItem(key);
       storageAvailable = true;
     } catch { /* The cloud copy can still be used when browser storage is unavailable. */ }
@@ -90,11 +132,12 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
     get('exam-result-storage').textContent = message;
     get('exam-review-storage').textContent = message;
     const setupStatus = get('exam-sync-status');
-    setupStatus.textContent = state || cloud?.loading || cloud?.error || cloud?.conflict ? message : '';
+    setupStatus.textContent = state || practice || cloud?.loading || cloud?.error || cloud?.conflict ? message : '';
     setupStatus.hidden = !setupStatus.textContent;
     reload.hidden = !cloud || !(cloud.conflict || cloud.error);
     reload.disabled = Boolean(cloud?.loading || cloud?.saving);
-    clear.hidden = !cloud || !state || cloud.version == null;
+    clear.hidden = !cloud || !(state || practice?.missed.length) || cloud.version == null;
+    clear.textContent = state ? '同期した記録を削除' : '同期した復習を削除';
     clear.disabled = Boolean(cloud?.loading || cloud?.saving || cloud?.conflict || cloud?.error);
   }
 
@@ -113,7 +156,7 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
     try {
       while (cloud === connection && pending) {
         const written = edits;
-        const { version } = await connection.request('PUT', { version: connection.version, snapshot: state });
+        const { version } = await connection.request('PUT', { version: connection.version, snapshot: snapshotOfState() });
         if (cloud !== connection) return;
         connection.version = version;
         pending = written !== edits;
@@ -138,13 +181,13 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
       if (cloud !== connection) return;
       connection.error = false;
       connection.conflict = false;
-      if (pending && JSON.stringify(snapshot) === JSON.stringify(state)) pending = false;
+      if (pending && JSON.stringify(snapshot) === JSON.stringify(snapshotOfState())) pending = false;
       if (pending && !discardLocal && !(connection.version === undefined ? version === null : connection.version === version)) {
         connection.conflict = true;
       } else {
         connection.version = version;
         if (!pending || discardLocal) {
-          state = validated(snapshot);
+          restoreSnapshot(snapshot);
           pending = false;
         }
         storeLocally();
@@ -163,18 +206,18 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
   function renderSetup() {
     open.textContent = state?.finished ? '前回の結果を見る' : state ? '100問の続きから' : '100問通しを始める';
     restart.hidden = !state;
-    restart.disabled = Boolean(cloud?.loading);
-    open.disabled = bank.size < count || Boolean(cloud?.loading);
+    restart.disabled = loadingAccount || Boolean(cloud?.loading);
+    open.disabled = loadingAccount || bank.size < count || Boolean(cloud?.loading);
     reviewResume.hidden = state?.review?.current == null;
     reviewResume.disabled = open.disabled;
-    const remaining = state?.finished ? remainingQuestions().length : 0;
-    const daily = state?.review?.daily;
+    const remaining = dueIds().length;
+    const daily = practice?.daily;
     dailyCard.hidden = !remaining;
     dailyOpen.disabled = open.disabled;
     dailyOpen.textContent = daily ? '今日の復習の続きから' : '復習を' + Math.min(3, remaining) + '問解く';
     get('exam-daily-count').textContent = daily
       ? '今回の復習はあと' + daily.queue.length + '問。'
-      : '100問通しの復習が' + remaining + '問残っています。';
+      : '復習が' + remaining + '問残っています。';
     get('exam-saved').textContent = state && !state.finished
       ? state.answers.filter(answer => answer !== null).length + ' / ' + count + '問 回答済み'
       : '';
@@ -183,6 +226,7 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
 
   async function loadSavedState() {
     const current = ++revision;
+    loadingAccount = true;
     open.disabled = true;
     restart.hidden = true;
     reviewResume.hidden = true;
@@ -199,11 +243,14 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
       saved = key ? JSON.parse(localStorage.getItem(key)) : null;
       storageAvailable = Boolean(key);
     } catch { storageAvailable = false; }
-    state = validated(saved?.exam ?? saved);
-    pending = Boolean(request && state && (saved.pending ?? true));
+    restoreSnapshot(saved?.exam ?? saved);
+    pending = Boolean(request && (state || practice) && (saved.pending ?? true));
     cloud = request ? { request, version: saved?.version } : null;
     if (cloud) await refresh();
-    else renderSetup();
+    if (revision !== current) return;
+    importPreviousPractice(accountKey);
+    loadingAccount = false;
+    renderSetup();
   }
 
   function start() {
@@ -215,6 +262,10 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
       index: 0,
       finished: false,
     };
+    const due = new Set(dueIds());
+    for (const id of practice?.daily?.queue || []) {
+      if (!due.has(id)) advanceDaily(id);
+    }
     save();
     showQuestion();
   }
@@ -324,9 +375,44 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
   }
 
   function remainingQuestions() {
+    if (!state?.finished) return [];
     const cleared = new Set(state.review?.cleared);
     return state.round.map(([id], index) => ({ question: bank.get(id), index }))
       .filter(({ question, index }) => state.answers[index] !== question.answer && !cleared.has(index));
+  }
+
+  function dueIds() {
+    return [...new Set([...(practice?.missed || []), ...remainingQuestions().map(item => item.question.id)])];
+  }
+
+  function advanceSubject(index, subject) {
+    const remaining = remainingQuestions().filter(item => item.question.subject === subject);
+    const next = remaining.find(item => item.index > index) || remaining[0];
+    state.review.current = next?.index ?? null;
+    state.review.draft = null;
+    return next;
+  }
+
+  function advanceDaily(id) {
+    const daily = practice?.daily;
+    if (!daily?.queue.includes(id)) return;
+    if (daily.queue[0] === id) daily.draft = null;
+    daily.queue = daily.queue.filter(item => item !== id);
+    if (!daily.queue.length) delete practice.daily;
+  }
+
+  function clearQuestion(id) {
+    const exam = remainingQuestions().find(item => item.question.id === id);
+    const inPractice = practice?.missed.includes(id);
+    if (!exam && !inPractice) return false;
+    if (inPractice) practice.missed = practice.missed.filter(item => item !== id);
+    if (exam) {
+      state.review ??= { cleared: [], current: null, draft: null };
+      state.review.cleared.push(exam.index);
+      if (state.review.current === exam.index) advanceSubject(exam.index, exam.question.subject);
+    }
+    advanceDaily(id);
+    return true;
   }
 
   function renderReviewChoices(remaining) {
@@ -355,11 +441,11 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
 
   function showReviewQuestion(fromDaily = false) {
     dailyMode = fromDaily;
-    const { daily } = state.review;
-    const current = dailyMode ? daily.queue[0] : state.review.current;
-    const draft = dailyMode ? daily.draft : state.review.draft;
-    const [id, order] = state.round[current];
+    const daily = practice?.daily;
+    const id = dailyMode ? daily.queue[0] : state.round[state.review.current][0];
     const question = bank.get(id);
+    const order = state?.round.find(entry => entry[0] === id)?.[1] ?? question.choices.map(choice => choice.value);
+    const draft = dailyMode ? daily.draft : state.review.draft;
     get('setup').hidden = true;
     results.hidden = true;
     reviewExercise.hidden = false;
@@ -378,38 +464,29 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
 
   function gradeReview(event) {
     event.preventDefault();
-    const review = state.review;
-    const { cleared, daily } = review;
-    const current = dailyMode ? daily.queue[0] : review.current;
-    const draft = dailyMode ? daily.draft : review.draft;
-    if (current === null || draft === null) return;
-    const question = bank.get(state.round[current][0]);
+    const daily = practice?.daily;
+    const current = state?.review?.current;
+    const id = dailyMode ? daily?.queue[0] : state?.round[current]?.[0];
+    const draft = dailyMode ? daily?.draft : state?.review?.draft;
+    if (!id || draft == null) return;
+    const question = bank.get(id);
     const correct = question.answer === draft;
-    if (correct) cleared.push(current);
-    const remaining = remainingQuestions().filter(item => item.question.subject === question.subject);
-    const next = remaining.find(item => item.index > current) || remaining[0];
-    if (!dailyMode || (correct && review.current === current)) {
-      review.current = next?.index ?? null;
-      review.draft = null;
-    }
-    if (daily && (dailyMode || correct)) {
-      if (daily.queue[0] === current) daily.draft = null;
-      daily.queue = daily.queue.filter(position => position !== current);
-      if (!daily.queue.length) delete review.daily;
-    }
+    if (correct) clearQuestion(id);
+    else if (dailyMode) advanceDaily(id);
+    else advanceSubject(current, question.subject);
     save();
     get('exam-review-fields').disabled = true;
     reviewForm.querySelector('button').hidden = true;
     get('exam-review-remaining').textContent = dailyMode
       ? (daily.total - daily.queue.length) + ' / ' + daily.total + '問 解き直し済み'
-      : '残り' + remaining.length + '問';
+      : '残り' + remainingQuestions().filter(item => item.question.subject === question.subject).length + '問';
     get('exam-review-verdict').textContent = correct ? '正解。復習リストから外しました。'
       : '不正解。正解は「' + question.choices.find(choice => choice.value === question.answer).text + '」です。';
     get('exam-review-explanation').textContent = question.explanation;
     get('exam-review-lesson').href = question.path;
     const nextButton = get('exam-review-next');
-    nextButton.hidden = dailyMode ? !review.daily : !next;
-    nextButton.textContent = !dailyMode && next?.index === current ? 'もう一度解く' : '次の復習問題';
+    nextButton.hidden = dailyMode ? !practice.daily : state.review.current === null;
+    nextButton.textContent = !dailyMode && state.review.current === current ? 'もう一度解く' : '次の復習問題';
     const feedback = get('exam-review-feedback');
     feedback.dataset.correct = String(correct);
     feedback.hidden = false;
@@ -450,17 +527,18 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
     else start();
   });
   dailyOpen.addEventListener('click', () => {
-    state.review ??= { cleared: [], current: null, draft: null };
-    if (!state.review.daily) {
-      const queue = remainingQuestions().slice(0, 3).map(item => item.index);
-      state.review.daily = { queue, total: queue.length, draft: null };
+    practice ??= { missed: [] };
+    if (!practice.daily) {
+      const queue = dueIds().slice(0, 3);
+      if (!queue.length) return;
+      practice.daily = { queue, total: queue.length, draft: null };
       save();
     }
     showReviewQuestion(true);
   });
   reviewResume.addEventListener('click', () => showReviewQuestion());
   reviewForm.addEventListener('change', event => {
-    const progress = dailyMode ? state.review.daily : state.review;
+    const progress = dailyMode ? practice.daily : state.review;
     progress.draft = event.target.value;
     save();
   });
@@ -496,7 +574,8 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
     }
   });
   clear.addEventListener('click', async () => {
-    if (!window.confirm('100問通しの同期した記録を削除しますか？')) return;
+    const message = state ? '100問通しと復習の同期した記録を削除しますか？' : '同期した復習リストを削除しますか？';
+    if (!window.confirm(message)) return;
     const connection = cloud;
     connection.loading = true;
     renderSetup();
@@ -505,6 +584,7 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
       if (cloud !== connection) return;
       connection.version = version;
       state = null;
+      practice = null;
       pending = false;
       storeLocally();
     } catch (error) {
@@ -532,19 +612,40 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
       get(id).replaceChildren();
     }
     state = null;
+    practice = null;
     key = null;
     cloud = null;
     pending = false;
     get('exam-saved').textContent = '';
-    void loadSavedState();
+    ready = loadSavedState();
   });
 
   return {
+    renderSetup,
     setBank(questions) {
       bank = questions.every(question => subjects.includes(question.subject))
         && subjects.every(subject => questions.some(question => question.subject === subject))
         ? new Map(questions.map(question => [question.id, question])) : new Map();
-      void loadSavedState();
+      ready = loadSavedState();
+    },
+    async recordPractice(id, correct) {
+      const current = revision;
+      await ready;
+      if (revision !== current || !bank.has(id)) return;
+      if (correct) {
+        if (!clearQuestion(id)) return;
+      } else {
+        practice ??= { missed: [] };
+        if (practice.missed.includes(id)) return;
+        practice.missed.push(id);
+      }
+      save();
+    },
+    async pendingPracticeIds(ids) {
+      await ready;
+      if (!practice && cloud?.error) return ids;
+      const due = new Set(dueIds());
+      return ids.filter(id => due.has(id));
     },
   };
 };

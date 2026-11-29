@@ -484,6 +484,8 @@
     if (selected === null) return;
     answers.push(selected);
     draft = null;
+    const question = questions[index];
+    void exam?.recordPractice(question.id, selected === question.answer);
     saveProgress();
     showAnswer(selected);
     if (answers.length === questions.length) {
@@ -506,7 +508,9 @@
       if (!key || revision !== accountRevision) return;
       const ids = JSON.parse(localStorage.getItem(key));
       if (!Array.isArray(ids)) return;
-      const saved = bank.filter(question => ids.includes(question.id));
+      const pendingIds = exam ? await exam.pendingPracticeIds(ids) : ids;
+      if (revision !== accountRevision) return;
+      const saved = bank.filter(question => pendingIds.includes(question.id));
       if (!saved.length) return;
       button.textContent = '前回間違えた' + saved.length + '問を解き直す';
       button.onclick = () => startReview(saved, 'saved_review');
@@ -630,6 +634,7 @@
     get('summary').hidden = true;
     get('exercise').hidden = true;
     get('setup').hidden = false;
+    exam?.renderSetup();
     showResume();
     void showSavedReview();
     get('setup-title').focus();
