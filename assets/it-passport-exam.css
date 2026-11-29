@@ -2,8 +2,11 @@
 .exam-mode h3, .exam-mode p { margin: 0; }
 #exam-saved:empty { display: none; }
 #exam-saved:not(:empty) { margin-top: 8px; }
-#exam-prompt { overflow-wrap: anywhere; }
-#exam-exercise pre, #exam-answer-review pre { overflow: auto; padding: 8px; background: #0e192c; }
+#exam-prompt, #exam-review-prompt { overflow-wrap: anywhere; }
+#exam-exercise pre, #exam-review-exercise pre, #exam-answer-review pre { overflow: auto; padding: 8px; background: #0e192c; }
+.exam-retry-subjects:empty { display: none; }
+.exam-retry-subjects button { text-align: left; }
+.exam-retry-subjects button span { display: block; font-size: .8rem; font-weight: 600; }
 .exam-navigation { margin-top: 20px; padding-top: 14px; border-top: 1px solid #344a66; }
 .exam-navigation label { display: block; font-weight: 700; }
 .exam-navigation select { max-width: 100%; min-height: 44px; margin-top: 4px; padding: 4px 8px; border: 1px solid #536782; border-radius: 6px; background: #0e192c; color: inherit; font: inherit; }
@@ -24,4 +27,7 @@
   .exam-subjects { grid-template-columns: 1fr; }
   .exam-subjects li { grid-template-columns: minmax(0, 1fr) 3rem 6.5rem; align-items: baseline; gap: 4px; }
   .exam-subjects li span:last-child { text-align: right; font-size: .875rem; }
+  .exam-retry-subjects { display: grid; }
+  .exam-retry-subjects button { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .exam-retry-subjects button span { white-space: nowrap; }
 }

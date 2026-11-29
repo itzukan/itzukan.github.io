@@ -8,6 +8,9 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
   const restart = get('exam-restart');
   const exercise = get('exam-exercise');
   const results = get('exam-results');
+  const reviewExercise = get('exam-review-exercise');
+  const reviewForm = get('exam-review-question');
+  const reviewResume = get('exam-review-resume');
   const jump = get('exam-jump');
   const submit = get('exam-submit');
   const reload = get('exam-sync-reload');
@@ -44,6 +47,15 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
           || (saved.answers[index] !== null && !order.includes(saved.answers[index]))) return null;
       seen.add(id);
     }
+    if (saved.review !== undefined) {
+      const { cleared, current, draft } = saved.review || {};
+      const missed = position => Number.isInteger(position) && position >= 0 && position < count
+        && saved.answers[position] !== bank.get(saved.round[position][0]).answer;
+      if (!saved.finished || !Array.isArray(cleared) || cleared.length > count
+          || new Set(cleared).size !== cleared.length || !cleared.every(missed)
+          || (current !== null && (!missed(current) || cleared.includes(current)))
+          || (draft !== null && (current === null || !saved.round[current][1].includes(draft)))) return null;
+    }
     return saved;
   }
 
@@ -66,6 +78,7 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
       : '同期しました。同じGoogleアカウントで別の端末から開けます。';
     get('exam-storage').textContent = message;
     get('exam-result-storage').textContent = message;
+    get('exam-review-storage').textContent = message;
     const setupStatus = get('exam-sync-status');
     setupStatus.textContent = state || cloud?.loading || cloud?.error || cloud?.conflict ? message : '';
     setupStatus.hidden = !setupStatus.textContent;
@@ -142,6 +155,8 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
     restart.hidden = !state;
     restart.disabled = Boolean(cloud?.loading);
     open.disabled = bank.size < count || Boolean(cloud?.loading);
+    reviewResume.hidden = state?.review?.current == null;
+    reviewResume.disabled = open.disabled;
     get('exam-saved').textContent = state && !state.finished
       ? state.answers.filter(answer => answer !== null).length + ' / ' + count + '問 回答済み'
       : '';
@@ -152,6 +167,7 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
     const current = ++revision;
     open.disabled = true;
     restart.hidden = true;
+    reviewResume.hidden = true;
     if (bank.size < count) return;
     const [accountKey, request] = await Promise.all([
       sync?.reviewStorageKey().catch(() => null),
@@ -202,25 +218,32 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
     get('setup').hidden = true;
     exercise.hidden = false;
     get('exam-progress').textContent = '第' + (state.index + 1) + '問 / ' + count + '問';
-    get('exam-prompt').textContent = question.prompt;
-    get('exam-context').replaceChildren(...question.context.map(text => element('li', text)));
-    get('exam-context').hidden = !question.context.length;
-    get('exam-code').textContent = question.code || '';
-    get('exam-code').hidden = !question.code;
-    get('exam-choices').replaceChildren(...order.map(value => {
+    renderQuestion('exam', question, order, state.answers[state.index]);
+    get('exam-previous').disabled = state.index === 0;
+    get('exam-next').disabled = state.index === count - 1;
+    updateProgress();
+    get('exam-progress').focus();
+  }
+
+  function renderQuestion(prefix, question, order, selected) {
+    get(prefix + '-prompt').textContent = question.prompt;
+    const context = get(prefix + '-context');
+    context.replaceChildren(...question.context.map(text => element('li', text)));
+    context.hidden = !question.context.length;
+    const code = get(prefix + '-code');
+    code.textContent = question.code || '';
+    code.hidden = !question.code;
+    get(prefix + '-choices').replaceChildren(...order.map(value => {
       const label = element('label', question.choices.find(choice => choice.value === value).text);
       const radio = document.createElement('input');
       radio.type = 'radio';
       radio.name = 'exam-answer';
       radio.value = value;
-      radio.checked = value === state.answers[state.index];
+      radio.checked = value === selected;
+      radio.required = true;
       label.prepend(radio);
       return label;
     }));
-    get('exam-previous').disabled = state.index === 0;
-    get('exam-next').disabled = state.index === count - 1;
-    updateProgress();
-    get('exam-progress').focus();
   }
 
   function move(index) {
@@ -232,28 +255,30 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
   function showResults() {
     get('setup').hidden = true;
     exercise.hidden = true;
+    reviewExercise.hidden = true;
     results.hidden = false;
     const graded = state.round.map(([id], index) => {
       const question = bank.get(id);
       return { question, index, picked: state.answers[index], correct: state.answers[index] === question.answer };
     });
     get('exam-total').textContent = count + '問中 ' + graded.filter(item => item.correct).length + '問正解';
+    const remaining = remainingQuestions();
+    renderReviewChoices(remaining);
     const missed = new Map();
-    for (const { question, correct } of graded) {
-      if (correct) continue;
+    for (const { question } of remaining) {
       const lesson = missed.get(question.path) || { title: question.title, mistakes: 0 };
       lesson.mistakes++;
       missed.set(question.path, lesson);
     }
     get('exam-review-note').textContent = missed.size
-      ? '間違えた問題が多かった教材から復習しましょう。'
-      : '全問正解です。下の答え合わせから解説も確認できます。';
+      ? 'まだ解き直しが必要な問題に対応する教材です。'
+      : '下の答え合わせから全問の解説を確認できます。';
     const recommended = [...missed].sort((a, b) => b[1].mistakes - a[1].mistakes)
       .map(([path, { title, mistakes }]) => {
         const item = document.createElement('li');
         const link = element('a', title);
         link.href = path;
-        item.append(link, element('span', mistakes + '問間違い'));
+        item.append(link, element('span', '残り' + mistakes + '問'));
         return item;
       });
     get('exam-materials').replaceChildren(...recommended.slice(0, 3));
@@ -277,6 +302,81 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
     get('exam-subjects').replaceChildren(...breakdown.map(item => item.card));
     get('exam-answer-review').replaceChildren(...breakdown.map(item => item.review));
     get('exam-results-title').focus();
+  }
+
+  function remainingQuestions() {
+    const cleared = new Set(state.review?.cleared);
+    return state.round.map(([id], index) => ({ question: bank.get(id), index }))
+      .filter(({ question, index }) => state.answers[index] !== question.answer && !cleared.has(index));
+  }
+
+  function renderReviewChoices(remaining) {
+    get('exam-retry-note').textContent = remaining.length
+      ? '残り' + remaining.length + '問。正解すると復習リストから外れます。'
+      : '復習リストは空です。';
+    const buttons = [];
+    for (const subject of subjects) {
+      const items = remaining.filter(item => item.question.subject === subject);
+      if (!items.length) continue;
+      const current = items.find(item => item.index === state.review?.current);
+      const button = element('button', subject + (current ? 'の続きから' : 'を解き直す'));
+      button.type = 'button';
+      button.append(element('span', '残り' + items.length + '問'));
+      button.addEventListener('click', () => {
+        if (!current) {
+          state.review = { cleared: state.review?.cleared || [], current: items[0].index, draft: null };
+          save();
+        }
+        showReviewQuestion();
+      });
+      buttons.push(button);
+    }
+    get('exam-retry-subjects').replaceChildren(...buttons);
+  }
+
+  function showReviewQuestion() {
+    const { current, draft } = state.review;
+    const [id, order] = state.round[current];
+    const question = bank.get(id);
+    get('setup').hidden = true;
+    results.hidden = true;
+    reviewExercise.hidden = false;
+    get('exam-review-title').textContent = question.subject + 'の解き直し';
+    get('exam-review-remaining').textContent = '残り' + remainingQuestions()
+      .filter(item => item.question.subject === question.subject).length + '問';
+    renderQuestion('exam-review', question, order, draft);
+    get('exam-review-fields').disabled = false;
+    reviewForm.querySelector('button').hidden = false;
+    get('exam-review-feedback').hidden = true;
+    get('exam-review-next').hidden = true;
+    get('exam-review-title').focus();
+  }
+
+  function gradeReview(event) {
+    event.preventDefault();
+    const { current, draft, cleared } = state.review;
+    if (current === null || draft === null) return;
+    const question = bank.get(state.round[current][0]);
+    const correct = question.answer === draft;
+    if (correct) cleared.push(current);
+    const remaining = remainingQuestions().filter(item => item.question.subject === question.subject);
+    const next = remaining.find(item => item.index > current) || remaining[0];
+    state.review = { cleared, current: next?.index ?? null, draft: null };
+    save();
+    get('exam-review-fields').disabled = true;
+    reviewForm.querySelector('button').hidden = true;
+    get('exam-review-remaining').textContent = '残り' + remaining.length + '問';
+    get('exam-review-verdict').textContent = correct ? '正解。復習リストから外しました。'
+      : '不正解。正解は「' + question.choices.find(choice => choice.value === question.answer).text + '」です。';
+    get('exam-review-explanation').textContent = question.explanation;
+    get('exam-review-lesson').href = question.path;
+    const nextButton = get('exam-review-next');
+    nextButton.hidden = !next;
+    nextButton.textContent = next?.index === current ? 'もう一度解く' : '次の復習問題';
+    const feedback = get('exam-review-feedback');
+    feedback.dataset.correct = String(correct);
+    feedback.hidden = false;
+    feedback.focus();
   }
 
   function renderAnswer({ question, index, picked, correct }) {
@@ -311,6 +411,14 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
     else if (state) showQuestion();
     else start();
   });
+  reviewResume.addEventListener('click', showReviewQuestion);
+  reviewForm.addEventListener('change', event => {
+    state.review.draft = event.target.value;
+    save();
+  });
+  reviewForm.addEventListener('submit', gradeReview);
+  get('exam-review-next').addEventListener('click', showReviewQuestion);
+  get('exam-review-back').addEventListener('click', showResults);
   restart.addEventListener('click', () => {
     if (window.confirm('前回の100問通しの記録を消して、最初から解きますか？')) start();
   });
@@ -368,10 +476,13 @@ window.createItPassportExam = ({ sync, shuffled, showSetup }) => {
   get('dojo-sync')?.addEventListener('dojo-sync-change', () => {
     exercise.hidden = true;
     results.hidden = true;
+    reviewExercise.hidden = true;
     get('exam-choices').replaceChildren();
     get('exam-answered').textContent = '';
     get('exam-total').textContent = '';
-    for (const id of ['exam-subjects', 'exam-materials', 'exam-other-materials', 'exam-answer-review']) get(id).replaceChildren();
+    for (const id of ['exam-subjects', 'exam-materials', 'exam-other-materials', 'exam-answer-review', 'exam-retry-subjects', 'exam-review-choices']) {
+      get(id).replaceChildren();
+    }
     state = null;
     key = null;
     cloud = null;
