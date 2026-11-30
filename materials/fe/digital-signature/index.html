@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>デジタル署名で発行元と改変を確認する｜基本情報技術者試験 | IT図鑑</title>
+  <meta name="description" content="配布ファイルを例に、署名の作成に使う鍵と、受け取った人が検証に使う鍵を図で見比べます。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe/digital-signature/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/fe-security-case.css">
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+<link rel="stylesheet" href="/assets/materials-header.css?v=7"><script defer src="/assets/materials-header.js?v=7"></script><script defer src="/assets/material-pin-sync.js?v=13"></script><script defer src="/assets/materials-search.js?v=8"></script>  <link rel="stylesheet" href="/assets/related-materials.css">
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/fe/practice/">基本情報道場 科目A</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="fe-digital-signature">
+    <p class="topic">基本情報技術者試験・科目A</p>
+    <h1>デジタル署名で発行元と改変を確認する</h1>
+    <p class="lead">配布ファイルを例に、署名の作成に使う鍵と、受け取った人が検証に使う鍵を図で見比べます。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">💡 発行元の公開鍵でファイルと署名を確かめる</h2>
+      <p class="callout"><strong>発行元は秘密鍵で署名を作ります。受け取る側は、発行元のものだと確認できた公開鍵で検証します。</strong></p>
+      <ol class="security-flow">
+        <li><span class="case-icon" aria-hidden="true">✍️</span><div><strong>発行元が署名する</strong>配布ファイルと、発行元が管理する秘密鍵を使って署名を作る。</div></li>
+        <li><span class="case-icon" aria-hidden="true">📦</span><div><strong>ファイルと署名を届ける</strong>受け取る人はファイルと署名を受け取り、発行元の公開鍵を信頼できる経路で確認する。</div></li>
+        <li><span class="case-icon" aria-hidden="true">🔎</span><div><strong>受け取った側が検証する</strong>ファイル・署名・公開鍵の3つを使い、その公開鍵に対応する秘密鍵で署名され、署名後に内容が変わっていないかを確かめる。</div></li>
+      </ol>
+      <p class="callout"><strong>検証と暗号化の役割</strong>　検証は発行元と内容の確認に使います。本文を読める相手を制限したいときは暗号化を使います。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="1" data-correct="正解。署名を作るときに発行元の秘密鍵を使い、検証するときに対応する公開鍵を使います。" data-retry="署名を作る側と検証する側を分けて考えます。">
+        <fieldset>
+          <legend>配布ファイルを受け取った人が、デジタル署名を検証するときに使う鍵はどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>発行元のものであることを確認した公開鍵</label>
+          <label><input type="radio" name="answer" value="2" required>発行元の秘密鍵</label>
+          <label><input type="radio" name="answer" value="3" required>受け取った人の秘密鍵</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="2" data-correct="正解。検証に加え、その公開鍵が意図した発行元に結び付いていると確認できる必要があります。" data-retry="照合の基準になる公開鍵をどこから得たかを確認します。">
+        <fieldset>
+          <legend>署名付きファイルが届きました。検証に使った公開鍵が本当に発行元のものか確認できていません。発行元を確認するために次に何をしますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>署名があれば発行元を確定する</label>
+          <label><input type="radio" name="answer" value="2" required>公式の配布元など信頼できる経路で公開鍵を照合する</label>
+          <label><input type="radio" name="answer" value="3" required>ファイル名が合えば発行元を確定する</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。本文を読める相手の制限には暗号化を使います。デジタル署名は発行元や改変の確認に使います。" data-retry="本文の閲覧制限と発行元の確認は目的が異なります。">
+        <fieldset>
+          <legend>送信相手以外にファイルの本文を読まれたくありません。署名とは別に、本文を読める相手を制限するために使うものはどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>チェックサム</label>
+          <label><input type="radio" name="answer" value="2" required>ファイル名の変更</label>
+          <label><input type="radio" name="answer" value="3" required>暗号化</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+    </section>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/it-passport/hash-vs-encryption/" data-analytics-event="material_click" data-material-id="it-passport-hash-vs-encryption" data-click-location="related_lessons">
+            <strong>ハッシュ化と暗号化の違い</strong>
+            <span>ハッシュ化と暗号化の違いを、ネットショップの注文ファイルで図解。復号できるか、ファイルの変化をどう確かめるかを、ITパスポートの確認問題で練習できます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe-b-security/download-integrity/" data-analytics-event="material_click" data-material-id="fe-b-security-download-integrity" data-click-location="related_lessons">
+            <strong>ダウンロードしたファイルのハッシュを照合する</strong>
+            <span>配布元が示した値と手元のファイルから計算した値を見比べ、差が出たときの対応を考えます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/security-cia/" data-analytics-event="material_click" data-material-id="it-passport-security-cia" data-click-location="related_lessons">
+            <strong>情報セキュリティの3要素</strong>
+            <span>ネットショップの注文台帳を守ります。漏えい、書き換え、使えない状態を、それぞれどう防ぐでしょうか。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/#fe-security">分野別の教材一覧</a> · <a href="https://www.ipa.go.jp/shiken/syllabus/gaiyou.html">基本情報技術者試験の公式出題範囲（IPA）</a> · <a href="https://csrc.nist.gov/pubs/fips/186-5/final">NISTのデジタル署名標準</a></footer>
+</body>
+</html>

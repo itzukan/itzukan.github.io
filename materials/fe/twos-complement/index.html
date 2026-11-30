@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2の補数でマイナスを表す｜基本情報技術者試験 | IT図鑑</title>
+  <meta name="description" content="4ビットの例で、0と1を反転して1を足す手順と、足し算で0に戻る理由を図解します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe/twos-complement/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/fe-pseudocode.css">
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+<link rel="stylesheet" href="/assets/materials-header.css?v=7"><script defer src="/assets/materials-header.js?v=7"></script><script defer src="/assets/material-pin-sync.js?v=13"></script><script defer src="/assets/materials-search.js?v=8"></script>  <link rel="stylesheet" href="/assets/related-materials.css">
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/fe/practice/">基本情報道場 科目A</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="fe-twos-complement">
+    <p class="topic">基本情報技術者試験・科目A</p>
+    <h1>2の補数でマイナスを表す</h1>
+    <p class="lead">4ビットの例で、0と1を反転して1を足す手順と、足し算で0に戻る理由を図解します。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">💡 0と1を入れ替えて、1を足す</h2>
+      <p class="callout"><strong>4ビットで +3 を −3 に変えるには、0011 を反転して 1100 にし、1を足して 1101 にします。</strong></p>
+      <table class="trace-table">
+        <caption>4ビットのまま +3 から −3 へ</caption>
+        <thead><tr><th scope="col">手順</th><th scope="col">ビット列</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">① +3を書く</th><td><code>0011</code></td></tr>
+          <tr><th scope="row">② 0と1をすべて入れ替える</th><td><code>1100</code></td></tr>
+          <tr><th scope="row">③ 1を足す</th><td><code><mark>1101</mark></code></td></tr>
+        </tbody>
+      </table>
+      <table class="trace-table">
+        <caption>+3 と −3 を足して確かめる</caption>
+        <thead><tr><th scope="col">足し算</th><th scope="col">結果</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">0011 ＋ 1101</th><td><code>1 0000</code></td></tr>
+          <tr><th scope="row">左のはみ出した1を捨てる</th><td><code><mark>0000</mark></code>（0）</td></tr>
+        </tbody>
+      </table>
+      <p>4ビットの2の補数で表せる範囲は−8〜＋7です。左端が1なら負の値で、例えば左端の重みを−8として <code>1101</code> を読むと −8＋4＋1＝−3 になります。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="3" data-correct="正解。+5 の 0101 を反転すると 1010、1を足すと 1011 です。" data-retry="+5 の 0101 から始め、反転した後に1を足します。">
+        <fieldset>
+          <legend>4ビットの2の補数で −5 を表すと、どのビット列になりますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>0101</label>
+          <label><input type="radio" name="answer" value="2" required>1010</label>
+          <label><input type="radio" name="answer" value="3" required>1011</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。左端の重みは−8です。残りの1は4と2の位置なので、−8＋4＋2＝−2です。" data-retry="左から −8、4、2、1 の重みを使います。">
+        <fieldset>
+          <legend>4ビットの2の補数で表した 1110 は、10進数でいくつですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>−2</label>
+          <label><input type="radio" name="answer" value="2" required>−6</label>
+          <label><input type="radio" name="answer" value="3" required>14</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="2" data-correct="正解。合計は5桁の 10000 です。左からはみ出した1を捨てると 0000 が残ります。" data-retry="足したあと、右側の4ビットだけを残します。">
+        <fieldset>
+          <legend>4ビットのまま +2 を表す 0010 と −2 を表す 1110 を足すと、残る4ビットはどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>1111</label>
+          <label><input type="radio" name="answer" value="2" required>0000</label>
+          <label><input type="radio" name="answer" value="3" required>0010</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+    </section>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/fe/bit-shift/" data-analytics-event="material_click" data-material-id="fe-bit-shift" data-click-location="related_lessons">
+            <strong>論理シフトと算術シフトの違い</strong>
+            <span>4ビットの右シフトを並べて、左端に0を入れる場合と符号ビットをコピーする場合を見比べます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/bit-operations/" data-analytics-event="material_click" data-material-id="fe-bit-operations" data-click-location="related_lessons">
+            <strong>AND・OR・XORの違い</strong>
+            <span>ビット列を演算するときは、左から同じ位置の0・1を1組ずつ見比べます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/base-conversion/" data-analytics-event="material_click" data-material-id="it-passport-base-conversion" data-click-location="related_lessons">
+            <strong>基数変換とは？ 2進数・10進数・16進数の変え方</strong>
+            <span>桁の重みと4桁ずつのグループを図にして、2進数・10進数・16進数の整数を相互に変換する方法を学びます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/#fe-theory">分野別の教材一覧</a> · <a href="https://www.ipa.go.jp/shiken/syllabus/gaiyou.html">基本情報技術者試験の公式出題範囲（IPA）</a></footer>
+</body>
+</html>

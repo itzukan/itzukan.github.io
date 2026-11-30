@@ -212,6 +212,10 @@ GROUPS = {
     'fe-b/matrix-column-max': 'fe-b/matrix-column-max fe-b/matrix-row-total fe-b/matrix-transpose fe-b/scan-max',
     'fe-b-security/unsolicited-remote-support': 'fe-b-security/unsolicited-remote-support fe-b-security/payment-change fe-b-security/qr-phishing network/remote-desktop',
     'fe-b-security/audit-request-outcome': 'fe-b-security/audit-request-outcome topics/correlation-id fe-b-security/log-timezones fe-b-security/shared-admin-audit',
+    'fe/twos-complement': 'fe/twos-complement fe/bit-shift fe/bit-operations it-passport/base-conversion',
+    'fe/digital-signature': 'fe/digital-signature it-passport/hash-vs-encryption fe-b-security/download-integrity it-passport/security-cia',
+    'fe-b/array-move-zeroes': 'fe-b/array-move-zeroes fe-b/filter-copy fe-b/shift-right fe-b/reverse-copy',
+    'fe-b/undo-redo-stacks': 'fe-b/undo-redo-stacks fe-b/stack-top fe-b/stack-brackets fe/stack-queue',
 }
 
 

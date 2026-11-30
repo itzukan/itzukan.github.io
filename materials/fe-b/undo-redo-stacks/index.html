@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2つのスタックで元に戻す・やり直す｜基本情報技術者試験 | IT図鑑</title>
+  <meta name="description" content="最後に入力した文字を、戻すスタックとやり直すスタックの間で移します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe-b/undo-redo-stacks/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/fe-pseudocode.css">
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+<link rel="stylesheet" href="/assets/materials-header.css?v=7"><script defer src="/assets/materials-header.js?v=7"></script><script defer src="/assets/material-pin-sync.js?v=13"></script><script defer src="/assets/materials-search.js?v=8"></script>  <link rel="stylesheet" href="/assets/related-materials.css">
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/fe-b/practice/">基本情報道場 科目B・擬似言語</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="fe-b-undo-redo-stacks">
+    <p class="topic">基本情報技術者試験・科目B・擬似言語</p>
+    <h1>2つのスタックで元に戻す・やり直す</h1>
+    <p class="lead">最後に入力した文字を、戻すスタックとやり直すスタックの間で移します。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">💡 取り出した操作を、反対側のスタックに積む</h2>
+      <p class="callout"><strong>「元に戻す」と「やり直す」は、最後の操作を逆方向に移します。新しく入力したら、やり直すスタックを空にします。</strong></p>
+      <table class="trace-table">
+        <caption>1文字ずつ入力した文書 ABC。右端がスタックの一番上</caption>
+        <thead><tr><th scope="col">操作</th><th scope="col">文書</th><th scope="col">戻す</th><th scope="col">やり直す</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">開始</th><td>ABC</td><td>A B C</td><td>空</td></tr>
+          <tr><th scope="row">① 元に戻す</th><td>AB</td><td>A B</td><td><mark>C</mark></td></tr>
+          <tr><th scope="row">② やり直す</th><td>ABC</td><td>A B <mark>C</mark></td><td>空</td></tr>
+          <tr><th scope="row">③ 元に戻す</th><td>AB</td><td>A B</td><td><mark>C</mark></td></tr>
+          <tr><th scope="row">④ Dを入力</th><td>ABD</td><td>A B <mark>D</mark></td><td><mark>空</mark></td></tr>
+        </tbody>
+      </table>
+      <p>①では戻す側からCを取り出し、②ではやり直す側からCを戻します。④で新しい入力を選んだため、以前のCはやり直しの候補から外れます。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="2" data-correct="正解。最初にC、次にBをやり直す側に積むので、一番上はBです。" data-retry="後から積んだ操作が一番上です。">
+        <fieldset>
+          <legend>文書「ABC」から「元に戻す」を2回押しました。やり直すスタックの一番上はどの文字ですか？</legend>
+          <ul class="question-context" aria-label="問題の条件">
+            <li>文書は「ABC」です。戻すスタックは下から A、B、C、やり直すスタックは空です。</li>
+            <li>「戻す」では、戻すスタックの一番上を取り出し、文書からその文字を消して、やり直すスタックに積みます。</li>
+          </ul>
+          <label><input type="radio" name="answer" value="1" required>A</label>
+          <label><input type="radio" name="answer" value="2" required>B</label>
+          <label><input type="radio" name="answer" value="3" required>C</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。2回戻すと文書はAです。やり直す側の一番上はBなので、1回やり直すとABになります。" data-retry="取り出した文字を文書の末尾に足します。">
+        <fieldset>
+          <legend>文書「ABC」から「元に戻す」を2回、そのあと「やり直す」を1回押しました。文書はどうなりますか？</legend>
+          <ul class="question-context" aria-label="問題の条件">
+            <li>文書は「ABC」です。戻すスタックは下から A、B、C、やり直すスタックは空です。</li>
+            <li>「戻す」では、戻すスタックの一番上を取り出し、文書からその文字を消して、やり直すスタックに積みます。</li>
+            <li>「やり直す」では、やり直すスタックの一番上を取り出し、文書の末尾にその文字を足して、戻すスタックに積みます。</li>
+          </ul>
+          <label><input type="radio" name="answer" value="1" required>AC</label>
+          <label><input type="radio" name="answer" value="2" required>ABC</label>
+          <label><input type="radio" name="answer" value="3" required>AB</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。Cは一度やり直す側に入りますが、Dを新しく入力した時点でやり直す側を空にします。" data-retry="新しく入力したときのルールを確認します。">
+        <fieldset>
+          <legend>文書「ABC」から「元に戻す」を1回押して、Dを入力しました。この時点のやり直すスタックはどうなりますか？</legend>
+          <ul class="question-context" aria-label="問題の条件">
+            <li>文書は「ABC」です。戻すスタックは下から A、B、C、やり直すスタックは空です。</li>
+            <li>「戻す」では、戻すスタックの一番上を取り出し、文書からその文字を消して、やり直すスタックに積みます。</li>
+            <li>「入力」では、文書の末尾に文字を足して戻すスタックに積み、やり直すスタックを空にします。</li>
+          </ul>
+          <label><input type="radio" name="answer" value="1" required>空</label>
+          <label><input type="radio" name="answer" value="2" required>Cだけ</label>
+          <label><input type="radio" name="answer" value="3" required>Dだけ</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+    </section>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/fe-b/stack-top/" data-analytics-event="material_click" data-material-id="fe-b-stack-top" data-click-location="related_lessons">
+            <strong>スタックを配列と top で管理する</strong>
+            <span>追加と取り出しのたびに、スタックの先頭側の境界を top で管理します。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe-b/stack-brackets/" data-analytics-event="material_click" data-material-id="fe-b-stack-brackets" data-click-location="related_lessons">
+            <strong>スタックで括弧の対応を調べる</strong>
+            <span>開き括弧を積み、閉じ括弧が来たら一番上を確かめます。入れ子の括弧を1文字ずつ追います。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/stack-queue/" data-analytics-event="material_click" data-material-id="fe-stack-queue" data-click-location="related_lessons">
+            <strong>スタックとキューの違い</strong>
+            <span>同じ順番でA、B、Cを入れたとき、最初に取り出せるものは入れ物によって変わります。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/#fe-b-stack-queue">分野別の教材一覧</a> · <a href="https://www.ipa.go.jp/shiken/syllabus/gaiyou.html">基本情報技術者試験の公式出題範囲（IPA）</a></footer>
+</body>
+</html>
