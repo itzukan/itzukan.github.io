@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>派遣と請負の違い｜作業を指示するのは誰？｜IT図鑑</title>
+  <meta name="description" content="Webサイトの仕事を例に、派遣と請負で、働く人を雇用する会社と作業を指示する会社の違いを見比べます。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/it-passport/dispatch-vs-contract/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <style>
+    .law-compare { grid-template-columns: 1fr; }
+    .law-compare li { align-items: start; align-content: start; }
+    .law-result { display: block; margin-block-start: .2rem; font-size: .92rem; color: #e1f2ff; }
+    @media (min-width: 690px) { .law-compare { grid-template-columns: repeat(var(--comparison-columns), minmax(0, 1fr)); } }
+  </style>
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/categories/#it-passport">試験の教材一覧</a>
+  </header>
+  <main class="wrap" data-feedback-material="it-passport-dispatch-vs-contract">
+    <p class="topic">ITパスポート・基本情報 科目A｜ストラテジ系・法務</p>
+    <h1>派遣と請負の違い｜作業を指示するのは誰？</h1>
+    <p class="lead">Webサイトの更新を社外の人に手伝ってもらいます。派遣と請負では、日々の作業の進め方を誰が指示するかが違います。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">雇う会社と、働く人に指示する会社を分けて見る</h2>
+      <p class="callout"><strong>💡 派遣は派遣先が働く人に作業を指示します。請負は仕事を引き受けた会社が、自社の担当者に作業を指示します。</strong></p>
+      <ul class="visual-steps law-compare" style="--comparison-columns:2">
+        <li><span class="visual-icon" aria-hidden="true">👥</span><div>
+          <strong>労働者派遣</strong><b>派遣会社がスタッフを雇う</b>
+          <span class="law-result">派遣先の店舗 → スタッフ｜日々の作業を直接指示</span>
+        </div></li>
+        <li><span class="visual-icon" aria-hidden="true">📦</span><div>
+          <strong>請負</strong><b>制作会社が担当者を雇う</b>
+          <span class="law-result">発注した店舗 → 制作会社｜完成を依頼</span>
+          <span class="law-result">制作会社 → 自社担当者｜日々の作業を指示</span>
+        </div></li>
+      </ul>
+      <p class="diagram-note">ここでは会社同士の契約を例にしています。実際の区分は契約書の名前だけで決まらず、働く人が誰から作業の指示を受けているかなど、業務の実態で判断されます。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="2" data-correct="正解。雇うのは派遣元、作業を直接指示するのは派遣先という関係なので、労働者派遣です。" data-retry="図の例にあてはめて考えてみましょう。">
+        <fieldset>
+          <legend>スタッフを雇うのは派遣会社です。日々のWebサイト更新の手順を、店舗がスタッフに直接指示します。この働き方はどちらですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>請負</label>
+          <label><input type="radio" name="answer" value="2" required>労働者派遣</label>
+          <label><input type="radio" name="answer" value="3" required>従業員の直接雇用</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。請負では仕事を引き受けた制作会社が、自社の担当者に作業を指示します。" data-retry="図の例にあてはめて考えてみましょう。">
+        <fieldset>
+          <legend>店舗が制作会社にWebサイトの完成を依頼しました。制作会社が自社の担当者を選び、作業方法や順番を指示します。日々の作業を指示するのは誰ですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>制作会社</label>
+          <label><input type="radio" name="answer" value="2" required>発注した店舗</label>
+          <label><input type="radio" name="answer" value="3" required>サイトの利用者</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。契約書の名前だけで区分は決まりません。誰が指示するかなど、働き方の実態を確認します。" data-retry="図の例にあてはめて考えてみましょう。">
+        <fieldset>
+          <legend>契約書には請負と書いてありますが、店舗が制作会社の担当者に日々の作業を直接指示しています。形態を判断するときは何を確認しますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>契約書の見出しだけ</label>
+          <label><input type="radio" name="answer" value="2" required>ウェブサイトで使った制作ツール</label>
+          <label><input type="radio" name="answer" value="3" required>実際に誰が働く人に作業を指示しているか</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="next-lesson"><a href="/materials/it-passport/practice/" data-analytics-event="material_click" data-material-id="it-passport-dojo" data-click-location="lesson_end" data-learning-route="it-passport">ITパスポート道場</a> ・ <a href="/materials/fe/practice/" data-analytics-event="material_click" data-material-id="fe-dojo" data-click-location="lesson_end">基本情報道場 科目Aで問題を解く →</a></p>
+    <p class="note"><a href="https://www.ipa.go.jp/shiken/syllabus/gaiyou.html">ITパスポート・基本情報技術者試験の公式出題範囲（IPA）</a> ・ <a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000077386_00020.html">厚生労働省の派遣・請負ガイド</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/it-passport/rfi-rfp/" data-analytics-event="material_click" data-material-id="it-passport-rfi-rfp" data-click-location="related_lessons">
+            <strong>RFIとRFPの違いとは？</strong>
+            <span>予約システムを選ぶ例で、情報提供依頼（RFI）と提案依頼書（RFP）の違いを、調達の流れと確認問題で学びます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/functional-nonfunctional-requirements/" data-analytics-event="material_click" data-material-id="fe-functional-nonfunctional-requirements" data-click-location="related_lessons">
+            <strong>機能要件と非機能要件の違い</strong>
+            <span>予約サイトを例に、何ができるかを決める機能要件と、速さなどを決める非機能要件の違いを図解。基本情報 科目A・ITパスポート向けの確認問題付き。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/internal-control/" data-analytics-event="material_click" data-material-id="it-passport-internal-control" data-click-location="related_lessons">
+            <strong>内部統制とは？ 申請・承認・支払いで見る</strong>
+            <span>備品代の申請・承認・支払いを図解し、役割分担や記録が内部統制にどう役立つかを学びます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/">分野別の教材一覧</a></footer>
+</body>
+</html>

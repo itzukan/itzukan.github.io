@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>財務諸表3つの違い｜B/S・P/L・C/F｜IT図鑑</title>
+  <meta name="description" content="同じ店舗の1か月を、貸借対照表・損益計算書・キャッシュフロー計算書で見比べます。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/it-passport/financial-statements/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <style>
+    .law-compare { grid-template-columns: 1fr; }
+    .law-compare li { align-items: start; align-content: start; }
+    .law-result { display: block; margin-block-start: .2rem; font-size: .92rem; color: #e1f2ff; }
+    .law-result.profit { color: #9aebbe; }
+    .law-result.cash-down { color: #ff9a9a; }
+    @media (min-width: 690px) { .law-compare { grid-template-columns: repeat(var(--comparison-columns), minmax(0, 1fr)); } }
+  </style>
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/categories/#it-passport">試験の教材一覧</a>
+  </header>
+  <main class="wrap" data-feedback-material="it-passport-financial-statements">
+    <p class="topic">ITパスポート・基本情報 科目A｜ストラテジ系・会計・財務</p>
+    <h1>財務諸表3つの違い｜B/S・P/L・C/F</h1>
+    <p class="lead">1月に商品を15万円売り、入金は2月です。1月に費用8万円を払うと、利益は出ても現金は減ります。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">同じ1月でも、3つの表で見るものが違う</h2>
+      <p class="callout"><strong>💡 貸借対照表（B/S）はある日の財産、損益計算書（P/L）は期間の利益、キャッシュフロー計算書（C/F）は期間の現金の動きを示します。</strong></p>
+      <p class="diagram-note"><strong>1月初め</strong> 現金20万円 → <strong>1月</strong> 15万円販売・8万円支払い → <strong>2月</strong> 代金15万円の入金</p>
+      <ul class="visual-steps law-compare" style="--comparison-columns:3">
+        <li><span class="visual-icon" aria-hidden="true">📸</span><div>
+          <strong>貸借対照表（B/S）</strong><b>1月末時点の財産</b>
+          <span class="law-result">資産27万円＝現金12万円＋売掛金15万円</span>
+          <span class="law-result">負債5万円＋純資産22万円＝27万円</span>
+        </div></li>
+        <li><span class="visual-icon" aria-hidden="true">📈</span><div>
+          <strong>損益計算書（P/L）</strong><b>1月のもうけ</b>
+          <span class="law-result">売上15万円 − 費用8万円</span>
+          <strong class="law-result profit">利益 ＋7万円</strong>
+        </div></li>
+        <li><span class="visual-icon" aria-hidden="true">💴</span><div>
+          <strong>キャッシュフロー計算書（C/F）</strong><b>1月の現金の動き</b>
+          <span class="law-result">受取り0円 − 支払い8万円</span>
+          <strong class="law-result cash-down">現金 −8万円（20万円 → 12万円）</strong>
+        </div></li>
+      </ul>
+      <p class="diagram-note">売掛金は、商品を売ってまだ受け取っていない代金です。この例では1月中に入金がないため、1月の現金は減ります。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="2" data-correct="正解。ある日の資産や負債などの残高は、貸借対照表に載ります。" data-retry="図の例にあてはめて考えてみましょう。">
+        <fieldset>
+          <legend>1月末時点で現金・売掛金・借入金がいくらあるかを一覧で確認したいです。どの表ですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>キャッシュフロー計算書（C/F）</label>
+          <label><input type="radio" name="answer" value="2" required>貸借対照表（B/S）</label>
+          <label><input type="radio" name="answer" value="3" required>損益計算書（P/L）</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。販売した月の売上15万円から費用8万円を引くと、利益は7万円です。入金の時期は現金の動きに影響します。" data-retry="図の例にあてはめて考えてみましょう。">
+        <fieldset>
+          <legend>商品を15万円で販売し、代金は翌月に受け取ります。販売した月に費用8万円を計上し、支払いました。他の取引や税金は考えません。この月の利益はいくらですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>7万円</label>
+          <label><input type="radio" name="answer" value="2" required>0円</label>
+          <label><input type="radio" name="answer" value="3" required>−8万円</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。1月の入金はまだ0円で、現金で8万円支払ったためです。" data-retry="図の例にあてはめて考えてみましょう。">
+        <fieldset>
+          <legend>店が1月に15万円を売り上げ、入金は2月です。1月中に費用8万円を現金で払い、他の現金取引はありません。1月の現金はどう変わりますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>7万円増える</label>
+          <label><input type="radio" name="answer" value="2" required>15万円増える</label>
+          <label><input type="radio" name="answer" value="3" required>8万円減る</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="next-lesson"><a href="/materials/it-passport/practice/" data-analytics-event="material_click" data-material-id="it-passport-dojo" data-click-location="lesson_end" data-learning-route="it-passport">ITパスポート道場</a> ・ <a href="/materials/fe/practice/" data-analytics-event="material_click" data-material-id="fe-dojo" data-click-location="lesson_end">基本情報道場 科目Aで問題を解く →</a></p>
+    <p class="note"><a href="https://www.ipa.go.jp/shiken/syllabus/gaiyou.html">ITパスポート・基本情報技術者試験の公式出題範囲（IPA）</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/it-passport/profit-statement/" data-analytics-event="material_click" data-material-id="it-passport-profit-statement" data-click-location="related_lessons">
+            <strong>粗利と営業利益の違いをカフェの売上で学ぶ</strong>
+            <span>カフェの売上から、売上原価とお店を運営する費用を順番に引き、粗利と営業利益を図で見比べます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/break-even/" data-analytics-event="material_click" data-material-id="it-passport-break-even" data-click-location="related_lessons">
+            <strong>損益分岐点とは？</strong>
+            <span>文化祭のジュース屋さんを例に、固定費・変動費と損益分岐点を図解。売れる杯数を動かして、赤字と黒字の境目を確かめます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/internal-control/" data-analytics-event="material_click" data-material-id="it-passport-internal-control" data-click-location="related_lessons">
+            <strong>内部統制とは？ 申請・承認・支払いで見る</strong>
+            <span>備品代の申請・承認・支払いを図解し、役割分担や記録が内部統制にどう役立つかを学びます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/">分野別の教材一覧</a></footer>
+</body>
+</html>

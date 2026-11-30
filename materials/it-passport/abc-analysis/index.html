@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ABC分析とは？ 売上の大きい商品から優先する｜IT図鑑</title>
+  <meta name="description" content="4商品の売上を並べ、累積構成比でA・B・Cに分ける流れを棒の図で学びます。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/it-passport/abc-analysis/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <style>
+    .abc-table { width: 100%; border-collapse: collapse; text-align: left; }
+    .abc-table caption { text-align: left; margin-block: .7rem .4rem; color: #b8f6ff; }
+    .abc-table th, .abc-table td { padding: .38rem .2rem; border-block-end: 1px solid #41607c; }
+    .abc-table td { white-space: nowrap; }
+    .abc-track { display: block; width: 100%; min-width: 3rem; height: .35rem; margin-block-end: .2rem; background: #314964; }
+    .abc-track span { display: block; width: var(--portion); height: 100%; background: #8beaf6; }
+    .abc-group { padding-inline: .28rem; color: #ffd28e; }
+  </style>
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/categories/#it-passport">試験の教材一覧</a>
+  </header>
+  <main class="wrap" data-feedback-material="it-passport-abc-analysis">
+    <p class="topic">ITパスポート｜ストラテジ系・企業活動</p>
+    <h1>ABC分析とは？ 売上の大きい商品から優先する</h1>
+    <p class="lead">文具店で、売上への影響が大きい商品から在庫を重点的に確認したいとします。売上金額の大きい順に並べ、上から足します。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">売上を大きい順に並べて、上から足す</h2>
+      <p class="callout"><strong>💡 ABC分析では、見る指標を決めて大きい順に並べ、上から足した割合（累積構成比）で優先順位を分けます。</strong></p>
+      <table class="abc-table">
+        <caption>月間売上の合計は100万円</caption>
+        <thead><tr><th scope="col">商品</th><th scope="col">売上</th><th scope="col">累積構成比</th><th scope="col">分類</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">ノート</th><td>40万円</td><td><span class="abc-track" aria-hidden="true"><span style="--portion:40%"></span></span>40％</td><td><strong class="abc-group">A</strong></td></tr>
+          <tr><th scope="row">ペン</th><td>30万円</td><td><span class="abc-track" aria-hidden="true"><span style="--portion:70%"></span></span>70％</td><td><strong class="abc-group">A</strong></td></tr>
+          <tr><th scope="row">ファイル</th><td>20万円</td><td><span class="abc-track" aria-hidden="true"><span style="--portion:90%"></span></span>90％</td><td><strong class="abc-group">B</strong></td></tr>
+          <tr><th scope="row">クリップ</th><td>10万円</td><td><span class="abc-track" aria-hidden="true"><span style="--portion:100%"></span></span>100％</td><td><strong class="abc-group">C</strong></td></tr>
+        </tbody>
+      </table>
+      <p>ノート40万円 ＋ ペン30万円 ＝ 70万円。全体100万円の<strong>70％</strong>です。</p>
+      <p>この例では <strong>A＝70％以下</strong>、<strong>B＝70％超〜90％以下</strong>、<strong>C＝90％超</strong>に分け、Aを優先します。</p>
+      <p class="diagram-note">ここでは売上金額で分類しています。目的によって、使用金額など別の指標を使うこともあります。A・B・Cの境界はこの例で使う基準です。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="3" data-correct="正解。売上金額の大きい順に並べると、どの商品から優先するかを累積構成比で見られます。" data-retry="図の例にあてはめて考えてみましょう。">
+        <fieldset>
+          <legend>文具店で、各商品の月間売上金額を使ってABC分析を始めます。最初に何の順に並べますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>商品名の五十音順</label>
+          <label><input type="radio" name="answer" value="2" required>売上金額の小さい順</label>
+          <label><input type="radio" name="answer" value="3" required>売上金額の大きい順</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。上位2商品の40万円と30万円を足して全体の100万円で割るので、70％です。" data-retry="図の例にあてはめて考えてみましょう。">
+        <fieldset>
+          <legend>4商品の売上は大きい順に40・30・20・10万円、合計100万円でした。上から2商品までの累積構成比は何％ですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>70％</label>
+          <label><input type="radio" name="answer" value="2" required>30％</label>
+          <label><input type="radio" name="answer" value="3" required>90％</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="2" data-correct="正解。3番目までの累積構成比は90％で、今回の分類ではBの範囲に入ります。" data-retry="図の例にあてはめて考えてみましょう。">
+        <fieldset>
+          <legend>売上が大きい順に4商品を並べ、累積構成比は40％・70％・90％・100％です。70％以下をA、70％超〜90％以下をB、90％超をCとすると、3番目の商品はどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>A</label>
+          <label><input type="radio" name="answer" value="2" required>B</label>
+          <label><input type="radio" name="answer" value="3" required>C</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="next-lesson"><a href="/materials/it-passport/practice/" data-analytics-event="material_click" data-material-id="it-passport-dojo" data-click-location="lesson_end" data-learning-route="it-passport">ITパスポート道場</a></p>
+    <p class="note"><a href="https://www.ipa.go.jp/shiken/syllabus/gaiyou.html">ITパスポート試験の公式出題範囲（IPA）</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/it-passport/reorder-point/" data-analytics-event="material_click" data-material-id="it-passport-reorder-point" data-click-location="related_lessons">
+            <strong>発注点とは？ 紙コップが切れる前に注文する</strong>
+            <span>在庫がどこまで減ったら注文するかを、紙コップの消費量・納品までの日数・予備の数から考えます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/kgi-kpi/" data-analytics-event="material_click" data-material-id="it-passport-kgi-kpi" data-click-location="related_lessons">
+            <strong>KGIとKPIの違い</strong>
+            <span>オンライン書店が月の注文数を増やしたい。何を測れば途中で改善でき、最後に成果を確かめられるでしょうか。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/basic-statistics/" data-analytics-event="material_click" data-material-id="it-passport-basic-statistics" data-click-location="related_lessons">
+            <strong>統計の基本｜平均値・中央値・最頻値とヒストグラム</strong>
+            <span>カフェの待ち時間を並べて平均値・中央値・最頻値を比較。ヒストグラムでの度数の読み方と、標準偏差が示すばらつきも学びます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/">分野別の教材一覧</a></footer>
+</body>
+</html>
