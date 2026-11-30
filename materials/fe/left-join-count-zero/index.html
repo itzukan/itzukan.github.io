@@ -21,6 +21,16 @@
     .count-zero-flow .correct-count { background: #193d43; color: #b8f6ff; font-weight: 700; }
     .count-zero-flow .count-arrow { text-align: center; margin: 8px 0; color: #b8f6ff; }
     .count-zero-flow .count-results th, .count-zero-flow .count-results td { padding-inline: 5px; }
+    .sql-trial-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: #8beaf6;
+      color: #0b1120;
+      font-weight: 800;
+    }
   </style>
   <script defer src="/assets/materials-header.js?v=7"></script>
   <script defer src="/assets/material-pin-sync.js?v=13"></script>
@@ -119,8 +129,9 @@ ORDER BY c.customer_id;</code></pre>
     </section>
     <section class="panel" aria-labelledby="trial-title">
       <h2 id="trial-title">注文がない顧客をSQLで探してみよう</h2>
-      <p>無料体験の第11問では、注文IDが <code>NULL</code> の行だけを取り出します。</p>
-      <p><a href="/materials/sql/training-demo/?mission=11" data-analytics-event="material_click" data-material-id="sql-demo" data-click-location="sql_count_zero">SQL無料3問の第11問を試す →</a></p>
+      <p>図で見た<strong>注文IDが <code>NULL</code> の行</strong>を手がかりに、今度は注文が一度もない顧客の名前だけを取り出します。</p>
+      <p><a class="sql-trial-link" href="/materials/sql/training-demo/?mission=11" data-analytics-event="material_click" data-material-id="sql-demo" data-click-location="sql_count_zero">第11問「未購入顧客を探す」を試す →</a></p>
+      <p class="note">無料・登録不要。ブラウザでSQLを書いて答え合わせできます。</p>
     </section>
     <p class="note"><a href="https://www.postgresql.org/docs/current/functions-aggregate.html">COUNTの仕様（PostgreSQL公式）</a></p>
     <p class="next-lesson"><a href="/materials/fe/practice/" data-analytics-event="material_click" data-material-id="fe-dojo" data-click-location="lesson_end">基本情報道場 科目Aで問題を解く →</a></p>
