@@ -208,6 +208,10 @@ GROUPS = {
     'ビットをずらす': 'fe/bit-shift fe/bit-operations it-passport/base-conversion it-passport/logic-operations',
     '括弧をスタックで追う': 'fe-b/stack-brackets fe-b/stack-top fe/stack-queue fe-b/circular-queue',
     'データ復元とサービス再開': 'fe/recovery-rpo-rto fe-b-security/restore-point fe-b-security/backup-restore it-passport/bcp',
+    'fe-b/recursive-folder-count': 'fe-b/recursive-folder-count fe-b/recursive-product fe-b/function-return fe/binary-tree-traversal',
+    'fe-b/matrix-column-max': 'fe-b/matrix-column-max fe-b/matrix-row-total fe-b/matrix-transpose fe-b/scan-max',
+    'fe-b-security/unsolicited-remote-support': 'fe-b-security/unsolicited-remote-support fe-b-security/payment-change fe-b-security/qr-phishing network/remote-desktop',
+    'fe-b-security/audit-request-outcome': 'fe-b-security/audit-request-outcome topics/correlation-id fe-b-security/log-timezones fe-b-security/shared-admin-audit',
 }
 
 

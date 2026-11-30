@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>再帰でフォルダー内のファイル件数を数える｜基本情報技術者試験 科目B | IT図鑑</title>
+  <meta name="description" content="親フォルダーにある件数に、サブフォルダーから返ってきた件数を順に足します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe-b/recursive-folder-count/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/fe-pseudocode.css">
+  <link rel="stylesheet" href="/assets/fe-security-case.css">
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+<link rel="stylesheet" href="/assets/materials-header.css?v=7"><script defer src="/assets/materials-header.js?v=7"></script><script defer src="/assets/material-pin-sync.js?v=13"></script><script defer src="/assets/materials-search.js?v=8"></script>  <link rel="stylesheet" href="/assets/related-materials.css">
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/fe-b/practice/">基本情報道場 科目B・擬似言語</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="fe-b-recursive-folder-count">
+    <p class="topic">基本情報技術者試験・科目B・擬似言語</p>
+    <h1>再帰でフォルダー内のファイル件数を数える</h1>
+    <p class="lead">親フォルダーにある件数に、サブフォルダーから返ってきた件数を順に足します。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">💡 子から返った件数を親に足す</h2>
+      <p class="callout"><strong>関数の結果は「このフォルダー以下の合計」です。子がなければ、直下の件数だけを返します。</strong></p>
+      <div class="callout"><strong>📂 資料（直下に2件）</strong><br>
+        ├ 📁 見積（直下に3件） → <strong>3</strong> を返す<br>
+        └ 📁 請求（直下に1件） → <strong>1</strong> を返す
+      </div>
+      <table class="trace-table">
+        <caption>親フォルダーの total は戻り値を受け取るたびに変わる</caption>
+        <thead><tr><th scope="col">処理</th><th scope="col">total</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">資料の直下から始める</th><td>2</td></tr>
+          <tr><th scope="row">見積の戻り値3を足す</th><td>2＋3＝<mark>5</mark></td></tr>
+          <tr><th scope="row">請求の戻り値1を足す</th><td>5＋1＝<mark>6</mark></td></tr>
+          <tr><th scope="row">資料が返す</th><td><mark>6</mark></td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="2" data-correct="正解。資料自身の2件に、見積の4件と請求の3件を足して9件です。" data-retry="図の手順と問題の条件を見比べてみましょう。">
+        <fieldset>
+          <legend>資料の直下に2件、子の見積に4件、子の請求に3件あります。資料を渡したときの戻り値はいくつですか？</legend>
+          <ul class="question-context" aria-label="問題の条件">
+            <li>見積と請求には子フォルダーがありません。</li>
+          </ul>
+          <pre class="question-code" aria-label="擬似言語のコード">○整数型: countFiles(フォルダー: f)
+  整数型: total ← fの直下のファイル件数
+  for each child in fの直下のサブフォルダー
+    total ← total + countFiles(child)
+  endfor
+  return total</pre>
+          <label><input type="radio" name="answer" value="1" required>7件</label>
+          <label><input type="radio" name="answer" value="2" required>9件</label>
+          <label><input type="radio" name="answer" value="3" required>6件</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。子がないのでループは0回です。直下の3件をそのまま返します。" data-retry="図の手順と問題の条件を見比べてみましょう。">
+        <fieldset>
+          <legend>直下に3件のファイルがあるフォルダーに、サブフォルダーはありません。この関数は何を返しますか？</legend>
+          <pre class="question-code" aria-label="擬似言語のコード">○整数型: countFiles(フォルダー: f)
+  整数型: total ← fの直下のファイル件数
+  for each child in fの直下のサブフォルダー
+    total ← total + countFiles(child)
+  endfor
+  return total</pre>
+          <label><input type="radio" name="answer" value="1" required>0</label>
+          <label><input type="radio" name="answer" value="2" required>再帰を続けるので返らない</label>
+          <label><input type="radio" name="answer" value="3" required>3</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。5は子の合計です。親ではそれまでの2に5を足して7になります。" data-retry="図の手順と問題の条件を見比べてみましょう。">
+        <fieldset>
+          <legend>親を処理中です。親の total は2、最初の子が5を返しました。2つ目の子を呼ぶ直前、親の total は幾つですか？</legend>
+          <pre class="question-code" aria-label="擬似言語のコード">○整数型: countFiles(フォルダー: f)
+  整数型: total ← fの直下のファイル件数
+  for each child in fの直下のサブフォルダー
+    total ← total + countFiles(child)
+  endfor
+  return total</pre>
+          <label><input type="radio" name="answer" value="1" required>7</label>
+          <label><input type="radio" name="answer" value="2" required>5</label>
+          <label><input type="radio" name="answer" value="3" required>2</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+    </section>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/fe-b/recursive-product/" data-analytics-event="material_click" data-material-id="fe-b-recursive-product" data-click-location="related_lessons">
+            <strong>再帰の呼び出しと戻り値を追う</strong>
+            <span>自分と同じ処理に小さい値を渡し、停止条件に着いてから結果が戻る順番を追います。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe-b/function-return/" data-analytics-event="material_click" data-material-id="fe-b-function-return" data-click-location="related_lessons">
+            <strong>関数の引数と戻り値を追う</strong>
+            <span>同じ関数でも、呼び出すたびに受け取る値が変われば、通る分岐も変わります。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/binary-tree-traversal/" data-analytics-event="material_click" data-material-id="fe-binary-tree-traversal" data-click-location="related_lessons">
+            <strong>二分木の巡回｜行きがけ順・通りがけ順・帰りがけ順</strong>
+            <span>同じ5つの節の二分木で、親を記録するタイミングを変える3種類の巡回順を図解します。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/#fe-b-functions">分野別の教材一覧</a> · <a href="https://www.ipa.go.jp/shiken/syllabus/gaiyou.html">基本情報技術者試験の公式出題範囲（IPA）</a></footer>
+</body>
+</html>

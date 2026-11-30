@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>受付ログと処理結果を依頼IDで照合する｜基本情報技術者試験 科目B | IT図鑑</title>
+  <meta name="description" content="複数の依頼が並んだログを、同じ依頼IDと対象でつないで処理結果を読み取ります。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe-b-security/audit-request-outcome/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/fe-pseudocode.css">
+  <link rel="stylesheet" href="/assets/fe-security-case.css">
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+<link rel="stylesheet" href="/assets/materials-header.css?v=7"><script defer src="/assets/materials-header.js?v=7"></script><script defer src="/assets/material-pin-sync.js?v=13"></script><script defer src="/assets/materials-search.js?v=8"></script>  <link rel="stylesheet" href="/assets/related-materials.css">
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/fe-b-security/practice/">基本情報道場 科目B・情報セキュリティ</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="fe-b-security-audit-request-outcome">
+    <p class="topic">基本情報技術者試験・科目B・情報セキュリティ</p>
+    <h1>受付ログと処理結果を依頼IDで照合する</h1>
+    <p class="lead">複数の依頼が並んだログを、同じ依頼IDと対象でつないで処理結果を読み取ります。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">🔍 依頼IDでつないで、処理結果を読む</h2>
+      <p class="callout"><strong>受付で分かるのは「依頼が届いた」こと。何が変わったかは、同じ依頼IDと対象の処理結果で確かめます。</strong></p>
+      <table class="trace-table">
+        <caption>同じ時間帯に資料A・Bの公開依頼があった例</caption>
+        <thead><tr><th scope="col">ログ</th><th scope="col">依頼ID</th><th scope="col">記録</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">10:00 受付</th><td><mark>R17</mark></td><td>資料Aの公開変更を受付</td></tr>
+          <tr><th scope="row">10:00 権限</th><td>R18</td><td>資料Bの公開変更に成功</td></tr>
+          <tr><th scope="row">10:01 権限</th><td><mark>R17</mark></td><td>資料Aの公開変更を拒否</td></tr>
+        </tbody>
+      </table>
+      <p class="callout"><strong>資料Aは R17 → 受付 → 拒否。</strong> この依頼で資料Aの公開設定は変わっていません。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="3" data-correct="正解。R17に対応するのは資料Aの拒否です。資料Bの成功は別の依頼です。" data-retry="図の手順と問題の条件を見比べてみましょう。">
+        <fieldset>
+          <legend>次の記録から、依頼 R17 の結果として確認できることはどれですか？</legend>
+          <ul class="question-context" aria-label="問題の条件">
+            <li>10:00　受付ログ　R17　資料Aの公開変更を受付</li>
+            <li>10:00　権限ログ　R18　資料Bの公開変更に成功</li>
+            <li>10:01　権限ログ　R17　資料Aの公開変更を拒否した。公開設定は更新されていない。</li>
+          </ul>
+          <label><input type="radio" name="answer" value="1" required>資料Aの公開変更に成功した</label>
+          <label><input type="radio" name="answer" value="2" required>資料Bの公開を拒否した</label>
+          <label><input type="radio" name="answer" value="3" required>資料Aの公開変更を拒否した</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="2" data-correct="正解。受付だけでは成否が確定しません。処理結果と、必要に応じて現在の状態を確認します。" data-retry="図の手順と問題の条件を見比べてみましょう。">
+        <fieldset>
+          <legend>資料Aの公開変更について受付ログは見つかりましたが、同じ依頼IDの処理結果はまだ見つかっていません。次に何を調べますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>受付があれば変更済みと判断する</label>
+          <label><input type="radio" name="answer" value="2" required>処理側のログで依頼IDを探し、必要に応じて現在の公開設定を確認する</label>
+          <label><input type="radio" name="answer" value="3" required>近い時刻の別資料の成功ログを使う</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。同じ時刻に複数の依頼があるため、両方のログで依頼IDと対象が対応することを確かめます。" data-retry="図の手順と問題の条件を見比べてみましょう。">
+        <fieldset>
+          <legend>権限ログには同じ時刻に資料Cの成功と資料Dの拒否が記録されています。資料Dの受付に対応する処理結果を探すとき、何を照合しますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>受付と処理の依頼IDおよび対象</label>
+          <label><input type="radio" name="answer" value="2" required>時刻だけ</label>
+          <label><input type="radio" name="answer" value="3" required>成功という文字だけ</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+    </section>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/topics/correlation-id/" data-analytics-event="material_click" data-material-id="topic-correlation-id" data-click-location="related_lessons">
+            <strong>X-Correlation-IDでログをつなぐ</strong>
+            <span>注文APIから在庫・発送APIまで、同じ注文処理の記録を追います。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe-b-security/log-timezones/" data-analytics-event="material_click" data-material-id="fe-b-security-log-timezones" data-click-location="related_lessons">
+            <strong>異なる時刻表記のログを照合する</strong>
+            <span>別々のシステムのログを、同じ時間の基準に揃えてから読みます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe-b-security/shared-admin-audit/" data-analytics-event="material_click" data-material-id="fe-b-security-shared-admin-audit" data-click-location="related_lessons">
+            <strong>管理画面の操作履歴から担当者を特定する</strong>
+            <span>操作記録とアカウントの使い方を見比べて、誰が何をしたか追えるようにします。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/#fe-b-security-investigation">分野別の教材一覧</a> · <a href="https://www.ipa.go.jp/shiken/syllabus/gaiyou.html">基本情報技術者試験の公式出題範囲（IPA）</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html">OWASPのログ記録ガイド</a></footer>
+</body>
+</html>
