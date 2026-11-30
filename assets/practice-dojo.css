@@ -29,6 +29,11 @@
 .practice-topic-links li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; padding: 5px 8px; background: #0e192c; border: 1px solid #496886; border-radius: 8px; }
 .practice-topic-links a { display: flex; align-items: center; min-height: 44px; }
 .practice-topic-links button { min-height: 44px; padding: 5px 8px; border: 1px solid #8beaf6; border-radius: 6px; background: #17344a; color: #b8f6ff; font: inherit; font-weight: 750; cursor: pointer; }
+[data-practice-mode="topic"] :is([data-topic-practice-link], #setup [data-count], #setup .exam-mode, #exam-daily, #saved-practice-review) { display: none; }
+.topic-picker { margin-block: 12px; }
+.topic-picker label { font-weight: 750; }
+.topic-picker .actions { margin-top: 4px; }
+.topic-picker select { min-height: 44px; max-width: 100%; padding: 5px 8px; border: 1px solid #6984a3; border-radius: 6px; background: #0e192c; color: inherit; font: inherit; }
 #review { margin-top: 6px; }
 #review summary { min-height: 44px; padding-block: 8px; color: #8beaf6; cursor: pointer; }
 #review iframe { display: block; width: 100%; min-height: 140px; margin-block: 8px; border: 1px solid #344a66; border-radius: 8px; background: #0b1120; }

@@ -13,7 +13,29 @@
   const parser = new DOMParser();
   const course = document.body.dataset.dojo;
   const series = ['fe', 'fe-b', 'fe-b-security'].includes(course) ? course : 'it-passport';
-  const storageKey = 'itzukan.' + series + '.practice.v1';
+  const query = new URLSearchParams(location.search);
+  const topicMode = query.has('topic');
+  const qa = query.get('utm_source')?.trim().toLowerCase() === 'itzukan_qa' ||
+    query.get('utm_medium')?.trim().toLowerCase() === 'qa';
+  const storageKey = 'itzukan.' + series + (topicMode ? '.topic' : '.practice') + '.v1';
+  const topicPicker = get('topic-picker');
+  const topicSelect = get('topic-select');
+  const topicStart = get('topic-start');
+  const topicChoices = new Map();
+  let activeTopic = null;
+  if (topicMode) {
+    document.body.dataset.practiceMode = 'topic';
+    get('setup-title').textContent = '小分野を選んで練習';
+    document.querySelector('[data-general-practice-link]')?.removeAttribute('hidden');
+  }
+  if (qa) {
+    for (const link of document.querySelectorAll('[data-topic-practice-link] a, [data-general-practice-link] a')) {
+      const target = new URL(link.href);
+      target.searchParams.set('utm_source', 'itzukan_qa');
+      target.searchParams.set('utm_medium', 'qa');
+      link.href = target.href;
+    }
+  }
   const questionKey = question => JSON.stringify([question.prompt, question.code || '', question.context]);
   let bank = [];
   let questions = [];
@@ -105,6 +127,7 @@
     get('retry').hidden = true;
     get('bank-status').textContent = '教材の確認問題を読み込み中…';
     countButtons.forEach(button => { button.disabled = true; });
+    if (topicPicker) topicPicker.hidden = true;
     try {
       const catalogue = await readPage('/materials/categories/');
       const links = catalogue.querySelectorAll('#' + series + ' .subject a[data-material-id]');
@@ -132,9 +155,14 @@
       const partial = loaded.some(lesson => lesson.status === 'rejected');
       exam?.setBank(partial ? [] : bank);
       const availability = countButtons.some(button => button.disabled) ? '問題が揃うと選べる問題数が増えます。' : '出題順は毎回ランダムです。';
-      get('bank-status').textContent = '出題できる問題は現在' + bank.length + '問です。'
-        + (partial ? '一部の教材を読み込めませんでした。' : availability);
+      get('bank-status').textContent = topicMode
+        ? '選んだ小分野から最大3問を出題します。' + (partial ? '一部の教材を読み込めませんでした。' : '')
+        : '出題できる問題は現在' + bank.length + '問です。' + (partial ? '一部の教材を読み込めませんでした。' : availability);
       get('retry').hidden = !partial && bank.length > 0;
+      if (topicMode) {
+        await sync?.ready;
+        populateTopics();
+      }
       showResume();
       showTransfer();
       void showSavedReview();
@@ -147,7 +175,8 @@
   function restore(saved, findQuestion) {
     if (!saved || !Array.isArray(saved.questions) || !Array.isArray(saved.answers)) return null;
     const count = saved.questions.length;
-    if (!countButtons.some(button => Number(button.dataset.count) === count)) return null;
+    if (topicMode ? count < 1 || count > 3 || typeof saved.topicId !== 'string'
+      : !countButtons.some(button => Number(button.dataset.count) === count)) return null;
     if (!Number.isInteger(saved.index) || saved.index < 0 || saved.index >= count
         || ![saved.index, saved.index + 1].includes(saved.answers.length)) return null;
 
@@ -160,13 +189,15 @@
       return { ...question, choices };
     });
     if (restored.some(question => !question) || new Set(restored.map(questionKey)).size !== count
+        || (topicMode && restored.some(question => question.topic?.id !== saved.topicId))
         || saved.answers.some((value, position) => !restored[position].choices.some(choice => choice.value === value))
         || (saved.draft != null && !restored[saved.index].choices.some(choice => choice.value === saved.draft))) return null;
-    return { ...saved, questions: restored };
+    return { ...saved, questions: restored, topicId: topicMode ? saved.topicId : null };
   }
 
   function progressLabel(session) {
-    return session.questions.length + '問コース · ' + session.answers.length + '問回答済み';
+    const prefix = session.topicId ? session.questions[0].topic.label + ' · ' : '';
+    return prefix + session.questions.length + '問コース · ' + session.answers.length + '問回答済み';
   }
 
   function showResume() {
@@ -261,6 +292,7 @@
     return {
       questions: questions.map(question => ({ id: question.id, order: question.choices.map(choice => choice.value) })),
       index, answers: [...answers], draft,
+      ...(activeTopic ? { topicId: activeTopic } : {}),
     };
   }
 
@@ -269,7 +301,14 @@
     const bytes = new TextEncoder().encode(JSON.stringify(snapshot));
     const encoded = btoa(Array.from(bytes, byte => String.fromCharCode(byte)).join(''))
       .replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
-    const url = location.origin + location.pathname + transferPrefix + encoded;
+    const target = new URL(location.pathname, location.origin);
+    if (topicMode) target.searchParams.set('topic', '');
+    if (qa) {
+      target.searchParams.set('utm_source', 'itzukan_qa');
+      target.searchParams.set('utm_medium', 'qa');
+    }
+    target.hash = transferPrefix + encoded;
+    const url = target.href;
     const fallback = get('resume-link');
     try {
       await navigator.clipboard.writeText(url);
@@ -307,6 +346,7 @@
           order: question.choices.map(choice => choice.value),
         })),
         index, answers, draft,
+        ...(activeTopic ? { topicId: activeTopic } : {}),
       });
       localStorage.setItem(storageKey, value);
       savedRaw = value;
@@ -329,7 +369,8 @@
     const question = questions[index];
     get('copy-status').textContent = '';
     get('resume-link').hidden = true;
-    get('progress').textContent = (topicReview ? topicReview.label + 'の解き直し　' : '') + (index + 1) + ' / ' + questions.length + '問';
+    const topicLabel = topicReview ? topicReview.label + 'の解き直し' : activeTopic && question.topic?.label;
+    get('progress').textContent = (topicLabel ? topicLabel + '　' : '') + (index + 1) + ' / ' + questions.length + '問';
     get('prompt').textContent = question.prompt;
     const context = get('question-context');
     if (context) {
@@ -416,13 +457,17 @@
     trackDojo(event, {
       question_count: questions.length,
       ...(reviewing ? { review_entry: reviewEntry } : {}),
+      ...(activeTopic ? { practice_mode: 'topic' } : {}),
     });
   }
 
-  function start(count, avoidPrevious = false) {
-    if (count > bank.length) return;
+  function start(count, avoidPrevious = false, topicId = null) {
+    if (topicMode && !topicId) return;
+    const pool = topicId ? topicChoices.get(topicId)?.items || [] : bank;
+    if (count < 1 || count > pool.length) return;
+    activeTopic = topicId;
     closeTransfer();
-    const candidates = shuffled(bank);
+    const candidates = shuffled(pool);
     if (avoidPrevious) {
       const previous = new Set(questions.map(question => question.id));
       candidates.sort((left, right) => Number(previous.has(left.id)) - Number(previous.has(right.id)));
@@ -438,6 +483,42 @@
     saveProgress(true);
     trackPractice('it_passport_dojo_start');
   }
+
+  function populateTopics() {
+    if (!topicPicker) return;
+    const selected = topicSelect.value;
+    topicChoices.clear();
+    for (const question of bank) {
+      if (!question.topic) continue;
+      const { id, label } = question.topic;
+      if (!topicChoices.has(id)) topicChoices.set(id, { label, items: [] });
+      topicChoices.get(id).items.push(question);
+    }
+    topicSelect.replaceChildren(new Option('小分野を選ぶ', ''));
+    for (const [id, { label }] of topicChoices) topicSelect.add(new Option(label, id));
+    const requested = query.get('topic');
+    topicSelect.value = topicChoices.has(selected) ? selected : topicChoices.has(requested) ? requested : '';
+    updateTopicStart();
+    topicPicker.hidden = false;
+  }
+
+  function updateTopicStart() {
+    const count = Math.min(3, topicChoices.get(topicSelect.value)?.items.length || 0);
+    topicStart.disabled = !count;
+    topicStart.textContent = count ? count + '問を解く' : '練習を始める';
+  }
+
+  topicPicker?.addEventListener('submit', event => {
+    event.preventDefault();
+    const id = topicSelect.value;
+    const topic = topicChoices.get(id);
+    if (!topic) return;
+    if (!sync?.signedIn()) localResume();
+    const saved = sync?.signedIn() ? sync.snapshot() : savedRaw;
+    if (saved && !window.confirm('小分野練習の途中経過を置き換えて、新しく練習を始めますか？')) return;
+    start(Math.min(3, topic.items.length), false, id);
+  });
+  topicSelect?.addEventListener('change', updateTopicStart);
 
   function startTenFromQuick() {
     const signedIn = sync?.signedIn();
@@ -681,6 +762,7 @@
     get('again').hidden = sameSize || reviewing;
     get('retry-missed-questions').hidden = !missed.length;
     get('retry-missed-questions').textContent = '間違えた' + missed.length + '問を解き直す';
+    get('practice-next-ten').hidden = topicMode;
     get('practice-next-ten').classList.toggle('secondary', missed.length > 0);
     get('practice-next-ten').disabled = bank.length < 10;
     const storageNote = get('practice-review-storage');
@@ -738,7 +820,7 @@
   get('exit-topic-review')?.addEventListener('click', exitTopicReview);
   get('retry-missed-questions')?.addEventListener('click', () => startReview(reviewBatch, 'result'));
   get('practice-next-ten')?.addEventListener('click', () => start(10, true));
-  get('again').addEventListener('click', () => start(questions.length));
+  get('again').addEventListener('click', () => start(questions.length, false, activeTopic));
   function showSetup() {
     get('summary').hidden = true;
     get('exercise').hidden = true;
@@ -753,13 +835,14 @@
   get('resume').addEventListener('click', () => {
     if (!resumable) return;
     closeTransfer();
-    ({ questions, index, answers, draft } = resumable);
+    ({ questions, index, answers, draft, topicId: activeTopic } = resumable);
     openExercise();
     if (!sync?.signedIn()) saveProgress();
   });
   syncPanel?.addEventListener('dojo-sync-change', () => {
     accountRevision++;
     topicReview = null;
+    activeTopic = null;
     reviewing = false;
     reviewBatch = [];
     questions = [];
@@ -793,14 +876,14 @@
     if (!saved) return;
     closeTransfer();
     syncImport.hidden = true;
-    ({ questions, index, answers, draft } = saved);
+    ({ questions, index, answers, draft, topicId: activeTopic } = saved);
     openExercise();
     saveProgress();
   });
   get('copy-progress').addEventListener('click', copyProgress);
   get('accept-transfer').addEventListener('click', () => {
     if (!imported) return;
-    ({ questions, index, answers, draft } = imported);
+    ({ questions, index, answers, draft, topicId: activeTopic } = imported);
     closeTransfer();
     openExercise();
     saveProgress(true);

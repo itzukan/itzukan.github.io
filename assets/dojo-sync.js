@@ -8,7 +8,7 @@
   const remove = document.querySelector('[data-sync-delete]');
   const status = panel.querySelector('[role="status"]');
   const series = document.body.dataset.dojo;
-  const progress = 'progress/' + series;
+  const progress = 'progress/' + series + (new URLSearchParams(location.search).has('topic') ? '-topic' : '');
   const endpoint = location.origin === 'https://free.itzukan.com'
     ? 'https://sync.itzukan.com/api/dojo-sync/' : '/api/dojo-sync/';
   let sessionKey = null;
@@ -165,7 +165,7 @@
 
   const ready = syncAccount();
   window.dojoSync = {
-    signedIn: () => !!sessionKey, snapshot: () => snapshot, save,
+    signedIn: () => !!sessionKey, snapshot: () => snapshot, save, ready,
     async examClient() {
       await ready;
       const session = sessionKey;
