@@ -177,6 +177,7 @@ GROUPS = {
     'データを届けるルール': 'it-passport/tcp-udp network/port-number it-passport/dhcp-dns network/firewall',
     '探索と処理回数': 'fe/time-complexity fe/binary-search fe/breadth-first-search fe/stack-queue',
     'プロジェクトの進捗と費用': 'fe/earned-value-management it-passport/project-schedule it-passport/profit-statement it-passport/incident-problem',
+    'プロジェクトの作業分解': 'fe/wbs fe/earned-value-management it-passport/project-schedule it-passport/incident-problem',
     'テストの観点と設計': 'fe/boundary-value-testing topics/ut-it-st-uat topics/acceptance-criteria it-passport/waterfall-agile',
 }
 

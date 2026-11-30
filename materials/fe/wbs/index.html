@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WBSとは？ 大きな仕事を担当できる単位に分ける｜IT図鑑</title>
+  <meta name="description" content="商品ページ制作を例に、プロジェクト全体から担当や工数を見積もれる作業単位まで分ける流れを図解します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe/wbs/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <style>
+    .wbs-tree { margin: 14px 0 0; }
+    .wbs-tree li { list-style: none; }
+    .wbs-tree > ul { padding: 0; margin: 0; }
+    .wbs-tree ul ul { margin: 0 0 0 10px; padding: 0 0 0 16px; border-inline-start: 2px solid #52728b; }
+    .wbs-tree ul ul > li { position: relative; padding-block-start: 8px; }
+    .wbs-tree ul ul > li::before { content: ""; position: absolute; inset-block-start: 22px; inset-inline-start: -16px; width: 16px; border-block-start: 2px solid #52728b; }
+    .wbs-node { display: block; border: 1px solid #4c6480; border-radius: 8px; background: #192a41; padding: 5px 10px; }
+    .wbs-root { color: #b8f6ff; font-weight: 700; }
+    .wbs-leaf { border-color: #60a6a8; background: #173438; }
+    .wbs-key { margin: 0 0 8px; color: #c1d0e4; }
+  </style>
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/categories/#fe">基本情報の教材一覧</a>
+  </header>
+  <main class="wrap" data-feedback-material="fe-wbs">
+    <p class="topic">基本情報 科目A・マネジメント系</p>
+    <h1>WBSとは？ 大きな仕事を担当できる単位に分ける</h1>
+    <p class="lead">「商品ページを公開する」だけでは、誰が何を作るか、どれくらい時間がかかるか分かりません。必要な仕事を枝分かれさせて、見積もれるところまで具体化します。</p>
+
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">🌳 商品ページ公開の仕事を分ける</h2>
+      <p class="callout"><strong>💡 全体 → 仕事のまとまり → 工数や担当を決められる作業</strong></p>
+      <figure class="wbs-tree">
+        <figcaption class="wbs-key">枝の先の緑の枠が、担当を割り当てられる作業単位です。</figcaption>
+        <ul>
+          <li>
+            <span class="wbs-node wbs-root">🎯 商品ページ制作プロジェクト</span>
+            <ul>
+              <li>
+                <strong class="wbs-node">📦 素材をそろえる</strong>
+                <ul>
+                  <li><span class="wbs-node wbs-leaf">商品写真を3枚用意する</span></li>
+                  <li><span class="wbs-node wbs-leaf">商品説明を1本書く</span></li>
+                </ul>
+              </li>
+              <li>
+                <strong class="wbs-node">🖥️ ページを作って公開する</strong>
+                <ul>
+                  <li><span class="wbs-node wbs-leaf">素材を商品ページに載せる</span></li>
+                  <li><span class="wbs-node wbs-leaf">スマホで表示を確認する</span></li>
+                  <li><span class="wbs-node wbs-leaf">商品ページを公開する</span></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </figure>
+      <p><strong>WBS（Work Breakdown Structure、作業分解構成図）</strong>は、プロジェクトに必要な仕事を階層で整理したものです。WBSの一番下の、担当を割り当てたり工数を見積もったりできる単位を<strong>ワークパッケージ</strong>と呼びます。写真3枚を用意する作業なら、担当を決め、完了条件を「使える写真が3枚そろう」と書けます。</p>
+      <p>枝は「どの仕事に含まれるか」を表します。作業する順番や日程は、分けた作業をもとにアローダイアグラムやガントチャートで整理します。最後に、公開や確認などの作業が抜けていないか見直します。</p>
+    </section>
+
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="2" data-correct="正解。大きな作業を、担当の割り当てや工数の見積りができる単位まで段階的に分けます。" data-retry="WBSでは全体から小さな作業へ分けて、担当や見積りを考えられるようにします。">
+        <fieldset>
+          <legend>「商品ページを公開する」の作業をWBSにまとめます。WBSとして適切なのはどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>担当者を入社順に並べる</label>
+          <label><input type="radio" name="answer" value="2" required>素材準備やページ制作に分け、写真を3枚用意するなど具体的な作業に分ける</label>
+          <label><input type="radio" name="answer" value="3" required>公開日のカレンダーだけを作る</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。図の中で「素材をそろえる」をさらに分けた一番下の作業が、ワークパッケージです。" data-retry="ワークパッケージは、そのWBSでさらに小さな作業へ分けていない管理単位です。">
+        <fieldset>
+          <legend>WBSで「商品ページ制作」の下に「素材をそろえる」があり、その下は「商品写真を3枚用意する」と「説明を1本書く」に分かれています。ワークパッケージに当たるのはどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>商品ページ制作</label>
+          <label><input type="radio" name="answer" value="2" required>素材をそろえる</label>
+          <label><input type="radio" name="answer" value="3" required>商品写真を3枚用意する</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。確認も公開までに必要な作業です。ページ制作の下に加えると、担当・工数を見積もれます。" data-retry="公開までに必ず行う確認は、作業範囲に含めます。">
+        <fieldset>
+          <legend>商品ページを公開する前にスマホ表示の確認が必要ですが、WBSには写真、説明文、ページ制作、公開しかありません。どう直しますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>ページ制作の下に「スマホで表示を確認する」を追加する</label>
+          <label><input type="radio" name="answer" value="2" required>制作の作業があるのでそのままにする</label>
+          <label><input type="radio" name="answer" value="3" required>「公開」を削り、確認だけに置き換える</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="note"><a href="https://www.ipa.go.jp/shiken/syllabus/omgdg50000005kpe-att/syllabus_fe_ver9_2.pdf">基本情報技術者試験の公式出題範囲（IPA）</a></p>
+    <p class="next-lesson"><a href="/materials/fe/practice/" data-analytics-event="material_click" data-material-id="fe-dojo" data-click-location="lesson_end">基本情報道場 科目Aで問題を解く →</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/fe/earned-value-management/" data-analytics-event="material_click" data-material-id="fe-earned-value-management" data-click-location="related_lessons">
+            <strong>EVMとは？ 進み具合と費用をPV・EV・ACで見分ける</strong>
+            <span>商品ページの制作を例に、PV・EV・ACの3本の棒を比べ、予定より遅れているか、費用を使いすぎているかを見分けます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/project-schedule/" data-analytics-event="material_click" data-material-id="it-passport-project-schedule" data-click-location="related_lessons">
+            <strong>アローダイアグラムで作業日程を読む</strong>
+            <span>新メニューの公開準備を図にして、並行作業の完了まで何日かかるか、クリティカルパスを使って考えます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/incident-problem/" data-analytics-event="material_click" data-material-id="it-passport-incident-problem" data-click-location="related_lessons">
+            <strong>インシデント管理と問題管理の違い</strong>
+            <span>ネットショップで決済が止まりました。早く使えるようにする対応と、同じ障害を防ぐ対応を見比べます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/">分野別の教材一覧</a></footer>
+</body>
+</html>
