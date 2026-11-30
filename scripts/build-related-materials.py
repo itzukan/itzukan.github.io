@@ -184,6 +184,10 @@ GROUPS = {
     'project-risk-response': 'it-passport/project-risk-response fe/wbs it-passport/project-schedule it-passport/bcp',
     'internal-control': 'it-passport/internal-control it-passport/system-audit fe-b-security/approval-separation it-passport/incident-problem',
     'saas-paas-iaas': 'it-passport/saas-paas-iaas it-passport/cpu-memory-storage fe-b-security/public-share-incident it-passport/sla',
+    'sound-digitization': 'it-passport/sound-digitization it-passport/base-conversion it-passport/basic-statistics topics/mb-and-mib',
+    'image-pixels-size': 'it-passport/image-pixels-size topics/mb-and-mib topics/compression-formats it-passport/base-conversion',
+    'ssd-hdd': 'it-passport/ssd-hdd it-passport/cpu-memory-storage it-passport/raid-0-1 fe-b-security/backup-restore',
+    'cpu-interrupt': 'fe/cpu-interrupt it-passport/cpu-memory-storage topics/cpu-and-gpu fe/time-complexity',
     'テストの観点と設計': 'fe/boundary-value-testing topics/ut-it-st-uat topics/acceptance-criteria it-passport/waterfall-agile',
 }
 

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>音のデジタル化｜標本化・量子化・符号化｜IT図鑑</title>
+  <meta name="description" content="マイクの音を例に、標本化（サンプリング）・量子化・符号化で何が変わるかを図解します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/it-passport/sound-digitization/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <style>
+    .sample-bars { display: flex; align-items: end; gap: .4rem; height: 3.2rem; margin-block: .5rem; border-bottom: 1px solid #7696b4; }
+    .sample-bars i { display: block; width: 1rem; height: calc(var(--level) * 1rem); background: #8beaf6; }
+    .quantized i { background: #ffd28e; }
+    .sample-values { margin-block: .3rem 0; font-weight: 700; }
+    .bit-values code { display: inline-block; margin-block-start: .2rem; padding-inline: .25rem; color: #e1faff; }
+  </style>
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/categories/#it-passport">試験の教材一覧</a>
+  </header>
+  <main class="wrap" data-feedback-material="it-passport-sound-digitization">
+    <p class="topic">ITパスポート・基本情報 科目A｜テクノロジ系</p>
+    <h1>音のデジタル化｜標本化・量子化・符号化</h1>
+    <p class="lead">マイクが拾った音は、時間とともに細かく変わります。録音するときは、波の高さを一定の間隔で測って数字にします。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">波の高さを測って、ビット列にする</h2>
+      <p class="callout"><strong>💡 標本化は「いつ測るか」、量子化は「どの段階に丸めるか」、符号化は「どのビット列で表すか」です。</strong></p>
+      <ol class="visual-steps lesson-flow">
+        <li><span class="visual-icon" aria-hidden="true">🎙️</span><div>
+          <strong>① 標本化（サンプリング）</strong><small>等間隔の4つの時点で測る</small>
+          <div class="sample-bars" aria-hidden="true"><i style="--level:1.2"></i><i style="--level:2.7"></i><i style="--level:1.8"></i><i style="--level:.3"></i></div>
+          <p class="sample-values">1.2 → 2.7 → 1.8 → 0.3</p>
+        </div></li>
+        <li><span class="visual-icon" aria-hidden="true">📏</span><div>
+          <strong>② 量子化</strong><small>最も近い段階（0〜3）に丸める</small>
+          <div class="sample-bars quantized" aria-hidden="true"><i style="--level:1"></i><i style="--level:3"></i><i style="--level:2"></i><i style="--level:0"></i></div>
+          <p class="sample-values">1 → 3 → 2 → 0</p>
+        </div></li>
+        <li><span class="visual-icon" aria-hidden="true">💾</span><div>
+          <strong>③ 符号化</strong><small>各段階を2ビットで表す</small>
+          <p class="sample-values bit-values"><code>01</code> <code>11</code> <code>10</code> <code>00</code></p>
+        </div></li>
+      </ol>
+      <p class="diagram-note">棒の高さは、測った値と丸めた値を表します。例では音の高さを4段階に単純化しています。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="1" data-correct="正解。時間に沿って測る回数なので、標本化（サンプリング）の設定です。" data-retry="図を見直して、もう一度考えてみましょう。">
+        <fieldset>
+          <legend>マイクの波を1秒間に測る回数を8,000回から16,000回に増やします。変えた設定はどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>標本化の回数</label>
+          <label><input type="radio" name="answer" value="2" required>量子化の段階数</label>
+          <label><input type="radio" name="answer" value="3" required>符号化に使う文字の種類</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="2" data-correct="正解。測った高さを使える段階に丸める操作が量子化です。" data-retry="図を見直して、もう一度考えてみましょう。">
+        <fieldset>
+          <legend>音の波を測ったところ、ある時点の高さが2.7でした。使える段階が0・1・2・3で、最も近い3に置き換えました。この操作は何ですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>標本化</label>
+          <label><input type="radio" name="answer" value="2" required>量子化</label>
+          <label><input type="radio" name="answer" value="3" required>符号化</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。丸めた結果の3を、対応するビット列11で表すのが符号化です。" data-retry="図を見直して、もう一度考えてみましょう。">
+        <fieldset>
+          <legend>音の高さを4段階に分け、0→00、1→01、2→10、3→11と表します。高さを段階3に丸めた後、保存する2ビットはどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>01</label>
+          <label><input type="radio" name="answer" value="2" required>10</label>
+          <label><input type="radio" name="answer" value="3" required>11</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="next-lesson"><a href="/materials/it-passport/practice/" data-analytics-event="material_click" data-material-id="it-passport-dojo" data-click-location="lesson_end" data-learning-route="it-passport">ITパスポート道場</a> ・ <a href="/materials/fe/practice/" data-analytics-event="material_click" data-material-id="fe-dojo" data-click-location="lesson_end">基本情報道場 科目A</a></p>
+    <p class="note"><a href="https://www.ipa.go.jp/shiken/syllabus/gaiyou.html">ITパスポート・基本情報技術者試験の公式出題範囲（IPA）</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/it-passport/base-conversion/" data-analytics-event="material_click" data-material-id="it-passport-base-conversion" data-click-location="related_lessons">
+            <strong>基数変換とは？ 2進数・10進数・16進数の変え方</strong>
+            <span>桁の重みと4桁ずつのグループを図にして、2進数・10進数・16進数の整数を相互に変換する方法を学びます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/basic-statistics/" data-analytics-event="material_click" data-material-id="it-passport-basic-statistics" data-click-location="related_lessons">
+            <strong>統計の基本｜平均値・中央値・最頻値とヒストグラム</strong>
+            <span>カフェの待ち時間を並べて平均値・中央値・最頻値を比較。ヒストグラムでの度数の読み方と、標準偏差が示すばらつきも学びます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/topics/mb-and-mib/" data-analytics-event="material_click" data-material-id="topic-mb-and-mib" data-click-location="related_lessons">
+            <strong>MBとMiBの違い</strong>
+            <span>同じファイルでも、単位の基準が違うと表示上の数値がずれます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/">分野別の教材一覧</a></footer>
+</body>
+</html>

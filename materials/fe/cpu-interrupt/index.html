@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>割込み（割り込み）とは？ CPUが通知を受ける流れ｜IT図鑑</title>
+  <meta name="description" content="キーボード入力を例に、CPUが外部割込みで作業を一時中断し、処理して再開する流れを図解します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe/cpu-interrupt/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/categories/#fe">試験の教材一覧</a>
+  </header>
+  <main class="wrap" data-feedback-material="fe-cpu-interrupt">
+    <p class="topic">基本情報 科目A｜テクノロジ系</p>
+    <h1>割込み（割り込み）とは？ CPUが通知を受ける流れ</h1>
+    <p class="lead">画像を処理している途中で、キーボードの入力が届きました。CPUは入力の知らせを受け取ると、必要な処理をして元の作業に戻れます。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">先に入力の知らせを処理して、元の作業へ</h2>
+      <p class="callout"><strong>💡 割込みが受け付けられると、CPUは元の処理を一時中断して必要な処理を行い、その後に再開できます。</strong></p>
+      <ol class="visual-steps lesson-flow">
+        <li><span class="visual-icon" aria-hidden="true">🖼️</span><div>
+          <strong>① CPUが画像を処理中</strong>
+          <small>キーボードから入力の通知が届く</small>
+        </div></li>
+        <li><span class="visual-icon" aria-hidden="true">⌨️</span><div>
+          <strong>② 元の状態を保存</strong>
+          <small>画像処理を一時中断し、入力を処理する</small>
+        </div></li>
+        <li><span class="visual-icon" aria-hidden="true">▶️</span><div>
+          <strong>③ 元の作業を再開</strong>
+          <small>保存した状態に戻し、画像処理を続ける</small>
+        </div></li>
+      </ol>
+      <p class="diagram-note">キーボードなどの装置からの通知は<strong>外部割込み</strong>です。実行している命令が例外を起こした場合などは<strong>内部割込み</strong>に分類します。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="1" data-correct="正解。入出力装置から届く入出力割込みは外部割込みです。" data-retry="図を見直して、もう一度考えてみましょう。">
+        <fieldset>
+          <legend>画像を処理しているCPUに、キーボードの入力装置が入力の到着を通知し、CPUが入力処理に切り替わりました。この割込みは何ですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>外部割込み</label>
+          <label><input type="radio" name="answer" value="2" required>内部割込み</label>
+          <label><input type="radio" name="answer" value="3" required>画像処理の終了通知</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="2" data-correct="正解。CPUで実行している命令がきっかけの例外は、基本情報で扱う内部割込みの例です。" data-retry="図を見直して、もう一度考えてみましょう。">
+        <fieldset>
+          <legend>CPUが命令を実行している途中、その命令で扱えない演算を検出して例外処理へ切り替わりました。この割込みは何ですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>外部割込み</label>
+          <label><input type="radio" name="answer" value="2" required>内部割込み</label>
+          <label><input type="radio" name="answer" value="3" required>入出力割込み</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。中断時の位置と必要な状態を保存し、割込み処理の後に復元すると再開できます。" data-retry="図を見直して、もう一度考えてみましょう。">
+        <fieldset>
+          <legend>CPUが実行中の画像処理を一時中断して、キーボード入力の割込み処理を行いました。元の画像処理を途中から再開するため、何が必要ですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>入力した文字だけを残す</label>
+          <label><input type="radio" name="answer" value="2" required>元の画像処理を最初からやり直す</label>
+          <label><input type="radio" name="answer" value="3" required>中断した位置や作業状態を保存して戻す</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="next-lesson"><a href="/materials/fe/practice/" data-analytics-event="material_click" data-material-id="fe-dojo" data-click-location="lesson_end">基本情報道場 科目A</a></p>
+    <p class="note"><a href="https://www.ipa.go.jp/shiken/syllabus/gaiyou.html">基本情報技術者試験の公式出題範囲（IPA）</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/it-passport/cpu-memory-storage/" data-analytics-event="material_click" data-material-id="it-passport-cpu-memory-storage" data-click-location="related_lessons">
+            <strong>CPU・メモリ・ストレージの違い</strong>
+            <span>写真を開く・編集する・保存する流れで、CPU、メモリ（RAM）、ストレージ（SSDなど）の役割を見分けます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/topics/cpu-and-gpu/" data-analytics-event="material_click" data-material-id="topic-cpu-and-gpu" data-click-location="related_lessons">
+            <strong>CPUとGPUの違い</strong>
+            <span>たくさんの画像の画素を同時に処理する場面で、役割を比べます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/time-complexity/" data-analytics-event="material_click" data-material-id="fe-time-complexity" data-click-location="related_lessons">
+            <strong>時間計算量とは？ O(n)とO(n²)を回数で比べる</strong>
+            <span>注文ラベルを1枚ずつ見る作業と、全件を照合する作業を比べて、データが増えたときの処理回数を読みます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/">分野別の教材一覧</a></footer>
+</body>
+</html>
