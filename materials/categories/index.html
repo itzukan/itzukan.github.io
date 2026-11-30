@@ -59,6 +59,13 @@
     .exam-subtopic[open] > summary { border-bottom: 1px solid #344a66; min-height: 44px; background: #172940; border-radius: 7px 7px 0 0; }
     .exam-subtopic[open] > summary::after { transform: translateY(2px) rotate(225deg); }
     .exam-subtopic > ul { padding: 4px 10px 8px; }
+    .exam-subtopic > .topic-practice-link {
+      padding-inline: 10px;
+      border-block-end: 1px solid #273b55;
+      color: #b8f6ff;
+      font-size: .875rem;
+      font-weight: 700;
+    }
     .exam-subtopic li + li { border-block-start: 1px solid #273b55; }
     .exam-subtopic a { align-items: baseline; flex-wrap: wrap; overflow-wrap: anywhere; }
     .common-material { flex: none; margin-inline-start: 6px; border: 1px solid #496680; border-radius: 5px; padding: 1px 5px; color: #c1d0e4; font-size: .75rem; }
@@ -579,6 +586,28 @@
   </main>
   <footer class="wrap"><a href="/materials/">無料教材一覧へ戻る</a></footer>
   <script>
+    const categoryQuery = new URLSearchParams(location.search);
+    const practiceQa = categoryQuery.get('utm_source')?.trim().toLowerCase() === 'itzukan_qa'
+      || categoryQuery.get('utm_medium')?.trim().toLowerCase() === 'qa';
+    for (const dojoLink of document.querySelectorAll('.panel .practice-link')) {
+      for (const topic of dojoLink.closest('.panel').querySelectorAll('details.exam-subtopic[id]')) {
+        const heading = topic.querySelector('summary');
+        const link = document.createElement('a');
+        const destination = new URL(dojoLink.href);
+        destination.searchParams.set('topic', topic.id);
+        destination.searchParams.set('start', '1');
+        if (practiceQa) {
+          destination.searchParams.set('utm_source', 'itzukan_qa');
+          destination.searchParams.set('utm_medium', 'qa');
+        }
+        link.href = destination.href;
+        link.className = 'topic-practice-link';
+        link.textContent = 'この分野の問題を解く →';
+        link.setAttribute('aria-label', 'この分野の問題を解く（' + heading.textContent.trim() + '）');
+        heading.after(link);
+      }
+    }
+
     function openLinkedTopic() {
       const topic = document.getElementById(location.hash.slice(1));
       if (!topic?.matches('details.exam-subtopic')) return;

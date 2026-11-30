@@ -166,6 +166,7 @@
       showResume();
       showTransfer();
       void showSavedReview();
+      startLinkedTopic();
     } catch {
       get('bank-status').textContent = '問題を読み込めませんでした。再読み込みを試してください。';
       get('retry').hidden = false;
@@ -506,6 +507,19 @@
     const count = Math.min(3, topicChoices.get(topicSelect.value)?.items.length || 0);
     topicStart.disabled = !count;
     topicStart.textContent = count ? count + '問を解く' : '練習を始める';
+  }
+
+  function startLinkedTopic() {
+    if (!topicMode || query.get('start') !== '1' || transferToken) return;
+    const id = query.get('topic');
+    const topic = topicChoices.get(id);
+    if (!topic) return;
+    query.delete('start');
+    const current = new URL(location.href);
+    current.searchParams.delete('start');
+    history.replaceState(history.state, '', current);
+    if (sync?.snapshot() || savedRaw) return;
+    start(Math.min(3, topic.items.length), false, id);
   }
 
   topicPicker?.addEventListener('submit', event => {
