@@ -45,7 +45,7 @@ h2 { font-size: 1.22rem; line-height: 1.4; }
 .quiz + .quiz { margin-top: 18px; padding-top: 8px; border-top: 1px solid #344a66; }
 .quiz fieldset { border: 0; min-inline-size: 0; padding: 0; margin: 10px 0 0; }
 .quiz legend { padding: 0; font-weight: 750; }
-.quiz label { display: flex; gap: 8px; align-items: center; min-height: 44px; padding: 6px 10px; margin-top: 7px; border: 1px solid #4b6382; border-radius: 8px; cursor: pointer; }
+.quiz label { display: flex; gap: 8px; align-items: center; min-height: 44px; padding: 6px 10px; margin-top: 7px; border: 1px solid #57718d; border-radius: 8px; cursor: pointer; }
 .quiz label:has(input:checked) { border-color: #8beaf6; background: #174457; }
 .quiz input { accent-color: #8beaf6; }
 .quiz button { margin-top: 12px; padding: 8px 14px; min-height: 44px; border: 0; border-radius: 8px; background: #8beaf6; color: #0b1120; font: inherit; font-weight: 800; cursor: pointer; }
