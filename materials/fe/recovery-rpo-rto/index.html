@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RPOとRTOの違い｜何時のデータに戻し、何時までに再開する？ | IT図鑑</title>
+  <meta name="description" content="予約システムの停止を起点に、データを戻す時点とサービスを再開する期限を図で見比べます。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe/recovery-rpo-rto/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/fe-pseudocode.css">
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+<link rel="stylesheet" href="/assets/materials-header.css?v=7"><script defer src="/assets/materials-header.js?v=7"></script><script defer src="/assets/material-pin-sync.js?v=13"></script><script defer src="/assets/materials-search.js?v=8"></script>  <link rel="stylesheet" href="/assets/related-materials.css">
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/fe/practice/">基本情報道場</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="fe-recovery-rpo-rto">
+    <p class="topic">基本情報技術者試験・科目A／科目B 情報セキュリティ</p>
+    <h1>RPOとRTOの違い｜何時のデータに戻し、何時までに再開する？</h1>
+    <p class="lead">予約システムの停止を起点に、データを戻す時点とサービスを再開する期限を図で見比べます。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">💡 停止時刻を起点に、前と後を見る</h2>
+      <p class="callout"><strong>RPOはどの時点のデータまで戻すか。RTOは停止からどれだけの時間でサービスを再開するか。</strong></p>
+      <table class="trace-table">
+        <caption>予約システムが14:00に停止した場合</caption>
+        <thead><tr><th scope="col">← 停止前</th><th scope="col">停止</th><th scope="col">停止後 →</th></tr></thead>
+        <tbody><tr><td><strong>📁 RPO 30分</strong><br><mark>13:30</mark>以降の時点に戻す</td><td><strong>⚠️ 14:00</strong><br>予約受付が止まる</td><td><strong>🕒 RTO 2時間</strong><br><mark>16:00</mark>までに再開</td></tr></tbody>
+      </table>
+      <p>13:45のデータに戻せるなら、失う可能性があるのは停止前の15分分です。再開が16:10になれば、データの目標を満たしていても再開の目標は10分超えます。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="3" data-correct="正解。10:00の15分前は9:45です。9:50は9:45以降で、失う可能性があるデータは10分分です。" data-retry="停止時刻から15分さかのぼって境目を出します。">
+        <fieldset>
+          <legend>予約システムが10:00に停止しました。RPOは15分です。どの時刻のデータに戻せれば目標を満たしますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>9:30</label>
+          <label><input type="radio" name="answer" value="2" required>9:40</label>
+          <label><input type="radio" name="answer" value="3" required>9:50</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。10:00から90分後は11:30です。予約受付が使えるところまでを目標にします。" data-retry="停止時刻に90分を足します。">
+        <fieldset>
+          <legend>予約システムが10:00に停止しました。RTOは90分です。遅くとも何時までに予約受付を再開しますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>11:30</label>
+          <label><input type="radio" name="answer" value="2" required>10:30</label>
+          <label><input type="radio" name="answer" value="3" required>12:00</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="2" data-correct="正解。データの差は15分でRPOの30分以内。再開までは2時間20分でRTOの2時間を超えています。" data-retry="停止の前と後で、それぞれ時間の差を比べます。">
+        <fieldset>
+          <legend>予約システムが14:00に停止し、13:45のデータに戻して16:20に受付を再開しました。満たした目標はどれですか？</legend>
+          <ul class="question-context" aria-label="問題の条件">
+            <li>データは停止前の最大30分分まで失ってよい（RPO 30分）。</li>
+            <li>停止から2時間以内に再開する（RTO 2時間）。</li>
+          </ul>
+          <label><input type="radio" name="answer" value="1" required>RTOだけ</label>
+          <label><input type="radio" name="answer" value="2" required>RPOだけ</label>
+          <label><input type="radio" name="answer" value="3" required>両方</label>
+          <label><input type="radio" name="answer" value="4" required>どちらも満たさない</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+    </section>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/fe-b-security/restore-point/" data-analytics-event="material_click" data-material-id="fe-b-security-restore-point" data-click-location="related_lessons">
+            <strong>障害前のどの時点まで戻せるか判断する</strong>
+            <span>許容できるデータの消失時間と、バックアップの時刻を照合します。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe-b-security/backup-restore/" data-analytics-event="material_click" data-material-id="fe-b-security-backup-restore" data-click-location="related_lessons">
+            <strong>ランサムウェアから安全にデータを戻す</strong>
+            <span>バックアップの時刻と状態を見比べて、復旧元と復旧先を選びます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/bcp/" data-analytics-event="material_click" data-material-id="it-passport-bcp" data-click-location="related_lessons">
+            <strong>BCP（事業継続計画）とは？</strong>
+            <span>大雨で倉庫が止まった通販会社を例に、BCPで決める優先業務・代替手段・復旧の目標を図解します。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/#fe-service">分野別の教材一覧</a> · <a href="https://www.ipa.go.jp/shiken/syllabus/gaiyou.html">基本情報技術者試験の公式出題範囲（IPA）</a> · <a href="https://csrc.nist.gov/glossary/term/recovery_point_objective">NISTのRPO用語解説</a> · <a href="https://csrc.nist.gov/glossary/term/recovery_time_objective">NISTのRTO用語解説</a></footer>
+</body>
+</html>

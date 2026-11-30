@@ -205,6 +205,9 @@ GROUPS = {
     'code-review-vs-testing': 'it-passport/code-review-vs-testing topics/ut-it-st-uat topics/acceptance-criteria fe/boundary-value-testing',
     'test-stub-driver': 'fe/test-stub-driver topics/ut-it-st-uat topics/acceptance-criteria fe/boundary-value-testing',
     'テストの観点と設計': 'fe/boundary-value-testing topics/ut-it-st-uat topics/acceptance-criteria it-passport/waterfall-agile',
+    'ビットをずらす': 'fe/bit-shift fe/bit-operations it-passport/base-conversion it-passport/logic-operations',
+    '括弧をスタックで追う': 'fe-b/stack-brackets fe-b/stack-top fe/stack-queue fe-b/circular-queue',
+    'データ復元とサービス再開': 'fe/recovery-rpo-rto fe-b-security/restore-point fe-b-security/backup-restore it-passport/bcp',
 }
 
 

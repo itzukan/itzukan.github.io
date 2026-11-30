@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>スタックで括弧の対応を調べる | IT図鑑</title>
+  <meta name="description" content="開き括弧を積み、閉じ括弧が来たら一番上を確かめます。入れ子の括弧を1文字ずつ追います。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe-b/stack-brackets/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/fe-pseudocode.css">
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+<link rel="stylesheet" href="/assets/materials-header.css?v=7"><script defer src="/assets/materials-header.js?v=7"></script><script defer src="/assets/material-pin-sync.js?v=13"></script><script defer src="/assets/materials-search.js?v=8"></script>  <link rel="stylesheet" href="/assets/related-materials.css">
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/fe-b/practice/">基本情報道場</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="fe-b-stack-brackets">
+    <p class="topic">基本情報技術者試験・科目B</p>
+    <h1>スタックで括弧の対応を調べる</h1>
+    <p class="lead">開き括弧を積み、閉じ括弧が来たら一番上を確かめます。入れ子の括弧を1文字ずつ追います。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">📚 最後に開いた括弧から閉じる</h2>
+      <p class="callout"><strong>開き括弧を積む。閉じ括弧が来たら、一番上と組になるか確かめてから取り出します。</strong></p>
+      <table class="trace-table">
+        <caption>入力 ([]) を左から読む。スタックの右端が一番上</caption>
+        <thead><tr><th scope="col">読んだ文字</th><th scope="col">操作</th><th scope="col">スタック</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">（開始）</th><td>空で始める</td><td>空</td></tr>
+        <tr><th scope="row">(</th><td>積む</td><td><code><mark>(</mark></code></td></tr>
+        <tr><th scope="row">[</th><td>積む</td><td><code>( <mark>[</mark></code></td></tr>
+        <tr><th scope="row">]</th><td>[ を取り出す</td><td><code><mark>(</mark></code></td></tr>
+        <tr><th scope="row">)</th><td>( を取り出す</td><td>空</td></tr>
+        </tbody>
+      </table>
+      <p class="callout"><strong>⚠️ 失敗する場面</strong>　閉じ括弧が来たときにスタックが空、または一番上と種類が合わない場合は、その場で不一致です。最後に開き括弧が残った場合も不一致です。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="3" data-correct="正解。3文字目は ) です。最後に積んだ [ と組にならないため、ここで止めます。" data-retry="閉じ括弧が来たら、スタックの一番上と比べます。">
+        <fieldset>
+          <legend>入力 ([)] を左から確認します。最初に不一致になるのは何文字目ですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>1文字目</label>
+          <label><input type="radio" name="answer" value="2" required>2文字目</label>
+          <label><input type="radio" name="answer" value="3" required>3文字目</label>
+          <label><input type="radio" name="answer" value="4" required>4文字目</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="2" data-correct="正解。( と [ を積み、] で [ を取り出すと、( が残ります。スタックが空ではないので、最後に false を返します。" data-retry="最後まで読んだとき、スタックに開き括弧が残っているかを見ます。">
+        <fieldset>
+          <legend>入力 ([] を次の擬似言語で確認します。最後の return が返す値はどれですか？</legend>
+          <ul class="question-context" aria-label="問題の条件">
+            <li>開き括弧は ( と [ です。対応する閉じ括弧はそれぞれ ) と ] です。</li>
+          </ul>
+          <pre class="question-code" aria-label="擬似言語のコード">スタック ← 空
+for each 文字 in 入力
+  if (文字が開き括弧)
+    文字をスタックに積む
+  else
+    if (スタックが空)
+      return false
+    endif
+    開き括弧 ← 一番上を取り出す
+    if (開き括弧と文字が組にならない)
+      return false
+    endif
+  endif
+endfor
+return (スタックが空)</pre>
+          <label><input type="radio" name="answer" value="1" required>true</label>
+          <label><input type="radio" name="answer" value="2" required>false</label>
+          <label><input type="radio" name="answer" value="3" required>return は実行されない</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。最初の ( は2文字目の ) で取り出します。そのあと3文字目の [ を積むので、残るのは [ だけです。" data-retry="2文字目を読んだ直後、スタックは空になります。">
+        <fieldset>
+          <legend>入力 ()[] を左から読みます。3文字目を読んだ直後、スタックには何が残りますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>[ だけ</label>
+          <label><input type="radio" name="answer" value="2" required>( と [</label>
+          <label><input type="radio" name="answer" value="3" required>( だけ</label>
+          <label><input type="radio" name="answer" value="4" required>空</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+    </section>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/fe-b/stack-top/" data-analytics-event="material_click" data-material-id="fe-b-stack-top" data-click-location="related_lessons">
+            <strong>スタックを配列と top で管理する</strong>
+            <span>追加と取り出しのたびに、スタックの先頭側の境界を top で管理します。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/stack-queue/" data-analytics-event="material_click" data-material-id="fe-stack-queue" data-click-location="related_lessons">
+            <strong>スタックとキューの違い</strong>
+            <span>同じ順番でA、B、Cを入れたとき、最初に取り出せるものは入れ物によって変わります。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe-b/circular-queue/" data-analytics-event="material_click" data-material-id="fe-b-circular-queue" data-click-location="related_lessons">
+            <strong>循環キューで末尾から先頭へ戻る</strong>
+            <span>配列に並べたキューを読み、末尾の次は要素番号1へ戻ります。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/#fe-b-stack-queue">分野別の教材一覧</a> · <a href="https://www.ipa.go.jp/shiken/syllabus/gaiyou.html">基本情報技術者試験の公式出題範囲（IPA）</a></footer>
+</body>
+</html>
