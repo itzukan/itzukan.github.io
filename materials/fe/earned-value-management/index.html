@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EVMとは？ 進み具合と費用をPV・EV・ACで見分ける｜IT図鑑</title>
+  <meta name="description" content="商品ページの制作を例に、PV・EV・ACの3本の棒を比べ、予定より遅れているか、費用を使いすぎているかを見分けます。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe/earned-value-management/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <style>
+    .evm-figure { margin: 0 0 16px; }
+    .evm-chart { display: grid; gap: 12px; list-style: none; padding: 0; }
+    .evm-chart li { display: grid; gap: 4px; }
+    .evm-label { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; }
+    .evm-track { display: block; height: 12px; background: #2a3d55; border-radius: 6px; overflow: hidden; }
+    .evm-bar { display: block; height: 100%; width: var(--bar-width); border-radius: inherit; background: #889ebc; }
+    .evm-earned { background: #87e8f5; }
+    .evm-cost { background: #ffb775; }
+    .evm-comparisons { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)); gap: 10px; }
+    .evm-comparisons p { margin: 0; padding: 12px; border: 1px solid #4c6480; border-radius: 10px; }
+    .evm-comparisons strong { color: #ffbf90; }
+  </style>
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/categories/#fe">基本情報の教材一覧</a>
+  </header>
+  <main class="wrap" data-feedback-material="fe-earned-value-management">
+    <p class="topic">基本情報 科目A・マネジメント系</p>
+    <h1>EVMとは？ 進み具合と費用をPV・EV・ACで見分ける</h1>
+    <p class="lead">金曜までに商品ページを5枚作る予定で、できたのは3枚。使った費用は4万円です。予定の5枚分より安く済んでいても、できた3枚に対しては費用を使いすぎているかもしれません。</p>
+
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">📊 完成した3枚分を基準に比べる</h2>
+      <p class="callout"><strong>💡 進み具合はEVとPV、費用はEVとACを比べます。</strong></p>
+      <p>制作の予算は1枚あたり1万円。金曜時点の数字を同じ目盛りに並べます。</p>
+      <figure class="evm-figure">
+        <figcaption><strong>金曜時点の商品ページ制作</strong>（目盛りの上限は5万円）</figcaption>
+        <ul class="evm-chart">
+          <li>
+            <span class="evm-label"><strong>📅 PV（計画価値）</strong><span>予定の5枚分 → <strong>5万円</strong></span></span>
+            <span class="evm-track" aria-hidden="true"><span class="evm-bar" style="--bar-width:100%"></span></span>
+          </li>
+          <li>
+            <span class="evm-label"><strong>✅ EV（出来高）</strong><span>完成した3枚分の予算 → <strong>3万円</strong></span></span>
+            <span class="evm-track" aria-hidden="true"><span class="evm-bar evm-earned" style="--bar-width:60%"></span></span>
+          </li>
+          <li>
+            <span class="evm-label"><strong>💳 AC（実コスト）</strong><span>実際に使った費用 → <strong>4万円</strong></span></span>
+            <span class="evm-track" aria-hidden="true"><span class="evm-bar evm-cost" style="--bar-width:80%"></span></span>
+          </li>
+        </ul>
+      </figure>
+      <div class="evm-comparisons">
+        <p>📅 <b>進み具合の差（SV）</b><br>EV − PV = 3万 − 5万 = −2万円<br><strong>予定より遅れ</strong></p>
+        <p>💳 <b>費用の差（CV）</b><br>EV − AC = 3万 − 4万 = −1万円<br><strong>完成分に対して1万円超過</strong></p>
+      </div>
+      <p><strong>EVM（アーンド・バリュー・マネジメント）</strong>は、出来高を予算の金額に換算して、進み具合と費用を別々に評価する方法です。進み具合の差（SV）も、この計算では金額で表します。</p>
+    </section>
+
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="2" data-correct="正解。完成した4枚を1枚2万円の予算で評価すると、EVは8万円です。" data-retry="EVは完成した分の予算を合計します。">
+        <fieldset>
+          <legend>商品ページ1枚の予算は2万円です。今日までに5枚作る予定で、完成したのは4枚、実際に使った額は9万円でした。EV（出来高）はいくらですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>10万円</label>
+          <label><input type="radio" name="answer" value="2" required>8万円</label>
+          <label><input type="radio" name="answer" value="3" required>9万円</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。EVはPVより小さいので遅れています。EVはACより大きいので、完成分に対して費用は1万円下回っています。" data-retry="進み具合はEVとPV、費用はEVとACを比べます。">
+        <fieldset>
+          <legend>PV（計画価値）が12万円、EV（出来高）が9万円、AC（実コスト）が8万円です。進み具合と費用の判断はどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>予定より進み、費用も完成分の予算を下回る</label>
+          <label><input type="radio" name="answer" value="2" required>予定より遅れ、費用も完成分の予算を超える</label>
+          <label><input type="radio" name="answer" value="3" required>予定より遅れ、費用は完成分の予算を下回る</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。EVとPVが同じなので予定どおりです。ACはEVを2万円上回るので、完成分の予算に対して2万円超過です。" data-retry="費用の超過は、実際に使った額と完成分の予算の差です。">
+        <fieldset>
+          <legend>PV（計画価値）とEV（出来高）はどちらも6万円で、AC（実コスト）は8万円です。進み具合と費用の判断はどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>予定どおりで、費用は2万円超過</label>
+          <label><input type="radio" name="answer" value="2" required>予定より遅れ、費用は予定どおり</label>
+          <label><input type="radio" name="answer" value="3" required>予定どおりで、費用は2万円節約</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="note"><a href="https://www.ipa.go.jp/shiken/syllabus/omgdg50000005kpe-att/syllabus_fe_ver9_2.pdf">基本情報技術者試験の公式出題範囲（IPA）</a> · <a href="https://www.energy.gov/documents/doe-evms-gold-card-20190710pdf">EVMの用語と計算式（米国エネルギー省）</a></p>
+    <p class="next-lesson"><a href="/materials/fe/practice/" data-analytics-event="material_click" data-material-id="fe-dojo" data-click-location="lesson_end">基本情報道場 科目Aで問題を解く →</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/it-passport/project-schedule/" data-analytics-event="material_click" data-material-id="it-passport-project-schedule" data-click-location="related_lessons">
+            <strong>アローダイアグラムで作業日程を読む</strong>
+            <span>新メニューの公開準備を図にして、並行作業の完了まで何日かかるか、クリティカルパスを使って考えます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/profit-statement/" data-analytics-event="material_click" data-material-id="it-passport-profit-statement" data-click-location="related_lessons">
+            <strong>粗利と営業利益の違いをカフェの売上で学ぶ</strong>
+            <span>カフェの売上から、売上原価とお店を運営する費用を順番に引き、粗利と営業利益を図で見比べます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/incident-problem/" data-analytics-event="material_click" data-material-id="it-passport-incident-problem" data-click-location="related_lessons">
+            <strong>インシデント管理と問題管理の違い</strong>
+            <span>ネットショップで決済が止まりました。早く使えるようにする対応と、同じ障害を防ぐ対応を見比べます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/">分野別の教材一覧</a></footer>
+</body>
+</html>
