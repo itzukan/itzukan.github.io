@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ER図の読み方｜顧客と注文の1対多｜IT図鑑</title>
+  <meta name="description" content="顧客と注文のつながりをER図と表で見比べ、1対多と外部キーの役割を学びます。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/it-passport/er-diagram/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css">
+  <link rel="stylesheet" href="/assets/fe-lesson.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <style>
+    .er-pair, .er-bridge { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .28rem; margin-block-start: 10px; }
+    .er-pair div, .er-bridge b { padding: .38rem .6rem; border: 1px solid #4b6382; border-radius: .4rem; background: #1d3049; }
+    .er-pair strong, .er-bridge span { color: #b8f6ff; }
+    .er-tables { align-items: start; }
+    .er-next { margin-block-end: 0; font-size: 1rem; }
+  </style>
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/categories/#it-passport">試験の教材一覧</a>
+  </header>
+  <main class="wrap" data-feedback-material="it-passport-er-diagram">
+    <p class="topic">ITパスポート・基本情報 科目A｜テクノロジ系・データベース</p>
+    <h1>ER図の読み方｜顧客と注文の1対多</h1>
+    <p class="lead">お店の顧客は、注文をしないことも、何回も注文することもあります。顧客と注文を別の表にして、どうつなぐかを見ます。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">一人の顧客に、複数の注文がつながる</h2>
+      <p class="callout"><strong>💡 注文は一人の顧客に属し、顧客は注文を0件以上持てます。この関係が「1対多」です。</strong></p>
+      <div class="er-pair" aria-label="顧客1人は注文を0件以上持つ">
+        <div><strong>👤 顧客</strong><p>1人</p></div>
+        <span aria-hidden="true">──</span>
+        <div><strong>🧾 注文</strong><p>0件以上</p></div>
+      </div>
+      <div class="er-tables duo">
+        <table class="fe-table">
+          <caption>顧客表</caption>
+          <thead><tr><th scope="col">顧客ID<br>主キー</th><th scope="col">名前</th></tr></thead>
+          <tbody><tr><td class="matched">1</td><td>佐藤</td></tr><tr><td>2</td><td>山田</td></tr></tbody>
+        </table>
+        <table class="fe-table">
+          <caption>注文表</caption>
+          <thead><tr><th scope="col">注文ID<br>主キー</th><th scope="col">顧客ID<br>外部キー</th></tr></thead>
+          <tbody><tr><td>201</td><td class="matched">1</td></tr><tr><td>202</td><td class="matched">1</td></tr></tbody>
+        </table>
+      </div>
+      <p class="diagram-note">佐藤さんの顧客ID「1」が注文201と202に入ります。山田さんの注文はまだ0件です。</p>
+      <h3 class="er-next">1件の注文に複数の商品が入るとき</h3>
+      <p class="er-bridge"><b>注文</b><span>1 対 多</span><b>注文明細</b><span>多 対 1</span><b>商品</b></p>
+      <p class="diagram-note">注文明細に注文IDと商品IDを持たせると、注文と商品の多対多を2つの1対多に分けられます。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="1" data-correct="正解。一人の顧客に複数の注文が対応し、1件の注文は一人の顧客に対応するので1対多です。" data-retry="図を見返して、もう一度考えてみましょう。">
+        <fieldset>
+          <legend>各注文は一人の顧客に属します。一人の顧客は注文を0件以上持つことができます。顧客と注文の関係はどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>1対多</label>
+          <label><input type="radio" name="answer" value="2" required>多対多</label>
+          <label><input type="radio" name="answer" value="3" required>1対1</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="2" data-correct="正解。注文表の顧客IDを外部キーとして顧客表の主キーとつなぎます。同じ顧客IDは複数の注文に現れます。" data-retry="図を見返して、もう一度考えてみましょう。">
+        <fieldset>
+          <legend>顧客表では顧客IDが主キーです。同じ顧客が何度も注文する場合、注文表のどの列で顧客表とつなぎますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>注文表の注文ID</label>
+          <label><input type="radio" name="answer" value="2" required>注文表の顧客ID</label>
+          <label><input type="radio" name="answer" value="3" required>注文表の注文日</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。注文と商品の多対多を、注文と注文明細、商品と注文明細の2つの1対多に分けられます。" data-retry="図を見返して、もう一度考えてみましょう。">
+        <fieldset>
+          <legend>1件の注文に複数の商品が入り、同じ商品は複数の注文に入ります。注文と商品を関係データベースの表でつなぐとき、どの表を設けますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>全商品を入れる顧客表</label>
+          <label><input type="radio" name="answer" value="2" required>商品を1件しか持てない注文表</label>
+          <label><input type="radio" name="answer" value="3" required>注文IDと商品IDを記録する注文明細表</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="next-lesson"><a href="/materials/it-passport/practice/" data-analytics-event="material_click" data-material-id="it-passport-dojo" data-click-location="lesson_end" data-learning-route="it-passport">ITパスポート道場</a> ・ <a href="/materials/fe/practice/" data-analytics-event="material_click" data-material-id="fe-dojo" data-click-location="lesson_end">基本情報道場 科目A</a></p>
+    <p class="note"><a href="https://www.ipa.go.jp/shiken/syllabus/gaiyou.html">ITパスポート・基本情報技術者試験の公式出題範囲（IPA）</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/it-passport/primary-foreign-key/" data-analytics-event="material_click" data-material-id="it-passport-keys" data-click-location="related_lessons">
+            <strong>主キーと外部キーの違い</strong>
+            <span>主キーと外部キーの違いを、商品表と注文表で図解。両試験で学ぶデータベースの基礎を、無料の確認問題で確かめられます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/normalization/" data-analytics-event="material_click" data-material-id="it-passport-normalization" data-click-location="related_lessons">
+            <strong>データベースの正規化とは？</strong>
+            <span>データベースの正規化はなぜ必要？ 注文表と商品表を使って、重複や更新漏れを減らす仕組みを図解と確認問題で学びます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/left-join/" data-analytics-event="material_click" data-material-id="fe-left-join" data-click-location="related_lessons">
+            <strong>LEFT JOINとINNER JOINの違い</strong>
+            <span>顧客一覧から、注文した人も注文がない人も含めて確認したいときに、LEFT JOINを使えます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/">分野別の教材一覧</a></footer>
+</body>
+</html>

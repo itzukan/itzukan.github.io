@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>排他制御とは？ 在庫の更新が消えるのを防ぐ｜IT図鑑</title>
+  <meta name="description" content="在庫を同時に1個ずつ減らしたときの更新消失を、ロックなし・ありの時間順で見比べます。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/it-passport/database-lock-lost-update/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css">
+  <link rel="stylesheet" href="/assets/fe-lesson.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <style>
+    .lesson-compare { display: grid; gap: 10px; margin-block-start: 10px; }
+    .compare-steps { padding-inline-start: 1.5rem; }
+    .compare-steps li + li { margin-block-start: .35rem; }
+    @media (min-width: 690px) { .lesson-compare { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .result-lost, .result-kept { padding: .35rem .45rem; border-inline-start: 3px solid currentColor; font-weight: 750; }
+    .result-lost { color: #ffae9f; background: #33262b; }
+    .result-kept { color: #aff2cd; background: #173634; }
+  </style>
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/categories/#it-passport">試験の教材一覧</a>
+  </header>
+  <main class="wrap" data-feedback-material="it-passport-database-lock-lost-update">
+    <p class="topic">ITパスポート・基本情報 科目A｜テクノロジ系・データベース</p>
+    <h1>排他制御とは？ 在庫の更新が消えるのを防ぐ</h1>
+    <p class="lead">コーヒーミルの在庫は3個です。2人が同時に1個ずつ買うと残りは1個のはず。2人がどちらも先に3個と読んだ場合を見ます。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">更新を待つと、書き込む値が変わる</h2>
+      <p class="callout"><strong>💡 行ロックを使う方法では、値を読む前にロックします。次の人は、先の人が確定してから更新後の値を読みます。</strong></p>
+      <div class="lesson-compare">
+        <div class="example">
+          <h3>⚠️ ロックせずに読む</h3>
+          <ol class="compare-steps">
+            <li>AもBも在庫<strong>3個</strong>を読む</li>
+            <li>Aが <strong>3 − 1 ＝ 2個</strong> と書き込む</li>
+            <li>Bも <strong>3 − 1 ＝ 2個</strong> と上書き</li>
+          </ol>
+          <p class="result-lost">在庫2個｜1個分の減少が反映されない</p>
+        </div>
+        <div class="example">
+          <h3>🔒 先に行をロックする</h3>
+          <ol class="compare-steps">
+            <li>Aが行をロックして<strong>3個</strong>を読む。Bは待つ</li>
+            <li>Aが <strong>3 − 1 ＝ 2個</strong> と書いて確定</li>
+            <li>Bがロックを取り、<strong>2 − 1 ＝ 1個</strong> と書いて確定</li>
+          </ol>
+          <p class="result-kept">在庫1個｜2個分の減少が反映される</p>
+        </div>
+      </div>
+      <p class="diagram-note">先にロックする例では、AもBもロックを取ってから在庫を読みます。2人が古い値から計算し、片方の変更が消えることを<strong>更新消失</strong>と呼びます。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="2" data-correct="正解。どちらも古い3個から計算した2個を書き込むので、最後は2個になります。片方の減少が結果に反映されません。" data-retry="図を見返して、もう一度考えてみましょう。">
+        <fieldset>
+          <legend>在庫は3個です。AとBが先にそれぞれ3個と読み、その値から1を引いた2を順に上書きしました。最後の在庫はいくつになりますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>1個</label>
+          <label><input type="radio" name="answer" value="2" required>2個</label>
+          <label><input type="radio" name="answer" value="3" required>3個</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。BはAの確定を待ってから2個を読み、そこから1個減らすため、最終的に1個になります。" data-retry="図を見返して、もう一度考えてみましょう。">
+        <fieldset>
+          <legend>Aが在庫行をロックして3から2に更新している間、Bも同じ行をロックしてから読みます。Aの確定後、Bは2から1を引きます。最後の在庫は？</legend>
+          <label><input type="radio" name="answer" value="1" required>1個</label>
+          <label><input type="radio" name="answer" value="2" required>2個</label>
+          <label><input type="radio" name="answer" value="3" required>3個</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。行を先にロックしてから値を読み、更新の確定まで保護します。ロックを取る前に読み取った値を使うと、古い値で計算することがあります。" data-retry="図を見返して、もう一度考えてみましょう。">
+        <fieldset>
+          <legend>同じ在庫行を2人で更新する際、後から処理する人が古い数で計算するのを防ぐには、どの手順が適切ですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>最初に値を読み、計算した後でロックする</label>
+          <label><input type="radio" name="answer" value="2" required>各自が表示している値をそのまま上書きする</label>
+          <label><input type="radio" name="answer" value="3" required>行のロックを取ってから最新の値を読み、更新して確定する</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="next-lesson"><a href="/materials/it-passport/practice/" data-analytics-event="material_click" data-material-id="it-passport-dojo" data-click-location="lesson_end" data-learning-route="it-passport">ITパスポート道場</a> ・ <a href="/materials/fe/practice/" data-analytics-event="material_click" data-material-id="fe-dojo" data-click-location="lesson_end">基本情報道場 科目A</a></p>
+    <p class="note"><a href="https://www.ipa.go.jp/shiken/syllabus/gaiyou.html">ITパスポート・基本情報技術者試験の公式出題範囲（IPA）</a> ・ <a href="https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-ROWS">行ロックの仕様（PostgreSQL公式）</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/it-passport/transaction/" data-analytics-event="material_click" data-material-id="sql-transaction" data-click-location="related_lessons">
+            <strong>トランザクションとは？</strong>
+            <span>注文だけ登録されて在庫が減らなかったら？ データベースのトランザクションとCOMMIT・ROLLBACKの違いを図解と確認問題で学びます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/topics/optimistic-concurrency-control/" data-analytics-event="material_click" data-material-id="topic-optimistic-concurrency-control" data-click-location="related_lessons">
+            <strong>OCCとは？楽観的同時実行制御で上書きを防ぐ</strong>
+            <span>商品名を2人が同時に編集したとき、後から保存した人が先の変更を消さないようにします。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/primary-foreign-key/" data-analytics-event="material_click" data-material-id="it-passport-keys" data-click-location="related_lessons">
+            <strong>主キーと外部キーの違い</strong>
+            <span>主キーと外部キーの違いを、商品表と注文表で図解。両試験で学ぶデータベースの基礎を、無料の確認問題で確かめられます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/">分野別の教材一覧</a></footer>
+</body>
+</html>

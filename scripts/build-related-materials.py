@@ -196,6 +196,10 @@ GROUPS = {
     'absolute-relative-path': 'it-passport/absolute-relative-path it-passport/cpu-memory-storage it-passport/ssd-hdd fe-b-security/share-permissions',
     'virtual-memory-paging': 'it-passport/virtual-memory-paging it-passport/cpu-memory-storage it-passport/ssd-hdd fe/cpu-interrupt',
     'cpu-round-robin': 'fe/cpu-round-robin fe/cpu-interrupt fe/stack-queue network/round-robin',
+    'er-diagram': 'it-passport/er-diagram it-passport/primary-foreign-key it-passport/normalization fe/left-join',
+    'database-lock-lost-update': 'it-passport/database-lock-lost-update it-passport/transaction topics/optimistic-concurrency-control it-passport/primary-foreign-key',
+    'selection-vs-bubble-sort': 'it-passport/selection-vs-bubble-sort fe-b/select-first fe-b/bubble-pass fe/time-complexity',
+    'binary-tree-traversal': 'fe/binary-tree-traversal fe/binary-search fe/breadth-first-search fe-b/recursive-product',
     'テストの観点と設計': 'fe/boundary-value-testing topics/ut-it-st-uat topics/acceptance-criteria it-passport/waterfall-agile',
 }
 

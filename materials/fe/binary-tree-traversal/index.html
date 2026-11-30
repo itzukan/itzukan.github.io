@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>二分木の巡回｜行きがけ順・通りがけ順・帰りがけ順｜IT図鑑</title>
+  <meta name="description" content="同じ5つの節の二分木で、親を記録するタイミングを変える3種類の巡回順を図解します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe/binary-tree-traversal/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css">
+  <link rel="stylesheet" href="/assets/fe-lesson.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <style>
+    .tree-example { max-width: 17rem; margin: 10px auto 0; text-align: center; }
+    .tree-example figcaption { color: #c1d0e4; }
+    .tree-grid { position: relative; height: 116px; margin-block-start: .35rem; }
+    .node { position: absolute; left: var(--x); top: var(--y); z-index: 1; width: 1.8rem; line-height: 1.7rem; transform: translateX(-50%); border: 1px solid #789eba; border-radius: 50%; background: #1d3049; font-weight: 750; }
+    .node-a { --x: 50%; --y: 0px; color: #b8f6ff; }
+    .node-b { --x: 26%; --y: 44px; }
+    .node-c { --x: 74%; --y: 44px; }
+    .node-d { --x: 12%; --y: 88px; }
+    .node-e { --x: 40%; --y: 88px; }
+    .branch { position: absolute; left: var(--from); top: var(--start); width: var(--distance); height: 24px; border-block-start: 1px solid #789eba; }
+    .branch-ab { --from: 26%; --start: 28px; --distance: 24%; border-inline-start: 1px solid #789eba; }
+    .branch-ac { --from: 50%; --start: 28px; --distance: 24%; border-inline-end: 1px solid #789eba; }
+    .branch-bd { --from: 12%; --start: 72px; --distance: 14%; border-inline-start: 1px solid #789eba; }
+    .branch-be { --from: 26%; --start: 72px; --distance: 14%; border-inline-end: 1px solid #789eba; }
+    .traversal-paths p { margin-block: .25rem; font-weight: 750; }
+    .traversal-paths mark { padding-inline: .22rem; background: #8beaf6; color: #0b1120; border-radius: .18rem; }
+  </style>
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/categories/#fe">試験の教材一覧</a>
+  </header>
+  <main class="wrap" data-feedback-material="fe-binary-tree-traversal">
+    <p class="topic">基本情報 科目A｜テクノロジ系・アルゴリズム</p>
+    <h1>二分木の巡回｜行きがけ順・通りがけ順・帰りがけ順</h1>
+    <p class="lead">二分木を、左の枝を先にたどって一巡します。同じ木でも、親をいつ記録するかで並ぶ順番が変わります。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">左を先にたどり、親を記録する順だけ変える</h2>
+      <p class="callout"><strong>💡 行きがけ順は 親→左→右、通りがけ順は 左→親→右、帰りがけ順は 左→右→親。左右の部分にも同じ順を使います。</strong></p>
+      <figure class="tree-example">
+        <figcaption>Aの左はB、右はC。Bの左はD、右はE</figcaption>
+        <div class="tree-grid" aria-hidden="true">
+          <span class="node node-a">A</span><span class="node node-b">B</span><span class="node node-c">C</span>
+          <span class="node node-d">D</span><span class="node node-e">E</span>
+          <i class="branch branch-ab"></i><i class="branch branch-ac"></i><i class="branch branch-bd"></i><i class="branch branch-be"></i>
+        </div>
+      </figure>
+      <ul class="visual-steps traversal-paths">
+        <li><span class="visual-icon" aria-hidden="true">⏩</span><div><strong>行きがけ順（前順）</strong><p><mark>A</mark> → B → D → E → C</p><small>親を左・右より先に記録</small></div></li>
+        <li><span class="visual-icon" aria-hidden="true">↪️</span><div><strong>通りがけ順（中順）</strong><p>D → B → E → <mark>A</mark> → C</p><small>左を調べてから親を記録</small></div></li>
+        <li><span class="visual-icon" aria-hidden="true">⏪</span><div><strong>帰りがけ順（後順）</strong><p>D → E → B → C → <mark>A</mark></p><small>左・右を調べ終えて親を記録</small></div></li>
+      </ul>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="1" data-correct="正解。親を先に記録するので、Aの後に左部分のB、D、E、最後に右のCを記録します。" data-retry="図を見返して、もう一度考えてみましょう。">
+        <fieldset>
+          <legend>根Aの左の子はB、右の子はCです。Bの左の子はD、右の子はEです。行きがけ順で記録するとどの順ですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>A → B → D → E → C</label>
+          <label><input type="radio" name="answer" value="2" required>D → B → E → A → C</label>
+          <label><input type="radio" name="answer" value="3" required>D → E → B → C → A</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="2" data-correct="正解。左部分はD、B、Eです。その後で根Aを記録し、右のCへ進みます。" data-retry="図を見返して、もう一度考えてみましょう。">
+        <fieldset>
+          <legend>根Aの左の子はB、右の子はCです。Bの左の子はD、右の子はEです。通りがけ順で記録するとどの順ですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>A → B → D → E → C</label>
+          <label><input type="radio" name="answer" value="2" required>D → B → E → A → C</label>
+          <label><input type="radio" name="answer" value="3" required>D → E → B → C → A</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。左部分をD、E、Bの順に記録し、右のCを記録してから、最後に根Aを記録します。" data-retry="図を見返して、もう一度考えてみましょう。">
+        <fieldset>
+          <legend>根Aの左の子はB、右の子はCです。Bの左の子はD、右の子はEです。帰りがけ順で記録するとどの順ですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>A → B → D → E → C</label>
+          <label><input type="radio" name="answer" value="2" required>D → B → E → A → C</label>
+          <label><input type="radio" name="answer" value="3" required>D → E → B → C → A</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="next-lesson"><a href="/materials/fe/practice/" data-analytics-event="material_click" data-material-id="fe-dojo" data-click-location="lesson_end">基本情報道場 科目A</a></p>
+    <p class="note"><a href="https://www.ipa.go.jp/shiken/syllabus/gaiyou.html">基本情報技術者試験の公式出題範囲（IPA）</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/fe/binary-search/" data-analytics-event="material_click" data-material-id="fe-binary-search" data-click-location="related_lessons">
+            <strong>二分探索の手順</strong>
+            <span>昇順に並んだ棚番号から「42」を見つけます。中央を調べるたびに、探す範囲を絞れます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/breadth-first-search/" data-analytics-event="material_click" data-material-id="fe-breadth-first-search" data-click-location="related_lessons">
+            <strong>幅優先探索で最少の区間数を求める</strong>
+            <span>駅Aから駅Eまで、移動する区間が最も少ない経路を探します。幅優先探索（BFS）は、出発点から1区間、2区間と近い順に調べる方法です。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe-b/recursive-product/" data-analytics-event="material_click" data-material-id="fe-b-recursive-product" data-click-location="related_lessons">
+            <strong>再帰の呼び出しと戻り値を追う</strong>
+            <span>自分と同じ処理に小さい値を渡し、停止条件に着いてから結果が戻る順番を追います。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/">分野別の教材一覧</a></footer>
+</body>
+</html>

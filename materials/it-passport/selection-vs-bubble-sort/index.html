@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>選択ソートとバブルソートの違い｜IT図鑑</title>
+  <meta name="description" content="同じ4枚の数字カードで1周目を比較し、最小を先頭に移す選択ソートと、隣を比べるバブルソートを図解します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/it-passport/selection-vs-bubble-sort/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css">
+  <link rel="stylesheet" href="/assets/fe-lesson.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <style>
+    .lesson-compare { display: grid; gap: 10px; margin-block-start: 10px; }
+    .compare-steps { padding-inline-start: 1.5rem; }
+    .compare-steps li + li { margin-block-start: .35rem; }
+    @media (min-width: 690px) { .lesson-compare { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .sort-start { margin-block-start: .75rem; text-align: center; }
+    .number-row > * { min-width: 1.65rem; }
+    .sort-steps .number-row { justify-content: start; }
+  </style>
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/categories/#it-passport">試験の教材一覧</a>
+  </header>
+  <main class="wrap" data-feedback-material="it-passport-selection-vs-bubble-sort">
+    <p class="topic">ITパスポート・基本情報 科目A｜テクノロジ系・アルゴリズム</p>
+    <h1>選択ソートとバブルソートの違い</h1>
+    <p class="lead">4、2、5、1のカードを小さい順に並べます。どちらも比べて交換しますが、1周目にどのカードの位置が決まるかが違います。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">同じカードを、最初の1周だけ並べ替える</h2>
+      <p class="callout"><strong>💡 この例では、選択ソートは未整列の最小を左端へ。バブルソートは左から隣を比べて、最大を右端へ運びます。</strong></p>
+      <p class="sort-start"><strong>並べ替える前</strong></p>
+      <div class="number-row"><span>4</span><span>2</span><span>5</span><span>1</span></div>
+      <div class="lesson-compare">
+        <div class="example">
+          <h3>🔎 選択ソート</h3>
+          <p>最小の「1」を探し、先頭の「4」と交換する。</p>
+          <div class="number-row"><mark>1</mark><span>2</span><span>5</span><span>4</span></div>
+          <p><strong>左端の1が確定</strong></p>
+        </div>
+        <div class="example">
+          <h3>↔️ バブルソート</h3>
+          <ol class="compare-steps sort-steps">
+            <li>4と2を交換 <div class="number-row"><mark>2</mark><mark>4</mark><span>5</span><span>1</span></div></li>
+            <li>4と5はそのまま</li>
+            <li>5と1を交換 <div class="number-row"><span>2</span><span>4</span><span>1</span><mark>5</mark></div></li>
+          </ol>
+          <p><strong>右端の5が確定</strong></p>
+        </div>
+      </div>
+      <p class="diagram-note">2周目は、位置が決まったカードを除いて続けます。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="2" data-correct="正解。未整列の最小値1と先頭の4だけを交換するので、1、2、5、4になります。" data-retry="図を見返して、もう一度考えてみましょう。">
+        <fieldset>
+          <legend>4、2、5、1を昇順に並べます。未整列部分の最小値を探して先頭と交換する選択ソートで、1回目の交換後はどうなりますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>2、4、1、5</label>
+          <label><input type="radio" name="answer" value="2" required>1、2、5、4</label>
+          <label><input type="radio" name="answer" value="3" required>1、2、4、5</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。隣同士を比べながら大きい方を右へ送るため、最大の5が右端に来ます。" data-retry="図を見返して、もう一度考えてみましょう。">
+        <fieldset>
+          <legend>4、2、5、1を、左から隣同士を比べて大きい方を右へ送るバブルソートで並べます。最初の1周が終わったときに右端にあるのは？</legend>
+          <label><input type="radio" name="answer" value="1" required>1</label>
+          <label><input type="radio" name="answer" value="2" required>4</label>
+          <label><input type="radio" name="answer" value="3" required>5</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。未整列部分から最小値を選び、先頭と交換するのは選択ソートです。" data-retry="図を見返して、もう一度考えてみましょう。">
+        <fieldset>
+          <legend>未整列の範囲を一通り見て、最小値を見つけてから先頭と1回だけ交換しました。どの方法の1周目ですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>選択ソート</label>
+          <label><input type="radio" name="answer" value="2" required>バブルソート</label>
+          <label><input type="radio" name="answer" value="3" required>二分探索</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="next-lesson"><a href="/materials/it-passport/practice/" data-analytics-event="material_click" data-material-id="it-passport-dojo" data-click-location="lesson_end" data-learning-route="it-passport">ITパスポート道場</a> ・ <a href="/materials/fe/practice/" data-analytics-event="material_click" data-material-id="fe-dojo" data-click-location="lesson_end">基本情報道場 科目A</a></p>
+    <p class="note"><a href="https://www.ipa.go.jp/shiken/syllabus/gaiyou.html">ITパスポート・基本情報技術者試験の公式出題範囲（IPA）</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/fe-b/select-first/" data-analytics-event="material_click" data-material-id="fe-b-select-first" data-click-location="related_lessons">
+            <strong>最小の要素を見つけて先頭と交換する</strong>
+            <span>まず最小値がある場所を調べ、最後に1回だけ先頭と交換します。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe-b/bubble-pass/" data-analytics-event="material_click" data-material-id="fe-b-bubble-pass" data-click-location="related_lessons">
+            <strong>バブルソートの1周で値がどう動くか追う</strong>
+            <span>隣り合う値を比較し、順番が逆なら交換します。左から1周した直後の状態を見ます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/time-complexity/" data-analytics-event="material_click" data-material-id="fe-time-complexity" data-click-location="related_lessons">
+            <strong>時間計算量とは？ O(n)とO(n²)を回数で比べる</strong>
+            <span>注文ラベルを1枚ずつ見る作業と、全件を照合する作業を比べて、データが増えたときの処理回数を読みます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/">分野別の教材一覧</a></footer>
+</body>
+</html>
