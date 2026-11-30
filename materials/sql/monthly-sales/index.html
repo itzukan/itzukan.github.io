@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQLで月別売上を集計する方法｜GROUP BYとSUMを図解｜IT図鑑</title>
+  <meta name="description" content="注文日から年月を取り出し、GROUP BYで月別に分けてSUMで売上を合計。注文表から月別売上を作る流れをSQLiteのSQL例と図で学べます。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/sql/monthly-sales/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/fe-lesson.css">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <style>
+    .monthly-flow figure { margin: 12px 0 0; }
+    .monthly-flow .step { margin: 12px 0 4px; font-size: 1rem; color: #b8f6ff; }
+    .monthly-flow .join-arrow { margin-block: 10px; }
+    .monthly-flow td, .monthly-flow th { font-variant-numeric: tabular-nums; }
+    .monthly-flow [data-month="dec"] { background: #29415a; color: #dcefff; }
+    .monthly-flow [data-month="jan"] { background: #283b35; color: #c5f6dc; }
+    .month-groups { margin-top: 6px; }
+    .month-groups .example span { display: block; }
+    .month-total { margin-top: 5px; font-size: 1.05rem; font-weight: 800; }
+    .monthly-sql pre { overflow-x: auto; margin: 12px 0; padding: 12px; border-radius: 8px; background: #0e192c; }
+    .monthly-sql .sql-month { color: #8beaf6; }
+    .monthly-sql .sql-total { color: #f8d381; }
+    .monthly-trial { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border-radius: 8px; background: #8beaf6; color: #0b1120; font-weight: 800; }
+  </style>
+</head>
+<body>
+  <header class="wrap" data-library-header>
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/categories/#data">SQL・データベースの教材一覧</a>
+  </header>
+  <main class="wrap" data-feedback-material="sql-monthly-sales">
+    <p class="topic">SQL・データベース</p>
+    <h1>SQLで月別売上を集計する方法</h1>
+    <p class="lead">注文が1件ずつ並んだ表から、「12月は700円、1月は550円」のような月別売上を作ります。</p>
+
+    <section class="panel monthly-flow" aria-labelledby="flow-title">
+      <h2 id="flow-title">📊 注文4件を、月別売上2行にまとめる</h2>
+      <p class="callout"><strong>💡 注文日から年月を取り出し、同じ年月に入った注文の金額を足します。</strong></p>
+      <figure>
+        <table class="fe-table">
+          <caption>元の注文表 <code>orders</code></caption>
+          <thead><tr><th scope="col">注文番号</th><th scope="col">注文日</th><th scope="col">注文金額</th></tr></thead>
+          <tbody>
+            <tr><td>101</td><td data-month="dec">2025-12-03</td><td>300円</td></tr>
+            <tr><td>102</td><td data-month="dec">2025-12-20</td><td>400円</td></tr>
+            <tr><td>103</td><td data-month="jan">2026-01-05</td><td>250円</td></tr>
+            <tr><td>104</td><td data-month="jan">2026-01-18</td><td>300円</td></tr>
+          </tbody>
+        </table>
+        <p class="join-arrow" aria-hidden="true">↓</p>
+        <h3 class="step">① 同じ年月でまとめる <code>GROUP BY</code></h3>
+        <div class="duo month-groups">
+          <div class="example" data-month="dec">
+            <h3>2025年12月</h3>
+            <span>注文101　300円</span>
+            <span>注文102　400円</span>
+          </div>
+          <div class="example" data-month="jan">
+            <h3>2026年1月</h3>
+            <span>注文103　250円</span>
+            <span>注文104　300円</span>
+          </div>
+        </div>
+        <p class="join-arrow" aria-hidden="true">↓</p>
+        <h3 class="step">② 月ごとに金額を足す <code>SUM</code></h3>
+        <div class="duo month-groups">
+          <div class="example" data-month="dec"><h3>2025年12月</h3><p>300 ＋ 400</p><p class="month-total">700円</p></div>
+          <div class="example" data-month="jan"><h3>2026年1月</h3><p>250 ＋ 300</p><p class="month-total">550円</p></div>
+        </div>
+      </figure>
+    </section>
+
+    <section class="panel monthly-sql" aria-labelledby="sql-title">
+      <h2 id="sql-title">⌨️ 図と同じ結果を出すSQL</h2>
+      <p>SQLiteでは <code>strftime('%Y-%m', order_date)</code> で、注文日 <code>2025-12-03</code> から年月 <code>2025-12</code> を取り出せます。</p>
+      <pre><code>SELECT <span class="sql-month">strftime('%Y-%m', order_date)</span> AS month,
+       <span class="sql-total">SUM(amount)</span> AS monthly_sales
+FROM orders
+GROUP BY month
+ORDER BY month;</code></pre>
+      <ul class="trace">
+        <li><strong><code>GROUP BY month</code></strong>　日付から取り出した年月で分ける</li>
+        <li><strong><code>SUM(amount)</code></strong>　グループごとに注文金額を足す</li>
+        <li><strong><code>ORDER BY month</code></strong>　古い月から順に並べる</li>
+      </ul>
+      <p class="note">この例では注文があった月が表示されます。日付から年月を取り出す関数は、データベースによって書き方が異なります。</p>
+      <p><a href="https://www.sqlite.org/lang_datefunc.html">SQLite公式の年月の書式</a> · <a href="https://www.sqlite.org/lang_aggfunc.html">SQLite公式のSUMの仕様</a></p>
+    </section>
+
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">✅ 確認問題</h2>
+      <form class="quiz" data-answer="2" data-correct="正解。2026年1月の注文は250円と300円なので、合計は550円です。" data-retry="2026年1月のグループに入った注文103と104を足します。">
+        <fieldset>
+          <legend>上の注文表を集計すると、2026年1月の売上はいくらですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>300円</label>
+          <label><input type="radio" name="answer" value="2" required>550円</label>
+          <label><input type="radio" name="answer" value="3" required>700円</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。2025-01と2026-01に分けると、年が異なる1月を別々に集計できます。" data-retry="月だけでまとめると、年が違っても1月の注文が同じグループに入ります。">
+        <fieldset>
+          <legend>2025年1月と2026年1月の売上を別々に出すには、何でまとめますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>日だけ</label>
+          <label><input type="radio" name="answer" value="2" required>月だけ</label>
+          <label><input type="radio" name="answer" value="3" required>年と月の組み合わせ</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="trial-title">
+      <h2 id="trial-title">🧪 商品別の売上集計も試してみよう</h2>
+      <p>無料体験の第14問では、月別から商品別に切り替えて、売上の多い順に並べます。ブラウザでSQLを書いて答え合わせできます。</p>
+      <p><a class="monthly-trial" href="/materials/sql/training-demo/?mission=14" data-analytics-event="material_click" data-material-id="sql-demo" data-click-location="sql_monthly_sales">第14問「商品別売上ランキング」を無料で試す →</a></p>
+      <p class="note">有料のSQL実務トレーニング30問では、月次売上レポートを作る課題まで進めます。</p>
+    </section>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/fe/left-join-count-zero/" data-analytics-event="material_click" data-material-id="fe-left-join-count-zero" data-click-location="related_lessons">
+            <strong>LEFT JOINで注文0件も数える</strong>
+            <span>同じ顧客表と注文表から、COUNT(*)では注文がない顧客が1件、COUNT(注文ID)では0件になる理由を図で学びます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/left-join/" data-analytics-event="material_click" data-material-id="fe-left-join" data-click-location="related_lessons">
+            <strong>LEFT JOINとINNER JOINの違い</strong>
+            <span>顧客一覧から、注文した人も注文がない人も含めて確認したいときに、LEFT JOINを使えます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/sql/index-search-update/" data-analytics-event="material_click" data-material-id="sql-index-search-update" data-click-location="related_lessons">
+            <strong>インデックスとは？検索と更新のトレードオフ</strong>
+            <span>5万件の注文から同じ顧客の注文履歴を探し、インデックスのあり・なしを比べます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/#data">SQL・データベースの教材一覧</a></footer>
+</body>
+</html>
