@@ -5,6 +5,8 @@ on:
     paths:
       - 'materials/**'
       - 'assets/materials-search-index.json'
+      - 'assets/it-passport-quiz.js'
+      - 'assets/lesson-topic-practice.css'
       - 'sitemap.xml'
       - 'scripts/**'
       - '.github/workflows/check-materials.yml'
@@ -13,6 +15,8 @@ on:
     paths:
       - 'materials/**'
       - 'assets/materials-search-index.json'
+      - 'assets/it-passport-quiz.js'
+      - 'assets/lesson-topic-practice.css'
       - 'sitemap.xml'
       - 'scripts/**'
       - '.github/workflows/check-materials.yml'

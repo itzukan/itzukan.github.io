@@ -1,0 +1,11 @@
+.lesson-topic-practice {
+  margin-block: 18px;
+  padding: 10px 14px;
+  border: 1px solid #344a66;
+  border-radius: 10px;
+  background: #132036;
+}
+
+.lesson-topic-practice ul { margin: 0; padding: 0; list-style: none; }
+.lesson-topic-practice li + li { border-top: 1px solid #344a66; }
+.lesson-topic-practice a { display: inline-flex; align-items: center; min-block-size: 44px; }
