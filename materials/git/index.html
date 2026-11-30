@@ -8,9 +8,10 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/materials.css">
   <link rel="stylesheet" href="./lesson.css?v=27">
+  <link rel="stylesheet" href="/assets/quiz-feedback.css?v=2">
   <script defer src="/assets/analytics.js"></script>
   <script defer src="/assets/material-feedback.js"></script>
-  <script defer src="./lesson.js?v=12"></script>
+  <script defer src="./lesson.js?v=13"></script>
   <title>はじめてのGit | IT図鑑</title>
 <link rel="stylesheet" href="/assets/materials-header.css?v=7"><script defer src="/assets/materials-header.js?v=7"></script><script defer src="/assets/material-pin-sync.js?v=13"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
 <body>
@@ -386,7 +387,7 @@ a33db81 写真を追加</code></pre></div>
               <label><input type="radio" name="decision" value="menu"> <code>menu.txt</code> に修正を依頼</label>
               <button type="submit">判断を確かめる</button>
             </fieldset>
-            <output id="review-feedback" role="status"></output>
+            <output id="review-feedback" role="status" aria-atomic="true"></output>
             <div class="git-code-window" id="review-answer" hidden><strong>コメントの例</strong><div class="git-window-content"><span><code>menu.txt</code> の価格変更は別のPRに分けてください。</span></div></div>
           </form>
           <noscript><p>自分の判断を確かめるにはJavaScriptを有効にしてください。</p></noscript>

@@ -4,7 +4,7 @@
   if (forms.length) {
     const style = document.createElement('link');
     style.rel = 'stylesheet';
-    style.href = '/assets/quiz-feedback.css';
+    style.href = '/assets/quiz-feedback.css?v=2';
     document.head.append(style);
   }
   for (const form of forms) {

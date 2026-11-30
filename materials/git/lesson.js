@@ -93,19 +93,27 @@ const reviewMarkers = reviewQuiz.closest('figure').querySelectorAll('.git-review
 const reviewResponses = {
   approve: '依頼は営業時間の更新です。2つのファイルの変更がどちらも必要か、もう一度見てみましょう。',
   shop: 'shop.txt では開店時刻が変わっています。もう一方のファイルで何が変わったか確認しましょう。',
-  menu: '正解です。価格の変更は営業時間の更新に含まれないので、別のPRに分けてもらいます。',
+  menu: '価格の変更は営業時間の更新に含まれないので、別のPRに分けてもらいます。',
 };
 
 reviewQuiz.addEventListener('change', () => {
   reviewFeedback.textContent = '';
+  delete reviewFeedback.dataset.gradeResult;
   reviewAnswer.hidden = true;
   for (const marker of reviewMarkers) marker.hidden = true;
 });
 reviewQuiz.addEventListener('submit', event => {
   event.preventDefault();
   const decision = new FormData(reviewQuiz).get('decision');
-  reviewFeedback.textContent = reviewResponses[decision] ?? '';
-  reviewAnswer.hidden = decision !== 'menu';
+  if (!Object.hasOwn(reviewResponses, decision)) return;
+  const correct = decision === 'menu';
+  const label = document.createElement('strong');
+  label.textContent = correct ? '✓ 正解' : '✕ 不正解';
+  const explanation = document.createElement('span');
+  explanation.textContent = reviewResponses[decision];
+  reviewFeedback.dataset.gradeResult = correct ? 'correct' : 'incorrect';
+  reviewFeedback.replaceChildren(label, explanation);
+  reviewAnswer.hidden = !correct;
   for (const marker of reviewMarkers) marker.hidden = reviewAnswer.hidden;
 });
 reviewQuiz.querySelector('fieldset').disabled = false;
