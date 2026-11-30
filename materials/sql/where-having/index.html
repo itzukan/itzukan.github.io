@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WHEREとHAVINGの違い｜注文表で図解 | IT図鑑</title>
+  <title>WHEREとHAVINGの違い｜集計の前と後を注文表で図解｜IT図鑑</title>
   <meta name="description" content="WHEREは集計前の注文を、HAVINGは集計後の商品グループを絞ります。同じ注文表を使い、SQLと結果を図で見比べます。">
   <link rel="canonical" href="https://free.itzukan.com/materials/sql/where-having/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -53,6 +53,7 @@
     <h1>WHEREとHAVINGの違い</h1>
     <section class="panel filter-key-point" aria-labelledby="choose-filter-title">
       <h2 id="choose-filter-title"><span aria-hidden="true">💡 </span>まず、何を絞り込むか決める</h2>
+      <p>同じ「300円以上」でも、<strong>注文1件の金額</strong>で絞るなら <code>WHERE</code>、<strong>商品ごとの合計金額</strong>で絞るなら <code>HAVING</code>。同じ注文表で、結果がどう変わるか見比べます。</p>
       <div class="duo">
         <div class="filter-step">
           <h3>WHERE</h3>

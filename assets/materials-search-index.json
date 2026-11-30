@@ -231,8 +231,8 @@
   },
   {
     "path": "/materials/fe/left-join/",
-    "title": "🔗 基本情報技術者試験 LEFT JOINで残る行",
-    "searchText": "● 無料図解＋確認問題 🔗 基本情報技術者試験 LEFT JOINで残る行 顧客と注文を結合し、一致しないときや複数あるときに残る行を見ます。 科目A 教材を見る LEFT JOINで残る行 🔗 INNER JOINとLEFT JOINの違い 確認問題 注文がない顧客をSQLで探してみよう 基本情報 科目A FE SQL レフトジョイン 外部結合 DB"
+    "title": "🔗 基本情報技術者試験 LEFT JOINとINNER JOINの違い",
+    "searchText": "● 無料図解＋確認問題 🔗 基本情報技術者試験 LEFT JOINとINNER JOINの違い 顧客と注文を結合し、一致しないときや複数あるときに残る行を見ます。 科目A 教材を見る LEFT JOINとINNER JOINの違い 🔗 INNER JOINとLEFT JOINの違い 確認問題 注文がない顧客をSQLで探してみよう 基本情報 科目A FE SQL レフトジョイン 外部結合 DB"
   },
   {
     "path": "/materials/fe/cache-hit/",
