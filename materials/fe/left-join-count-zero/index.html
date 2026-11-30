@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LEFT JOINで注文0件も数える｜COUNT(*)とCOUNT(列)の違い｜IT図鑑</title>
+  <meta name="description" content="同じ顧客表と注文表から、COUNT(*)では注文がない顧客が1件、COUNT(注文ID)では0件になる理由を図で学びます。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe/left-join-count-zero/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css">
+  <link rel="stylesheet" href="/assets/fe-lesson.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <style>
+    .count-zero-flow h3 { margin-block: 18px 8px; }
+    .count-zero-flow caption { color: #b8f6ff; }
+    .count-zero-flow .fe-table { min-width: 0; margin-block: 0; }
+    .count-zero-flow .duo { margin-block: 0; }
+    .count-zero-flow .pending { background: #3c2d24; color: #ffdea3; font-weight: 700; }
+    .count-zero-flow .correct-count { background: #193d43; color: #b8f6ff; font-weight: 700; }
+    .count-zero-flow .count-arrow { text-align: center; margin: 8px 0; color: #b8f6ff; }
+    .count-zero-flow .count-results th, .count-zero-flow .count-results td { padding-inline: 5px; }
+  </style>
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/categories/#fe">基本情報の教材一覧</a>
+  </header>
+  <main class="wrap" data-feedback-material="fe-left-join-count-zero">
+    <p class="topic">SQL・基本情報 科目A</p>
+    <h1>LEFT JOINで注文0件も数える</h1>
+    <p class="lead">顧客ごとの注文数を出したいのに、注文していない山田さんが「1件」と表示されました。顧客表と注文表をつないだ直後の行を見れば、理由が分かります。</p>
+
+    <section class="panel count-zero-flow" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">🔎 注文がないのに、なぜ1件？</h2>
+      <p class="callout"><strong>💡 <code>COUNT(*)</code> は行を数え、<code>COUNT(o.order_id)</code> は注文IDがある行を数えます。</strong></p>
+      <h3>① 顧客表と注文表を用意する</h3>
+      <div class="duo">
+        <table class="fe-table">
+          <caption>顧客表 <code>customers</code></caption>
+          <thead><tr><th scope="col">顧客ID</th><th scope="col">名前</th></tr></thead>
+          <tbody><tr><td>1</td><td>佐藤</td></tr><tr><td>2</td><td>山田</td></tr></tbody>
+        </table>
+        <table class="fe-table">
+          <caption>注文表 <code>orders</code></caption>
+          <thead><tr><th scope="col">注文ID</th><th scope="col">顧客ID</th></tr></thead>
+          <tbody><tr><td>201</td><td>1</td></tr><tr><td>202</td><td>1</td></tr></tbody>
+        </table>
+      </div>
+      <p class="count-arrow">↓ 顧客IDでLEFT JOIN</p>
+      <h3>② 山田さんの行が残る</h3>
+      <table class="fe-table">
+        <caption>結合した直後の3行</caption>
+        <thead><tr><th scope="col">顧客ID</th><th scope="col">名前</th><th scope="col">注文ID</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>佐藤</td><td>201</td></tr>
+          <tr><td>1</td><td>佐藤</td><td>202</td></tr>
+          <tr class="pending"><td>2</td><td>山田</td><td>NULL（値なし）</td></tr>
+        </tbody>
+      </table>
+      <p class="count-arrow">↓ GROUP BYで顧客ごとに分けて数える</p>
+      <h3>③ 同じ3行でも、数える対象で結果が変わる</h3>
+      <table class="fe-table count-results">
+        <caption>顧客ごとの集計結果</caption>
+        <thead><tr><th scope="col">名前</th><th scope="col">結合後の行数<br><code>COUNT(*)</code></th><th scope="col">注文数<br><code>COUNT(列)</code></th></tr></thead>
+        <tbody><tr><th scope="row">佐藤</th><td>2</td><td>2</td></tr><tr><th scope="row">山田</th><td class="pending">1</td><td class="correct-count">0</td></tr></tbody>
+      </table>
+      <p>山田さんは<strong>結合結果に1行</strong>あります。その行の注文IDは <code>NULL</code> なので、<strong>注文数は0件</strong>です。注文IDには、実際の注文なら必ず値が入ります。</p>
+      <details>
+        <summary>図と同じSQLを見る</summary>
+        <pre><code>SELECT c.customer_id, c.name,
+       COUNT(*) AS joined_rows,
+       COUNT(o.order_id) AS order_count
+FROM customers AS c
+LEFT JOIN orders AS o
+  ON c.customer_id = o.customer_id
+GROUP BY c.customer_id, c.name
+ORDER BY c.customer_id;</code></pre>
+      </details>
+    </section>
+
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="2" data-correct="正解。山田さんの行は1行ありますが、注文IDがNULLなので、COUNT(*)は1、COUNT(注文ID)は0です。" data-retry="結合結果の行があるかと、注文IDに値が入っているかを分けて考えます。">
+        <fieldset>
+          <legend>顧客表から注文表をLEFT JOINし、注文のない山田さんが注文IDがNULLの1行で残りました。山田さんのCOUNT(*)とCOUNT(注文ID)はそれぞれいくつですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>COUNT(*)は0、COUNT(注文ID)は0</label>
+          <label><input type="radio" name="answer" value="2" required>COUNT(*)は1、COUNT(注文ID)は0</label>
+          <label><input type="radio" name="answer" value="3" required>COUNT(*)は1、COUNT(注文ID)は1</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。顧客IDと名前が同じ行を一つのグループにすれば、同姓同名の別の顧客を分けて数えられます。" data-retry="同じ名前の人がいるとき、顧客を区別できる列を考えます。">
+        <fieldset>
+          <legend>顧客表に同姓同名の人がいます。画面には顧客ID、名前、注文数を出し、同姓同名でも顧客ごとに集計します。GROUP BYにはどの列を指定しますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>名前だけ</label>
+          <label><input type="radio" name="answer" value="2" required>注文IDだけ</label>
+          <label><input type="radio" name="answer" value="3" required>顧客IDと名前</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。COUNT(列)はNULLを数えません。実際の注文で必ず値が入る注文IDを使えば、備考が空欄でも数えられます。" data-retry="実際の注文で必ず値が入る列を選びます。">
+        <fieldset>
+          <legend>顧客表と注文表をLEFT JOINしました。注文IDはすべての注文にあり、備考はNULLの場合があります。注文のない顧客も0件で表示するには、何を数えますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>注文表の注文IDをCOUNTする</label>
+          <label><input type="radio" name="answer" value="2" required>注文表の備考をCOUNTする</label>
+          <label><input type="radio" name="answer" value="3" required>顧客表の顧客IDをCOUNTする</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+    </section>
+    <section class="panel" aria-labelledby="trial-title">
+      <h2 id="trial-title">注文がない顧客をSQLで探してみよう</h2>
+      <p>無料体験の第11問では、注文IDが <code>NULL</code> の行だけを取り出します。</p>
+      <p><a href="/materials/sql/training-demo/?mission=11" data-analytics-event="material_click" data-material-id="sql-demo" data-click-location="sql_count_zero">SQL無料3問の第11問を試す →</a></p>
+    </section>
+    <p class="note"><a href="https://www.postgresql.org/docs/current/functions-aggregate.html">COUNTの仕様（PostgreSQL公式）</a></p>
+    <p class="next-lesson"><a href="/materials/fe/practice/" data-analytics-event="material_click" data-material-id="fe-dojo" data-click-location="lesson_end">基本情報道場 科目Aで問題を解く →</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/fe/left-join/" data-analytics-event="material_click" data-material-id="fe-left-join" data-click-location="related_lessons">
+            <strong>LEFT JOINとINNER JOINの違い</strong>
+            <span>顧客一覧から、注文した人も注文がない人も含めて確認したいときに、LEFT JOINを使えます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/primary-foreign-key/" data-analytics-event="material_click" data-material-id="it-passport-keys" data-click-location="related_lessons">
+            <strong>主キーと外部キーの違い</strong>
+            <span>主キーと外部キーの違いを、商品表と注文表で図解。両試験で学ぶデータベースの基礎を、無料の確認問題で確かめられます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/sql/index-search-update/" data-analytics-event="material_click" data-material-id="sql-index-search-update" data-click-location="related_lessons">
+            <strong>インデックスとは？検索と更新のトレードオフ</strong>
+            <span>5万件の注文から同じ顧客の注文履歴を探し、インデックスのあり・なしを比べます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/">分野別の教材一覧</a></footer>
+</body>
+</html>
