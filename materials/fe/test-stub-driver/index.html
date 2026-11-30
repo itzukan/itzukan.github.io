@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>スタブとドライバの違い｜呼び出す側と呼ばれる側｜IT図鑑</title>
+  <meta name="description" content="注文処理と送料計算の間を図にして、未完成の部品をスタブとドライバのどちらで補うかを学びます。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe/test-stub-driver/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css">
+  <link rel="stylesheet" href="/assets/fe-lesson.css?v=1">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <style>
+    .test-step { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+    .test-step b { padding: 2px 6px; border: 1px dashed #ffd28e; border-radius: 5px; color: #ffd28e; }
+  </style>
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/categories/#fe">試験の教材一覧</a>
+  </header>
+  <main class="wrap" data-feedback-material="fe-test-stub-driver">
+    <p class="topic">基本情報 科目A｜開発・テスト</p>
+    <h1>スタブとドライバの違い｜呼び出す側と呼ばれる側</h1>
+    <p class="lead">注文処理は送料計算を呼び出します。片方がまだ完成していないとき、テスト用の仮のプログラムで不足を補えます。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">未完成の部品がどちらにあるかを見る</h2>
+      <p class="callout"><strong>💡 スタブは呼ばれる側の代役。ドライバはテスト対象を呼び出す側の代役です。</strong></p>
+      <div class="test-comparison">
+        <div class="example">
+          <h3>📦 スタブ</h3>
+          <p>送料計算が未完成</p>
+          <p class="test-step"><span>注文処理</span><span>→</span><b>仮の送料計算</b></p>
+          <p><strong>スタブが仮の送料を返す</strong></p>
+        </div>
+        <div class="example">
+          <h3>▶ ドライバ</h3>
+          <p>注文処理が未完成</p>
+          <p class="test-step"><b>仮の注文処理</b><span>→</span><span>送料計算</span></p>
+          <p><strong>ドライバがテスト用の注文金額を渡す</strong></p>
+        </div>
+      </div>
+      <p class="diagram-note">上位から結合するテストでは未完成の下位にスタブを使います。下位から結合するテストでは上位の代わりにドライバを使います。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="2" data-correct="正解。テスト対象から呼び出される側の代役がスタブです。" data-retry="図の2つのケースを見比べてみましょう。">
+        <fieldset>
+          <legend>先に注文処理を確かめたいものの、注文処理から呼び出される送料計算が未完成です。仮の送料計算を何と呼びますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>ドライバ</label>
+          <label><input type="radio" name="answer" value="2" required>スタブ</label>
+          <label><input type="radio" name="answer" value="3" required>受入条件</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。テスト対象を呼び出す側の代役がドライバです。" data-retry="図の2つのケースを見比べてみましょう。">
+        <fieldset>
+          <legend>送料計算は完成していますが、呼び出す注文処理が未完成です。送料計算に検証用の金額を渡す仮のプログラムは？</legend>
+          <label><input type="radio" name="answer" value="1" required>ドライバ</label>
+          <label><input type="radio" name="answer" value="2" required>スタブ</label>
+          <label><input type="radio" name="answer" value="3" required>テスト計画</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。トップダウンの結合テストでは、呼ばれる下位の代役としてスタブを使います。" data-retry="図の2つのケースを見比べてみましょう。">
+        <fieldset>
+          <legend>上位の注文処理から結合テストを進めます。未完成の下位モジュールが仮の送料を返す必要があります。使うのはどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>受入テスト</label>
+          <label><input type="radio" name="answer" value="2" required>ドライバ</label>
+          <label><input type="radio" name="answer" value="3" required>スタブ</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="next-lesson"><a href="/materials/fe/practice/" data-analytics-event="material_click" data-material-id="fe-dojo" data-click-location="lesson_end">基本情報道場 科目A</a></p>
+    <p class="note"><a href="https://www.ipa.go.jp/shiken/syllabus/gaiyou.html">基本情報技術者試験の公式出題範囲（IPA）</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/topics/ut-it-st-uat/" data-analytics-event="material_click" data-material-id="topic-ut-it-st-uat" data-click-location="related_lessons">
+            <strong>単体・結合・システム・受入テストの違い</strong>
+            <span>ネットショップを例に、単体テスト（UT）、結合テスト（IT）、システムテスト（ST）、受入テスト（UAT）が何を確かめるか図解します。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/topics/acceptance-criteria/" data-analytics-event="material_click" data-material-id="topic-acceptance-criteria" data-click-location="related_lessons">
+            <strong>要件定義と受入条件とは？</strong>
+            <span>注文を取り消す機能で、発送前と発送済みで結果を決めます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/boundary-value-testing/" data-analytics-event="material_click" data-material-id="fe-boundary-value-testing" data-click-location="related_lessons">
+            <strong>境界値分析と同値分割｜注文フォームで試す値を選ぶ</strong>
+            <span>注文数は1〜10個。値を範囲で分ける同値分割と、境目の前後を試す境界値分析を図で見比べます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/">分野別の教材一覧</a></footer>
+</body>
+</html>

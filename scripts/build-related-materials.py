@@ -200,6 +200,10 @@ GROUPS = {
     'database-lock-lost-update': 'it-passport/database-lock-lost-update it-passport/transaction topics/optimistic-concurrency-control it-passport/primary-foreign-key',
     'selection-vs-bubble-sort': 'it-passport/selection-vs-bubble-sort fe-b/select-first fe-b/bubble-pass fe/time-complexity',
     'binary-tree-traversal': 'fe/binary-tree-traversal fe/binary-search fe/breadth-first-search fe-b/recursive-product',
+    'black-box-white-box-testing': 'it-passport/black-box-white-box-testing fe/boundary-value-testing topics/ut-it-st-uat topics/acceptance-criteria',
+    'confirmation-regression-testing': 'it-passport/confirmation-regression-testing topics/ut-it-st-uat fe/boundary-value-testing it-passport/change-release-management',
+    'code-review-vs-testing': 'it-passport/code-review-vs-testing topics/ut-it-st-uat topics/acceptance-criteria fe/boundary-value-testing',
+    'test-stub-driver': 'fe/test-stub-driver topics/ut-it-st-uat topics/acceptance-criteria fe/boundary-value-testing',
     'テストの観点と設計': 'fe/boundary-value-testing topics/ut-it-st-uat topics/acceptance-criteria it-passport/waterfall-agile',
 }
 

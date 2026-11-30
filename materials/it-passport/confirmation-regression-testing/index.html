@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>確認テストと回帰テストの違い｜IT図鑑</title>
+  <meta name="description" content="送料のバグを直したあと、修正箇所の再テストと、関連する既存機能のチェックを図解します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/it-passport/confirmation-regression-testing/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css">
+  <link rel="stylesheet" href="/assets/fe-lesson.css?v=1">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/categories/#it-passport">試験の教材一覧</a>
+  </header>
+  <main class="wrap" data-feedback-material="it-passport-confirmation-regression-testing">
+    <p class="topic">ITパスポート・基本情報 科目A｜開発・テスト</p>
+    <h1>確認テストと回帰テストの違い</h1>
+    <p class="lead">ちょうど5,000円で送料無料にならないバグを直しました。修正が効いたかと、その影響でほかの動作が壊れていないかを確かめます。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">1つ直したら、2つの目的で試す</h2>
+      <p class="callout"><strong>💡 確認テストは直した不具合が再現しないか。回帰テスト（リグレッションテスト）は変更の影響で既存の動作が壊れていないかを確かめます。</strong></p>
+      <div class="test-comparison">
+        <div class="example">
+          <h3>🔧 確認テスト</h3>
+          <p>修正した不具合を再テスト</p>
+          <p class="test-step">5,000円で注文 → 今度は送料0円</p>
+          <p><strong>直した箇所を確認</strong></p>
+        </div>
+        <div class="example">
+          <h3>🧪 回帰テスト</h3>
+          <p>関連する既存の動作を確認</p>
+          <p class="test-step">4,999円で注文 → 送料500円のまま</p>
+          <p><strong>変更の影響が他のケースに出ていないか確認</strong></p>
+        </div>
+      </div>
+      <p class="diagram-note">同じ操作をもう一度試す場面でも、直した不具合と変更の影響のどちらを確かめるかで呼び分けます。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="2" data-correct="正解。不具合が起きた条件をもう一度試し、直ったかを見る確認テストです。" data-retry="図の2つのケースを見比べてみましょう。">
+        <fieldset>
+          <legend>5,000円で送料が0円にならない不具合を修正し、同じ5,000円で送料が0円になるか確認しました。目的はどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>回帰テスト</label>
+          <label><input type="radio" name="answer" value="2" required>確認テスト</label>
+          <label><input type="radio" name="answer" value="3" required>負荷テスト</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。変更の影響で既存の動作が壊れていないか調べる回帰テストです。" data-retry="図の2つのケースを見比べてみましょう。">
+        <fieldset>
+          <legend>送料判定の修正後、今まで正しかった4,999円の送料500円や注文合計の表示が維持されているか調べます。どれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>回帰テスト</label>
+          <label><input type="radio" name="answer" value="2" required>確認テスト</label>
+          <label><input type="radio" name="answer" value="3" required>受入テスト</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。変更の影響で以前は正しかった動作が壊れることを回帰と呼びます。" data-retry="図の2つのケースを見比べてみましょう。">
+        <fieldset>
+          <legend>不具合を直す前は正しく動いていたケースが、修正後に失敗しました。変更によるこの現象を何と呼びますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>負荷分散</label>
+          <label><input type="radio" name="answer" value="2" required>環境構築</label>
+          <label><input type="radio" name="answer" value="3" required>回帰（リグレッション）</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="next-lesson"><a href="/materials/it-passport/practice/" data-analytics-event="material_click" data-material-id="it-passport-dojo" data-click-location="lesson_end" data-learning-route="it-passport">ITパスポート道場</a> ・ <a href="/materials/fe/practice/" data-analytics-event="material_click" data-material-id="fe-dojo" data-click-location="lesson_end">基本情報道場 科目A</a></p>
+    <p class="note"><a href="https://www.ipa.go.jp/shiken/syllabus/gaiyou.html">ITパスポート・基本情報技術者試験の公式出題範囲（IPA）</a> ・ <a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf">テストの用語と技法（ISTQB公式、英語PDF）</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/topics/ut-it-st-uat/" data-analytics-event="material_click" data-material-id="topic-ut-it-st-uat" data-click-location="related_lessons">
+            <strong>単体・結合・システム・受入テストの違い</strong>
+            <span>ネットショップを例に、単体テスト（UT）、結合テスト（IT）、システムテスト（ST）、受入テスト（UAT）が何を確かめるか図解します。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/boundary-value-testing/" data-analytics-event="material_click" data-material-id="fe-boundary-value-testing" data-click-location="related_lessons">
+            <strong>境界値分析と同値分割｜注文フォームで試す値を選ぶ</strong>
+            <span>注文数は1〜10個。値を範囲で分ける同値分割と、境目の前後を試す境界値分析を図で見比べます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/change-release-management/" data-analytics-event="material_click" data-material-id="it-passport-change-release-management" data-click-location="related_lessons">
+            <strong>変更管理とリリース管理の違い</strong>
+            <span>ネットショップの更新を例に、変更管理の承認とリリース・展開管理の公開準備を時系列で見分けます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/">分野別の教材一覧</a></footer>
+</body>
+</html>
