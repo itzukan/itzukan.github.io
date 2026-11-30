@@ -1,13 +1,30 @@
 (() => {
   'use strict';
-  for (const form of document.querySelectorAll('form[data-answer]')) {
+  const forms = document.querySelectorAll('form[data-answer]');
+  if (forms.length) {
+    const style = document.createElement('link');
+    style.rel = 'stylesheet';
+    style.href = '/assets/quiz-feedback.css';
+    document.head.append(style);
+  }
+  for (const form of forms) {
     const result = form.querySelector('output, [role="status"]');
-    form.addEventListener('change', () => { result.textContent = ''; });
+    if (!result) continue;
+    result.setAttribute('aria-atomic', 'true');
+    form.addEventListener('change', () => {
+      result.textContent = '';
+      delete result.dataset.gradeResult;
+    });
     form.addEventListener('submit', event => {
       event.preventDefault();
-      result.textContent = new FormData(form).get('answer') === form.dataset.answer
-        ? form.dataset.correct
-        : form.dataset.retry;
+      const correct = new FormData(form).get('answer') === form.dataset.answer;
+      const label = document.createElement('strong');
+      label.textContent = correct ? '✓ 正解' : '✕ 不正解';
+      const explanation = document.createElement('span');
+      explanation.textContent = (correct ? form.dataset.correct : form.dataset.retry)
+        .replace(/^(?:[✓✔]\s*)?(?:正解|不正解|もう一度)[。！!]\s*/, '');
+      result.dataset.gradeResult = correct ? 'correct' : 'incorrect';
+      result.replaceChildren(label, explanation);
     });
   }
 

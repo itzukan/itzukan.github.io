@@ -2,8 +2,8 @@
 <html lang="ja">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="VPNは、自宅の端末から会社の入口まで暗号化した経路を作る仕組みです。何が分かるかは、通信が通る場所と、会社がどこまで記録するかで変わります。">
   <link rel="canonical" href="https://free.itzukan.com/materials/telework/vpn-youtube/">
-  <script defer src="/assets/analytics.js"></script>
-  <title>会社VPNでYouTubeを開いたら？ | IT図鑑</title><link rel="stylesheet" href="../assets/styles.css?v=2"><script type="module" src="../assets/lesson.mjs"></script>  <link rel="stylesheet" href="/assets/related-materials.css">
+  <script defer src="/assets/analytics.js"></script><script defer src="/assets/it-passport-quiz.js?v=3"></script>
+  <title>会社VPNでYouTubeを開いたら？ | IT図鑑</title><link rel="stylesheet" href="../assets/styles.css?v=2"><script type="module" src="../assets/lesson.mjs?v=2"></script>  <link rel="stylesheet" href="/assets/related-materials.css">
 <link rel="stylesheet" href="/assets/materials-header.css?v=7"><script defer src="/assets/materials-header.js?v=7"></script><script defer src="/assets/material-pin-sync.js?v=13"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
 <body>
 <header data-library-header><a href="/materials/">IT図鑑トップ</a><a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a><a href="../">テレワーク教材一覧</a></header>
@@ -26,12 +26,12 @@
 </section>
 <section class="panel">
 <h2>💡 ミニ演習</h2>
-<form id="vpn-quiz">
+<form id="vpn-quiz" data-answer="depends" data-correct="通る経路、接続先のログ、個別動画のURLを分けて考えます。" data-retry="通る経路、接続先のログ、個別動画のURLを分けて考えます。">
 <fieldset><legend>VPNをつないだだけで、どの動画を見たかまで分かる？</legend>
-<label class="choice"><input type="radio" name="vpn" value="always" required> 必ず分かる</label>
-<label class="choice"><input type="radio" name="vpn" value="depends"> VPNの経路と、会社が記録する範囲による</label>
-<label class="choice"><input type="radio" name="vpn" value="never"> HTTPSなら会社には何も分からない</label>
-</fieldset><button type="submit">答えを確認</button><p id="answer" role="status" hidden></p>
+<label class="choice"><input type="radio" name="answer" value="always" required> 必ず分かる</label>
+<label class="choice"><input type="radio" name="answer" value="depends"> VPNの経路と、会社が記録する範囲による</label>
+<label class="choice"><input type="radio" name="answer" value="never"> HTTPSなら会社には何も分からない</label>
+</fieldset><button type="submit">答えを確認</button><p id="answer" role="status"></p>
 </form>
 </section>
 <section class="panel telework-paid" aria-labelledby="telework-paid-title">

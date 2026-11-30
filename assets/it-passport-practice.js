@@ -603,8 +603,8 @@
     for (const input of form.querySelectorAll('input')) input.disabled = true;
     form.querySelector('button').hidden = true;
     const answer = question.choices.find(choice => choice.value === question.answer);
-    get('verdict').textContent = correct ? '正解' : '不正解 · 正解は「' + answer.text + '」';
-    get('explanation').textContent = question.explanation;
+    get('verdict').textContent = correct ? '✓ 正解' : '✕ 不正解';
+    get('explanation').textContent = (correct ? '' : '正解は「' + answer.text + '」。') + question.explanation;
     get('result').dataset.correct = String(correct);
     get('result').hidden = false;
     const last = index + 1 === questions.length;

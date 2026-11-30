@@ -9,9 +9,10 @@
 #storage-status, #copy-status { font-size: .875rem; }
 #resume-link { width: 100%; margin-top: 8px; min-height: 44px; padding: 8px; border: 1px solid #536782; border-radius: 8px; color: inherit; background: #0e192c; font: inherit; }
 .actions:has(> #next[hidden]):not(:has(> #exit-topic-review:not([hidden]))) { display: none; }
-.practice-result { margin-top: 14px; padding: 10px; border-inline-start: 3px solid currentColor; background: #0e192c; }
-.practice-result[data-correct="true"] { color: #a4ead2; }
-.practice-result[data-correct="false"] { color: #ffd1c9; }
+.practice-result { margin-top: 14px; padding: 10px; border: 1px solid var(--grade-color, #496886); border-inline-start-width: 3px; border-radius: 8px; background: #0e192c; }
+.practice-result[data-correct="true"] { --grade-color: #a4ead2; }
+.practice-result[data-correct="false"] { --grade-color: #ffb1b1; }
+.practice-result #verdict { color: var(--grade-color, inherit); }
 .practice-study-links:not([hidden]) { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 8px; }
 .practice-study-links a:not([hidden]) { display: inline-flex; align-items: center; min-height: 44px; }
 .practice-target { color: #ffe09b; font-weight: 750; }

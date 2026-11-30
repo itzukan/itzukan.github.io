@@ -14,7 +14,7 @@ button,.button{font:inherit;font-weight:700;background:#8feaf4;color:#0c1424;pad
 button[aria-pressed=false]{background:transparent;color:#d6f8fb;border-color:#6b8da6}
 dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.55rem .7rem}dt{font-weight:750;color:#ffc987}dd{margin:0}
 fieldset{border:0;padding:0;margin:0}legend{font-weight:750}label.choice{display:block;margin:.35rem 0;padding:.4rem .55rem;border:1px solid #52718d;border-radius:.4rem}
-#answer{margin-top:.6rem;font-weight:700}footer{color:#b5c8db}.sheet{max-width:45rem}.sheet ul{padding:0;list-style:none}.sheet li{margin:.55rem 0}
+#answer:not(:empty){margin-top:.6rem}footer{color:#b5c8db}.sheet{max-width:45rem}.sheet ul{padding:0;list-style:none}.sheet li{margin:.55rem 0}
 .sheet td,.sheet th{border:1px solid;padding:.25rem .45rem;text-align:left}.sheet table{border-collapse:collapse;table-layout:fixed;width:100%}.sheet th{width:35%;overflow-wrap:anywhere}.sheet td{height:3.25rem}
 [hidden]{display:none!important}
 .lesson-diagram{margin:.85rem 0}

@@ -9,14 +9,6 @@ for (const button of buttons) {
       : 'この設定例では、YouTubeは会社のVPNを通らず、社内ポータルは会社のVPNを通ります。';
   });
 }
-const quiz = document.getElementById('vpn-quiz');
-quiz?.addEventListener('submit', event => {
-  event.preventDefault();
-  const correct = new FormData(quiz).get('vpn') === 'depends';
-  const answer = document.getElementById('answer');
-  answer.textContent = (correct ? '正解。' : 'もう一度。') + '通る経路、接続先のログ、個別動画のURLを分けて考えます。';
-  answer.hidden = false;
-});
 
 async function addPublishedVideos() {
   try {

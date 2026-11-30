@@ -141,8 +141,12 @@ $('grade').addEventListener('click', () => {
   const correct = JSON.stringify(last.columns) === JSON.stringify(problem.columns) &&
     JSON.stringify(last.values) === JSON.stringify(problem.rows);
   $('feedback').className = correct ? 'ok' : 'err';
-  $('feedback').textContent = correct ? '✓ 正解！列名・値・並び順が一致しました。'
-    : 'まだ一致していません。列名・行数・値・並び順を確認してください。';
+  const verdict = document.createElement('strong');
+  verdict.className = 'grade-verdict';
+  verdict.textContent = correct ? '✓ 正解' : '✕ 不正解';
+  $('feedback').replaceChildren(verdict, document.createTextNode(correct
+    ? '列名・値・並び順が一致しました。'
+    : '列名・行数・値・並び順を確認してください。'));
   if (!correct) {
     $('trialFirstCorrect').hidden = true;
     return;

@@ -1,0 +1,20 @@
+form[data-answer] [data-grade-result="correct"] { --grade-color: #a4ead2; }
+form[data-answer] [data-grade-result="incorrect"] { --grade-color: #ffb1b1; }
+
+form[data-answer] [data-grade-result]:not(:empty) {
+  display: block;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--grade-color);
+  border-inline-start: 3px solid var(--grade-color);
+  border-radius: 8px;
+  background: #0e192c;
+}
+
+form[data-answer] [data-grade-result] > strong {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--grade-color);
+}
+
+form[data-answer] [data-grade-result] > span { font-weight: 400; }
