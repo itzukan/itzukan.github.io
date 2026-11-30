@@ -33,7 +33,7 @@
   const sync = window.dojoSync;
   const exam = window.createItPassportExam?.({
     count: Number(document.body.dataset.examCount) || 100,
-    series, sync, shuffled, showSetup, startTenFromQuick, trackDojo, trackLaterReview,
+    series, sync, shuffled, showSetup, startTenFromQuick, trackDojo, trackLaterReview, renderTopicReview,
   });
   let laterDojoVisit = false;
   if (series === 'it-passport') window.addEventListener('pageshow', recordDojoVisit);
@@ -112,21 +112,24 @@
         return /^\/materials\/(fe|fe-b|fe-b-security|it-passport)\/(?!practice\/)[a-z0-9-]+\/$/.test(path)
           || (link.hasAttribute('data-dojo-source') && /^\/materials\/topics\/[a-z0-9-]+\/$/.test(path));
       });
-      const paths = [...new Set(sources.map(link => link.getAttribute('href')))];
-      const subjects = exam && new Map(sources.map(link => [
-        link.getAttribute('href'), link.closest('.subject').querySelector('.subject-title, summary')?.textContent.trim(),
-      ]));
-      const loaded = await Promise.allSettled(paths.map(async path => readQuestions(await readPage(path), path)));
+      const lessons = new Map(sources.map(link => {
+        const subject = link.closest('.subject').querySelector('.subject-title, summary')?.textContent.trim();
+        const group = link.closest('.exam-subtopic');
+        const label = group?.querySelector('summary')?.textContent.trim();
+        const topic = group?.id && label ? { id: group.id, label } : null;
+        return [link.getAttribute('href'), { subject, topic }];
+      }));
+      const loaded = await Promise.allSettled([...lessons.keys()].map(async path => readQuestions(await readPage(path), path)));
       const unique = new Map();
       for (const lesson of loaded) {
         if (lesson.status === 'fulfilled') {
           for (const question of lesson.value) unique.set(questionKey(question), question);
         }
       }
-      bank = [...unique.values()];
+      bank = [...unique.values()].map(question => ({ ...question, ...lessons.get(question.path) }));
       countButtons.forEach(button => { button.disabled = Number(button.dataset.count) > bank.length; });
       const partial = loaded.some(lesson => lesson.status === 'rejected');
-      exam?.setBank(partial ? [] : bank.map(question => ({ ...question, subject: subjects.get(question.path) })));
+      exam?.setBank(partial ? [] : bank);
       const availability = countButtons.some(button => button.disabled) ? '問題が揃うと選べる問題数が増えます。' : '出題順は毎回ランダムです。';
       get('bank-status').textContent = '出題できる問題は現在' + bank.length + '問です。'
         + (partial ? '一部の教材を読み込めませんでした。' : availability);
@@ -589,6 +592,33 @@
     trackPractice('it_passport_dojo_review_start');
   }
 
+  function renderTopicReview(container, missed) {
+    if (!container) return;
+    const topics = new Map();
+    for (const { topic } of missed) {
+      if (!topic) continue;
+      const entry = topics.get(topic.id) ?? { label: topic.label, count: 0 };
+      entry.count++;
+      topics.set(topic.id, entry);
+    }
+    const heading = document.createElement('h3');
+    heading.textContent = '復習する小分野';
+    const list = document.createElement('ul');
+    list.className = 'practice-topic-links';
+    for (const [id, { label, count }] of [...topics].sort((left, right) => right[1].count - left[1].count)) {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      const total = document.createElement('span');
+      link.href = '/materials/categories/#' + encodeURIComponent(id);
+      link.append(label + 'の教材を見る', total);
+      total.textContent = '復習 ' + count + '問';
+      item.append(link);
+      list.append(item);
+    }
+    container.replaceChildren(heading, list);
+    container.hidden = !topics.size;
+  }
+
   function showReviewGuide(missed) {
     reviewBatch = missed;
     const grouped = new Map();
@@ -657,6 +687,7 @@
     get('exercise').hidden = true;
     get('summary').hidden = false;
     get('score').textContent = questions.length + '問中 ' + correctCount + '問正解';
+    renderTopicReview(get('practice-review-topics'), missed);
     if (reviewGuide) {
       const target = Math.ceil(questions.length * 0.8);
       const remaining = target - correctCount;

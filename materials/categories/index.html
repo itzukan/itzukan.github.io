@@ -26,6 +26,7 @@
     .exam-subtopics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 6px; }
     .exam-subtopic {
       min-width: 0;
+      scroll-margin-top: 16px;
       border: 1px solid #344a66;
       border-radius: 8px;
       background: #0e192c;
@@ -569,5 +570,15 @@
     </section>
   </main>
   <footer class="wrap"><a href="/materials/">無料教材一覧へ戻る</a></footer>
+  <script>
+    function openLinkedTopic() {
+      const topic = document.getElementById(location.hash.slice(1));
+      if (!topic?.matches('details.exam-subtopic')) return;
+      topic.open = true;
+      requestAnimationFrame(() => topic.scrollIntoView({ block: 'start' }));
+    }
+    openLinkedTopic();
+    window.addEventListener('hashchange', openLinkedTopic);
+  </script>
 </body>
 </html>

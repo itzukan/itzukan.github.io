@@ -23,6 +23,11 @@
 .practice-review-materials li a { display: flex; align-items: center; min-height: 44px; font-weight: 750; }
 .practice-review-materials summary { min-height: 44px; padding-block: 8px; color: #c1d0e4; cursor: pointer; }
 .practice-review-materials details p { margin-bottom: 8px; overflow-wrap: anywhere; }
+.practice-topic-review { margin-block: 16px; }
+.practice-topic-review h3 { margin: 0; color: #b8f6ff; font-size: 1.05rem; }
+.practice-topic-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 6px; padding: 0; list-style: none; margin: 8px 0 0; }
+.practice-topic-links a { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 8px; padding: 5px 8px; min-height: 44px; background: #0e192c; border: 1px solid #496886; border-radius: 8px; }
+.practice-topic-links a span { color: #c1d0e4; font-size: .85rem; }
 #review { margin-top: 6px; }
 #review summary { min-height: 44px; padding-block: 8px; color: #8beaf6; cursor: pointer; }
 #review iframe { display: block; width: 100%; min-height: 140px; margin-block: 8px; border: 1px solid #344a66; border-radius: 8px; background: #0b1120; }

@@ -1,6 +1,6 @@
 'use strict';
 
-window.createItPassportExam = ({ count = 100, series = 'it-passport', sync, shuffled, showSetup, startTenFromQuick, trackDojo, trackLaterReview }) => {
+window.createItPassportExam = ({ count = 100, series = 'it-passport', sync, shuffled, showSetup, startTenFromQuick, trackDojo, trackLaterReview, renderTopicReview }) => {
   const get = id => document.getElementById(id);
   const subjects = ['ストラテジ系', 'マネジメント系', 'テクノロジ系'];
   const open = get('exam-open');
@@ -360,6 +360,7 @@ window.createItPassportExam = ({ count = 100, series = 'it-passport', sync, shuf
     get('exam-total').textContent = count + '問中 ' + graded.filter(item => item.correct).length + '問正解';
     const remaining = remainingQuestions();
     renderReviewChoices(remaining);
+    renderTopicReview?.(get('exam-review-topics'), remaining.map(({ question }) => question));
     const missed = new Map();
     for (const { question } of remaining) {
       const lesson = missed.get(question.path) || { title: question.title, mistakes: 0 };
@@ -590,7 +591,9 @@ window.createItPassportExam = ({ count = 100, series = 'it-passport', sync, shuf
     get('quick-result-score').textContent = answered + '問中' + (answered - misses.length) + '問正解';
     get('quick-result-added').textContent = '復習リストに追加した問題は' + added + '問です。';
     get('quick-result-storage').hidden = !misses.length;
-    const retryCount = quickRetryQueue().length;
+    const retryQueue = quickRetryQueue();
+    renderTopicReview?.(get('quick-review-topics'), retryQueue.map(id => bank.get(id)));
+    const retryCount = retryQueue.length;
     quickRetry.hidden = !retryCount;
     quickRetry.textContent = '間違えた' + retryCount + '問を解き直す';
     get('quick-result-ten').hidden = answered !== quickView.total || misses.length > 0;
