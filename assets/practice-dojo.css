@@ -8,7 +8,7 @@
 .continuity-row button { min-height: 44px; padding: 0; border: 0; background: none; color: #8beaf6; font: inherit; font-size: .875rem; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
 #storage-status, #copy-status { font-size: .875rem; }
 #resume-link { width: 100%; margin-top: 8px; min-height: 44px; padding: 8px; border: 1px solid #536782; border-radius: 8px; color: inherit; background: #0e192c; font: inherit; }
-.actions:has(> #next[hidden]) { display: none; }
+.actions:has(> #next[hidden]):not(:has(> #exit-topic-review:not([hidden]))) { display: none; }
 .practice-result { margin-top: 14px; padding: 10px; border-inline-start: 3px solid currentColor; background: #0e192c; }
 .practice-result[data-correct="true"] { color: #a4ead2; }
 .practice-result[data-correct="false"] { color: #ffd1c9; }
@@ -26,8 +26,9 @@
 .practice-topic-review { margin-block: 16px; }
 .practice-topic-review h3 { margin: 0; color: #b8f6ff; font-size: 1.05rem; }
 .practice-topic-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 6px; padding: 0; list-style: none; margin: 8px 0 0; }
-.practice-topic-links a { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 8px; padding: 5px 8px; min-height: 44px; background: #0e192c; border: 1px solid #496886; border-radius: 8px; }
-.practice-topic-links a span { color: #c1d0e4; font-size: .85rem; }
+.practice-topic-links li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; padding: 5px 8px; background: #0e192c; border: 1px solid #496886; border-radius: 8px; }
+.practice-topic-links a { display: flex; align-items: center; min-height: 44px; }
+.practice-topic-links button { min-height: 44px; padding: 5px 8px; border: 1px solid #8beaf6; border-radius: 6px; background: #17344a; color: #b8f6ff; font: inherit; font-weight: 750; cursor: pointer; }
 #review { margin-top: 6px; }
 #review summary { min-height: 44px; padding-block: 8px; color: #8beaf6; cursor: pointer; }
 #review iframe { display: block; width: 100%; min-height: 140px; margin-block: 8px; border: 1px solid #344a66; border-radius: 8px; background: #0b1120; }

@@ -26,6 +26,7 @@
   let reviewing = false;
   let reviewEntry = '';
   let reviewBatch = [];
+  let topicReview = null;
   let accountRevision = 0;
   let savedReview = Promise.resolve(false);
   const syncPanel = get('dojo-sync');
@@ -33,7 +34,7 @@
   const sync = window.dojoSync;
   const exam = window.createItPassportExam?.({
     count: Number(document.body.dataset.examCount) || 100,
-    series, sync, shuffled, showSetup, startTenFromQuick, trackDojo, trackLaterReview, renderTopicReview,
+    series, sync, shuffled, showSetup, startTenFromQuick, trackDojo, trackLaterReview, renderTopicReview, startTopicReview,
   });
   let laterDojoVisit = false;
   if (series === 'it-passport') window.addEventListener('pageshow', recordDojoVisit);
@@ -328,7 +329,7 @@
     const question = questions[index];
     get('copy-status').textContent = '';
     get('resume-link').hidden = true;
-    get('progress').textContent = (index + 1) + ' / ' + questions.length + '問';
+    get('progress').textContent = (topicReview ? topicReview.label + 'の解き直し　' : '') + (index + 1) + ' / ' + questions.length + '問';
     get('prompt').textContent = question.prompt;
     const context = get('question-context');
     if (context) {
@@ -360,6 +361,7 @@
     form.querySelector('button').hidden = false;
     get('result').hidden = true;
     get('next').hidden = true;
+    get('exit-topic-review')?.toggleAttribute('hidden', !topicReview);
     if (studyLinks) studyLinks.hidden = true;
     review.open = false;
     review.hidden = Boolean(question.code || question.context.length);
@@ -375,7 +377,7 @@
     reviewing = isReview;
     if (reviewGuide) {
       get('practice-continuity').hidden = isReview;
-      get('exit-practice-review').hidden = !isReview;
+      get('exit-practice-review').hidden = !isReview || Boolean(topicReview);
     }
     get('setup').hidden = true;
     get('summary').hidden = true;
@@ -495,7 +497,9 @@
     get('explanation').textContent = question.explanation;
     get('result').dataset.correct = String(correct);
     get('result').hidden = false;
-    get('next').textContent = index + 1 === questions.length ? '結果を見る' : '次の問題';
+    const last = index + 1 === questions.length;
+    get('next').textContent = last ? (topicReview ? '元の結果に戻る' : '結果を見る') : '次の問題';
+    if (topicReview && last) get('exit-topic-review')?.setAttribute('hidden', '');
     get('next').hidden = false;
     if (studyLinks) {
       get('source').hidden = true;
@@ -528,6 +532,7 @@
     answers.push(selected);
     draft = null;
     const question = questions[index];
+    if (selected === question.answer) topicReview?.cleared.add(question.id);
     void exam?.recordPractice(question.id, selected === question.answer);
     saveProgress();
     showAnswer(selected);
@@ -592,34 +597,55 @@
     trackPractice('it_passport_dojo_review_start');
   }
 
-  function renderTopicReview(container, missed) {
+  function startTopicReview(items, label, returnToResults) {
+    const previous = { questions, index, answers, draft, reviewing, reviewEntry };
+    topicReview = { label, cleared: new Set(), previous, returnToResults };
+    startReview(items, 'topic_result');
+  }
+
+  function exitTopicReview() {
+    if (!topicReview) return;
+    const { cleared, previous, returnToResults } = topicReview;
+    topicReview = null;
+    ({ questions, index, answers, draft, reviewing, reviewEntry } = previous);
+    get('exercise').hidden = true;
+    get('exit-topic-review')?.setAttribute('hidden', '');
+    returnToResults(cleared);
+  }
+
+  function renderTopicReview(container, missed, onRetry) {
     if (!container) return;
     const topics = new Map();
-    for (const { topic } of missed) {
+    for (const question of missed) {
+      const { topic } = question;
       if (!topic) continue;
-      const entry = topics.get(topic.id) ?? { label: topic.label, count: 0 };
-      entry.count++;
+      const entry = topics.get(topic.id) ?? { label: topic.label, items: [] };
+      entry.items.push(question);
       topics.set(topic.id, entry);
     }
     const heading = document.createElement('h3');
     heading.textContent = '復習する小分野';
     const list = document.createElement('ul');
     list.className = 'practice-topic-links';
-    for (const [id, { label, count }] of [...topics].sort((left, right) => right[1].count - left[1].count)) {
+    for (const [id, { label, items }] of [...topics].sort((left, right) => right[1].items.length - left[1].items.length)) {
       const item = document.createElement('li');
       const link = document.createElement('a');
-      const total = document.createElement('span');
       link.href = '/materials/categories/#' + encodeURIComponent(id);
-      link.append(label + 'の教材を見る', total);
-      total.textContent = '復習 ' + count + '問';
-      item.append(link);
+      link.textContent = label + 'の教材を見る';
+      const retry = document.createElement('button');
+      retry.type = 'button';
+      retry.textContent = items.length + '問を解き直す';
+      retry.setAttribute('aria-label', label + 'の' + retry.textContent);
+      retry.hidden = !onRetry;
+      retry.addEventListener('click', () => onRetry?.(items, label));
+      item.append(link, retry);
       list.append(item);
     }
     container.replaceChildren(heading, list);
     container.hidden = !topics.size;
   }
 
-  function showReviewGuide(missed) {
+  function showReviewGuide(missed, correctCount) {
     reviewBatch = missed;
     const grouped = new Map();
     for (const question of missed) {
@@ -628,7 +654,8 @@
     }
     get('practice-review-note').textContent = missed.length
       ? '今回間違えた問題から、読み直す教材をまとめました。'
-      : '全問正解！ 次は別の問題に挑戦しましょう。';
+      : correctCount === questions.length ? '全問正解！ 次は別の問題に挑戦しましょう。'
+      : '今回間違えた問題はすべて解き直しました。';
     const ranked = [...grouped.values()].sort((left, right) => right.length - left.length);
     get('practice-review-materials').replaceChildren(...ranked.map(items => {
       const [{ title, path }] = items;
@@ -664,11 +691,34 @@
     });
   }
 
+  function showPracticeResult(missed) {
+    const correctCount = questions.filter((question, position) => answers[position] === question.answer).length;
+    get('exercise').hidden = true;
+    get('summary').hidden = false;
+    get('score').textContent = questions.length + '問中 ' + correctCount + '問正解';
+    renderTopicReview(get('practice-review-topics'), missed, (items, label) => {
+      startTopicReview(items, label, cleared => showPracticeResult(missed.filter(question => !cleared.has(question.id))));
+    });
+    if (reviewGuide) {
+      const target = Math.ceil(questions.length * 0.8);
+      const remaining = target - correctCount;
+      get('practice-target').textContent = reviewing ? '間違えた問題の解き直し'
+        : remaining <= 0 ? '🎯 今回の練習目標クリア'
+        : '🎯 練習目標の' + target + '問まであと' + remaining + '問';
+      showReviewGuide(missed, correctCount);
+    }
+    get('summary-title').focus();
+  }
+
   get('next').addEventListener('click', () => {
     if (get('next').hidden) return;
     if (++index < questions.length) {
       showQuestion();
       saveProgress();
+      return;
+    }
+    if (topicReview) {
+      exitTopicReview();
       return;
     }
     if (!reviewing && sync?.signedIn()) {
@@ -683,21 +733,9 @@
       } catch {}
     }
     const missed = questions.filter((question, position) => answers[position] !== question.answer);
-    const correctCount = questions.length - missed.length;
-    get('exercise').hidden = true;
-    get('summary').hidden = false;
-    get('score').textContent = questions.length + '問中 ' + correctCount + '問正解';
-    renderTopicReview(get('practice-review-topics'), missed);
-    if (reviewGuide) {
-      const target = Math.ceil(questions.length * 0.8);
-      const remaining = target - correctCount;
-      get('practice-target').textContent = reviewing ? '間違えた問題の解き直し'
-        : remaining <= 0 ? '🎯 今回の練習目標クリア'
-        : '🎯 練習目標の' + target + '問まであと' + remaining + '問';
-      showReviewGuide(missed);
-    }
-    get('summary-title').focus();
+    showPracticeResult(missed);
   });
+  get('exit-topic-review')?.addEventListener('click', exitTopicReview);
   get('retry-missed-questions')?.addEventListener('click', () => startReview(reviewBatch, 'result'));
   get('practice-next-ten')?.addEventListener('click', () => start(10, true));
   get('again').addEventListener('click', () => start(questions.length));
@@ -721,6 +759,7 @@
   });
   syncPanel?.addEventListener('dojo-sync-change', () => {
     accountRevision++;
+    topicReview = null;
     reviewing = false;
     reviewBatch = [];
     questions = [];
