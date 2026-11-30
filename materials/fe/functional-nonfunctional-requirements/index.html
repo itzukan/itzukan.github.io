@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>機能要件と非機能要件の違い｜予約サイトで学ぶ要件定義｜IT図鑑</title>
+  <meta name="description" content="予約サイトを例に、何ができるかを決める機能要件と、速さなどを決める非機能要件の違いを図解。基本情報 科目A・ITパスポート向けの確認問題付き。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe/functional-nonfunctional-requirements/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <style>
+    .booking-requirements { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .booking-card { min-width: 0; padding: 12px; border: 1px solid #41607c; border-radius: 12px; background: #101b2c; }
+    .booking-card h3 { margin: 0 0 4px; color: #a1f3fa; }
+    .booking-card.performance h3 { color: #ffd28e; }
+    .booking-card p { margin: 4px 0; }
+    .booking-path { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+    .booking-step { padding: 4px 8px; border-radius: 6px; background: #203650; font-weight: 700; }
+    .booking-limit { color: #ffd28e; }
+    @media (max-width: 580px) { .booking-requirements { grid-template-columns: 1fr; } }
+  </style>
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/categories/#fe">基本情報の教材一覧</a>
+  </header>
+  <main class="wrap" data-feedback-material="fe-functional-nonfunctional-requirements">
+    <p class="topic">ITパスポート・基本情報 科目A</p>
+    <h1>機能要件と非機能要件の違い</h1>
+    <p class="lead">美容室が「電話に出られない間も予約を受けたい」と考え、予約サイトを作ります。要件定義では、その目的のためにサイトに何を求めるかを決めます。</p>
+
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">📅 同じ予約画面で比べる</h2>
+      <p class="callout"><strong>💡 「何ができる？」なら機能要件。「どれくらい速いか」「止まったら何時間で復旧するか」などは非機能要件。</strong></p>
+      <div class="booking-requirements">
+        <div class="booking-card">
+          <h3>📅 機能要件</h3>
+          <p><strong>何ができる？</strong></p>
+          <p class="booking-path"><span class="booking-step">14:00を予約</span><span>→</span><span class="booking-step">予約完了を表示</span></p>
+          <p>空いている日時を選んで予約できる。</p>
+        </div>
+        <div class="booking-card performance">
+          <h3>⏱️ 非機能要件</h3>
+          <p><strong>どれくらい速く使える？</strong></p>
+          <p class="booking-path"><span class="booking-step">14:00を予約</span><span>→</span><span class="booking-step">予約完了を表示</span></p>
+          <p><strong class="booking-limit">2秒以内</strong>（100人が同時に使うとき）</p>
+        </div>
+      </div>
+      <p>予約ができても、完了画面の表示に5秒かかれば、2秒以内という条件は満たせません。</p>
+    </section>
+
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="2" data-correct="正解。予約日時を変更できるかは、システムで何ができるかを示す機能要件です。" data-retry="お客さんができる操作を選びます。">
+        <fieldset>
+          <legend>美容室の予約サイトで、お客さんができる操作を決める「機能要件」はどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>100人が同時に使っても、空き枠を2秒以内に表示する</label>
+          <label><input type="radio" name="answer" value="2" required>確定した予約の日時を変更できる</label>
+          <label><input type="radio" name="answer" value="3" required>障害でサイトが停止しても、1時間以内に復旧する</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。空き枠表示の速さは非機能要件です。同時に使う人数と時間の上限を決めると、テストで確かめられます。" data-retry="誰が何をするかに加え、何人が使うときに何秒以内かを比べます。">
+        <fieldset>
+          <legend>予約サイトを「混雑時でも速くしたい」と依頼されました。空き枠表示の速さをテストで確かめられる要件はどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>空き枠を確認して予約できる</label>
+          <label><input type="radio" name="answer" value="2" required>混雑時でもなるべく早く空き枠を表示する</label>
+          <label><input type="radio" name="answer" value="3" required>100人が同時に使っても、空き枠を2秒以内に表示する</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。機能要件は予約が確定できるか、非機能要件は2秒以内に表示できるかです。どちらも確認します。" data-retry="予約が確定したことと、表示にかかった時間を分けて考えます。">
+        <fieldset>
+          <legend>レストランの予約サイトでは「席を予約できる」「予約結果を2秒以内に表示する」の両方が要件です。席は予約できましたが、結果の表示に5秒かかりました。満たした要件はどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>機能要件だけを満たした</label>
+          <label><input type="radio" name="answer" value="2" required>非機能要件だけを満たした</label>
+          <label><input type="radio" name="answer" value="3" required>機能要件と非機能要件の両方を満たした</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="next-lesson"><a href="/materials/fe/practice/" data-analytics-event="material_click" data-material-id="fe-dojo" data-click-location="lesson_end">基本情報道場 科目Aで問題を解く →</a></p>
+    <p class="note">出題範囲は<a href="https://www.ipa.go.jp/shiken/syllabus/gaiyou.html">IPAの基本情報技術者試験・ITパスポート試験の公式出題範囲</a>で確認できます。</p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/topics/acceptance-criteria/" data-analytics-event="material_click" data-material-id="topic-acceptance-criteria" data-click-location="related_lessons">
+            <strong>要件定義と受入条件とは？</strong>
+            <span>注文を取り消す機能で、発送前と発送済みで結果を決めます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/rfi-rfp/" data-analytics-event="material_click" data-material-id="it-passport-rfi-rfp" data-click-location="related_lessons">
+            <strong>RFIとRFPの違いとは？</strong>
+            <span>予約システムを選ぶ例で、情報提供依頼（RFI）と提案依頼書（RFP）の違いを、調達の流れと確認問題で学びます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/topics/ut-it-st-uat/" data-analytics-event="material_click" data-material-id="topic-ut-it-st-uat" data-click-location="related_lessons">
+            <strong>単体・結合・システム・受入テストの違い</strong>
+            <span>ネットショップを例に、単体テスト（UT）、結合テスト（IT）、システムテスト（ST）、受入テスト（UAT）が何を確かめるか図解します。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/">分野別の教材一覧</a></footer>
+</body>
+</html>

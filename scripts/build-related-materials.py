@@ -179,6 +179,7 @@ GROUPS = {
     'プロジェクトの進捗と費用': 'fe/earned-value-management it-passport/project-schedule it-passport/profit-statement it-passport/incident-problem',
     'プロジェクトの作業分解': 'fe/wbs fe/earned-value-management it-passport/project-schedule it-passport/incident-problem',
     '注文がない顧客の集計': 'fe/left-join-count-zero fe/left-join it-passport/primary-foreign-key sql/index-search-update',
+    '予約サイトの要件': 'fe/functional-nonfunctional-requirements topics/acceptance-criteria it-passport/rfi-rfp topics/ut-it-st-uat',
     'テストの観点と設計': 'fe/boundary-value-testing topics/ut-it-st-uat topics/acceptance-criteria it-passport/waterfall-agile',
 }
 
