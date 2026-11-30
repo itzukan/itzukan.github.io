@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>内部統制とは？ 申請・承認・支払いで見る｜IT図鑑</title>
+  <meta name="description" content="備品代の申請・承認・支払いを図解し、役割分担や記録が内部統制にどう役立つかを学びます。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/it-passport/internal-control/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/categories/#it-passport">試験の教材一覧</a>
+  </header>
+  <main class="wrap" data-feedback-material="it-passport-internal-control">
+    <p class="topic">ITパスポート・基本情報 科目A｜マネジメント系</p>
+    <h1>内部統制とは？ 申請・承認・支払いで見る</h1>
+    <p class="lead">会社が備品代を支払います。間違った金額や二重払いを防ぐため、申請から支払いまでの流れに確認を組み込みます。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">備品代3,000円が支払われるまで</h2>
+      <p class="callout"><strong>💡 内部統制は、仕事の手順・役割・確認を決めて、組織が適切に運営されるようにする仕組みです。</strong></p>
+      <ol class="visual-steps lesson-flow">
+        <li><span class="visual-icon" aria-hidden="true">📝</span><div><strong>① 担当者が申請</strong><b>領収書を添える</b><br><small>備品代 3,000円</small></div></li>
+        <li><span class="visual-icon" aria-hidden="true">🔍</span><div><strong>② 別の人が承認</strong><b>申請と領収書を照合</b><br><small>3,000円で承認</small></div></li>
+        <li><span class="visual-icon" aria-hidden="true">💸</span><div><strong>③ 経理が支払う</strong><b>承認済みを確認</b><br><small>3,000円を支払い、履歴を残す</small></div></li>
+      </ol>
+      <p class="diagram-note">申請と承認を分けるのは職務分掌の例です。後からシステム監査で仕組みが働いているか調べるときは、承認や支払いの履歴が証拠になります。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="1" data-correct="正解。申請と承認を別の人に分け、申請者だけで処理を進められないようにします。" data-retry="領収書を提出する人と、その内容を確認する人を考えます。">
+        <fieldset>
+          <legend>備品代の架空申請を防ぐため、領収書を別の人が確認します。この対策で分けている役割はどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>申請する人と承認する人</label>
+          <label><input type="radio" name="answer" value="2" required>備品を使う人と保管する人</label>
+          <label><input type="radio" name="answer" value="3" required>システムを開く人と閉じる人</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="2" data-correct="正解。同じ申請番号が支払い済みなら処理を止めると、その申請の二重払いを防げます。" data-retry="どの方法なら、同じ申請への2回目の支払いをその場で止められるか考えます。">
+        <fieldset>
+          <legend>経費システムで、すでに支払った申請への再払いを防ぎたいです。支払いボタンを押したときに行うチェックはどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>申請者の名前に長さ制限を付ける</label>
+          <label><input type="radio" name="answer" value="2" required>支払い済みの申請番号なら止める</label>
+          <label><input type="radio" name="answer" value="3" required>支払日で一覧を並べ替える</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。同じ申請番号の記録から、申請者と承認者が別の人で、承認が支払いより前だったことを確認できます。" data-retry="誰が申請・承認し、いつ支払ったかを照合できる記録を選びます。">
+        <fieldset>
+          <legend>監査担当者が、備品代を支払う前に別の人が承認したことを確かめます。どの記録を見ますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>経費システムの案内ページ</label>
+          <label><input type="radio" name="answer" value="2" required>経理担当者の名簿</label>
+          <label><input type="radio" name="answer" value="3" required>申請者・承認者・承認時刻・支払い時刻の履歴</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="next-lesson"><a href="/materials/it-passport/practice/">ITパスポート道場</a> ・ <a href="/materials/fe/practice/">基本情報道場 科目A</a></p>
+    <p class="note"><a href="https://www.ipa.go.jp/shiken/syllabus/gaiyou.html">ITパスポート・基本情報技術者試験の公式出題範囲（IPA）</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/it-passport/system-audit/" data-analytics-event="material_click" data-material-id="it-passport-system-audit" data-click-location="related_lessons">
+            <strong>システム監査とは？</strong>
+            <span>退職者のアカウントを例に、システム監査の計画・証拠の確認・報告とフォローアップを図解します。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe-b-security/approval-separation/" data-analytics-event="material_click" data-material-id="fe-b-security-approval-separation" data-click-location="related_lessons">
+            <strong>申請者と承認者の権限を分ける</strong>
+            <span>重要な変更を一人で完結できるとき、操作の権限をどう分けるか考えます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/incident-problem/" data-analytics-event="material_click" data-material-id="it-passport-incident-problem" data-click-location="related_lessons">
+            <strong>インシデント管理と問題管理の違い</strong>
+            <span>ネットショップで決済が止まりました。早く使えるようにする対応と、同じ障害を防ぐ対応を見比べます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/">分野別の教材一覧</a></footer>
+</body>
+</html>

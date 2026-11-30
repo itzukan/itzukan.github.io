@@ -180,6 +180,10 @@ GROUPS = {
     'プロジェクトの作業分解': 'fe/wbs fe/earned-value-management it-passport/project-schedule it-passport/incident-problem',
     '注文がない顧客の集計': 'fe/left-join-count-zero fe/left-join it-passport/primary-foreign-key sql/index-search-update',
     '予約サイトの要件': 'fe/functional-nonfunctional-requirements topics/acceptance-criteria it-passport/rfi-rfp topics/ut-it-st-uat',
+    'marketing-mix-4p': 'it-passport/marketing-mix-4p it-passport/swot it-passport/kgi-kpi it-passport/ppm',
+    'project-risk-response': 'it-passport/project-risk-response fe/wbs it-passport/project-schedule it-passport/bcp',
+    'internal-control': 'it-passport/internal-control it-passport/system-audit fe-b-security/approval-separation it-passport/incident-problem',
+    'saas-paas-iaas': 'it-passport/saas-paas-iaas it-passport/cpu-memory-storage fe-b-security/public-share-incident it-passport/sla',
     'テストの観点と設計': 'fe/boundary-value-testing topics/ut-it-st-uat topics/acceptance-criteria it-passport/waterfall-agile',
 }
 
