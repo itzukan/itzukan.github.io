@@ -16,6 +16,7 @@
   <script defer src="/assets/materials-search.js?v=8"></script>
   <script defer src="/assets/it-passport-quiz.js?v=2"></script>
   <script defer src="/assets/analytics.js"></script>
+  <script defer src="./run-example.js"></script>
   <style>
     .monthly-flow figure { margin: 12px 0 0; }
     .monthly-flow .step { margin: 12px 0 4px; font-size: 1rem; color: #b8f6ff; }
@@ -29,6 +30,8 @@
     .monthly-sql pre { overflow-x: auto; margin: 12px 0; padding: 12px; border-radius: 8px; background: #0e192c; }
     .monthly-sql .sql-month { color: #8beaf6; }
     .monthly-sql .sql-total { color: #f8d381; }
+    .monthly-sql button { border: 0; font: inherit; font-weight: 800; cursor: pointer; }
+    .monthly-sql button:disabled { opacity: .7; cursor: wait; }
     .monthly-trial { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border-radius: 8px; background: #8beaf6; color: #0b1120; font-weight: 800; }
   </style>
 </head>
@@ -46,14 +49,14 @@
       <h2 id="flow-title">📊 注文4件を、月別売上2行にまとめる</h2>
       <p class="callout"><strong>💡 注文日から年月を取り出し、同じ年月に入った注文の金額を足します。</strong></p>
       <figure>
-        <table class="fe-table">
+        <table id="monthly-sales-orders" class="fe-table">
           <caption>元の注文表 <code>orders</code></caption>
           <thead><tr><th scope="col">注文番号</th><th scope="col">注文日</th><th scope="col">注文金額</th></tr></thead>
           <tbody>
-            <tr><td>101</td><td data-month="dec">2025-12-03</td><td>300円</td></tr>
-            <tr><td>102</td><td data-month="dec">2025-12-20</td><td>400円</td></tr>
-            <tr><td>103</td><td data-month="jan">2026-01-05</td><td>250円</td></tr>
-            <tr><td>104</td><td data-month="jan">2026-01-18</td><td>300円</td></tr>
+            <tr><td>101</td><td data-month="dec"><time datetime="2025-12-03">2025-12-03</time></td><td><data value="300">300円</data></td></tr>
+            <tr><td>102</td><td data-month="dec"><time datetime="2025-12-20">2025-12-20</time></td><td><data value="400">400円</data></td></tr>
+            <tr><td>103</td><td data-month="jan"><time datetime="2026-01-05">2026-01-05</time></td><td><data value="250">250円</data></td></tr>
+            <tr><td>104</td><td data-month="jan"><time datetime="2026-01-18">2026-01-18</time></td><td><data value="300">300円</data></td></tr>
           </tbody>
         </table>
         <p class="join-arrow" aria-hidden="true">↓</p>
@@ -87,6 +90,15 @@
 FROM orders
 GROUP BY month
 ORDER BY month;</code></pre>
+      <div id="monthly-sales-control" hidden>
+        <button type="button" id="run-monthly-sales" class="monthly-trial">図と同じSQLを実行</button>
+      </div>
+      <p id="monthly-sales-status" role="status"></p>
+      <table id="monthly-sales-result" class="fe-table" hidden>
+        <caption>月別売上の実行結果</caption>
+        <thead><tr><th scope="col">年月</th><th scope="col">売上合計</th></tr></thead>
+        <tbody></tbody>
+      </table>
       <ul class="trace">
         <li><strong><code>GROUP BY month</code></strong>　日付から取り出した年月で分ける</li>
         <li><strong><code>SUM(amount)</code></strong>　グループごとに注文金額を足す</li>
