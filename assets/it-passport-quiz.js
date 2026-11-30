@@ -51,6 +51,7 @@
       const target = new URL(dojoPath, location.origin);
       target.searchParams.set('topic', group.id);
       target.searchParams.set('start', '1');
+      target.searchParams.set('from_lesson', entry.dataset.materialId);
       if (query.get('it_admin') === '1') target.searchParams.set('it_admin', '1');
       if (qa) {
         target.searchParams.set('utm_source', 'itzukan_qa');

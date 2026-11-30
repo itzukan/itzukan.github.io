@@ -23,6 +23,7 @@
   const topicStart = get('topic-start');
   const topicChoices = new Map();
   let activeTopic = null;
+  let linkedLesson = null;
   if (topicMode) {
     document.body.dataset.practiceMode = 'topic';
     get('setup-title').textContent = '小分野を選んで練習';
@@ -141,7 +142,7 @@
         const group = link.closest('.exam-subtopic');
         const label = group?.querySelector('summary')?.textContent.trim();
         const topic = group?.id && label ? { id: group.id, label } : null;
-        return [link.getAttribute('href'), { subject, topic }];
+        return [link.getAttribute('href'), { subject, topic, materialId: link.dataset.materialId }];
       }));
       const loaded = await Promise.allSettled([...lessons.keys()].map(async path => readQuestions(await readPage(path), path)));
       const unique = new Map();
@@ -416,6 +417,7 @@
   }
 
   function openExercise(isReview = false) {
+    linkedLesson = null;
     reviewing = isReview;
     if (reviewGuide) {
       get('practice-continuity').hidden = isReview;
@@ -428,10 +430,11 @@
   }
 
   function dojoAnalyticsEnabled() {
-    if (series !== 'it-passport' || window.itzukanAnalyticsOptOut || typeof window.gtag !== 'function') return false;
-    const params = new URLSearchParams(location.search);
-    return params.get('utm_source')?.trim().toLowerCase() !== 'itzukan_qa' &&
-      params.get('utm_medium')?.trim().toLowerCase() !== 'qa';
+    return series === 'it-passport' && practiceAnalyticsEnabled();
+  }
+
+  function practiceAnalyticsEnabled() {
+    return !qa && window.itzukanAnalyticsOptOut === false && typeof window.gtag === 'function';
   }
 
   function recordDojoVisit() {
@@ -480,9 +483,15 @@
     index = 0;
     answers = [];
     draft = null;
+    const lessonId = linkedLesson?.topicId === topicId ? linkedLesson.materialId : null;
     openExercise();
     saveProgress(true);
     trackPractice('it_passport_dojo_start');
+    if (lessonId && practiceAnalyticsEnabled()) {
+      window.gtag('event', 'dojo_lesson_topic_start', {
+        material_id: lessonId, dojo_series: series, topic_id: topicId, question_count: questions.length,
+      });
+    }
   }
 
   function populateTopics() {
@@ -514,9 +523,15 @@
     const id = query.get('topic');
     const topic = topicChoices.get(id);
     if (!topic) return;
+    const materialId = query.get('from_lesson');
+    if (materialId && topic.items.some(question => question.materialId === materialId)) {
+      linkedLesson = { topicId: id, materialId };
+    }
     query.delete('start');
+    query.delete('from_lesson');
     const current = new URL(location.href);
     current.searchParams.delete('start');
+    current.searchParams.delete('from_lesson');
     history.replaceState(history.state, '', current);
     if (sync?.snapshot() || savedRaw) return;
     start(Math.min(3, topic.items.length), false, id);
