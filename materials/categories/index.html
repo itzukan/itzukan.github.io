@@ -11,37 +11,64 @@
   <script defer src="/assets/analytics.js"></script>
   <style>
     .practice-link { display: inline-flex; align-items: center; min-height: 44px; }
-    .subject-title { margin: 0 0 8px; font-size: 1rem; color: #c1d0e4; }
-    .subject-grid { display: grid; gap: 12px; margin-top: 12px; }
     .subject { min-width: 0; }
-    .subject-grid > .subject { padding: 10px; background: #0e192c; border: 1px solid #344a66; border-radius: 8px; }
     .subject ul { display: grid; gap: 4px; list-style: none; margin: 0; padding: 0; }
     .subject a { display: flex; align-items: center; min-height: 44px; padding: 5px 2px; }
-    .subject-grid > .exam-disclosure, .exam-disclosure {
-      padding: 0;
+    .exam-subjects { display: grid; gap: 12px; margin-top: 12px; }
+    .exam-subjects > .subject {
+      display: grid;
+      align-items: start;
+      gap: 8px;
+      padding-block-start: 12px;
+      border-block-start: 1px solid #344a66;
+    }
+    .subject-title { margin: 0; font-size: 1rem; color: #c1d0e4; }
+    .exam-subtopics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 6px; }
+    .exam-subtopic {
+      min-width: 0;
       border: 1px solid #344a66;
       border-radius: 8px;
       background: #0e192c;
     }
-    .exam-disclosure > summary {
-      align-content: center;
+    .exam-subtopic > summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
       min-height: 44px;
-      padding: 8px 12px;
+      padding: 6px 8px;
       color: #b8f6ff;
+      font-size: .875rem;
+      line-height: 1.35;
       font-weight: 750;
       cursor: pointer;
     }
-    .exam-disclosure[open] > summary { border-bottom: 1px solid #344a66; }
-    .exam-disclosure > ul { padding: 4px 12px 8px; }
-    .exam-overview { align-items: start; }
+    .exam-subtopic > summary::-webkit-details-marker { display: none; }
+    .exam-subtopic > summary::after {
+      flex: none;
+      width: .4rem;
+      height: .4rem;
+      margin-inline: 2px;
+      border-inline-end: 2px solid currentColor;
+      border-block-end: 2px solid currentColor;
+      transform: translateY(-2px) rotate(45deg);
+      content: "";
+    }
+    .exam-subtopic[open] { grid-column: 1 / -1; border-color: #6388a6; }
+    .exam-subtopic[open] > summary { border-bottom: 1px solid #344a66; min-height: 44px; background: #172940; border-radius: 7px 7px 0 0; }
+    .exam-subtopic[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+    .exam-subtopic > ul { padding: 4px 10px 8px; }
+    .exam-subtopic li + li { border-block-start: 1px solid #273b55; }
+    .exam-subtopic a { align-items: baseline; flex-wrap: wrap; overflow-wrap: anywhere; }
     .common-material { flex: none; margin-inline-start: 6px; border: 1px solid #496680; border-radius: 5px; padding: 1px 5px; color: #c1d0e4; font-size: .75rem; }
     .panel[id] { scroll-margin-top: 16px; }
     .panel:target { border-color: #8beaf6; }
     .topics { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; }
     .topics a { display: inline-flex; align-items: center; min-height: 44px; }
     @media (min-width: 690px) {
-      .subject-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .exam-wide > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+      .exam-subjects > .subject { grid-template-columns: 10rem minmax(0, 1fr); gap: 12px; }
+      .subject-title { padding-block: 8px; }
+      .exam-subtopics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
   </style>
 <link rel="stylesheet" href="/assets/materials-header.css?v=7"><script defer src="/assets/materials-header.js?v=7"></script><script defer src="/assets/material-pin-sync.js?v=13"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
@@ -68,219 +95,423 @@
     <section id="it-passport" class="panel" aria-labelledby="it-passport-title">
       <h2 id="it-passport-title">📘 ITパスポート</h2>
       <p><a class="practice-link" href="/materials/it-passport/practice/">ITパスポート道場で問題を解く →</a></p>
-      <div class="subject-grid">
-        <div class="subject">
+      <div class="exam-subjects">
+        <section class="subject">
           <h3 class="subject-title">ストラテジ系</h3>
-          <ul>
-            <li><a href="/materials/it-passport/financial-statements/" data-analytics-event="material_click" data-material-id="it-passport-financial-statements" data-click-location="category_list">財務諸表3つの違い｜B/S・P/L・C/F<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/corporate-governance-compliance/" data-analytics-event="material_click" data-material-id="it-passport-corporate-governance-compliance" data-click-location="category_list">コンプライアンスとコーポレートガバナンスの違い<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/dispatch-vs-contract/" data-analytics-event="material_click" data-material-id="it-passport-dispatch-vs-contract" data-click-location="category_list">派遣と請負の違い｜作業を指示するのは誰？<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/abc-analysis/" data-analytics-event="material_click" data-material-id="it-passport-abc-analysis" data-click-location="category_list">ABC分析とは？ 売上の大きい商品から優先する</a></li>
-            <li><a href="/materials/it-passport/marketing-mix-4p/" data-analytics-event="material_click" data-material-id="it-passport-marketing-mix-4p" data-click-location="category_list">マーケティングの4Pとは？<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/saas-paas-iaas/" data-analytics-event="material_click" data-material-id="it-passport-saas-paas-iaas" data-click-location="category_list">SaaS・PaaS・IaaSの違い｜何を借りる？<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/break-even/" data-analytics-event="material_click" data-material-id="it-passport-break-even" data-click-location="category_list">損益分岐点とは？<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/profit-statement/" data-analytics-event="material_click" data-material-id="it-passport-profit-statement" data-click-location="category_list">粗利と営業利益の違い<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/reorder-point/" data-analytics-event="material_click" data-material-id="it-passport-reorder-point" data-click-location="category_list">発注点とは？ 紙コップが切れる前に注文する</a></li>
-            <li><a href="/materials/it-passport/swot/" data-analytics-event="material_click" data-material-id="it-passport-swot" data-click-location="category_list">SWOT分析とは？<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/ppm/" data-analytics-event="material_click" data-material-id="it-passport-ppm" data-click-location="category_list">PPM分析とは？</a></li>
-            <li><a href="/materials/it-passport/rfi-rfp/" data-analytics-event="material_click" data-material-id="it-passport-rfi-rfp" data-click-location="category_list">RFIとRFPの違いとは？<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/fe/functional-nonfunctional-requirements/" data-analytics-event="material_click" data-material-id="fe-functional-nonfunctional-requirements" data-click-location="category_list">機能要件と非機能要件の違い<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/intellectual-property/" data-analytics-event="material_click" data-material-id="it-passport-intellectual-property" data-click-location="category_list">知的財産権とは？ 特許・著作権など5つの違い<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/personal-data-protection/" data-analytics-event="material_click" data-material-id="it-passport-personal-data-protection" data-click-location="category_list">個人情報保護法とは？ 予約フォームで学ぶ基本<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/bcp/" data-analytics-event="material_click" data-material-id="it-passport-bcp" data-click-location="category_list">BCP（事業継続計画）とは？</a></li>
-            <li><a href="/materials/it-passport/kgi-kpi/" data-analytics-event="material_click" data-material-id="it-passport-kgi-kpi" data-click-location="category_list">KGIとKPIの違い<small class="common-material">共通</small></a></li>
-          </ul>
-        </div>
-        <div class="subject">
+          <div class="exam-subtopics">
+            <details class="exam-subtopic" name="it-passport-strategy" id="it-passport-accounting">
+              <summary>会計・財務</summary>
+              <ul>
+                <li><a href="/materials/it-passport/financial-statements/" data-analytics-event="material_click" data-material-id="it-passport-financial-statements" data-click-location="category_list">財務諸表3つの違い｜B/S・P/L・C/F<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/it-passport/break-even/" data-analytics-event="material_click" data-material-id="it-passport-break-even" data-click-location="category_list">損益分岐点とは？<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/it-passport/profit-statement/" data-analytics-event="material_click" data-material-id="it-passport-profit-statement" data-click-location="category_list">粗利と営業利益の違い<small class="common-material">共通</small></a></li>
+              </ul>
+            </details>
+            <details class="exam-subtopic" name="it-passport-strategy" id="it-passport-business">
+              <summary>企業活動・経営戦略</summary>
+              <ul>
+                <li><a href="/materials/it-passport/abc-analysis/" data-analytics-event="material_click" data-material-id="it-passport-abc-analysis" data-click-location="category_list">ABC分析とは？ 売上の大きい商品から優先する</a></li>
+                <li><a href="/materials/it-passport/marketing-mix-4p/" data-analytics-event="material_click" data-material-id="it-passport-marketing-mix-4p" data-click-location="category_list">マーケティングの4Pとは？<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/it-passport/reorder-point/" data-analytics-event="material_click" data-material-id="it-passport-reorder-point" data-click-location="category_list">発注点とは？ 紙コップが切れる前に注文する</a></li>
+                <li><a href="/materials/it-passport/swot/" data-analytics-event="material_click" data-material-id="it-passport-swot" data-click-location="category_list">SWOT分析とは？<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/it-passport/ppm/" data-analytics-event="material_click" data-material-id="it-passport-ppm" data-click-location="category_list">PPM分析とは？</a></li>
+                <li><a href="/materials/it-passport/kgi-kpi/" data-analytics-event="material_click" data-material-id="it-passport-kgi-kpi" data-click-location="category_list">KGIとKPIの違い<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/it-passport/bcp/" data-analytics-event="material_click" data-material-id="it-passport-bcp" data-click-location="category_list">BCP（事業継続計画）とは？</a></li>
+              </ul>
+            </details>
+            <details class="exam-subtopic" name="it-passport-strategy" id="it-passport-planning">
+              <summary>システム企画・調達</summary>
+              <ul>
+                <li><a href="/materials/it-passport/saas-paas-iaas/" data-analytics-event="material_click" data-material-id="it-passport-saas-paas-iaas" data-click-location="category_list">SaaS・PaaS・IaaSの違い｜何を借りる？<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/it-passport/rfi-rfp/" data-analytics-event="material_click" data-material-id="it-passport-rfi-rfp" data-click-location="category_list">RFIとRFPの違いとは？<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/fe/functional-nonfunctional-requirements/" data-analytics-event="material_click" data-material-id="fe-functional-nonfunctional-requirements" data-click-location="category_list">機能要件と非機能要件の違い<small class="common-material">共通</small></a></li>
+              </ul>
+            </details>
+            <details class="exam-subtopic" name="it-passport-strategy" id="it-passport-legal">
+              <summary>法務</summary>
+              <ul>
+                <li><a href="/materials/it-passport/corporate-governance-compliance/" data-analytics-event="material_click" data-material-id="it-passport-corporate-governance-compliance" data-click-location="category_list">コンプライアンスとコーポレートガバナンスの違い<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/it-passport/dispatch-vs-contract/" data-analytics-event="material_click" data-material-id="it-passport-dispatch-vs-contract" data-click-location="category_list">派遣と請負の違い｜作業を指示するのは誰？<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/it-passport/intellectual-property/" data-analytics-event="material_click" data-material-id="it-passport-intellectual-property" data-click-location="category_list">知的財産権とは？ 特許・著作権など5つの違い<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/it-passport/personal-data-protection/" data-analytics-event="material_click" data-material-id="it-passport-personal-data-protection" data-click-location="category_list">個人情報保護法とは？ 予約フォームで学ぶ基本<small class="common-material">共通</small></a></li>
+              </ul>
+            </details>
+          </div>
+        </section>
+        <section class="subject">
           <h3 class="subject-title">マネジメント系</h3>
-          <ul>
-            <li><a href="/materials/it-passport/project-risk-response/" data-analytics-event="material_click" data-material-id="it-passport-project-risk-response" data-click-location="category_list">リスク対応の4種類｜回避・軽減・転嫁・受容<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/internal-control/" data-analytics-event="material_click" data-material-id="it-passport-internal-control" data-click-location="category_list">内部統制とは？ 申請・承認・支払いで見る<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/sla/" data-analytics-event="material_click" data-material-id="it-passport-sla" data-click-location="category_list">SLAとは？</a></li>
-            <li><a href="/materials/it-passport/project-schedule/" data-analytics-event="material_click" data-material-id="it-passport-project-schedule" data-click-location="category_list">アローダイアグラムで作業日程を読む<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/incident-problem/" data-analytics-event="material_click" data-material-id="it-passport-incident-problem" data-click-location="category_list">インシデント管理と問題管理の違い<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/change-release-management/" data-analytics-event="material_click" data-material-id="it-passport-change-release-management" data-click-location="category_list">変更管理とリリース管理の違い</a></li>
-            <li><a href="/materials/it-passport/system-audit/" data-analytics-event="material_click" data-material-id="it-passport-system-audit" data-click-location="category_list">システム監査とは？<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/waterfall-agile/" data-analytics-event="material_click" data-material-id="it-passport-waterfall-agile" data-click-location="category_list">ウォーターフォールとアジャイルの違い</a></li>
-            <li><a href="/materials/topics/ut-it-st-uat/" data-dojo-source data-analytics-event="material_click" data-material-id="topic-ut-it-st-uat" data-click-location="category_list">単体・結合・システム・受入テストの違い</a></li>
-          </ul>
-        </div>
-        <div class="subject">
+          <div class="exam-subtopics">
+            <details class="exam-subtopic" name="it-passport-management" id="it-passport-projects">
+              <summary>プロジェクト管理</summary>
+              <ul>
+                <li><a href="/materials/it-passport/project-risk-response/" data-analytics-event="material_click" data-material-id="it-passport-project-risk-response" data-click-location="category_list">リスク対応の4種類｜回避・軽減・転嫁・受容<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/it-passport/project-schedule/" data-analytics-event="material_click" data-material-id="it-passport-project-schedule" data-click-location="category_list">アローダイアグラムで作業日程を読む<small class="common-material">共通</small></a></li>
+              </ul>
+            </details>
+            <details class="exam-subtopic" name="it-passport-management" id="it-passport-service">
+              <summary>サービス運用</summary>
+              <ul>
+                <li><a href="/materials/it-passport/sla/" data-analytics-event="material_click" data-material-id="it-passport-sla" data-click-location="category_list">SLAとは？</a></li>
+                <li><a href="/materials/it-passport/incident-problem/" data-analytics-event="material_click" data-material-id="it-passport-incident-problem" data-click-location="category_list">インシデント管理と問題管理の違い<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/it-passport/change-release-management/" data-analytics-event="material_click" data-material-id="it-passport-change-release-management" data-click-location="category_list">変更管理とリリース管理の違い</a></li>
+              </ul>
+            </details>
+            <details class="exam-subtopic" name="it-passport-management" id="it-passport-audit">
+              <summary>監査・内部統制</summary>
+              <ul>
+                <li><a href="/materials/it-passport/system-audit/" data-analytics-event="material_click" data-material-id="it-passport-system-audit" data-click-location="category_list">システム監査とは？<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/it-passport/internal-control/" data-analytics-event="material_click" data-material-id="it-passport-internal-control" data-click-location="category_list">内部統制とは？ 申請・承認・支払いで見る<small class="common-material">共通</small></a></li>
+              </ul>
+            </details>
+            <details class="exam-subtopic" name="it-passport-management" id="it-passport-development">
+              <summary>開発・テスト</summary>
+              <ul>
+                <li><a href="/materials/it-passport/waterfall-agile/" data-analytics-event="material_click" data-material-id="it-passport-waterfall-agile" data-click-location="category_list">ウォーターフォールとアジャイルの違い</a></li>
+                <li><a href="/materials/topics/ut-it-st-uat/" data-dojo-source data-analytics-event="material_click" data-material-id="topic-ut-it-st-uat" data-click-location="category_list">単体・結合・システム・受入テストの違い</a></li>
+              </ul>
+            </details>
+          </div>
+        </section>
+        <section class="subject">
           <h3 class="subject-title">テクノロジ系</h3>
-          <ul>
-            <li><a href="/materials/it-passport/switch-router/" data-analytics-event="material_click" data-material-id="it-passport-switch-router" data-click-location="category_list">スイッチとルーターの違い｜プリンターと別のネットワーク<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/absolute-relative-path/" data-analytics-event="material_click" data-material-id="it-passport-absolute-relative-path" data-click-location="category_list">絶対パスと相対パスの違い｜フォルダーの地図で読む<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/virtual-memory-paging/" data-analytics-event="material_click" data-material-id="it-passport-virtual-memory-paging" data-click-location="category_list">仮想記憶とページング｜RAMにないページを読む<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/sound-digitization/" data-analytics-event="material_click" data-material-id="it-passport-sound-digitization" data-click-location="category_list">音のデジタル化｜標本化・量子化・符号化<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/image-pixels-size/" data-analytics-event="material_click" data-material-id="it-passport-image-pixels-size" data-click-location="category_list">画像のデータ量｜画素数と色のビット数<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/ssd-hdd/" data-analytics-event="material_click" data-material-id="it-passport-ssd-hdd" data-click-location="category_list">SSDとHDDの違い｜同じ保存先でも仕組みが違う<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/two-factor-auth/" data-analytics-event="material_click" data-material-id="it-passport-two-factor" data-click-location="category_list">二段階認証と二要素認証<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/primary-foreign-key/" data-analytics-event="material_click" data-material-id="it-passport-keys" data-click-location="category_list">主キーと外部キー<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/normalization/" data-analytics-event="material_click" data-material-id="it-passport-normalization" data-click-location="category_list">データベースの正規化<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/transaction/" data-analytics-event="material_click" data-material-id="sql-transaction" data-click-location="category_list">トランザクションとは？<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/cpu-memory-storage/" data-analytics-event="material_click" data-material-id="it-passport-cpu-memory-storage" data-click-location="category_list">CPU・メモリ・ストレージの違い</a></li>
-            <li><a href="/materials/it-passport/dhcp-dns/" data-analytics-event="material_click" data-material-id="it-passport-dhcp-dns" data-click-location="category_list">DHCPとDNSの違い<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/tcp-udp/" data-analytics-event="material_click" data-material-id="it-passport-tcp-udp" data-click-location="category_list">TCPとUDPの違い<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/sets-venn/" data-analytics-event="material_click" data-material-id="it-passport-sets-venn" data-click-location="category_list">集合とは？ ベン図で積集合・和集合・補集合を読む</a></li>
-            <li><a href="/materials/it-passport/logic-operations/" data-analytics-event="material_click" data-material-id="it-passport-logic-operations" data-click-location="category_list">論理演算とは？ AND・OR・NOT・XORを条件検索で読む</a></li>
-            <li><a href="/materials/it-passport/base-conversion/" data-analytics-event="material_click" data-material-id="it-passport-base-conversion" data-click-location="category_list">基数変換とは？ 2進数・10進数・16進数の変え方</a></li>
-            <li><a href="/materials/it-passport/probability/" data-analytics-event="material_click" data-material-id="it-passport-probability" data-click-location="category_list">確率とは？ くじとコインで考える</a></li>
-            <li><a href="/materials/it-passport/basic-statistics/" data-analytics-event="material_click" data-material-id="it-passport-basic-statistics" data-click-location="category_list">統計の基本｜平均値・中央値・最頻値とヒストグラム</a></li>
-            <li><a href="/materials/it-passport/information-design-accessibility/" data-analytics-event="material_click" data-material-id="it-passport-information-design-accessibility" data-click-location="category_list">情報デザインとアクセシビリティ</a></li>
-            <li><a href="/materials/it-passport/raid-0-1/" data-analytics-event="material_click" data-material-id="it-passport-raid-0-1" data-click-location="category_list">RAID 0とRAID 1の違いとは？<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/security-cia/" data-analytics-event="material_click" data-material-id="it-passport-security-cia" data-click-location="category_list">情報セキュリティの3要素<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/hash-vs-encryption/" data-analytics-event="material_click" data-material-id="it-passport-hash-vs-encryption" data-click-location="category_list">ハッシュ化と暗号化の違い</a></li>
-            <li><a href="/materials/fe/binary-search/" data-analytics-event="material_click" data-material-id="fe-binary-search" data-click-location="category_list">二分探索の手順<small class="common-material">共通</small></a></li>
-          </ul>
-        </div>
+          <div class="exam-subtopics">
+            <details class="exam-subtopic" name="it-passport-technology" id="it-passport-network">
+              <summary>ネットワーク</summary>
+              <ul>
+                <li><a href="/materials/it-passport/switch-router/" data-analytics-event="material_click" data-material-id="it-passport-switch-router" data-click-location="category_list">スイッチとルーターの違い｜プリンターと別のネットワーク<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/it-passport/dhcp-dns/" data-analytics-event="material_click" data-material-id="it-passport-dhcp-dns" data-click-location="category_list">DHCPとDNSの違い<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/it-passport/tcp-udp/" data-analytics-event="material_click" data-material-id="it-passport-tcp-udp" data-click-location="category_list">TCPとUDPの違い<small class="common-material">共通</small></a></li>
+              </ul>
+            </details>
+            <details class="exam-subtopic" name="it-passport-technology" id="it-passport-database">
+              <summary>データベース</summary>
+              <ul>
+                <li><a href="/materials/it-passport/primary-foreign-key/" data-analytics-event="material_click" data-material-id="it-passport-keys" data-click-location="category_list">主キーと外部キー<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/it-passport/normalization/" data-analytics-event="material_click" data-material-id="it-passport-normalization" data-click-location="category_list">データベースの正規化<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/it-passport/transaction/" data-analytics-event="material_click" data-material-id="sql-transaction" data-click-location="category_list">トランザクションとは？<small class="common-material">共通</small></a></li>
+              </ul>
+            </details>
+            <details class="exam-subtopic" name="it-passport-technology" id="it-passport-security">
+              <summary>セキュリティ</summary>
+              <ul>
+                <li><a href="/materials/it-passport/security-cia/" data-analytics-event="material_click" data-material-id="it-passport-security-cia" data-click-location="category_list">情報セキュリティの3要素<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/it-passport/two-factor-auth/" data-analytics-event="material_click" data-material-id="it-passport-two-factor" data-click-location="category_list">二段階認証と二要素認証<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/it-passport/hash-vs-encryption/" data-analytics-event="material_click" data-material-id="it-passport-hash-vs-encryption" data-click-location="category_list">ハッシュ化と暗号化の違い</a></li>
+              </ul>
+            </details>
+            <details class="exam-subtopic" name="it-passport-technology" id="it-passport-hardware-os">
+              <summary>ハードウェア・OS</summary>
+              <ul>
+                <li><a href="/materials/it-passport/cpu-memory-storage/" data-analytics-event="material_click" data-material-id="it-passport-cpu-memory-storage" data-click-location="category_list">CPU・メモリ・ストレージの違い</a></li>
+                <li><a href="/materials/it-passport/ssd-hdd/" data-analytics-event="material_click" data-material-id="it-passport-ssd-hdd" data-click-location="category_list">SSDとHDDの違い｜同じ保存先でも仕組みが違う<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/it-passport/raid-0-1/" data-analytics-event="material_click" data-material-id="it-passport-raid-0-1" data-click-location="category_list">RAID 0とRAID 1の違いとは？<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/it-passport/virtual-memory-paging/" data-analytics-event="material_click" data-material-id="it-passport-virtual-memory-paging" data-click-location="category_list">仮想記憶とページング｜RAMにないページを読む<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/it-passport/absolute-relative-path/" data-analytics-event="material_click" data-material-id="it-passport-absolute-relative-path" data-click-location="category_list">絶対パスと相対パスの違い｜フォルダーの地図で読む<small class="common-material">共通</small></a></li>
+              </ul>
+            </details>
+            <details class="exam-subtopic" name="it-passport-technology" id="it-passport-algorithm">
+              <summary>アルゴリズム</summary>
+              <ul>
+                <li><a href="/materials/fe/binary-search/" data-analytics-event="material_click" data-material-id="fe-binary-search" data-click-location="category_list">二分探索の手順<small class="common-material">共通</small></a></li>
+              </ul>
+            </details>
+            <details class="exam-subtopic" name="it-passport-technology" id="it-passport-theory">
+              <summary>基礎理論</summary>
+              <ul>
+                <li><a href="/materials/it-passport/sets-venn/" data-analytics-event="material_click" data-material-id="it-passport-sets-venn" data-click-location="category_list">集合とは？ ベン図で積集合・和集合・補集合を読む</a></li>
+                <li><a href="/materials/it-passport/logic-operations/" data-analytics-event="material_click" data-material-id="it-passport-logic-operations" data-click-location="category_list">論理演算とは？ AND・OR・NOT・XORを条件検索で読む</a></li>
+                <li><a href="/materials/it-passport/base-conversion/" data-analytics-event="material_click" data-material-id="it-passport-base-conversion" data-click-location="category_list">基数変換とは？ 2進数・10進数・16進数の変え方</a></li>
+                <li><a href="/materials/it-passport/probability/" data-analytics-event="material_click" data-material-id="it-passport-probability" data-click-location="category_list">確率とは？ くじとコインで考える</a></li>
+                <li><a href="/materials/it-passport/basic-statistics/" data-analytics-event="material_click" data-material-id="it-passport-basic-statistics" data-click-location="category_list">統計の基本｜平均値・中央値・最頻値とヒストグラム</a></li>
+              </ul>
+            </details>
+            <details class="exam-subtopic" name="it-passport-technology" id="it-passport-media">
+                <summary>画像・音声・画面</summary>
+              <ul>
+                <li><a href="/materials/it-passport/sound-digitization/" data-analytics-event="material_click" data-material-id="it-passport-sound-digitization" data-click-location="category_list">音のデジタル化｜標本化・量子化・符号化<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/it-passport/image-pixels-size/" data-analytics-event="material_click" data-material-id="it-passport-image-pixels-size" data-click-location="category_list">画像のデータ量｜画素数と色のビット数<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/it-passport/information-design-accessibility/" data-analytics-event="material_click" data-material-id="it-passport-information-design-accessibility" data-click-location="category_list">情報デザインとアクセシビリティ</a></li>
+              </ul>
+            </details>
+          </div>
+        </section>
       </div>
     </section>
     <section id="fe" class="panel" aria-labelledby="fe-title">
       <h2 id="fe-title">💻 基本情報技術者試験 科目A</h2>
       <p><a class="practice-link" href="/materials/fe/practice/">基本情報道場 科目Aで問題を解く →</a></p>
-      <!-- To share a lesson, list its existing URL here and under IT Passport. Tag individual quiz forms only to limit their audience. -->
-      <div class="subject-grid exam-overview">
-        <details class="subject exam-disclosure" name="fe-a-subjects">
-          <summary>ストラテジ系</summary>
-          <ul>
-            <li><a href="/materials/it-passport/financial-statements/" data-analytics-event="material_click" data-material-id="it-passport-financial-statements" data-click-location="category_list">財務諸表3つの違い｜B/S・P/L・C/F<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/corporate-governance-compliance/" data-analytics-event="material_click" data-material-id="it-passport-corporate-governance-compliance" data-click-location="category_list">コンプライアンスとコーポレートガバナンスの違い<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/dispatch-vs-contract/" data-analytics-event="material_click" data-material-id="it-passport-dispatch-vs-contract" data-click-location="category_list">派遣と請負の違い｜作業を指示するのは誰？<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/intellectual-property/" data-analytics-event="material_click" data-material-id="it-passport-intellectual-property" data-click-location="category_list">知的財産権とは？ 特許・著作権など5つの違い<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/personal-data-protection/" data-analytics-event="material_click" data-material-id="it-passport-personal-data-protection" data-click-location="category_list">個人情報保護法とは？ 予約フォームで学ぶ基本<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/marketing-mix-4p/" data-analytics-event="material_click" data-material-id="it-passport-marketing-mix-4p" data-click-location="category_list">マーケティングの4Pとは？<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/saas-paas-iaas/" data-analytics-event="material_click" data-material-id="it-passport-saas-paas-iaas" data-click-location="category_list">SaaS・PaaS・IaaSの違い｜何を借りる？<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/rfi-rfp/" data-analytics-event="material_click" data-material-id="it-passport-rfi-rfp" data-click-location="category_list">RFIとRFPの違いとは？<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/fe/functional-nonfunctional-requirements/" data-analytics-event="material_click" data-material-id="fe-functional-nonfunctional-requirements" data-click-location="category_list">機能要件と非機能要件の違い<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/break-even/" data-analytics-event="material_click" data-material-id="it-passport-break-even" data-click-location="category_list">損益分岐点とは？<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/profit-statement/" data-analytics-event="material_click" data-material-id="it-passport-profit-statement" data-click-location="category_list">粗利と営業利益の違い<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/swot/" data-analytics-event="material_click" data-material-id="it-passport-swot" data-click-location="category_list">SWOT分析とは？<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/kgi-kpi/" data-analytics-event="material_click" data-material-id="it-passport-kgi-kpi" data-click-location="category_list">KGIとKPIの違い<small class="common-material">共通</small></a></li>
-          </ul>
-        </details>
-        <details class="subject exam-disclosure" name="fe-a-subjects">
-          <summary>マネジメント系</summary>
-          <ul>
-            <li><a href="/materials/it-passport/project-risk-response/" data-analytics-event="material_click" data-material-id="it-passport-project-risk-response" data-click-location="category_list">リスク対応の4種類｜回避・軽減・転嫁・受容<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/internal-control/" data-analytics-event="material_click" data-material-id="it-passport-internal-control" data-click-location="category_list">内部統制とは？ 申請・承認・支払いで見る<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/fe/earned-value-management/" data-analytics-event="material_click" data-material-id="fe-earned-value-management" data-click-location="category_list">EVMとは？ 進み具合と費用をPV・EV・ACで見分ける</a></li>
-            <li><a href="/materials/fe/wbs/" data-analytics-event="material_click" data-material-id="fe-wbs" data-click-location="category_list">WBSとは？ 大きな仕事を担当できる単位に分ける</a></li>
-            <li><a href="/materials/it-passport/project-schedule/" data-analytics-event="material_click" data-material-id="it-passport-project-schedule" data-click-location="category_list">アローダイアグラムで作業日程を読む<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/system-audit/" data-analytics-event="material_click" data-material-id="it-passport-system-audit" data-click-location="category_list">システム監査とは？<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/incident-problem/" data-analytics-event="material_click" data-material-id="it-passport-incident-problem" data-click-location="category_list">インシデント管理と問題管理の違い<small class="common-material">共通</small></a></li>
-          </ul>
-        </details>
-        <details class="subject exam-disclosure" name="fe-a-subjects">
-          <summary>テクノロジ系</summary>
-          <ul>
-            <li><a href="/materials/it-passport/switch-router/" data-analytics-event="material_click" data-material-id="it-passport-switch-router" data-click-location="category_list">スイッチとルーターの違い｜プリンターと別のネットワーク<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/absolute-relative-path/" data-analytics-event="material_click" data-material-id="it-passport-absolute-relative-path" data-click-location="category_list">絶対パスと相対パスの違い｜フォルダーの地図で読む<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/virtual-memory-paging/" data-analytics-event="material_click" data-material-id="it-passport-virtual-memory-paging" data-click-location="category_list">仮想記憶とページング｜RAMにないページを読む<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/fe/cpu-round-robin/" data-analytics-event="material_click" data-material-id="fe-cpu-round-robin" data-click-location="category_list">OSのラウンドロビン｜CPUを順番に使う</a></li>
-            <li><a href="/materials/it-passport/sound-digitization/" data-analytics-event="material_click" data-material-id="it-passport-sound-digitization" data-click-location="category_list">音のデジタル化｜標本化・量子化・符号化<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/image-pixels-size/" data-analytics-event="material_click" data-material-id="it-passport-image-pixels-size" data-click-location="category_list">画像のデータ量｜画素数と色のビット数<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/ssd-hdd/" data-analytics-event="material_click" data-material-id="it-passport-ssd-hdd" data-click-location="category_list">SSDとHDDの違い｜同じ保存先でも仕組みが違う<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/fe/cpu-interrupt/" data-analytics-event="material_click" data-material-id="fe-cpu-interrupt" data-click-location="category_list">割込み（割り込み）とは？ CPUが通知を受ける流れ</a></li>
-            <li><a href="/materials/fe/binary-search/" data-analytics-event="material_click" data-material-id="fe-binary-search" data-click-location="category_list">二分探索の手順<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/fe/stack-queue/" data-analytics-event="material_click" data-material-id="fe-stack-queue" data-click-location="category_list">スタックとキューの違い</a></li>
-            <li><a href="/materials/fe/bit-operations/" data-analytics-event="material_click" data-material-id="fe-bit-operations" data-click-location="category_list">AND・OR・XORの違い</a></li>
-            <li><a href="/materials/fe/left-join/" data-analytics-event="material_click" data-material-id="fe-left-join" data-click-location="category_list">LEFT JOINとINNER JOINの違い</a></li>
-            <li><a href="/materials/fe/left-join-count-zero/" data-analytics-event="material_click" data-material-id="fe-left-join-count-zero" data-click-location="category_list">LEFT JOINで注文0件も数える</a></li>
-            <li><a href="/materials/it-passport/primary-foreign-key/" data-analytics-event="material_click" data-material-id="it-passport-keys" data-click-location="category_list">主キーと外部キー<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/normalization/" data-analytics-event="material_click" data-material-id="it-passport-normalization" data-click-location="category_list">データベースの正規化<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/transaction/" data-analytics-event="material_click" data-material-id="sql-transaction" data-click-location="category_list">トランザクションとは？<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/fe/cache-hit/" data-analytics-event="material_click" data-material-id="fe-cache-hit" data-click-location="category_list">キャッシュのヒット率と平均時間</a></li>
-            <li><a href="/materials/fe/availability-mtbf-mttr/" data-analytics-event="material_click" data-material-id="fe-availability-mtbf-mttr" data-click-location="category_list">MTBF・MTTRと稼働率</a></li>
-            <li><a href="/materials/it-passport/raid-0-1/" data-analytics-event="material_click" data-material-id="it-passport-raid-0-1" data-click-location="category_list">RAID 0とRAID 1の違いとは？<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/fe/breadth-first-search/" data-analytics-event="material_click" data-material-id="fe-breadth-first-search" data-click-location="category_list">幅優先探索で最少の区間数を求める</a></li>
-            <li><a href="/materials/fe/subnet-mask/" data-analytics-event="material_click" data-material-id="fe-subnet-mask" data-click-location="category_list">サブネットマスクで範囲を読む</a></li>
-            <li><a href="/materials/it-passport/tcp-udp/" data-analytics-event="material_click" data-material-id="it-passport-tcp-udp" data-click-location="category_list">TCPとUDPの違い<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/fe/time-complexity/" data-analytics-event="material_click" data-material-id="fe-time-complexity" data-click-location="category_list">時間計算量とは？ O(n)とO(n²)を回数で比べる</a></li>
-            <li><a href="/materials/it-passport/dhcp-dns/" data-analytics-event="material_click" data-material-id="it-passport-dhcp-dns" data-click-location="category_list">DHCPとDNSの違い<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/fe/boundary-value-testing/" data-analytics-event="material_click" data-material-id="fe-boundary-value-testing" data-click-location="category_list">境界値分析と同値分割</a></li>
-            <li><a href="/materials/it-passport/security-cia/" data-analytics-event="material_click" data-material-id="it-passport-security-cia" data-click-location="category_list">情報セキュリティの3要素<small class="common-material">共通</small></a></li>
-            <li><a href="/materials/it-passport/two-factor-auth/" data-analytics-event="material_click" data-material-id="it-passport-two-factor" data-click-location="category_list">二段階認証と二要素認証<small class="common-material">共通</small></a></li>
-          </ul>
-        </details>
+      <!-- A shared lesson uses the same URL in both exams. The outer subject sets the dojo scoring category. -->
+      <div class="exam-subjects">
+        <section class="subject">
+          <h3 class="subject-title">ストラテジ系</h3>
+          <div class="exam-subtopics">
+            <details class="exam-subtopic" name="fe-strategy" id="fe-accounting">
+              <summary>会計・財務</summary>
+              <ul>
+                <li><a href="/materials/it-passport/financial-statements/" data-analytics-event="material_click" data-material-id="it-passport-financial-statements" data-click-location="category_list">財務諸表3つの違い｜B/S・P/L・C/F<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/it-passport/break-even/" data-analytics-event="material_click" data-material-id="it-passport-break-even" data-click-location="category_list">損益分岐点とは？<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/it-passport/profit-statement/" data-analytics-event="material_click" data-material-id="it-passport-profit-statement" data-click-location="category_list">粗利と営業利益の違い<small class="common-material">共通</small></a></li>
+              </ul>
+            </details>
+            <details class="exam-subtopic" name="fe-strategy" id="fe-business">
+              <summary>企業活動・経営戦略</summary>
+              <ul>
+                <li><a href="/materials/it-passport/marketing-mix-4p/" data-analytics-event="material_click" data-material-id="it-passport-marketing-mix-4p" data-click-location="category_list">マーケティングの4Pとは？<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/it-passport/swot/" data-analytics-event="material_click" data-material-id="it-passport-swot" data-click-location="category_list">SWOT分析とは？<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/it-passport/kgi-kpi/" data-analytics-event="material_click" data-material-id="it-passport-kgi-kpi" data-click-location="category_list">KGIとKPIの違い<small class="common-material">共通</small></a></li>
+              </ul>
+            </details>
+            <details class="exam-subtopic" name="fe-strategy" id="fe-planning">
+              <summary>システム企画・調達</summary>
+              <ul>
+                <li><a href="/materials/it-passport/saas-paas-iaas/" data-analytics-event="material_click" data-material-id="it-passport-saas-paas-iaas" data-click-location="category_list">SaaS・PaaS・IaaSの違い｜何を借りる？<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/it-passport/rfi-rfp/" data-analytics-event="material_click" data-material-id="it-passport-rfi-rfp" data-click-location="category_list">RFIとRFPの違いとは？<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/fe/functional-nonfunctional-requirements/" data-analytics-event="material_click" data-material-id="fe-functional-nonfunctional-requirements" data-click-location="category_list">機能要件と非機能要件の違い<small class="common-material">共通</small></a></li>
+              </ul>
+            </details>
+            <details class="exam-subtopic" name="fe-strategy" id="fe-legal">
+              <summary>法務</summary>
+              <ul>
+                <li><a href="/materials/it-passport/corporate-governance-compliance/" data-analytics-event="material_click" data-material-id="it-passport-corporate-governance-compliance" data-click-location="category_list">コンプライアンスとコーポレートガバナンスの違い<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/it-passport/dispatch-vs-contract/" data-analytics-event="material_click" data-material-id="it-passport-dispatch-vs-contract" data-click-location="category_list">派遣と請負の違い｜作業を指示するのは誰？<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/it-passport/intellectual-property/" data-analytics-event="material_click" data-material-id="it-passport-intellectual-property" data-click-location="category_list">知的財産権とは？ 特許・著作権など5つの違い<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/it-passport/personal-data-protection/" data-analytics-event="material_click" data-material-id="it-passport-personal-data-protection" data-click-location="category_list">個人情報保護法とは？ 予約フォームで学ぶ基本<small class="common-material">共通</small></a></li>
+              </ul>
+            </details>
+          </div>
+        </section>
+        <section class="subject">
+          <h3 class="subject-title">マネジメント系</h3>
+          <div class="exam-subtopics">
+            <details class="exam-subtopic" name="fe-management" id="fe-projects">
+              <summary>プロジェクト管理</summary>
+              <ul>
+                <li><a href="/materials/it-passport/project-risk-response/" data-analytics-event="material_click" data-material-id="it-passport-project-risk-response" data-click-location="category_list">リスク対応の4種類｜回避・軽減・転嫁・受容<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/it-passport/project-schedule/" data-analytics-event="material_click" data-material-id="it-passport-project-schedule" data-click-location="category_list">アローダイアグラムで作業日程を読む<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/fe/earned-value-management/" data-analytics-event="material_click" data-material-id="fe-earned-value-management" data-click-location="category_list">EVMとは？ 進み具合と費用をPV・EV・ACで見分ける</a></li>
+                <li><a href="/materials/fe/wbs/" data-analytics-event="material_click" data-material-id="fe-wbs" data-click-location="category_list">WBSとは？ 大きな仕事を担当できる単位に分ける</a></li>
+              </ul>
+            </details>
+            <details class="exam-subtopic" name="fe-management" id="fe-service">
+              <summary>サービス運用</summary>
+              <ul>
+                <li><a href="/materials/it-passport/incident-problem/" data-analytics-event="material_click" data-material-id="it-passport-incident-problem" data-click-location="category_list">インシデント管理と問題管理の違い<small class="common-material">共通</small></a></li>
+              </ul>
+            </details>
+            <details class="exam-subtopic" name="fe-management" id="fe-audit">
+              <summary>監査・内部統制</summary>
+              <ul>
+                <li><a href="/materials/it-passport/system-audit/" data-analytics-event="material_click" data-material-id="it-passport-system-audit" data-click-location="category_list">システム監査とは？<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/it-passport/internal-control/" data-analytics-event="material_click" data-material-id="it-passport-internal-control" data-click-location="category_list">内部統制とは？ 申請・承認・支払いで見る<small class="common-material">共通</small></a></li>
+              </ul>
+            </details>
+          </div>
+        </section>
+        <section class="subject">
+          <h3 class="subject-title">テクノロジ系</h3>
+          <div class="exam-subtopics">
+            <details class="exam-subtopic" name="fe-technology" id="fe-network">
+              <summary>ネットワーク</summary>
+              <ul>
+                <li><a href="/materials/it-passport/switch-router/" data-analytics-event="material_click" data-material-id="it-passport-switch-router" data-click-location="category_list">スイッチとルーターの違い｜プリンターと別のネットワーク<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/fe/subnet-mask/" data-analytics-event="material_click" data-material-id="fe-subnet-mask" data-click-location="category_list">サブネットマスクで範囲を読む</a></li>
+                <li><a href="/materials/it-passport/dhcp-dns/" data-analytics-event="material_click" data-material-id="it-passport-dhcp-dns" data-click-location="category_list">DHCPとDNSの違い<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/it-passport/tcp-udp/" data-analytics-event="material_click" data-material-id="it-passport-tcp-udp" data-click-location="category_list">TCPとUDPの違い<small class="common-material">共通</small></a></li>
+              </ul>
+            </details>
+            <details class="exam-subtopic" name="fe-technology" id="fe-database">
+              <summary>データベース</summary>
+              <ul>
+                <li><a href="/materials/it-passport/primary-foreign-key/" data-analytics-event="material_click" data-material-id="it-passport-keys" data-click-location="category_list">主キーと外部キー<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/it-passport/normalization/" data-analytics-event="material_click" data-material-id="it-passport-normalization" data-click-location="category_list">データベースの正規化<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/it-passport/transaction/" data-analytics-event="material_click" data-material-id="sql-transaction" data-click-location="category_list">トランザクションとは？<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/fe/left-join/" data-analytics-event="material_click" data-material-id="fe-left-join" data-click-location="category_list">LEFT JOINとINNER JOINの違い</a></li>
+                <li><a href="/materials/fe/left-join-count-zero/" data-analytics-event="material_click" data-material-id="fe-left-join-count-zero" data-click-location="category_list">LEFT JOINで注文0件も数える</a></li>
+              </ul>
+            </details>
+            <details class="exam-subtopic" name="fe-technology" id="fe-security">
+              <summary>セキュリティ</summary>
+              <ul>
+                <li><a href="/materials/it-passport/security-cia/" data-analytics-event="material_click" data-material-id="it-passport-security-cia" data-click-location="category_list">情報セキュリティの3要素<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/it-passport/two-factor-auth/" data-analytics-event="material_click" data-material-id="it-passport-two-factor" data-click-location="category_list">二段階認証と二要素認証<small class="common-material">共通</small></a></li>
+              </ul>
+            </details>
+            <details class="exam-subtopic" name="fe-technology" id="fe-hardware-os">
+              <summary>ハードウェア・OS</summary>
+              <ul>
+                <li><a href="/materials/it-passport/ssd-hdd/" data-analytics-event="material_click" data-material-id="it-passport-ssd-hdd" data-click-location="category_list">SSDとHDDの違い｜同じ保存先でも仕組みが違う<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/it-passport/raid-0-1/" data-analytics-event="material_click" data-material-id="it-passport-raid-0-1" data-click-location="category_list">RAID 0とRAID 1の違いとは？<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/fe/cache-hit/" data-analytics-event="material_click" data-material-id="fe-cache-hit" data-click-location="category_list">キャッシュのヒット率と平均時間</a></li>
+                <li><a href="/materials/fe/availability-mtbf-mttr/" data-analytics-event="material_click" data-material-id="fe-availability-mtbf-mttr" data-click-location="category_list">MTBF・MTTRと稼働率</a></li>
+                <li><a href="/materials/fe/cpu-interrupt/" data-analytics-event="material_click" data-material-id="fe-cpu-interrupt" data-click-location="category_list">割込み（割り込み）とは？ CPUが通知を受ける流れ</a></li>
+                <li><a href="/materials/fe/cpu-round-robin/" data-analytics-event="material_click" data-material-id="fe-cpu-round-robin" data-click-location="category_list">OSのラウンドロビン｜CPUを順番に使う</a></li>
+                <li><a href="/materials/it-passport/virtual-memory-paging/" data-analytics-event="material_click" data-material-id="it-passport-virtual-memory-paging" data-click-location="category_list">仮想記憶とページング｜RAMにないページを読む<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/it-passport/absolute-relative-path/" data-analytics-event="material_click" data-material-id="it-passport-absolute-relative-path" data-click-location="category_list">絶対パスと相対パスの違い｜フォルダーの地図で読む<small class="common-material">共通</small></a></li>
+              </ul>
+            </details>
+            <details class="exam-subtopic" name="fe-technology" id="fe-algorithm">
+              <summary>アルゴリズム</summary>
+              <ul>
+                <li><a href="/materials/fe/binary-search/" data-analytics-event="material_click" data-material-id="fe-binary-search" data-click-location="category_list">二分探索の手順<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/fe/stack-queue/" data-analytics-event="material_click" data-material-id="fe-stack-queue" data-click-location="category_list">スタックとキューの違い</a></li>
+                <li><a href="/materials/fe/breadth-first-search/" data-analytics-event="material_click" data-material-id="fe-breadth-first-search" data-click-location="category_list">幅優先探索で最少の区間数を求める</a></li>
+                <li><a href="/materials/fe/time-complexity/" data-analytics-event="material_click" data-material-id="fe-time-complexity" data-click-location="category_list">時間計算量とは？ O(n)とO(n²)を回数で比べる</a></li>
+              </ul>
+            </details>
+            <details class="exam-subtopic" name="fe-technology" id="fe-theory">
+              <summary>基礎理論</summary>
+              <ul>
+                <li><a href="/materials/fe/bit-operations/" data-analytics-event="material_click" data-material-id="fe-bit-operations" data-click-location="category_list">AND・OR・XORの違い</a></li>
+              </ul>
+            </details>
+            <details class="exam-subtopic" name="fe-technology" id="fe-media">
+                <summary>画像・音声・画面</summary>
+              <ul>
+                <li><a href="/materials/it-passport/sound-digitization/" data-analytics-event="material_click" data-material-id="it-passport-sound-digitization" data-click-location="category_list">音のデジタル化｜標本化・量子化・符号化<small class="common-material">共通</small></a></li>
+                <li><a href="/materials/it-passport/image-pixels-size/" data-analytics-event="material_click" data-material-id="it-passport-image-pixels-size" data-click-location="category_list">画像のデータ量｜画素数と色のビット数<small class="common-material">共通</small></a></li>
+              </ul>
+            </details>
+            <details class="exam-subtopic" name="fe-technology" id="fe-testing">
+              <summary>開発・テスト</summary>
+              <ul>
+                <li><a href="/materials/fe/boundary-value-testing/" data-analytics-event="material_click" data-material-id="fe-boundary-value-testing" data-click-location="category_list">境界値分析と同値分割</a></li>
+              </ul>
+            </details>
+          </div>
+        </section>
       </div>
     </section>
     <section id="fe-b" class="panel" aria-labelledby="fe-b-title">
       <h2 id="fe-b-title">⌨️ 基本情報技術者試験 科目B・擬似言語</h2>
       <p><a class="practice-link" href="/materials/fe-b/practice/">擬似言語の問題を解く →</a></p>
-      <details class="subject exam-disclosure exam-wide">
-        <summary>擬似言語の教材一覧</summary>
-        <ul>
-          <li><a href="/materials/fe-b/loop-sum/" data-analytics-event="material_click" data-material-id="fe-b-loop-sum" data-click-location="category_list">ループと条件分岐で合計する</a></li>
-          <li><a href="/materials/fe-b/array-swap/" data-analytics-event="material_click" data-material-id="fe-b-array-swap" data-click-location="category_list">配列の値を一時変数で入れ替える</a></li>
-          <li><a href="/materials/fe-b/function-return/" data-analytics-event="material_click" data-material-id="fe-b-function-return" data-click-location="category_list">関数の引数と戻り値を追う</a></li>
-          <li><a href="/materials/fe-b/count-matches/" data-analytics-event="material_click" data-material-id="fe-b-count-matches" data-click-location="category_list">条件に合う要素を数える</a></li>
-          <li><a href="/materials/fe-b/scan-max/" data-analytics-event="material_click" data-material-id="fe-b-scan-max" data-click-location="category_list">配列を1周して最大値を求める</a></li>
-          <li><a href="/materials/fe-b/first-match/" data-analytics-event="material_click" data-material-id="fe-b-first-match" data-click-location="category_list">最初に一致する位置を記録する</a></li>
-          <li><a href="/materials/fe-b/shift-right/" data-analytics-event="material_click" data-material-id="fe-b-shift-right" data-click-location="category_list">配列の値を後ろからずらす</a></li>
-          <li><a href="/materials/fe-b/adjacent-rise/" data-analytics-event="material_click" data-material-id="fe-b-adjacent-rise" data-click-location="category_list">隣り合う値の増加を数える</a></li>
-          <li><a href="/materials/fe-b/prefix-total/" data-analytics-event="material_click" data-material-id="fe-b-prefix-total" data-click-location="category_list">配列を先頭からの累計に変える</a></li>
-          <li><a href="/materials/fe-b/nested-pairs/" data-analytics-event="material_click" data-material-id="fe-b-nested-pairs" data-click-location="category_list">二重ループで条件に合う組を数える</a></li>
-          <li><a href="/materials/fe-b/while-halving/" data-analytics-event="material_click" data-material-id="fe-b-while-halving" data-click-location="category_list">値を半分にしながら終了条件を追う</a></li>
-          <li><a href="/materials/fe-b/sentinel-sum/" data-analytics-event="material_click" data-material-id="fe-b-sentinel-sum" data-click-location="category_list">目印の値まで配列を読み取る</a></li>
-          <li><a href="/materials/fe-b/longest-streak/" data-analytics-event="material_click" data-material-id="fe-b-longest-streak" data-click-location="category_list">連続した1の最長記録を求める</a></li>
-          <li><a href="/materials/fe-b/filter-copy/" data-analytics-event="material_click" data-material-id="fe-b-filter-copy" data-click-location="category_list">条件に合う要素だけを別の配列へ写す</a></li>
-          <li><a href="/materials/fe-b/reverse-copy/" data-analytics-event="material_click" data-material-id="fe-b-reverse-copy" data-click-location="category_list">配列を逆順にコピーする</a></li>
-          <li><a href="/materials/fe-b/select-first/" data-analytics-event="material_click" data-material-id="fe-b-select-first" data-click-location="category_list">最小の要素を見つけて先頭と交換する</a></li>
-          <li><a href="/materials/fe-b/stack-top/" data-analytics-event="material_click" data-material-id="fe-b-stack-top" data-click-location="category_list">スタックを配列と top で管理する</a></li>
-          <li><a href="/materials/fe-b/gcd-remainder/" data-analytics-event="material_click" data-material-id="fe-b-gcd-remainder" data-click-location="category_list">余りを使って最大公約数を求める</a></li>
-          <li><a href="/materials/fe-b/function-in-loop/" data-analytics-event="material_click" data-material-id="fe-b-function-in-loop" data-click-location="category_list">ループの中で関数の戻り値を足す</a></li>
-          <li><a href="/materials/fe-b/matrix-row-total/" data-analytics-event="material_click" data-material-id="fe-b-matrix-row-total" data-click-location="category_list">二次元配列で行ごとの合計を求める</a></li>
-          <li><a href="/materials/fe-b/binary-boundary/" data-analytics-event="material_click" data-material-id="fe-b-binary-boundary" data-click-location="category_list">二分探索で同じ値の最初の位置を探す</a></li>
-          <li><a href="/materials/fe-b/insertion-position/" data-analytics-event="material_click" data-material-id="fe-b-insertion-position" data-click-location="category_list">整列済みの部分に1つ挿入する</a></li>
-          <li><a href="/materials/fe-b/merge-heads/" data-analytics-event="material_click" data-material-id="fe-b-merge-heads" data-click-location="category_list">整列した2つの配列から小さい値を順に取る</a></li>
-          <li><a href="/materials/fe-b/circular-queue/" data-analytics-event="material_click" data-material-id="fe-b-circular-queue" data-click-location="category_list">循環キューで末尾から先頭へ戻る</a></li>
-          <li><a href="/materials/fe-b/array-frequency/" data-analytics-event="material_click" data-material-id="fe-b-array-frequency" data-click-location="category_list">配列で値ごとの出現回数を数える</a></li>
-          <li><a href="/materials/fe-b/range-sum/" data-analytics-event="material_click" data-material-id="fe-b-range-sum" data-click-location="category_list">累計の差から途中の範囲の合計を求める</a></li>
-          <li><a href="/materials/fe-b/matrix-transpose/" data-analytics-event="material_click" data-material-id="fe-b-matrix-transpose" data-click-location="category_list">二次元配列で行と列を入れ替える</a></li>
-          <li><a href="/materials/fe-b/recursive-product/" data-analytics-event="material_click" data-material-id="fe-b-recursive-product" data-click-location="category_list">再帰の呼び出しと戻り値を追う</a></li>
-          <li><a href="/materials/fe-b/bubble-pass/" data-analytics-event="material_click" data-material-id="fe-b-bubble-pass" data-click-location="category_list">バブルソートの1周で値がどう動くか追う</a></li>
-          <li><a href="/materials/fe-b/last-maximum/" data-analytics-event="material_click" data-material-id="fe-b-last-maximum" data-click-location="category_list">最大値が同じなら最後の位置を残す</a></li>
-        </ul>
-      </details>
+      <div class="subject exam-subtopics">
+        <details class="exam-subtopic" name="fe-b-topics" id="fe-b-loops">
+          <summary>ループ・条件分岐</summary>
+          <ul>
+            <li><a href="/materials/fe-b/loop-sum/" data-analytics-event="material_click" data-material-id="fe-b-loop-sum" data-click-location="category_list">ループと条件分岐で合計する</a></li>
+            <li><a href="/materials/fe-b/count-matches/" data-analytics-event="material_click" data-material-id="fe-b-count-matches" data-click-location="category_list">条件に合う要素を数える</a></li>
+            <li><a href="/materials/fe-b/adjacent-rise/" data-analytics-event="material_click" data-material-id="fe-b-adjacent-rise" data-click-location="category_list">隣り合う値の増加を数える</a></li>
+            <li><a href="/materials/fe-b/nested-pairs/" data-analytics-event="material_click" data-material-id="fe-b-nested-pairs" data-click-location="category_list">二重ループで条件に合う組を数える</a></li>
+            <li><a href="/materials/fe-b/while-halving/" data-analytics-event="material_click" data-material-id="fe-b-while-halving" data-click-location="category_list">値を半分にしながら終了条件を追う</a></li>
+            <li><a href="/materials/fe-b/sentinel-sum/" data-analytics-event="material_click" data-material-id="fe-b-sentinel-sum" data-click-location="category_list">目印の値まで配列を読み取る</a></li>
+            <li><a href="/materials/fe-b/longest-streak/" data-analytics-event="material_click" data-material-id="fe-b-longest-streak" data-click-location="category_list">連続した1の最長記録を求める</a></li>
+          </ul>
+        </details>
+        <details class="exam-subtopic" name="fe-b-topics" id="fe-b-arrays">
+          <summary>配列の操作</summary>
+          <ul>
+            <li><a href="/materials/fe-b/array-swap/" data-analytics-event="material_click" data-material-id="fe-b-array-swap" data-click-location="category_list">配列の値を一時変数で入れ替える</a></li>
+            <li><a href="/materials/fe-b/shift-right/" data-analytics-event="material_click" data-material-id="fe-b-shift-right" data-click-location="category_list">配列の値を後ろからずらす</a></li>
+            <li><a href="/materials/fe-b/filter-copy/" data-analytics-event="material_click" data-material-id="fe-b-filter-copy" data-click-location="category_list">条件に合う要素だけを別の配列へ写す</a></li>
+            <li><a href="/materials/fe-b/reverse-copy/" data-analytics-event="material_click" data-material-id="fe-b-reverse-copy" data-click-location="category_list">配列を逆順にコピーする</a></li>
+            <li><a href="/materials/fe-b/array-frequency/" data-analytics-event="material_click" data-material-id="fe-b-array-frequency" data-click-location="category_list">配列で値ごとの出現回数を数える</a></li>
+          </ul>
+        </details>
+        <details class="exam-subtopic" name="fe-b-topics" id="fe-b-search-sort">
+          <summary>探索・並べ替え</summary>
+          <ul>
+            <li><a href="/materials/fe-b/scan-max/" data-analytics-event="material_click" data-material-id="fe-b-scan-max" data-click-location="category_list">配列を1周して最大値を求める</a></li>
+            <li><a href="/materials/fe-b/first-match/" data-analytics-event="material_click" data-material-id="fe-b-first-match" data-click-location="category_list">最初に一致する位置を記録する</a></li>
+            <li><a href="/materials/fe-b/select-first/" data-analytics-event="material_click" data-material-id="fe-b-select-first" data-click-location="category_list">最小の要素を見つけて先頭と交換する</a></li>
+            <li><a href="/materials/fe-b/binary-boundary/" data-analytics-event="material_click" data-material-id="fe-b-binary-boundary" data-click-location="category_list">二分探索で同じ値の最初の位置を探す</a></li>
+            <li><a href="/materials/fe-b/insertion-position/" data-analytics-event="material_click" data-material-id="fe-b-insertion-position" data-click-location="category_list">整列済みの部分に1つ挿入する</a></li>
+            <li><a href="/materials/fe-b/merge-heads/" data-analytics-event="material_click" data-material-id="fe-b-merge-heads" data-click-location="category_list">整列した2つの配列から小さい値を順に取る</a></li>
+            <li><a href="/materials/fe-b/bubble-pass/" data-analytics-event="material_click" data-material-id="fe-b-bubble-pass" data-click-location="category_list">バブルソートの1周で値がどう動くか追う</a></li>
+            <li><a href="/materials/fe-b/last-maximum/" data-analytics-event="material_click" data-material-id="fe-b-last-maximum" data-click-location="category_list">最大値が同じなら最後の位置を残す</a></li>
+          </ul>
+        </details>
+        <details class="exam-subtopic" name="fe-b-topics" id="fe-b-functions">
+          <summary>関数・再帰</summary>
+          <ul>
+            <li><a href="/materials/fe-b/function-return/" data-analytics-event="material_click" data-material-id="fe-b-function-return" data-click-location="category_list">関数の引数と戻り値を追う</a></li>
+            <li><a href="/materials/fe-b/function-in-loop/" data-analytics-event="material_click" data-material-id="fe-b-function-in-loop" data-click-location="category_list">ループの中で関数の戻り値を足す</a></li>
+            <li><a href="/materials/fe-b/recursive-product/" data-analytics-event="material_click" data-material-id="fe-b-recursive-product" data-click-location="category_list">再帰の呼び出しと戻り値を追う</a></li>
+            <li><a href="/materials/fe-b/gcd-remainder/" data-analytics-event="material_click" data-material-id="fe-b-gcd-remainder" data-click-location="category_list">余りを使って最大公約数を求める</a></li>
+          </ul>
+        </details>
+        <details class="exam-subtopic" name="fe-b-topics" id="fe-b-totals-matrix">
+          <summary>累計・二次元配列</summary>
+          <ul>
+            <li><a href="/materials/fe-b/prefix-total/" data-analytics-event="material_click" data-material-id="fe-b-prefix-total" data-click-location="category_list">配列を先頭からの累計に変える</a></li>
+            <li><a href="/materials/fe-b/range-sum/" data-analytics-event="material_click" data-material-id="fe-b-range-sum" data-click-location="category_list">累計の差から途中の範囲の合計を求める</a></li>
+            <li><a href="/materials/fe-b/matrix-row-total/" data-analytics-event="material_click" data-material-id="fe-b-matrix-row-total" data-click-location="category_list">二次元配列で行ごとの合計を求める</a></li>
+            <li><a href="/materials/fe-b/matrix-transpose/" data-analytics-event="material_click" data-material-id="fe-b-matrix-transpose" data-click-location="category_list">二次元配列で行と列を入れ替える</a></li>
+          </ul>
+        </details>
+        <details class="exam-subtopic" name="fe-b-topics" id="fe-b-stack-queue">
+          <summary>スタック・キュー</summary>
+          <ul>
+            <li><a href="/materials/fe-b/stack-top/" data-analytics-event="material_click" data-material-id="fe-b-stack-top" data-click-location="category_list">スタックを配列と top で管理する</a></li>
+            <li><a href="/materials/fe-b/circular-queue/" data-analytics-event="material_click" data-material-id="fe-b-circular-queue" data-click-location="category_list">循環キューで末尾から先頭へ戻る</a></li>
+          </ul>
+        </details>
+      </div>
     </section>
     <section id="fe-b-security" class="panel" aria-labelledby="fe-b-security-title">
       <h2 id="fe-b-security-title">🔒 基本情報技術者試験 科目B・情報セキュリティ</h2>
       <p><a class="practice-link" href="/materials/fe-b-security/practice/">情報セキュリティの問題を解く →</a></p>
-      <details class="subject exam-disclosure exam-wide">
-        <summary>情報セキュリティの教材一覧</summary>
-        <ul>
-          <li><a href="/materials/fe-b-security/suspicious-sign-in/" data-analytics-event="material_click" data-material-id="fe-b-security-suspicious-sign-in" data-click-location="category_list">不審なログインを見つけたときの初動</a></li>
-          <li><a href="/materials/fe-b-security/share-permissions/" data-analytics-event="material_click" data-material-id="fe-b-security-share-permissions" data-click-location="category_list">社外に資料を共有するときの権限</a></li>
-          <li><a href="/materials/fe-b-security/backup-restore/" data-analytics-event="material_click" data-material-id="fe-b-security-backup-restore" data-click-location="category_list">ランサムウェアから安全にデータを戻す</a></li>
-          <li><a href="/materials/fe-b-security/wrong-recipient/" data-analytics-event="material_click" data-material-id="fe-b-security-wrong-recipient" data-click-location="category_list">顧客資料を誤送信したときの初動</a></li>
-          <li><a href="/materials/fe-b-security/payment-change/" data-analytics-event="material_click" data-material-id="fe-b-security-payment-change" data-click-location="category_list">振込先の変更依頼を確認する</a></li>
-          <li><a href="/materials/fe-b-security/unknown-usb/" data-analytics-event="material_click" data-material-id="fe-b-security-unknown-usb" data-click-location="category_list">拾ったUSBメモリの扱いを判断する</a></li>
-          <li><a href="/materials/fe-b-security/offboarding-access/" data-analytics-event="material_click" data-material-id="fe-b-security-offboarding-access" data-click-location="category_list">契約終了時にアクセス権を見直す</a></li>
-          <li><a href="/materials/fe-b-security/certificate-warning/" data-analytics-event="material_click" data-material-id="fe-b-security-certificate-warning" data-click-location="category_list">証明書の警告が出たときの判断</a></li>
-          <li><a href="/materials/fe-b-security/patch-priority/" data-analytics-event="material_click" data-material-id="fe-b-security-patch-priority" data-click-location="category_list">セキュリティ更新の優先順位を決める</a></li>
-          <li><a href="/materials/fe-b-security/lost-laptop/" data-analytics-event="material_click" data-material-id="fe-b-security-lost-laptop" data-click-location="category_list">業務用ノートPCを紛失したときの初動</a></li>
-          <li><a href="/materials/fe-b-security/unexpected-mfa/" data-analytics-event="material_click" data-material-id="fe-b-security-unexpected-mfa" data-click-location="category_list">心当たりのない認証通知が続いたとき</a></li>
-          <li><a href="/materials/fe-b-security/synthetic-test-data/" data-analytics-event="material_click" data-material-id="fe-b-security-synthetic-test-data" data-click-location="category_list">動作確認に使う顧客データを選ぶ</a></li>
-          <li><a href="/materials/fe-b-security/shared-admin-audit/" data-analytics-event="material_click" data-material-id="fe-b-security-shared-admin-audit" data-click-location="category_list">管理画面の操作履歴から担当者を特定する</a></li>
-          <li><a href="/materials/fe-b-security/exposed-api-key/" data-analytics-event="material_click" data-material-id="fe-b-security-exposed-api-key" data-click-location="category_list">公開されたAPIキーの対応を決める</a></li>
-          <li><a href="/materials/fe-b-security/public-share-incident/" data-analytics-event="material_click" data-material-id="fe-b-security-public-share-incident" data-click-location="category_list">公開になったクラウドフォルダを初動で止める</a></li>
-          <li><a href="/materials/fe-b-security/download-integrity/" data-analytics-event="material_click" data-material-id="fe-b-security-download-integrity" data-click-location="category_list">ダウンロードしたファイルのハッシュを照合する</a></li>
-          <li><a href="/materials/fe-b-security/log-timezones/" data-analytics-event="material_click" data-material-id="fe-b-security-log-timezones" data-click-location="category_list">異なる時刻表記のログを照合する</a></li>
-          <li><a href="/materials/fe-b-security/qr-phishing/" data-analytics-event="material_click" data-material-id="fe-b-security-qr-phishing" data-click-location="category_list">QRコードで届いた本人確認依頼を判断する</a></li>
-          <li><a href="/materials/fe-b-security/approval-separation/" data-analytics-event="material_click" data-material-id="fe-b-security-approval-separation" data-click-location="category_list">申請者と承認者の権限を分ける</a></li>
-          <li><a href="/materials/fe-b-security/temporary-maintenance/" data-analytics-event="material_click" data-material-id="fe-b-security-temporary-maintenance" data-click-location="category_list">外部保守のために一時的な権限を付ける</a></li>
-          <li><a href="/materials/fe-b-security/isolate-device/" data-analytics-event="material_click" data-material-id="fe-b-security-isolate-device" data-click-location="category_list">感染が疑われるPCをネットワークから隔離する</a></li>
-          <li><a href="/materials/fe-b-security/session-revoke/" data-analytics-event="material_click" data-material-id="fe-b-security-session-revoke" data-click-location="category_list">アカウント停止後も残るログインを止める</a></li>
-          <li><a href="/materials/fe-b-security/restore-point/" data-analytics-event="material_click" data-material-id="fe-b-security-restore-point" data-click-location="category_list">障害前のどの時点まで戻せるか判断する</a></li>
-          <li><a href="/materials/fe-b-security/guest-wifi/" data-analytics-event="material_click" data-material-id="fe-b-security-guest-wifi" data-click-location="category_list">来客用Wi-Fiを社内ネットワークから分ける</a></li>
-          <li><a href="/materials/fe-b-security/log-export-hold/" data-analytics-event="material_click" data-material-id="fe-b-security-log-export-hold" data-click-location="category_list">調査に必要なログが消える前に保全する</a></li>
-          <li><a href="/materials/fe-b-security/cloud-app-permission/" data-analytics-event="material_click" data-material-id="fe-b-security-cloud-app-permission" data-click-location="category_list">連携アプリが求めるアクセス権を判断する</a></li>
-          <li><a href="/materials/fe-b-security/redact-document/" data-analytics-event="material_click" data-material-id="fe-b-security-redact-document" data-click-location="category_list">社外に出すPDFから隠した情報を除く</a></li>
-          <li><a href="/materials/fe-b-security/protect-backup-access/" data-analytics-event="material_click" data-material-id="fe-b-security-protect-backup-access" data-click-location="category_list">本番の管理権限からバックアップを守る</a></li>
-          <li><a href="/materials/fe-b-security/disposed-device/" data-analytics-event="material_click" data-material-id="fe-b-security-disposed-device" data-click-location="category_list">返却する端末からデータを消去する</a></li>
-          <li><a href="/materials/fe-b-security/vendor-notice/" data-analytics-event="material_click" data-material-id="fe-b-security-vendor-notice" data-click-location="category_list">委託先の事故通知から自社の影響を調べる</a></li>
-        </ul>
-      </details>
+      <div class="subject exam-subtopics">
+        <details class="exam-subtopic" name="fe-b-security-topics" id="fe-b-security-accounts">
+          <summary>認証・アクセス権</summary>
+          <ul>
+            <li><a href="/materials/fe-b-security/suspicious-sign-in/" data-analytics-event="material_click" data-material-id="fe-b-security-suspicious-sign-in" data-click-location="category_list">不審なログインを見つけたときの初動</a></li>
+            <li><a href="/materials/fe-b-security/offboarding-access/" data-analytics-event="material_click" data-material-id="fe-b-security-offboarding-access" data-click-location="category_list">契約終了時にアクセス権を見直す</a></li>
+            <li><a href="/materials/fe-b-security/unexpected-mfa/" data-analytics-event="material_click" data-material-id="fe-b-security-unexpected-mfa" data-click-location="category_list">心当たりのない認証通知が続いたとき</a></li>
+            <li><a href="/materials/fe-b-security/exposed-api-key/" data-analytics-event="material_click" data-material-id="fe-b-security-exposed-api-key" data-click-location="category_list">公開されたAPIキーの対応を決める</a></li>
+            <li><a href="/materials/fe-b-security/temporary-maintenance/" data-analytics-event="material_click" data-material-id="fe-b-security-temporary-maintenance" data-click-location="category_list">外部保守のために一時的な権限を付ける</a></li>
+            <li><a href="/materials/fe-b-security/session-revoke/" data-analytics-event="material_click" data-material-id="fe-b-security-session-revoke" data-click-location="category_list">アカウント停止後も残るログインを止める</a></li>
+            <li><a href="/materials/fe-b-security/cloud-app-permission/" data-analytics-event="material_click" data-material-id="fe-b-security-cloud-app-permission" data-click-location="category_list">連携アプリが求めるアクセス権を判断する</a></li>
+          </ul>
+        </details>
+        <details class="exam-subtopic" name="fe-b-security-topics" id="fe-b-security-data">
+          <summary>共有・データ保護</summary>
+          <ul>
+            <li><a href="/materials/fe-b-security/share-permissions/" data-analytics-event="material_click" data-material-id="fe-b-security-share-permissions" data-click-location="category_list">社外に資料を共有するときの権限</a></li>
+            <li><a href="/materials/fe-b-security/wrong-recipient/" data-analytics-event="material_click" data-material-id="fe-b-security-wrong-recipient" data-click-location="category_list">顧客資料を誤送信したときの初動</a></li>
+            <li><a href="/materials/fe-b-security/synthetic-test-data/" data-analytics-event="material_click" data-material-id="fe-b-security-synthetic-test-data" data-click-location="category_list">動作確認に使う顧客データを選ぶ</a></li>
+            <li><a href="/materials/fe-b-security/public-share-incident/" data-analytics-event="material_click" data-material-id="fe-b-security-public-share-incident" data-click-location="category_list">公開になったクラウドフォルダを初動で止める</a></li>
+            <li><a href="/materials/fe-b-security/redact-document/" data-analytics-event="material_click" data-material-id="fe-b-security-redact-document" data-click-location="category_list">社外に出すPDFから隠した情報を除く</a></li>
+            <li><a href="/materials/fe-b-security/disposed-device/" data-analytics-event="material_click" data-material-id="fe-b-security-disposed-device" data-click-location="category_list">返却する端末からデータを消去する</a></li>
+          </ul>
+        </details>
+        <details class="exam-subtopic" name="fe-b-security-topics" id="fe-b-security-devices">
+          <summary>端末・ネットワーク</summary>
+          <ul>
+            <li><a href="/materials/fe-b-security/unknown-usb/" data-analytics-event="material_click" data-material-id="fe-b-security-unknown-usb" data-click-location="category_list">拾ったUSBメモリの扱いを判断する</a></li>
+            <li><a href="/materials/fe-b-security/certificate-warning/" data-analytics-event="material_click" data-material-id="fe-b-security-certificate-warning" data-click-location="category_list">証明書の警告が出たときの判断</a></li>
+            <li><a href="/materials/fe-b-security/patch-priority/" data-analytics-event="material_click" data-material-id="fe-b-security-patch-priority" data-click-location="category_list">セキュリティ更新の優先順位を決める</a></li>
+            <li><a href="/materials/fe-b-security/lost-laptop/" data-analytics-event="material_click" data-material-id="fe-b-security-lost-laptop" data-click-location="category_list">業務用ノートPCを紛失したときの初動</a></li>
+            <li><a href="/materials/fe-b-security/download-integrity/" data-analytics-event="material_click" data-material-id="fe-b-security-download-integrity" data-click-location="category_list">ダウンロードしたファイルのハッシュを照合する</a></li>
+            <li><a href="/materials/fe-b-security/isolate-device/" data-analytics-event="material_click" data-material-id="fe-b-security-isolate-device" data-click-location="category_list">感染が疑われるPCをネットワークから隔離する</a></li>
+            <li><a href="/materials/fe-b-security/guest-wifi/" data-analytics-event="material_click" data-material-id="fe-b-security-guest-wifi" data-click-location="category_list">来客用Wi-Fiを社内ネットワークから分ける</a></li>
+          </ul>
+        </details>
+        <details class="exam-subtopic" name="fe-b-security-topics" id="fe-b-security-investigation">
+          <summary>監査ログ・調査</summary>
+          <ul>
+            <li><a href="/materials/fe-b-security/shared-admin-audit/" data-analytics-event="material_click" data-material-id="fe-b-security-shared-admin-audit" data-click-location="category_list">管理画面の操作履歴から担当者を特定する</a></li>
+            <li><a href="/materials/fe-b-security/log-timezones/" data-analytics-event="material_click" data-material-id="fe-b-security-log-timezones" data-click-location="category_list">異なる時刻表記のログを照合する</a></li>
+            <li><a href="/materials/fe-b-security/log-export-hold/" data-analytics-event="material_click" data-material-id="fe-b-security-log-export-hold" data-click-location="category_list">調査に必要なログが消える前に保全する</a></li>
+            <li><a href="/materials/fe-b-security/vendor-notice/" data-analytics-event="material_click" data-material-id="fe-b-security-vendor-notice" data-click-location="category_list">委託先の事故通知から自社の影響を調べる</a></li>
+          </ul>
+        </details>
+        <details class="exam-subtopic" name="fe-b-security-topics" id="fe-b-security-recovery">
+          <summary>バックアップ・復旧</summary>
+          <ul>
+            <li><a href="/materials/fe-b-security/backup-restore/" data-analytics-event="material_click" data-material-id="fe-b-security-backup-restore" data-click-location="category_list">ランサムウェアから安全にデータを戻す</a></li>
+            <li><a href="/materials/fe-b-security/restore-point/" data-analytics-event="material_click" data-material-id="fe-b-security-restore-point" data-click-location="category_list">障害前のどの時点まで戻せるか判断する</a></li>
+            <li><a href="/materials/fe-b-security/protect-backup-access/" data-analytics-event="material_click" data-material-id="fe-b-security-protect-backup-access" data-click-location="category_list">本番の管理権限からバックアップを守る</a></li>
+          </ul>
+        </details>
+        <details class="exam-subtopic" name="fe-b-security-topics" id="fe-b-security-checks">
+          <summary>不審な連絡・承認</summary>
+          <ul>
+            <li><a href="/materials/fe-b-security/payment-change/" data-analytics-event="material_click" data-material-id="fe-b-security-payment-change" data-click-location="category_list">振込先の変更依頼を確認する</a></li>
+            <li><a href="/materials/fe-b-security/qr-phishing/" data-analytics-event="material_click" data-material-id="fe-b-security-qr-phishing" data-click-location="category_list">QRコードで届いた本人確認依頼を判断する</a></li>
+            <li><a href="/materials/fe-b-security/approval-separation/" data-analytics-event="material_click" data-material-id="fe-b-security-approval-separation" data-click-location="category_list">申請者と承認者の権限を分ける</a></li>
+          </ul>
+        </details>
+      </div>
     </section>
     <section id="data" class="panel subject" aria-labelledby="data-title">
       <h2 id="data-title">🗄️ SQL・データベース</h2>
