@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OSのラウンドロビン｜CPUを順番に使う｜IT図鑑</title>
+  <meta name="description" content="1つのCPUを3つの処理が順番に使い、持ち時間を使い切った処理が待ち行列の最後に戻る流れを学びます。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe/cpu-round-robin/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <style>
+    .queue-intro { margin-block: .7rem; }
+    .time-table { width: 100%; border-collapse: collapse; }
+    .time-table caption { text-align: start; color: #b8f6ff; }
+    .time-table th, .time-table td { text-align: start; border-block-end: 1px solid #45627a; padding: .35rem .25rem; }
+    .time-table td:first-child { white-space: nowrap; }
+    .time-table th span { display: inline-block; min-width: 1.35rem; text-align: center; color: #102137; border-radius: .25rem; }
+    .task-a { background: #8beaf6; }
+    .task-b { background: #ffd28e; }
+    .task-c { background: #b7ebad; }
+  </style>
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/categories/#fe">試験の教材一覧</a>
+  </header>
+  <main class="wrap" data-feedback-material="fe-cpu-round-robin">
+    <p class="topic">基本情報 科目A｜テクノロジ系・OS・プロセス管理</p>
+    <h1>OSのラウンドロビン｜CPUを順番に使う</h1>
+    <p class="lead">1つのCPUをA・B・Cの3つの処理で使います。OSが各処理に同じ長さの持ち時間を割り当てる例を見ます。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">持ち時間は最大2。終わらなければ後ろへ</h2>
+      <p class="callout"><strong>💡 OSのラウンドロビンでは、先頭の処理を一定時間まで実行し、終わっていなければ待ち行列の末尾に戻します。</strong></p>
+      <p class="queue-intro">最初の待ち行列 <strong>A（残り5） → B（残り3） → C（残り1）</strong></p>
+      <table class="time-table">
+        <caption>CPUで実行した順と、その直後の待ち行列</caption>
+        <thead><tr><th scope="col">時刻</th><th scope="col">CPU</th><th scope="col">実行直後の待ち行列</th></tr></thead>
+        <tbody>
+          <tr><td>0〜2</td><th scope="row"><span class="task-a">A</span></th><td>B → C → <strong>A</strong></td></tr>
+          <tr><td>2〜4</td><th scope="row"><span class="task-b">B</span></th><td>C → A → <strong>B</strong></td></tr>
+          <tr><td>4〜5</td><th scope="row"><span class="task-c">C</span></th><td>A → B <small>（C完了）</small></td></tr>
+          <tr><td>5〜7</td><th scope="row"><span class="task-a">A</span></th><td>B → <strong>A</strong></td></tr>
+          <tr><td>7〜8</td><th scope="row"><span class="task-b">B</span></th><td>A <small>（B完了）</small></td></tr>
+          <tr><td>8〜9</td><th scope="row"><span class="task-a">A</span></th><td>なし <small>（A完了）</small></td></tr>
+        </tbody>
+      </table>
+      <p><strong>Cは1だけ使って完了</strong>するので、持ち時間が残っていても次のAを実行できます。</p>
+      <p class="diagram-note">1つのCPUにA・B・Cが最初から待っている例です。途中で新しい処理は入らず、切り替え時間や入出力待ちは省きます。持ち時間はタイムクウォンタム（タイムスライス）とも呼びます。</p>
+      <p>ネットワークのラウンドロビンは、アクセスを複数のサーバーに順番に振り分けます。<a href="/materials/network/round-robin/">ロードバランサーの図解を見る</a></p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="2" data-correct="正解。持ち時間を使い切ったAは末尾へ戻るため、B → C → Aになります。" data-retry="図を見返して、もう一度考えてみましょう。">
+        <fieldset>
+          <legend>処理A・B・Cがこの順にCPUを待っています。OSのラウンドロビンでAが最大2の持ち時間を使っても終わりません。直後の待ち行列はどの順ですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>A → B → C</label>
+          <label><input type="radio" name="answer" value="2" required>B → C → A</label>
+          <label><input type="radio" name="answer" value="3" required>C → A → B</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。Aは完了して戻る必要がありません。待ち行列にBがいるため次の実行に進めます。" data-retry="図を見返して、もう一度考えてみましょう。">
+        <fieldset>
+          <legend>CPUの持ち時間は最大2です。最初にA・Bがこの順で待ち、Aは1だけ実行すると完了します。Aが完了した直後、CPUはどうなりますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>Aが使わなかった1が過ぎるまで必ず待つ</label>
+          <label><input type="radio" name="answer" value="2" required>Aを待ち行列に戻す</label>
+          <label><input type="radio" name="answer" value="3" required>次のBを実行できる</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。A2、B2のあと、残っているA1、B2の順に実行します。" data-retry="図を見返して、もう一度考えてみましょう。">
+        <fieldset>
+          <legend>Aは合計3、Bは合計4の実行時間が必要です。A・Bの順で待ち、持ち時間は最大2、途中の到着や切り替え時間はありません。CPUで実行する順番はどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>A(2) → B(2) → A(1) → B(2)</label>
+          <label><input type="radio" name="answer" value="2" required>A(3) → B(4)</label>
+          <label><input type="radio" name="answer" value="3" required>A(2) → B(4) → A(1)</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="next-lesson"><a href="/materials/fe/practice/" data-analytics-event="material_click" data-material-id="fe-dojo" data-click-location="lesson_end">基本情報道場 科目A</a></p>
+    <p class="note"><a href="https://www.ipa.go.jp/shiken/syllabus/gaiyou.html">基本情報技術者試験の公式出題範囲（IPA）</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/fe/cpu-interrupt/" data-analytics-event="material_click" data-material-id="fe-cpu-interrupt" data-click-location="related_lessons">
+            <strong>割込み（割り込み）とは？ CPUが通知を受ける流れ</strong>
+            <span>キーボード入力を例に、CPUが外部割込みで作業を一時中断し、処理して再開する流れを図解します。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/stack-queue/" data-analytics-event="material_click" data-material-id="fe-stack-queue" data-click-location="related_lessons">
+            <strong>スタックとキューの違い</strong>
+            <span>同じ順番でA、B、Cを入れたとき、最初に取り出せるものは入れ物によって変わります。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/network/round-robin/" data-analytics-event="material_click" data-material-id="network-round-robin" data-click-location="related_lessons">
+            <strong>ラウンドロビンとは？順番に振り分ける仕組み</strong>
+            <span>Webへのアクセスを3台のサーバーへ順番に配る方法を、ラウンドロビンと呼びます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/">分野別の教材一覧</a></footer>
+</body>
+</html>

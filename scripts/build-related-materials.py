@@ -192,6 +192,10 @@ GROUPS = {
     'image-pixels-size': 'it-passport/image-pixels-size topics/mb-and-mib topics/compression-formats it-passport/base-conversion',
     'ssd-hdd': 'it-passport/ssd-hdd it-passport/cpu-memory-storage it-passport/raid-0-1 fe-b-security/backup-restore',
     'cpu-interrupt': 'fe/cpu-interrupt it-passport/cpu-memory-storage topics/cpu-and-gpu fe/time-complexity',
+    'switch-router': 'it-passport/switch-router fe/subnet-mask it-passport/dhcp-dns it-passport/tcp-udp',
+    'absolute-relative-path': 'it-passport/absolute-relative-path it-passport/cpu-memory-storage it-passport/ssd-hdd fe-b-security/share-permissions',
+    'virtual-memory-paging': 'it-passport/virtual-memory-paging it-passport/cpu-memory-storage it-passport/ssd-hdd fe/cpu-interrupt',
+    'cpu-round-robin': 'fe/cpu-round-robin fe/cpu-interrupt fe/stack-queue network/round-robin',
     'テストの観点と設計': 'fe/boundary-value-testing topics/ut-it-st-uat topics/acceptance-criteria it-passport/waterfall-agile',
 }
 

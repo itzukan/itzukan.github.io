@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>仮想記憶とページング｜RAMにないページを読む｜IT図鑑</title>
+  <meta name="description" content="2枠のRAMとSSDを図にして、必要なページがRAMにないときOSがどう読み込むかを学びます。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/it-passport/virtual-memory-paging/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <style>
+    .page-flow p { margin-block: .35rem; }
+    .pages-in-ram { display: inline-flex; gap: .25rem; vertical-align: middle; }
+    .pages-in-ram b { min-width: 1.6rem; text-align: center; border: 1px solid #7b9ab6; border-radius: .25rem; background: #101b2c; }
+    .pages-in-ram .page-loaded { color: #18271e; background: #9aebbe; }
+  </style>
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/categories/#it-passport">試験の教材一覧</a>
+  </header>
+  <main class="wrap" data-feedback-material="it-passport-virtual-memory-paging">
+    <p class="topic">ITパスポート・基本情報 科目A｜テクノロジ系・OS・メモリ管理</p>
+    <h1>仮想記憶とページング｜RAMにないページを読む</h1>
+    <p class="lead">アプリが必要とするデータが、今のRAMに載っていない場合があります。必要な部分を「ページ」というまとまりで読み込む例を見ます。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">RAMにないページBを使うとき</h2>
+      <p class="callout"><strong>💡 仮想記憶では、アプリが使う番地と実際のRAMの位置を対応付けます。必要なページがRAMにない場合、OSが使えるようにします。</strong></p>
+      <ol class="visual-steps lesson-flow page-flow">
+        <li><span class="visual-icon" aria-hidden="true">🔍</span><div>
+          <strong>① アプリがBを使おうとする</strong>
+          <p>RAM <span class="pages-in-ram"><b>A</b><b>C</b></span></p>
+          <small>BがRAMにないため、ページフォールトが発生。</small>
+        </div></li>
+        <li><span class="visual-icon" aria-hidden="true">↪️</span><div>
+          <strong>② OSがRAMにBを読み込む</strong>
+          <p><span>SSDの <b>B</b> → RAMの空きへ</span></p>
+          <small>この例ではCをRAMから外して空きを作る。</small>
+        </div></li>
+        <li><span class="visual-icon" aria-hidden="true">▶️</span><div>
+          <strong>③ アプリがBを読み、処理を続ける</strong>
+          <p>RAM <span class="pages-in-ram"><b>A</b><b class="page-loaded">B</b></span></p>
+          <small>OSがBの位置を対応付けたあとで再開。</small>
+        </div></li>
+      </ol>
+      <p class="diagram-note">ここでは、SSDに保存済みのページBを使う例です。ページフォールトのたびに必ずSSDを読むわけではありません。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="3" data-correct="正解。必要なページがRAMに載っていないときにページフォールトが起き、OSが処理します。" data-retry="図を見返して、もう一度考えてみましょう。">
+        <fieldset>
+          <legend>アプリがページBを参照しました。Bはアクセス可能ですが、現在はRAMに載っていません。OSへ処理を引き継ぐきっかけになるのはどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>画面の解像度変更</label>
+          <label><input type="radio" name="answer" value="2" required>DNSの名前解決</label>
+          <label><input type="radio" name="answer" value="3" required>ページフォールト</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。OSは不要になったページをRAMから外すなどして空きを作り、必要なBを読み込みます。" data-retry="図を見返して、もう一度考えてみましょう。">
+        <fieldset>
+          <legend>RAMが満杯ですが、アプリがSSDに保存されているページBを必要としています。OSはこの例で何をしますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>空きを作り、BをRAMに読み込む</label>
+          <label><input type="radio" name="answer" value="2" required>SSDをRAMに切り替えるまでアプリを削除する</label>
+          <label><input type="radio" name="answer" value="3" required>Bの内容を読まずBが存在しないと決める</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="2" data-correct="正解。ページの入れ替えが頻発すると、保存装置への読み込みなどの待ち時間が増え、実際の処理が進みにくくなります。" data-retry="図を見返して、もう一度考えてみましょう。">
+        <fieldset>
+          <legend>RAMの空きが少なく、必要なページをSSDなどから読み込んだ直後に別の必要なページを追い出す動作が頻発します。何が起こりやすいですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>CPUの演算回数が増えて必ず速くなる</label>
+          <label><input type="radio" name="answer" value="2" required>ページの読み込み待ちが増えて動作が遅くなる</label>
+          <label><input type="radio" name="answer" value="3" required>ファイル名がすべて変わる</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="next-lesson"><a href="/materials/it-passport/practice/" data-analytics-event="material_click" data-material-id="it-passport-dojo" data-click-location="lesson_end" data-learning-route="it-passport">ITパスポート道場</a> ・ <a href="/materials/fe/practice/" data-analytics-event="material_click" data-material-id="fe-dojo" data-click-location="lesson_end">基本情報道場 科目A</a></p>
+    <p class="note"><a href="https://www.ipa.go.jp/shiken/syllabus/gaiyou.html">ITパスポート・基本情報技術者試験の公式出題範囲（IPA）</a> ・ <a href="https://docs.kernel.org/mm/page_tables.html">ページテーブルとページフォールト（Linux公式ドキュメント）</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/it-passport/cpu-memory-storage/" data-analytics-event="material_click" data-material-id="it-passport-cpu-memory-storage" data-click-location="related_lessons">
+            <strong>CPU・メモリ・ストレージの違い</strong>
+            <span>写真を開く・編集する・保存する流れで、CPU、メモリ（RAM）、ストレージ（SSDなど）の役割を見分けます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/ssd-hdd/" data-analytics-event="material_click" data-material-id="it-passport-ssd-hdd" data-click-location="related_lessons">
+            <strong>SSDとHDDの違い｜同じ保存先でも仕組みが違う</strong>
+            <span>SSDのフラッシュメモリとHDDの回転する磁気ディスクを図で比べ、ストレージの違いを学びます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/cpu-interrupt/" data-analytics-event="material_click" data-material-id="fe-cpu-interrupt" data-click-location="related_lessons">
+            <strong>割込み（割り込み）とは？ CPUが通知を受ける流れ</strong>
+            <span>キーボード入力を例に、CPUが外部割込みで作業を一時中断し、処理して再開する流れを図解します。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/">分野別の教材一覧</a></footer>
+</body>
+</html>

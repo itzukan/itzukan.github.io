@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>絶対パスと相対パスの違い｜フォルダーの地図で読む｜IT図鑑</title>
+  <meta name="description" content="同じファイルをルートから指定する方法と、今いるフォルダーから指定する方法を、フォルダーツリーで比べます。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/it-passport/absolute-relative-path/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <style>
+    .path-example { display: grid; align-items: start; gap: 12px; margin-block-start: 12px; }
+    .directory-tree, .path-examples { margin: 0; padding: .65rem; border: 1px solid #4b6382; border-radius: .6rem; background: #17263c; }
+    .directory-tree figcaption, .path-examples dt { color: #b8f6ff; font-weight: 700; }
+    .directory-tree ul { list-style: none; padding-inline-start: .85rem; margin-block: .25rem 0; }
+    .directory-tree li ul { border-inline-start: 1px solid #7292ad; }
+    .path-examples dd { margin: 0 0 .65rem; overflow-wrap: anywhere; }
+    .path-examples dd:last-child { margin: 0; }
+    @media (min-width: 690px) { .path-example { grid-template-columns: 1fr 1fr; } }
+  </style>
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/categories/#it-passport">試験の教材一覧</a>
+  </header>
+  <main class="wrap" data-feedback-material="it-passport-absolute-relative-path">
+    <p class="topic">ITパスポート・基本情報 科目A｜テクノロジ系・OS・ファイル管理</p>
+    <h1>絶対パスと相対パスの違い｜フォルダーの地図で読む</h1>
+    <p class="lead">資料の場所を伝えるとき、パスには「一番上から書く」と「今いる場所から書く」の2通りがあります。同じファイルを指定して比べます。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">見積書への道順は2通り</h2>
+      <p class="callout"><strong>💡 絶対パスはルート（一番上）から、相対パスは現在の作業フォルダーからたどります。<code>..</code> は1つ上のフォルダーです。</strong></p>
+      <div class="path-example">
+        <figure class="directory-tree">
+          <figcaption>📁 同じフォルダーの地図</figcaption>
+          <ul><li><code>/</code> ルート
+            <ul><li><code>work</code> <strong>← 今ここ</strong>
+              <ul><li><code>sales</code>
+                <ul><li><code>estimate.pdf</code> 見積書</li></ul>
+              </li></ul>
+            </li></ul>
+          </li></ul>
+        </figure>
+        <dl class="path-examples">
+          <dt>🌳 ルートからたどる｜絶対パス</dt>
+          <dd><code>/work/sales/estimate.pdf</code></dd>
+          <dt>📍 今いる <code>work</code> からたどる｜相対パス</dt>
+          <dd><code>sales/estimate.pdf</code></dd>
+        </dl>
+      </div>
+      <p class="diagram-note">図はスラッシュを使う形式の例です。Windowsでは、絶対パスが C:\ から始まる形式などもあります。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="2" data-correct="正解。今いる /work の中の sales に入るので、sales/estimate.pdf で指定できます。" data-retry="図を見返して、もう一度考えてみましょう。">
+        <fieldset>
+          <legend>現在の作業フォルダーが /work です。/work/sales/estimate.pdf を相対パスで指定するにはどれを使いますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>/sales/estimate.pdf</label>
+          <label><input type="radio" name="answer" value="2" required>sales/estimate.pdf</label>
+          <label><input type="radio" name="answer" value="3" required>../sales/estimate.pdf</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。.. で1つ上の /work に戻り、そこから schedule.txt を指定します。" data-retry="図を見返して、もう一度考えてみましょう。">
+        <fieldset>
+          <legend>作業フォルダーが /work/sales のとき、ひとつ上の /work にある schedule.txt を相対パスで指定するにはどれを使いますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>schedule.txt</label>
+          <label><input type="radio" name="answer" value="2" required>/schedule.txt</label>
+          <label><input type="radio" name="answer" value="3" required>../schedule.txt</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。先頭が / の絶対パスはルートからたどるため、現在の作業フォルダーに依存しません。" data-retry="図を見返して、もう一度考えてみましょう。">
+        <fieldset>
+          <legend>/work/sales/estimate.pdf と sales/estimate.pdf を使い分けます。作業フォルダーを移動しても同じ場所を指すのはどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>/work/sales/estimate.pdf</label>
+          <label><input type="radio" name="answer" value="2" required>sales/estimate.pdf</label>
+          <label><input type="radio" name="answer" value="3" required>どちらも移動先のフォルダーを指す</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="next-lesson"><a href="/materials/it-passport/practice/" data-analytics-event="material_click" data-material-id="it-passport-dojo" data-click-location="lesson_end" data-learning-route="it-passport">ITパスポート道場</a> ・ <a href="/materials/fe/practice/" data-analytics-event="material_click" data-material-id="fe-dojo" data-click-location="lesson_end">基本情報道場 科目A</a></p>
+    <p class="note"><a href="https://www.ipa.go.jp/shiken/syllabus/gaiyou.html">ITパスポート・基本情報技術者試験の公式出題範囲（IPA）</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/it-passport/cpu-memory-storage/" data-analytics-event="material_click" data-material-id="it-passport-cpu-memory-storage" data-click-location="related_lessons">
+            <strong>CPU・メモリ・ストレージの違い</strong>
+            <span>写真を開く・編集する・保存する流れで、CPU、メモリ（RAM）、ストレージ（SSDなど）の役割を見分けます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/ssd-hdd/" data-analytics-event="material_click" data-material-id="it-passport-ssd-hdd" data-click-location="related_lessons">
+            <strong>SSDとHDDの違い｜同じ保存先でも仕組みが違う</strong>
+            <span>SSDのフラッシュメモリとHDDの回転する磁気ディスクを図で比べ、ストレージの違いを学びます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe-b-security/share-permissions/" data-analytics-event="material_click" data-material-id="fe-b-security-share-permissions" data-click-location="related_lessons">
+            <strong>社外に資料を共有するときの権限</strong>
+            <span>必要な相手と操作を整理して、クラウド上の資料を共有する範囲を決めます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/">分野別の教材一覧</a></footer>
+</body>
+</html>
