@@ -172,7 +172,8 @@
       if (!session) return null;
       return (method, body) => {
         if (session !== sessionKey) return Promise.reject(new Error('Account changed'));
-        return request('progress/it-passport-exam', method, body, session);
+        const exam = series === 'fe' ? 'fe-exam' : 'it-passport-exam';
+        return request('progress/' + exam, method, body, session);
       };
     },
     async reviewStorageKey() {

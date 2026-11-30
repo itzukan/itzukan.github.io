@@ -31,7 +31,10 @@
   const syncPanel = get('dojo-sync');
   const syncImport = document.querySelector('[data-sync-import]');
   const sync = window.dojoSync;
-  const exam = window.createItPassportExam?.({ sync, shuffled, showSetup, startTenFromQuick, trackDojo, trackLaterReview });
+  const exam = window.createItPassportExam?.({
+    count: Number(document.body.dataset.examCount) || 100,
+    series, sync, shuffled, showSetup, startTenFromQuick, trackDojo, trackLaterReview,
+  });
   let laterDojoVisit = false;
   if (series === 'it-passport') window.addEventListener('pageshow', recordDojoVisit);
   const transferPrefix = '#resume=v1.';
@@ -111,7 +114,7 @@
       });
       const paths = [...new Set(sources.map(link => link.getAttribute('href')))];
       const subjects = exam && new Map(sources.map(link => [
-        link.getAttribute('href'), link.closest('.subject').querySelector('.subject-title')?.textContent.trim(),
+        link.getAttribute('href'), link.closest('.subject').querySelector('.subject-title, summary')?.textContent.trim(),
       ]));
       const loaded = await Promise.allSettled(paths.map(async path => readQuestions(await readPage(path), path)));
       const unique = new Map();
@@ -522,7 +525,7 @@
     answers.push(selected);
     draft = null;
     const question = questions[index];
-    void exam?.recordPractice(question.id, selected === question.answer);
+    if (series === 'it-passport') void exam?.recordPractice(question.id, selected === question.answer);
     saveProgress();
     showAnswer(selected);
     if (answers.length === questions.length) {
@@ -545,7 +548,7 @@
       if (!key || revision !== accountRevision) return;
       const ids = JSON.parse(localStorage.getItem(key));
       if (!Array.isArray(ids)) return;
-      const pendingIds = exam ? await exam.pendingPracticeIds(ids) : ids;
+      const pendingIds = exam && series === 'it-passport' ? await exam.pendingPracticeIds(ids) : ids;
       if (revision !== accountRevision) return;
       const saved = bank.filter(question => pendingIds.includes(question.id));
       if (!saved.length) return;

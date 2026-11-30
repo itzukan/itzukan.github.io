@@ -1,8 +1,7 @@
 'use strict';
 
-window.createItPassportExam = ({ sync, shuffled, showSetup, startTenFromQuick, trackDojo, trackLaterReview }) => {
+window.createItPassportExam = ({ count = 100, series = 'it-passport', sync, shuffled, showSetup, startTenFromQuick, trackDojo, trackLaterReview }) => {
   const get = id => document.getElementById(id);
-  const count = 100;
   const subjects = ['ストラテジ系', 'マネジメント系', 'テクノロジ系'];
   const open = get('exam-open');
   const restart = get('exam-restart');
@@ -146,7 +145,8 @@ window.createItPassportExam = ({ sync, shuffled, showSetup, startTenFromQuick, t
     get('exam-storage').textContent = message;
     get('exam-result-storage').textContent = message;
     get('exam-review-storage').textContent = message;
-    get('quick-result-storage').textContent = cloud && !cloud.loading && !cloud.saving && !cloud.error && !cloud.conflict && !pending
+    const quickStorage = get('quick-result-storage');
+    if (quickStorage) quickStorage.textContent = cloud && !cloud.loading && !cloud.saving && !cloud.error && !cloud.conflict && !pending
       ? '復習リストを同期しました。' : message;
     const setupStatus = get('exam-sync-status');
     setupStatus.textContent = state || practice || cloud?.loading || cloud?.error || cloud?.conflict ? message : '';
@@ -221,26 +221,28 @@ window.createItPassportExam = ({ sync, shuffled, showSetup, startTenFromQuick, t
   }
 
   function renderSetup() {
-    open.textContent = state?.finished ? '前回の結果を見る' : state ? '100問の続きから' : '100問通しを始める';
+    open.textContent = state?.finished ? '前回の結果を見る' : state ? count + '問の続きから' : count + '問通しを始める';
     restart.hidden = !state;
     restart.disabled = loadingAccount || Boolean(cloud?.loading);
     open.disabled = loadingAccount || bank.size < count || Boolean(cloud?.loading);
     reviewResume.hidden = state?.review?.current == null;
     reviewResume.disabled = open.disabled;
-    const remaining = dueIds().length;
-    const quick = practice?.quick;
-    const daily = practice?.daily;
-    const mode = quick || !remaining ? 'quick' : 'daily';
-    const active = practice?.[mode];
-    dailyCard.hidden = loadingAccount || bank.size < count;
-    dailyOpen.disabled = open.disabled;
-    get('exam-daily-label').textContent = mode === 'quick' ? '3問で練習' : '今日の復習3問';
-    dailyOpen.textContent = mode === 'quick'
-      ? (quick ? '3問の練習の続きから' : 'まず3問解く')
-      : (daily ? '今日の復習の続きから' : '復習を' + Math.min(3, remaining) + '問解く');
-    get('exam-daily-count').textContent = active
-      ? '今回の' + (mode === 'quick' ? '練習' : '復習') + 'はあと' + active.queue.length + '問。'
-      : mode === 'quick' ? 'ランダムに出題し、1問ずつ答え合わせできます。' : '復習が' + remaining + '問残っています。';
+    if (dailyCard) {
+      const remaining = dueIds().length;
+      const quick = practice?.quick;
+      const daily = practice?.daily;
+      const mode = quick || !remaining ? 'quick' : 'daily';
+      const active = practice?.[mode];
+      dailyCard.hidden = loadingAccount || bank.size < count;
+      dailyOpen.disabled = open.disabled;
+      get('exam-daily-label').textContent = mode === 'quick' ? '3問で練習' : '今日の復習3問';
+      dailyOpen.textContent = mode === 'quick'
+        ? (quick ? '3問の練習の続きから' : 'まず3問解く')
+        : (daily ? '今日の復習の続きから' : '復習を' + Math.min(3, remaining) + '問解く');
+      get('exam-daily-count').textContent = active
+        ? '今回の' + (mode === 'quick' ? '練習' : '復習') + 'はあと' + active.queue.length + '問。'
+        : mode === 'quick' ? 'ランダムに出題し、1問ずつ答え合わせできます。' : '復習が' + remaining + '問残っています。';
+    }
     get('exam-saved').textContent = state && !state.finished
       ? state.answers.filter(answer => answer !== null).length + ' / ' + count + '問 回答済み'
       : '';
@@ -253,14 +255,14 @@ window.createItPassportExam = ({ sync, shuffled, showSetup, startTenFromQuick, t
     open.disabled = true;
     restart.hidden = true;
     reviewResume.hidden = true;
-    dailyCard.hidden = true;
+    if (dailyCard) dailyCard.hidden = true;
     if (bank.size < count) return;
     const [accountKey, request] = await Promise.all([
       sync?.reviewStorageKey().catch(() => null),
       sync?.examClient?.().catch(() => null),
     ]);
     if (revision !== current) return;
-    key = accountKey ? accountKey + '.exam' : null;
+    key = accountKey ? accountKey + (series === 'it-passport' ? '.exam' : '.' + series + '-exam') : null;
     let saved;
     try {
       saved = key ? JSON.parse(localStorage.getItem(key)) : null;
@@ -271,7 +273,7 @@ window.createItPassportExam = ({ sync, shuffled, showSetup, startTenFromQuick, t
     cloud = request ? { request, version: saved?.version } : null;
     if (cloud) await refresh();
     if (revision !== current) return;
-    importPreviousPractice(accountKey);
+    if (dailyCard) importPreviousPractice(accountKey);
     loadingAccount = false;
     renderSetup();
   }
@@ -492,14 +494,15 @@ window.createItPassportExam = ({ sync, shuffled, showSetup, startTenFromQuick, t
     get('exam-review-remaining').textContent = batch
       ? '第' + (batch.total - batch.queue.length + 1) + '問 / ' + batch.total + '問'
       : '残り' + remainingQuestions().filter(item => item.question.subject === question.subject).length + '問';
-    get('exam-review-back').textContent = batch ? '道場トップへ戻る' : '100問通しの結果に戻る';
+    get('exam-review-back').textContent = batch ? '道場トップへ戻る' : count + '問通しの結果に戻る';
     renderQuestion('exam-review', question, order, draft);
     get('exam-review-fields').disabled = false;
     reviewForm.querySelector('button').hidden = false;
     get('exam-review-feedback').hidden = true;
     get('exam-review-next').hidden = true;
-    quickResultOpen.hidden = true;
-    get('exam-review-prev').hidden = mode !== 'quick' || quickPosition === 0;
+    if (quickResultOpen) quickResultOpen.hidden = true;
+    const quickPrevious = get('exam-review-prev');
+    if (quickPrevious) quickPrevious.hidden = mode !== 'quick' || quickPosition === 0;
     get('exam-review-title').focus();
   }
 
@@ -551,7 +554,7 @@ window.createItPassportExam = ({ sync, shuffled, showSetup, startTenFromQuick, t
       : '残り' + remainingQuestions().filter(item => item.question.subject === question.subject).length + '問';
     const nextButton = get('exam-review-next');
     nextButton.hidden = batchMode ? !practice[batchMode] : state.review.current === null;
-    quickResultOpen.hidden = batchMode !== 'quick' || !nextButton.hidden;
+    if (quickResultOpen) quickResultOpen.hidden = batchMode !== 'quick' || !nextButton.hidden;
     nextButton.textContent = batchMode === 'quick' ? '次の問題'
       : !batchMode && state.review.current === current ? 'もう一度解く' : '次の復習問題';
     showReviewFeedback(question, correct, removed);
@@ -620,7 +623,7 @@ window.createItPassportExam = ({ sync, shuffled, showSetup, startTenFromQuick, t
     exercise.hidden = true;
     results.hidden = true;
     reviewExercise.hidden = true;
-    quickResult.hidden = true;
+    if (quickResult) quickResult.hidden = true;
     renderSetup();
     showSetup();
     if (cloud && !pending && !cloud.conflict && !cloud.error) void refresh();
@@ -631,7 +634,7 @@ window.createItPassportExam = ({ sync, shuffled, showSetup, startTenFromQuick, t
     else if (state) showQuestion();
     else start();
   });
-  dailyOpen.addEventListener('click', () => {
+  dailyOpen?.addEventListener('click', () => {
     practice ??= { missed: [] };
     const due = dueIds();
     const mode = practice.quick || !due.length ? 'quick' : 'daily';
@@ -653,8 +656,8 @@ window.createItPassportExam = ({ sync, shuffled, showSetup, startTenFromQuick, t
     save();
   });
   reviewForm.addEventListener('submit', gradeReview);
-  quickResultOpen.addEventListener('click', showQuickResult);
-  quickRetry.addEventListener('click', () => {
+  quickResultOpen?.addEventListener('click', showQuickResult);
+  quickRetry?.addEventListener('click', () => {
     const queue = quickRetryQueue();
     if (!queue.length) {
       showQuickResult();
@@ -666,26 +669,26 @@ window.createItPassportExam = ({ sync, shuffled, showSetup, startTenFromQuick, t
     quickResult.hidden = true;
     showReviewQuestion('daily');
   });
-  get('quick-result-ten').addEventListener('click', () => {
+  get('quick-result-ten')?.addEventListener('click', () => {
     if (startTenFromQuick()) {
       quickResult.hidden = true;
       trackDojo('it_passport_quick_ten_start', { question_count: 10 });
     }
   });
-  get('quick-result-last').addEventListener('click', () => {
+  get('quick-result-last')?.addEventListener('click', () => {
     quickResult.hidden = true;
     reviewExercise.hidden = false;
     showQuickHistory(quickView.history.length - 1);
   });
-  get('quick-result-exit').addEventListener('click', exit);
+  get('quick-result-exit')?.addEventListener('click', exit);
   get('exam-review-next').addEventListener('click', () => {
     if (batchMode === 'quick') showQuickHistory(quickPosition + 1);
     else showReviewQuestion(batchMode);
   });
-  get('exam-review-prev').addEventListener('click', () => showQuickHistory(quickPosition - 1));
+  get('exam-review-prev')?.addEventListener('click', () => showQuickHistory(quickPosition - 1));
   get('exam-review-back').addEventListener('click', () => batchMode ? exit() : showResults());
   restart.addEventListener('click', () => {
-    if (window.confirm('前回の100問通しの記録を消して、最初から解きますか？')) start();
+    if (window.confirm('前回の' + count + '問通しの記録を消して、最初から解きますか？')) start();
   });
   get('exam-question').addEventListener('change', event => {
     state.answers[state.index] = event.target.value;
@@ -700,7 +703,7 @@ window.createItPassportExam = ({ sync, shuffled, showSetup, startTenFromQuick, t
     move(next === -1 ? state.answers.indexOf(null) : next);
   });
   submit.addEventListener('click', () => {
-    if (state.answers.includes(null) || !window.confirm('ここで回答を確定し、100問を採点しますか？')) return;
+    if (state.answers.includes(null) || !window.confirm('ここで回答を確定し、' + count + '問を採点しますか？')) return;
     state.finished = true;
     save();
     showResults();
@@ -713,7 +716,7 @@ window.createItPassportExam = ({ sync, shuffled, showSetup, startTenFromQuick, t
     }
   });
   clear.addEventListener('click', async () => {
-    const message = state ? '100問通しと同期した練習・復習の記録を削除しますか？' : '同期した練習・復習の記録を削除しますか？';
+    const message = state ? count + '問通しと同期した練習・復習の記録を削除しますか？' : '同期した練習・復習の記録を削除しますか？';
     if (!window.confirm(message)) return;
     const connection = cloud;
     connection.loading = true;
@@ -744,7 +747,7 @@ window.createItPassportExam = ({ sync, shuffled, showSetup, startTenFromQuick, t
     exercise.hidden = true;
     results.hidden = true;
     reviewExercise.hidden = true;
-    quickResult.hidden = true;
+    if (quickResult) quickResult.hidden = true;
     quickView = null;
     get('exam-choices').replaceChildren();
     get('exam-answered').textContent = '';
