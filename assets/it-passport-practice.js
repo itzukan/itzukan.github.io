@@ -525,7 +525,7 @@
     answers.push(selected);
     draft = null;
     const question = questions[index];
-    if (series === 'it-passport') void exam?.recordPractice(question.id, selected === question.answer);
+    void exam?.recordPractice(question.id, selected === question.answer);
     saveProgress();
     showAnswer(selected);
     if (answers.length === questions.length) {

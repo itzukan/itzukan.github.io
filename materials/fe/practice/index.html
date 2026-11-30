@@ -10,8 +10,8 @@
   <link rel="stylesheet" href="/assets/it-passport-lesson.css">
   <link rel="stylesheet" href="/assets/it-passport-exam.css?v=4">
   <script defer src="/assets/dojo-sync.js?v=7"></script>
-  <script defer src="/assets/it-passport-exam.js?v=12"></script>
-  <script defer src="/assets/it-passport-practice.js?v=21"></script>
+  <script defer src="/assets/it-passport-exam.js?v=13"></script>
+  <script defer src="/assets/it-passport-practice.js?v=22"></script>
   <script defer src="/assets/analytics.js"></script>
   <link rel="stylesheet" href="/assets/practice-dojo.css?v=5">
 <link rel="stylesheet" href="/assets/materials-header.css?v=7"><script defer src="/assets/materials-header.js?v=7"></script><script defer src="/assets/material-pin-sync.js?v=13"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
@@ -25,6 +25,11 @@
     <h1>基本情報道場 科目A</h1>
     <p class="lead">科目Aのオリジナル問題を練習できます。60問通しでは、最後にまとめて答え合わせができます。</p>
     <section id="setup" class="panel" aria-labelledby="setup-title">
+      <section id="exam-daily" class="practice-review-guide exam-daily" aria-labelledby="exam-daily-title" hidden>
+        <h2 id="exam-daily-title"><span aria-hidden="true">💡 </span><span id="exam-daily-label">今日の復習3問</span></h2>
+        <p id="exam-daily-count" class="note"></p>
+        <div class="actions"><button type="button" id="exam-daily-open"></button></div>
+      </section>
       <div class="resume" id="transfer-panel" hidden>
         <h2>別の端末からの続き</h2>
         <p id="transfer-status" class="note" role="status"></p>

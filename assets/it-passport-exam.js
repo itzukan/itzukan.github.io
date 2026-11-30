@@ -231,9 +231,9 @@ window.createItPassportExam = ({ count = 100, series = 'it-passport', sync, shuf
       const remaining = dueIds().length;
       const quick = practice?.quick;
       const daily = practice?.daily;
-      const mode = quick || !remaining ? 'quick' : 'daily';
+      const mode = quickResult && (quick || !remaining) ? 'quick' : 'daily';
       const active = practice?.[mode];
-      dailyCard.hidden = loadingAccount || bank.size < count;
+      dailyCard.hidden = loadingAccount || bank.size < count || (!quickResult && !remaining);
       dailyOpen.disabled = open.disabled;
       get('exam-daily-label').textContent = mode === 'quick' ? '3問で練習' : '今日の復習3問';
       dailyOpen.textContent = mode === 'quick'
@@ -491,6 +491,7 @@ window.createItPassportExam = ({ count = 100, series = 'it-passport', sync, shuf
     results.hidden = true;
     reviewExercise.hidden = false;
     get('exam-review-title').textContent = batch ? (mode === 'quick' ? '3問で練習' : '今日の復習3問') : question.subject + 'の解き直し';
+    get('exam-review-back').textContent = batch ? '道場トップへ戻る' : count + '問通しの結果に戻る';
     get('exam-review-remaining').textContent = batch
       ? '第' + (batch.total - batch.queue.length + 1) + '問 / ' + batch.total + '問'
       : '残り' + remainingQuestions().filter(item => item.question.subject === question.subject).length + '問';
@@ -637,7 +638,7 @@ window.createItPassportExam = ({ count = 100, series = 'it-passport', sync, shuf
   dailyOpen?.addEventListener('click', () => {
     practice ??= { missed: [] };
     const due = dueIds();
-    const mode = practice.quick || !due.length ? 'quick' : 'daily';
+    const mode = quickResult && (practice.quick || !due.length) ? 'quick' : 'daily';
     if (!practice[mode]) {
       const queue = mode === 'quick' ? shuffled([...bank.keys()]).slice(0, 3) : due.slice(0, 3);
       if (!queue.length) return;
