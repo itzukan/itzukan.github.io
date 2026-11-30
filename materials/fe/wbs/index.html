@@ -11,7 +11,9 @@
   <link rel="stylesheet" href="/assets/materials-header.css?v=7">
   <link rel="stylesheet" href="/assets/related-materials.css">
   <style>
-    .wbs-tree { margin: 14px 0 0; }
+    .work-comparison { display: grid; gap: 12px; }
+    .work-comparison figure { min-width: 0; margin: 0; padding: 12px; border: 1px solid #4c6480; border-radius: 10px; background: #101b2d; }
+    .work-comparison h3 { margin: 0 0 4px; }
     .wbs-tree li { list-style: none; }
     .wbs-tree > ul { padding: 0; margin: 0; }
     .wbs-tree ul ul { margin: 0 0 0 10px; padding: 0 0 0 16px; border-inline-start: 2px solid #52728b; }
@@ -21,6 +23,26 @@
     .wbs-root { color: #b8f6ff; font-weight: 700; }
     .wbs-leaf { border-color: #60a6a8; background: #173438; }
     .wbs-key { margin: 0 0 8px; color: #c1d0e4; }
+    .work-schedule { text-align: center; }
+    .work-milestone { display: block; font-size: .875rem; font-weight: 700; color: #b8f6ff; }
+    .work-milestone::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-inline-end: 6px; border: 2px solid currentColor; border-radius: 50%; }
+    .work-split { margin: 5px 25% 0; height: 8px; border-block-end: 2px solid #8be6ef; background: linear-gradient(#8be6ef, #8be6ef) center / 2px 100% no-repeat; }
+    .work-branches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    .work-branch { display: flex; flex-direction: column; min-width: 0; }
+    .work-branch .work-arrow:first-child { flex: 1; align-content: center; }
+    .work-branch .work-milestone { margin-block: 3px; }
+    .work-arrow { position: relative; isolation: isolate; display: grid; justify-items: center; gap: 1px; padding-block: 12px; font-size: .875rem; }
+    .work-arrow::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 1px) 1px; border-inline-start: 2px solid #8be6ef; }
+    .work-arrow::after { content: ""; position: absolute; inset: auto auto 1px calc(50% - 4px); width: 8px; height: 8px; border: solid #8be6ef; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+    .work-arrow > span { background: #101b2d; padding-inline: 4px; }
+    .work-arrow > span + span { color: #b8f6ff; font-weight: 700; }
+    .work-wait { min-height: 18px; padding: 0; }
+    .work-wait::before { border-inline-start-style: dashed; }
+    .work-join { margin: 0 25% 4px; height: 8px; border-block-start: 2px dashed #8be6ef; background: linear-gradient(#8be6ef, #8be6ef) center / 2px 100% no-repeat; }
+    .work-result { margin: 8px 0 0; text-align: center; }
+    @media (min-width: 740px) {
+      .work-comparison { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    }
   </style>
   <script defer src="/assets/materials-header.js?v=7"></script>
   <script defer src="/assets/material-pin-sync.js?v=13"></script>
@@ -40,10 +62,14 @@
     <p class="lead">「商品ページを公開する」だけでは、誰が何を作るか、どれくらい時間がかかるか分かりません。必要な仕事を枝分かれさせて、見積もれるところまで具体化します。</p>
 
     <section class="panel" aria-labelledby="diagram-title">
-      <h2 id="diagram-title">🌳 商品ページ公開の仕事を分ける</h2>
-      <p class="callout"><strong>💡 全体 → 仕事のまとまり → 工数や担当を決められる作業</strong></p>
+      <h2 id="diagram-title">商品ページ制作を2つの図で見比べる</h2>
+      <p class="callout"><strong>💡 WBSで「何をするか」を分けて、アローダイアグラムで「何が終わったら次に進めるか」をつなぎます。</strong></p>
+      <div class="work-comparison" id="work-comparison">
       <figure class="wbs-tree">
-        <figcaption class="wbs-key">枝の先の緑の枠が、担当を割り当てられる作業単位です。</figcaption>
+        <figcaption>
+          <h3>🌳 WBSで作業を分ける</h3>
+          <p class="wbs-key">枝は「どの仕事に含まれるか」。緑の枠は担当や工数を決められる作業です。</p>
+        </figcaption>
         <ul>
           <li>
             <span class="wbs-node wbs-root">🎯 商品ページ制作プロジェクト</span>
@@ -67,8 +93,40 @@
           </li>
         </ul>
       </figure>
-      <p><strong>WBS（Work Breakdown Structure、作業分解構成図）</strong>は、プロジェクトに必要な仕事を階層で整理したものです。WBSの一番下の、担当を割り当てたり工数を見積もったりできる単位を<strong>ワークパッケージ</strong>と呼びます。写真3枚を用意する作業なら、担当を決め、完了条件を「使える写真が3枚そろう」と書けます。</p>
-      <p>枝は「どの仕事に含まれるか」を表します。作業する順番や日程は、分けた作業をもとにアローダイアグラムやガントチャートで整理します。最後に、公開や確認などの作業が抜けていないか見直します。</p>
+      <figure>
+        <figcaption>
+          <h3>📅 アローダイアグラムで順番をつなぐ</h3>
+          <p class="wbs-key">実線の矢印は作業、丸は作業の区切り。点線は次へ進む条件です。</p>
+        </figcaption>
+        <div class="work-schedule">
+          <span class="work-milestone">開始</span>
+          <div class="work-split" aria-hidden="true"></div>
+          <div class="work-branches">
+            <div class="work-branch">
+              <div class="work-arrow"><span>商品写真を3枚用意する</span><span>2日</span></div>
+              <span class="work-milestone">写真完了</span>
+              <div class="work-arrow work-wait" aria-hidden="true"></div>
+            </div>
+            <div class="work-branch">
+              <div class="work-arrow"><span>商品説明を1本書く</span><span>3日</span></div>
+              <span class="work-milestone">説明文完了</span>
+              <div class="work-arrow work-wait" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="work-join" aria-hidden="true"></div>
+          <span class="work-milestone">素材が両方そろう</span>
+          <div class="work-arrow"><span>素材を商品ページに載せる</span><span>1日</span></div>
+          <span class="work-milestone">掲載完了</span>
+          <div class="work-arrow"><span>スマホで表示を確認する</span><span>1日</span></div>
+          <span class="work-milestone">確認完了</span>
+          <div class="work-arrow"><span>商品ページを公開する</span><span>1日</span></div>
+          <span class="work-milestone">公開完了</span>
+        </div>
+        <p class="work-result">写真と説明文は同時に開始。両方そろうまで3日、その後の掲載・確認・公開に計3日。<strong>最短6日</strong>です。</p>
+      </figure>
+      </div>
+      <p><strong>WBS（Work Breakdown Structure、作業分解構成図）</strong>は、必要な仕事を階層で整理したものです。一番下の、担当や工数を決められる作業単位を<strong>ワークパッケージ</strong>と呼びます。写真なら「使える写真が3枚そろう」と完了条件を決められます。</p>
+      <p class="next-lesson"><a href="/materials/it-passport/project-schedule/">アローダイアグラムで作業日程を読む →</a></p>
     </section>
 
     <section class="panel" aria-labelledby="quiz-title">
