@@ -3,6 +3,18 @@ import { loadLessonSqlite } from '/assets/lesson-sqlite.js';
 const run = document.getElementById('run-comparison');
 const status = document.getElementById('run-status');
 const results = document.getElementById('query-results');
+const orderStatus = document.getElementById('order-status');
+const orderCell = document.getElementById('suzuki-order-status');
+
+function updateOrderStatus() {
+  orderCell.textContent = orderStatus.value;
+  results.hidden = true;
+}
+
+orderStatus.addEventListener('change', () => {
+  updateOrderStatus();
+  status.textContent = '鈴木さんの注文を「' + orderStatus.value + '」にしました。SQLを実行して結果を比べましょう。';
+});
 
 function runQueries(sqlite) {
   const db = new sqlite.Database();
@@ -43,6 +55,7 @@ function showRows(table, values) {
 
 run.addEventListener('click', async () => {
   run.disabled = true;
+  orderStatus.disabled = true;
   results.hidden = true;
   status.textContent = 'SQLを実行しています…';
   try {
@@ -56,6 +69,9 @@ run.addEventListener('click', async () => {
     status.textContent = 'SQLを実行できませんでした。通信を確認して、もう一度お試しください。上の図でも結果を確認できます。';
   } finally {
     run.disabled = false;
+    orderStatus.disabled = false;
   }
 });
 run.hidden = false;
+updateOrderStatus();
+document.getElementById('order-controls').hidden = false;

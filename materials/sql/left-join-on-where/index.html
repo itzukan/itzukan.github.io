@@ -54,7 +54,7 @@
           </table>
           <table class="fe-table" id="orders"><caption>注文表 <code>orders</code></caption>
             <thead><tr><th scope="col">注文ID</th><th scope="col">顧客ID</th><th scope="col">状態</th></tr></thead>
-            <tbody><tr><td>201</td><td>1</td><td>発送済み</td></tr><tr><td>202</td><td>3</td><td>準備中</td></tr></tbody>
+            <tbody><tr><td>201</td><td>1</td><td>発送済み</td></tr><tr><td>202</td><td>3</td><td id="suzuki-order-status">準備中</td></tr></tbody>
           </table>
         </div>
       </details>
@@ -81,6 +81,13 @@ LEFT JOIN orders AS o
 <mark>WHERE o.status = '発送済み'</mark><span class="common-sql">
 ORDER BY c.customer_id, o.order_id;</span></code></pre>
         </div>
+      </div>
+      <div class="order-controls" id="order-controls" hidden>
+        <label for="order-status">鈴木さんの注文（202）を切り替える</label>
+        <select id="order-status">
+          <option value="準備中" selected>準備中</option>
+          <option value="発送済み">発送済み</option>
+        </select>
       </div>
       <button type="button" class="run-sql" id="run-comparison" aria-controls="query-results" hidden>2つのSQLを実行する</button>
       <noscript><p>ボタンでSQLを実行するには、ブラウザのJavaScriptを有効にしてください。</p></noscript>

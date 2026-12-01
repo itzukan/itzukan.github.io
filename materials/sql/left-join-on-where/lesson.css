@@ -44,6 +44,17 @@ summary { color: #a6edf5; cursor: pointer; }
   cursor: pointer;
 }
 .run-sql { margin-top: 12px; }
+.order-controls { margin-top: 14px; }
+.order-controls label { display: block; margin-bottom: 4px; font-weight: 700; }
+.order-controls select {
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid #6684a6;
+  border-radius: 8px;
+  background: #0e192c;
+  color: #eef4ff;
+  font: inherit;
+}
 .run-sql:disabled { opacity: .7; cursor: wait; }
 .trial-link { display: inline-flex; align-items: center; }
 .run-status { color: #c7d5e7; }
