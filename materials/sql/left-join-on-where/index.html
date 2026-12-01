@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LEFT JOINで行が消える理由｜ONとWHEREの違いを図解とSQLで比較｜IT図鑑</title>
+  <meta name="description" content="LEFT JOINで右の注文表に「発送済み」の条件を付けると、どの顧客が残る？ 同じ3人を図で追い、条件をONとWHEREに書いた2つのSQLをブラウザで実行できます。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/sql/left-join-on-where/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/fe-lesson.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <link rel="stylesheet" href="./lesson.css">
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script type="module" src="./compare.js"></script>
+</head>
+<body>
+  <header class="wrap" data-library-header>
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/categories/#data">SQL・データベースの教材一覧</a>
+  </header>
+  <main class="wrap" data-feedback-material="sql-left-join-on-where">
+    <p class="topic">SQL・データベース</p>
+    <h1>LEFT JOINなのに行が消えるのはなぜ？</h1>
+    <p class="lead">お店の顧客は3人。顧客表と注文表をつないで「発送済み」に絞ると、一覧には佐藤さんだけが残りました。山田さんと鈴木さんは、どこで消えたのでしょう？</p>
+
+    <section class="panel" id="diagram" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">💡 ONとWHEREの使い分け</h2>
+      <div class="join-paths">
+        <div class="join-path"><code>ON</code><span>発送済みだけ結ぶ</span><span class="arrow" aria-hidden="true">→</span><strong>顧客は全員残る</strong></div>
+        <div class="join-path"><code>WHERE</code><span>顧客と注文を結ぶ</span><span class="arrow" aria-hidden="true">→</span><strong>発送済みだけ残る</strong></div>
+      </div>
+      <table class="fe-table join-map">
+        <caption>同じ3人に「発送済み」の条件を付けた結果</caption>
+        <colgroup><col class="customer-col"><col><col></colgroup>
+        <thead><tr><th scope="col">顧客と<br>元の注文</th><th scope="col"><code>ON</code> に書く</th><th scope="col"><code>WHERE</code> に書く</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">佐藤<small>発送済み</small></th><td><strong class="kept">✓ 残る</strong><small>発送済み</small></td><td><strong class="kept">✓ 残る</strong><small>発送済み</small></td></tr>
+          <tr><th scope="row">山田<small>注文なし</small></th><td><strong class="kept">✓ 残る</strong><small>注文欄は NULL</small></td><td><strong class="dropped">× 除外</strong><small>NULL は条件外</small></td></tr>
+          <tr><th scope="row">鈴木<small>準備中</small></th><td><strong class="kept">✓ 残る</strong><small>注文欄は NULL</small></td><td><strong class="dropped">× 除外</strong><small>準備中は条件外</small></td></tr>
+        </tbody>
+      </table>
+      <p class="join-note"><strong>鈴木さんには注文があります。</strong> <code>ON</code> に「発送済み」を足すと、準備中の注文は結び付きません。顧客の行は残り、注文欄に <code>NULL</code>（値なし）が入ります。</p>
+      <details class="source-data">
+        <summary>元の顧客表と注文表を見る</summary>
+        <div class="source-tables">
+          <table class="fe-table" id="customers"><caption>顧客表 <code>customers</code></caption>
+            <thead><tr><th scope="col">顧客ID</th><th scope="col">名前</th></tr></thead>
+            <tbody><tr><td>1</td><td>佐藤</td></tr><tr><td>2</td><td>山田</td></tr><tr><td>3</td><td>鈴木</td></tr></tbody>
+          </table>
+          <table class="fe-table" id="orders"><caption>注文表 <code>orders</code></caption>
+            <thead><tr><th scope="col">注文ID</th><th scope="col">顧客ID</th><th scope="col">状態</th></tr></thead>
+            <tbody><tr><td>201</td><td>1</td><td>発送済み</td></tr><tr><td>202</td><td>3</td><td>準備中</td></tr></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <section class="panel sql-exercise" id="sql-comparison" aria-labelledby="sql-title">
+      <h2 id="sql-title">同じ表で2つのSQLを実行する</h2>
+      <p><code>c</code> は顧客表、<code>o</code> は注文表です。どちらも顧客IDで結び、<strong>注文の状態（<code>o.status</code>）を調べる行</strong>だけを変えます。</p>
+      <label class="show-sql"><input type="checkbox" id="full-sql" aria-controls="sql-examples"> SQL全文を表示</label>
+      <div id="sql-examples" class="sql-examples">
+        <div><h3><code>ON</code> で結ぶ相手を選ぶ</h3>
+          <pre><code id="query-on"><span class="common-sql">SELECT c.name, o.status
+FROM customers AS c
+LEFT JOIN orders AS o
+</span>  ON c.customer_id = o.customer_id
+<mark> AND o.status = '発送済み'</mark><span class="common-sql">
+ORDER BY c.customer_id, o.order_id;</span></code></pre>
+        </div>
+        <div><h3><code>WHERE</code> で結果の行を絞る</h3>
+          <pre><code id="query-where"><span class="common-sql">SELECT c.name, o.status
+FROM customers AS c
+LEFT JOIN orders AS o
+</span>  ON c.customer_id = o.customer_id
+<mark>WHERE o.status = '発送済み'</mark><span class="common-sql">
+ORDER BY c.customer_id, o.order_id;</span></code></pre>
+        </div>
+      </div>
+      <button type="button" class="run-sql" id="run-comparison" aria-controls="query-results" hidden>2つのSQLを実行する</button>
+      <noscript><p>ボタンでSQLを実行するには、ブラウザのJavaScriptを有効にしてください。</p></noscript>
+      <p class="run-status" role="status" id="run-status"></p>
+      <div class="query-results" id="query-results" hidden>
+        <table class="fe-table" id="result-on"><caption>ONの実行結果</caption><thead><tr><th scope="col">顧客</th><th scope="col">状態</th></tr></thead><tbody></tbody></table>
+        <table class="fe-table" id="result-where"><caption>WHEREの実行結果</caption><thead><tr><th scope="col">顧客</th><th scope="col">状態</th></tr></thead><tbody></tbody></table>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="next-question">
+      <h2 id="next-question">次は、一度も注文していない顧客を探す</h2>
+      <p>山田さんも鈴木さんも「発送済み」の注文は0件です。では、注文そのものが0件の人だけを取り出すには？</p>
+      <p><a class="trial-link" href="/materials/sql/training-demo/?mission=11#missionView" data-analytics-event="material_click" data-material-id="sql-demo" data-click-location="sql_left_join_on_where">無料の第11問「未購入顧客を探す」へ →</a></p>
+    </section>
+    <p class="reference"><a href="https://www.sqlite.org/lang_select.html">SQLite公式仕様「SELECT」2.3　WHEREで行を絞る順序</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/fe/left-join-count-zero/" data-analytics-event="material_click" data-material-id="fe-left-join-count-zero" data-click-location="related_lessons">
+            <strong>LEFT JOINで注文0件も数える</strong>
+            <span>LEFT JOINで注文のない顧客が1件と数えられる理由を図解。同じ顧客表と注文表でCOUNT(*)とCOUNT(注文ID)を実行し、1件と0件の違いをブラウザで確かめられます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/left-join/" data-analytics-event="material_click" data-material-id="fe-left-join" data-click-location="related_lessons">
+            <strong>LEFT JOINとINNER JOINの違い</strong>
+            <span>顧客一覧から、注文した人も注文がない人も含めて確認したいときに、LEFT JOINを使えます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/primary-foreign-key/" data-analytics-event="material_click" data-material-id="it-passport-keys" data-click-location="related_lessons">
+            <strong>主キーと外部キーの違い</strong>
+            <span>主キーと外部キーの違いを、商品表と注文表で図解。両試験で学ぶデータベースの基礎を、無料の確認問題で確かめられます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/#data">SQL・データベースの教材一覧</a></footer>
+</body>
+</html>
