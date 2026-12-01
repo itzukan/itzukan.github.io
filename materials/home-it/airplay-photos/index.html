@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iPhoneの写真をテレビに映す｜AirPlayと画面ミラーリング｜IT図鑑</title>
+  <meta name="description" content="iPhoneの写真をAirPlayでテレビに映す手順を図解。写真だけを送る方法と、画面全体を映すミラーリングの違い、テレビが候補に出ないときの確認方法も分かります。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/home-it/airplay-photos/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <link rel="stylesheet" href="/assets/home-it-lesson.css?v=2">
+  <style>
+    .airplay-preview { display: grid; gap: 5px; min-height: 112px; align-content: center; justify-items: center; margin: 10px 0; padding: 10px 6px; border: 3px solid #7791af; border-radius: 8px; background: #0c1729; text-align: center; }
+    .airplay-preview-photo { font-size: 2rem; line-height: 1.1; }
+    .airplay-preview-phone { display: grid; gap: 2px; padding: 4px 8px; border: 1px solid #7791af; border-radius: 5px; font-size: .8rem; }
+  </style>
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js?v=3"></script>
+</head>
+<body>
+  <header class="wrap" data-library-header>
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/categories/#home-it">自宅ITハックの教材一覧</a>
+  </header>
+  <main class="wrap" data-feedback-material="home-it-airplay-photos">
+    <p class="topic">自宅ITハック</p>
+    <h1>iPhoneの写真をテレビに映す</h1>
+    <p class="lead">旅行の写真をみんなで見るとき、AirPlay（エアプレイ）を使うとiPhoneから対応テレビにワイヤレスで映せます。</p>
+
+    <section class="panel" aria-labelledby="airplay-compare">
+      <h2 id="airplay-compare">📺 テレビにどこまで映す？</h2>
+      <p class="callout"><strong>💡 写真を見せたいなら写真アプリから。操作も見せたいなら画面ミラーリングを選びます。</strong></p>
+      <ul class="cards">
+        <li>
+          <strong>🖼️ 写真を映す</strong>
+          <p>📱 写真アプリで共有 → AirPlay</p>
+          <div class="airplay-preview"><span class="airplay-preview-photo" aria-hidden="true">🏞️</span><b>旅行の写真</b></div>
+          <p>📺 テレビには、送った写真が映ります。</p>
+        </li>
+        <li>
+          <strong>📱 画面全体を映す</strong>
+          <p>📱 コントロールセンター → 画面ミラーリング</p>
+          <div class="airplay-preview"><span class="airplay-preview-phone"><span>iPhoneのホーム画面</span><span aria-hidden="true">📷　⚙️　💬</span></span></div>
+          <p>📺 テレビには、アプリを切り替えるところまで映ります。</p>
+        </li>
+      </ul>
+      <p class="note">ミラーリング中は、画面に出た通知がテレビにも見える場合があります。</p>
+    </section>
+
+    <section class="panel" aria-labelledby="airplay-try">
+      <h2 id="airplay-try">🛠️ 写真を1枚映してみる</h2>
+      <ol class="home-it-flow">
+        <li><span aria-hidden="true">📶</span><div><strong>iPhoneとテレビを同じ自宅Wi-Fiにつなぐ</strong><p>AirPlay対応テレビ、またはApple TVをつないだテレビを使います。</p></div></li>
+        <li><span aria-hidden="true">🖼️</span><div><strong>写真を開き、共有ボタンから「AirPlay」</strong><p>一覧からリビングのテレビなど、映したい機器を選びます。</p></div></li>
+        <li class="home-it-outcome" data-outcome="yes"><span aria-hidden="true">📺</span><div><strong>✓ 写真がテレビに映る</strong><p>見終わったら、写真アプリのAirPlayで出力先をiPhoneに戻します。</p></div></li>
+      </ol>
+    </section>
+
+    <aside class="panel" aria-labelledby="airplay-trivia">
+      <h2 id="airplay-trivia">💡 豆知識｜Wi-Fiに入れてもテレビが出てこない？</h2>
+      <ul class="cards">
+        <li class="home-it-outcome" data-outcome="yes"><strong>✓ 同じ家族用Wi-Fiで探す</strong><p>iPhoneとテレビの接続先の名前を見比べます。テレビ側でAirPlayが有効かも確認します。</p></li>
+        <li class="home-it-outcome" data-outcome="conditional"><strong>△ 来客用Wi-Fiだと見つからない場合がある</strong><p>インターネットにはつながっても、ルーターの分離設定によってテレビを見つけられないことがあります。</p></li>
+      </ul>
+    </aside>
+
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">✅ 確認問題</h2>
+      <form class="quiz" data-answer="2" data-correct="写真アプリの共有からAirPlayを選ぶと、写真の表示を送れます。画面ミラーリングはiPhone画面全体を見せたいときに使います。" data-retry="テレビに写真だけを見せるのか、iPhoneの操作まで見せるのかを考えましょう。">
+        <fieldset>
+          <legend>旅行の写真だけをテレビに映したいとき、どこから操作しますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>コントロールセンターの「画面ミラーリング」</label>
+          <label><input type="radio" name="answer" value="2" required>写真アプリの「共有」から「AirPlay」</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="note"><a href="https://support.apple.com/ja-jp/102661">AirPlayと画面ミラーリングの手順（Apple）</a> · <a href="https://support.apple.com/ja-jp/102587">AirPlayが使えない場合の確認（Apple）</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/home-it/guest-wifi-qr/" data-analytics-event="material_click" data-material-id="home-it-guest-wifi-qr" data-click-location="related_lessons">
+            <strong>来客用Wi-FiにQRコードでつなぐ</strong>
+            <span>ルーターに来客用のゲストWi-Fiを作り、iPhoneやAndroidで表示したQRコードを読み取って接続する方法を図解します。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/telework/room-wifi/">
+            <strong>隣の部屋だとWi-Fiが急に遅いのはなぜ？</strong>
+            <span>リビングでは社内サイトがすぐ開くのに、隣の部屋だと読み込みが止まる。ルーターと端末の間で、電波の届き方が変わることがあります。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/telework/screen-sharing/">
+            <strong>画面共有中の通知は参加者にも見える？</strong>
+            <span>会議で資料を見せている途中で「転職面接の日程」という私用通知が出ました。参加者に映った可能性は、選んだ共有範囲とアプリの動きで変わります。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+</body>
+</html>
