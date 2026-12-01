@@ -1,3 +1,4 @@
+.home-it-back { display: inline-flex; align-items: center; min-height: 44px; }
 .home-it-flow { display: grid; gap: 22px; margin: 14px 0 0; padding: 0; list-style: none; }
 .home-it-flow li { position: relative; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid #4b6382; border-radius: 9px; background: #1d3049; }
 .home-it-flow li > span { font-size: 1.5rem; }
