@@ -11,6 +11,8 @@
 .fe-table th { background: #1d3049; }
 .fe-table .one { color: #b8f6ff; background: #174457; font-weight: 750; }
 .join-arrow { text-align: center; color: #8beaf6; }
+.sql-exercise-next { margin: 14px 0 0; }
+.sql-exercise-next a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 750; }
 .uptime-example { display: grid; grid-template-columns: 9fr 1fr; margin-top: 12px; overflow: hidden; border-radius: 8px; text-align: center; font-weight: 800; }
 .uptime-example span { padding: 6px 0; color: #0b1120; }
 .uptime { background: #a4ead2; }
