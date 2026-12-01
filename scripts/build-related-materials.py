@@ -216,12 +216,14 @@ GROUPS = {
     'fe/digital-signature': 'fe/digital-signature it-passport/hash-vs-encryption fe-b-security/download-integrity it-passport/security-cia',
     'fe-b/array-move-zeroes': 'fe-b/array-move-zeroes fe-b/filter-copy fe-b/shift-right fe-b/reverse-copy',
     'fe-b/undo-redo-stacks': 'fe-b/undo-redo-stacks fe-b/stack-top fe-b/stack-brackets fe/stack-queue',
-    '自宅ITハック': 'home-it/wake-on-lan home-it/morning-ac home-it/hallway-motion-light home-it/nfc-bedtime network/remote-desktop telework/room-wifi',
+    '自宅ITハック': 'home-it/wake-on-lan home-it/morning-ac home-it/hallway-motion-light home-it/nfc-bedtime network/remote-desktop telework/room-wifi home-it/guest-wifi-qr',
     'SQLの月別集計': 'sql/monthly-sales fe/left-join-count-zero fe/left-join sql/index-search-update',
 }
 
 
 OVERRIDES = {
+    'home-it/guest-wifi-qr': ['telework/room-wifi', 'home-it/wake-on-lan', 'home-it/nfc-bedtime'],
+    'home-it/nfc-bedtime': ['home-it/guest-wifi-qr', 'home-it/hallway-motion-light', 'home-it/morning-ac'],
     'it-passport/probability': ['it-passport/basic-statistics', 'it-passport/sets-venn', 'it-passport/logic-operations'],
     'it-passport/basic-statistics': ['it-passport/probability', 'it-passport/kgi-kpi', 'it-passport/break-even'],
     'it-passport/information-design-accessibility': ['topics/acceptance-criteria', 'topics/as-is-to-be-gap', 'it-passport/personal-data-protection'],

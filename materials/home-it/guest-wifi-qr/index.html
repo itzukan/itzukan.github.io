@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>来客用Wi-FiにQRコードでつなぐ｜自宅ITハック｜IT図鑑</title>
+  <meta name="description" content="ルーターに来客用のゲストWi-Fiを作り、iPhoneやAndroidで表示したQRコードを読み取って接続する方法を図解します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/home-it/guest-wifi-qr/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <link rel="stylesheet" href="/assets/home-it-lesson.css?v=2">
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js?v=3"></script>
+</head>
+<body>
+  <header class="wrap" data-library-header>
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/categories/#home-it">自宅ITハックの教材一覧</a>
+  </header>
+  <main class="wrap" data-feedback-material="home-it-guest-wifi-qr">
+    <p class="topic">自宅ITハック</p>
+    <h1>来客用Wi-FiにQRコードでつなぐ</h1>
+    <p class="lead">遊びに来た友だちにWi-Fiを聞かれたら、スマホでQRコードを見せるだけ。来客用のWi-Fiを用意しておけば、家族用のパスワードを渡さずに済みます。</p>
+
+    <section class="panel" aria-labelledby="guest-flow">
+      <h2 id="guest-flow">📶 来客用Wi-Fiにつながるまで</h2>
+      <p class="callout"><strong>💡 来客用のネットワークはルーターで作ります。QRコードは、作ったネットワークの接続情報を渡すために使います。</strong></p>
+      <ol class="home-it-flow">
+        <li><span aria-hidden="true">📡</span><div><strong>家の人｜ルーターでゲストWi-Fiを作る</strong><p>例では、家族用は「Home」、来客用は「Home-Guest」。名前とパスワードを分けます。</p></div></li>
+        <li><span aria-hidden="true">📱</span><div><strong>家の人｜「Home-Guest」のQRコードを表示</strong><p>一度来客用に接続し、スマホの共有機能を開きます。</p></div></li>
+        <li class="home-it-outcome" data-outcome="yes"><span aria-hidden="true">📷</span><div><strong>✓ 来客｜読み取って「Home-Guest」に接続</strong><p>読み取り画面に出た接続先の名前を確認してからつなぎます。</p></div></li>
+      </ol>
+    </section>
+
+    <section class="panel" aria-labelledby="guest-try">
+      <h2 id="guest-try">🛠️ 自宅で試す</h2>
+      <ol class="home-it-steps">
+        <li>ルーターのアプリや管理画面で「ゲストWi-Fi」を有効にし、家族用とは異なる名前とパスワードを設定します。家のプリンターなどを見せる設定があれば、共有したい機器だけを選びます。</li>
+        <li>自分のスマホを来客用Wi-Fiにつないで、QRコードを表示します。</li>
+        <li>もう1台のスマホでQRコードの読み取りを開き、ネットワーク名を確認して接続します。Wi-Fi設定で来客用の名前が選ばれていることを確認し、Webページを開いてみます。</li>
+      </ol>
+      <ul class="cards">
+        <li><strong>📱 iPhoneで表示</strong><p>「パスワード」アプリ →「Wi-Fi」→ 来客用の名前 →「ネットワークのQRコードを表示」。</p></li>
+        <li><strong>🤖 Androidで表示</strong><p>「設定」→「ネットワークとインターネット」→「インターネット」→ 来客用の名前 →「共有」。</p></li>
+      </ul>
+      <p class="note">メニューの名前やQRコード共有の有無は、スマホやルーターの機種・バージョンによって異なります。来客用から家の機器に接続できる範囲は、ルーターの共有・分離設定で確認します。</p>
+    </section>
+
+    <aside class="panel" aria-labelledby="guest-trivia">
+      <h2 id="guest-trivia">💡 豆知識｜パスワードが見えないQRコードも、写真に撮れる</h2>
+      <ul class="cards">
+        <li class="home-it-outcome" data-outcome="yes"><strong>✓ 来客にその場で見せる</strong><p>つないでほしい人のスマホに読み取ってもらいます。</p></li>
+        <li class="home-it-outcome" data-outcome="no"><strong>✕ SNSに載せない</strong><p>QRコードの画像にも接続情報が入っています。画像を入手した人にも共有されます。</p></li>
+      </ul>
+      <p class="note">来客用のパスワードを変えたら、新しいパスワードで接続してQRコードも表示し直しましょう。</p>
+    </aside>
+
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">✅ 確認問題</h2>
+      <form class="quiz" data-answer="2" data-correct="QRコードは、表示したネットワークの接続情報を渡します。来客用につないでほしいなら「Home-Guest」のQRコードを表示します。" data-retry="QRコードを読み取る前に、どのネットワークのQRコードを表示したかを確認しましょう。">
+        <fieldset>
+          <legend>家族用は「Home」、来客用は「Home-Guest」です。友だちに見せるのはどちらのQRコードですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>家族用「Home」のQRコード</label>
+          <label><input type="radio" name="answer" value="2" required>来客用「Home-Guest」のQRコード</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="note"><a href="https://support.apple.com/ja-jp/guide/iphone/iph96e6aa9bb/ios">iPhoneでWi-Fiを共有する（Apple）</a> · <a href="https://support.google.com/android/answer/9075847?hl=ja">AndroidでWi-Fiを共有する（Google）</a> · <a href="https://support.google.com/chromecast/answer/6327302?hl=ja">ゲストWi-Fiの設定例（Google Nest）</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/telework/room-wifi/">
+            <strong>隣の部屋だとWi-Fiが急に遅いのはなぜ？</strong>
+            <span>リビングでは社内サイトがすぐ開くのに、隣の部屋だと読み込みが止まる。ルーターと端末の間で、電波の届き方が変わることがあります。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/home-it/wake-on-lan/" data-analytics-event="material_click" data-material-id="home-it-wake-on-lan" data-click-location="related_lessons">
+            <strong>スマホで自宅のPCを起こす</strong>
+            <span>自宅のWi-Fiにつないだスマホから、Wake-on-LANでPCを起こす仕組みを図解。スリープとシャットダウンの違いも確認できます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/home-it/nfc-bedtime/" data-analytics-event="material_click" data-material-id="home-it-nfc-bedtime" data-click-location="related_lessons">
+            <strong>iPhoneをかざしておやすみモード</strong>
+            <span>ベッド脇のNFCタグにiPhoneをかざして、おやすみモードをオン。ショートカットの設定と、月マークで確認する手順を図解します。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+</body>
+</html>
