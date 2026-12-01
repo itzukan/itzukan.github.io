@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iPhoneをかざしておやすみモード｜NFCタグ入門｜IT図鑑</title>
+  <meta name="description" content="ベッド脇のNFCタグにiPhoneをかざして、おやすみモードをオン。ショートカットの設定と、月マークで確認する手順を図解します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/home-it/nfc-bedtime/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <link rel="stylesheet" href="/assets/home-it-lesson.css?v=2">
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js?v=3"></script>
+</head>
+<body>
+  <header class="wrap" data-library-header>
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/categories/#home-it">自宅ITハックの教材一覧</a>
+  </header>
+  <main class="wrap" data-feedback-material="home-it-nfc-bedtime">
+    <p class="topic">自宅ITハック</p>
+    <h1>iPhoneをかざしておやすみモード</h1>
+    <p class="lead">ベッド脇に小さなシールを置いて、寝る前にiPhoneをかざすだけ。通知を抑える「おやすみモード」をオンにできます。</p>
+
+    <section class="panel" aria-labelledby="nfc-flow">
+      <h2 id="nfc-flow">📱 シールにかざしてから、月マークが出るまで</h2>
+      <p class="callout"><strong>💡 NFCタグは、近づけると読み取れる小さな目印。かざした後に何をするかは、iPhoneの「ショートカット」で決めます。</strong></p>
+      <ol class="home-it-flow">
+        <li><span aria-hidden="true">📱</span><div><strong>ベッド脇のNFCタグにかざす</strong><p>iPhoneの上端を、シール型のタグに近づけます。</p></div></li>
+        <li><span aria-hidden="true">🏷️</span><div><strong>登録したタグだと分かる</strong><p>iPhoneがタグを識別し、事前に登録した自動化を実行します。</p></div></li>
+        <li class="home-it-outcome" data-outcome="yes"><span aria-hidden="true">🌙</span><div><strong>✓ おやすみモードがオンになる</strong><p>ステータスバーやロック画面に月のアイコンが表示されます。</p></div></li>
+      </ol>
+    </section>
+
+    <section class="panel" aria-labelledby="nfc-try">
+      <h2 id="nfc-try">🛠️ 自分のiPhoneで設定する</h2>
+      <p>用意するのは、NFCの自動化に対応するiPhone、標準の「ショートカット」アプリ、読み取れるNFCタグ1枚です。</p>
+      <ol class="home-it-steps">
+        <li>「ショートカット」アプリで「オートメーション」を開き、追加画面で「NFC」を選びます。</li>
+        <li>スキャンを選び、iPhoneの上端をタグに近づけます。読み取れたら「ベッド脇」など、置き場所が分かる名前を付けます。</li>
+        <li>確認なしで動かす設定を選びます。アクション検索で「集中モード」を探し、<strong>おやすみモードをオンにする</strong>動作を追加して保存します。</li>
+        <li>画面のロックを解除した状態でタグにかざし、月マークが出るか確認します。試し終わったら、コントロールセンターの「集中モード」からオフにできます。</li>
+      </ol>
+      <p class="note">項目の名前や表示はiOSのバージョンによって異なります。</p>
+    </section>
+
+    <aside class="panel" aria-labelledby="nfc-trivia">
+      <h2 id="nfc-trivia">💡 豆知識｜同じシールを家族も使える？</h2>
+      <ul class="cards">
+        <li class="home-it-outcome" data-outcome="yes"><strong>✓ 自動で切り替わる</strong><p><b>📱 登録した自分のiPhone</b>そのiPhoneに登録した自動化が動きます。</p></li>
+        <li class="home-it-outcome" data-outcome="idle"><strong>− そのまま</strong><p><b>📱 設定していない家族のiPhone</b>家族も使うなら、そのiPhoneでも同じタグと実行する動作を登録します。</p></li>
+      </ul>
+      <p class="note">この使い方では、タグに手順を書き込む必要はありません。「ショートカット」がタグの識別情報を目印に使います。</p>
+    </aside>
+
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">✅ 確認問題</h2>
+      <form class="quiz" data-answer="2" data-correct="何を実行するかは、そのiPhoneのオートメーションで決めます。家族も使う場合は、家族のiPhoneでも登録します。" data-retry="タグを読み取った後の動作を、どこで設定したか思い出してみましょう。">
+        <fieldset>
+          <legend>設定済みのNFCタグに、家族が設定していないiPhoneをかざすとどうなりますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>家族のiPhoneでも、おやすみモードが自動でオンになる</label>
+          <label><input type="radio" name="answer" value="2" required>家族のiPhoneは、そのままではおやすみモードに切り替わらない</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="note"><a href="https://support.apple.com/ja-jp/guide/shortcuts/apde31e9638b/ios">NFCを作動のきっかけにする仕組み（Apple）</a> · <a href="https://support.apple.com/ja-jp/guide/shortcuts/apdfbdbd7123/ios">オートメーションの作成（Apple）</a> · <a href="https://support.apple.com/ja-jp/105112">おやすみモードのオン／オフ（Apple）</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/home-it/hallway-motion-light/" data-analytics-event="material_click" data-material-id="home-it-hallway-motion-light" data-click-location="related_lessons">
+            <strong>夜、廊下を通ると照明がつく</strong>
+            <span>人感センサーで動きを検知し、夜の時間帯だけ廊下の照明を点灯。スマート電球を使った設定の流れと試し方を図解します。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/network/remote-desktop/" data-analytics-event="material_click" data-material-id="network-remote-desktop" data-click-location="related_lessons">
+            <strong>リモートデスクトップとは？VPNとの違い</strong>
+            <span>自宅PCから会社PCを操作したとき、どちらで処理が行われるかを図で見ます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/home-it/morning-ac/" data-analytics-event="material_click" data-material-id="home-it-morning-ac" data-click-location="related_lessons">
+            <strong>朝、暑い日だけ冷房をつける</strong>
+            <span>平日の朝6時半、室温が28℃以上なら冷房をオン。温湿度計とスマートリモコンで、時刻と温度を組み合わせる自動化を図解します。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+</body>
+</html>
