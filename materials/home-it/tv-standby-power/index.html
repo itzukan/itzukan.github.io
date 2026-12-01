@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>テレビを消しても電気を使ってる？｜待機電力を測る｜IT図鑑</title>
+  <meta name="description" content="電力測定対応のスマートプラグで、テレビの視聴中とリモコンで消したあとの消費電力を比べます。待機電力とW・kWhの違いを図解。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/home-it/tv-standby-power/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <link rel="stylesheet" href="/assets/home-it-lesson.css?v=2">
+  <style>
+    .power-reading { display: grid; gap: 4px; justify-items: center; margin: 10px 0; padding: 9px 6px; border: 1px solid #748dac; border-radius: 8px; background: #0c1729; text-align: center; }
+    .power-reading b { color: #b8f6ff; font-size: clamp(1.35rem, 5vw, 2rem); line-height: 1.2; }
+    .power-reading span { color: #c1d0e4; font-size: .85rem; }
+  </style>
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js?v=3"></script>
+</head>
+<body>
+  <header class="wrap" data-library-header>
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/categories/#home-it">自宅ITハックの教材一覧</a>
+  </header>
+  <main class="wrap" data-feedback-material="home-it-tv-standby-power">
+    <p class="topic">自宅ITハック</p>
+    <h1>テレビを消しても電気を使ってる？</h1>
+    <p class="lead">リモコンでテレビを消した直後、もう一度押すとすぐにつきます。消している間にどれくらい電気を使っているか、スマホで見てみましょう。</p>
+
+    <section class="panel" aria-labelledby="power-compare">
+      <h2 id="power-compare">📺 同じテレビで、つけたときと消したあとを比べる</h2>
+      <p class="callout"><strong>💡 画面が消えていても、リモコンの合図を待つために少し電気を使うことがあります。これが待機電力です。</strong></p>
+      <p class="note">スマートプラグのアプリをイメージした表示例です。数字は機器や設定によって変わります。</p>
+      <ul class="cards">
+        <li>
+          <strong>📺 視聴中</strong>
+          <div class="power-reading"><span>いまの消費電力</span><b>65 W</b></div>
+          <p>映像や音を出すために電力を使っています。</p>
+        </li>
+        <li>
+          <strong>🌙 リモコンで消したあと</strong>
+          <div class="power-reading"><span>いまの消費電力</span><b>1 W</b></div>
+          <p>画面は消えていますが、リモコンからの合図を待っています。</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="panel" aria-labelledby="power-try">
+      <h2 id="power-try">🛠️ 自宅で測ってみる</h2>
+      <p>電力測定に対応したスマートプラグを使います。接続前に、テレビとプラグの取扱説明書で使える機器や定格容量を確認します。</p>
+      <ol class="home-it-flow">
+        <li><span aria-hidden="true">🔌</span><div><strong>壁のコンセント → スマートプラグ → テレビ</strong><p>スマートプラグをアプリに登録し、プラグからテレビへの給電をオンにしておきます。</p></div></li>
+        <li><span aria-hidden="true">📺</span><div><strong>テレビをつけて、アプリのWを見る</strong><p>映像を表示している間の「いまの消費電力」を控えます。</p></div></li>
+        <li><span aria-hidden="true">🌙</span><div><strong>テレビをリモコンで消して、もう一度Wを見る</strong><p>プラグはオンのままにします。アプリの値が更新され、落ち着いたところで比べます。</p></div></li>
+      </ol>
+      <p class="note">低い電力は、プラグの測定範囲や表示の丸めによって0 Wと表示されることがあります。</p>
+    </section>
+
+    <aside class="panel" aria-labelledby="power-units">
+      <h2 id="power-units">💡 豆知識｜「いま何W」と「今月何kWh」の違い</h2>
+      <ul class="cards">
+        <li><strong>⚡ W（ワット）</strong><p>いま、どれくらい電力を使っているか。</p></li>
+        <li><strong>📅 kWh（キロワット時）</strong><p>ある期間に使った電気の合計。1 Wが10時間続くと、0.01 kWhです。</p></li>
+      </ul>
+    </aside>
+
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">✅ 確認問題</h2>
+      <form class="quiz" data-answer="2" data-correct="スマートプラグから電気が届いている状態で、テレビをリモコンで消すと、待機中の消費電力を確認できます。" data-retry="リモコンからの合図を待っているときの電力を測りたいので、テレビに電気を届けたままにします。">
+        <fieldset>
+          <legend>テレビの待機電力を測りたいとき、どちらをオフにしますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>スマートプラグからテレビへの給電をオフにする</label>
+          <label><input type="radio" name="answer" value="2" required>テレビをリモコンで消し、スマートプラグはオンのままにする</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="note"><a href="https://www.enecho.meti.go.jp/category/saving_and_new/saving/general/choice/">テレビの待機時消費電力について（資源エネルギー庁）</a> · <a href="https://www.switchbot.jp/pages/switchbot-plug-mini">スマートプラグで測れる項目の例（SwitchBot）</a> · <a href="https://support.switch-bot.com/hc/ja/articles/7615665255959">プラグを使うときの注意（SwitchBot）</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/home-it/airplay-photos/" data-analytics-event="material_click" data-material-id="home-it-airplay-photos" data-click-location="related_lessons">
+            <strong>iPhoneの写真をテレビに映す</strong>
+            <span>iPhoneの写真をAirPlayでテレビに映す手順を図解。写真だけを送る方法と、画面全体を映すミラーリングの違い、テレビが候補に出ないときの確認方法も分かります。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/home-it/wake-on-lan/" data-analytics-event="material_click" data-material-id="home-it-wake-on-lan" data-click-location="related_lessons">
+            <strong>スマホで自宅のPCを起こす</strong>
+            <span>自宅のWi-Fiにつないだスマホから、Wake-on-LANでPCを起こす仕組みを図解。スリープとシャットダウンの違いも確認できます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/home-it/hallway-motion-light/" data-analytics-event="material_click" data-material-id="home-it-hallway-motion-light" data-click-location="related_lessons">
+            <strong>夜、廊下を通ると照明がつく</strong>
+            <span>人感センサーで動きを検知し、夜の時間帯だけ廊下の照明を点灯。スマート電球を使った設定の流れと試し方を図解します。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+</body>
+</html>
