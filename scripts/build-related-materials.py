@@ -216,6 +216,7 @@ GROUPS = {
     'fe/digital-signature': 'fe/digital-signature it-passport/hash-vs-encryption fe-b-security/download-integrity it-passport/security-cia',
     'fe-b/array-move-zeroes': 'fe-b/array-move-zeroes fe-b/filter-copy fe-b/shift-right fe-b/reverse-copy',
     'fe-b/undo-redo-stacks': 'fe-b/undo-redo-stacks fe-b/stack-top fe-b/stack-brackets fe/stack-queue',
+    '自宅ITハック': 'home-it/wake-on-lan home-it/morning-ac network/remote-desktop telework/room-wifi',
     'SQLの月別集計': 'sql/monthly-sales fe/left-join-count-zero fe/left-join sql/index-search-update',
 }
 

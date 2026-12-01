@@ -25,6 +25,7 @@
           <li><a href="/materials/categories/#web">Web・開発</a></li>
           <li><a href="/materials/categories/#network">ネットワーク</a></li>
           <li><a href="/materials/categories/#telework">テレワーク</a></li>
+          <li><a href="/materials/categories/#home-it">自宅ITハック</a></li>
           <li><a href="/materials/categories/#security">セキュリティ</a></li>
           <li><a href="/materials/categories/">カテゴリ別一覧</a></li>
         </ul>
