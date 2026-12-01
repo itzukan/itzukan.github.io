@@ -63,7 +63,22 @@
         <li>Windowsのネットワーク設定で<strong>イーサネット（有線LAN）のMACアドレス</strong>を確認し、スマホのWake-on-LAN対応アプリに登録します。同じPCでも、有線LANとWi-FiにはそれぞれMACアドレスがあります。</li>
         <li>PCをスリープにして、スマホから合図を送ります。復帰できたら、メーカーが対応を案内している機種でシャットダウン後も試します。</li>
       </ol>
-      <p class="note">起きないときは、スマホがゲスト用Wi-Fiに入っていないか、PCの有線LANと機種の対応状況を確認します。</p>
+    </section>
+
+    <section class="panel" aria-labelledby="wake-troubleshoot">
+      <h2 id="wake-troubleshoot">🔍 PCが起きないときは？</h2>
+      <p class="callout"><strong>💡 まずスリープから起こせるか試すと、次に何を調べるか分かります。</strong></p>
+      <ul class="cards">
+        <li class="home-it-outcome" data-outcome="no">
+          <strong>✕ スリープからも起きない</strong>
+          <p><b>📡 合図の経路を確認</b>スマホはゲスト用ではない自宅Wi-Fiへ。PCは同じルーターに有線でつなぎ、アプリに登録したMACアドレスが有線LANのものか確認します。</p>
+          <p><b>⚙️ それでも起きない</b>メーカーの手順で、Wake-on-LANへの対応と設定を確認します。</p>
+        </li>
+        <li class="home-it-outcome" data-outcome="conditional">
+          <strong>△ スリープからは起きる</strong>
+          <p><b>✓ スリープ中は合図が届いている</b>シャットダウン後だけ起きない場合は、その状態からの起動に対応しているかをメーカーの案内で確認します。</p>
+        </li>
+      </ul>
     </section>
     <section class="panel" aria-labelledby="quiz-title">
       <h2 id="quiz-title">✅ 確認問題</h2>
@@ -73,6 +88,14 @@
           <label><input type="radio" name="answer" value="1" required>PCのLAN端子が合図を待ち受けられ、本体も対応している</label>
           <label><input type="radio" name="answer" value="2" required>スマホのWi-Fiを切れば、PCの機種に関係なく起動できる</label>
           <label><input type="radio" name="answer" value="3" required>デスクトップPCの電源ケーブルが抜けていても起動できる</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="2" data-correct="同じ設定でスリープから起こせたので、次はシャットダウン後の起動に対応しているかを確認します。" data-retry="同じスマホとアプリでスリープからは起きる点に注目しましょう。">
+        <fieldset>
+          <legend>スリープからは起きますが、同じ設定でシャットダウン後は起きません。次に何を確認しますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>アプリに登録するMACアドレスをWi-Fi用に変える</label>
+          <label><input type="radio" name="answer" value="2" required>メーカーの案内で、シャットダウン後の起動に対応しているかを見る</label>
         </fieldset>
         <button type="submit">答えを確認</button><output aria-live="polite"></output>
       </form>
