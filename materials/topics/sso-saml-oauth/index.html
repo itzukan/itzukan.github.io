@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SSO・SAML・OAuthの役割 | IT図鑑</title>
-  <meta name="description" content="1回の社内ログインで業務アプリを使い、外部アプリへの予定表の許可と区別します。">
+  <title>SAMLとOAuthの違いとは？SSOとアクセス許可を図解 | IT図鑑</title>
+  <meta name="description" content="SAMLはログイン結果を業務アプリに伝え、OAuthは別のアプリにデータへのアクセスを許可します。勤怠・経費のシングルサインオン（SSO）と、予定表の連携を図で見比べます。">
   <link rel="canonical" href="https://free.itzukan.com/materials/topics/sso-saml-oauth/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/it-passport-lesson.css">
@@ -22,32 +22,43 @@
   </header>
   <main class="wrap" data-feedback-material="topic-sso-saml-oauth">
     <p class="topic">セキュリティ・認証</p>
-    <h1>SSO・SAML・OAuthの役割</h1>
-    <p class="lead">1回の社内ログインで業務アプリを使い、外部アプリへの予定表の許可と区別します。</p>
+    <h1>SAMLとOAuthの違いとは？</h1>
+    <p class="lead"><strong>SAMLは「誰がログインしたか」を伝える</strong>仕組みです。<strong>OAuthは「アプリが何にアクセスしてよいか」を許可する</strong>仕組みです。</p>
     <section class="panel topic-figure" aria-labelledby="diagram-title">
-      <h2 id="diagram-title">図で仕組みを理解しよう</h2>
+      <h2 id="diagram-title">💡 ログインとアクセス許可を見比べる</h2>
       <ul class="parallel">
-        <li><span class="topic-icon" aria-hidden="true">🔑</span><strong>IdPで本人確認</strong></li>
-        <li><span class="topic-icon" aria-hidden="true">📨</span><strong>SAMLで認証結果を業務アプリへ</strong></li>
-        <li><span class="topic-icon" aria-hidden="true">📅</span><strong>OAuthで予定表APIの許可を渡す</strong></li>
+        <li>
+          <span class="topic-icon" aria-hidden="true">🔑</span>
+          <strong>SAMLで社内ログインを連携</strong>
+          <small>会社のログインサービス → 勤怠・経費アプリ</small>
+          <small>📨 「この社員はログイン済み」と伝える</small>
+          <small><b>結果</b>　1回のログインで両方を開ける（SSO）</small>
+        </li>
+        <li>
+          <span class="topic-icon" aria-hidden="true">📅</span>
+          <strong>OAuthで予定表へのアクセスを許可</strong>
+          <small>予定表サービス → 日程調整アプリ</small>
+          <small>🎫 「空き時間を読める」許可を渡す</small>
+          <small><b>結果</b>　日程調整アプリが空き時間を読める</small>
+        </li>
       </ul>
     </section>
     <section class="panel" aria-labelledby="point-title">
-      <h2 id="point-title">ポイント</h2>
-      <p>SSOは複数のサービスに同じログインで入れる利用体験です。SAMLは主に認証連携で使われる仕様の一つで、OAuthはAPIアクセスの委任を扱います。</p>
+      <h2 id="point-title">SSO（シングルサインオン）とは？</h2>
+      <p>SSOは、一度のログインで複数のサービスを使えることです。SAMLはそれを実現する方法の一つです。OpenID Connect（OIDC）もログインに使われます。</p>
     </section>
     <section class="panel" aria-labelledby="quiz-title">
       <h2 id="quiz-title">確認問題</h2>
-      <form class="quiz" data-answer="2" data-correct="正解。SSOは複数のサービスに同じログインで入れる利用体験です。SAMLは主に認証連携で使われる仕様の一つで、OAuthはAPIアクセスの委任を扱います。" data-retry="図とポイントを見返して、もう一度考えてみましょう。">
+      <form class="quiz" data-answer="2" data-correct="正解。予定表を読む許可にはOAuthを使います。図のSAMLは、社員がログインしたことを業務アプリへ伝える例です。" data-retry="図の「結果」を見比べて、もう一度考えてみましょう。">
         <fieldset>
-          <legend>SSOは具体的な通信仕様の名前？</legend>
-          <label><input type="radio" name="answer" value="1" required>必ずSAMLと同じ意味</label>
-          <label><input type="radio" name="answer" value="2" required>ログインをまとめる仕組みや体験を指す</label>
+          <legend>日程調整アプリに予定表の空き時間だけ読ませたい。図のどちらの仕組みを使いますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>SAML</label>
+          <label><input type="radio" name="answer" value="2" required>OAuth</label>
         </fieldset>
         <button type="submit">答えを確認</button>
         <output aria-live="polite"></output>
       </form>
-      <noscript><details><summary>答えを見る</summary><p>ログインをまとめる仕組みや体験を指す</p></details></noscript>
+      <noscript><details><summary>答えを見る</summary><p>OAuthを使い、空き時間の読み取りを許可します。</p></details></noscript>
     </section>
     <p><a href="/materials/topics/#security">セキュリティ・認証のほかの教材を見る →</a></p>
   <p class="related-instagram">🎬 <a href="https://www.instagram.com/reel/Ddin-uPk_bl/" target="_blank" rel="noopener noreferrer" data-analytics-event="related_reel_click" data-material-id="topic-sso-saml-oauth">関連するInstagram解説を見る ↗</a></p>
@@ -79,6 +90,6 @@
     </section>
     <!-- related-materials:end -->
   </main>
-  <footer class="wrap"><a href="/materials/">無料教材一覧</a> · <a href="https://openid.net/developers/specs/">OpenID Foundationの仕様一覧</a></footer>
+  <footer class="wrap"><a href="/materials/">無料教材一覧</a> · <a href="https://learn.microsoft.com/en-us/entra/identity-platform/saml-protocol-reference">MicrosoftのSAML解説</a> · <a href="https://www.rfc-editor.org/rfc/rfc6749">OAuth 2.0の仕様</a></footer>
 </body>
 </html>

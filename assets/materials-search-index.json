@@ -360,6 +360,11 @@
     "searchText": "● 無料図解＋確認問題 OpenID Connect（OIDC）とは？OAuthとの違い 予定表アプリを例に、ログインした人を確認する仕組みと、予定表を読む許可の違いを見比べます。 初心者向け セキュリティ・認証 教材を見る OpenID Connect（OIDC）とは？OAuthとの違い 図で仕組みを理解しよう ポイント 確認問題 Open ID Connect 認証 認可 IDトークン アクセストークン"
   },
   {
+    "path": "/materials/topics/sso-saml-oauth/",
+    "title": "SAMLとOAuthの違いとは？",
+    "searchText": "● 無料図解＋確認問題 SAMLとOAuthの違いとは？ 会社のシングルサインオン（SSO）と、日程調整アプリに予定表を読む許可を渡す流れを見比べます。 初心者向け セキュリティ・認証 教材を見る SAMLとOAuthの違いとは？ 💡 ログインとアクセス許可を見比べる SSO（シングルサインオン）とは？ 確認問題 SAML 2.0 OAuth 2.0 OAuth SAML 違い SSO シングルサインオン 認証 認可"
+  },
+  {
     "path": "/materials/it-passport/break-even/",
     "title": "🥤 ITパスポート入門 損益分岐点とは？",
     "searchText": "● 無料図解＋確認問題 🥤 ITパスポート入門 損益分岐点とは？ ジュースの販売数を動かして、赤字と黒字の境目を確かめます。固定費と変動費を使った計算問題もあります。 初心者向け ストラテジ系 教材を見る 損益分岐点とは？ 🥤 ジュースを何杯売ると赤字を抜ける？ 計算で何杯かを求める 確認問題 iパス アイパス 損益分岐点 BEP Break-Even Point 固定費 変動費 売上 販売量 利益 ストラテジ"
