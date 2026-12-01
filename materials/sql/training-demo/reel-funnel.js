@@ -12,6 +12,7 @@
   const sources = new Map([
     ['sql_intro_primary_foreign_key', 'keys'],
     ['sql_intro_left_join', 'left_join'],
+    ['sql_left_join_on_where', 'on_where'],
     ['sql_intro_group_by', 'group_by'],
     ['sql_home', 'home'],
   ]);
@@ -28,8 +29,9 @@
     else active = Date.now() - Number(sessionStorage.getItem(storageKey)) < 30 * 60 * 1000;
   } catch { /* The tagged landing URL is still usable without storage. */ }
 
-  const link = document.querySelector('#trialContinuation a');
-  for (const offer of [link, document.querySelector('#trialFirstCorrect a')]) {
+  const completionOffer = document.querySelector('#trialContinuation a');
+  const offers = [document.querySelector('#trialFirstCorrect a'), completionOffer];
+  for (const offer of offers) {
     const destination = new URL(offer.href);
     if (active) {
       for (const [name, value] of Object.entries(campaign)) destination.searchParams.set(name, value);
@@ -48,7 +50,13 @@
     window.addEventListener('itzukan:learning', event => {
       if (event.detail?.name === 'sql_demo_finished') track('trial_complete');
     });
-    link.addEventListener('click', () => track('paid_click'));
+    // Earlier funnels count only the completion offer for historical comparisons.
+    const trackedOffers = source === 'on_where' ? offers : [completionOffer];
+    for (const offer of trackedOffers) {
+      offer.addEventListener('click', () => {
+        window.gtag('event', `${prefix}_paid_click`, {click_location: offer.dataset.clickLocation});
+      });
+    }
   }
 
   if (!active) return;
@@ -56,5 +64,5 @@
   window.addEventListener('itzukan:learning', event => {
     if (event.detail?.name === 'sql_demo_complete') window.gtag('event', 'sql_reel_trial_complete');
   });
-  link.addEventListener('click', () => window.gtag('event', 'sql_reel_paid_click'));
+  completionOffer.addEventListener('click', () => window.gtag('event', 'sql_reel_paid_click'));
 })();
