@@ -73,10 +73,17 @@
     .panel:target { border-color: #8beaf6; }
     .topics { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; }
     .topics a { display: inline-flex; align-items: center; min-height: 44px; }
+    .home-it-groups { display: grid; gap: 10px; margin-top: 12px; }
+    .home-it-group { min-width: 0; padding: 8px 12px; border: 1px solid #344a66; border-radius: 8px; background: #0e192c; }
+    .home-it-group h3 { margin: 0; padding-block: 4px 8px; color: #b8f6ff; font-size: 1rem; }
+    .home-it-group ul { gap: 0; border-block-start: 1px solid #273b55; }
+    .home-it-group li + li { border-block-start: 1px solid #273b55; }
+    .home-it-group a { padding-inline: 0; overflow-wrap: anywhere; }
     @media (min-width: 690px) {
       .exam-subjects > .subject { grid-template-columns: 10rem minmax(0, 1fr); gap: 12px; }
       .subject-title { padding-block: 8px; }
       .exam-subtopics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .home-it-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
   </style>
 <link rel="stylesheet" href="/assets/materials-header.css?v=7"><script defer src="/assets/materials-header.js?v=7"></script><script defer src="/assets/material-pin-sync.js?v=13"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
@@ -588,16 +595,31 @@
     </section>
     <section id="home-it" class="panel subject" aria-labelledby="home-it-title">
       <h2 id="home-it-title">🛠️ 自宅ITハック</h2>
-      <ul>
-        <li><a href="/materials/home-it/wake-on-lan/" data-analytics-event="material_click" data-material-id="home-it-wake-on-lan" data-click-location="category_list">スマホで自宅のPCを起こす｜Wake-on-LAN入門</a></li>
-        <li><a href="/materials/home-it/morning-ac/" data-analytics-event="material_click" data-material-id="home-it-morning-ac" data-click-location="category_list">朝、暑い日だけ冷房をつける｜スマートホーム入門</a></li>
-        <li><a href="/materials/home-it/hallway-motion-light/" data-analytics-event="material_click" data-material-id="home-it-hallway-motion-light" data-click-location="category_list">夜、廊下を通ると照明がつく｜人感センサー入門</a></li>
-        <li><a href="/materials/home-it/nfc-bedtime/" data-analytics-event="material_click" data-material-id="home-it-nfc-bedtime" data-click-location="category_list">iPhoneをかざしておやすみモード｜NFCタグ入門</a></li>
-        <li><a href="/materials/home-it/guest-wifi-qr/" data-analytics-event="material_click" data-material-id="home-it-guest-wifi-qr" data-click-location="category_list">来客用Wi-FiにQRコードでつなぐ</a></li>
-        <li><a href="/materials/home-it/airplay-photos/" data-analytics-event="material_click" data-material-id="home-it-airplay-photos" data-click-location="category_list">iPhoneの写真をテレビに映す｜AirPlayと画面ミラーリング</a></li>
-        <li><a href="/materials/home-it/tv-standby-power/" data-analytics-event="material_click" data-material-id="home-it-tv-standby-power" data-click-location="category_list">テレビを消しても電気を使ってる？｜待機電力を測る</a></li>
-        <li><a href="/materials/home-it/door-open-alert/" data-analytics-event="material_click" data-material-id="home-it-door-open-alert" data-click-location="category_list">ドアを閉め忘れたらスマホに通知｜開閉センサー入門</a></li>
-      </ul>
+      <div class="home-it-groups">
+        <section class="home-it-group" aria-labelledby="home-it-automate">
+          <h3 id="home-it-automate"><span aria-hidden="true">⏰</span> 暮らしの操作を自動化する</h3>
+          <ul>
+            <li><a href="/materials/home-it/morning-ac/" data-analytics-event="material_click" data-material-id="home-it-morning-ac" data-click-location="category_list">朝、暑い日だけ冷房をつける</a></li>
+            <li><a href="/materials/home-it/hallway-motion-light/" data-analytics-event="material_click" data-material-id="home-it-hallway-motion-light" data-click-location="category_list">夜、廊下を通ると照明がつく</a></li>
+            <li><a href="/materials/home-it/nfc-bedtime/" data-analytics-event="material_click" data-material-id="home-it-nfc-bedtime" data-click-location="category_list">iPhoneをかざしておやすみモード</a></li>
+          </ul>
+        </section>
+        <section class="home-it-group" aria-labelledby="home-it-connect">
+          <h3 id="home-it-connect"><span aria-hidden="true">📶</span> スマホでつなぐ・操作する</h3>
+          <ul>
+            <li><a href="/materials/home-it/wake-on-lan/" data-analytics-event="material_click" data-material-id="home-it-wake-on-lan" data-click-location="category_list">スマホで自宅のPCを起こす</a></li>
+            <li><a href="/materials/home-it/guest-wifi-qr/" data-analytics-event="material_click" data-material-id="home-it-guest-wifi-qr" data-click-location="category_list">来客用Wi-FiにQRコードでつなぐ</a></li>
+            <li><a href="/materials/home-it/airplay-photos/" data-analytics-event="material_click" data-material-id="home-it-airplay-photos" data-click-location="category_list">iPhoneの写真をテレビに映す</a></li>
+          </ul>
+        </section>
+        <section class="home-it-group" aria-labelledby="home-it-monitor">
+          <h3 id="home-it-monitor"><span aria-hidden="true">🔔</span> 家の状態を確認する</h3>
+          <ul>
+            <li><a href="/materials/home-it/door-open-alert/" data-analytics-event="material_click" data-material-id="home-it-door-open-alert" data-click-location="category_list">ドアを閉め忘れたらスマホに通知</a></li>
+            <li><a href="/materials/home-it/tv-standby-power/" data-analytics-event="material_click" data-material-id="home-it-tv-standby-power" data-click-location="category_list">テレビを消しても電気を使ってる？</a></li>
+          </ul>
+        </section>
+      </div>
     </section>
     <section id="telework" class="panel subject" aria-labelledby="telework-title">
       <h2 id="telework-title">🏠 テレワーク</h2>
