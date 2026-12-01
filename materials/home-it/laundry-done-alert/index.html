@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>洗濯が終わったらスマホに通知｜洗濯機の終了通知｜IT図鑑</title>
+  <meta name="description" content="洗濯機の運転終了をスマホで受け取る仕組みを図解。パナソニックの「スマホで洗濯」を例に、通知の設定と届かないときの確認手順を紹介します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/home-it/laundry-done-alert/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <link rel="stylesheet" href="/assets/home-it-lesson.css?v=2">
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js?v=3"></script>
+</head>
+<body>
+  <header class="wrap" data-library-header>
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/categories/#home-it">自宅ITハックの教材一覧</a>
+  </header>
+  <main class="wrap" data-feedback-material="home-it-laundry-done-alert">
+    <p class="topic">自宅ITハック</p>
+    <h1>洗濯が終わったらスマホに通知</h1>
+    <p class="lead">別の部屋にいて終了音が聞こえなくても、スマホで気づけます。対応する洗濯機とメーカーのアプリを使ってみましょう。</p>
+
+    <section class="panel" aria-labelledby="laundry-flow">
+      <h2 id="laundry-flow">🧺 洗濯機からスマホに通知が届くまで</h2>
+      <p class="callout"><strong>💡 洗濯機が運転を終えたことを合図に、スマホへ通知が届きます。</strong></p>
+      <ol class="home-it-flow">
+        <li><span aria-hidden="true">🧺</span><div><strong>洗濯機｜選んだコースが終わる</strong><p>洗濯から乾燥までのコースなら、運転終了の合図はコース全体が終わったときです。</p></div></li>
+        <li><span aria-hidden="true">📶</span><div><strong>自宅Wi-Fi｜洗濯機が終了を伝える</strong><p>洗濯機がインターネットを通じて、連携したサービスに運転状況を伝えます。</p></div></li>
+        <li class="home-it-outcome" data-outcome="yes"><span aria-hidden="true">📱</span><div><strong>✓ スマホ｜運転終了の通知が出る</strong><p>通知を許可しておけば、洗濯機のアプリを画面に出していないときにも気づけます。</p></div></li>
+      </ol>
+    </section>
+
+    <section class="panel" aria-labelledby="laundry-try">
+      <h2 id="laundry-try">🛠️ 自宅で設定する</h2>
+      <p>パナソニックの「スマホで洗濯」の例です。洗濯機の型番で、アプリ連携に対応しているか確認します。</p>
+      <ol class="home-it-steps">
+        <li>メーカーの手順に沿って、洗濯機を自宅Wi-Fiにつなぎ、アプリに登録します。</li>
+        <li>アプリの「メニュー」から「通知設定」を開き、運転が終わったときのお知らせを選びます。</li>
+        <li>スマホ本体の設定でも「スマホで洗濯」の通知を許可します。</li>
+        <li>普段どおりに洗濯し、アプリからホーム画面に戻って待ちます。運転終了後、スマホに通知が出るか確認します。</li>
+      </ol>
+    </section>
+
+    <aside class="panel" aria-labelledby="laundry-check">
+      <h2 id="laundry-check">🔍 通知が見当たらないときは？</h2>
+      <ul class="cards">
+        <li><strong>⚙️ アプリの通知設定</strong><p>受け取りたい終了のお知らせが選ばれているか確認します。</p></li>
+        <li><strong>📱 スマホの通知設定</strong><p>アプリの通知が許可されているか、集中モードなどで表示が抑えられていないかを確認します。</p></li>
+      </ul>
+    </aside>
+
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">✅ 確認問題</h2>
+      <form class="quiz" data-answer="2" data-correct="アプリ側で受け取る通知を選び、スマホ側でもそのアプリの通知を許可します。" data-retry="アプリで受け取りたいお知らせを選んだあと、スマホがその通知を表示できる設定かを考えましょう。">
+        <fieldset>
+          <legend>洗濯機は登録済みです。アプリで運転終了の通知を選んでいて、スマホ本体でこのアプリの通知をオフにしています。どこを変えますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>洗濯コースを別のものに変更する</label>
+          <label><input type="radio" name="answer" value="2" required>スマホ本体でアプリの通知を許可する</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="note"><a href="https://panasonic.jp/wash/connect/faq.html">対応機種とアプリの機能（パナソニック）</a> · <a href="https://jpn.faq.panasonic.com/app/answers/detail/a_id/64305/p/18365">通知の設定（パナソニック）</a> · <a href="https://jpn.faq.panasonic.com/app/answers/detail/p/18365/a_id/64325">通知が届かないとき（パナソニック）</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/home-it/door-open-alert/" data-analytics-event="material_click" data-material-id="home-it-door-open-alert" data-click-location="related_lessons">
+            <strong>ドアを閉め忘れたらスマホに通知</strong>
+            <span>ドアが開いたままのときだけスマホに通知する仕組みを図解。磁石で開閉を検知する仕組みと、SwitchBotロックとハブで試す手順を紹介します。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/home-it/tv-standby-power/" data-analytics-event="material_click" data-material-id="home-it-tv-standby-power" data-click-location="related_lessons">
+            <strong>テレビを消しても電気を使ってる？</strong>
+            <span>電力測定対応のスマートプラグで、テレビの視聴中とリモコンで消したあとの消費電力を比べます。待機電力とW・kWhの違いを図解。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/home-it/nfc-bedtime/" data-analytics-event="material_click" data-material-id="home-it-nfc-bedtime" data-click-location="related_lessons">
+            <strong>iPhoneをかざしておやすみモード</strong>
+            <span>ベッド脇のNFCタグにiPhoneをかざして、おやすみモードをオン。ショートカットの設定と、月マークで確認する手順を図解します。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+</body>
+</html>
