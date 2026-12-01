@@ -1,30 +1,12 @@
 (() => {
   'use strict';
 
-  const sqliteAssets = 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.13.0/';
   const control = document.getElementById('monthly-sales-control');
   const run = document.getElementById('run-monthly-sales');
   const status = document.getElementById('monthly-sales-status');
   const result = document.getElementById('monthly-sales-result');
   const query = document.querySelector('.monthly-sql pre code').textContent;
   const orders = document.querySelectorAll('#monthly-sales-orders tbody tr');
-  let sqlite;
-
-  async function loadSqlite() {
-    if (!window.initSqlJs) {
-      await new Promise((resolve, reject) => {
-        const script = document.createElement('script');
-        script.src = sqliteAssets + 'sql-wasm.js';
-        script.onload = resolve;
-        script.onerror = () => {
-          script.remove();
-          reject(new Error('SQLite script failed to load'));
-        };
-        document.head.append(script);
-      });
-    }
-    return window.initSqlJs({ locateFile: file => sqliteAssets + file });
-  }
 
   control.hidden = false;
   run.addEventListener('click', async () => {
@@ -32,7 +14,8 @@
     result.hidden = true;
     status.textContent = 'SQLを実行しています…';
     try {
-      sqlite ??= await loadSqlite();
+      const { loadLessonSqlite } = await import('/assets/lesson-sqlite.js');
+      const sqlite = await loadLessonSqlite();
       const db = new sqlite.Database();
       try {
         db.run('CREATE TABLE orders (order_date TEXT NOT NULL, amount INTEGER NOT NULL)');

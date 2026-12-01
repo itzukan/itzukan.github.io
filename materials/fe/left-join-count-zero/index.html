@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LEFT JOINで注文0件も数える｜COUNT(*)とCOUNT(列)の違い｜IT図鑑</title>
-  <meta name="description" content="同じ顧客表と注文表から、COUNT(*)では注文がない顧客が1件、COUNT(注文ID)では0件になる理由を図で学びます。">
+  <meta name="description" content="LEFT JOINで注文のない顧客が1件と数えられる理由を図解。同じ顧客表と注文表でCOUNT(*)とCOUNT(注文ID)を実行し、1件と0件の違いをブラウザで確かめられます。">
   <link rel="canonical" href="https://free.itzukan.com/materials/fe/left-join-count-zero/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/it-passport-lesson.css">
@@ -21,6 +21,16 @@
     .count-zero-flow .correct-count { background: #193d43; color: #b8f6ff; font-weight: 700; }
     .count-zero-flow .count-arrow { text-align: center; margin: 8px 0; color: #b8f6ff; }
     .count-zero-flow .count-results th, .count-zero-flow .count-results td { padding-inline: 5px; }
+    .count-actions { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr); gap: 8px; max-width: 25rem; margin-block: 12px; }
+    .count-actions button { min-height: 44px; padding: 7px 5px; border: 1px solid #57718d; border-radius: 8px; background: #1d3049; color: #eef5ff; font: inherit; font-weight: 700; cursor: pointer; }
+    .count-actions button:hover, .count-actions button:focus-visible { border-color: #8beaf6; }
+    .count-actions button:disabled { opacity: .65; cursor: wait; }
+    .count-actions code { display: block; color: #b8f6ff; font-size: .8rem; overflow-wrap: anywhere; }
+    .count-practice [role="status"] { color: #c1d0e4; font-size: .9rem; }
+    .count-practice [role="status"]:empty { display: none; }
+    .count-practice tr.different td { background: #193d43; color: #b8f6ff; font-weight: 750; }
+    .count-practice details, .count-zero-flow details { margin-top: 12px; }
+    .count-practice pre, .count-zero-flow pre { padding: 10px; background: #0e192c; border-radius: 6px; white-space: pre-wrap; overflow-wrap: anywhere; }
     .sql-trial-link {
       display: inline-flex;
       align-items: center;
@@ -38,6 +48,7 @@
   <script defer src="/assets/analytics.js"></script>
   <script defer src="/assets/it-passport-quiz.js?v=2"></script>
   <script defer src="/assets/material-feedback.js"></script>
+  <script type="module" src="./run-counts.js"></script>
 </head>
 <body>
   <header data-library-header class="wrap">
@@ -54,12 +65,12 @@
       <p class="callout"><strong>💡 <code>COUNT(*)</code> は行を数え、<code>COUNT(o.order_id)</code> は注文IDがある行を数えます。</strong></p>
       <h3>① 顧客表と注文表を用意する</h3>
       <div class="duo">
-        <table class="fe-table">
+        <table class="fe-table" id="count-customers">
           <caption>顧客表 <code>customers</code></caption>
           <thead><tr><th scope="col">顧客ID</th><th scope="col">名前</th></tr></thead>
           <tbody><tr><td>1</td><td>佐藤</td></tr><tr><td>2</td><td>山田</td></tr></tbody>
         </table>
-        <table class="fe-table">
+        <table class="fe-table" id="count-orders">
           <caption>注文表 <code>orders</code></caption>
           <thead><tr><th scope="col">注文ID</th><th scope="col">顧客ID</th></tr></thead>
           <tbody><tr><td>201</td><td>1</td></tr><tr><td>202</td><td>1</td></tr></tbody>
@@ -86,14 +97,33 @@
       <p>山田さんは<strong>結合結果に1行</strong>あります。その行の注文IDは <code>NULL</code> なので、<strong>注文数は0件</strong>です。注文IDには、実際の注文なら必ず値が入ります。</p>
       <details>
         <summary>図と同じSQLを見る</summary>
-        <pre><code>SELECT c.customer_id, c.name,
-       COUNT(*) AS joined_rows,
-       COUNT(o.order_id) AS order_count
+        <pre><code id="count-query">SELECT c.customer_id, c.name,
+       <span data-count-list><span data-count-term="joined_rows">COUNT(*) AS joined_rows</span>,
+       <span data-count-term="order_count">COUNT(o.order_id) AS order_count</span></span>
 FROM customers AS c
 LEFT JOIN orders AS o
   ON c.customer_id = o.customer_id
 GROUP BY c.customer_id, c.name
 ORDER BY c.customer_id;</code></pre>
+      </details>
+    </section>
+
+    <section class="panel count-practice" id="count-practice" aria-labelledby="count-practice-title" hidden>
+      <h2 id="count-practice-title">同じ表で2つのCOUNTを実行する</h2>
+      <p>両方のボタンを押して、注文のない山田さんの件数を見比べましょう。</p>
+      <div class="count-actions">
+        <button type="button" data-run-count="joined_rows">行を数える<code>COUNT(*)</code></button>
+        <button type="button" data-run-count="order_count">注文IDを数える<code>COUNT(o.order_id)</code></button>
+      </div>
+      <p id="count-status" role="status"></p>
+      <table id="count-output" class="fe-table" hidden>
+        <caption>SQLの実行結果</caption>
+        <thead><tr><th scope="col">名前</th><th scope="col">結合後の行数</th><th scope="col">注文IDの件数</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <details id="count-last-query" hidden>
+        <summary>実行したSQLを見る</summary>
+        <pre><code></code></pre>
       </details>
     </section>
 
