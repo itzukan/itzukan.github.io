@@ -20,6 +20,7 @@
     .join-comparison tfoot td { padding: 8px 4px; background: #1d3049; font-weight: 750; }
     .join-comparison .unmatched-note { color: #ffd8a0; }
     .join-comparison .retained-note { color: #b8f6ff; }
+    .join-followup a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 750; }
     .sql-trial-link {
       display: inline-flex;
       align-items: center;
@@ -54,6 +55,7 @@
         <table class="fe-table"><caption>LEFT JOIN · 3行</caption><thead><tr><th scope="col">顧客ID</th><th scope="col">名前</th><th scope="col">注文ID</th></tr></thead><tbody><tr><td>1</td><td>佐藤</td><td>201</td></tr><tr><td>1</td><td>佐藤</td><td>202</td></tr><tr><td class="one">2</td><td class="one">山田</td><td class="one">NULL</td></tr></tbody><tfoot><tr><td colspan="3" class="retained-note">山田の行も残る</td></tr></tfoot></table>
       </div>
       <p class="callout"><strong>INNER JOINは注文と一致した顧客だけ。</strong> LEFT JOINは左の顧客を全員残すので、山田の注文IDは<strong>NULL（値なし）</strong>になります。佐藤のように注文が2件あれば、どちらも2行になります。</p>
+      <p class="join-followup"><a href="/materials/sql/left-join-on-where/#sql-comparison" data-analytics-event="material_click" data-material-id="sql-left-join-on-where" data-click-location="left_join_comparison">ONとWHEREで結果が変わる理由を試す →</a></p>
     </section>
     <section class="panel" aria-labelledby="quiz-title">
       <h2 id="quiz-title">確認問題</h2>
