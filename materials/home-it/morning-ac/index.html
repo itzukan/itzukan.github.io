@@ -47,9 +47,19 @@
         <li>スマートリモコンに自宅のエアコンを登録し、アプリから冷房が入ることを確認します。</li>
         <li>対応する温湿度計を登録します。エアコンの風や直射日光が直接当たらない場所で室温を測ります。</li>
         <li>自動化を作ります。SwitchBotの設定例では、<strong>「いつ」＝平日6:30、「かつ」＝室温28℃以上、「実行」＝冷房ON</strong> です。</li>
-        <li>確認用に数分先の時刻を設定し、条件を満たす場合と満たさない場合を試します。確認できたら希望する曜日と時刻に戻します。</li>
       </ol>
       <p class="note">28℃はこの教材の判定例です。ここで指定する室温の条件と、エアコンに送る設定温度は別々に決められます。</p>
+    </section>
+    <section class="panel" aria-labelledby="ac-test">
+      <h2 id="ac-test">🧪 明日の朝を待たずに試す</h2>
+      <p class="callout"><strong>💡 家にいる間に、数分先の時刻で「冷房が入る」と「そのまま」の両方を確認します。</strong></p>
+      <p>温湿度計の表示が<strong>26℃</strong>の場合の例です。本体の運転を止めた状態から、それぞれ試します。</p>
+      <ol class="home-it-flow">
+        <li><span aria-hidden="true">🕒</span><div><strong>確認用の時刻をセット</strong><p>「いつ」を今日の数分後にします。「かつ」の温度を変えて、次の2通りを試します。</p></div></li>
+        <li class="home-it-outcome" data-outcome="idle"><span aria-hidden="true">🌡️</span><div><strong>− 27℃以上に設定 → 冷房は入らない</strong><p>室温26℃は条件を満たさないので、エアコンが止まったままか確認します。</p></div></li>
+        <li class="home-it-outcome" data-outcome="yes"><span aria-hidden="true">❄️</span><div><strong>✓ 25℃以上に設定 → 冷房が入る</strong><p>「いつ」を再び数分先に変更します。室温26℃なら、時刻になったときに本体が冷房運転を始めるか確認します。</p></div></li>
+      </ol>
+      <p class="note">室温が変わったら、温湿度計の表示を見て試す温度を調整します。確認後は、時刻と温度の条件を<strong>平日6:30・室温28℃以上</strong>など、使いたい設定に戻します。</p>
     </section>
     <section class="panel" aria-labelledby="quiz-title">
       <h2 id="quiz-title">✅ 確認問題</h2>
@@ -59,6 +69,14 @@
           <label><input type="radio" name="answer" value="1" required>6:30に冷房が入る</label>
           <label><input type="radio" name="answer" value="2" required>6:45に冷房が入る</label>
           <label><input type="radio" name="answer" value="3" required>この設定からは冷房ONの指示が出ない</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="2" data-correct="室温26℃は25℃以上の条件を満たします。数分先の時刻を設定すれば、今日のうちに冷房が入るか確認できます。" data-retry="「かつ」の温度は、温湿度計が測った室温と比べます。">
+        <fieldset>
+          <legend>温湿度計は26℃です。数分後に冷房が入ることを試すなら、「かつ」の条件はどちらにしますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>室温が27℃以上</label>
+          <label><input type="radio" name="answer" value="2" required>室温が25℃以上</label>
         </fieldset>
         <button type="submit">答えを確認</button><output aria-live="polite"></output>
       </form>
