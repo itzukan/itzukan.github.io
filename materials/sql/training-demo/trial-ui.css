@@ -63,6 +63,7 @@ body[data-view="mission"] #progress{grid-column:3;grid-row:1;justify-self:end;ma
 .site-header #accountMenu{margin:0;padding:0;border:0;border-radius:0}
 
 .trial-site-header { border-bottom: 1px solid #29354a; }
+.trial-site-header > .materials-header { max-width: 1100px; margin-inline: auto; padding-inline: 16px; }
 .trial-site-header nav, .trial-footer { width: min(1100px, 100%); margin: auto; padding: 10px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .trial-site-header a, .trial-footer a { color: #d3def0; }
 .trial-site-header .trial-buy { margin-left: auto; color: #e4c582; }
@@ -101,3 +102,13 @@ body[data-view="mission"] #progress{grid-column:3;grid-row:1;justify-self:end;ma
 #gradeGuide:empty { display: none; }
 .trial-chapter-link { color: #e0e8f7; display: flex; align-items: center; }
 #chapterBottom.trial-chapter-link { justify-content: center; }
+
+.trial-intro { margin: 4px 0 16px; }
+body[data-view="mission"] .trial-intro h1 {
+  margin: 0 0 4px;
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+.trial-intro p { margin: 2px 0 0; color: #cbd5e1; font-size: .9rem; }
+.trial-intro strong { color: #f0dfba; }

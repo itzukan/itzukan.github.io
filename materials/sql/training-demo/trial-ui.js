@@ -9,6 +9,7 @@ const key = 'itzukan-sql-course-preview-drafts-v1';
 const doneKey = 'itzukan-sql-course-preview-completed-v1';
 const legacyKey = 'itzukan-sql-course-preview-correct-sql-v1';
 const trialIds = problems.map(problem => problem.id);
+const trialPageTitle = document.title;
 let current = 0, worker, seq = 0, ready = false, last = null, executedSql = null;
 let unsavedCompletion = null;
 
@@ -91,26 +92,33 @@ function progress() {
   $('trialContinuation').hidden = completedCount !== trialIds.length;
 }
 
-function selectMission(id, push = true) {
-  const position = trialIds.indexOf(id);
-  if (position < 0) return;
-  $('missionSelect').value = String(id);
-  show(position);
-  progress();
-  if (push) {
-    const url = new URL(location.href);
-    url.searchParams.delete('q');
-    url.searchParams.set('mission', String(id).padStart(2, '0'));
-    history.pushState(null, '', url);
-  }
-  document.title = '問題' + String(id).padStart(2, '0') + '｜' + problems[position].title + '｜SQL無料体験';
-  window.scrollTo(0, 0);
+function selectMission(id) {
+  if (!trialIds.includes(id)) return;
+  const url = new URL(location.href);
+  url.searchParams.delete('q');
+  url.searchParams.set('mission', String(id).padStart(2, '0'));
+  history.pushState(null, '', url);
+  route();
 }
 
 function route() {
   const params = new URLSearchParams(location.search);
-  const id = Number(params.get('mission') ?? params.get('q'));
-  selectMission(trialIds.includes(id) ? id : trialIds[0], false);
+  const requestedId = Number(params.get('mission') ?? params.get('q'));
+  const hasMission = trialIds.includes(requestedId);
+  const id = hasMission ? requestedId : trialIds[0];
+  const position = trialIds.indexOf(id);
+  $('trialTopics').hidden = hasMission;
+  $('missionSelect').value = String(id);
+  show(position);
+  progress();
+  document.title = hasMission
+    ? '問題' + String(id).padStart(2, '0') + '｜' + problems[position].title + '｜SQL無料体験'
+    : trialPageTitle;
+  if (location.hash === '#missionView') {
+    $('missionView').scrollIntoView();
+  } else {
+    window.scrollTo(0, 0);
+  }
 }
 
 for (const id of trialIds) {
