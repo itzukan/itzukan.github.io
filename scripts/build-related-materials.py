@@ -216,12 +216,14 @@ GROUPS = {
     'fe/digital-signature': 'fe/digital-signature it-passport/hash-vs-encryption fe-b-security/download-integrity it-passport/security-cia',
     'fe-b/array-move-zeroes': 'fe-b/array-move-zeroes fe-b/filter-copy fe-b/shift-right fe-b/reverse-copy',
     'fe-b/undo-redo-stacks': 'fe-b/undo-redo-stacks fe-b/stack-top fe-b/stack-brackets fe/stack-queue',
-    '自宅ITハック': 'home-it/wake-on-lan home-it/morning-ac home-it/hallway-motion-light home-it/nfc-bedtime network/remote-desktop telework/room-wifi home-it/guest-wifi-qr home-it/airplay-photos home-it/tv-standby-power',
+    '自宅ITハック': 'home-it/wake-on-lan home-it/morning-ac home-it/hallway-motion-light home-it/nfc-bedtime network/remote-desktop telework/room-wifi home-it/guest-wifi-qr home-it/airplay-photos home-it/tv-standby-power home-it/door-open-alert',
     'SQLの月別集計': 'sql/monthly-sales fe/left-join-count-zero fe/left-join sql/index-search-update',
 }
 
 
 OVERRIDES = {
+    'home-it/door-open-alert': ['home-it/hallway-motion-light', 'home-it/morning-ac', 'home-it/nfc-bedtime'],
+    'home-it/hallway-motion-light': ['home-it/door-open-alert', 'home-it/morning-ac', 'home-it/nfc-bedtime'],
     'home-it/tv-standby-power': ['home-it/airplay-photos', 'home-it/wake-on-lan', 'home-it/hallway-motion-light'],
     'home-it/airplay-photos': ['home-it/guest-wifi-qr', 'home-it/tv-standby-power', 'telework/screen-sharing'],
     'home-it/guest-wifi-qr': ['telework/room-wifi', 'home-it/airplay-photos', 'home-it/nfc-bedtime'],
