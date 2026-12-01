@@ -96,7 +96,8 @@
           || (link.matches('.series-start') ? link.closest('article')?.querySelector('h2')?.textContent : null);
         const title = (heading || link.dataset.searchTitle || text).replace(/\s+/g, ' ').trim();
         if (!title) return [];
-        return [{title, path: target.pathname + target.hash, searchText: normalize(title + ' ' + text)}];
+        const searchText = normalize([title, text, link.dataset.searchAliases || ''].join(' '));
+        return [{title, path: target.pathname + target.hash, searchText}];
       });
     }
 
