@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>IAM Roles Anywhereとは？ | IT図鑑</title>
-  <meta name="description" content="AWS外の社内サーバーへ、固定のAWS認証情報を配らずにS3の権限を渡す例です。">
+  <meta name="description" content="AWS IAM Roles Anywhereとは、AWS外のサーバーやアプリがX.509証明書で認証し、IAMロールの一時認証情報を取得する仕組みです。社内サーバーからS3へ接続する例を図解します。">
   <link rel="canonical" href="https://free.itzukan.com/materials/topics/iam-roles-anywhere/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/it-passport-lesson.css">
@@ -23,7 +23,7 @@
   <main class="wrap" data-feedback-material="topic-iam-roles-anywhere">
     <p class="topic">クラウド・AWS</p>
     <h1>IAM Roles Anywhereとは？</h1>
-    <p class="lead">AWS外の社内サーバーへ、固定のAWS認証情報を配らずにS3の権限を渡す例です。</p>
+    <p class="lead">AWS IAM Roles Anywhereとは、AWS外のサーバーやアプリがX.509証明書を使ってIAMロールの一時認証情報を取得する仕組みです。ここでは社内サーバーからS3に接続する例を使い、長期アクセスキーを配らずに権限を渡す流れを図解します。</p>
     <section class="panel topic-figure" aria-labelledby="diagram-title">
       <h2 id="diagram-title">図で仕組みを理解しよう</h2>
       <ol class="sequential">
