@@ -13,6 +13,7 @@
     ['sql_intro_primary_foreign_key', 'keys'],
     ['sql_intro_left_join', 'left_join'],
     ['sql_left_join_on_where', 'on_where'],
+    ['sql_index_search_update', 'index_search_update'],
     ['sql_intro_group_by', 'group_by'],
     ['sql_home', 'home'],
   ]);
@@ -51,7 +52,7 @@
       if (event.detail?.name === 'sql_demo_finished') track('trial_complete');
     });
     // Earlier funnels count only the completion offer for historical comparisons.
-    const trackedOffers = source === 'on_where' ? offers : [completionOffer];
+    const trackedOffers = ['on_where', 'index_search_update'].includes(source) ? offers : [completionOffer];
     for (const offer of trackedOffers) {
       offer.addEventListener('click', () => {
         window.gtag('event', `${prefix}_paid_click`, {click_location: offer.dataset.clickLocation});
