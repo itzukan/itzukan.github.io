@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="/assets/it-passport-lesson.css">
   <link rel="stylesheet" href="/assets/related-materials.css">
   <link rel="stylesheet" href="/assets/materials-header.css?v=7">
-  <link rel="stylesheet" href="/assets/home-it-lesson.css?v=3">
+  <link rel="stylesheet" href="/assets/home-it-lesson.css?v=5">
   <script defer src="/assets/materials-header.js?v=7"></script>
   <script defer src="/assets/material-pin-sync.js?v=13"></script>
   <script defer src="/assets/materials-search.js?v=8"></script>
@@ -28,6 +28,10 @@
 
     <section class="panel" aria-labelledby="door-flow">
       <h2 id="door-flow">🚪 ドアを開けてから、通知が届くまで</h2>
+      <figure class="home-it-scene">
+        <img src="opening-scene.webp" width="1536" height="1024" alt="玄関のドアが開いてセンサーが離れ、スマホに通知が表示される">
+        <figcaption>玄関のドアが設定した時間を超えて開いたままだと、スマホに通知が届きます。</figcaption>
+      </figure>
       <p class="callout"><strong>💡 開いた時間を測ります。設定した時間まで開き続けたときだけ知らせます。</strong></p>
       <ol class="home-it-flow">
         <li><span aria-hidden="true">🧲</span><div><strong>ドアが開いて、磁石がセンサーから離れる</strong><p>センサーが開いたことを検知し、時間を測り始めます。</p></div></li>
@@ -40,13 +44,18 @@
     </section>
 
     <section class="panel" aria-labelledby="door-try">
-      <h2 id="door-try">🛠️ 自宅で試す</h2>
-      <p>開閉を検知できる機器と、開いたままの時間を指定して通知できる機能が必要です。ここではSwitchBotロックと対応ハブの例を使います。</p>
-      <ol class="home-it-steps">
-        <li>メーカーの手順に沿って、センサーを内蔵したロックと磁石を取り付けます。ドアを開け閉めして、アプリの開閉表示が切り替わるか確認します。</li>
-        <li>ロックとハブをアプリに登録し、スマホの設定とアプリ内の両方で通知を許可します。</li>
-        <li>ロックの設定で「アラート」を開き、「ドアが閉まっていません」を有効にして、知らせてほしい時間を指定します。</li>
-        <li>スマホをホーム画面に戻し、設定時間より前に閉める場合と、その時間まで開けておく場合の両方を試します。</li>
+      <h2 id="door-try">🛠️ SwitchBotで閉め忘れ通知を設定する</h2>
+      <h3>用意するもの</h3>
+      <ul>
+        <li>🔑 <strong>SwitchBot ロックと付属の磁石</strong>。ドアの開閉を検知します。</li>
+        <li>📡 <strong>SwitchBot ハブ2と自宅Wi-Fi</strong>。ロック本体の警告音に加え、スマホにも通知する構成です。</li>
+        <li>📱 <strong>SwitchBotアプリ</strong>。スマホの設定でも通知を許可します。</li>
+      </ul>
+      <ol class="home-it-steps" role="list">
+        <li><div class="home-it-step"><span class="home-it-step-number" aria-hidden="true">1</span><strong class="home-it-step-title">ロックとハブ2を登録する</strong><div class="home-it-step-detail">取り付け手順に沿って磁石を設置し、ドアを開け閉めしたときにアプリの開閉表示が切り替わることを確認します。</div></div></li>
+        <li><div class="home-it-step"><span class="home-it-step-number" aria-hidden="true">2</span><strong class="home-it-step-title">アプリ通知をオンにする</strong><div class="home-it-step-detail">右下の<b>「プロフィール」</b>→<b>「設定」</b>→<b>「アプリ通知」</b>をオンにします。</div></div></li>
+        <li><div class="home-it-step"><span class="home-it-step-number" aria-hidden="true">3</span><strong class="home-it-step-title">閉め忘れまでの時間を選ぶ</strong><div class="home-it-step-detail"><b>「ホーム」</b>からロックを開き、右上の歯車 →<b>「アラート」</b>→<b>「ドアが閉まっていません」</b>をオンにして、通知までの時間を選びます。</div></div></li>
+        <li><div class="home-it-step"><span class="home-it-step-number" aria-hidden="true">4</span><strong class="home-it-step-title">閉めた場合と開けたままの場合を試す</strong><div class="home-it-step-detail">指定時間より前に閉めた場合と、指定時間まで開けたままの場合を比べます。開けたままのときにスマホへ通知が届けば確認完了です。</div></div></li>
       </ol>
     </section>
 

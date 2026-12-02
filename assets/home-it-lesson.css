@@ -15,7 +15,17 @@
 .home-it-outcome strong { display: block; color: var(--outcome); font-size: 1rem; }
 .home-it-outcome p { margin-top: 4px; font-size: .9rem; }
 .home-it-outcome b { display: block; }
-.home-it-steps { margin-bottom: 0; padding-inline-start: 1.5em; }
-.home-it-steps li + li { margin-top: 8px; }
+.home-it-steps { margin-bottom: 0; padding: 0; list-style: none; }
+.home-it-steps > li + li { margin-top: 12px; }
+.home-it-step { display: grid; grid-template-columns: 1.8rem minmax(0, 1fr); gap: .25rem .55rem; }
+.home-it-step-number { display: grid; place-items: center; align-self: start; border-radius: .4rem; background: #9cebf4; color: #102033; font-weight: 800; line-height: 1.8rem; }
+.home-it-step-title { color: #f2f7ff; line-height: 1.8rem; }
+.home-it-step-detail { grid-column: 2; }
+.home-it-step-detail b { color: #9cebf4; }
+
 .home-it-branches div { position: relative; }
 .home-it-branches div::before { content: "↓"; position: absolute; bottom: 100%; inset-inline-start: 12px; color: #8beaf6; line-height: 18px; }
+
+.home-it-scene { margin: 0 0 1rem; }
+.home-it-scene img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.home-it-scene figcaption { margin-top: .5rem; }

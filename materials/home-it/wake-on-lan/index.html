@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="/assets/it-passport-lesson.css">
   <link rel="stylesheet" href="/assets/related-materials.css">
   <link rel="stylesheet" href="/assets/materials-header.css?v=7">
-  <link rel="stylesheet" href="/assets/home-it-lesson.css?v=3">
+  <link rel="stylesheet" href="/assets/home-it-lesson.css?v=5">
   <script defer src="/assets/materials-header.js?v=7"></script>
   <script defer src="/assets/material-pin-sync.js?v=13"></script>
   <script defer src="/assets/materials-search.js?v=8"></script>
@@ -28,6 +28,10 @@
 
     <section class="panel" aria-labelledby="wake-flow">
       <h2 id="wake-flow">📱 スマホのアプリからPCが起きるまで</h2>
+      <figure class="home-it-scene">
+        <img src="opening-scene.webp" width="1536" height="1024" alt="手元のスマホから、隣の部屋にある有線LAN接続のPCへ起動の合図を送る">
+        <figcaption>スマホのアプリから自宅のネットワークを通じて、隣の部屋のPCに起動の合図を送ります。</figcaption>
+      </figure>
       <p class="callout"><strong>💡 Wake-on-LAN（ウェイク・オン・ラン）は、ネットワーク経由でPCを起こす機能です。</strong></p>
       <ol class="home-it-flow">
         <li><span aria-hidden="true">📱</span><div><strong>Wake-on-LAN対応アプリを開く</strong><p>最初に、自宅PCでLANケーブルをつないでいる機器（有線LANアダプター）のMACアドレスをアプリに登録します。</p></div></li>
@@ -56,11 +60,11 @@
 
     <section class="panel" aria-labelledby="wake-try">
       <h2 id="wake-try">🛠️ 自宅で試す</h2>
-      <ol class="home-it-steps">
-        <li>自分のPCを有線LAN、スマホを同じ自宅ネットワークのWi-Fiにつなぎます。</li>
-        <li>PCメーカーの手順でWake-on-LANに対応しているか確認します。必要なら、機種の手順に沿って有効にします。</li>
-        <li>Windowsのネットワーク設定で<strong>イーサネット（有線LAN）のMACアドレス</strong>を確認し、スマホのWake-on-LAN対応アプリに登録します。同じPCでも、有線LANとWi-FiにはそれぞれMACアドレスがあります。</li>
-        <li>PCをスリープにして、スマホから合図を送ります。復帰できたら、メーカーが対応を案内している機種でシャットダウン後も試します。</li>
+      <ol class="home-it-steps" role="list">
+        <li><div class="home-it-step"><span class="home-it-step-number" aria-hidden="true">1</span><strong class="home-it-step-title">PCとスマホを自宅ネットワークにつなぐ</strong><div class="home-it-step-detail">自分のPCを有線LAN、スマホを同じ自宅ネットワークのWi-Fiにつなぎます。</div></div></li>
+        <li><div class="home-it-step"><span class="home-it-step-number" aria-hidden="true">2</span><strong class="home-it-step-title">PCのWake-on-LAN対応を確認する</strong><div class="home-it-step-detail">PCメーカーの手順でWake-on-LANに対応しているか確認します。必要なら、機種の手順に沿って有効にします。</div></div></li>
+        <li><div class="home-it-step"><span class="home-it-step-number" aria-hidden="true">3</span><strong class="home-it-step-title">有線LANのMACアドレスを確認する</strong><div class="home-it-step-detail">Windowsのネットワーク設定で<strong>イーサネット（有線LAN）のMACアドレス</strong>を確認し、スマホのWake-on-LAN対応アプリに登録します。同じPCでも、有線LANとWi-FiにはそれぞれMACアドレスがあります。</div></div></li>
+        <li><div class="home-it-step"><span class="home-it-step-number" aria-hidden="true">4</span><strong class="home-it-step-title">スリープから起こしてみる</strong><div class="home-it-step-detail">PCが起動中に自宅Wi-Fiに接続したスマホのFingで自身のPCの詳細画面を開いておきます。PCをスリープにして、詳細画面の<b>「Wake on LAN」</b>から合図を送ります。復帰できたら、メーカーが対応を案内している機種でシャットダウン後も試します。</div></div></li>
       </ol>
     </section>
 
@@ -99,7 +103,7 @@
         <button type="submit">答えを確認</button><output aria-live="polite"></output>
       </form>
     </section>
-    <p class="note"><a href="https://learn.microsoft.com/en-us/windows/win32/power/system-power-states#wake-on-lan-behavior">Windowsの電源状態とWake-on-LAN（Microsoft）</a></p>
+    <p class="note"><a href="https://learn.microsoft.com/en-us/windows/win32/power/system-power-states#wake-on-lan-behavior">Windowsの電源状態とWake-on-LAN（Microsoft）</a> · <a href="https://help.fing.com/hc/en-us/articles/26496527350300-Device-View">機器詳細のWake on LAN（Fing）</a></p>
 
     <!-- related-materials:start -->
     <section class="related-materials" aria-labelledby="related-title">

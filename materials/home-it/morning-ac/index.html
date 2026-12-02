@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>朝、暑い日だけ冷房をつける｜スマートホーム入門｜IT図鑑</title>
+  <title>朝、暑い日だけ冷房をつける｜SwitchBotの設定手順｜IT図鑑</title>
   <meta name="description" content="平日の朝6時半、室温が28℃以上なら冷房をオン。温湿度計とスマートリモコンで、時刻と温度を組み合わせる自動化を図解します。">
   <link rel="canonical" href="https://free.itzukan.com/materials/home-it/morning-ac/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/it-passport-lesson.css">
   <link rel="stylesheet" href="/assets/related-materials.css">
   <link rel="stylesheet" href="/assets/materials-header.css?v=7">
-  <link rel="stylesheet" href="/assets/home-it-lesson.css?v=3">
+  <link rel="stylesheet" href="/assets/home-it-lesson.css?v=5">
   <script defer src="/assets/materials-header.js?v=7"></script>
   <script defer src="/assets/material-pin-sync.js?v=13"></script>
   <script defer src="/assets/materials-search.js?v=8"></script>
@@ -24,28 +24,41 @@
   <main class="wrap" data-feedback-material="home-it-morning-ac">
     <p class="topic"><a class="home-it-back" href="/materials/categories/#home-it">← 自宅ITハックの教材一覧へ</a></p>
     <h1>朝、暑い日だけ冷房をつける</h1>
-    <p class="lead">平日の朝6:30。室温が28℃以上なら、起きる前に冷房が入る。涼しい日はそのままです。</p>
+    <p class="lead">平日の朝6:30。室温が28℃以上なら、起きる前に冷房が入る。涼しい日はそのままです。SwitchBotアプリで設定します。</p>
 
     <section class="panel" aria-labelledby="ac-flow">
       <h2 id="ac-flow">⏰ 6:30になったら、室温で分岐</h2>
+      <figure class="home-it-scene">
+        <img src="opening-scene.webp" width="1536" height="1024" alt="朝の寝室で、時計と温度センサーの近くに冷房が動く様子が描かれている">
+        <figcaption>平日の朝6:30に室温が28℃以上なら、起きる前に冷房をつけます。</figcaption>
+      </figure>
       <p class="callout"><strong>💡 時刻を合図にして、その時点の室温を確認します。</strong></p>
       <ol class="home-it-flow">
         <li><span aria-hidden="true">🕡</span><div><strong>いつ｜平日の朝6:30</strong><p>設定した曜日と時刻に、室温を確認します。</p></div></li>
         <li><span aria-hidden="true">🌡️</span><div><strong>かつ｜室温が28℃以上？</strong><p>温湿度計が測った室温で判定します。</p></div></li>
       </ol>
       <div class="home-it-branches">
-        <div class="home-it-outcome" data-outcome="yes"><strong>✓ 冷房をつける</strong><p><b>28℃以上</b>　スマートリモコンが赤外線で冷房ONを送ります。</p></div>
+        <div class="home-it-outcome" data-outcome="yes"><strong>✓ 冷房をつける</strong><p><b>28℃以上</b>　SwitchBot ハブ2が赤外線で冷房ONを送ります。</p></div>
         <div class="home-it-outcome" data-outcome="idle"><strong>− そのまま</strong><p><b>28℃未満</b>　冷房ONの合図を送りません。</p></div>
       </div>
     </section>
 
     <section class="panel" aria-labelledby="ac-try">
       <h2 id="ac-try">🛠️ 自宅で設定する</h2>
-      <p>時刻だけで運転するなら、エアコンの入タイマーが使えます。室温も条件に入れる例では、対応する温湿度計とスマートリモコン（ハブ）を使います。</p>
-      <ol class="home-it-steps">
-        <li>スマートリモコンに自宅のエアコンを登録し、アプリから冷房が入ることを確認します。</li>
-        <li>対応する温湿度計を登録します。エアコンの風や直射日光が直接当たらない場所で室温を測ります。</li>
-        <li>自動化を作ります。SwitchBotの設定例では、<strong>「いつ」＝平日6:30、「かつ」＝室温28℃以上、「実行」＝冷房ON</strong> です。</li>
+      <h3>用意するもの</h3>
+      <ul>
+        <li><span aria-hidden="true">📡</span> <strong>SwitchBot ハブ2</strong>。エアコンに赤外線が届く場所に置きます。</li>
+        <li><span aria-hidden="true">🌡️</span> <strong>SwitchBot 温湿度計プラス</strong>。エアコンの風や直射日光が直接当たらない場所に置きます。</li>
+        <li><span aria-hidden="true">📱</span> <strong>SwitchBotアプリ、自宅Wi-Fi、赤外線リモコン対応のエアコン</strong>。</li>
+      </ul>
+      <p><a href="https://www.switchbot.jp/pages/switchbot-hub2">SwitchBot公式でハブ2の仕様を見る</a></p>
+      <h3>SwitchBotアプリで設定する</h3>
+      <ol class="home-it-steps" role="list">
+        <li><div class="home-it-step"><span class="home-it-step-number" aria-hidden="true">1</span><strong class="home-it-step-title">ハブ2・温湿度計・エアコンを登録する</strong><div class="home-it-step-detail">ハブ2と温湿度計プラスをアプリに追加します。ハブ2にエアコンのリモコンを登録し、アプリから冷房が入ることを確かめます。</div></div></li>
+        <li><div class="home-it-step"><span class="home-it-step-number" aria-hidden="true">2</span><strong class="home-it-step-title">オートメーションを作る</strong><div class="home-it-step-detail">アプリのホーム画面右上にある<b>「＋」</b>から<b>「オートメーションを追加」</b>を選びます。</div></div></li>
+        <li><div class="home-it-step"><span class="home-it-step-number" aria-hidden="true">3</span><strong class="home-it-step-title">いつ｜平日の朝6:30を選ぶ</strong><div class="home-it-step-detail">スケジュールで月〜金の朝<b>6:30</b>を設定します。</div></div></li>
+        <li><div class="home-it-step"><span class="home-it-step-number" aria-hidden="true">4</span><strong class="home-it-step-title">かつ｜室温28℃以上にする</strong><div class="home-it-step-detail"><b>「詳細オプション」</b>を開き、温湿度計プラスの温度を<b>「<b>28℃以上</b>」</b>にします。</div></div></li>
+        <li><div class="home-it-step"><span class="home-it-step-number" aria-hidden="true">5</span><strong class="home-it-step-title">実行｜冷房オンを保存する</strong><div class="home-it-step-detail">登録したエアコンを選び、冷房が入る操作を設定して<b>「保存」</b>を押します。</div></div></li>
       </ol>
       <p class="note">28℃はこの教材の判定例です。ここで指定する室温の条件と、エアコンに送る設定温度は別々に決められます。</p>
     </section>
@@ -53,10 +66,10 @@
       <h2 id="ac-test">🧪 明日の朝を待たずに試す</h2>
       <p class="callout"><strong>💡 家にいる間に、数分先の時刻で「冷房が入る」と「そのまま」の両方を確認します。</strong></p>
       <p>温湿度計の表示が<strong>26℃</strong>の場合の例です。本体の運転を止めた状態から、それぞれ試します。</p>
-      <ol class="home-it-flow">
-        <li><span aria-hidden="true">🕒</span><div><strong>確認用の時刻をセット</strong><p>「いつ」を今日の数分後にします。「かつ」の温度を変えて、次の2通りを試します。</p></div></li>
-        <li class="home-it-outcome" data-outcome="idle"><span aria-hidden="true">🌡️</span><div><strong>− 27℃以上に設定 → 冷房は入らない</strong><p>室温26℃は条件を満たさないので、エアコンが止まったままか確認します。</p></div></li>
-        <li class="home-it-outcome" data-outcome="yes"><span aria-hidden="true">❄️</span><div><strong>✓ 25℃以上に設定 → 冷房が入る</strong><p>「いつ」を再び数分先に変更します。室温26℃なら、時刻になったときに本体が冷房運転を始めるか確認します。</p></div></li>
+      <ol class="home-it-steps" role="list">
+        <li><div class="home-it-step"><span class="home-it-step-number" aria-hidden="true">1</span><strong class="home-it-step-title">確認用の時刻をセット</strong><div class="home-it-step-detail"><b>「いつ」</b>を今日の数分後にします。<b>「かつ」</b>の温度を変えて、次の2通りを試します。</div></div></li>
+        <li class="home-it-outcome" data-outcome="idle"><div class="home-it-step"><span class="home-it-step-number" aria-hidden="true">2</span><strong class="home-it-step-title">− 27℃以上に設定 → 冷房は入らない</strong><div class="home-it-step-detail">室温26℃は条件を満たさないので、エアコンが止まったままか確認します。</div></div></li>
+        <li class="home-it-outcome" data-outcome="yes"><div class="home-it-step"><span class="home-it-step-number" aria-hidden="true">3</span><strong class="home-it-step-title">✓ 25℃以上に設定 → 冷房が入る</strong><div class="home-it-step-detail"><b>「いつ」</b>を再び数分先に変更します。室温26℃なら、時刻になったときに本体が冷房運転を始めるか確認します。</div></div></li>
       </ol>
       <p class="note">室温が変わったら、温湿度計の表示を見て試す温度を調整します。確認後は、時刻と温度の条件を<strong>平日6:30・室温28℃以上</strong>など、使いたい設定に戻します。</p>
     </section>
@@ -80,7 +93,7 @@
         <button type="submit">答えを確認</button><output aria-live="polite"></output>
       </form>
     </section>
-    <p class="note"><a href="https://support.switch-bot.com/hc/ja/articles/19377092587671">オートメーションの「いつ」と「かつ」（SwitchBot）</a> · <a href="https://support.switch-bot.com/hc/ja/articles/19273377833751">時刻と温度を組み合わせる設定例（SwitchBot）</a></p>
+    <p class="note"><a href="https://support.switch-bot.com/hc/ja/articles/19569270617879">SwitchBotアプリでオートメーションを作る</a> · <a href="https://support.switch-bot.com/hc/ja/articles/19377092587671">オートメーションの「いつ」と「かつ」（SwitchBot）</a> · <a href="https://support.switch-bot.com/hc/ja/articles/19273377833751">時刻と温度を組み合わせる設定例（SwitchBot）</a></p>
 
     <!-- related-materials:start -->
     <section class="related-materials" aria-labelledby="related-title">

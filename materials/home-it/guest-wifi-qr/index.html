@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="/assets/it-passport-lesson.css">
   <link rel="stylesheet" href="/assets/related-materials.css">
   <link rel="stylesheet" href="/assets/materials-header.css?v=7">
-  <link rel="stylesheet" href="/assets/home-it-lesson.css?v=3">
+  <link rel="stylesheet" href="/assets/home-it-lesson.css?v=5">
   <script defer src="/assets/materials-header.js?v=7"></script>
   <script defer src="/assets/material-pin-sync.js?v=13"></script>
   <script defer src="/assets/materials-search.js?v=8"></script>
@@ -28,6 +28,10 @@
 
     <section class="panel" aria-labelledby="guest-flow">
       <h2 id="guest-flow">📶 来客用Wi-Fiにつながるまで</h2>
+      <figure class="home-it-scene">
+        <img src="opening-scene.webp" width="1536" height="1024" alt="来客が自分のスマホのカメラを、家の人が見せるQRコードに向けている">
+        <figcaption>来客用Wi-FiのQRコードを見せ、相手のスマホで読み取ってもらいます。</figcaption>
+      </figure>
       <p class="callout"><strong>💡 来客用のネットワークはルーターで作ります。QRコードは、作ったネットワークの接続情報を渡すために使います。</strong></p>
       <ol class="home-it-flow">
         <li><span aria-hidden="true">📡</span><div><strong>家の人｜ルーターでゲストWi-Fiを作る</strong><p>例では、家族用は「Home」、来客用は「Home-Guest」。名前とパスワードを分けます。</p></div></li>
@@ -38,10 +42,10 @@
 
     <section class="panel" aria-labelledby="guest-try">
       <h2 id="guest-try">🛠️ 自宅で試す</h2>
-      <ol class="home-it-steps">
-        <li>ルーターのアプリや管理画面で「ゲストWi-Fi」を有効にし、家族用とは異なる名前とパスワードを設定します。家のプリンターなどを見せる設定があれば、共有したい機器だけを選びます。</li>
-        <li>自分のスマホを来客用Wi-Fiにつないで、QRコードを表示します。</li>
-        <li>もう1台のスマホでQRコードの読み取りを開き、ネットワーク名を確認して接続します。Wi-Fi設定で来客用の名前が選ばれていることを確認し、Webページを開いてみます。</li>
+      <ol class="home-it-steps" role="list">
+        <li><div class="home-it-step"><span class="home-it-step-number" aria-hidden="true">1</span><strong class="home-it-step-title">来客用Wi-Fiを作る</strong><div class="home-it-step-detail">Google Nest Wifiの例です。Google Homeアプリの<b>「お気に入り」</b>→<b>「Wi-Fi」</b>→<b>「ネットワーク設定」</b>→<b>「ゲスト ネットワーク」</b>を開きます。オンにして、家族用とは別の名前とパスワードを設定します。<b>「共有デバイス」</b>で来客に使わせたい機器を選んで保存します。</div></div></li>
+        <li><div class="home-it-step"><span class="home-it-step-number" aria-hidden="true">2</span><strong class="home-it-step-title">QRコードを表示する</strong><div class="home-it-step-detail">自分のスマホを来客用Wi-Fiにつないで、QRコードを表示します。</div></div></li>
+        <li><div class="home-it-step"><span class="home-it-step-number" aria-hidden="true">3</span><strong class="home-it-step-title">別のスマホで接続を試す</strong><div class="home-it-step-detail">もう1台のスマホでQRコードの読み取りを開き、ネットワーク名を確認して接続します。Wi-Fi設定で来客用の名前が選ばれていることを確認し、Webページを開いてみます。</div></div></li>
       </ol>
       <ul class="cards">
         <li><strong>📱 iPhoneで表示</strong><p>「パスワード」アプリ →「Wi-Fi」→ 来客用の名前 →「ネットワークのQRコードを表示」。</p></li>

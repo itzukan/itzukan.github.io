@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>夜、廊下を通ると照明がつく｜人感センサー入門｜IT図鑑</title>
+  <title>夜、廊下を通ると照明がつく｜SwitchBotの設定手順｜IT図鑑</title>
   <meta name="description" content="人感センサーで動きを検知し、夜の時間帯だけ廊下の照明を点灯。スマート電球を使った設定の流れと試し方を図解します。">
   <link rel="canonical" href="https://free.itzukan.com/materials/home-it/hallway-motion-light/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/it-passport-lesson.css">
   <link rel="stylesheet" href="/assets/related-materials.css">
   <link rel="stylesheet" href="/assets/materials-header.css?v=7">
-  <link rel="stylesheet" href="/assets/home-it-lesson.css?v=3">
+  <link rel="stylesheet" href="/assets/home-it-lesson.css?v=5">
   <script defer src="/assets/materials-header.js?v=7"></script>
   <script defer src="/assets/material-pin-sync.js?v=13"></script>
   <script defer src="/assets/materials-search.js?v=8"></script>
@@ -28,6 +28,10 @@
 
     <section class="panel" aria-labelledby="light-flow">
       <h2 id="light-flow">💡 廊下を通ってから、照明がつくまで</h2>
+      <figure class="home-it-scene">
+        <img src="opening-scene.webp" width="1536" height="1024" alt="夜の廊下を歩く人を壁の人感センサーが検知し、天井の照明が点灯する">
+        <figcaption>夜に廊下を通ると、人感センサーが動きを検知して照明がつきます。</figcaption>
+      </figure>
       <p class="callout"><strong>🚶 人の動きが点灯の合図です。動きを検知した時刻が夜の範囲なら、電球をつけます。</strong></p>
       <ol class="home-it-flow">
         <li><span aria-hidden="true">🚶</span><div><strong>いつ｜廊下で動きを検知</strong><p>人が通ると、センサーが反応します。</p></div></li>
@@ -40,14 +44,25 @@
     </section>
 
     <section class="panel" aria-labelledby="light-try">
-      <h2 id="light-try">🛠️ 自宅で試す</h2>
-      <ol class="home-it-steps">
-        <li>互いに連携できる人感センサーとスマート電球をアプリに登録します。ハブが必要かは製品の案内を確認します。</li>
-        <li>壁のスイッチを入れたまま、アプリで電球を点灯・消灯できることを確認します。</li>
-        <li>自動化で<strong>「いつ」＝動きを検知、「かつ」＝夜の時間帯、「実行」＝照明をオン</strong>にします。</li>
-        <li>電球をアプリで消して、センサーが未検知に戻ってから通ります。最初は今の時刻を含む時間帯で点灯を確認し、次は今の時刻を含まない時間帯で試します。確認後、使いたい時間帯に戻します。</li>
+      <h2 id="light-try">🛠️ SwitchBotで設定する</h2>
+      <h3>用意するもの</h3>
+      <ul>
+        <li><span aria-hidden="true">🚶</span> <strong>SwitchBot 人感センサー</strong>。廊下を通る人の動きを検知できる場所に置きます。</li>
+        <li><span aria-hidden="true">💡</span> <strong>SwitchBot スマート電球 E26</strong>。E26対応の照明器具に取り付けます。</li>
+        <li><span aria-hidden="true">📡</span> <strong>SwitchBot ハブ2</strong>。この時間帯つきの設定例で使います。スマホにSwitchBotアプリを入れ、自宅の2.4 GHz Wi-Fiを用意します。</li>
+      </ul>
+      <p><a href="https://www.switchbot.jp/pages/switchbot-motion-sensor">人感センサーの仕様</a> · <a href="https://www.switchbot.jp/products/switchbot-color-bulb">スマート電球の対応器具</a></p>
+      <h3>アプリで夜だけ点灯させる</h3>
+      <ol class="home-it-steps" role="list">
+        <li><div class="home-it-step"><span class="home-it-step-number" aria-hidden="true">1</span><strong class="home-it-step-title">機器を登録して電球を試す</strong><div class="home-it-step-detail">ハブ2・人感センサー・電球を追加します。壁のスイッチを入れたまま、アプリから電球を点灯・消灯できることを確認します。</div></div></li>
+        <li><div class="home-it-step"><span class="home-it-step-number" aria-hidden="true">2</span><strong class="home-it-step-title">オートメーションを作る</strong><div class="home-it-step-detail">アプリのホーム画面の<b>「＋」</b>から<b>「オートメーションを追加」</b>を選びます。</div></div></li>
+        <li><div class="home-it-step"><span class="home-it-step-number" aria-hidden="true">3</span><strong class="home-it-step-title">いつ｜動体検知を選ぶ</strong><div class="home-it-step-detail">人感センサーで<b>「動体が検出された」</b>を選びます。</div></div></li>
+        <li><div class="home-it-step"><span class="home-it-step-number" aria-hidden="true">4</span><strong class="home-it-step-title">かつ｜夜の時間帯を指定する</strong><div class="home-it-step-detail"><b>「詳細オプション」</b>から有効期間を毎日<b>22:00〜23:59</b>に設定します。</div></div></li>
+        <li><div class="home-it-step"><span class="home-it-step-number" aria-hidden="true">5</span><strong class="home-it-step-title">実行｜電球をオンにする</strong><div class="home-it-step-detail">スマート電球を選んで<b>「オン」</b>にし、保存します。</div></div></li>
       </ol>
-      <p class="note"><strong>💡 自動で消したいとき</strong>　機器が対応していれば、動きを一定時間検知しなくなったときに消灯する設定も追加できます。</p>
+      <h3>今すぐ点灯するか試す</h3>
+      <p>電球をアプリで消し、人感センサーが未検知に戻ってから廊下を通ります。今の時刻を有効期間に含めると点灯し、含めないと点灯しないことを確認します。確認後は有効期間を元に戻します。</p>
+      <p class="note"><strong>💡 自動で消したいとき</strong>　「動体が検出されない」を合図に、電球をオフにするオートメーションを別に作れます。センサーが未検知に切り替わるまでには時間がかかります。</p>
     </section>
 
     <section class="panel" aria-labelledby="light-trivia">
@@ -69,7 +84,7 @@
         <button type="submit">答えを確認</button><output aria-live="polite"></output>
       </form>
     </section>
-    <p class="note"><a href="https://support.switch-bot.com/hc/ja/articles/19377092587671">オートメーションの「いつ」と「かつ」（SwitchBot）</a> · <a href="https://support.switch-bot.com/hc/ja/articles/11395251781015">人感センサーと電球の連携例（SwitchBot）</a></p>
+    <p class="note"><a href="https://support.switch-bot.com/hc/ja/articles/19569270617879">オートメーションの作成方法（SwitchBot）</a> · <a href="https://support.switch-bot.com/hc/ja/articles/19377092587671">オートメーションの「いつ」と「かつ」（SwitchBot）</a> · <a href="https://support.switch-bot.com/hc/ja/articles/11395251781015">ハブを使わないローカル連携（SwitchBot）</a></p>
 
     <!-- related-materials:start -->
     <section class="related-materials" aria-labelledby="related-title">
