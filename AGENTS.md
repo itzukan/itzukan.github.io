@@ -40,6 +40,8 @@
 
 - `materials/<分野>/<教材>/index.html` に新しい公開教材を追加したら、`materials/all/index.html` の教材カード、`sitemap.xml` の本番URL、関連教材へのリンクを確認する。
 - ITパスポート・基本情報の専用フォルダに追加する教材は、`materials/categories/index.html` の道場の出題対象と `form[data-answer]` の確認問題を揃える。一般の `topics` 教材も出題する場合は、確認問題に `data-dojo-series`、分野内リンクに `data-dojo-source` を付ける。
+- 無料教材を追加・変更したら、PRを作る前にリポジトリ直下で `python scripts/build-materials-search.py` と `python scripts/build-related-materials.py` を実行する。生成された検索データと関連記事の差分を確認し、差分があれば教材の変更と同じPRに含める。
+- 無料教材の変更はPRで提出し、GitHubの「Check free materials」が成功してからmainにマージする。
 - 公開差分に対して `python scripts/check-materials.py --base <変更前のコミット>`、`python scripts/build-materials-search.py --check`、`python scripts/build-related-materials.py --check` を実行する。未コミットの追加を確認する場合の基準は `HEAD`。GitHub Actionsの「Check free materials」でも実行する。
 
 ## 図解の情報密度を原本と一致させる（重要・再発防止）
