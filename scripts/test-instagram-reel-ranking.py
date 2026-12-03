@@ -23,7 +23,7 @@ def fixture(path, **params):
     if path == "123/media":
         if params.get("after"):
             return {"data": [media(3, "2026-09-10T00:00:00Z"), media(4, "2026-06-03T00:00:00Z")]}
-        return {"data": [media(1, "2026-11-27T00:00:00Z"), media(2, "2026-11-04T00:00:00Z")],
+        return {"data": [media(1, "2026-11-27T00:00:00+0000"), media(2, "2026-11-04T00:00:00Z")],
                 "paging": {"next": "next page", "cursors": {"after": "page2"}}}
     id_ = int(path.split("/")[0])
     return {"data": [{"name": "views", "values": [{"value": id_ * 10}]}]}
