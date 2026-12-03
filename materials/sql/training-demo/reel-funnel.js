@@ -38,8 +38,8 @@
     const destination = new URL(offer.href);
     if (active) {
       for (const [name, value] of Object.entries(campaign)) destination.searchParams.set(name, value);
-    } else if (source) {
-      destination.searchParams.set('sql_lesson', source);
+    } else {
+      destination.searchParams.set('sql_lesson', source || 'untagged');
     }
     if (qa) destination.searchParams.set('it_admin', '1');
     offer.href = destination.href;
