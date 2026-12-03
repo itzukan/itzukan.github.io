@@ -78,8 +78,6 @@ def reels(read, now):
         count = metric["values"][0]["value"]
         if type(count) is not int or count < 0:
             raise ValueError("Unexpected Instagram views value")
-        if urlsplit(link).path.rstrip("/") == "/reel/DeRDnWNjd7x":
-            print(f"Requested Reel DeRDnWNjd7x: {count} views; published {posted.isoformat()}")
         yield {"url": link, "publishedAt": posted.isoformat(), "views": count}
 
 
