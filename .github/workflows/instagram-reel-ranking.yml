@@ -43,10 +43,7 @@ jobs:
         env:
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           INSTAGRAM_API_VERSION: ${{ vars.INSTAGRAM_API_VERSION }}
-        run: |
-          echo "Simulating an upstream refresh failure on the preview branch."
-          exit 1
-          python3 scripts/update-instagram-reel-ranking.py "$RUNNER_TEMP/instagram-reel-ranking.json"
+        run: python3 scripts/update-instagram-reel-ranking.py "$RUNNER_TEMP/instagram-reel-ranking.json"
       - uses: actions/upload-artifact@v4
         with:
           name: instagram-reel-ranking-live-preview
