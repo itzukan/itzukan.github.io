@@ -1,3 +1,4 @@
+import argparse
 import importlib.util
 from datetime import datetime
 from pathlib import Path
@@ -59,4 +60,12 @@ class RankingTest(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    unittest.main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--preview-output", type=Path)
+    args = parser.parse_args()
+    suite = unittest.defaultTestLoader.loadTestsFromTestCase(RankingTest)
+    result = unittest.TextTestRunner().run(suite)
+    if not result.wasSuccessful():
+        raise SystemExit(1)
+    if args.preview_output:
+        ranking.refresh(args.preview_output, fixture, NOW)
