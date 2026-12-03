@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BCP（事業継続計画）とは？｜ITパスポート | IT図鑑</title>
-  <meta name="description" content="大雨で倉庫が止まった通販会社を例に、BCPで決める優先業務・代替手段・復旧の目標を図解します。">
+  <title>BCPとICT-BCPの違い｜事業継続計画を図解｜IT図鑑</title>
+  <meta name="description" content="BCPは事業全体を続ける計画、ICT-BCPは業務を支える情報システムや通信を継続・復旧する計画。大雨で倉庫が使えない例で違いを図解します。">
   <link rel="canonical" href="https://free.itzukan.com/materials/it-passport/bcp/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/it-passport-lesson.css">
@@ -25,11 +25,16 @@
   </header>
   <main class="wrap" data-feedback-material="it-passport-bcp">
     <p class="topic">ITパスポート入門・ストラテジ系</p>
-    <h1>BCP（事業継続計画）とは？</h1>
+    <h1>BCPとICT-BCPの違い</h1>
+    <div class="callout" aria-label="BCPとICT-BCPの対象を比較">
+      <ul>
+        <li><strong>BCP（事業継続計画）｜事業全体をどう続ける？</strong>　優先する出荷を決め、人員と代替倉庫を確保します。</li>
+        <li><strong>ICT-BCP｜業務に必要なITをどう継続・復旧する？</strong>　注文システムや通信の復旧順と切り替え手順を決めます。</li>
+      </ul>
+    </div>
     <p class="lead">大雨で通販会社の倉庫が使えなくなりました。注文を受けた商品をどう届けるか、平常時に決めておくのがBCP（事業継続計画）です。</p>
     <section class="panel" aria-labelledby="flow-title">
       <h2 id="flow-title">倉庫が止まっても、優先する出荷を続ける</h2>
-      <p class="callout"><strong>💡 事業継続計画（BCP）は、緊急時にどの業務を、誰が、どんな方法で続けるかを決める計画です。</strong></p>
       <ol class="visual-steps lesson-flow">
         <li><span aria-hidden="true">📋</span><div><strong>① 平常時に決める</strong><small>当日発送の注文を優先。4時間以内に代替拠点で出荷を再開する目標を決める。</small></div></li>
         <li><span aria-hidden="true">🌧️</span><div><strong>② 倉庫が使えなくなる</strong><small>責任者が計画を発動。担当者に、代替拠点で作業するよう連絡する。</small></div></li>
@@ -74,6 +79,13 @@
     <p class="next-lesson"><a href="/materials/it-passport/practice/#setup-title" data-analytics-event="material_click" data-material-id="it-passport-dojo" data-click-location="lesson_end" data-learning-route="it-passport">ITパスポート道場で問題を解く →</a></p>
     <p class="next-lesson"><a href="/materials/categories/#it-passport">ITパスポートの教材一覧へ</a></p>
 
+    <section class="panel" aria-labelledby="bcp-practice-links">
+      <h2 id="bcp-practice-links">システムの復旧に必要な考え方</h2>
+      <ul>
+        <li><a href="/materials/fe/recovery-rpo-rto/">RPOとRTOの違い</a>。注文データをどの時点まで戻すか、いつまでに業務を再開するかを学びます。</li>
+        <li><a href="/materials/fe/availability-mtbf-mttr/">MTBF・MTTRと稼働率</a>。故障の間隔と復旧にかかる時間から、システムの稼働率を考えます。</li>
+      </ul>
+    </section>
     <!-- related-materials:start -->
     <section class="related-materials" aria-labelledby="related-title">
       <h2 id="related-title">関連教材</h2>
