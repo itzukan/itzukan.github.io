@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>固定費・変動費・利益の関係｜売れる杯数が変わると？｜基本情報技術者試験 | IT図鑑</title>
+  <meta name="description" content="損益分岐点のジュース屋さんをもう一度。10杯・15杯・20杯の売上と費用を並べ、何が変わると利益が増減するかを学びます。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe/fixed-variable-cost-profit/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css?v=2">
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+<link rel="stylesheet" href="/assets/materials-header.css?v=7"><script defer src="/assets/materials-header.js?v=7"></script><script defer src="/assets/material-pin-sync.js?v=13"></script><script defer src="/assets/materials-search.js?v=8"></script>  <link rel="stylesheet" href="/assets/related-materials.css">
+  <style>
+    .cost-compare { display:grid; gap:.75rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); }
+    .cost-case { background:#101a2b; border:1px solid #425977; border-radius:10px; padding:.8rem; min-width:0; }
+    .cost-case h3 { margin:0 0 .45rem; }
+    .cost-case dl { margin:0; }
+    .cost-case dt { margin-top:.5rem; }
+    .cost-case dd { margin:0; }
+    .cost-bar { height:.6rem; display:flex; overflow:hidden; background:#24324a; border-radius:1rem; margin:.25rem 0 .45rem; }
+    .cost-bar span { width:var(--share); background:#6bcedb; }
+    .cost-bar .fixed { background:#b496e6; }
+    .cost-bar .variable { background:#efb875; }
+    .cost-result { border-top:1px solid #425977; padding-top:.45rem; margin-top:.7rem; font-weight:700; }
+    .cost-result.loss { color:#ffb3b3; }
+    .cost-result.gain { color:#94e4bb; }
+  </style>
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/fe/practice/">基本情報道場 科目A</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="fe-fixed-variable-cost-profit">
+    <p class="topic">基本情報技術者試験・科目A</p>
+    <h1>固定費・変動費・利益の関係｜売れる杯数が変わると？</h1>
+    <p class="lead">損益分岐点のジュース屋さんをもう一度。10杯・15杯・20杯の売上と費用を並べ、何が変わると利益が増減するかを学びます。</p>
+    <section class="panel" aria-labelledby="cost-diagram">
+      <h2 id="cost-diagram">💡 利益は、売上から固定費と変動費を引いた残り</h2>
+      <p class="callout"><strong>1杯売れるたびに、売上は300円、材料とカップ代は100円増えます。出店料は3,000円のままなので、利益は200円ずつ増えます。</strong></p>
+      <p><a href="/materials/it-passport/break-even/">損益分岐点の教材</a>と同じ文化祭のジュース屋さんで比べます。棒はすべて右端が6,000円です。費用の棒は左が固定費、右が変動費です。</p>
+      <div class="cost-compare">
+        <section class="cost-case" aria-label="10杯の内訳">
+          <h3>10杯売れた日</h3>
+          <dl>
+            <dt>売上 <strong>3,000円</strong></dt>
+            <dd><div class="cost-bar" aria-hidden="true"><span style="--share:50%"></span></div></dd>
+            <dt>費用 <strong>4,000円</strong></dt>
+            <dd><div class="cost-bar" aria-hidden="true"><span class="fixed" style="--share:50%"></span><span class="variable" style="--share:16.67%"></span></div>
+              固定費 3,000円 ＋ 変動費 1,000円</dd>
+          </dl>
+          <p class="cost-result loss">赤字 · 利益 −1,000円</p>
+        </section>
+        <section class="cost-case" aria-label="15杯の内訳">
+          <h3>15杯売れた日</h3>
+          <dl>
+            <dt>売上 <strong>4,500円</strong></dt>
+            <dd><div class="cost-bar" aria-hidden="true"><span style="--share:75%"></span></div></dd>
+            <dt>費用 <strong>4,500円</strong></dt>
+            <dd><div class="cost-bar" aria-hidden="true"><span class="fixed" style="--share:50%"></span><span class="variable" style="--share:25%"></span></div>
+              固定費 3,000円 ＋ 変動費 1,500円</dd>
+          </dl>
+          <p class="cost-result ">損益分岐点 · 利益 0円</p>
+        </section>
+        <section class="cost-case" aria-label="20杯の内訳">
+          <h3>20杯売れた日</h3>
+          <dl>
+            <dt>売上 <strong>6,000円</strong></dt>
+            <dd><div class="cost-bar" aria-hidden="true"><span style="--share:100%"></span></div></dd>
+            <dt>費用 <strong>5,000円</strong></dt>
+            <dd><div class="cost-bar" aria-hidden="true"><span class="fixed" style="--share:50%"></span><span class="variable" style="--share:33.33%"></span></div>
+              固定費 3,000円 ＋ 変動費 2,000円</dd>
+          </dl>
+          <p class="cost-result gain">黒字 · 利益 ＋1,000円</p>
+        </section>
+      </div>
+      <p><strong>1杯売って残る200円は「1杯あたりの限界利益」</strong>です。15杯分で出店料をちょうど回収し、16杯目から黒字になります。</p>
+    </section>
+    <section class="panel" aria-labelledby="change-title">
+      <h2 id="change-title">材料代が上がると？ 出店料が上がると？</h2>
+      <p>どちらも20杯売れるとして、片方の費用だけを変えて見比べます。</p>
+      <ul class="visual-steps">
+        <li><span aria-hidden="true">●</span><div><strong>変更前</strong><small>売上6,000円 − 固定費3,000円 − 変動費2,000円 ＝ 利益1,000円</small></div></li>
+        <li><span aria-hidden="true">●</span><div><strong>材料代が1杯20円上がる</strong><small>20円 × 20杯で費用が400円増え、利益は600円。売る杯数で影響額が変わります。</small></div></li>
+        <li><span aria-hidden="true">●</span><div><strong>出店料が500円上がる</strong><small>費用が500円増え、利益は500円。出店料の増加分は杯数に関係なく500円です。</small></div></li>
+      </ul>
+      <p>ここでは、販売単価、1杯あたりの変動費、1日の固定費がそれぞれ一定の範囲で考えています。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="2" data-correct="正解。1杯につき300円−100円＝200円が残ります。出店料は同じなので、4杯分の800円が利益の増加です。" data-retry="売上、固定費、変動費のうち、条件が変わった項目を見直してみましょう。">
+        <fieldset>
+          <legend>ジュースは1杯300円、材料代は1杯100円、出店料は3,000円です。値段や費用の条件を変えず、販売数が14杯から18杯に増えると、利益は何円増えますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>400円</label>
+          <label><input type="radio" name="answer" value="2" required>800円</label>
+          <label><input type="radio" name="answer" value="3" required>1,200円</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。売上6,000円から、出店料3,000円と材料代2,400円を引くと600円です。" data-retry="売上、固定費、変動費のうち、条件が変わった項目を見直してみましょう。">
+        <fieldset>
+          <legend>1杯300円で20杯売り、出店料は3,000円です。材料代が1杯100円から120円に上がると、利益はいくらになりますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>400円</label>
+          <label><input type="radio" name="answer" value="2" required>1,000円</label>
+          <label><input type="radio" name="answer" value="3" required>600円</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。固定費の合計が500円増えるため、同じ杯数なら利益は500円減ります。" data-retry="売上、固定費、変動費のうち、条件が変わった項目を見直してみましょう。">
+        <fieldset>
+          <legend>値段と1杯あたりの材料代は同じまま、出店料だけが3,000円から3,500円に上がりました。同じ杯数を売った場合、利益はどうなりますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>500円減る</label>
+          <label><input type="radio" name="answer" value="2" required>1杯につき500円減る</label>
+          <label><input type="radio" name="answer" value="3" required>変わらない</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+    </section>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/it-passport/break-even/" data-analytics-event="material_click" data-material-id="it-passport-break-even" data-click-location="related_lessons">
+            <strong>損益分岐点とは？</strong>
+            <span>文化祭のジュース屋さんを例に、固定費・変動費と損益分岐点を図解。売れる杯数を動かして、赤字と黒字の境目を確かめます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/profit-statement/" data-analytics-event="material_click" data-material-id="it-passport-profit-statement" data-click-location="related_lessons">
+            <strong>粗利と営業利益の違いをカフェの売上で学ぶ</strong>
+            <span>カフェの売上から、売上原価とお店を運営する費用を順番に引き、粗利と営業利益を図で見比べます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/financial-statements/" data-analytics-event="material_click" data-material-id="it-passport-financial-statements" data-click-location="related_lessons">
+            <strong>財務諸表3つの違い｜B/S・P/L・C/F</strong>
+            <span>同じ店舗の1か月を、貸借対照表・損益計算書・キャッシュフロー計算書で見比べます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/#fe-accounting">科目Aの会計・財務教材へ戻る</a></footer>
+</body>
+</html>
