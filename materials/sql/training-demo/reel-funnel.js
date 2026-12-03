@@ -15,6 +15,8 @@
     ['sql_left_join_on_where', 'on_where'],
     ['sql_index_search_update', 'index_search_update'],
     ['sql_intro_group_by', 'group_by'],
+    ['sql_where_having', 'where_having'],
+    ['sql_monthly_sales', 'monthly_sales'],
     ['sql_home', 'home'],
   ]);
   const source = sources.get(query.get('from'));
