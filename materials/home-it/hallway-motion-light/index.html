@@ -16,6 +16,56 @@
   <script defer src="/assets/materials-search.js?v=8"></script>
   <script defer src="/assets/analytics.js"></script>
   <script defer src="/assets/it-passport-quiz.js?v=3"></script>
+  <style>
+
+.home-it-equipment-visual { display: grid; gap: 16px; align-items: center; margin-block: 16px; }
+.home-it-equipment-visual figure { margin: 0; min-width: 0; width: 100%; max-width: 320px; }
+.home-it-equipment-visual img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.home-it-equipment-visual figcaption { font-size: .8rem; margin-top: 4px; }
+.home-it-equipment-visual ul { margin-block: 0; padding-inline-start: 1.25em; }
+.home-it-equipment-visual li + li { margin-top: 6px; }
+@media (min-width: 700px) {
+  .home-it-equipment-visual { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 24px; }
+}
+
+.home-it-equipment-cards { list-style: none; padding: 0; align-items: stretch; }
+.home-it-equipment-cards > li { display: grid; align-content: start; gap: .35rem; min-width: 0; padding: 12px; background: #0c1728; border: 1px solid #34465d; border-radius: 14px; }
+.home-it-equipment-cards > li + li { margin-top: 0; }
+.home-it-equipment-cards img { aspect-ratio: 4 / 3; object-fit: contain; background: #b5c7d9; margin-bottom: .4rem; }
+@media (min-width: 700px) {
+  .home-it-equipment-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+}
+
+.home-it-completion { margin-block: 20px 16px; }
+
+    .hallway-equipment-image {
+      display: block;
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      margin-bottom: .4rem;
+      border-radius: 12px;
+      background: #b5c7d9;
+    }
+    .home-it-equipment-cards .hallway-equipment-image img {
+      position: absolute;
+      width: 126%;
+      max-width: none;
+      height: auto;
+      aspect-ratio: 1;
+      margin: 0;
+    }
+    .hallway-motion-sensor img {
+      left: 22%;
+      top: -53%;
+      clip-path: polygon(6% 38%, 13% 36%, 30% 36%, 36% 39%, 38% 46%, 38% 62%, 34% 69%, 31% 70%, 32% 77%, 37% 81%, 37% 85%, 31% 87%, 12% 87%, 8% 84%, 9% 80%, 15% 77%, 16% 69%, 10% 68%, 6% 62%);
+    }
+    .hallway-smart-bulb img {
+      left: -13%;
+      top: -23%;
+      clip-path: polygon(35% 33%, 35% 28%, 37% 23%, 41% 19%, 46% 16%, 54% 16%, 60% 20%, 64% 24%, 65% 30%, 64% 36%, 61% 42%, 58% 54%, 56% 56%, 56% 61%, 54% 66%, 52% 69%, 48% 70%, 45% 66%, 43% 62%, 42% 55%, 39% 44%);
+    }
+  </style>
 </head>
 <body>
   <header class="wrap" data-library-header>
@@ -24,7 +74,7 @@
   <main class="wrap" data-feedback-material="home-it-hallway-motion-light">
     <p class="topic"><a class="home-it-back" href="/materials/categories/#home-it">← 自宅ITハックの教材一覧へ</a></p>
     <h1>夜、廊下を通ると照明がつく</h1>
-    <p class="lead">夜に水を飲みに行くとき、廊下を歩くだけで照明がつきます。人感センサーとスマート電球で、夜だけ点灯する仕組みを見てみましょう。</p>
+    <p class="lead">夜に水を飲みに行くとき、廊下を歩くだけで照明がつきます。設定するのは<strong>夜の時間帯に人が通ったときの自動点灯</strong>です。自動消灯も使いたい場合は、別に設定できます。</p>
 
     <section class="panel" aria-labelledby="light-flow">
       <h2 id="light-flow">💡 廊下を通ってから、照明がつくまで</h2>
@@ -46,23 +96,54 @@
     <section class="panel" aria-labelledby="light-try">
       <h2 id="light-try">🛠️ SwitchBotで設定する</h2>
       <h3>用意するもの</h3>
-      <ul>
-        <li><span aria-hidden="true">🚶</span> <strong>SwitchBot 人感センサー</strong>。廊下を通る人の動きを検知できる場所に置きます。</li>
-        <li><span aria-hidden="true">💡</span> <strong>SwitchBot スマート電球 E26</strong>。E26対応の照明器具に取り付けます。</li>
-        <li><span aria-hidden="true">📡</span> <strong>SwitchBot ハブ2</strong>。この時間帯つきの設定例で使います。スマホにSwitchBotアプリを入れ、自宅の2.4 GHz Wi-Fiを用意します。</li>
+      <ul class="home-it-equipment-visual home-it-equipment-cards" role="list">
+        <li>
+          <span class="hallway-equipment-image hallway-motion-sensor"><img src="equipment-illustration.webp" width="418" height="418" alt="SwitchBot 人感センサーの外観イメージ" loading="lazy"></span>
+          <strong><a href="https://www.switchbot.jp/pages/switchbot-motion-sensor">SwitchBot 人感センサー</a></strong>
+          <span>廊下を通る人の動きを検知する</span>
+        </li>
+        <li>
+          <span class="hallway-equipment-image hallway-smart-bulb"><img src="equipment-illustration.webp" width="418" height="418" alt="SwitchBot スマート電球 E26の外観イメージ" loading="lazy"></span>
+          <strong><a href="https://www.switchbot.jp/products/switchbot-color-bulb">SwitchBot スマート電球 E26</a></strong>
+          <span>廊下を照らす。E26対応の照明器具に取り付ける</span>
+        </li>
+        <li>
+          <img src="equipment-hub-2.webp" width="500" height="520" alt="SwitchBot ハブ2の外観イメージ" loading="lazy">
+          <strong><a href="https://www.switchbot.jp/pages/switchbot-hub2">SwitchBot ハブ2</a></strong>
+          <span>この時間帯つきのオートメーションで使う</span>
+        </li>
       </ul>
-      <p><a href="https://www.switchbot.jp/pages/switchbot-motion-sensor">人感センサーの仕様</a> · <a href="https://www.switchbot.jp/products/switchbot-color-bulb">スマート電球の対応器具</a></p>
+      <p class="note">画像は外観イメージです。</p>
+      <p class="home-it-equipment-other">ほかに使うもの　<strong>スマホ（SwitchBotアプリ）・自宅の2.4 GHz Wi-Fi</strong></p>
       <h3>アプリで夜だけ点灯させる</h3>
       <ol class="home-it-steps" role="list">
         <li><div class="home-it-step"><span class="home-it-step-number" aria-hidden="true">1</span><strong class="home-it-step-title">機器を登録して電球を試す</strong><div class="home-it-step-detail">ハブ2・人感センサー・電球を追加します。壁のスイッチを入れたまま、アプリから電球を点灯・消灯できることを確認します。</div></div></li>
         <li><div class="home-it-step"><span class="home-it-step-number" aria-hidden="true">2</span><strong class="home-it-step-title">オートメーションを作る</strong><div class="home-it-step-detail">アプリのホーム画面の<b>「＋」</b>から<b>「オートメーションを追加」</b>を選びます。</div></div></li>
         <li><div class="home-it-step"><span class="home-it-step-number" aria-hidden="true">3</span><strong class="home-it-step-title">いつ｜動体検知を選ぶ</strong><div class="home-it-step-detail">人感センサーで<b>「動体が検出された」</b>を選びます。</div></div></li>
-        <li><div class="home-it-step"><span class="home-it-step-number" aria-hidden="true">4</span><strong class="home-it-step-title">かつ｜夜の時間帯を指定する</strong><div class="home-it-step-detail"><b>「詳細オプション」</b>から有効期間を毎日<b>22:00〜23:59</b>に設定します。</div></div></li>
+        <li><div class="home-it-step"><span class="home-it-step-number" aria-hidden="true">4</span><strong class="home-it-step-title">かつ｜夜の時間帯を指定する</strong><div class="home-it-step-detail"><b>「詳細オプション」</b>から有効期間を毎日<b>22:00〜23:59</b>に設定します。
+          <figure class="home-it-outcome home-it-completion" data-outcome="idle">
+            <figcaption>設定画面の項目例</figcaption>
+            <strong>詳細オプション → 有効期間</strong>
+            <p>繰り返し <b>毎日</b> ／ 時間帯 <b>22:00〜23:59</b></p>
+          </figure></div></div></li>
         <li><div class="home-it-step"><span class="home-it-step-number" aria-hidden="true">5</span><strong class="home-it-step-title">実行｜電球をオンにする</strong><div class="home-it-step-detail">スマート電球を選んで<b>「オン」</b>にし、保存します。</div></div></li>
       </ol>
-      <h3>今すぐ点灯するか試す</h3>
-      <p>電球をアプリで消し、人感センサーが未検知に戻ってから廊下を通ります。今の時刻を有効期間に含めると点灯し、含めないと点灯しないことを確認します。確認後は有効期間を元に戻します。</p>
-      <p class="note"><strong>💡 自動で消したいとき</strong>　「動体が検出されない」を合図に、電球をオフにするオートメーションを別に作れます。センサーが未検知に切り替わるまでには時間がかかります。</p>
+      <div class="home-it-outcome home-it-completion" data-outcome="yes">
+        <strong>✓ 自動点灯の設定完了</strong>
+        <p>オートメーション一覧に保存した点灯ルールが表示され、有効になっていれば設定完了です。</p>
+        <p><a href="#light-test">次に、照明がつくか試す ↓</a></p>
+      </div>
+      <h3 id="light-test">今すぐ点灯するか試す</h3>
+      <p>どちらのテストも、壁のスイッチを入れたまま電球をアプリで消します。センサーの表示が未検知に戻ったら廊下を通ります。</p>
+      <ul>
+        <li><strong>時間内は点灯。</strong> 有効期間に今の時刻を含めて通ります。</li>
+        <li><strong>時間外は消灯したまま。</strong> 有効期間から今の時刻を外して通ります。</li>
+      </ul>
+      <p>試し終わったら、有効期間を使いたい夜の時間帯に戻します。</p>
+      <details class="note">
+        <summary>自動で消したい場合</summary>
+        <p>点灯用の設定では、有効期間が終わっても照明は点いたままです。自動で消すには、<b>「動体が検出されない」→ 電球をオフ</b>にするオートメーションを別に作ります。センサーが未検知に切り替わるまで少し時間がかかります。</p>
+      </details>
     </section>
 
     <section class="panel" aria-labelledby="light-trivia">
