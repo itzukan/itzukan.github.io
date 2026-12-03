@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>命令網羅と分岐網羅の違い｜送料無料の処理で比べる｜基本情報技術者試験 | IT図鑑</title>
+  <meta name="description" content="送料無料の条件を例に、全命令を実行することと、条件の真・偽を通ることの違いを図解します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe/statement-branch-coverage/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css?v=2">
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+<link rel="stylesheet" href="/assets/materials-header.css?v=7"><script defer src="/assets/materials-header.js?v=7"></script><script defer src="/assets/material-pin-sync.js?v=13"></script><script defer src="/assets/materials-search.js?v=8"></script>  <link rel="stylesheet" href="/assets/related-materials.css">
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/fe/practice/">基本情報道場 科目A</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="fe-statement-branch-coverage">
+    <p class="topic">基本情報技術者試験・科目A</p>
+    <h1>命令網羅と分岐網羅の違い｜送料無料の処理で比べる</h1>
+    <p class="lead">送料無料の条件を例に、全命令を実行することと、条件の真・偽を通ることの違いを図解します。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">🧪 どこを通ったかで見分ける</h2>
+      <p class="callout"><strong>命令網羅（ステートメントカバレッジ）は各命令、分岐網羅（ブランチカバレッジ）は各分岐の結果を少なくとも1回通ったかを見ます。</strong></p>
+      <p>送料は通常500円。商品代が3,000円以上の場合だけ0円を代入し、最後に送料を表示する処理を考えます。</p>
+      <ol class="visual-steps lesson-flow">
+        <li><span aria-hidden="true">1</span><div><strong>3,500円でテスト</strong><p>条件は真。初期値500円、0円への変更、表示のすべてが実行されます。このケースだけで命令網羅は100％です。</p></div></li>
+        <li><span aria-hidden="true">2</span><div><strong>2,500円でもテスト</strong><p>条件は偽。0円への変更を飛ばして500円を表示します。このケースで偽の経路を通ります。</p></div></li>
+        <li><span aria-hidden="true">3</span><div><strong>2ケースを合わせる</strong><p>真と偽の両方を通るので、この条件の分岐網羅は100％になります。</p></div></li>
+      </ol>
+      <p>偽の側に専用の命令がなくても、偽は1つの分岐結果です。網羅率はテストが通った範囲を示します。表示額が仕様どおりかも別途確かめます。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="2" data-correct="正解。すべての命令は実行済みで、真・偽のうち真だけを通っています。" data-retry="図解の条件を見直して、もう一度選んでみましょう。">
+        <fieldset>
+          <legend>3,500円のテストだけで全命令を実行した一方、偽の経路は通っていません。100％になったのはどちらですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>分岐網羅</label>
+          <label><input type="radio" name="answer" value="2" required>命令網羅</label>
+          <label><input type="radio" name="answer" value="3" required>命令網羅と分岐網羅の両方</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。3,000円未満の2,500円だけが偽になります。" data-retry="図解の条件を見直して、もう一度選んでみましょう。">
+        <fieldset>
+          <legend>3,500円をテスト済みです。条件の両方の結果を通るには、どのケースを追加しますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>2,500円</label>
+          <label><input type="radio" name="answer" value="2" required>3,000円</label>
+          <label><input type="radio" name="answer" value="3" required>4,000円</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。2つの分岐結果のうち1つを通ったため、1 ÷ 2 = 50％です。" data-retry="図解の条件を見直して、もう一度選んでみましょう。">
+        <fieldset>
+          <legend>条件が1つで結果が真・偽の2つあり、真だけを通ったときの分岐網羅率は何％ですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>0％</label>
+          <label><input type="radio" name="answer" value="2" required>100％</label>
+          <label><input type="radio" name="answer" value="3" required>50％</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <p><a href="/materials/fe/practice/?topic=fe-testing&amp;start=1&amp;from_lesson=fe-statement-branch-coverage">科目A道場で「開発・テスト」を練習する</a></p>
+    </section>
+    <p><a href="https://www.ipa.go.jp/shiken/syllabus/gaiyou.html">基本情報技術者試験の公式出題範囲（IPA）</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/it-passport/black-box-white-box-testing/" data-analytics-event="material_click" data-material-id="it-passport-black-box-white-box-testing" data-click-location="related_lessons">
+            <strong>ブラックボックステストとホワイトボックステストの違い</strong>
+            <span>同じ送料ルールを例に、仕様からケースを選ぶ方法と、コードの分岐からケースを選ぶ方法を比較します。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/boundary-value-testing/" data-analytics-event="material_click" data-material-id="fe-boundary-value-testing" data-click-location="related_lessons">
+            <strong>境界値分析と同値分割｜注文フォームで試す値を選ぶ</strong>
+            <span>注文数は1〜10個。値を範囲で分ける同値分割と、境目の前後を試す境界値分析を図で見比べます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/confirmation-regression-testing/" data-analytics-event="material_click" data-material-id="it-passport-confirmation-regression-testing" data-click-location="related_lessons">
+            <strong>確認テストと回帰テストの違い</strong>
+            <span>送料のバグを直したあと、修正箇所の再テストと、関連する既存機能のチェックを図解します。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/#fe-testing">科目Aの開発・テスト教材へ戻る</a></footer>
+</body>
+</html>
