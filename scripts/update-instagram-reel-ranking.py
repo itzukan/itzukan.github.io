@@ -45,7 +45,7 @@ def reels(read, now):
     while True:
         page = read(
             f"{user_id}/media",
-            fields="id,media_product_type,permalink,timestamp,caption",
+            fields="id,media_product_type,permalink,timestamp",
             limit=50,
             **cursor,
         )
@@ -58,7 +58,7 @@ def reels(read, now):
             timestamp = re.sub(r"([+-][0-9]{2})([0-9]{2})$", lambda match: match[1] + ":" + match[2], row["timestamp"].replace("Z", "+00:00"))
             posted = datetime.fromisoformat(timestamp).astimezone(TOKYO)
             if month_cutoff(now.date()) <= posted.date() <= now.date():
-                found[row["id"]] = (row["permalink"], posted, row.get("caption", ""))
+                found[row["id"]] = (row["permalink"], posted)
         pagination = page.get("paging", {})
         if not pagination.get("next"):
             break
@@ -70,7 +70,7 @@ def reels(read, now):
     if not found:
         raise ValueError("No Reels returned for @itzukan")
 
-    for media_id, (link, posted, caption) in found.items():
+    for media_id, (link, posted) in found.items():
         if not isinstance(media_id, str) or not media_id.isdecimal():
             raise ValueError("Invalid Instagram media ID")
         data = read(f"{media_id}/insights", metric="views")
@@ -78,7 +78,7 @@ def reels(read, now):
         count = metric["values"][0]["value"]
         if type(count) is not int or count < 0:
             raise ValueError("Unexpected Instagram views value")
-        yield {"url": link, "publishedAt": posted.isoformat(), "views": count, "id": media_id, "caption": caption}
+        yield {"url": link, "publishedAt": posted.isoformat(), "views": count}
 
 
 def month_cutoff(day):
@@ -86,37 +86,8 @@ def month_cutoff(day):
     return day.replace(year=year, month=month, day=min(day.day, monthrange(year, month)[1])) + timedelta(days=1)
 
 
-
-def preview_follow_analysis(read, rows):
-    import base64
-    import subprocess
-    sample = rows[:35]
-    target = next((x for x in rows if urlsplit(x["url"]).path.rstrip("/") == "/reel/DeRDnWNjd7x"), None)
-    if target and target not in sample:
-        sample = sample + [target]
-    with tempfile.TemporaryDirectory() as tmp:
-        key = Path(tmp) / "public.pem"
-        key.write_text("-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoATnRnbwJLAoP6J5AVT7\nrbKO981bWdiz6fRIfhLdfBdnQx9Q06pKEi1scwybk1aIbkiXMla9Zs2+y7Yzv/i8\nFYM845NRafTU++QPDLQkkos+FwKzxZ0qmHQWtI4ksCBGLx355vIMCtdLrg2+qEob\nRYTWqw3jh5TfE5iL/1Tq+wq/wxFJGo6Fs0oDGy2LfoqYCqDx/D72LR4HWRP8fGlv\nSVqmfdZq0Vk/X/EWusVafna9PtUhwCNDC/zdMjOi0JqNLwgj8pHvxRGBRpmF8hSR\nYKsroKUfGJDG9/ZC0tQ2MFbpC2oi0lkDlRGULe9sf2x5Jorok+FuqnJkca046RJZ\nvQIDAQAB\n-----END PUBLIC KEY-----" + "\n", encoding="ascii")
-        for row in sample:
-            try:
-                data = read(f'{row["id"]}/insights', metric="follows,reach")["data"]
-                metrics = {m["name"]: m.get("total_value", {}).get("value", (m.get("values") or [{}])[0].get("value")) for m in data}
-                error = None
-            except (OSError, ValueError, KeyError) as exc:
-                metrics = {}
-                error = getattr(exc, "code", type(exc).__name__)
-            payload = [urlsplit(row["url"]).path.rstrip("/").split("/")[-1], row["publishedAt"][:10], row["views"], metrics.get("follows"), metrics.get("reach"), error, row["caption"].encode()[:80].decode(errors="ignore").replace("\n", " ")]
-            encoded = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode()
-            result = subprocess.run(["openssl","pkeyutl","-encrypt","-pubin","-inkey",str(key),"-pkeyopt","rsa_padding_mode:oaep","-pkeyopt","rsa_oaep_md:sha256"], input=encoded, capture_output=True, check=True)
-            print("FOLLOW_QA " + base64.b64encode(result.stdout).decode(), flush=True)
-
 def rankings(read, now):
     data = sorted(reels(read, now), key=lambda row: (-row["views"], row["publishedAt"], row["url"]))
-    if os.environ.get("INSTAGRAM_ACCESS_TOKEN"):
-        preview_follow_analysis(read, data)
-    for row in data:
-        row.pop("id", None)
-        row.pop("caption", None)
     end = now.date()
     windows = {"week": end - timedelta(days=6), "month": end - timedelta(days=29), "sixMonths": month_cutoff(end)}
     return {
