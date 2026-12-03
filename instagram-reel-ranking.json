@@ -1,0 +1,69 @@
+{
+  "account": "itzukan",
+  "generatedAt": "2026-12-03T16:22:06.419258+09:00",
+  "periods": {
+    "week": {
+      "from": "2026-11-27",
+      "to": "2026-12-03",
+      "items": [
+        {
+          "url": "https://www.instagram.com/reel/DgOWCQys-Re/",
+          "publishedAt": "2026-11-27T09:01:36+09:00",
+          "views": 10217
+        },
+        {
+          "url": "https://www.instagram.com/reel/DgQ6ydmurj7/",
+          "publishedAt": "2026-11-28T09:01:12+09:00",
+          "views": 1709
+        },
+        {
+          "url": "https://www.instagram.com/reel/DgOrNdaCLWQ/",
+          "publishedAt": "2026-11-27T12:06:58+09:00",
+          "views": 814
+        }
+      ]
+    },
+    "month": {
+      "from": "2026-11-04",
+      "to": "2026-12-03",
+      "items": [
+        {
+          "url": "https://www.instagram.com/reel/DfinqZODh4n/",
+          "publishedAt": "2026-11-10T09:29:39+09:00",
+          "views": 70918
+        },
+        {
+          "url": "https://www.instagram.com/reel/Df5wwTwAERe/",
+          "publishedAt": "2026-11-19T09:11:38+09:00",
+          "views": 15394
+        },
+        {
+          "url": "https://www.instagram.com/reel/DgOWCQys-Re/",
+          "publishedAt": "2026-11-27T09:01:36+09:00",
+          "views": 10217
+        }
+      ]
+    },
+    "sixMonths": {
+      "from": "2026-06-04",
+      "to": "2026-12-03",
+      "items": [
+        {
+          "url": "https://www.instagram.com/reel/DfinqZODh4n/",
+          "publishedAt": "2026-11-10T09:29:39+09:00",
+          "views": 70918
+        },
+        {
+          "url": "https://www.instagram.com/reel/Df5wwTwAERe/",
+          "publishedAt": "2026-11-19T09:11:38+09:00",
+          "views": 15394
+        },
+        {
+          "url": "https://www.instagram.com/reel/DgOWCQys-Re/",
+          "publishedAt": "2026-11-27T09:01:36+09:00",
+          "views": 10217
+        }
+      ]
+    }
+  }
+}
