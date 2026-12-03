@@ -5,6 +5,8 @@ on:
     paths:
       - 'scripts/*instagram-reel-ranking.py'
       - '.github/workflows/instagram-reel-ranking.yml'
+  push:
+    branches: [test/instagram-reel-ranking]
   workflow_dispatch:
   schedule:
     - cron: '35 1 * * *'
@@ -22,11 +24,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Verify ranking windows and failure recovery
-        run: python3 scripts/test-instagram-reel-ranking.py
+        run: python3 scripts/test-instagram-reel-ranking.py --preview-output "$RUNNER_TEMP/instagram-reel-ranking-fixture.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: instagram-reel-ranking-fixture
+          path: ${{ runner.temp }}/instagram-reel-ranking-fixture.json
+          if-no-files-found: error
+          retention-days: 7
   preview:
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && vars.INSTAGRAM_PREVIEW_ENABLED == 'true'
     needs: validate
     runs-on: ubuntu-latest
+    environment: instagram-ranking-preview
     steps:
       - uses: actions/checkout@v4
       - name: Read official Instagram insights
@@ -36,7 +45,7 @@ jobs:
         run: python3 scripts/update-instagram-reel-ranking.py "$RUNNER_TEMP/instagram-reel-ranking.json"
       - uses: actions/upload-artifact@v4
         with:
-          name: instagram-reel-ranking-preview
+          name: instagram-reel-ranking-live-preview
           path: ${{ runner.temp }}/instagram-reel-ranking.json
           if-no-files-found: error
           retention-days: 30
