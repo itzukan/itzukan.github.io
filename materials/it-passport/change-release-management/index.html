@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>変更管理とリリース管理の違い｜ITパスポート | IT図鑑</title>
-  <meta name="description" content="ネットショップの更新を例に、変更管理の承認とリリース・展開管理の公開準備を時系列で見分けます。">
+  <meta name="description" content="変更管理は変えてよいかを判断し、リリース管理は承認された変更を届ける準備をします。送料表示の更新例で、展開（デプロイ）との違いも図解。">
   <link rel="canonical" href="https://free.itzukan.com/materials/it-passport/change-release-management/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/it-passport-lesson.css">
@@ -26,10 +26,15 @@
   <main class="wrap" data-feedback-material="it-passport-change-release-management">
     <p class="topic">ITパスポート入門・マネジメント系</p>
     <h1>変更管理とリリース管理の違い</h1>
+    <div class="callout" aria-label="変更管理とリリース管理の使い分け">
+      <ul>
+        <li><strong>変更管理｜変えてよいか</strong>。影響やリスクを調べ、変更を承認するか判断します。</li>
+        <li><strong>リリース管理｜どう届けるか</strong>。承認された変更をまとめ、公開日・手順・切り戻しを準備します。</li>
+      </ul>
+    </div>
     <p class="lead">ネットショップで送料の表示方法を変えます。誰が変更してよいと判断し、誰が利用者に届ける準備をするのかを見てみましょう。</p>
     <section class="panel" aria-labelledby="flow-title">
       <h2 id="flow-title">送料の表示が利用者に届くまで</h2>
-      <p class="callout"><strong>💡 変更管理は、影響を調べて変更してよいか判断します。リリース管理は、承認された変更を利用者に届けられるように準備します。</strong></p>
       <ol class="visual-steps lesson-flow">
         <li><span aria-hidden="true">📝</span><div><strong>① 変更を申請する</strong><small>送料の表示方法を変えたいと申請。変更内容を記録する。</small></div></li>
         <li><span aria-hidden="true">✅</span><div><strong>② 変更管理で承認する</strong><small>送料の計算や注文確認画面への影響を調べ、変更してよいか決める。</small></div></li>
@@ -74,6 +79,13 @@
     <p class="next-lesson"><a href="/materials/it-passport/practice/#setup-title" data-analytics-event="material_click" data-material-id="it-passport-dojo" data-click-location="lesson_end" data-learning-route="it-passport">ITパスポート道場で問題を解く →</a></p>
     <p class="next-lesson"><a href="/materials/categories/#it-passport">ITパスポートの教材一覧へ</a></p>
 
+    <section class="panel" aria-labelledby="release-practice-links">
+      <h2 id="release-practice-links">公開前のテストも見分ける</h2>
+      <ul>
+        <li><a href="/materials/topics/ut-it-st-uat/">単体・結合・システム・受入テストの違い</a>。どの段階で何を確かめるかを整理します。</li>
+        <li><a href="/materials/it-passport/confirmation-regression-testing/">確認テストと回帰テストの違い</a>。修正箇所と、変更の影響を受ける既存機能をどう確認するかを学びます。</li>
+      </ul>
+    </section>
     <!-- related-materials:start -->
     <section class="related-materials" aria-labelledby="related-title">
       <h2 id="related-title">関連教材</h2>
