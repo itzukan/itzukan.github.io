@@ -4,6 +4,11 @@
   const section = document.querySelector('.home-reels');
   if (!section) return;
 
+  const publicSource = location.hostname === 'free.itzukan.com'
+    ? section.dataset.reelsPublicSource
+    : null;
+  if (publicSource) section.hidden = true;
+
   const buttons = [...section.querySelectorAll('[data-reels-period]')];
   const results = section.querySelector('[data-reels-results]');
   const status = section.querySelector('[data-reels-status]');
@@ -94,13 +99,14 @@
 
   async function loadRanking() {
     try {
-      const response = await fetch(section.dataset.reelsSource, { cache: 'no-store' });
+      const response = await fetch(publicSource || section.dataset.reelsSource, { cache: 'no-store' });
       if (!response.ok) return;
       const data = await response.json();
       if (data?.account !== 'itzukan' || !Number.isFinite(Date.parse(data.generatedAt)) ||
           !['week', 'month', 'sixMonths'].every(key => isPeriod(data.periods?.[key]))) return;
       published = data;
       render();
+      section.hidden = false;
     } catch {
       // Keep the last verified snapshot when the JSON cannot be loaded.
     }
