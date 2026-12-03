@@ -13,7 +13,7 @@
 <script defer src="/assets/materials-header.js?v=7"></script>
 <script defer src="/assets/material-pin-sync.js?v=13"></script>
 <script defer src="/assets/materials-search.js?v=8"></script>
-<script defer src="/assets/materials-ranking.js?v=4"></script>
+<script defer src="/assets/materials-ranking.js?v=5"></script>
 <script defer src="/assets/analytics.js"></script></head>
 <body><main class="wrap">
 <header data-library-header><a href="/materials/">IT図鑑トップ</a></header>
@@ -50,14 +50,10 @@
   <p>直近30日間</p>
   <ul id="materials-ranking-list"></ul>
 </section>
-  <section class="discovery-section" aria-labelledby="new-title">
+  <section id="materials-new" class="discovery-section" aria-labelledby="new-title"
+      data-src="https://raw.githubusercontent.com/itzukan/itzukan.github.io/new-materials-data/new-materials.json" hidden>
     <h2 id="new-title">新着教材</h2>
-    <ul class="compact-links">
-      <li><a href="/materials/topics/browser-cookie/" data-analytics-event="material_click" data-material-id="web-browser-cookie" data-click-location="materials_new"><small>Web・開発</small>ページを移動してもログインが続く理由</a></li>
-      <li><a href="/materials/telework/" data-analytics-event="material_click" data-material-id="telework-intro" data-click-location="materials_new"><small>テレワーク</small>在宅勤務で困りやすい6場面を図解</a></li>
-      <li><a href="/materials/it-passport/dhcp-dns/" data-analytics-event="material_click" data-material-id="it-passport-dhcp-dns" data-click-location="materials_new"><small>ITパスポート</small>DHCPとDNSの違い</a></li>
-      <li><a href="/materials/fe/breadth-first-search/" data-analytics-event="material_click" data-material-id="fe-breadth-first-search" data-click-location="materials_new"><small>基本情報・科目A</small>幅優先探索で最少の区間数を求める</a></li>
-    </ul>
+    <ul class="compact-links"></ul>
   </section>
   <p class="all-materials-link"><a class="button" href="/materials/all/">全教材を見る →</a></p>
 <details class="routes" id="learning-routes"><summary>目的から選ぶ学習ルート</summary><div class="route-grid"><article class="route-card"><h3>🌐 ITの仕組みを理解したい</h3><p>通信からWebサービスの動作、安全性へ。</p><ol><li><a href="/materials/network/" data-analytics-event="material_click" data-material-id="network-intro" data-click-location="learning_route" data-learning-route="it_basics">ネットワーク入門</a></li><li><a href="/materials/api/" data-analytics-event="material_click" data-material-id="api-intro" data-click-location="learning_route" data-learning-route="it_basics">API入門</a></li><li><a href="/materials/security/" data-analytics-event="material_click" data-material-id="security-intro" data-click-location="learning_route" data-learning-route="it_basics">Webセキュリティ入門</a></li></ol></article><article class="route-card"><h3>💻 Webサイトを作りたい</h3><p>画面を作り、データ連携と安全性を学ぶ。</p><ol><li><a href="/materials/html-javascript/" data-analytics-event="material_click" data-material-id="html-javascript-intro" data-click-location="learning_route" data-learning-route="web_development">HTML・JavaScript入門</a></li><li><a href="/materials/api/" data-analytics-event="material_click" data-material-id="api-intro" data-click-location="learning_route" data-learning-route="web_development">API入門</a></li><li><a href="/materials/security/" data-analytics-event="material_click" data-material-id="security-intro" data-click-location="learning_route" data-learning-route="web_development">Webセキュリティ入門</a></li></ol></article><article class="route-card"><h3>🗄️ データを扱いたい</h3><p>SQLの検索・集計を学び、問題に挑戦。</p><ol><li><a href="/materials/sql/" data-analytics-event="material_click" data-material-id="sql-intro" data-click-location="learning_route" data-learning-route="data_skills">SQL・データベース入門</a></li><li><a href="/materials/sql/training-demo/?from=sql_home" data-analytics-event="material_click" data-material-id="sql-demo" data-click-location="learning_route" data-learning-route="data_skills">SQL無料体験3問</a></li></ol></article>

@@ -1,0 +1,44 @@
+name: Update new materials
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'materials/**/index.html'
+      - 'assets/materials-search-index.json'
+      - 'scripts/build-new-materials.py'
+      - '.github/workflows/new-materials.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: new-materials-data
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Identify recently published materials
+        run: python3 scripts/build-new-materials.py "$RUNNER_TEMP/new-materials.json"
+      - name: Publish the new-materials list
+        run: |
+          if git ls-remote --exit-code --heads origin new-materials-data > /dev/null; then
+            git fetch origin refs/heads/new-materials-data
+            git switch --detach FETCH_HEAD
+          else
+            test "$?" -eq 2
+            git switch --orphan new-materials-data
+          fi
+          cp "$RUNNER_TEMP/new-materials.json" new-materials.json
+          git add -- new-materials.json
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update new materials list'
+          git push origin HEAD:refs/heads/new-materials-data
