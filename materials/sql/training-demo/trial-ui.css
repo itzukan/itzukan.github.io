@@ -112,3 +112,12 @@ body[data-view="mission"] .trial-intro h1 {
 }
 .trial-intro p { margin: 2px 0 0; color: #cbd5e1; font-size: .9rem; }
 .trial-intro strong { color: #f0dfba; }
+
+.trial-editor-jump {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+#sql {
+  scroll-margin-top: 76px;
+}
