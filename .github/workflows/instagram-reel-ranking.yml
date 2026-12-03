@@ -51,6 +51,19 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+      - name: Assemble the local preview overlay
+        run: |
+          overlay="$RUNNER_TEMP/instagram-ranking-site"
+          mkdir -p "$overlay/assets" "$overlay/materials"
+          cp materials/index.html "$overlay/materials/"
+          cp assets/materials-home.css assets/home-reels-period.js "$overlay/assets/"
+          cp "$RUNNER_TEMP/instagram-reel-ranking.json" "$overlay/assets/instagram-reel-ranking.preview.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: instagram-reel-ranking-site-preview
+          path: ${{ runner.temp }}/instagram-ranking-site/
+          if-no-files-found: error
+          retention-days: 30
       - name: Report the last successful live preview if refresh failed
         if: failure()
         env:
