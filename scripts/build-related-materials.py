@@ -215,6 +215,8 @@ GROUPS = {
     'fe/capacity-management': 'fe/capacity-management it-passport/sla fe/availability-mtbf-mttr fe/recovery-rpo-rto',
     'fe/audit-evidence-working-papers': 'fe/audit-evidence-working-papers it-passport/system-audit it-passport/internal-control fe-b-security/shared-admin-audit',
     'fe/lossless-lossy-compression': 'fe/lossless-lossy-compression it-passport/image-pixels-size it-passport/sound-digitization topics/compression-formats',
+    'fe/floating-point-errors': 'fe/floating-point-errors it-passport/base-conversion fe/bit-shift fe/twos-complement',
+    'fe/threat-vulnerability-risk': 'fe/threat-vulnerability-risk it-passport/security-cia it-passport/two-factor-auth it-passport/project-risk-response',
     'fe/twos-complement': 'fe/twos-complement fe/bit-shift fe/bit-operations it-passport/base-conversion',
     'fe/digital-signature': 'fe/digital-signature it-passport/hash-vs-encryption fe-b-security/download-integrity it-passport/security-cia',
     'fe-b/array-move-zeroes': 'fe-b/array-move-zeroes fe-b/filter-copy fe-b/shift-right fe-b/reverse-copy',
