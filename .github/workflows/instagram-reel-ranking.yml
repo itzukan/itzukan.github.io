@@ -32,7 +32,7 @@ jobs:
           if-no-files-found: error
           retention-days: 7
   preview:
-    if: github.event_name != 'pull_request' && vars.INSTAGRAM_PREVIEW_ENABLED == 'true'
+    if: github.ref == 'refs/heads/test/instagram-reel-ranking' && github.event_name != 'pull_request'
     needs: validate
     runs-on: ubuntu-latest
     environment: instagram-ranking-preview
