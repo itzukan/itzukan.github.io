@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>バランススコアカード（BSC）とは？ カフェで学ぶ4つの視点｜基本情報技術者試験 | IT図鑑</title>
+  <meta name="description" content="カフェのモバイル注文を例に、財務・顧客・業務プロセス・学習と成長の4つの視点と、KPIとの関係を図解します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe/balanced-scorecard/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css?v=2">
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+<link rel="stylesheet" href="/assets/materials-header.css?v=7"><script defer src="/assets/materials-header.js?v=7"></script><script defer src="/assets/material-pin-sync.js?v=13"></script><script defer src="/assets/materials-search.js?v=8"></script>  <link rel="stylesheet" href="/assets/related-materials.css">
+  <style>
+    .bsc-flow > li { display: block; }
+    .bsc-flow p { margin: 6px 0 0; }
+    @media (min-width: 690px) {
+      .bsc-flow { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/fe/practice/">基本情報道場 科目A</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="fe-balanced-scorecard">
+    <p class="topic">基本情報技術者試験・科目A</p>
+    <h1>バランススコアカード（BSC）とは？ カフェで学ぶ4つの視点</h1>
+    <p class="lead">モバイル注文を始めたカフェで、売上が伸び悩んだとき、どこを改善すればよいでしょうか。BSCを使うと、注文を受ける側と使う側の変化を、利益と合わせて追えます。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">💡 1つの戦略を4つの視点で見る</h2>
+      <p class="callout"><strong>バランススコアカード（BSC）は、戦略の進み具合を「財務」「顧客」「業務プロセス」「学習と成長」の指標で確かめる手法です。</strong></p>
+      <p>カフェの戦略は、モバイル注文を受け取るまでの待ち時間を減らし、利用を増やして利益を伸ばすことです。</p>
+      <ol class="visual-steps lesson-flow bsc-flow" aria-label="スタッフの習熟から利益までの戦略の例">
+        <li><strong>学習と成長</strong><p>新人が注文端末を使えるようにする<br>指標の例：端末研修を修了したスタッフの割合</p></li>
+        <li><strong>業務プロセス</strong><p>受け渡しまでの作業を速くする<br>指標の例：注文確定から受け渡しまでの平均時間</p></li>
+        <li><strong>顧客</strong><p>待ち時間への満足度を上げる<br>指標の例：利用者アンケートの待ち時間満足度</p></li>
+        <li><strong>財務</strong><p>モバイル注文の利益を伸ばす<br>指標の例：モバイル注文の月間利益</p></li>
+      </ol>
+      <p>この順番はカフェが立てた仮説です。研修が進んでも受け渡し時間が短くならなければ、注文を受けてから商品を渡すまでの作業を見直します。</p>
+    </section>
+    <section class="panel">
+      <h2>KGI・KPIとの関係</h2>
+      <p>この例では「モバイル注文の月間利益を10万円にする」が最終目標（KGI）です。「受け渡しまでの平均時間」のように、改善が進んでいるかを追う指標がKPIです。BSCはそれらを4つの視点に整理し、戦略と結び付けます。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="3" data-correct="正解。受け渡しまでの所要時間は、店内の作業の流れを測る業務プロセスの指標です。" data-retry="何を測っているかに注目して、視点を選びましょう。">
+        <fieldset>
+          <legend>注文確定から受け渡しまでの平均時間は、どの視点の指標ですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>財務</label>
+          <label><input type="radio" name="answer" value="2" required>顧客</label>
+          <label><input type="radio" name="answer" value="3" required>業務プロセス</label>
+          <label><input type="radio" name="answer" value="4" required>学習と成長</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="2" data-correct="正解。利用者が待ち時間をどう感じたかを測るので、顧客の視点です。" data-retry="何を測っているかに注目して、視点を選びましょう。">
+        <fieldset>
+          <legend>利用者アンケートの待ち時間満足度は、どの視点の指標ですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>財務</label>
+          <label><input type="radio" name="answer" value="2" required>顧客</label>
+          <label><input type="radio" name="answer" value="3" required>業務プロセス</label>
+          <label><input type="radio" name="answer" value="4" required>学習と成長</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="4" data-correct="正解。スタッフが新しい業務を行うためのスキルを身につけたかを見るので、学習と成長の視点です。" data-retry="何を測っているかに注目して、視点を選びましょう。">
+        <fieldset>
+          <legend>注文端末の研修を修了したスタッフの割合は、どの視点の指標ですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>財務</label>
+          <label><input type="radio" name="answer" value="2" required>顧客</label>
+          <label><input type="radio" name="answer" value="3" required>業務プロセス</label>
+          <label><input type="radio" name="answer" value="4" required>学習と成長</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <p><a href="/materials/fe/practice/?topic=fe-business&amp;start=1&amp;from_lesson=fe-balanced-scorecard">科目A道場で「企業活動・経営戦略」を練習する</a></p>
+    </section>
+    <p><a href="https://www.ipa.go.jp/shiken/syllabus/gaiyou.html">基本情報技術者試験の公式出題範囲（IPA）</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/it-passport/kgi-kpi/" data-analytics-event="material_click" data-material-id="it-passport-kgi-kpi" data-click-location="related_lessons">
+            <strong>KGIとKPIの違い</strong>
+            <span>オンライン書店が月の注文数を増やしたい。何を測れば途中で改善でき、最後に成果を確かめられるでしょうか。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/swot/" data-analytics-event="material_click" data-material-id="it-passport-swot" data-click-location="related_lessons">
+            <strong>SWOT（スウォット）分析とは？</strong>
+            <span>朝の通勤客が増えたら、駅前のパン屋にとっては「機会」。店の外で起きる有利な変化を、強み・弱み・脅威と見比べます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/ppm/" data-analytics-event="material_click" data-material-id="it-passport-ppm" data-click-location="related_lessons">
+            <strong>PPM（ピーピーエム）分析とは？</strong>
+            <span>PPM分析の花形・金のなる木・問題児・負け犬を、市場成長率と相対的な市場シェアの4マスで図解。ITパスポート向け確認問題つき。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/#fe-business">科目Aの企業活動・経営戦略教材へ戻る</a></footer>
+</body>
+</html>
