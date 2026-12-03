@@ -16,7 +16,7 @@
 .home-it-outcome p { margin-top: 4px; font-size: .9rem; }
 .home-it-outcome b { display: block; }
 .home-it-steps { margin-bottom: 0; padding: 0; list-style: none; }
-.home-it-steps > li + li { margin-top: 12px; }
+.home-it-steps > li + li { margin-top: 24px; padding-top: 20px; border-top: 1px solid #34465d; }
 .home-it-step { display: grid; grid-template-columns: 1.8rem minmax(0, 1fr); gap: .25rem .55rem; }
 .home-it-step-number { display: grid; place-items: center; align-self: start; border-radius: .4rem; background: #9cebf4; color: #102033; font-weight: 800; line-height: 1.8rem; }
 .home-it-step-title { color: #f2f7ff; line-height: 1.8rem; }
