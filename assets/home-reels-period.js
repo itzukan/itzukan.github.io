@@ -97,18 +97,33 @@
     });
   }
 
+  const cacheKey = 'itzukan-reels-ranking-v1';
+
+  function acceptRanking(data) {
+    if (data?.account !== 'itzukan' || !Number.isFinite(Date.parse(data.generatedAt)) ||
+        !['week', 'month', 'sixMonths'].every(key => isPeriod(data.periods?.[key]))) return false;
+    if (published && Date.parse(data.generatedAt) < Date.parse(published.generatedAt)) return false;
+    published = data;
+    render();
+    section.hidden = false;
+    return true;
+  }
+
   async function loadRanking() {
+    try {
+      acceptRanking(JSON.parse(localStorage.getItem(cacheKey)));
+    } catch {
+      // Rendering can continue when browser storage is unavailable.
+    }
     try {
       const response = await fetch(publicSource || section.dataset.reelsSource, { cache: 'no-store' });
       if (!response.ok) return;
       const data = await response.json();
-      if (data?.account !== 'itzukan' || !Number.isFinite(Date.parse(data.generatedAt)) ||
-          !['week', 'month', 'sixMonths'].every(key => isPeriod(data.periods?.[key]))) return;
-      published = data;
-      render();
-      section.hidden = false;
+      if (acceptRanking(data)) {
+        localStorage.setItem(cacheKey, JSON.stringify(data));
+      }
     } catch {
-      // Keep the last verified snapshot when the JSON cannot be loaded.
+      // Keep the cached ranking or local preview when the JSON cannot be loaded.
     }
   }
 
