@@ -55,7 +55,8 @@ def reels(read, now):
                 continue
             if url.scheme != "https" or url.hostname not in {"www.instagram.com", "instagram.com"}:
                 raise ValueError("Unexpected Reel permalink")
-            posted = datetime.fromisoformat(row["timestamp"].replace("Z", "+00:00")).astimezone(TOKYO)
+            timestamp = re.sub(r"([+-][0-9]{2})([0-9]{2})$", lambda match: match[1] + ":" + match[2], row["timestamp"].replace("Z", "+00:00"))
+            posted = datetime.fromisoformat(timestamp).astimezone(TOKYO)
             if month_cutoff(now.date()) <= posted.date() <= now.date():
                 found[row["id"]] = (row["permalink"], posted)
         pagination = page.get("paging", {})
