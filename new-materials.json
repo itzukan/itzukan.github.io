@@ -1,12 +1,12 @@
 {
   "paths": [
+    "/materials/fe/threat-vulnerability-risk/",
+    "/materials/fe/floating-point-errors/",
     "/materials/fe/lossless-lossy-compression/",
     "/materials/fe/capacity-management/",
     "/materials/fe/audit-evidence-working-papers/",
     "/materials/it-passport/scrum-roles/",
     "/materials/sql/left-join-on-where/",
-    "/materials/home-it/laundry-done-alert/",
-    "/materials/home-it/door-open-alert/",
-    "/materials/home-it/tv-standby-power/"
+    "/materials/home-it/laundry-done-alert/"
   ]
 }
