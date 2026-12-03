@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>スクラムの3つの役割｜PO・スクラムマスター・開発者｜IT図鑑</title>
+  <meta name="description" content="予約アプリの例で、何を先に作るか決めるPO、チームの改善を支えるスクラムマスター、計画して動く機能を作る開発者を見分けます。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/it-passport/scrum-roles/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css?v=2">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="it-passport-scrum-roles">
+    <p class="topic">ITパスポート・基本情報 科目A</p>
+    <h1>スクラムの3つの役割｜PO・スクラムマスター・開発者</h1>
+    <p class="callout"><strong>💡 何を先に作るかはPO、進め方の改善を支えるのはスクラムマスター、どう作るかを計画して実現するのは開発者。</strong></p>
+    <p class="lead">備品予約アプリのチームに「空き時間が分かりにくい」という声が届きました。3つの責任を、同じ場面で見比べます。</p>
+    <section class="panel" aria-labelledby="roles-title">
+      <h2 id="roles-title">同じ要望に、3つの役割がどう関わる？</h2>
+      <ul class="visual-steps lesson-flow">
+        <li><span aria-hidden="true">📋</span><div><strong>プロダクトオーナー（PO）｜優先順位を決める</strong><small>空き時間を一覧できる機能を優先。作りたい機能の順序が分かる一覧（プロダクトバックログ）に反映する。</small></div></li>
+        <li><span aria-hidden="true">🤝</span><div><strong>スクラムマスター｜チームの改善を支える</strong><small>承認待ちで作業が止まる理由をチームと整理し、関係者に働きかけて障害を取り除けるよう支援する。</small></div></li>
+        <li><span aria-hidden="true">🛠️</span><div><strong>開発者（Developers）｜計画し、使える形にする</strong><small>短い開発期間（スプリント）でどう作るかを自分たちで計画。実装し、完成の基準を満たすようテストする。</small></div></li>
+      </ul>
+      <p>3つは同じスクラムチームの中の責任です。完成した機能を届けることには、チーム全体が責任を持ちます。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="1" data-correct="プロダクトオーナーは、価値が高い仕事を優先できるようプロダクトバックログを管理します。" data-retry="優先順位、チームの改善、実装のどれが問われているかを確認しましょう。">
+        <fieldset>
+          <legend>要望が重なったので、空き時間一覧を予約取り消し機能より先にすることを判断します。誰の責任ですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>プロダクトオーナー（PO）</label>
+          <label><input type="radio" name="answer" value="2" required>スクラムマスター</label>
+          <label><input type="radio" name="answer" value="3" required>開発者（Developers）</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="2" data-correct="スクラムマスターは、障害の解消を促し、スクラムチームが効果的に活動できるよう支援します。" data-retry="優先順位、チームの改善、実装のどれが問われているかを確認しましょう。">
+        <fieldset>
+          <legend>チームが承認待ちで何度も止まっています。障害の解消を働きかけ、チームの進め方の改善を支援するのは誰ですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>プロダクトオーナー（PO）</label>
+          <label><input type="radio" name="answer" value="2" required>スクラムマスター</label>
+          <label><input type="radio" name="answer" value="3" required>開発者（Developers）</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="開発者はスプリントの計画を作り、完成の定義を満たす成果を作ります。" data-retry="優先順位、チームの改善、実装のどれが問われているかを確認しましょう。">
+        <fieldset>
+          <legend>今のスプリントで何をどう作るかを計画し、テストして使える状態に仕上げるのは誰ですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>プロダクトオーナー（PO）</label>
+          <label><input type="radio" name="answer" value="2" required>スクラムマスター</label>
+          <label><input type="radio" name="answer" value="3" required>開発者（Developers）</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+    </section>
+    <section class="panel related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <ul>
+        <li><a href="/materials/it-passport/waterfall-agile/">ウォーターフォールとアジャイルの違い</a></li>
+        <li><a href="/materials/topics/ut-it-st-uat/">単体・結合・システム・受入テストの違い</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="wrap"><a href="/materials/">無料教材一覧</a> · <a href="https://scrumguides.org/scrum-guide.html">スクラムガイド</a></footer>
+</body>
+</html>
