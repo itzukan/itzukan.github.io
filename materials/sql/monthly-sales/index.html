@@ -108,6 +108,16 @@ ORDER BY month;</code></pre>
       <p><a href="https://www.sqlite.org/lang_datefunc.html">SQLite公式の年月の書式</a> · <a href="https://www.sqlite.org/lang_aggfunc.html">SQLite公式のSUMの仕様</a></p>
     </section>
 
+    <section class="panel" aria-labelledby="month-range-title">
+      <h2 id="month-range-title">SQLで指定した月だけ集計する</h2>
+      <p>月次レポートで2026年1月分だけを出すなら、<strong>1月1日以上・2月1日未満</strong>で注文を絞ってから、注文金額を足します。</p>
+      <pre><code>SELECT SUM(amount) AS monthly_sales
+FROM orders
+WHERE order_date &gt;= '2026-01-01'
+  AND order_date &lt;  '2026-02-01';</code></pre>
+      <p>上の注文表では、1月の2件を足した<strong>550円</strong>です。注文日が時刻つきでも、次の月の初日を上限にすれば、1月31日の夜の注文まで含められます。</p>
+    </section>
+
     <section class="panel" aria-labelledby="quiz-title">
       <h2 id="quiz-title">✅ 確認問題</h2>
       <form class="quiz" data-answer="2" data-correct="正解。2026年1月の注文は250円と300円なので、合計は550円です。" data-retry="2026年1月のグループに入った注文103と104を足します。">
