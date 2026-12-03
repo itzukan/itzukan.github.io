@@ -42,17 +42,38 @@
     pins.hidden = !items.length;
   }
 
-  function rankItem(id, material) {
+  function materialItem(id, material, clickLocation) {
     const item = document.createElement('li');
     const link = document.createElement('a');
-    link.className = 'material-rank-link';
+    if (clickLocation === 'materials_ranking') link.className = 'material-rank-link';
     link.href = material.href;
     link.dataset.materialId = id;
     link.dataset.analyticsEvent = 'material_click';
-    link.dataset.clickLocation = 'materials_ranking';
+    link.dataset.clickLocation = clickLocation;
     link.textContent = material.title;
     item.append(link);
     return item;
+  }
+
+  async function loadNewMaterials() {
+    const section = document.querySelector('#materials-new');
+    if (!section) return;
+    try {
+      const [response, materials] = await Promise.all([
+        fetch(section.dataset.src, { cache: 'no-store' }),
+        catalogue,
+      ]);
+      if (!response.ok) return;
+      const data = await response.json();
+      if (!Array.isArray(data.paths)) return;
+      const byPath = new Map([...materials].map(([id, material]) => [material.href, [id, material]]));
+      const items = [...new Set(data.paths)].map(path => byPath.get(path)).filter(Boolean).slice(0, 4)
+        .map(([id, material]) => materialItem(id, material, 'materials_new'));
+      section.querySelector('ul').replaceChildren(...items);
+      section.hidden = items.length === 0;
+    } catch {
+      section.hidden = true;
+    }
   }
 
   async function loadRanking() {
@@ -72,7 +93,7 @@
       for (const row of data.popular) {
         const material = materials.get(row?.id);
         if (!material || shown.has(row.id) || !Number.isInteger(row.rank) || row.rank < 1 || row.rank > 3) continue;
-        items.push(rankItem(row.id, material));
+        items.push(materialItem(row.id, material, 'materials_ranking'));
         shown.add(row.id);
         if (items.length === 3) break;
       }
@@ -90,4 +111,5 @@
   window.addEventListener('material-pins-sync-change', loadPins);
   loadPins();
   loadRanking();
+  loadNewMaterials();
 })();
