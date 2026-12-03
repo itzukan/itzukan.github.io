@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RFI・RFP・RFQの違い｜社内システムの発注で見分ける｜基本情報技術者試験 | IT図鑑</title>
+  <meta name="description" content="経費精算システムの発注を例に、RFIで情報、RFPで提案、RFQで見積りを依頼する違いを図解します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe/rfi-rfp-rfq/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css?v=2">
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+<link rel="stylesheet" href="/assets/materials-header.css?v=7"><script defer src="/assets/materials-header.js?v=7"></script><script defer src="/assets/material-pin-sync.js?v=13"></script><script defer src="/assets/materials-search.js?v=8"></script>  <link rel="stylesheet" href="/assets/related-materials.css">
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/fe/practice/">基本情報道場 科目A</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="fe-rfi-rfp-rfq">
+    <p class="topic">基本情報技術者試験・科目A</p>
+    <h1>RFI・RFP・RFQの違い｜社内システムの発注で見分ける</h1>
+    <p class="lead">経費精算システムの発注を例に、RFIで情報、RFPで提案、RFQで見積りを依頼する違いを図解します。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">💡 返してほしいものから選ぶ</h2>
+      <p class="callout"><strong>製品や実績の情報はRFI、実現方法の提案はRFP、条件をそろえた金額の見積りはRFQです。</strong></p>
+      <p>紙で行っている経費精算を、スマホから申請・承認できるシステムに変える例で見比べます。</p>
+      <ul class="visual-steps">
+        <li>
+          <span aria-hidden="true">📄</span>
+          <div>
+            <strong>RFI（情報提供依頼書）</strong>
+            <p><b>どんな選択肢がある？</b></p>
+            <p>発注側の依頼<br>経費精算に使える製品、対応機能、導入実績を教えてください。</p>
+            <p>ベンダーからの回答<br>製品の資料や導入事例。候補と要件を絞る材料になります。</p>
+          </div>
+        </li>
+        <li>
+          <span aria-hidden="true">📄</span>
+          <div>
+            <strong>RFP（提案依頼書）</strong>
+            <p><b>どう実現する？</b></p>
+            <p>発注側の依頼<br>スマホからの申請と上長承認を実現する構成・導入計画を提案してください。</p>
+            <p>ベンダーからの回答<br>提案書。実現方法、移行手順、体制などを比較できます。</p>
+          </div>
+        </li>
+        <li>
+          <span aria-hidden="true">📄</span>
+          <div>
+            <strong>RFQ（見積依頼書）</strong>
+            <p><b>この条件ならいくら？</b></p>
+            <p>発注側の依頼<br>利用者100名・契約1年・初期設定込みで、初期費用と年間利用料を見積もってください。</p>
+            <p>ベンダーからの回答<br>見積書。各社に同じ範囲・前提を示すと、金額を比べやすくなります。</p>
+          </div>
+        </li>
+      </ul>
+      <p>実務では、RFPで提案と一緒に見積りを依頼することもあります。必要な情報が分かっていればRFIを省く場合もあります。依頼の主な目的で見分けましょう。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="1" data-correct="正解。候補を絞るために製品や実績の情報を集める場面なので、RFIです。" data-retry="相手から何を受け取りたい場面なのか考えてみましょう。">
+        <fieldset>
+          <legend>経費精算に使える製品や導入実績を調べ、候補と要件を絞りたいとき、何を使いますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>RFI（情報提供依頼書）</label>
+          <label><input type="radio" name="answer" value="2" required>RFP（提案依頼書）</label>
+          <label><input type="radio" name="answer" value="3" required>RFQ（見積依頼書）</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="2" data-correct="正解。期待する要件を示し、実現方法の提案を求めるので、RFPです。" data-retry="相手から何を受け取りたい場面なのか考えてみましょう。">
+        <fieldset>
+          <legend>スマホ申請と上長承認という要件を示し、各社の実現方法や移行計画を比べたいとき、何を使いますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>RFI（情報提供依頼書）</label>
+          <label><input type="radio" name="answer" value="2" required>RFP（提案依頼書）</label>
+          <label><input type="radio" name="answer" value="3" required>RFQ（見積依頼書）</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。条件をそろえて見積書を求めるので、RFQです。" data-retry="相手から何を受け取りたい場面なのか考えてみましょう。">
+        <fieldset>
+          <legend>利用者100名・契約1年・初期設定込みという同じ条件で、初期費用と年間利用料を比べたいとき、何を使いますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>RFI（情報提供依頼書）</label>
+          <label><input type="radio" name="answer" value="2" required>RFP（提案依頼書）</label>
+          <label><input type="radio" name="answer" value="3" required>RFQ（見積依頼書）</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+    </section>
+    <p><a href="https://www.ipa.go.jp/shiken/syllabus/gaiyou.html">基本情報技術者試験の公式出題範囲（IPA）</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/it-passport/rfi-rfp/" data-analytics-event="material_click" data-material-id="it-passport-rfi-rfp" data-click-location="related_lessons">
+            <strong>RFIとRFPの違いとは？</strong>
+            <span>RFIは製品やサービスの情報を集める依頼、RFPは要件を伝えて提案を求める文書。予約システムの導入例で違いと使い分けを図解します。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/sla/" data-analytics-event="material_click" data-material-id="it-passport-sla" data-click-location="related_lessons">
+            <strong>SLAとは？</strong>
+            <span>ネットショップが使う注文サービスを例に、サービスレベル合意（SLA）、測る指標（SLI）、目標（SLO）の違いを図と確認問題で学びます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/functional-nonfunctional-requirements/" data-analytics-event="material_click" data-material-id="fe-functional-nonfunctional-requirements" data-click-location="related_lessons">
+            <strong>機能要件と非機能要件の違い</strong>
+            <span>予約サイトを例に、何ができるかを決める機能要件と、速さなどを決める非機能要件の違いを図解。基本情報 科目A・ITパスポート向けの確認問題付き。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/#fe-planning">科目Aのシステム企画・調達教材へ戻る</a></footer>
+</body>
+</html>

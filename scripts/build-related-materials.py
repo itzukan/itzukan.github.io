@@ -218,6 +218,7 @@ GROUPS = {
     'fe/floating-point-errors': 'fe/floating-point-errors it-passport/base-conversion fe/bit-shift fe/twos-complement',
     'fe/threat-vulnerability-risk': 'fe/threat-vulnerability-risk it-passport/security-cia it-passport/two-factor-auth it-passport/project-risk-response',
     'fe/fixed-variable-cost-profit': 'fe/fixed-variable-cost-profit it-passport/break-even it-passport/profit-statement it-passport/financial-statements',
+    'fe/rfi-rfp-rfq': 'fe/rfi-rfp-rfq it-passport/rfi-rfp it-passport/sla fe/functional-nonfunctional-requirements',
     'fe/twos-complement': 'fe/twos-complement fe/bit-shift fe/bit-operations it-passport/base-conversion',
     'fe/digital-signature': 'fe/digital-signature it-passport/hash-vs-encryption fe-b-security/download-integrity it-passport/security-cia',
     'fe-b/array-move-zeroes': 'fe-b/array-move-zeroes fe-b/filter-copy fe-b/shift-right fe-b/reverse-copy',
