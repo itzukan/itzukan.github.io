@@ -66,7 +66,7 @@
   });
 
   if (lessonPrefix && !active) {
-    const prefix = lessonPrefix;
+    const prefix = source === 'index_search_update' ? 'sql_lesson_index' : lessonPrefix;
     const track = step => window.gtag('event', `${prefix}_${step}`);
     track('trial_view');
     window.addEventListener('itzukan:learning', event => {
