@@ -26,6 +26,25 @@ jobs:
       - uses: actions/checkout@v4
       - name: Verify ranking windows and failure recovery
         run: python3 scripts/test-instagram-reel-ranking.py --preview-output "$RUNNER_TEMP/instagram-reel-ranking-fixture.json"
+      - name: Verify the publisher against a temporary Git repository
+        run: |
+          root="$(mktemp -d)"
+          git init --bare "$root/remote.git"
+          git init --initial-branch=main "$root/site"
+          publisher="$GITHUB_WORKSPACE/scripts/publish-instagram-reel-ranking.sh"
+          fixture="$RUNNER_TEMP/instagram-reel-ranking-fixture.json"
+          remote="$root/remote.git"
+          cd "$root/site"
+          git -c user.name=fixture -c user.email=fixture@example.invalid commit --allow-empty -m fixture
+          git remote add origin "$remote"
+          bash "$publisher" "$fixture"
+          last_good="$(git --git-dir="$remote" rev-parse refs/heads/instagram-ranking-data)"
+          bash "$publisher" "$fixture"
+          if bash "$publisher" "$root/missing.json"; then
+            echo "Missing output was accepted" >&2
+            exit 1
+          fi
+          test "$last_good" = "$(git --git-dir="$remote" rev-parse refs/heads/instagram-ranking-data)"
       - uses: actions/upload-artifact@v4
         with:
           name: instagram-reel-ranking-fixture
