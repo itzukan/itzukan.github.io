@@ -44,8 +44,29 @@
   }
   if (qa || location.origin !== 'https://free.itzukan.com' || typeof window.gtag !== 'function') return;
 
-  if (source && !active) {
-    const prefix = source === 'home' ? 'sql_home' : `sql_lesson_${source}`;
+  const lessonPrefix = source === 'home' ? 'sql_home' : source && `sql_lesson_${source}`;
+  const progressPrefix = active ? 'sql_reel' : (lessonPrefix || 'sql_untagged');
+  const firstSteps = new Map([
+    ['sql_run', 'first_run'],
+    ['sql_correct', 'first_ok'],
+  ]);
+  const trackedSteps = new Set();
+  window.addEventListener('itzukan:learning', event => {
+    const step = firstSteps.get(event.detail?.name);
+    if (!step || trackedSteps.has(step)) return;
+    trackedSteps.add(step);
+
+    const eventName = `${progressPrefix}_${step}`;
+    const key = `itzukan:sql-trial:${eventName}`;
+    try {
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, '1');
+    } catch { /* The in-page set still prevents repeat events. */ }
+    window.gtag('event', eventName);
+  });
+
+  if (lessonPrefix && !active) {
+    const prefix = lessonPrefix;
     const track = step => window.gtag('event', `${prefix}_${step}`);
     track('trial_view');
     window.addEventListener('itzukan:learning', event => {
