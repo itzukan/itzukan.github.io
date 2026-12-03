@@ -8,12 +8,13 @@
 <link rel="canonical" href="https://free.itzukan.com/materials/">
 <title>無料IT教材一覧 | IT図鑑</title>
 <link rel="stylesheet" href="/assets/materials-layout.css">
-<link rel="stylesheet" href="/assets/materials-home.css?v=13">
+<link rel="stylesheet" href="/assets/materials-home.css?v=16">
 <link rel="stylesheet" href="/assets/materials-header.css?v=7">
 <script defer src="/assets/materials-header.js?v=7"></script>
 <script defer src="/assets/material-pin-sync.js?v=13"></script>
 <script defer src="/assets/materials-search.js?v=8"></script>
 <script defer src="/assets/materials-ranking.js?v=5"></script>
+<script defer src="/assets/home-reels-period.js?v=5"></script>
 <script defer src="/assets/analytics.js"></script></head>
 <body><main class="wrap">
 <header data-library-header><a href="/materials/">IT図鑑トップ</a></header>
@@ -54,6 +55,73 @@
       data-src="https://raw.githubusercontent.com/itzukan/itzukan.github.io/new-materials-data/new-materials.json" hidden>
     <h2 id="new-title">新着教材</h2>
     <ul class="compact-links"></ul>
+  </section>
+  <section class="discovery-section home-reels" aria-labelledby="home-reels-title"
+      data-reels-source="/assets/instagram-reel-ranking.preview.json"
+      data-reels-public-source="https://raw.githubusercontent.com/itzukan/itzukan.github.io/instagram-ranking-data/instagram-reel-ranking.json">
+    <h2 id="home-reels-title">Instagramでよく見られたリール</h2>
+    <div class="home-reels-periods" role="group" aria-label="リールの公開期間">
+      <button type="button" data-reels-period="week" aria-pressed="false">週間</button>
+      <button type="button" data-reels-period="month" aria-pressed="true">月間</button>
+      <button type="button" data-reels-period="six-months" aria-pressed="false">6か月</button>
+    </div>
+    <p data-reels-status role="status">11月4日〜12月3日に公開されたリールの上位3本。12月3日15:27時点の累計再生数。</p>
+    <div data-reels-results>
+    <ol class="home-reels-list" role="list">
+      <li>
+        <span class="home-reels-rank">1<span class="home-reels-rank-label">位</span></span>
+        <div class="home-reels-summary"><strong>自宅から会社につながる仕組み｜VPN</strong><span class="home-reels-count">約7万再生</span></div>
+        <div class="home-reels-links">
+          <a href="https://www.instagram.com/itzukan/reel/DfinqZODh4n/" target="_blank" rel="noopener noreferrer">リールを見る ↗</a>
+          <a href="/materials/network/#home-to-office">無料教材でVPNを学ぶ →</a>
+        </div>
+      </li>
+      <li>
+        <span class="home-reels-rank">2<span class="home-reels-rank-label">位</span></span>
+        <div class="home-reels-summary"><strong>会社のWeb通信はなぜプロキシを通す？</strong><span class="home-reels-count">約1.5万再生</span></div>
+        <div class="home-reels-links">
+          <a href="https://www.instagram.com/itzukan/reel/Df5wwTwAERe/" target="_blank" rel="noopener noreferrer">リールを見る ↗</a>
+          <a href="/materials/topics/forward-proxy/">無料教材でプロキシを学ぶ →</a>
+        </div>
+      </li>
+      <li>
+        <span class="home-reels-rank">3<span class="home-reels-rank-label">位</span></span>
+        <div class="home-reels-summary"><strong>VPNとリモートデスクトップの違い</strong><span class="home-reels-count">約1万再生</span></div>
+        <div class="home-reels-links">
+          <a href="https://www.instagram.com/itzukan/reel/DgOWCQys-Re/" target="_blank" rel="noopener noreferrer">リールを見る ↗</a>
+          <a href="/materials/network/remote-desktop/">無料教材で違いを学ぶ →</a>
+        </div>
+      </li>
+    </ol>
+    </div>
+    <template data-reels-week>
+      <ol class="home-reels-list" role="list">
+        <li>
+          <span class="home-reels-rank">1<span class="home-reels-rank-label">位</span></span>
+          <div class="home-reels-summary"><strong>VPNとリモートデスクトップの違い</strong><span class="home-reels-count">約1万再生</span></div>
+          <div class="home-reels-links">
+            <a href="https://www.instagram.com/itzukan/reel/DgOWCQys-Re/" target="_blank" rel="noopener noreferrer">リールを見る ↗</a>
+            <a href="/materials/network/remote-desktop/">無料教材で違いを学ぶ →</a>
+          </div>
+        </li>
+        <li>
+          <span class="home-reels-rank">2<span class="home-reels-rank-label">位</span></span>
+          <div class="home-reels-summary"><strong>会社のVPNでYouTubeを見ると分かる？</strong><span class="home-reels-count">1,709再生</span></div>
+          <div class="home-reels-links">
+            <a href="https://www.instagram.com/itzukan/reel/DgQ6ydmurj7/" target="_blank" rel="noopener noreferrer">リールを見る ↗</a>
+            <a href="/materials/telework/vpn-youtube/">無料教材でVPNの経路を学ぶ →</a>
+          </div>
+        </li>
+        <li>
+          <span class="home-reels-rank">3<span class="home-reels-rank-label">位</span></span>
+          <div class="home-reels-summary"><strong>画面共有中の通知は相手にも見える？</strong><span class="home-reels-count">814再生</span></div>
+          <div class="home-reels-links">
+            <a href="https://www.instagram.com/itzukan/reel/DgOrNdaCLWQ/" target="_blank" rel="noopener noreferrer">リールを見る ↗</a>
+            <a href="/materials/telework/screen-sharing/">無料教材で画面共有を学ぶ →</a>
+          </div>
+        </li>
+      </ol>
+    </template>
   </section>
   <p class="all-materials-link"><a class="button" href="/materials/all/">全教材を見る →</a></p>
 <details class="routes" id="learning-routes"><summary>目的から選ぶ学習ルート</summary><div class="route-grid"><article class="route-card"><h3>🌐 ITの仕組みを理解したい</h3><p>通信からWebサービスの動作、安全性へ。</p><ol><li><a href="/materials/network/" data-analytics-event="material_click" data-material-id="network-intro" data-click-location="learning_route" data-learning-route="it_basics">ネットワーク入門</a></li><li><a href="/materials/api/" data-analytics-event="material_click" data-material-id="api-intro" data-click-location="learning_route" data-learning-route="it_basics">API入門</a></li><li><a href="/materials/security/" data-analytics-event="material_click" data-material-id="security-intro" data-click-location="learning_route" data-learning-route="it_basics">Webセキュリティ入門</a></li></ol></article><article class="route-card"><h3>💻 Webサイトを作りたい</h3><p>画面を作り、データ連携と安全性を学ぶ。</p><ol><li><a href="/materials/html-javascript/" data-analytics-event="material_click" data-material-id="html-javascript-intro" data-click-location="learning_route" data-learning-route="web_development">HTML・JavaScript入門</a></li><li><a href="/materials/api/" data-analytics-event="material_click" data-material-id="api-intro" data-click-location="learning_route" data-learning-route="web_development">API入門</a></li><li><a href="/materials/security/" data-analytics-event="material_click" data-material-id="security-intro" data-click-location="learning_route" data-learning-route="web_development">Webセキュリティ入門</a></li></ol></article><article class="route-card"><h3>🗄️ データを扱いたい</h3><p>SQLの検索・集計を学び、問題に挑戦。</p><ol><li><a href="/materials/sql/" data-analytics-event="material_click" data-material-id="sql-intro" data-click-location="learning_route" data-learning-route="data_skills">SQL・データベース入門</a></li><li><a href="/materials/sql/training-demo/?from=sql_home" data-analytics-event="material_click" data-material-id="sql-demo" data-click-location="learning_route" data-learning-route="data_skills">SQL無料体験3問</a></li></ol></article>

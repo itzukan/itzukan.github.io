@@ -1,0 +1,30 @@
+name: Publish Instagram Reel ranking
+
+on:
+  schedule:
+    - cron: '35 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: instagram-ranking-publication
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'itzukan/itzukan.github.io' && github.ref == 'refs/heads/main' && vars.INSTAGRAM_RANKING_PUBLICATION_ENABLED == 'true'
+    environment: instagram-ranking-production
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate new ranking before touching the published data
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_API_VERSION: ${{ vars.INSTAGRAM_API_VERSION }}
+        run: python3 scripts/update-instagram-reel-ranking.py "$RUNNER_TEMP/instagram-reel-ranking.json"
+      - name: Update only the ranking data branch
+        run: bash scripts/publish-instagram-reel-ranking.sh "$RUNNER_TEMP/instagram-reel-ranking.json"

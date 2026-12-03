@@ -1,0 +1,103 @@
+name: Test Instagram Reel ranking
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/*instagram-reel-ranking.py'
+      - '.github/workflows/instagram-reel-ranking.yml'
+  push:
+    branches: [test/instagram-reel-ranking]
+  workflow_dispatch:
+  schedule:
+    - cron: '35 1 * * *'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: instagram-reel-ranking-preview
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify ranking windows and failure recovery
+        run: python3 scripts/test-instagram-reel-ranking.py --preview-output "$RUNNER_TEMP/instagram-reel-ranking-fixture.json"
+      - name: Verify the publisher against a temporary Git repository
+        run: |
+          root="$(mktemp -d)"
+          git init --bare "$root/remote.git"
+          git init --initial-branch=main "$root/site"
+          publisher="$GITHUB_WORKSPACE/scripts/publish-instagram-reel-ranking.sh"
+          fixture="$RUNNER_TEMP/instagram-reel-ranking-fixture.json"
+          remote="$root/remote.git"
+          cd "$root/site"
+          git -c user.name=fixture -c user.email=fixture@example.invalid commit --allow-empty -m fixture
+          git remote add origin "$remote"
+          bash "$publisher" "$fixture"
+          last_good="$(git --git-dir="$remote" rev-parse refs/heads/instagram-ranking-data)"
+          bash "$publisher" "$fixture"
+          if bash "$publisher" "$root/missing.json"; then
+            echo "Missing output was accepted" >&2
+            exit 1
+          fi
+          test "$last_good" = "$(git --git-dir="$remote" rev-parse refs/heads/instagram-ranking-data)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: instagram-reel-ranking-fixture
+          path: ${{ runner.temp }}/instagram-reel-ranking-fixture.json
+          if-no-files-found: error
+          retention-days: 7
+  preview:
+    if: github.ref == 'refs/heads/test/instagram-reel-ranking' && github.event_name != 'pull_request'
+    needs: validate
+    runs-on: ubuntu-latest
+    environment: instagram-ranking-preview
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read official Instagram insights
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_API_VERSION: ${{ vars.INSTAGRAM_API_VERSION }}
+        run: python3 scripts/update-instagram-reel-ranking.py "$RUNNER_TEMP/instagram-reel-ranking.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: instagram-reel-ranking-live-preview
+          path: ${{ runner.temp }}/instagram-reel-ranking.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Assemble the local preview overlay
+        run: |
+          overlay="$RUNNER_TEMP/instagram-ranking-site"
+          mkdir -p "$overlay/assets" "$overlay/materials"
+          cp materials/index.html "$overlay/materials/"
+          cp assets/materials-home.css assets/home-reels-period.js "$overlay/assets/"
+          cp "$RUNNER_TEMP/instagram-reel-ranking.json" "$overlay/assets/instagram-reel-ranking.preview.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: instagram-reel-ranking-site-preview
+          path: ${{ runner.temp }}/instagram-ranking-site/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Report the last successful live preview if refresh failed
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/instagram-reel-ranking.yml/runs" \
+            --method GET -f branch="$GITHUB_REF_NAME" -f status=success -f per_page=20 \
+            --jq '.workflow_runs[].id' > "$RUNNER_TEMP/successful-runs.txt"
+          while IFS= read -r run_id; do
+            artifact_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts" \
+              --method GET -f name=instagram-reel-ranking-live-preview \
+              --jq '.artifacts[] | select(.expired == false) | .id' | head -n 1)
+            if [ -n "$artifact_id" ]; then
+              echo "Refresh failed. Previous live preview remains available: https://github.com/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts/$artifact_id" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          done < "$RUNNER_TEMP/successful-runs.txt"
+          echo "Refresh failed. No unexpired live preview artifact was found." >> "$GITHUB_STEP_SUMMARY"
