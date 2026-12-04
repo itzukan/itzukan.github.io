@@ -1,12 +1,12 @@
 {
   "paths": [
+    "/materials/fe/routing-table/",
     "/materials/fe/nat-napt/",
     "/materials/fe/access-rights-review/",
     "/materials/fe/statement-branch-coverage/",
     "/materials/fe/pcm-data-size/",
     "/materials/fe/database-deadlock/",
     "/materials/fe/balanced-scorecard/",
-    "/materials/fe/rfi-rfp-rfq/",
-    "/materials/fe/fixed-variable-cost-profit/"
+    "/materials/fe/rfi-rfp-rfq/"
   ]
 }
