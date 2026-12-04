@@ -91,7 +91,7 @@
   </div>
   <p>最初に試される候補が変われば、接続先が分散することがあります。実際にどのIPアドレスを使うかは、OSやブラウザーなど、接続する側の動作によります。</p>
 </div>
-<details class="panel block-try" id="dns-result"><summary>補足｜nslookupでDNSの候補を見る</summary><div class="chapter-example"><p>WindowsのPowerShell、またはMacのターミナルで、同じコマンドを3回実行します。<code>-type=A</code> はIPv4アドレスを尋ねる指定です。Webページを開く代わりに、DNSへ接続先の候補を尋ねます。</p><div class="chapter-code"><strong>実行するコマンド</strong><pre tabindex="0"><code>nslookup -type=A free.itzukan.com</code></pre></div></div>
+<details class="panel block-try" id="dns-result"><summary>補足｜nslookupでDNSの候補を見る</summary><div class="chapter-example"><p>WindowsのPowerShell、またはMacのターミナルで、同じコマンドを3回実行します。<code>-type=A</code> はIPv4アドレスを尋ねる指定です。Webページを開く代わりに、DNSへ接続先の候補を尋ねます。</p><div class="chapter-code" id="dns-round-robin-command"><strong>実行するコマンド</strong><pre tabindex="0"><code>nslookup -type=A free.itzukan.com</code></pre></div></div>
 <div class="block-result">
   <h2>📋 結果を見てみよう（回答欄の表示例）</h2>
   <div class="chapter-paired-results">
