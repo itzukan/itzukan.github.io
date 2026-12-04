@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDFの墨消しのやり方｜黒塗りで情報を残さない方法 | IT図鑑</title>
+  <meta name="description" content="PDFに黒い四角を重ねる場合と、墨消しで元の文字を削除する場合を図解。Acrobat Proでの適用と共有前の確認手順を紹介します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/topics/pdf-redaction/">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <style>
+    .redaction-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; margin: 1rem 0 0; }
+    .redaction-example { padding: .85rem; border: 1px solid #536b85; border-radius: .7rem; background: #101a2a; }
+    .redaction-example h3 { margin: 0 0 .7rem; font-size: 1rem; }
+    .redaction-paper { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .65rem; background: #edf3fb; color: #172338; border-radius: .35rem; }
+    .redaction-bar { display: inline-block; width: 5.5rem; height: 1em; background: #111; }
+    .redaction-layer { margin: .6rem 0 0; padding: .55rem; border-radius: .35rem; background: #20344c; }
+    .redaction-example.bad h3 { color: #ffb7b1; }
+    .redaction-example.good h3 { color: #a3f3bf; }
+    .redaction-steps li + li { margin-top: .65rem; }
+    @media (max-width: 680px) { .redaction-compare { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="wrap" data-library-header><a href="/materials/">IT図鑑トップ</a></header>
+  <main class="wrap">
+    <p class="topic">セキュリティ</p>
+    <h1>PDFの墨消しのやり方</h1>
+    <p class="lead">取引先へ送るPDFから、社内担当者の名前だけを消したい。黒く見えても元の文字が残っていることがあります。墨消しを適用し、共有用のPDFを開き直して確認しましょう。</p>
+    <section class="panel" aria-labelledby="redaction-diagram">
+      <h2 id="redaction-diagram">💡 見た目が同じでも、PDFの中身が違う</h2>
+      <div class="redaction-compare">
+        <section class="redaction-example bad">
+          <h3>× 黒い四角を重ねただけ</h3>
+          <div class="redaction-paper" aria-label="PDFの見た目。担当者名に黒い四角"><strong>担当者名</strong><span class="redaction-bar" aria-hidden="true"></span></div>
+          <p class="redaction-layer"><strong>PDF内部 ↓</strong> 元の文字「サンプル担当」が残り、検索やコピーで見つかる場合がある。</p>
+        </section>
+        <section class="redaction-example good">
+          <h3>✓ 墨消しを適用して保存</h3>
+          <div class="redaction-paper" aria-label="PDFの見た目。担当者名に黒い四角"><strong>担当者名</strong><span class="redaction-bar" aria-hidden="true"></span></div>
+          <p class="redaction-layer"><strong>PDF内部 ↓</strong> 指定した元の文字を削除。黒い印は、削除した場所を示す。</p>
+        </section>
+      </div>
+    </section>
+    <section class="panel" aria-labelledby="redaction-procedure">
+      <h2 id="redaction-procedure">Acrobat Proで共有用PDFを作る</h2>
+      <ol class="redaction-steps">
+        <li><strong>対象を指定する</strong><br>「すべてのツール」からPDFの墨消しを開き、消す文字や画像の範囲を選びます。</li>
+        <li><strong>墨消しを適用し、別名で保存する</strong><br>適用時に非表示の情報を削除する設定も選び、共有用のコピーを保存します。</li>
+        <li><strong>保存したPDFを開き直す</strong><br>見た目を確認し、元の名前を検索したり周辺をコピーしたりして確認します。画像の文字や別ページの同じ情報、コメントや添付にも注意します。</li>
+      </ol>
+      <p><a href="https://helpx.adobe.com/acrobat/desktop/protect-documents/redact-pdfs/redact.html">Adobe公式の操作手順を見る ↗</a></p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="2" data-correct="正解。墨消しを適用して元の文字を削除し、非表示の情報も処理した共有用ファイルを確認します。" data-retry="黒く表示されることと、元の文字がPDFから削除されることの違いを図で確認しましょう。">
+        <fieldset>
+          <legend>担当者名の上に黒い四角を置きました。取引先に送る前に、どうしますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>名前が画面に見えなければ、そのまま送る</label>
+          <label><input type="radio" name="answer" value="2" required>墨消しを適用し、共有用ファイルを開き直して確認する</label>
+          <label><input type="radio" name="answer" value="3" required>黒い四角をもう1枚重ねて送る</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+    </section>
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <ul class="related-lessons">
+        <li><a href="/materials/fe-b-security/redact-document/"><strong>社外に出すPDFから隠した情報を除く</strong><span>科目Bの事例で、公開前の判断を練習する。</span></a></li>
+        <li><a href="/materials/fe-b-security/wrong-recipient/"><strong>誤送信に気づいたときの対応</strong><span>送った後に問題が分かった場合を考える。</span></a></li>
+        <li><a href="/materials/fe-b-security/share-permissions/"><strong>共有フォルダの権限を見直す</strong><span>ファイルを誰が開けるかを確認する。</span></a></li>
+      </ul>
+    </section>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/fe-b-security/redact-document/" data-analytics-event="material_click" data-material-id="fe-b-security-redact-document" data-click-location="related_lessons">
+            <strong>社外に出すPDFから隠した情報を除く</strong>
+            <span>見た目の黒塗りと、PDFから元の文字を削除する操作の違いを学びます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe-b-security/wrong-recipient/" data-analytics-event="material_click" data-material-id="fe-b-security-wrong-recipient" data-click-location="related_lessons">
+            <strong>顧客資料を誤送信したときの初動</strong>
+            <span>送った内容、相手、時刻を整理して、影響を確認する手順を考えます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe-b-security/share-permissions/" data-analytics-event="material_click" data-material-id="fe-b-security-share-permissions" data-click-location="related_lessons">
+            <strong>社外に資料を共有するときの権限</strong>
+            <span>必要な相手と操作を整理して、クラウド上の資料を共有する範囲を決めます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+</body>
+</html>
