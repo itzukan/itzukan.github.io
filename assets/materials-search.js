@@ -29,7 +29,12 @@
       .filter(entry => matches(entry, terms))
       .map(entry => ({entry, rank: titleRank(entry, terms)}))
       .sort((a, b) => b.rank - a.rank)
-      .map(({entry}) => entry);
+      .map(({entry}) => {
+        if (entry.path === '/materials/network/' && terms.some(term => term === 'dig' || term === 'nslookup')) {
+          return { ...entry, path: entry.path + '#dns-command-practice' };
+        }
+        return entry;
+      });
   }
 
   function catalogueEntries(root) {
