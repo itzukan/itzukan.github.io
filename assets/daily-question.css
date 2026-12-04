@@ -1,6 +1,8 @@
 .daily-question { margin: 1rem 0 1.75rem; padding: clamp(1rem, 3vw, 1.5rem); background: #142137; border: 1px solid #405a76; border-radius: 1rem; }
 .daily-question [hidden] { display: none; }
-.daily-question h2 { margin: 0 0 .75rem; }
+.daily-question-heading { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; margin-bottom: .75rem; }
+.daily-question-heading h2 { flex: none; margin: 0; font-size: clamp(1.15rem, 5vw, 1.5rem); }
+.daily-theme { margin: 0; font-size: clamp(.75rem, 3.25vw, .9rem); text-align: end; color: #a6edf5; }
 .daily-question fieldset { min-inline-size: 0; border: 0; padding: 0; margin: 0; }
 .daily-question legend { padding: 0; margin-bottom: .75rem; font-weight: 700; }
 .daily-choices { display: grid; gap: .5rem; margin-bottom: .75rem; }
@@ -13,3 +15,6 @@
 .daily-result[data-correct=true] { color: #a3f3bf; }
 .daily-result[data-correct=false] { color: #ffb4ae; }
 .daily-lesson { color: #a6edf5; }
+.daily-tomorrow { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .65rem; margin: 1rem 0 0; padding-top: .85rem; border-top: 1px solid #405a76; }
+.daily-tomorrow strong { color: #a6edf5; }
+.daily-tomorrow small { color: #bfcee0; }

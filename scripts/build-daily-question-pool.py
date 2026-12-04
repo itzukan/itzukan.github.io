@@ -8,19 +8,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 SITE = ROOT.parent
 SELECTION = [
-    ("it-passport/dhcp-dns", "PCがWi-Fiに接続したとき"),
-    ("fe/stack-queue", "空のキューにA、B"),
-    ("it-passport/hash-vs-encryption", "注文ファイルの中身を"),
-    ("it-passport/break-even", "ジュースの販売価格は1杯300円"),
-    ("fe/bit-operations", "2つの4ビット列 1100 と 1010 を、同じ位置ごとにAND"),
-    ("it-passport/incident-problem", "ネットショップで決済が止まり"),
-    ("fe/cache-hit", "1,000回のアクセスのうち"),
-    ("it-passport/project-schedule", "写真撮影に4日"),
-    ("it-passport/normalization", "注文表の注文502には"),
+    ("it-passport/dhcp-dns", "PCがWi-Fiに接続したとき", "DHCPとDNS"),
+    ("fe/stack-queue", "空のキューにA、B", "キュー"),
+    ("it-passport/hash-vs-encryption", "注文ファイルの中身を", "ハッシュ化と暗号化"),
+    ("it-passport/break-even", "ジュースの販売価格は1杯300円", "損益分岐点"),
+    ("fe/bit-operations", "2つの4ビット列 1100 と 1010 を、同じ位置ごとにAND", "ビット演算"),
+    ("it-passport/incident-problem", "ネットショップで決済が止まり", "インシデント管理"),
+    ("fe/cache-hit", "1,000回のアクセスのうち", "キャッシュのヒット率"),
+    ("it-passport/project-schedule", "写真撮影に4日", "プロジェクトの作業日程"),
+    ("it-passport/normalization", "注文表の注文502には", "データベースの正規化"),
 ]
 
 
-def extract_lesson(path, starts_with):
+def extract_lesson(path, starts_with, theme):
     source = (SITE / "materials" / path / "index.html").read_text(encoding="utf-8")
     forms = re.findall(r"<form\b([^>]*\bdata-answer=[^>]*)>(.*?)</form>", source, re.S)
     matches = []
@@ -43,6 +43,7 @@ def extract_lesson(path, starts_with):
         "answer": values.index(answer),
         "explanation": re.sub(r"^正解[。！!]\s*", "", explanation),
         "url": f"/materials/{path}/" + ('#quiz-title' if 'id="quiz-title"' in source else ''),
+        "theme": theme,
     }
 
 

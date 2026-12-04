@@ -15,20 +15,28 @@
 <script defer src="/assets/materials-search.js?v=8"></script>
 <script defer src="/assets/materials-ranking.js?v=5"></script>
 <script defer src="/assets/home-reels-period.js?v=5"></script>
-<script defer src="/assets/analytics.js"></script><link rel="stylesheet" href="/assets/daily-question.css">
-<script defer src="/assets/daily-question.js"></script>
+<script defer src="/assets/analytics.js"></script><link rel="stylesheet" href="/assets/daily-question.css?v=2">
+<script defer src="/assets/daily-question.js?v=2"></script>
 </head>
 <body><main class="wrap">
 <header data-library-header><a href="/materials/">IT図鑑トップ</a></header>
 <section class="hero"><h1>図解で学ぶ<em>無料IT教材</em></h1><p class="lead">気になるテーマから、読んで、試して学べます。</p></section>
 <section class="daily-question" aria-labelledby="daily-question-title" hidden>
-  <h2 id="daily-question-title">今日の1問</h2>
+  <div class="daily-question-heading">
+    <h2 id="daily-question-title">今日の1問</h2>
+    <p class="daily-theme" aria-label="今日のテーマ"><strong></strong></p>
+  </div>
   <form>
     <fieldset><legend></legend><div class="daily-choices"></div></fieldset>
     <button type="submit">答えを確認</button>
   </form>
   <p class="daily-result" role="status"></p>
   <a class="daily-lesson" hidden></a>
+  <p class="daily-tomorrow" hidden>
+    <span>明日の出題テーマ</span>
+    <strong></strong>
+    <small>日本時間の0時に更新</small>
+  </p>
 </section>
 <p id="materials-count" role="status"></p>
 <div id="material-cards">
