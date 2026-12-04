@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>インシデントの優先度｜影響度と緊急度の違い｜基本情報技術者試験 | IT図鑑</title>
+  <meta name="description" content="ネットショップの障害を例に、影響度と緊急度を分けて見て、対応の優先度を決める方法を図解します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe/incident-priority/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css?v=2">
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+<link rel="stylesheet" href="/assets/materials-header.css?v=7"><script defer src="/assets/materials-header.js?v=7"></script><script defer src="/assets/material-pin-sync.js?v=13"></script><script defer src="/assets/materials-search.js?v=8"></script>  <link rel="stylesheet" href="/assets/related-materials.css">
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/fe/practice/">基本情報道場 科目A</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="fe-incident-priority">
+    <p class="topic">基本情報技術者試験・科目A</p>
+    <h1>インシデントの優先度｜影響度と緊急度の違い</h1>
+    <p class="lead">ネットショップの障害を例に、影響度と緊急度を分けて見て、対応の優先度を決める方法を図解します。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">💡 どこまで影響する？ いつまでに対応が必要？</h2>
+      <p class="callout"><strong>影響度は、誰にどれほど支障が出るか。緊急度は、対応をどれだけ急ぐか。2つを組み合わせて対応の優先度を決めます。</strong></p>
+      <p>同じネットショップで、次の2件が同時に報告されたとします。</p>
+      <ul class="visual-steps">
+        <li><span aria-hidden="true">A</span><div><strong>全顧客が注文できない</strong><p>注文が全面停止しているので<strong>影響度は高い</strong>。現在も注文できず、待つほど販売機会を失うので<strong>緊急度も高い</strong>。</p></div></li>
+        <li><span aria-hidden="true">B</span><div><strong>発送ラベルを1件印刷できない</strong><p>対象は1件なので<strong>影響度は低い</strong>。集荷が10分後で代替手段がなく、遅れると当日発送に間に合わないので<strong>緊急度は高い</strong>。</p></div></li>
+      </ul>
+      <table class="swot">
+        <caption>ネットショップで決めた優先度表の例</caption>
+        <thead><tr><th scope="col">影響度</th><th scope="col">緊急度が高い</th><th scope="col">緊急度が低い</th></tr></thead>
+        <tbody><tr><th scope="row">高い</th><td><strong>最優先</strong> A 注文停止</td><td>高</td></tr>
+        <tr><th scope="row">低い</th><td><strong>高</strong> B ラベル印刷障害</td><td>通常</td></tr></tbody>
+      </table>
+      <p>この表ではAから対応します。優先度の名前や判定基準は組織で決めます。影響範囲が広がったり、代替手段が見つかったりしたら、優先度を見直します。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="1" data-correct="正解。誰にどれだけ支障が出るかは影響度で判断します。" data-retry="影響の広さと対応を急ぐ理由を分けて考えましょう。">
+        <fieldset>
+          <legend>全顧客が注文できないと分かりました。「全顧客」という情報で判断するのはどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>影響度</label>
+          <label><input type="radio" name="answer" value="2" required>緊急度</label>
+          <label><input type="radio" name="answer" value="3" required>受付順</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。緊急度は、対応を遅らせたときに何が起きるかで判断します。" data-retry="影響の広さと対応を急ぐ理由を分けて考えましょう。">
+        <fieldset>
+          <legend>発送ラベルを1件だけ印刷できません。代替手段がなく、集荷まで10分です。緊急度が高い理由はどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>対象が1件だから</label>
+          <label><input type="radio" name="answer" value="2" required>報告した人が先に連絡したから</label>
+          <label><input type="radio" name="answer" value="3" required>対応が遅れると当日発送に間に合わないから</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="2" data-correct="正解。この表ではXが最優先、Yが「高」なので、先にXに対応します。" data-retry="影響の広さと対応を急ぐ理由を分けて考えましょう。">
+        <fieldset>
+          <legend>ある店舗では、影響度と緊急度が両方高ければ最優先、片方だけ高ければ「高」です。Xは両方高く、Yは緊急度だけが高い場合、先に対応するのはどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>Y</label>
+          <label><input type="radio" name="answer" value="2" required>X</label>
+          <label><input type="radio" name="answer" value="3" required>同じ優先度なので受付順</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <p><a href="/materials/fe/practice/?topic=fe-service&amp;start=1&amp;from_lesson=fe-incident-priority">科目A道場で「サービス運用」を練習する</a></p>
+    </section>
+    <p><a href="https://support.atlassian.com/jira-service-management-cloud/docs/how-impact-and-urgency-are-used-to-calculate-priority/">影響度と緊急度で優先度を決める実装例（Atlassian公式）</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/it-passport/incident-problem/" data-analytics-event="material_click" data-material-id="it-passport-incident-problem" data-click-location="related_lessons">
+            <strong>インシデント管理と問題管理の違い</strong>
+            <span>ネットショップで決済が止まりました。早く使えるようにする対応と、同じ障害を防ぐ対応を見比べます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/monitoring-alert-thresholds/" data-analytics-event="material_click" data-material-id="fe-monitoring-alert-thresholds" data-click-location="related_lessons">
+            <strong>監視のしきい値と通知｜応答が遅いとき、いつ知らせる？</strong>
+            <span>ネットショップの応答時間を例に、しきい値と継続時間を組み合わせて通知する仕組みを図解します。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/sla/" data-analytics-event="material_click" data-material-id="it-passport-sla" data-click-location="related_lessons">
+            <strong>SLAとは？</strong>
+            <span>ネットショップが使う注文サービスを例に、サービスレベル合意（SLA）、測る指標（SLI）、目標（SLO）の違いを図と確認問題で学びます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/#fe-service">科目Aのサービス運用教材へ戻る</a></footer>
+</body>
+</html>
