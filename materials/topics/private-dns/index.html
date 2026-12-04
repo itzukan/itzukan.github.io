@@ -9,6 +9,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/it-passport-lesson.css">
   <link rel="stylesheet" href="/assets/topic-lessons.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css">
   <script defer src="/assets/analytics.js"></script>
   <script defer src="/assets/it-passport-quiz.js?v=2"></script>
   <script defer src="/assets/material-feedback.js"></script>
@@ -32,6 +33,20 @@
         <li><span class="topic-icon" aria-hidden="true">🏠</span><strong>公開DNSには同じ設定がない場合がある</strong></li>
       </ol>
     </section>
+    <section class="panel" aria-labelledby="dns-scope-title">
+      <h2 id="dns-scope-title">💡 公開DNSとプライベートDNSは、誰に名前を返すかが違う</h2>
+      <p>会社が、公開サイトの名前を公開DNSに、社内ポータルの名前をプライベートDNSに登録した例です。</p>
+      <table class="swot">
+        <caption>同じ名前を、公開DNSと社内のDNSから調べる</caption>
+        <thead><tr><th scope="col">調べる名前</th><th scope="col">公開DNS</th><th scope="col">社内のDNS</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>www.example.com</code><br>公開サイト</th><td>公開サイトのIPを返す</td><td>公開サイトのIPを返す</td></tr>
+          <tr><th scope="row"><code>portal.example.com</code><br>社内ポータル</th><td>公開側に登録がないため、名前が見つからない</td><td>社内用のIPを返す</td></tr>
+        </tbody>
+      </table>
+      <p>この例では、社内のDNSは公開名も解決できる設定です。自宅でも、VPNなどで社内のDNSを使える設定なら、社内ポータルの名前を解決できる場合があります。</p>
+      <p>名前解決で分かるのは接続先です。ポータルを開くには、そこまで通信できる経路と利用権限も必要です。</p>
+    </section>
     <section class="panel" aria-labelledby="point-title">
       <h2 id="point-title">ポイント</h2>
       <p>社内のDNSに名前を解決できても、通信の経路や利用権限が別途必要です。運用窓口の案内に従って接続します。</p>
@@ -49,6 +64,7 @@
       </form>
       <noscript><details><summary>答えを見る</summary><p>通信できる経路と権限も確認する</p></details></noscript>
     </section>
+    <p class="next-lesson"><a href="/materials/network/#dns-command-practice" data-analytics-event="material_click" data-material-id="network-intro" data-click-location="lesson_next">公開されている名前をdig・nslookupで調べる実習へ →</a></p>
     <p><a href="/materials/topics/#network">ネットワーク・通信のほかの教材を見る →</a></p>
   <p class="related-instagram">🎬 <a href="https://www.instagram.com/reel/DfQiRfijgeN/" target="_blank" rel="noopener noreferrer" data-analytics-event="related_reel_click" data-material-id="topic-private-dns">関連するInstagram解説を見る ↗</a></p>
 
