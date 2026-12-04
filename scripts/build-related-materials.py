@@ -207,7 +207,7 @@ GROUPS = {
     'テストの観点と設計': 'fe/boundary-value-testing topics/ut-it-st-uat topics/acceptance-criteria it-passport/waterfall-agile',
     'ビットをずらす': 'fe/bit-shift fe/bit-operations it-passport/base-conversion it-passport/logic-operations',
     '括弧をスタックで追う': 'fe-b/stack-brackets fe-b/stack-top fe/stack-queue fe-b/circular-queue',
-    'データ復元とサービス再開': 'fe/recovery-rpo-rto fe-b-security/restore-point fe-b-security/backup-restore topics/ransomware-backup it-passport/bcp',
+    'データ復元とサービス再開': 'fe/recovery-rpo-rto topics/mttr-vs-rto fe-b-security/restore-point fe-b-security/backup-restore topics/ransomware-backup it-passport/bcp',
     'fe-b/recursive-folder-count': 'fe-b/recursive-folder-count fe-b/recursive-product fe-b/function-return fe/binary-tree-traversal',
     'fe-b/matrix-column-max': 'fe-b/matrix-column-max fe-b/matrix-row-total fe-b/matrix-transpose fe-b/scan-max',
     'fe-b-security/unsolicited-remote-support': 'fe-b-security/unsolicited-remote-support fe-b-security/payment-change fe-b-security/qr-phishing network/remote-desktop',
@@ -240,6 +240,7 @@ GROUPS = {
 
 
 OVERRIDES = {
+    'topics/mttr-vs-rto': ['fe/availability-mtbf-mttr', 'fe/recovery-rpo-rto', 'it-passport/bcp'],
     'topics/ransomware-backup': ['fe-b-security/backup-restore', 'fe-b-security/protect-backup-access', 'fe/recovery-rpo-rto'],
     'topics/oidc-vs-saml': ['topics/oauth-and-oidc', 'topics/sso-saml-oauth', 'topics/identity-provider'],
     'topics/pdf-redaction': ['fe-b-security/redact-document', 'fe-b-security/wrong-recipient', 'fe-b-security/share-permissions'],
