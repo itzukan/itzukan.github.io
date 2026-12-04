@@ -1,12 +1,12 @@
 {
   "paths": [
+    "/materials/fe/parity-bit/",
     "/materials/fe/transaction-read-anomalies/",
     "/materials/fe/state-transition-testing/",
     "/materials/fe/shared-exclusive-lock/",
     "/materials/fe/page-replacement/",
     "/materials/fe/hash-table-collision/",
     "/materials/fe/decision-table-testing/",
-    "/materials/fe/cpu-priority-scheduling/",
-    "/materials/topics/mttr-vs-rto/"
+    "/materials/fe/cpu-priority-scheduling/"
   ]
 }
