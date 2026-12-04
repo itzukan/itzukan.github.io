@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>パスワードのソルトとは？ 同じパスワードでも保存値が変わる理由 | IT図鑑</title>
+  <meta name="description" content="同じパスワードを使う2人を例に、ソルトあり・なしの保存値と、ログイン時の照合を図解します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe/password-salt/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/fe-pseudocode.css">
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+<link rel="stylesheet" href="/assets/materials-header.css?v=7"><script defer src="/assets/materials-header.js?v=7"></script><script defer src="/assets/material-pin-sync.js?v=13"></script><script defer src="/assets/materials-search.js?v=8"></script>  <link rel="stylesheet" href="/assets/related-materials.css">
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/fe/practice/">基本情報道場</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="fe-password-salt">
+    <p class="topic">基本情報技術者試験・科目A</p>
+    <h1>パスワードのソルトとは？ 同じパスワードでも保存値が変わる理由</h1>
+    <p class="lead">同じパスワードを使う2人を例に、ソルトあり・なしの保存値と、ログイン時の照合を図解します。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">💡 ソルトは、パスワードをハッシュ化するときに使うランダムな値</h2>
+      <p class="callout"><strong>同じパスワードでも、登録ごとに別のソルトを使うと、通常は保存されるハッシュ値が異なります。</strong></p>
+      <table class="trace-table">
+        <caption>同じパスワードを使ったAさんとBさん</caption>
+        <thead><tr><th scope="col">利用者</th><th scope="col">ソルトなし</th><th scope="col">ソルトあり</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Aさん</th><td>保存値 X</td><td>ソルト A → <mark>保存値 Y</mark></td></tr>
+          <tr><th scope="row">Bさん</th><td>保存値 X</td><td>ソルト B → <mark>保存値 Z</mark></td></tr>
+        </tbody>
+      </table>
+      <p>X、Y、Zはハッシュ値を表す記号です。同じ方式・設定でソルトなしなら同じ値になります。異なるソルトを使うと、あるソルトで計算した照合結果を別のソルトにそのまま使い回せません。</p>
+    </section>
+    <section class="panel" aria-labelledby="verify-title">
+      <h2 id="verify-title">ログイン時は登録時のソルトで照合する</h2>
+      <ol>
+        <li><strong>登録</strong>　ソルトを生成し、パスワードと一緒にパスワード保存用の方式へ入力します。ソルトとハッシュ値を保存します。</li>
+        <li><strong>ログイン</strong>　入力されたパスワードと保存済みのソルトを、登録時と同じ方式・設定で処理します。</li>
+        <li><strong>照合</strong>　計算結果を保存済みのハッシュ値と比べます。</li>
+      </ol>
+      <p>ソルト自体は秘密にする必要がありません。パスワードの推測を完全に防げるわけではないため、実際の保存には計算コストを調整できるパスワード専用のハッシュ方式を使います。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="1" data-correct="正解。ソルトが異なるので、ハッシュ方式に渡す入力が異なります。" data-retry="何がハッシュ方式への入力になるか考えましょう。">
+        <fieldset>
+          <legend>AさんとBさんが同じパスワードを登録しました。別々のソルトを使う主な効果はどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>通常、保存されるハッシュ値が異なる</label>
+          <label><input type="radio" name="answer" value="2" required>パスワードを暗号鍵で元に戻せる</label>
+          <label><input type="radio" name="answer" value="3" required>入力時にパスワードが不要になる</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="2" data-correct="正解。登録時と同じソルト・方式・設定で計算すれば、入力が同じときに同じ値を得られます。" data-retry="登録時の計算をそのまま再現するには何が必要でしょうか。">
+        <fieldset>
+          <legend>ソルト付きでパスワードを保存したサービスが、ログイン時の入力を確認する方法はどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>毎回新しいソルトを生成して照合する</label>
+          <label><input type="radio" name="answer" value="2" required>登録時のソルトを使って再計算し、保存値と比べる</label>
+          <label><input type="radio" name="answer" value="3" required>保存したハッシュ値を元のパスワードに戻す</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。ソルトは登録ごとに生成する値で、ログイン時の再計算に使います。" data-retry="ソルトをログイン時にどこから取得するか思い出しましょう。">
+        <fieldset>
+          <legend>パスワードのソルトについて正しい説明はどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>全利用者が同じソルトを使う</label>
+          <label><input type="radio" name="answer" value="2" required>ソルトだけでパスワードの推測を完全に防げる</label>
+          <label><input type="radio" name="answer" value="3" required>ソルトは秘密にする必要がなく、対応するハッシュ値と保存できる</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <p><a href="/materials/fe/practice/?topic=fe-security#setup-title">科目A道場でセキュリティを練習する →</a></p>
+    </section>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/it-passport/hash-vs-encryption/" data-analytics-event="material_click" data-material-id="it-passport-hash-vs-encryption" data-click-location="related_lessons">
+            <strong>ハッシュ化と暗号化の違い</strong>
+            <span>ハッシュ化と暗号化の違いを、ネットショップの注文ファイルで図解。復号できるか、ファイルの変化をどう確かめるかを、ITパスポートの確認問題で練習できます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/two-factor-auth/" data-analytics-event="material_click" data-material-id="it-passport-two-factor" data-click-location="related_lessons">
+            <strong>二段階認証と二要素認証の違い</strong>
+            <span>二段階認証と二要素認証の違いをスマホのログイン画面で図解。知識・所持・生体の3種類と、ITパスポート向けの確認問題。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/digital-signature/" data-analytics-event="material_click" data-material-id="fe-digital-signature" data-click-location="related_lessons">
+            <strong>デジタル署名で発行元と改変を確認する</strong>
+            <span>配布ファイルを例に、署名の作成に使う鍵と、受け取った人が検証に使う鍵を図で見比べます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/#fe-security">分野別の教材一覧</a> · <a href="https://pages.nist.gov/800-63-4/sp800-63b.html#passwordver">NISTのパスワード保存ガイドライン</a></footer>
+</body>
+</html>
