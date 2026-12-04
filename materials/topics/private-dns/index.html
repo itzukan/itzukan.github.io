@@ -62,6 +62,16 @@
         <button type="submit">答えを確認</button>
         <output aria-live="polite"></output>
       </form>
+      <form class="quiz" id="dns-scope-quiz" data-answer="2" data-correct="社内ポータルの名前は社内のDNSだけに登録されています。この例では、社内のDNSは社内用のIPを返し、公開DNSでは名前が見つかりません。" data-retry="社内ポータルの名前が、どちらのDNSに登録されているかを比較表で確認しましょう。">
+        <fieldset>
+          <legend>社内ポータルの名前を社内のDNSだけに登録しました。同じ名前を公開DNSと社内のDNSで調べると、どうなりますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>どちらも社内用のIPを返す</label>
+          <label><input type="radio" name="answer" value="2" required>公開DNSでは名前が見つからず、社内のDNSは社内用のIPを返す</label>
+          <label><input type="radio" name="answer" value="3" required>公開DNSは社内用のIPを返し、社内のDNSでは名前が見つからない</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
       <noscript><details><summary>答えを見る</summary><p>通信できる経路と権限も確認する</p></details></noscript>
     </section>
     <p class="next-lesson"><a href="/materials/network/#dns-command-practice" data-analytics-event="material_click" data-material-id="network-intro" data-click-location="lesson_next">公開されている名前をdig・nslookupで調べる実習へ →</a></p>
