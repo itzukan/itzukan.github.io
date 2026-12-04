@@ -1,0 +1,35 @@
+#!/bin/sh
+# Check the actual commits going up, not a potentially newer worktree.
+set -eu
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+while read -r local_ref local_oid remote_ref remote_oid; do
+    case "$local_ref" in "(delete)") continue ;; esac
+    case "$remote_ref" in refs/heads/*) ;; *) continue ;; esac
+    if ! git cat-file -e "$local_oid:scripts/prepare-free-materials.py" 2>/dev/null; then
+        # Old branches can predate the shared preflight. Validate their own generators if present.
+        if ! git cat-file -e "$local_oid:scripts/build-materials-search.py" 2>/dev/null ||
+           ! git cat-file -e "$local_oid:scripts/build-related-materials.py" 2>/dev/null; then
+            continue
+        fi
+    fi
+    snapshot="$tmp/$local_oid"
+    if [ -d "$snapshot" ]; then continue; fi
+    mkdir "$snapshot"
+    git archive --format=tar -o "$tmp/tree.tar" "$local_oid"
+    tar -xf "$tmp/tree.tar" -C "$snapshot"
+    (
+        cd "$snapshot"
+        if [ -f scripts/prepare-free-materials.py ]; then
+            python3 scripts/prepare-free-materials.py --check-generated
+        else
+            result=0
+            python3 scripts/build-materials-search.py --check || result=1
+            python3 scripts/build-related-materials.py --check || result=1
+            exit "$result"
+        fi
+    ) || {
+        printf '%s\n' "Push stopped for $local_ref: regenerate and commit the lesson assets before pushing." >&2
+        exit 1
+    }
+done

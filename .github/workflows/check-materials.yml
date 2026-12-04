@@ -25,17 +25,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Verify catalogue, sitemap and dojo
+      - name: Verify catalogue, sitemap, dojo and generated assets
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
           if [ -z "$BASE_SHA" ] || [ "$BASE_SHA" = "0000000000000000000000000000000000000000" ]; then
             BASE_SHA=HEAD^
           fi
-          python3 scripts/check-materials.py --base "$BASE_SHA"
-      - name: Verify generated search index
-        if: ${{ !cancelled() }}
-        run: python3 scripts/build-materials-search.py --check
-      - name: Verify generated related lessons
-        if: ${{ !cancelled() }}
-        run: python3 scripts/build-related-materials.py --check
+          python3 scripts/prepare-free-materials.py --base "$BASE_SHA" --check
