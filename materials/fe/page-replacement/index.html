@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FIFOとLRUの違い｜ページ置換を図解 | IT図鑑</title>
+  <meta name="description" content="机の2枠を例に、FIFOとLRUが仮想記憶でどのページを入れ替えるかを図解します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe/page-replacement/">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <style>
+    .replacement-compare { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; }
+    .replacement-case { margin: 0; padding: .9rem; background: #101b2c; border: 1px solid #536b85; border-radius: .75rem; }
+    .replacement-case figcaption { font-weight: 700; color: #a6edf5; margin-bottom: .6rem; }
+    .replacement-step { display: block; padding: .55rem; border-radius: .45rem; background: #20344c; }
+    .replacement-arrow { margin: .35rem 0; text-align: center; color: #a6edf5; }
+    @media (max-width: 680px) { .replacement-compare { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="wrap" data-library-header><a href="/materials/">IT図鑑トップ</a></header>
+  <main class="wrap" data-feedback-material="fe-page-replacement">
+    <p class="topic">基本情報技術者試験 科目A・OS</p>
+    <h1>ページ置換のFIFOとLRUの違い</h1>
+    <p class="lead">机の上に作業用の資料を2枚しか置けないとします。新しい資料を開くとき、<strong>先に机に置いた資料</strong>を戻すのがFIFO、<strong>最後に読んでから最も時間がたった資料</strong>を戻すのがLRUです。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">💡 同じ順番で読んでも、入れ替えるページが違う</h2>
+      <p>机はRAMの2枠、資料の1枚はページです。空の状態から<strong>A → B → A</strong>と参照し、続けて机にない<strong>C</strong>を開きます。</p>
+      <div class="replacement-compare">
+        <figure class="replacement-case">
+          <figcaption>FIFO｜入れた時点を見る</figcaption>
+          <strong class="replacement-step">先に入れた A ｜ 後から入れた B</strong>
+          <div class="replacement-arrow">Cが必要 ↓ Aを出す</div>
+          <strong class="replacement-step">残るページ：B と C</strong>
+          <p>Aを読み直しても、RAMに入れた順番は変わりません。</p>
+        </figure>
+        <figure class="replacement-case">
+          <figcaption>LRU｜最後に使った時点を見る</figcaption>
+          <strong class="replacement-step">最後に使った時点が古い B ｜ 最近使った A</strong>
+          <div class="replacement-arrow">Cが必要 ↓ Bを出す</div>
+          <strong class="replacement-step">残るページ：A と C</strong>
+          <p>Aを読み直したので、最後に使った時点が新しいのはAです。</p>
+        </figure>
+      </div>
+      <p>FIFOは First-In, First-Out、LRUは Least Recently Used の略です。どちらもページがRAMになく、空き枠もないときに、入れ替え対象を選ぶ考え方です。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="1" data-correct="正解。最初に読み込んだAを出します。あとからAを参照しても、読み込み順は変わりません。" data-retry="読み込んだ順番と、最後に使った順番を分けて考えましょう。">
+        <fieldset><legend>空の2枠にA、Bの順で読み込み、その後Aを使いました。次にCが必要です。FIFOで出すページはどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>A</label>
+          <label><input type="radio" name="answer" value="2" required>B</label>
+          <label><input type="radio" name="answer" value="3" required>C</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="2" data-correct="正解。直前に使ったのはAです。最後に使った時点がより古いBを出します。" data-retry="読み込んだ順番と、最後に使った順番を分けて考えましょう。">
+        <fieldset><legend>空の2枠にA、Bの順で読み込み、その後Aを使いました。次にCが必要です。LRUで出すページはどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>A</label>
+          <label><input type="radio" name="answer" value="2" required>B</label>
+          <label><input type="radio" name="answer" value="3" required>C</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。FIFOは先に入ったB、LRUは最後に使った時点がより古いAを出します。" data-retry="読み込んだ順番と、最後に使った順番を分けて考えましょう。">
+        <fieldset><legend>空の2枠にB、Aの順で読み込み、その後もう一度Bを使います。次にCが必要です。FIFOとLRUで出すページの組み合わせは？</legend>
+          <label><input type="radio" name="answer" value="1" required>FIFOはA、LRUはB</label>
+          <label><input type="radio" name="answer" value="2" required>FIFOもLRUもB</label>
+          <label><input type="radio" name="answer" value="3" required>FIFOはB、LRUはA</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="next-lesson"><a href="/materials/fe/practice/" data-analytics-event="material_click" data-material-id="fe-dojo" data-click-location="lesson_end">基本情報道場 科目A</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/fe/cpu-interrupt/" data-analytics-event="material_click" data-material-id="fe-cpu-interrupt" data-click-location="related_lessons">
+            <strong>割込み（割り込み）とは？ CPUが通知を受ける流れ</strong>
+            <span>キーボード入力を例に、CPUが外部割込みで作業を一時中断し、処理して再開する流れを図解します。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/ssd-hdd/" data-analytics-event="material_click" data-material-id="it-passport-ssd-hdd" data-click-location="related_lessons">
+            <strong>SSDとHDDの違い｜同じ保存先でも仕組みが違う</strong>
+            <span>SSDのフラッシュメモリとHDDの回転する磁気ディスクを図で比べ、ストレージの違いを学びます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/cpu-memory-storage/" data-analytics-event="material_click" data-material-id="it-passport-cpu-memory-storage" data-click-location="related_lessons">
+            <strong>CPU・メモリ・ストレージの違い</strong>
+            <span>写真を開く・編集する・保存する流れで、CPU、メモリ（RAM）、ストレージ（SSDなど）の役割を見分けます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/#fe">基本情報の教材一覧</a></footer>
+</body>
+</html>

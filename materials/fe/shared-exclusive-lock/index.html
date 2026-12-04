@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>共有ロックと排他ロックの違い｜在庫表を使って図解 | IT図鑑</title>
+  <meta name="description" content="同じ在庫表の行を読む・更新する例で、共有ロックと排他ロックが同時に取得できる組み合わせを図解します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe/shared-exclusive-lock/">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <style>
+    .lock-compare { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; }
+    .lock-case { margin: 0; padding: .9rem; background: #101b2c; border: 1px solid #536b85; border-radius: .75rem; }
+    .lock-case figcaption { font-weight: 700; color: #a6edf5; margin-bottom: .6rem; }
+    .lock-step { display: block; padding: .55rem; border-radius: .45rem; background: #20344c; }
+    .lock-arrow { margin: .35rem 0; text-align: center; color: #a6edf5; }
+    @media (max-width: 680px) { .lock-compare { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="wrap" data-library-header><a href="/materials/">IT図鑑トップ</a></header>
+  <main class="wrap" data-feedback-material="fe-shared-exclusive-lock">
+    <p class="topic">基本情報技術者試験 科目A・データベース</p>
+    <h1>共有ロックと排他ロックの違い</h1>
+    <p class="lead">2人が同じ商品の在庫を確認している間に、別の人が在庫数を書き換えたい。<strong>共有ロックは読み手どうしで共存でき、排他ロックは同じ行のほかのロックと共存できません。</strong></p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">💡 同じ在庫行をロックするとき、誰が待つ？</h2>
+      <p>読む人は共有ロック（S）、更新する人は排他ロック（X）を要求する、行単位の単純なモデルで考えます。</p>
+      <div class="lock-compare">
+        <figure class="lock-case">
+          <figcaption>✓ 読む ＋ 読む</figcaption>
+          <strong class="lock-step">Aさん：商品Xの行に共有ロック（S）</strong>
+          <div class="lock-arrow">↓ Bさんも同じ行に共有ロックを要求</div>
+          <strong class="lock-step">AさんとBさんが同時に読める</strong>
+        </figure>
+        <figure class="lock-case">
+          <figcaption>△ 読む ＋ 更新する</figcaption>
+          <strong class="lock-step">Aさん・Bさん：商品Xの行に共有ロック（S）</strong>
+          <div class="lock-arrow">↓ Cさんが同じ行に排他ロック（X）を要求</div>
+          <strong class="lock-step">Cさんは両方の共有ロックが外れるまで待つ</strong>
+        </figure>
+      </div>
+      <p>排他ロックを持つ人が先にいれば、同じ行の共有ロックも排他ロックも待ちます。実際のDBでは、通常の読み取りが待つかどうかは製品・分離レベル・読み取り方法によって異なります。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="1" data-correct="正解。共有ロックどうしは共存できます。" data-retry="同じ行か別の行か、すでにあるロックと新しく求めるロックを照らし合わせましょう。">
+        <fieldset><legend>在庫表の同じ行にAさんが共有ロックを持っています。Bさんも共有ロックを要求するとどうなりますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>取得できる</label>
+          <label><input type="radio" name="answer" value="2" required>Aさんの解除まで待つ</label>
+          <label><input type="radio" name="answer" value="3" required>Aさんのロックを解除する</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="2" data-correct="正解。その行に共有ロックが残っている間は、Cさんの排他ロックとは共存できません。" data-retry="同じ行か別の行か、すでにあるロックと新しく求めるロックを照らし合わせましょう。">
+        <fieldset><legend>在庫表の同じ行にAさんとBさんが共有ロックを持っています。Cさんが排他ロックを取るには？</legend>
+          <label><input type="radio" name="answer" value="1" required>どちらか一方の共有ロックの解除を待つ</label>
+          <label><input type="radio" name="answer" value="2" required>両方の共有ロックの解除を待つ</label>
+          <label><input type="radio" name="answer" value="3" required>すぐに取得する</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。行単位のロックだけを考えるので、商品Xの排他ロックは別の行である商品Yにはかかりません。" data-retry="同じ行か別の行か、すでにあるロックと新しく求めるロックを照らし合わせましょう。">
+        <fieldset><legend>商品Xの行にAさんが排他ロックを持ち、商品Yの行には誰もロックを持っていません。Bさんが商品X、Cさんが商品Yに共有ロックを要求すると？</legend>
+          <label><input type="radio" name="answer" value="1" required>BさんもCさんも取得できる</label>
+          <label><input type="radio" name="answer" value="2" required>BさんもCさんも待つ</label>
+          <label><input type="radio" name="answer" value="3" required>Bさんは待ち、Cさんは取得できる</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="next-lesson"><a href="/materials/fe/practice/" data-analytics-event="material_click" data-material-id="fe-dojo" data-click-location="lesson_end">基本情報道場 科目A</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/it-passport/primary-foreign-key/" data-analytics-event="material_click" data-material-id="it-passport-keys" data-click-location="related_lessons">
+            <strong>主キーと外部キーの違い</strong>
+            <span>主キーと外部キーの違いを、商品表と注文表で図解。両試験で学ぶデータベースの基礎を、無料の確認問題で確かめられます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/transaction-read-anomalies/" data-analytics-event="material_click" data-material-id="fe-transaction-read-anomalies" data-click-location="related_lessons">
+            <strong>同時実行で起こる3つの読み取りの違い</strong>
+            <span>通販の注文表を例に、同時実行で生じるダーティリード・非反復読み取り・ファントムリードを図解します。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/transaction/" data-analytics-event="material_click" data-material-id="sql-transaction" data-click-location="related_lessons">
+            <strong>トランザクションとは？</strong>
+            <span>注文だけ登録されて在庫が減らなかったら？ データベースのトランザクションとCOMMIT・ROLLBACKの違いを図解と確認問題で学びます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/#fe">基本情報の教材一覧</a></footer>
+</body>
+</html>

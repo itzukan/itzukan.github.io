@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ハッシュ表の衝突とは？チェイン法と線形探索法を図解 | IT図鑑</title>
+  <meta name="description" content="商品番号を並べる棚を例に、ハッシュ表の衝突とチェイン法・線形探索法の違いを図解します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe/hash-table-collision/">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <style>
+    .collision-compare { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; }
+    .collision-case { margin: 0; padding: .9rem; background: #101b2c; border: 1px solid #536b85; border-radius: .75rem; }
+    .collision-case figcaption { font-weight: 700; color: #a6edf5; margin-bottom: .6rem; }
+    .collision-step { display: block; padding: .55rem; border-radius: .45rem; background: #20344c; }
+    .collision-arrow { margin: .35rem 0; text-align: center; color: #a6edf5; }
+    @media (max-width: 680px) { .collision-compare { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="wrap" data-library-header><a href="/materials/">IT図鑑トップ</a></header>
+  <main class="wrap" data-feedback-material="fe-hash-table-collision">
+    <p class="topic">基本情報技術者試験 科目A・OS</p>
+    <h1>ハッシュ表の衝突と対処法</h1>
+    <p class="lead">商品番号から棚番号を決めるハッシュ表で、別の商品が同じ棚を指すことを<strong>衝突</strong>と呼びます。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">💡 同じ棚2を指したとき、番号17をどこに置く？</h2>
+      <p>棚は0〜4です。商品番号を5で割った余りを棚番号にすると、<strong>12 → 余り2、17 → 余り2</strong>。番号12は登録済み、棚3は空いているとします。</p>
+      <div class="collision-compare">
+        <figure class="collision-case">
+          <figcaption>チェイン法｜同じ棚のリストに追加</figcaption>
+          <strong class="collision-step">棚2 ［12］ → ［17］<br>棚3［空き］</strong>
+          <p>番号17を探すときも棚2へ行き、リストの中で商品番号を照合します。</p>
+        </figure>
+        <figure class="collision-case">
+          <figcaption>線形探索法｜次の空き枠を探す</figcaption>
+          <strong class="collision-step">棚2 ［12］ → 次の棚3 ［17］</strong>
+          <p>番号17を探すときも棚2から確認します。棚の末尾の次は先頭です。</p>
+        </figure>
+      </div>
+      <p>線形探索法はオープンアドレス法の一例です。ここでは追加と検索だけを扱います。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="1" data-correct="正解。12も17も5で割ると余りは2です。異なる商品番号が同じ棚を指すので衝突です。" data-retry="ハッシュ値で指定された棚と、実際に登録する棚を分けて考えましょう。">
+        <fieldset><legend>ハッシュ表には0〜4番の棚があります。商品番号を5で割った余りを棚番号にするとき、商品番号12と17はどうなりますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>どちらも棚2になり、衝突する</label>
+          <label><input type="radio" name="answer" value="2" required>12は棚2、17は棚3になる</label>
+          <label><input type="radio" name="answer" value="3" required>どちらも棚0になる</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="2" data-correct="正解。チェイン法は同じ棚を指す複数のキーを、その棚のリストに置きます。" data-retry="ハッシュ値で指定された棚と、実際に登録する棚を分けて考えましょう。">
+        <fieldset><legend>番号12が棚2にあり、番号17も棚2を指します。衝突したキーを同じ棚のリストで管理する方式はどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>線形探索法</label>
+          <label><input type="radio" name="answer" value="2" required>チェイン法</label>
+          <label><input type="radio" name="answer" value="3" required>二分探索</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。棚4から末尾を回って棚0を確認し、最初の空きである棚1に登録します。" data-retry="ハッシュ値で指定された棚と、実際に登録する棚を分けて考えましょう。">
+        <fieldset><legend>棚番号は0〜4です。商品番号9を5で割った余りは4ですが、棚4と棚0は使用中、棚1は空きです。線形探索法で登録する棚はどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>棚4</label>
+          <label><input type="radio" name="answer" value="2" required>棚0</label>
+          <label><input type="radio" name="answer" value="3" required>棚1</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="next-lesson"><a href="/materials/fe/practice/" data-analytics-event="material_click" data-material-id="fe-dojo" data-click-location="lesson_end">基本情報道場 科目A</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/fe/stack-queue/" data-analytics-event="material_click" data-material-id="fe-stack-queue" data-click-location="related_lessons">
+            <strong>スタックとキューの違い</strong>
+            <span>同じ順番でA、B、Cを入れたとき、最初に取り出せるものは入れ物によって変わります。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/breadth-first-search/" data-analytics-event="material_click" data-material-id="fe-breadth-first-search" data-click-location="related_lessons">
+            <strong>幅優先探索で最少の区間数を求める</strong>
+            <span>駅Aから駅Eまで、移動する区間が最も少ない経路を探します。幅優先探索（BFS）は、出発点から1区間、2区間と近い順に調べる方法です。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/binary-search/" data-analytics-event="material_click" data-material-id="fe-binary-search" data-click-location="related_lessons">
+            <strong>二分探索の手順</strong>
+            <span>昇順に並んだ棚番号から「42」を見つけます。中央を調べるたびに、探す範囲を絞れます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/#fe">基本情報の教材一覧</a></footer>
+</body>
+</html>

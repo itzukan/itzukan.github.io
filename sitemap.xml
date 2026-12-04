@@ -5,6 +5,7 @@
   <url><loc>https://free.itzukan.com/materials/practice/</loc></url>
   <url><loc>https://free.itzukan.com/materials/fe/practice/</loc></url>
   <url><loc>https://free.itzukan.com/materials/fe/binary-search/</loc></url>
+  <url><loc>https://free.itzukan.com/materials/fe/hash-table-collision/</loc></url>
   <url><loc>https://free.itzukan.com/materials/fe/stack-queue/</loc></url>
   <url><loc>https://free.itzukan.com/materials/fe/bit-operations/</loc></url>
   <url><loc>https://free.itzukan.com/materials/fe/left-join/</loc></url>
@@ -243,7 +244,9 @@
   <url><loc>https://free.itzukan.com/materials/it-passport/switch-router/</loc></url>
   <url><loc>https://free.itzukan.com/materials/it-passport/absolute-relative-path/</loc></url>
   <url><loc>https://free.itzukan.com/materials/it-passport/virtual-memory-paging/</loc></url>
+  <url><loc>https://free.itzukan.com/materials/fe/page-replacement/</loc></url>
   <url><loc>https://free.itzukan.com/materials/fe/cpu-round-robin/</loc></url>
+  <url><loc>https://free.itzukan.com/materials/fe/cpu-priority-scheduling/</loc></url>
   <url><loc>https://free.itzukan.com/materials/it-passport/er-diagram/</loc></url>
   <url><loc>https://free.itzukan.com/materials/it-passport/database-lock-lost-update/</loc></url>
   <url><loc>https://free.itzukan.com/materials/it-passport/selection-vs-bubble-sort/</loc></url>
@@ -260,6 +263,8 @@
   <url><loc>https://free.itzukan.com/materials/it-passport/ssd-hdd/</loc></url>
   <url><loc>https://free.itzukan.com/materials/fe/cpu-interrupt/</loc></url>
   <url><loc>https://free.itzukan.com/materials/fe/boundary-value-testing/</loc></url>
+  <url><loc>https://free.itzukan.com/materials/fe/state-transition-testing/</loc></url>
+  <url><loc>https://free.itzukan.com/materials/fe/decision-table-testing/</loc></url>
   <url><loc>https://free.itzukan.com/materials/fe/bit-shift/</loc></url>
   <url><loc>https://free.itzukan.com/materials/fe-b/stack-brackets/</loc></url>
   <url><loc>https://free.itzukan.com/materials/fe/recovery-rpo-rto/</loc></url>
@@ -280,6 +285,8 @@
   <url><loc>https://free.itzukan.com/materials/fe/fixed-variable-cost-profit/</loc></url>
   <url><loc>https://free.itzukan.com/materials/fe/pcm-data-size/</loc></url>
   <url><loc>https://free.itzukan.com/materials/fe/database-deadlock/</loc></url>
+  <url><loc>https://free.itzukan.com/materials/fe/transaction-read-anomalies/</loc></url>
+  <url><loc>https://free.itzukan.com/materials/fe/shared-exclusive-lock/</loc></url>
   <url><loc>https://free.itzukan.com/materials/fe/statement-branch-coverage/</loc></url>
   <url><loc>https://free.itzukan.com/materials/fe/balanced-scorecard/</loc></url>
   <url><loc>https://free.itzukan.com/materials/fe/rfi-rfp-rfq/</loc></url>

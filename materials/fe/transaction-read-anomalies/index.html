@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ダーティリード・非反復読み取り・ファントムリードの違い | IT図鑑</title>
+  <meta name="description" content="通販の注文表を例に、同時実行で生じるダーティリード・非反復読み取り・ファントムリードを図解します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe/transaction-read-anomalies/">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <style>
+    .read-compare { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .75rem; }
+    .read-case { margin: 0; padding: .9rem; background: #101b2c; border: 1px solid #536b85; border-radius: .75rem; }
+    .read-case figcaption { font-weight: 700; color: #a6edf5; margin-bottom: .6rem; }
+    .read-step { display: block; padding: .55rem; border-radius: .45rem; background: #20344c; }
+    .read-arrow { margin: .35rem 0; text-align: center; color: #a6edf5; }
+    @media (max-width: 680px) { .read-compare { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="wrap" data-library-header><a href="/materials/">IT図鑑トップ</a></header>
+  <main class="wrap" data-feedback-material="fe-transaction-read-anomalies">
+    <p class="topic">基本情報技術者試験 科目A・データベース</p>
+    <h1>同時実行で起こる3つの読み取りの違い</h1>
+    <p class="lead">通販サイトの注文表を2人が同時に使います。<strong>未確定の値を読んだか、同じ行の値が変わったか、検索で見つかった行が変わったか</strong>で見分けます。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">💡 注文表で何が変わった？</h2>
+      <p>各ケースのAは、最初から最後まで1つのトランザクション内で読み取っています。</p>
+      <div class="read-compare">
+        <figure class="read-case">
+          <figcaption>ダーティリード｜未確定の値</figcaption>
+          <strong class="read-step">B：注文101を800円に更新（未確定）</strong>
+          <div class="read-arrow">↓ A：800円を読む</div>
+          <strong class="read-step">B：ROLLBACK<br>注文101は500円に戻る</strong>
+        </figure>
+        <figure class="read-case">
+          <figcaption>非反復読み取り｜同じ行の値</figcaption>
+          <strong class="read-step">A：注文101は500円</strong>
+          <div class="read-arrow">↓ B：800円に更新してCOMMIT</div>
+          <strong class="read-step">A：同じ注文101は800円</strong>
+        </figure>
+        <figure class="read-case">
+          <figcaption>ファントムリード｜検索結果の行</figcaption>
+          <strong class="read-step">A：今日の注文は101・102</strong>
+          <div class="read-arrow">↓ B：注文103を追加してCOMMIT</div>
+          <strong class="read-step">A：同じ条件で101・102・103</strong>
+        </figure>
+      </div>
+      <p>トランザクションの分離レベルは、同時に動く処理の影響をどこまで見せるかを決めます。ここでは現象を比較しています。どの設定で防げるかは、製品の仕様を確認します。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="1" data-correct="正解。他のトランザクションの未確定な値を読んでいます。" data-retry="値が確定済みか、同じ1行の値か、検索結果の行の集合かを確認しましょう。">
+        <fieldset><legend>注文101の金額をBが800円に変更しましたが、COMMIT前にAが800円を読みました。その後BはROLLBACKしました。この読み取りは？</legend>
+          <label><input type="radio" name="answer" value="1" required>ダーティリード</label>
+          <label><input type="radio" name="answer" value="2" required>非反復読み取り</label>
+          <label><input type="radio" name="answer" value="3" required>ファントムリード</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="2" data-correct="正解。同じ行を読み直した結果、別のトランザクションが確定した変更により値が変わりました。" data-retry="値が確定済みか、同じ1行の値か、検索結果の行の集合かを確認しましょう。">
+        <fieldset><legend>Aが注文101を500円と読みました。Bが同じ行を800円に変更してCOMMITし、Aが同じトランザクションで再読すると800円でした。どの現象ですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>ファントムリード</label>
+          <label><input type="radio" name="answer" value="2" required>非反復読み取り</label>
+          <label><input type="radio" name="answer" value="3" required>ダーティリード</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。同じ条件の検索を繰り返し、条件に当てはまる行の集合が変わりました。" data-retry="値が確定済みか、同じ1行の値か、検索結果の行の集合かを確認しましょう。">
+        <fieldset><legend>Aが今日の注文を検索して101と102を得ました。Bが注文103を追加してCOMMITし、Aが同じトランザクション内で同じ条件を検索すると103も出ました。どの現象ですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>ダーティリード</label>
+          <label><input type="radio" name="answer" value="2" required>非反復読み取り</label>
+          <label><input type="radio" name="answer" value="3" required>ファントムリード</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="next-lesson"><a href="/materials/fe/practice/" data-analytics-event="material_click" data-material-id="fe-dojo" data-click-location="lesson_end">基本情報道場 科目A</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/fe/shared-exclusive-lock/" data-analytics-event="material_click" data-material-id="fe-shared-exclusive-lock" data-click-location="related_lessons">
+            <strong>共有ロックと排他ロックの違い</strong>
+            <span>同じ在庫表の行を読む・更新する例で、共有ロックと排他ロックが同時に取得できる組み合わせを図解します。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/primary-foreign-key/" data-analytics-event="material_click" data-material-id="it-passport-keys" data-click-location="related_lessons">
+            <strong>主キーと外部キーの違い</strong>
+            <span>主キーと外部キーの違いを、商品表と注文表で図解。両試験で学ぶデータベースの基礎を、無料の確認問題で確かめられます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/transaction/" data-analytics-event="material_click" data-material-id="sql-transaction" data-click-location="related_lessons">
+            <strong>トランザクションとは？</strong>
+            <span>注文だけ登録されて在庫が減らなかったら？ データベースのトランザクションとCOMMIT・ROLLBACKの違いを図解と確認問題で学びます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/#fe">基本情報の教材一覧</a></footer>
+</body>
+</html>
