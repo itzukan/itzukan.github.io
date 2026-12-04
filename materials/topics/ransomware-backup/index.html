@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ランサムウェア対策のバックアップ｜同期とオフライン保存の違い | IT図鑑</title>
+  <meta name="description" content="売上表を例に、同期先にも壊れた状態が反映される場合と、切り離したバックアップから戻せる場合を図解します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/topics/ransomware-backup/">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <style>
+    .backup-comparison { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; }
+    .backup-case { margin: 0; padding: .9rem; background: #101a2b; border: 1px solid #536b85; border-radius: .75rem; }
+    .backup-case figcaption { font-weight: 700; margin-bottom: .75rem; }
+    .backup-case.bad figcaption { color: #ffb7b1; }
+    .backup-case.good figcaption { color: #a3f3bf; }
+    .backup-node { display: block; padding: .55rem; background: #20354d; border-radius: .5rem; text-align: center; }
+    .backup-path { margin: .55rem 0; text-align: center; }
+    .backup-path span { display: block; color: #a6edf5; }
+    @media (max-width: 680px) { .backup-comparison { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="wrap" data-library-header><a href="/materials/">IT図鑑トップ</a></header>
+  <main class="wrap" data-feedback-material="topic-ransomware-backup">
+    <p class="topic">セキュリティ</p>
+    <h1>ランサムウェア対策のバックアップ</h1>
+    <p class="lead">店のPCで売上表が暗号化され、開けなくなりました。別の場所にコピーがあっても、壊れた状態が同期されることがあります。被害が起きる前に、切り離したコピーを作り、戻せることを試しておきます。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">💡 売上表が開けなくなったら、どこから戻せる？</h2>
+      <div class="backup-comparison">
+        <figure class="backup-case bad">
+          <figcaption>△ 最新版の同期だけに頼る場合</figcaption>
+          <strong class="backup-node">PCの売上表が暗号化される</strong>
+          <div class="backup-path"><span aria-hidden="true">↓</span>ファイルの変更が自動で反映</div>
+          <strong class="backup-node">クラウド側の最新版も開けない</strong>
+          <p>以前の版を保持するサービスなら戻せる場合があります。何日保持されるか、事前に確かめます。</p>
+        </figure>
+        <figure class="backup-case good">
+          <figcaption>✓ 切り離したコピーがある場合</figcaption>
+          <strong class="backup-node">PCの売上表が暗号化される</strong>
+          <div class="backup-path"><span aria-hidden="true">⊥</span>バックアップ用ドライブは外して保管</div>
+          <strong class="backup-node">保存していた時点の売上表が残る</strong>
+          <p>使える状態なら、安全を確認した環境に復元できます。保存後に入力した売上は業務記録と照合します。</p>
+        </figure>
+      </div>
+    </section>
+    <section class="panel" aria-labelledby="prepare-title">
+      <h2 id="prepare-title">💾 被害が起きる前に、ファイル1件で試す</h2>
+      <ol>
+        <li><strong>別の場所に保存する。</strong> 店のPCとは別のドライブに、必要なファイルのバックアップを作ります。保存が終わったらドライブを取り外します。</li>
+        <li><strong>試しに戻して開く。</strong> 平常時に、元のファイルとは別の場所へ1件戻し、開けることと保存日時を確かめます。</li>
+        <li><strong>保存と復元テストを繰り返す。</strong> 何日分の入力をやり直せるかを考え、無理のない間隔でコピーを更新します。</li>
+      </ol>
+      <p><a href="https://www.cisa.gov/stopransomware/ransomware-guide">CISAのランサムウェア対策ガイド ↗</a></p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="2" data-correct="正解。書き込みできないよう切り離しておけば、普段の同期で暗号化された最新版に置き換わるのを防げます。平常時に復元も試しましょう。" data-retry="被害が出たPCから、普段は書き込めない場所にコピーを残せる方法を選びましょう。">
+        <fieldset>
+          <legend>クラウドの最新版にも変更が反映される環境です。売上表を戻せるように、平常時に何を加えますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>同期するフォルダに売上表のショートカットを増やす</label>
+          <label><input type="radio" name="answer" value="2" required>切り離して保管するコピーを作り、別の場所に復元できるか試す</label>
+          <label><input type="radio" name="answer" value="3" required>ファイル名に「バックアップ」と付けて同じ場所に置く</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+    </section>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/fe-b-security/backup-restore/" data-analytics-event="material_click" data-material-id="fe-b-security-backup-restore" data-click-location="related_lessons">
+            <strong>ランサムウェアから安全にデータを戻す</strong>
+            <span>バックアップの時刻と状態を見比べて、復旧元と復旧先を選びます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe-b-security/protect-backup-access/" data-analytics-event="material_click" data-material-id="fe-b-security-protect-backup-access" data-click-location="related_lessons">
+            <strong>本番の管理権限からバックアップを守る</strong>
+            <span>本番とバックアップで削除できる人を分け、同時に失う危険を減らします。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/recovery-rpo-rto/" data-analytics-event="material_click" data-material-id="fe-recovery-rpo-rto" data-click-location="related_lessons">
+            <strong>RPOとRTOの違い｜何時のデータに戻し、何時までに再開する？</strong>
+            <span>予約システムの停止を起点に、データを戻す時点とサービスを再開する期限を図で見比べます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+</body>
+</html>
