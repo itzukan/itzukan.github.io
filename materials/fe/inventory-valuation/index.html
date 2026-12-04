@@ -44,6 +44,25 @@
       </table>
       <p>どちらも売上原価と期末在庫を足すと2,400円です。評価方法によって、同じ仕入原価を販売した分と残った分へどう配分するかが変わります。</p>
     </section>
+    <section class="panel" aria-labelledby="moving-average-title">
+      <h2 id="moving-average-title">💡 移動平均法は、仕入れのたびに単価を計算し直す</h2>
+      <p class="callout"><strong>移動平均法は、仕入れた時点で手元に残っている在庫と、新しく仕入れた分を合わせて平均します。販売した分は、その時点の平均単価で計算します。</strong></p>
+      <p>上と同じ単価で10冊ずつ仕入れ、合計12冊を売ります。今回は、次の仕入れより前に4冊、仕入れた後に8冊を売ります。期首在庫は0冊です。</p>
+      <ol class="visual-steps lesson-flow">
+        <li><span aria-hidden="true">1</span><div><strong>100円で10冊仕入れ、4冊売る</strong><p>売上原価は4冊 × 100円 = 400円。在庫は6冊、600円です。</p></div></li>
+        <li><span aria-hidden="true">2</span><div><strong>140円で10冊仕入れ、単価を更新</strong><p>残りの6冊と新しい10冊を合わせます。<b>（600円 ＋ 1,400円）÷ 16冊 = 125円／冊</b>です。</p></div></li>
+        <li><span aria-hidden="true">3</span><div><strong>125円の単価で8冊を売上原価にする</strong><p>今回の売上原価は8冊 × 125円 = 1,000円。期末在庫も8冊 × 125円 = 1,000円です。</p></div></li>
+      </ol>
+      <table class="swot">
+        <caption>仕入れの間に4冊を売った場合の比較</caption>
+        <thead><tr><th scope="col">計算するもの</th><th scope="col">移動平均法</th><th scope="col">総平均法</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">売上原価</th><td>400円 ＋ 1,000円<br><strong>1,400円</strong></td><td>12冊 × 120円<br><strong>1,440円</strong></td></tr>
+          <tr><th scope="row">期末在庫</th><td>8冊 × 125円<br><strong>1,000円</strong></td><td>8冊 × 120円<br><strong>960円</strong></td></tr>
+        </tbody>
+      </table>
+      <p>総平均法では、期首在庫と期間全体の仕入れを合わせて1冊120円とし、販売12冊すべてに使います。最初の例のように2回とも仕入れてから販売した場合、この2つの方法は同じ単価になります。</p>
+    </section>
     <section class="panel" aria-labelledby="quiz-title">
       <h2 id="quiz-title">確認問題</h2>
       <form class="quiz" data-answer="2" data-correct="正解。最初の10冊を100円、次の2冊を140円で計算すると1,280円です。" data-retry="使う単価を求めてから、販売数か期末の残数を掛けましょう。">
