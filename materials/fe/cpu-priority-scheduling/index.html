@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>優先度スケジューリングとエージング｜CPUの順番を図解 | IT図鑑</title>
+  <meta name="description" content="入力処理と売上集計を例に、CPUの優先度スケジューリング、スターベーション、エージングを図解します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe/cpu-priority-scheduling/">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <style>
+    .priority-compare { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; }
+    .priority-case { margin: 0; padding: .9rem; background: #101b2c; border: 1px solid #536b85; border-radius: .75rem; }
+    .priority-case figcaption { font-weight: 700; color: #a6edf5; margin-bottom: .6rem; }
+    .priority-step { display: block; padding: .55rem; border-radius: .45rem; background: #20344c; }
+    .priority-arrow { margin: .35rem 0; text-align: center; color: #a6edf5; }
+    @media (max-width: 680px) { .priority-compare { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="wrap" data-library-header><a href="/materials/">IT図鑑トップ</a></header>
+  <main class="wrap" data-feedback-material="fe-cpu-priority-scheduling">
+    <p class="topic">基本情報技術者試験 科目A・OS</p>
+    <h1>優先度スケジューリングとエージング</h1>
+    <p class="lead">売上を集計している最中にも、画面の入力にはすぐ反応してほしい。CPUが次に実行する処理を、優先度で決める方法があります。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">💡 入力処理を優先しながら、売上集計にも順番を回す</h2>
+      <p>この例では数字が大きい方を優先し、CPUが空いたときに実行可能な処理から選びます。</p>
+      <div class="priority-compare">
+        <figure class="priority-case">
+          <figcaption>△ 優先度を固定する場合</figcaption>
+          <strong class="priority-step">入力処理：優先度3<br>売上集計：優先度1</strong>
+          <div class="priority-arrow" aria-hidden="true">↓</div>
+          <strong class="priority-step">CPU：入力 → 入力 → 入力</strong>
+          <p>優先度3の処理が待ち続けると、集計に実行の機会が回りません。この状態を<strong>スターベーション</strong>と呼びます。</p>
+        </figure>
+        <figure class="priority-case">
+          <figcaption>✓ 待ち時間で優先度を上げる場合</figcaption>
+          <strong class="priority-step">売上集計が長く待つ<br>優先度1 → 2 → 3 → 4</strong>
+          <div class="priority-arrow" aria-hidden="true">↓</div>
+          <strong class="priority-step">次にCPUが空いたら売上集計を選ぶ</strong>
+          <p>待った処理の優先度を上げる方法が<strong>エージング</strong>です。この例では集計が入力より高い優先度に達します。</p>
+        </figure>
+      </div>
+      <p>図の数字や上げ方は説明用のルールです。実際のOSでは、優先度の範囲や同順位の扱いは方式によって異なります。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="2" data-correct="正解。Bの優先度3がAの1より高いので、後から来たBが先です。" data-retry="図の「優先度」と「待ち時間」を見直しましょう。">
+        <fieldset>
+          <legend>Aは先に待っていて優先度1、Bは後から来て優先度3です。CPUが空いたとき、数字が大きい方を優先するなら、先に実行するのは？</legend>
+          <label><input type="radio" name="answer" value="1" required>A</label>
+          <label><input type="radio" name="answer" value="2" required>B</label>
+          <label><input type="radio" name="answer" value="3" required>AとBを同時に実行</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。優先度が低く、実行の機会を得られない状態がスターベーションです。" data-retry="図の「優先度」と「待ち時間」を見直しましょう。">
+        <fieldset>
+          <legend>CPUが空くたびに優先度3の処理が待っています。優先度1の集計処理はずっと選ばれません。この状態を何と呼びますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>スターベーション</label>
+          <label><input type="radio" name="answer" value="2" required>ラウンドロビン</label>
+          <label><input type="radio" name="answer" value="3" required>タイムスライス</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。待っている処理の優先度を引き上げる方法をエージングと呼びます。" data-retry="図の「優先度」と「待ち時間」を見直しましょう。">
+        <fieldset>
+          <legend>優先度1の集計処理が長時間待っています。待ち時間に応じて優先度を上げ、実行の機会を作る方法は？</legend>
+          <label><input type="radio" name="answer" value="1" required>エージング</label>
+          <label><input type="radio" name="answer" value="2" required>新しく来た処理の優先度を上げ続ける</label>
+          <label><input type="radio" name="answer" value="3" required>優先度を固定する</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="next-lesson"><a href="/materials/fe/practice/" data-analytics-event="material_click" data-material-id="fe-dojo" data-click-location="lesson_end">基本情報道場 科目A</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/network/round-robin/" data-analytics-event="material_click" data-material-id="network-round-robin" data-click-location="related_lessons">
+            <strong>ラウンドロビンとは？順番に振り分ける仕組み</strong>
+            <span>Webへのアクセスを3台のサーバーへ順番に配る方法を、ラウンドロビンと呼びます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/stack-queue/" data-analytics-event="material_click" data-material-id="fe-stack-queue" data-click-location="related_lessons">
+            <strong>スタックとキューの違い</strong>
+            <span>同じ順番でA、B、Cを入れたとき、最初に取り出せるものは入れ物によって変わります。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/cpu-interrupt/" data-analytics-event="material_click" data-material-id="fe-cpu-interrupt" data-click-location="related_lessons">
+            <strong>割込み（割り込み）とは？ CPUが通知を受ける流れ</strong>
+            <span>キーボード入力を例に、CPUが外部割込みで作業を一時中断し、処理して再開する流れを図解します。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/#fe">基本情報の教材一覧</a></footer>
+</body>
+</html>

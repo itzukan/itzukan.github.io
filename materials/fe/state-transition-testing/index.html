@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>状態遷移テストとは？通販の注文状態で図解 | IT図鑑</title>
+  <meta name="description" content="通販の注文状態を例に、支払・発送・取消の状態遷移と、許されない操作を確認するテストを図解します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe/state-transition-testing/">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <style>
+    .state-start, .state-node { padding: .55rem .75rem; border-radius: .5rem; background: #20344c; }
+    .state-start { display: inline-block; }
+    .state-paths { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; }
+    .state-path { margin: .65rem 0 0; padding: .75rem; border: 1px solid #536b85; border-radius: .65rem; }
+    .state-path strong { display: block; }
+    .state-action { margin: .45rem 0; color: #a6edf5; }
+    @media (max-width: 620px) { .state-paths { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="wrap" data-library-header><a href="/materials/">IT図鑑トップ</a></header>
+  <main class="wrap" data-feedback-material="fe-state-transition-testing">
+    <p class="topic">基本情報技術者試験 科目A・開発とテスト</p>
+    <h1>状態遷移テストとは？</h1>
+    <p class="lead">通販では、注文が「支払待ち」か「発送待ち」かによって、できる操作が変わります。<strong>今の状態 → 操作 → 次の状態</strong>の組み合わせを確認するのが状態遷移テストです。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">💡 注文はどの操作で次の状態に変わる？</h2>
+      <p class="state-start"><strong>開始：支払待ち</strong></p>
+      <div class="state-paths">
+        <figure class="state-path">
+          <figcaption>支払って発送する流れ</figcaption>
+          <p class="state-action">↓ 支払完了</p>
+          <strong class="state-node">発送待ち</strong>
+          <p class="state-action">↓ 発送処理</p>
+          <strong class="state-node">発送済み</strong>
+        </figure>
+        <figure class="state-path">
+          <figcaption>支払う前に取り消す流れ</figcaption>
+          <p class="state-action">↓ 取消</p>
+          <strong class="state-node">取消済み</strong>
+        </figure>
+      </div>
+      <p class="callout"><strong>✕ 支払待ちで発送処理はできない</strong>。この注文ルールでは「支払待ち」から発送の矢印がないので、操作を拒否し、支払待ちのままかを確認します。</p>
+      <p>図の許される矢印は3本です。1件目の注文で支払完了と発送処理、もう1件で取消を試すと、3本とも確認できます。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="1" data-correct="正解。支払待ちの注文に支払完了が届けば、発送待ちへ変わります。" data-retry="現在の状態から、その操作の矢印があるかを図で確かめましょう。">
+        <fieldset><legend>注文は「支払待ち」です。支払完了が届いたら「発送待ち」になる仕様です。この遷移をテストする操作と期待結果はどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>支払完了を通知し、発送待ちになることを確認する</label>
+          <label><input type="radio" name="answer" value="2" required>発送処理をし、発送済みになることを確認する</label>
+          <label><input type="radio" name="answer" value="3" required>取消を押し、発送待ちになることを確認する</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="2" data-correct="正解。許されない状態遷移なので、処理が拒否され、元の状態が保たれるかを確認します。" data-retry="現在の状態から、その操作の矢印があるかを図で確かめましょう。">
+        <fieldset><legend>支払待ちの注文は発送できない仕様です。発送処理を試したときに確認することは？</legend>
+          <label><input type="radio" name="answer" value="1" required>発送済みに変わる</label>
+          <label><input type="radio" name="answer" value="2" required>発送を拒否し、支払待ちのままになる</label>
+          <label><input type="radio" name="answer" value="3" required>取消済みに変わる</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。1件目で支払いと発送、別の注文で取消の矢印を通り、3つすべてを確認できます。" data-retry="現在の状態から、その操作の矢印があるかを図で確かめましょう。">
+        <fieldset><legend>開始状態は支払待ちです。許される遷移は支払完了で発送待ち、発送処理で発送済み、支払待ちの取消で取消済みの3つです。3つの遷移をすべて通るテストの組み合わせは？</legend>
+          <label><input type="radio" name="answer" value="1" required>支払完了→発送処理だけ</label>
+          <label><input type="radio" name="answer" value="2" required>別の注文で取消を2回</label>
+          <label><input type="radio" name="answer" value="3" required>1件目は支払完了→発送処理、別の注文で取消</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="next-lesson"><a href="/materials/fe/practice/" data-analytics-event="material_click" data-material-id="fe-dojo" data-click-location="lesson_end">基本情報道場 科目A</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/fe/decision-table-testing/" data-analytics-event="material_click" data-material-id="fe-decision-table-testing" data-click-location="related_lessons">
+            <strong>デシジョンテーブルで条件の組み合わせをテストする</strong>
+            <span>通販の会員特典とクーポンを例に、条件の組み合わせからテストケースを作る方法を図解します。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/waterfall-agile/" data-analytics-event="material_click" data-material-id="it-passport-waterfall-agile" data-click-location="related_lessons">
+            <strong>ウォーターフォールとアジャイルの違い</strong>
+            <span>ウォーターフォール型とアジャイル型の違いを予約アプリで図解。工程を順に進める方法と、短い間隔で機能を届け、使った人の反応を反映する方法を比べます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/topics/acceptance-criteria/" data-analytics-event="material_click" data-material-id="topic-acceptance-criteria" data-click-location="related_lessons">
+            <strong>要件定義と受入条件とは？</strong>
+            <span>注文を取り消す機能で、発送前と発送済みで結果を決めます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/#fe">基本情報の教材一覧</a></footer>
+</body>
+</html>

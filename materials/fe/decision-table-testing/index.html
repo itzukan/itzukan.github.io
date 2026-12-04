@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>デシジョンテーブルとは？会員とクーポンのテストを図解 | IT図鑑</title>
+  <meta name="description" content="通販の会員特典とクーポンを例に、条件の組み合わせからテストケースを作る方法を図解します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe/decision-table-testing/">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <style>
+    .decision-table { width: 100%; border-collapse: collapse; margin: .8rem 0; }
+    .decision-table th,.decision-table td { border: 1px solid #536b85; padding: .5rem .35rem; text-align: center; }
+    .decision-table th { background: #20344c; }
+    .decision-table caption { text-align: left; color: #a6edf5; font-weight: 700; margin-bottom: .55rem; }
+    .decision-table tbody tr:last-child { color: #a3f3bf; }
+  </style>
+</head>
+<body>
+  <header class="wrap" data-library-header><a href="/materials/">IT図鑑トップ</a></header>
+  <main class="wrap" data-feedback-material="fe-decision-table-testing">
+    <p class="topic">基本情報技術者試験 科目A・開発とテスト</p>
+    <h1>デシジョンテーブルで条件の組み合わせをテストする</h1>
+    <p class="lead">通販で「会員なら送料無料」「有効なクーポンがあれば100円引き」「併用可」と決まりました。<strong>条件の組み合わせと、期待する結果を表で1列ずつ対応</strong>させると、併用ケースの確認も抜けません。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">💡 会員かどうか × クーポンの有無</h2>
+      <table class="decision-table">
+        <caption>1列が1つのルール。上が入力条件、下が期待結果</caption>
+        <thead><tr><th scope="col">項目</th><th scope="col">①</th><th scope="col">②</th><th scope="col">③</th><th scope="col">④</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">会員</th><td>はい</td><td>はい</td><td>いいえ</td><td>いいえ</td></tr>
+          <tr><th scope="row">有効なクーポンあり</th><td>はい</td><td>いいえ</td><td>はい</td><td>いいえ</td></tr>
+          <tr><th scope="row">送料無料</th><td>適用</td><td>適用</td><td>なし</td><td>なし</td></tr>
+          <tr><th scope="row">100円引き</th><td>適用</td><td>なし</td><td>適用</td><td>なし</td></tr>
+        </tbody>
+      </table>
+      <p>①なら「会員・有効なクーポンあり」で注文し、送料が0円で、商品代金から100円引かれるかを確認します。②と③だけでは、それぞれの特典が単独で使えることしか確かめられません。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="1" data-correct="正解。会員特典だけが適用されるので、送料無料のみです。" data-retry="条件ごとに、適用される結果を表で照らし合わせましょう。">
+        <fieldset><legend>通販のルールは「会員なら送料無料、有効なクーポンがあれば100円引き、併用可」です。会員でクーポンなしの注文の期待結果は？</legend>
+          <label><input type="radio" name="answer" value="1" required>送料無料のみ</label>
+          <label><input type="radio" name="answer" value="2" required>100円引きのみ</label>
+          <label><input type="radio" name="answer" value="3" required>送料無料と100円引き</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="2" data-correct="正解。2通りの条件が2つあるので、2×2で4件です。" data-retry="条件ごとに、適用される結果を表で照らし合わせましょう。">
+        <fieldset><legend>会員かどうか、有効なクーポンがあるかの2条件はそれぞれ「はい」「いいえ」があり、すべての組み合わせが可能です。各組み合わせを1回ずつテストするには何件？</legend>
+          <label><input type="radio" name="answer" value="1" required>2件</label>
+          <label><input type="radio" name="answer" value="2" required>4件</label>
+          <label><input type="radio" name="answer" value="3" required>8件</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。両方の条件を同時に満たす入力で、両方の特典が適用されるかを確かめます。" data-retry="条件ごとに、適用される結果を表で照らし合わせましょう。">
+        <fieldset><legend>通販の会員特典とクーポンは併用できます。「会員・クーポンなし」と「非会員・クーポンあり」がそれぞれ正しく動きました。追加で併用を確認するケースは？</legend>
+          <label><input type="radio" name="answer" value="1" required>非会員・クーポンなし</label>
+          <label><input type="radio" name="answer" value="2" required>非会員・クーポンあり</label>
+          <label><input type="radio" name="answer" value="3" required>会員・クーポンあり</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="next-lesson"><a href="/materials/fe/practice/" data-analytics-event="material_click" data-material-id="fe-dojo" data-click-location="lesson_end">基本情報道場 科目A</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/it-passport/waterfall-agile/" data-analytics-event="material_click" data-material-id="it-passport-waterfall-agile" data-click-location="related_lessons">
+            <strong>ウォーターフォールとアジャイルの違い</strong>
+            <span>ウォーターフォール型とアジャイル型の違いを予約アプリで図解。工程を順に進める方法と、短い間隔で機能を届け、使った人の反応を反映する方法を比べます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/state-transition-testing/" data-analytics-event="material_click" data-material-id="fe-state-transition-testing" data-click-location="related_lessons">
+            <strong>状態遷移テストとは？</strong>
+            <span>通販の注文状態を例に、支払・発送・取消の状態遷移と、許されない操作を確認するテストを図解します。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/topics/acceptance-criteria/" data-analytics-event="material_click" data-material-id="topic-acceptance-criteria" data-click-location="related_lessons">
+            <strong>要件定義と受入条件とは？</strong>
+            <span>注文を取り消す機能で、発送前と発送済みで結果を決めます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/#fe">基本情報の教材一覧</a></footer>
+</body>
+</html>
