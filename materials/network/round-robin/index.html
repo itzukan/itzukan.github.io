@@ -95,6 +95,14 @@
 <details class="panel block-try" id="dns-result"><summary>補足｜nslookupでDNSの候補を見る</summary><div class="chapter-example"><p>WindowsのPowerShell、またはMacのターミナルで、同じコマンドを3回実行します。<code>-type=A</code> はIPv4アドレスを尋ねる指定です。Webページを開く代わりに、DNSへ接続先の候補を尋ねます。</p><div class="chapter-code" id="dns-round-robin-command"><strong>実行するコマンド</strong><pre tabindex="0"><code>nslookup -type=A free.itzukan.com</code></pre></div></div>
 <div class="block-result">
   <h2>📋 結果を見てみよう（回答欄の表示例）</h2>
+  <div class="result-key" id="dns-round-robin-result-guide">
+    <p><strong>見る場所は、問い合わせた名前の下に並ぶIPアドレスです。</strong></p>
+    <ul>
+      <li>出力の冒頭にある <code>Server</code> と <code>Address</code> は、問い合わせ先のDNSサーバーです。</li>
+      <li>回答欄で <code>Name: free.itzukan.com</code>（日本語表示では「名前」）を探します。その下の <code>Address</code> や <code>Addresses</code>（「アドレス」）に並ぶ行が、DNSが返したIPv4アドレスです。下の表示例はその部分だけを抜き出しています。</li>
+      <li>複数回実行したら、まず候補が同じかを見て、次に先頭のIPアドレスを比べます。下の例では候補は同じ4件で、並び順が変わっています。</li>
+    </ul>
+  </div>
   <div class="chapter-paired-results">
     <div class="chapter-code"><strong>1回目</strong><pre tabindex="0"><code><mark>185.199.109.153</mark>
 185.199.110.153
