@@ -95,6 +95,36 @@
         <button type="submit">答えを確認</button>
         <output aria-live="polite"></output>
       </form>
+      <form class="quiz" data-dojo-series="fe" data-answer="2" data-correct="正解。（600円 ＋ 1,400円）÷（6冊 ＋ 10冊）＝125円です。" data-retry="新しく仕入れる直前の在庫数と金額から計算しましょう。">
+        <fieldset>
+          <legend>在庫が6冊、合計600円のとき、1冊140円で10冊を追加で仕入れました。移動平均法で更新した1冊あたりの単価はいくらですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>120円</label>
+          <label><input type="radio" name="answer" value="2" required>125円</label>
+          <label><input type="radio" name="answer" value="3" required>140円</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-dojo-series="fe" data-answer="3" data-correct="正解。最初の4冊は100円で400円。次の8冊は更新後の125円で1,000円。合計1,400円です。" data-retry="新しく仕入れる直前の在庫数と金額から計算しましょう。">
+        <fieldset>
+          <legend>ノートを10冊、1冊100円で仕入れて4冊を販売しました。続けて10冊を1冊140円で仕入れ、8冊を販売しました。移動平均法で、2回の販売を合わせた売上原価はいくらですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>1,000円</label>
+          <label><input type="radio" name="answer" value="2" required>1,440円</label>
+          <label><input type="radio" name="answer" value="3" required>1,400円</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-dojo-series="fe" data-answer="1" data-correct="正解。2回目の仕入れ後は（400円 ＋ 700円）÷ 10冊＝110円です。販売後は7冊残るので、7冊 × 110円＝770円です。" data-retry="新しく仕入れる直前の在庫数と金額から計算しましょう。">
+        <fieldset>
+          <legend>ノートを1冊80円で10冊仕入れて5冊売り、次に1冊140円で5冊仕入れました。その後3冊を販売した場合、移動平均法で期末在庫の金額はいくらですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>770円</label>
+          <label><input type="radio" name="answer" value="2" required>560円</label>
+          <label><input type="radio" name="answer" value="3" required>1,100円</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
       <p><a href="/materials/fe/practice/?topic=fe-accounting&amp;start=1&amp;from_lesson=fe-inventory-valuation">科目A道場で「会計・財務」を練習する</a></p>
     </section>
     <p><a href="https://www.ipa.go.jp/shiken/syllabus/gaiyou.html">基本情報技術者試験の公式出題範囲（IPA）</a></p>
