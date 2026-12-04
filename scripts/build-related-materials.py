@@ -217,6 +217,7 @@ GROUPS = {
     'fe/lossless-lossy-compression': 'fe/lossless-lossy-compression it-passport/image-pixels-size it-passport/sound-digitization topics/compression-formats',
     'fe/floating-point-errors': 'fe/floating-point-errors it-passport/base-conversion fe/bit-shift fe/twos-complement',
     'fe/threat-vulnerability-risk': 'fe/threat-vulnerability-risk it-passport/security-cia it-passport/two-factor-auth it-passport/project-risk-response',
+    'fe/depreciation': 'fe/depreciation fe/fixed-variable-cost-profit it-passport/profit-statement it-passport/financial-statements',
     'fe/fixed-variable-cost-profit': 'fe/fixed-variable-cost-profit it-passport/break-even it-passport/profit-statement it-passport/financial-statements',
     'fe/pcm-data-size': 'fe/pcm-data-size it-passport/sound-digitization it-passport/image-pixels-size fe/lossless-lossy-compression',
     'fe/database-deadlock': 'fe/database-deadlock it-passport/database-lock-lost-update it-passport/transaction it-passport/primary-foreign-key',

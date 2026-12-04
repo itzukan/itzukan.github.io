@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>減価償却とは？ 定額法で毎年の費用と帳簿価額を計算する｜基本情報技術者試験 | IT図鑑</title>
+  <meta name="description" content="カフェの機器を例に、購入時の支払いと年ごとの費用を見比べ、定額法で減価償却費と帳簿価額を計算します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe/depreciation/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css?v=2">
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+<link rel="stylesheet" href="/assets/materials-header.css?v=7"><script defer src="/assets/materials-header.js?v=7"></script><script defer src="/assets/material-pin-sync.js?v=13"></script><script defer src="/assets/materials-search.js?v=8"></script>  <link rel="stylesheet" href="/assets/related-materials.css">
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/fe/practice/">基本情報道場 科目A</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="fe-depreciation">
+    <p class="topic">基本情報技術者試験・科目A</p>
+    <h1>減価償却とは？ 定額法で毎年の費用と帳簿価額を計算する</h1>
+    <p class="lead">カフェの機器を例に、購入時の支払いと年ごとの費用を見比べ、定額法で減価償却費と帳簿価額を計算します。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">💡 支払いは購入時、費用は使う期間に分ける</h2>
+      <p class="callout"><strong>減価償却は、長く使う資産の取得価額のうち償却する部分を、使う期間にわたって費用にする処理です。</strong></p>
+      <p>カフェがコーヒーマシンを60万円で買い、購入時に全額を支払いました。ここでは期首から5年間使い、使い終わったときに残ると見込む価額（残存価額）は0円とします。</p>
+      <ol class="visual-steps lesson-flow">
+        <li><span aria-hidden="true">1</span><div><strong>購入時に60万円を支払う</strong><p>現金が60万円減り、機器を60万円の資産として記録します。</p></div></li>
+        <li><span aria-hidden="true">2</span><div><strong>年ごとに12万円を費用にする</strong><p>定額法では毎年同じ額を費用にします。<b>（60万円 − 0円）÷ 5年 = 12万円／年</b>です。</p></div></li>
+        <li><span aria-hidden="true">3</span><div><strong>帳簿に残る額を確かめる</strong><p>2年分の減価償却費は24万円。2年目末の帳簿価額は <b>60万円 − 24万円 = 36万円</b>です。</p></div></li>
+      </ol>
+      <p>この例では機器の代金を支払ったのは購入時の1回です。毎年の12万円は会計上の費用で、そのたびに機器代を支払うわけではありません。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="2" data-correct="正解。（60万円 − 0円）÷ 5年 = 12万円です。" data-retry="取得価額、年ごとの費用、現金を支払う時点を分けて考えましょう。">
+        <fieldset>
+          <legend>コーヒーマシンを60万円で取得し、残存価額を0円、耐用年数を5年とします。定額法で1年分の減価償却費はいくらですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>5万円</label>
+          <label><input type="radio" name="answer" value="2" required>12万円</label>
+          <label><input type="radio" name="answer" value="3" required>60万円</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。年12万円を2年分計上したので、48万円 − 24万円 = 24万円です。" data-retry="取得価額、年ごとの費用、現金を支払う時点を分けて考えましょう。">
+        <fieldset>
+          <legend>48万円で取得した機器を残存価額0円、耐用年数4年で定額法により償却します。2年分を計上した直後の帳簿価額はいくらですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>12万円</label>
+          <label><input type="radio" name="answer" value="2" required>36万円</label>
+          <label><input type="radio" name="answer" value="3" required>24万円</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。減価償却費の計上は、支払い済みの機器代を使う期間に配分する会計処理です。" data-retry="取得価額、年ごとの費用、現金を支払う時点を分けて考えましょう。">
+        <fieldset>
+          <legend>購入時に機器代を全額支払い、以後の追加支払いはありません。翌年に減価償却費を計上すると、機器代の現金支出はどうなりますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>その計上による現金支出はない</label>
+          <label><input type="radio" name="answer" value="2" required>減価償却費と同じ額を支払う</label>
+          <label><input type="radio" name="answer" value="3" required>購入代金を再び全額支払う</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <p><a href="/materials/fe/practice/?topic=fe-accounting&amp;start=1&amp;from_lesson=fe-depreciation">科目A道場で「会計・財務」を練習する</a></p>
+    </section>
+    <p><a href="https://www.ipa.go.jp/shiken/syllabus/gaiyou.html">基本情報技術者試験の公式出題範囲（IPA）</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/fe/fixed-variable-cost-profit/" data-analytics-event="material_click" data-material-id="fe-fixed-variable-cost-profit" data-click-location="related_lessons">
+            <strong>固定費・変動費・利益の関係｜売れる杯数が変わると？</strong>
+            <span>損益分岐点のジュース屋さんをもう一度。10杯・15杯・20杯の売上と費用を並べ、何が変わると利益が増減するかを学びます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/profit-statement/" data-analytics-event="material_click" data-material-id="it-passport-profit-statement" data-click-location="related_lessons">
+            <strong>粗利と営業利益の違いをカフェの売上で学ぶ</strong>
+            <span>カフェの売上から、売上原価とお店を運営する費用を順番に引き、粗利と営業利益を図で見比べます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/financial-statements/" data-analytics-event="material_click" data-material-id="it-passport-financial-statements" data-click-location="related_lessons">
+            <strong>財務諸表3つの違い｜B/S・P/L・C/F</strong>
+            <span>同じ店舗の1か月を、貸借対照表・損益計算書・キャッシュフロー計算書で見比べます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/#fe-accounting">科目Aの会計・財務教材へ戻る</a></footer>
+</body>
+</html>
