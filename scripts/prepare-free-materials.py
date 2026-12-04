@@ -10,9 +10,12 @@ ROOT = Path(__file__).resolve().parents[1]
 BUILDERS = ("build-materials-search.py", "build-related-materials.py")
 
 
-def run(script, *args):
+def run(script, *args, quiet=False):
     return subprocess.run(
-        [sys.executable, str(ROOT / "scripts" / script), *args], cwd=ROOT
+        [sys.executable, str(ROOT / "scripts" / script), *args],
+        cwd=ROOT,
+        stdout=subprocess.DEVNULL if quiet else None,
+        stderr=subprocess.DEVNULL if quiet else None,
     ).returncode
 
 
@@ -28,7 +31,7 @@ def main():
 
     if not (args.check or args.check_generated):
         for script in BUILDERS:
-            if run(script):
+            if run(script, "--check", quiet=True) and run(script):
                 return 1
 
     failed = False
