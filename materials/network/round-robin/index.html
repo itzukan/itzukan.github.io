@@ -11,7 +11,14 @@
   <link rel="stylesheet" href="/assets/extra-chapters.css?v=2">
   <script defer src="/assets/analytics.js"></script>
   <script defer src="/assets/extra-chapters.js"></script>
+  <script defer src="/assets/it-passport-quiz.js"></script>
   <style>
+#dns-answer-quiz { margin-top: 1rem; }
+#dns-answer-quiz fieldset { min-width: 0; margin: .7rem 0; padding: 0; border: 0; }
+#dns-answer-quiz label { display: flex; gap: .5rem; align-items: center; min-height: 44px; margin-top: .4rem; padding: .35rem .65rem; border: 1px solid #7599b9; border-radius: .5rem; cursor: pointer; }
+#dns-answer-quiz label:has(input:checked) { border-color: #8beaf6; background: #174457; }
+#dns-answer-quiz button { min-height: 44px; padding: .45rem .8rem; border: 0; border-radius: .5rem; color: #0b1120; background: #8beaf6; font: inherit; font-weight: 750; cursor: pointer; }
+
 #dns-round-robin-command { scroll-margin-top: 7rem; }
     .round-robin-diagram { position: relative; }
     .round-robin-packet { position: absolute; z-index: 2; top: 0; left: 0; width: .65rem; height: .65rem; border-radius: 50%; background: #ffe175; box-shadow: 0 0 0 2px #142438; pointer-events: none; }
@@ -117,6 +124,23 @@
   <p><strong>これがラウンドロビンとのつながりです。</strong> DNSが回答の先頭を順番に入れ替えると、最初に試されるIPが変わり、接続先が分散することがあります。<code>nslookup</code> は候補を聞くだけなので、実際にどのIPへ接続したかは分かりません。</p>
   <p><code>free.itzukan.com</code> は候補の一覧を観察するための例です。順番が変わる理由にはDNSサーバー側の並べ替えなどもあり、この結果だけでサイトの構成は断定できません。DNSが前の回答を一時保存している場合などは、同じ順番で返ることもあります。</p>
 </div>
+<form class="quiz" id="dns-answer-quiz" data-answer="2" data-correct="回答欄の Addresses に並ぶ2件が候補です。冒頭の Address は、問い合わせ先のDNSサーバーのIPです。" data-retry="冒頭は問い合わせ先の情報です。調べた名前の下にある回答欄を見直しましょう。">
+  <p><strong>確認問題</strong></p>
+  <pre aria-label="nslookupの出力例"><code>Server:    resolver.example
+Address:   192.0.2.53
+
+Name:      shop.example
+Addresses: 198.51.100.10
+           198.51.100.20</code></pre>
+  <fieldset>
+    <legend>この回答で、shop.example の接続先の候補はどれですか？</legend>
+    <label><input type="radio" name="answer" value="1" required>192.0.2.53 だけ</label>
+    <label><input type="radio" name="answer" value="2" required>198.51.100.10 と 198.51.100.20</label>
+    <label><input type="radio" name="answer" value="3" required>表示されているIPアドレス3件すべて</label>
+  </fieldset>
+  <button type="submit">答えを確認</button>
+  <output aria-live="polite"></output>
+</form>
 </details>
 <div class="panel block-check"><h2>✅ 答え</h2><p>各サーバーに同じ件数を配っても、1件ごとの処理の重さが違えば負荷は変わります。</p></div>
 <div class="panel block-check" id="round-robin-summary">
