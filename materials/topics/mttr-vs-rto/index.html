@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MTTRとRTOの違い｜平均復旧時間と復旧目標を図解 | IT図鑑</title>
+  <meta name="description" content="通販サイトの注文停止を例に、過去の平均復旧時間を表すMTTRと、復旧までの上限を決めるRTOの違いを図解します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/topics/mttr-vs-rto/">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <style>
+    .recovery-compare { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .85rem; }
+    .recovery-example { margin: 0; padding: .9rem; border: 1px solid #536b85; border-radius: .75rem; background: #101a2b; }
+    .recovery-example figcaption { color: #a6edf5; font-weight: 700; }
+    .recovery-track { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: .4rem; align-items: center; margin: .7rem 0; }
+    .recovery-track strong { background: #20354d; border-radius: .45rem; padding: .55rem; text-align: center; }
+    .recovery-times { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; list-style: none; }
+    .recovery-times li { padding: .25rem .55rem; border-radius: .35rem; background: #20354d; }
+    @media (max-width: 680px) { .recovery-compare { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="wrap" data-library-header><a href="/materials/">IT図鑑トップ</a></header>
+  <main class="wrap" data-feedback-material="topic-mttr-vs-rto">
+    <p class="topic">開発・運用</p>
+    <h1>MTTRとRTOの違い</h1>
+    <p class="lead">通販サイトの注文受付が止まったとき、<strong>過去に復旧まで何分かかったかの平均</strong>がMTTR、<strong>何分以内に再開したいかの目標</strong>がRTOです。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">💡 同じ注文受付を「実績」と「目標」で見る</h2>
+      <div class="recovery-compare">
+        <figure class="recovery-example">
+          <figcaption>MTTR（平均復旧時間・平均修復時間）</figcaption>
+          <p>過去3回、注文受付が再開するまでにかかった時間</p>
+          <ul class="recovery-times"><li>1回目 20分</li><li>2回目 40分</li><li>3回目 60分</li></ul>
+          <p><strong>平均40分</strong>（20＋40＋60）÷3</p>
+        </figure>
+        <figure class="recovery-example">
+          <figcaption>RTO（目標復旧時間）</figcaption>
+          <p>注文受付を止めておける上限を<strong>45分</strong>と決めた例</p>
+          <div class="recovery-track"><strong>14:00<br>受付停止</strong><span aria-hidden="true">→</span><strong>14:45<br>再開の目標</strong></div>
+          <p>14:45までに注文を受けられる状態に戻す。</p>
+        </figure>
+      </div>
+      <p><strong>平均40分でも、60分かかった回は45分の目標を超えています。</strong> 運用では、比べる前に「注文を再び受け付けられた時点」のように、何をもって復旧とするかを揃えます。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="2" data-correct="正解。平均は40分ですが、60分かかった回はRTOの45分を超えています。" data-retry="平均と、過去の各回にかかった時間を分けて見ましょう。">
+        <fieldset>
+          <legend>復旧の実績は20分・40分・60分、RTOは45分です。この記録から言えることはどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>平均が45分以内なので、3回とも目標を達成した</label>
+          <label><input type="radio" name="answer" value="2" required>平均は40分だが、60分かかった回は目標を超えた</label>
+          <label><input type="radio" name="answer" value="3" required>最も時間がかかった60分がMTTRになる</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+    </section>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/fe/availability-mtbf-mttr/" data-analytics-event="material_click" data-material-id="fe-availability-mtbf-mttr" data-click-location="related_lessons">
+            <strong>MTBF・MTTRと稼働率</strong>
+            <span>注文サービスが故障と復旧を繰り返すとき、1サイクルのうちサービスを使える割合を求めます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/recovery-rpo-rto/" data-analytics-event="material_click" data-material-id="fe-recovery-rpo-rto" data-click-location="related_lessons">
+            <strong>RPOとRTOの違い｜何時のデータに戻し、何時までに再開する？</strong>
+            <span>予約システムの停止を起点に、データを戻す時点とサービスを再開する期限を図で見比べます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/bcp/" data-analytics-event="material_click" data-material-id="it-passport-bcp" data-click-location="related_lessons">
+            <strong>BCPとICT-BCPの違い</strong>
+            <span>BCPは事業全体を続ける計画、ICT-BCPは業務を支える情報システムや通信を継続・復旧する計画。大雨で倉庫が使えない例で違いを図解します。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html">AWS公式の可用性と復旧目標の解説 ↗</a></footer>
+</body>
+</html>
