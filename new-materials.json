@@ -1,12 +1,12 @@
 {
   "paths": [
+    "/materials/topics/oidc-vs-saml/",
     "/materials/topics/pdf-redaction/",
     "/materials/fe/inventory-valuation/",
     "/materials/fe/depreciation/",
     "/materials/fe/incident-priority/",
     "/materials/fe/monitoring-alert-thresholds/",
     "/materials/fe/routing-table/",
-    "/materials/fe/nat-napt/",
-    "/materials/fe/access-rights-review/"
+    "/materials/fe/nat-napt/"
   ]
 }
