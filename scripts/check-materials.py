@@ -149,6 +149,34 @@ def questions(page):
         yield set((form.attrs.get("data-dojo-series") or "").split()), valid
 
 
+def missing_shared_dojo_links(page, path):
+    required = {"it-passport", "fe"}
+    last_quiz = max(
+        (index for index, node in enumerate(page.nodes)
+         if node.tag == "form" and "data-answer" in node.attrs
+         and any(parent.tag == "main" for parent in node.ancestors())),
+        default=-1,
+    )
+    for node in page.nodes[last_quiz + 1:]:
+        if node.tag != "a" or not node.attrs.get("href"):
+            continue
+        ancestors = list(node.ancestors())
+        # Only count links in the lesson body, after the quizzes and outside related cards.
+        if not any(parent.tag == "main" for parent in ancestors) or any(
+            parent.tag in {"form", "header", "footer", "nav"}
+            or parent.has_class("related-materials")
+            for parent in ancestors
+        ):
+            continue
+        target = urlsplit(urljoin(ORIGIN + path, node.attrs["href"]))
+        if f"{target.scheme}://{target.netloc}" == ORIGIN:
+            required.difference_update(
+                audience for audience in ("it-passport", "fe")
+                if target.path == f"/materials/{audience}/practice/"
+            )
+    return required
+
+
 def main(base):
     def read(path):
         return Page((ROOT / path.strip("/") / "index.html").read_text(encoding="utf-8"))
@@ -201,6 +229,12 @@ def main(base):
         page = read(path)
         if is_noindex(page) and path not in registered:
             continue
+        if {"it-passport", "fe"} <= intended[path]:
+            for audience in sorted(missing_shared_dojo_links(page, path)):
+                errors.append(
+                    f"{path} 共通教材の章末に道場「{audience}」へのリンクを追加してください。"
+                    f"（/materials/{audience}/practice/）"
+                )
         forms = list(questions(page))
         series = LESSON.fullmatch(path)[1]
         expected = ({series} if series in DOJOS else set()) | intended[path]
