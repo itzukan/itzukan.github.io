@@ -12,7 +12,21 @@
   <script defer src="/assets/analytics.js"></script>
   <script defer src="/assets/extra-chapters.js"></script>
   <link rel="stylesheet" href="/assets/related-materials.css">
-<link rel="stylesheet" href="/assets/materials-header.css?v=7"><script defer src="/assets/materials-header.js?v=7"></script><script defer src="/assets/material-pin-sync.js?v=13"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
+<link rel="stylesheet" href="/assets/materials-header.css?v=7"><script defer src="/assets/materials-header.js?v=7"></script><script defer src="/assets/material-pin-sync.js?v=13"></script><script defer src="/assets/materials-search.js?v=8"></script><style>
+  .remote-access-comparison { margin-block: 1.5rem; }
+  .remote-access-comparison figure { margin: 1rem 0 0; }
+  .remote-access-comparison figcaption { margin-bottom: .75rem; font-weight: 700; color: #a6edf5; }
+  .remote-access-examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .remote-access-case { padding: .9rem; border: 1px solid #48627d; border-radius: .75rem; background: #101b2a; }
+  .remote-access-case h3 { margin: 0 0 .65rem; font-size: 1rem; }
+  .remote-access-flow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: .35rem; align-items: stretch; margin: 0 0 .75rem; }
+  .remote-access-node { display: grid; align-content: center; gap: .2rem; padding: .45rem; border-radius: .5rem; background: #1c3047; text-align: center; line-height: 1.4; }
+  .remote-access-node small { color: #cad9e9; }
+  .remote-access-arrow { align-self: center; color: #a6edf5; }
+  .remote-access-case p { margin: 0; }
+  @media (max-width: 720px) { .remote-access-examples { grid-template-columns: 1fr; } }
+</style>
+</head>
 <body data-material-id="network-remote-desktop">
   <header data-library-header class="wrap">
     <a href="/materials/">IT図鑑トップ</a>
@@ -36,6 +50,33 @@
   </div>
   <p class="note">自宅PCから会社PCへ操作を送り、会社PCから自宅PCへ処理後の画面が返ります。会社でVPNが必要な場合は、その経路を通ります。</p>
 </div>
+<section class="panel remote-access-comparison" aria-labelledby="remote-access-comparison-title">
+  <h2 id="remote-access-comparison-title">リモートアクセスとリモートデスクトップの違い</h2>
+  <p><strong>リモートアクセス</strong>は、離れた場所から会社のPCやファイルなどを使うことです。<strong>リモートデスクトップ</strong>は、そのうち離れたPCの画面を見て操作する方法です。</p>
+  <figure>
+    <figcaption>自宅から会社のデータを使う、2つの場面</figcaption>
+    <div class="remote-access-examples">
+      <section class="remote-access-case">
+        <h3>🖥️ 会社のPCを操作する</h3>
+        <div class="remote-access-flow">
+          <div class="remote-access-node"><strong>自宅PC</strong><small>会社PCの画面を見て操作</small></div>
+          <span class="remote-access-arrow" aria-hidden="true">⇄</span>
+          <div class="remote-access-node"><strong>会社PC</strong><small>業務アプリが動く</small></div>
+        </div>
+        <p>自宅PCと会社PCの間で画面と操作をやり取りします。これが<strong>リモートデスクトップ</strong>です。</p>
+      </section>
+      <section class="remote-access-case">
+        <h3>📁 社内ファイルを開く</h3>
+        <div class="remote-access-flow">
+          <div class="remote-access-node"><strong>自宅PC</strong><small>手元のアプリで表を見る</small></div>
+          <span class="remote-access-arrow" aria-hidden="true">←</span>
+          <div class="remote-access-node"><strong>社内ファイルサーバー</strong><small>売上表を保存</small></div>
+        </div>
+        <p>会社が許可した接続で共有フォルダを開きます。この例では、<strong>自宅PCのアプリ</strong>で売上表を表示します。</p>
+      </section>
+    </div>
+  </figure>
+</section>
 <div class="panel block-learn"><h2>❓ 疑問</h2><p>自宅PCに会社のアプリが表示されたとき、アプリはどちらで動く？</p></div>
 <div class="panel block-learn"><h2>💡 理由</h2><p>VPNは社内ネットワークへつながる経路を作ります。リモートデスクトップは接続先のPCを操作する仕組みです。入力と表示を自宅PCが担い、業務アプリの処理は会社PCで行われます。たとえば会社が認めたVPNで社内につなぎ、そのあと会社PCをリモート操作します。</p></div>
 <div class="panel block-try"><h2>⌨️ 操作</h2><div class="chapter-example"><p><strong>Windows</strong>　Windowsで Win + R を押し、次の文字を入れてEnter。接続画面を開いたら、入力欄を確認して閉じます。</p><div class="chapter-code"><strong>ファイル名を指定して実行（Win + R）</strong><pre tabindex="0"><code>mstsc</code></pre></div></div></div>
