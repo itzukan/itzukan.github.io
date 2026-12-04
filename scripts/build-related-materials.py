@@ -41,7 +41,7 @@ GROUPS = {
     ''',
     '認証と認可': '''
         topics/authentication-boundary topics/identity-provider topics/sso-saml-oauth
-        topics/oauth-and-oidc topics/api-authentication api-key
+        topics/oauth-and-oidc topics/oidc-vs-saml topics/api-authentication api-key
         topics/api-keys-vs-iam-roles fe-b-security/exposed-api-key
     ''',
     'クラウドの認証': '''
@@ -240,6 +240,7 @@ GROUPS = {
 
 
 OVERRIDES = {
+    'topics/oidc-vs-saml': ['topics/oauth-and-oidc', 'topics/sso-saml-oauth', 'topics/identity-provider'],
     'topics/pdf-redaction': ['fe-b-security/redact-document', 'fe-b-security/wrong-recipient', 'fe-b-security/share-permissions'],
     'home-it/door-open-alert': ['home-it/laundry-done-alert', 'home-it/hallway-motion-light', 'home-it/nfc-bedtime'],
     'home-it/hallway-motion-light': ['home-it/door-open-alert', 'home-it/morning-ac', 'home-it/nfc-bedtime'],
