@@ -29,7 +29,12 @@
       .filter(entry => matches(entry, terms))
       .map(entry => ({entry, rank: titleRank(entry, terms)}))
       .sort((a, b) => b.rank - a.rank)
-      .map(({entry}) => entry);
+      .map(({entry}) => {
+        if (entry.path === '/materials/network/' && terms.some(term => term === 'dig' || term === 'nslookup')) {
+          return { ...entry, path: entry.path + '#dns-command-practice' };
+        }
+        return entry;
+      });
   }
 
   function catalogueEntries(root) {
@@ -55,7 +60,7 @@
 
   let indexRequest;
   function getIndex() {
-    indexRequest ??= fetch('/assets/materials-search-index.json').then(async response => {
+    indexRequest ??= fetch('/assets/materials-search-index.json', { cache: 'no-cache' }).then(async response => {
       if (!response.ok) throw Error('Search index unavailable');
       const entries = await response.json();
       return entries.map(entry => ({ ...entry, searchText: normalize(entry.searchText) }));
@@ -210,7 +215,7 @@
     status.setAttribute('role', 'status');
     const results = document.createElement('ul');
     panel.append(status, results);
-    form.append(input, panel);
+    form.append(panel);
     form.hidden = false;
 
     let currentSearch = 0;
