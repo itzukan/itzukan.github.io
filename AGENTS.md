@@ -40,9 +40,10 @@
 
 - `materials/<分野>/<教材>/index.html` に新しい公開教材を追加したら、`materials/all/index.html` の教材カード、`sitemap.xml` の本番URL、関連教材へのリンクを確認する。
 - ITパスポート・基本情報の専用フォルダに追加する教材は、`materials/categories/index.html` の道場の出題対象と `form[data-answer]` の確認問題を揃える。一般の `topics` 教材も出題する場合は、確認問題に `data-dojo-series`、分野内リンクに `data-dojo-source` を付ける。
-- 無料教材を追加・変更したら、PRを作る前にリポジトリ直下で `python scripts/build-materials-search.py` と `python scripts/build-related-materials.py` を実行する。生成された検索データと関連記事の差分を確認し、差分があれば教材の変更と同じPRに含める。
-- 無料教材の変更はPRで提出し、GitHubの「Check free materials」が成功してからmainにマージする。
-- 公開差分に対して `python scripts/check-materials.py --base <変更前のコミット>`、`python scripts/build-materials-search.py --check`、`python scripts/build-related-materials.py --check` を実行する。未コミットの追加を確認する場合の基準は `HEAD`。GitHub Actionsの「Check free materials」でも実行する。
+- 無料教材の追加・変更後は、本文・見出しだけでなく、meta description だけの変更でも PR を作る前に `python3 scripts/prepare-free-materials.py --base <変更前のコミット>` を実行する。このコマンドは検索データと関連教材カードを両方再生成し、CI と同じ3種類のチェックを実行する。
+- `git status --short` と差分を確認し、対象教材以外であっても生成された検索データ・関連教材カードは元の変更と同じコミットに含める。PR作成・追加pushの直前にも `python3 scripts/prepare-free-materials.py --base <変更前のコミット> --check` と `git status --short` を実行し、未コミットの教材差分があれば送らない。
+- このリポジトリ専用の作業コピーでは、既存の独自フックを上書きしないことを確認してから `git config --local core.hooksPath .githooks` を一度設定できる。設定した作業コピーは、生成漏れを実際にpushするコミットから検出してGitHubへ送る前に止める。GitHub画面やAPIから直接変更する場合も上記の事前チェックを省略しない。
+- 無料教材の変更はPRで提出し、GitHubの「Check free materials」が成功してからmainにマージする。チェックが落ちたときは同じコミットを再実行する前に、失敗した項目と生成差分を確認する。
 
 ## 図解の情報密度を原本と一致させる（重要・再発防止）
 - PDF図解をHTMLに移植する前に、原本の各図の「登場する機器」「機器の役割」「矢印の向きと本数」「プロトコル名」「通信・検証・応答の説明」「注釈・具体例」を列挙し、HTML側に一対一で対応する表示要素があるか照合する。
