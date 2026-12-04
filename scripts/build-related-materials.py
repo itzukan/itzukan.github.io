@@ -221,6 +221,7 @@ GROUPS = {
     'fe/pcm-data-size': 'fe/pcm-data-size it-passport/sound-digitization it-passport/image-pixels-size fe/lossless-lossy-compression',
     'fe/database-deadlock': 'fe/database-deadlock it-passport/database-lock-lost-update it-passport/transaction it-passport/primary-foreign-key',
     'fe/statement-branch-coverage': 'fe/statement-branch-coverage it-passport/black-box-white-box-testing fe/boundary-value-testing it-passport/confirmation-regression-testing',
+    'fe/access-rights-review': 'fe/access-rights-review it-passport/internal-control it-passport/system-audit fe/audit-evidence-working-papers',
     'fe/balanced-scorecard': 'fe/balanced-scorecard it-passport/kgi-kpi it-passport/swot it-passport/ppm',
     'fe/rfi-rfp-rfq': 'fe/rfi-rfp-rfq it-passport/rfi-rfp it-passport/sla fe/functional-nonfunctional-requirements',
     'fe/twos-complement': 'fe/twos-complement fe/bit-shift fe/bit-operations it-passport/base-conversion',
