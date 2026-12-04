@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenID Connect（OIDC）とSAMLの違い｜同じ社内ログインで図解 | IT図鑑</title>
+  <meta name="description" content="同じ会社アカウントで経費精算アプリに入る例から、OIDCのIDトークンとSAMLのアサーションの違いを見比べます。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/topics/oidc-vs-saml/">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/related-materials.css">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/materials-header.js?v=7"></script>
+  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-search.js?v=8"></script>
+  <style>
+    .login-compare { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem; }
+    .login-case { margin: 0; border: 1px solid #526c88; border-radius: .8rem; background: #101b2b; padding: .9rem; }
+    .login-case figcaption { font-weight: 750; color: #a6edf5; margin-bottom: .7rem; }
+    .login-node { padding: .55rem .65rem; border-radius: .5rem; background: #20344c; text-align: center; }
+    .login-message { text-align: center; margin: .5rem 0; line-height: 1.45; }
+    .login-message strong { display: block; color: #a6edf5; }
+    .login-message small { display: block; color: #d7e2ee; }
+    @media (max-width: 680px) { .login-compare { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="wrap" data-library-header><a href="/materials/">IT図鑑トップ</a></header>
+  <main class="wrap" data-feedback-material="topic-oidc-vs-saml">
+    <p class="topic">セキュリティ・認証</p>
+    <h1>OpenID Connect（OIDC）とSAMLの違い</h1>
+    <p class="lead">会社のアカウントで経費精算アプリに入る場面では、OIDCもSAMLも使えます。違うのは、アプリがログイン結果を何で受け取るかです。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">💡 IDトークンとSAMLアサーションを見比べる</h2>
+      <p>どちらも社員が会社のログインサービスで本人確認を済ませ、その結果を経費精算アプリが検証します。図ではログイン結果が届く部分を取り出しています。</p>
+      <div class="login-compare">
+        <figure class="login-case">
+          <figcaption>OIDCを使う場合</figcaption>
+          <div class="login-node">🏢 会社のログインサービス</div>
+          <div class="login-message"><span aria-hidden="true">↓</span><strong>IDトークン</strong><small>誰がログインしたかを伝える情報（JWT）</small></div>
+          <div class="login-node">🧾 経費精算アプリが検証し、ログイン</div>
+        </figure>
+        <figure class="login-case">
+          <figcaption>SAMLを使う場合</figcaption>
+          <div class="login-node">🏢 会社のログインサービス</div>
+          <div class="login-message"><span aria-hidden="true">↓</span><strong>SAMLアサーション</strong><small>誰がログインしたかを伝える情報（XML）</small></div>
+          <div class="login-node">🧾 経費精算アプリが検証し、ログイン</div>
+        </figure>
+      </div>
+      <p><strong>連携方法は、アプリとログインサービスの両方が対応する方式から選びます。</strong> たとえば、導入先のアプリがSAML連携だけに対応するなら、会社側もSAMLで設定します。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="2" data-correct="正解。OIDCではIDトークン、SAMLではアサーションでログイン結果を伝えます。図ではどちらも会社のアカウントでアプリに入れます。" data-retry="図の2つの矢印に、ログイン結果を伝えるものが書かれています。">
+        <fieldset>
+          <legend>同じ会社のアカウントで経費精算アプリに入ります。アプリが受け取るログイン結果の組み合わせはどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>OIDCはSAMLアサーション、SAMLはIDトークン</label>
+          <label><input type="radio" name="answer" value="2" required>OIDCはIDトークン、SAMLはSAMLアサーション</label>
+          <label><input type="radio" name="answer" value="3" required>どちらも社員のパスワード</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+    </section>
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/topics/oauth-and-oidc/" data-analytics-event="material_click" data-material-id="topic-oauth-and-oidc" data-click-location="related_lessons">
+            <strong>OpenID Connect（OIDC）とは？OAuthとの違い</strong>
+            <span>OpenID Connect（OIDC）とは、OAuth 2.0を土台にした認証の仕様です。認証と認可の違い、IDトークンとアクセストークンの役割を予定表アプリの例で図解します。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/topics/sso-saml-oauth/" data-analytics-event="material_click" data-material-id="topic-sso-saml-oauth" data-click-location="related_lessons">
+            <strong>SAMLとOAuthの違いとは？</strong>
+            <span>SAMLはログイン結果を業務アプリに伝え、OAuthは別のアプリにデータへのアクセスを許可します。勤怠・経費のシングルサインオン（SSO）と、予定表の連携を図で見比べます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/topics/identity-provider/" data-analytics-event="material_click" data-material-id="topic-identity-provider" data-click-location="related_lessons">
+            <strong>IdPとは？複数サービスの本人確認を担う</strong>
+            <span>勤怠と経費のアプリが、共通のログインサービスを使います。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="https://openid.net/specs/openid-connect-core-1_0.html">OpenID Connect Core</a> · <a href="https://docs.oasis-open.org/security/saml/Post2.0/sstc-saml-tech-overview-2.0.html">OASISのSAML技術概要</a></footer>
+</body>
+</html>
