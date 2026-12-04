@@ -14,6 +14,7 @@
   <script defer src="/assets/it-passport-quiz.js"></script>
   <style>
 #dns-answer-quiz { margin-top: 1rem; }
+#dns-round-robin-result-guide { scroll-margin-top: 7rem; }
 #dns-answer-quiz fieldset { min-width: 0; margin: .7rem 0; padding: 0; border: 0; }
 #dns-answer-quiz label { display: flex; gap: .5rem; align-items: center; min-height: 44px; margin-top: .4rem; padding: .35rem .65rem; border: 1px solid #7599b9; border-radius: .5rem; cursor: pointer; }
 #dns-answer-quiz label:has(input:checked) { border-color: #8beaf6; background: #174457; }
@@ -140,6 +141,7 @@ Addresses: 198.51.100.10
   </fieldset>
   <button type="submit">答えを確認</button>
   <output aria-live="polite"></output>
+  <p><a href="#dns-round-robin-result-guide">DNSの回答欄の見方を復習する ↑</a></p>
 </form>
 </details>
 <div class="panel block-check"><h2>✅ 答え</h2><p>各サーバーに同じ件数を配っても、1件ごとの処理の重さが違えば負荷は変わります。</p></div>
