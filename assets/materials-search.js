@@ -6,7 +6,12 @@
       document.getElementById('dns-command-practice')?.scrollIntoView();
     }
   }
-  window.addEventListener('pageshow', scrollToDnsPractice);
+  window.addEventListener('pageshow', () => {
+    // Reapply the DNS anchor after the browser restores the initial scroll position.
+    if (location.hash === '#dns-command-practice') {
+      requestAnimationFrame(() => requestAnimationFrame(scrollToDnsPractice));
+    }
+  });
   window.addEventListener('hashchange', scrollToDnsPractice);
 
   const normalize = value => value.normalize('NFKC').toLowerCase().trim();
