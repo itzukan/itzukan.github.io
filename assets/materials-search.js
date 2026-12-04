@@ -1,6 +1,14 @@
 (() => {
   'use strict';
 
+  function scrollToDnsPractice() {
+    if (location.hash === '#dns-command-practice') {
+      document.getElementById('dns-command-practice')?.scrollIntoView();
+    }
+  }
+  window.addEventListener('pageshow', scrollToDnsPractice);
+  window.addEventListener('hashchange', scrollToDnsPractice);
+
   const normalize = value => value.normalize('NFKC').toLowerCase().trim();
   const termsFor = value => normalize(value).split(/[\s、,]+/).filter(Boolean);
   const matches = (entry, terms) => terms.every(term => {
