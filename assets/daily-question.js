@@ -37,6 +37,8 @@
 
   const dayLength = 24 * 60 * 60 * 1000;
   const tokyoOffset = 9 * 60 * 60 * 1000;
+  const firstAnswerKey = 'itzukan-daily-question-first-measured-answer';
+  const returnKey = 'itzukan-daily-question-last-measured-return';
   let currentDay;
   let question;
   let storageKey;
@@ -47,6 +49,28 @@
   const lesson = panel.querySelector('.daily-lesson');
 
   lesson.textContent = '図解で詳しく見る →';
+
+  function canMeasure() {
+    const query = new URLSearchParams(location.search);
+    return window.itzukanAnalyticsOptOut === false &&
+      typeof window.gtag === 'function' &&
+      query.get('it_admin') !== '1' &&
+      query.get('utm_source')?.trim().toLowerCase() !== 'itzukan_qa' &&
+      query.get('utm_medium')?.trim().toLowerCase() !== 'qa';
+  }
+
+  function measureReturnVisit() {
+    refreshQuestion();
+    if (!canMeasure()) return;
+    try {
+      const firstAnswer = localStorage.getItem(firstAnswerKey);
+      const lastReturn = localStorage.getItem(returnKey);
+      if (firstAnswer !== null && Number(firstAnswer) < currentDay && lastReturn !== String(currentDay)) {
+        localStorage.setItem(returnKey, String(currentDay));
+        window.gtag('event', 'daily_question_return');
+      }
+    } catch {}
+  }
 
   function refreshQuestion() {
     const tokyoTime = Date.now() + tokyoOffset;
@@ -94,16 +118,25 @@
 
   form.addEventListener('submit', event => {
     event.preventDefault();
-    if (refreshQuestion()) return;
-    const answer = Number(new FormData(form).get('answer'));
+    if (refreshQuestion() || form.querySelector('fieldset').disabled) return;
+    const selection = new FormData(form).get('answer');
+    if (selection === null) return;
+    const answer = Number(selection);
     showResult(answer);
-    try { localStorage.setItem(storageKey, String(answer)); } catch {}
+    const measure = canMeasure();
+    try {
+      localStorage.setItem(storageKey, String(answer));
+      if (measure && localStorage.getItem(firstAnswerKey) === null) {
+        localStorage.setItem(firstAnswerKey, String(currentDay));
+      }
+    } catch {}
+    if (measure) window.gtag('event', 'daily_question_answer');
   });
 
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) refreshQuestion();
   });
-  window.addEventListener('pageshow', refreshQuestion);
+  window.addEventListener('pageshow', measureReturnVisit);
   refreshQuestion();
   panel.hidden = false;
 })();
