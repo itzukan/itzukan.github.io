@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NATとNAPTの違い｜スマホとPCが1つのIPアドレスを共有する仕組み｜基本情報技術者試験 | IT図鑑</title>
+  <meta name="description" content="家庭のルーターを例に、Basic NATはIPアドレスを、NAPTはIPアドレスとポート番号を変換する仕組みを図解します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe/nat-napt/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css?v=2">
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+<link rel="stylesheet" href="/assets/materials-header.css?v=7"><script defer src="/assets/materials-header.js?v=7"></script><script defer src="/assets/material-pin-sync.js?v=13"></script><script defer src="/assets/materials-search.js?v=8"></script>  <link rel="stylesheet" href="/assets/related-materials.css">
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/fe/practice/">基本情報道場 科目A</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="fe-nat-napt">
+    <p class="topic">基本情報技術者試験・科目A</p>
+    <h1>NATとNAPTの違い｜スマホとPCが1つのIPアドレスを共有する仕組み</h1>
+    <p class="lead">家庭のルーターを例に、Basic NATはIPアドレスを、NAPTはIPアドレスとポート番号を変換する仕組みを図解します。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">💡 変換するのはIPアドレスだけ？ ポート番号も？</h2>
+      <p class="callout"><strong>狭い意味のNAT（Basic NAT）はIPアドレスを変換します。NAPTはIPアドレスとTCP・UDPのポート番号を使って、1つの外向きIPアドレスを複数端末で共有できます。</strong></p>
+      <p>スマホとPCが、同じWebサイトへ偶然同じ送信元ポート番号で接続した例です。右のIPアドレスは説明用です。</p>
+      <ol class="visual-steps lesson-flow">
+        <li><span aria-hidden="true">1</span><div><strong>家の中から送る</strong><p>スマホ<br><code>192.168.1.10:51000</code></p><p>PC<br><code>192.168.1.20:51000</code></p></div></li>
+        <li><span aria-hidden="true">2</span><div><strong>ルーターがNAPTで変換</strong><p>スマホ<br><code>203.0.113.5:61001</code></p><p>PC<br><code>203.0.113.5:61002</code></p></div></li>
+        <li><span aria-hidden="true">3</span><div><strong>応答を元の端末へ戻す</strong><p>応答の宛先ポートが <code>61001</code> ならスマホ、<code>61002</code> ならPCへ。ルーターは変換表を見て元のIPアドレスとポートに戻します。</p></div></li>
+      </ol>
+      <p>この例では外向きのポートを別々にしています。元のポートをそのまま使える場合もあります。</p>
+    </section>
+    <section class="panel">
+      <h2>Basic NATならどうなる？</h2>
+      <p>同時に通信するスマホとPCに、それぞれ別の外向きIPアドレス（例：<code>203.0.113.5</code> と <code>203.0.113.6</code>）を対応させます。送信元ポートはどちらも <code>51000</code> のままで、応答は宛先IPアドレスで振り分けられます。</p>
+      <p>ルーターの説明で「NAT」と書かれているときは、NAPTを含む広い呼び方の場合もあります。NAPTはPATやIPマスカレードと呼ばれることもあります。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="1" data-correct="正解。Basic NATはIPアドレスを変換し、TCPやUDPのポート番号は変更しません。" data-retry="IPアドレスとポート番号のどちらを使うか、図を見直しましょう。">
+        <fieldset>
+          <legend>Basic NATで変換の対象になるのはどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>IPアドレス</label>
+          <label><input type="radio" name="answer" value="2" required>ポート番号だけ</label>
+          <label><input type="radio" name="answer" value="3" required>WebページのURL</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。同じ外向きIPアドレスでも、変換後のポートを分ければ、応答を元の端末に戻せます。" data-retry="IPアドレスとポート番号のどちらを使うか、図を見直しましょう。">
+        <fieldset>
+          <legend>スマホとPCが同じ外向きIPアドレスで同じWebサイトに接続するとき、NAPTは何を使って両者の応答を区別できますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>端末名</label>
+          <label><input type="radio" name="answer" value="2" required>Webページのタイトル</label>
+          <label><input type="radio" name="answer" value="3" required>変換後のポート番号</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="2" data-correct="正解。ルーターが変換表の61002番に対応するPCへ戻します。" data-retry="IPアドレスとポート番号のどちらを使うか、図を見直しましょう。">
+        <fieldset>
+          <legend>変換表にスマホが61001番、PCが61002番と記録されています。宛先61002番の応答はどこに戻りますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>スマホ</label>
+          <label><input type="radio" name="answer" value="2" required>PC</label>
+          <label><input type="radio" name="answer" value="3" required>両方</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <p><a href="/materials/fe/practice/?topic=fe-network&amp;start=1&amp;from_lesson=fe-nat-napt">科目A道場で「ネットワーク」を練習する</a></p>
+    </section>
+    <p><a href="https://www.rfc-editor.org/rfc/rfc3022.html">Basic NATとNAPTの定義（RFC 3022）</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/it-passport/switch-router/" data-analytics-event="material_click" data-material-id="it-passport-switch-router" data-click-location="related_lessons">
+            <strong>スイッチとルーターの違い｜プリンターと別のネットワーク</strong>
+            <span>同じLANのプリンターと、別のネットワークにあるサーバーへの道順を比べて、スイッチとルーターの違いを学びます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/tcp-udp/" data-analytics-event="material_click" data-material-id="it-passport-tcp-udp" data-click-location="related_lessons">
+            <strong>TCPとUDPの違いをデータが抜けたときの図で学ぶ</strong>
+            <span>同じ3つのデータを送り、真ん中が届かなかったときにTCPとUDPでどう見えるかを比べます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/network/port-number/" data-analytics-event="material_click" data-material-id="network-port-number" data-click-location="related_lessons">
+            <strong>ポート番号とは？</strong>
+            <span>同じサーバーでも、ポート番号でWeb閲覧とサーバー管理を区別できます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/#fe-network">科目Aのネットワーク教材へ戻る</a></footer>
+</body>
+</html>
