@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>監視のしきい値と通知｜応答が遅いとき、いつ知らせる？｜基本情報技術者試験 | IT図鑑</title>
+  <meta name="description" content="ネットショップの応答時間を例に、しきい値と継続時間を組み合わせて通知する仕組みを図解します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe/monitoring-alert-thresholds/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css?v=2">
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+<link rel="stylesheet" href="/assets/materials-header.css?v=7"><script defer src="/assets/materials-header.js?v=7"></script><script defer src="/assets/material-pin-sync.js?v=13"></script><script defer src="/assets/materials-search.js?v=8"></script>  <link rel="stylesheet" href="/assets/related-materials.css">
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/fe/practice/">基本情報道場 科目A</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="fe-monitoring-alert-thresholds">
+    <p class="topic">基本情報技術者試験・科目A</p>
+    <h1>監視のしきい値と通知｜応答が遅いとき、いつ知らせる？</h1>
+    <p class="lead">ネットショップの応答時間を例に、しきい値と継続時間を組み合わせて通知する仕組みを図解します。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">💡 「何秒を超えたか」と「何分続いたか」を見る</h2>
+      <p class="callout"><strong>しきい値は、監視している数値を判定する境目です。継続時間も設定すると、条件を満たす状態が続いたときに通知できます。</strong></p>
+      <p>ネットショップの注文ページを1分ごとに計測します。この例の通知条件は「応答時間が2秒を超えた状態が、最初に検出してから3分間続く」です。</p>
+      <ol class="visual-steps lesson-flow">
+        <li><span aria-hidden="true">1</span><div><strong>10:00｜2.4秒</strong><p>2秒を超えたので、ここから時間を数えます。この時点では通知を待ちます。</p></div></li>
+        <li><span aria-hidden="true">2</span><div><strong>10:01と10:02｜どちらも2秒超</strong><p>途中の計測でも条件を満たし続けたので、時間の計測を続けます。</p></div></li>
+        <li><span aria-hidden="true">3</span><div><strong>10:03｜2.1秒</strong><p>最初の検出から3分経過。ここでも2秒を超えているので、担当者に通知します。</p></div></li>
+      </ol>
+      <p>もし10:02が1.8秒なら、そこでカウントをリセットします。10:03に再び2秒を超えた場合は、そこから数え直します。</p>
+    </section>
+    <section class="panel">
+      <h2>通知を受けたら何を見る？</h2>
+      <p>通知に「注文ページ」「応答時間」「遅れが始まった時刻」があれば、担当者は該当時間帯のエラーや負荷を調べられます。瞬間的な遅さでも影響が大きい場合は、継続時間を短くするなど、サービスへの影響に合わせて設定します。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="2" data-correct="正解。「超える」は境目の値を含まないため、2.0秒は条件を満たしません。" data-retry="しきい値と、条件が続いた時間に注目しましょう。">
+        <fieldset>
+          <legend>応答時間が「2秒を超えたら」条件を満たす設定です。応答時間がちょうど2.0秒のときは？</legend>
+          <label><input type="radio" name="answer" value="1" required>超えたと判定する</label>
+          <label><input type="radio" name="answer" value="2" required>超えたとは判定しない</label>
+          <label><input type="radio" name="answer" value="3" required>前回の計測値によって決まる</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。10:00から3分たつのは10:03です。" data-retry="しきい値と、条件が続いた時間に注目しましょう。">
+        <fieldset>
+          <legend>10:00に初めて2秒を超え、1分ごとの計測ですべて2秒超です。最初の検出から3分後に通知する場合、何時ですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>10:01</label>
+          <label><input type="radio" name="answer" value="2" required>10:02</label>
+          <label><input type="radio" name="answer" value="3" required>10:03</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。条件を満たさない計測が入ったので、次に条件を満たした時点から数え直します。" data-retry="しきい値と、条件が続いた時間に注目しましょう。">
+        <fieldset>
+          <legend>2秒超が3分続いたら通知する設定で、継続時間の計測中に1.8秒になりました。この時点でどうしますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>継続時間のカウントをリセットする</label>
+          <label><input type="radio" name="answer" value="2" required>すぐに遅延の通知を出す</label>
+          <label><input type="radio" name="answer" value="3" required>直前までの時間に次回分を足す</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <p><a href="/materials/fe/practice/?topic=fe-service&amp;start=1&amp;from_lesson=fe-monitoring-alert-thresholds">科目A道場で「サービス運用」を練習する</a></p>
+    </section>
+    <p><a href="https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/">継続時間を指定する監視ルールの実装例（Prometheus公式）</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/fe/capacity-management/" data-analytics-event="material_click" data-material-id="fe-capacity-management" data-click-location="related_lessons">
+            <strong>容量・能力管理とは？ セール前に処理能力の不足を見つける</strong>
+            <span>注文が増えるセールを例に、予測した注文数を、目標の応答時間を守れる処理能力と比べます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/sla/" data-analytics-event="material_click" data-material-id="it-passport-sla" data-click-location="related_lessons">
+            <strong>SLAとは？</strong>
+            <span>ネットショップが使う注文サービスを例に、サービスレベル合意（SLA）、測る指標（SLI）、目標（SLO）の違いを図と確認問題で学びます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/availability-mtbf-mttr/" data-analytics-event="material_click" data-material-id="fe-availability-mtbf-mttr" data-click-location="related_lessons">
+            <strong>MTBF・MTTRと稼働率</strong>
+            <span>注文サービスが故障と復旧を繰り返すとき、1サイクルのうちサービスを使える割合を求めます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/#fe-service">科目Aのサービス運用教材へ戻る</a></footer>
+</body>
+</html>

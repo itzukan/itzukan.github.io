@@ -222,6 +222,7 @@ GROUPS = {
     'fe/database-deadlock': 'fe/database-deadlock it-passport/database-lock-lost-update it-passport/transaction it-passport/primary-foreign-key',
     'fe/statement-branch-coverage': 'fe/statement-branch-coverage it-passport/black-box-white-box-testing fe/boundary-value-testing it-passport/confirmation-regression-testing',
     'fe/access-rights-review': 'fe/access-rights-review it-passport/internal-control it-passport/system-audit fe/audit-evidence-working-papers',
+    'fe/monitoring-alert-thresholds': 'fe/monitoring-alert-thresholds fe/capacity-management it-passport/sla fe/availability-mtbf-mttr',
     'fe/routing-table': 'fe/routing-table it-passport/switch-router fe/subnet-mask fe/nat-napt',
     'fe/nat-napt': 'fe/nat-napt it-passport/switch-router it-passport/tcp-udp network/port-number',
     'fe/balanced-scorecard': 'fe/balanced-scorecard it-passport/kgi-kpi it-passport/swot it-passport/ppm',
