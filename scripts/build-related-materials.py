@@ -232,6 +232,7 @@ GROUPS = {
     'fe/rfi-rfp-rfq': 'fe/rfi-rfp-rfq it-passport/rfi-rfp it-passport/sla fe/functional-nonfunctional-requirements',
     'fe/parity-bit': 'fe/parity-bit fe/bit-operations fe/bit-shift it-passport/base-conversion',
     'fe/twos-complement': 'fe/twos-complement fe/bit-shift fe/bit-operations it-passport/base-conversion',
+    'fe/password-salt': 'fe/password-salt it-passport/hash-vs-encryption it-passport/two-factor-auth fe/digital-signature',
     'fe/digital-signature': 'fe/digital-signature it-passport/hash-vs-encryption fe-b-security/download-integrity it-passport/security-cia',
     'fe-b/array-move-zeroes': 'fe-b/array-move-zeroes fe-b/filter-copy fe-b/shift-right fe-b/reverse-copy',
     'fe-b/undo-redo-stacks': 'fe-b/undo-redo-stacks fe-b/stack-top fe-b/stack-brackets fe/stack-queue',
