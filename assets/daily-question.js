@@ -38,6 +38,27 @@
     // END GENERATED QUESTIONS
   ];
 
+  // Each date shares a shuffled order, so reloads preserve the same question.
+  function shuffledCycle(cycle) {
+    const order = [...questions];
+    let seed = cycle >>> 0;
+    for (let index = order.length - 1; index > 0; index--) {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      const swap = Math.floor(seed / 4294967296 * (index + 1));
+      [order[index], order[swap]] = [order[swap], order[index]];
+    }
+    return order;
+  }
+
+  function questionForDay(day) {
+    const cycle = Math.floor(day / questions.length);
+    const order = shuffledCycle(cycle);
+    if (order[0] === shuffledCycle(cycle - 1).at(-1)) {
+      [order[0], order[1]] = [order[1], order[0]];
+    }
+    return order[day % order.length];
+  }
+
   const dayLength = 24 * 60 * 60 * 1000;
   const tokyoOffset = 9 * 60 * 60 * 1000;
   const firstAnswerKey = 'itzukan-daily-question-first-measured-answer';
@@ -85,7 +106,7 @@
     if (day === currentDay) return false;
 
     currentDay = day;
-    question = questions[day % questions.length];
+    question = questionForDay(day);
     theme.textContent = question.theme;
     storageKey = 'itzukan-daily-question:' + day + ':' + question.url;
     form.querySelector('legend').textContent = question.text;
@@ -96,7 +117,7 @@
     lesson.href = question.url;
     lesson.hidden = true;
     tomorrow.hidden = true;
-    tomorrow.querySelector('strong').textContent = questions[(day + 1) % questions.length].theme;
+    tomorrow.querySelector('strong').textContent = questionForDay(day + 1).theme;
     choices.replaceChildren(...question.choices.map((choice, index) => {
       const label = document.createElement('label');
       const input = document.createElement('input');
