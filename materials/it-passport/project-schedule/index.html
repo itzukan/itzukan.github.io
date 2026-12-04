@@ -75,6 +75,50 @@
         <output aria-live="polite"></output>
       </form>
     </section>
+    <section class="panel" aria-labelledby="float-title">
+      <h2 id="float-title">💡 公開日を遅らせずに、何日ずらせる？</h2>
+      <p class="callout">この図では、写真は2日後に終わる予定で、掲載が始まる3日後までに終えれば間に合います。<strong>3日 − 2日 = 1日</strong>が写真撮影の余裕です。</p>
+      <ol class="visual-steps lesson-flow">
+        <li><span aria-hidden="true">1</span><div><strong>写真は2日で終わる</strong><p>開始から2日後に、写真がそろいます。</p></div></li>
+        <li><span aria-hidden="true">2</span><div><strong>締め切りは3日後</strong><p>紹介文が終わる3日後に掲載を始めるため、写真が必要になるのも3日後です。</p></div></li>
+        <li><span aria-hidden="true">3</span><div><strong>差の1日が余裕</strong><p>他の作業日程が同じなら、写真が1日遅れても4日後に公開できます。2日遅れると、公開は5日後になります。</p></div></li>
+      </ol>
+      <p>全体の完了日を遅らせずに作業をずらせる時間を<strong>総余裕時間（トータルフロート）</strong>と呼びます。この図のように並行作業の直後に合流し、そこから公開まで同じ経路を通る場合は、2つの経路の所要日数の差で求められます。</p>
+    </section>
+    <section class="panel" aria-labelledby="float-quiz-title">
+      <h2 id="float-quiz-title">科目A向けの計算問題</h2>
+      <form class="quiz" data-dojo-series="fe" data-answer="3" data-correct="正解。写真は開始から2日で完了します。掲載を予定どおり始めるには5日後までに終えればよいので、余裕は5 − 2 = 3日です。" data-retry="それぞれの経路にかかる日数を比べ、掲載をいつ始められるか考えましょう。">
+        <fieldset>
+          <legend>写真と紹介文を同時に始めます。写真は2日、紹介文は5日。両方が終わった後の掲載は1日です。公開日を遅らせずに写真の開始を何日遅らせられますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>1日</label>
+          <label><input type="radio" name="answer" value="2" required>2日</label>
+          <label><input type="radio" name="answer" value="3" required>3日</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-dojo-series="fe" data-answer="1" data-correct="正解。当初は4 + 2 = 6日後、変更後は5 + 2 = 7日後です。写真の増加2日のうち1日分は当初の余裕に収まるため、全体は1日遅れます。" data-retry="それぞれの経路にかかる日数を比べ、掲載をいつ始められるか考えましょう。">
+        <fieldset>
+          <legend>写真は3日、紹介文は4日で、同時に始めます。両方の完了後に掲載を2日行います。写真の所要日数が3日から5日に増えたとき、最短の公開日は何日遅れますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>1日</label>
+          <label><input type="radio" name="answer" value="2" required>2日</label>
+          <label><input type="radio" name="answer" value="3" required>遅れない</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-dojo-series="fe" data-answer="2" data-correct="正解。2つの経路はどちらも4 + 1 = 5日で最長です。どちらかの作業が遅れると公開日も遅れるため、両方がクリティカルパスです。" data-retry="それぞれの経路にかかる日数を比べ、掲載をいつ始められるか考えましょう。">
+        <fieldset>
+          <legend>写真と紹介文を同時に始め、どちらも4日かかります。両方の完了後に掲載を1日行います。このときのクリティカルパスはどれですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>写真撮影から掲載までだけ</label>
+          <label><input type="radio" name="answer" value="2" required>写真撮影から掲載までと、紹介文作成から掲載までの両方</label>
+          <label><input type="radio" name="answer" value="3" required>紹介文作成から掲載までだけ</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <p><a href="/materials/fe/practice/?topic=fe-projects&amp;start=1&amp;from_lesson=it-passport-project-schedule">科目A道場で「プロジェクト管理」を練習する</a></p>
+    </section>
     <p class="next-lesson"><a href="/materials/it-passport/practice/#setup-title" data-analytics-event="material_click" data-material-id="it-passport-dojo" data-click-location="lesson_end" data-learning-route="it-passport">ITパスポートの問題を10問解く →</a></p>
     <p class="next-lesson"><a href="/materials/categories/#it-passport">ITパスポートの教材一覧へ</a></p>
 
