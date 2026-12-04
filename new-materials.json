@@ -1,12 +1,12 @@
 {
   "paths": [
-    "/materials/topics/mttr-vs-rto/",
-    "/materials/topics/ransomware-backup/",
-    "/materials/topics/oidc-vs-saml/",
-    "/materials/topics/pdf-redaction/",
-    "/materials/fe/inventory-valuation/",
-    "/materials/fe/depreciation/",
-    "/materials/fe/incident-priority/",
-    "/materials/fe/monitoring-alert-thresholds/"
+    "/materials/fe/transaction-read-anomalies/",
+    "/materials/fe/state-transition-testing/",
+    "/materials/fe/shared-exclusive-lock/",
+    "/materials/fe/page-replacement/",
+    "/materials/fe/hash-table-collision/",
+    "/materials/fe/decision-table-testing/",
+    "/materials/fe/cpu-priority-scheduling/",
+    "/materials/topics/mttr-vs-rto/"
   ]
 }
