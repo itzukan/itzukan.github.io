@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>先入先出法と総平均法の違い｜売上原価と期末在庫を計算する｜基本情報技術者試験 | IT図鑑</title>
+  <meta name="description" content="同じ商品の仕入れと販売を使って、先入先出法と総平均法の売上原価・期末在庫を見比べます。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe/inventory-valuation/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css?v=2">
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+<link rel="stylesheet" href="/assets/materials-header.css?v=7"><script defer src="/assets/materials-header.js?v=7"></script><script defer src="/assets/material-pin-sync.js?v=13"></script><script defer src="/assets/materials-search.js?v=8"></script>  <link rel="stylesheet" href="/assets/related-materials.css">
+</head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/fe/practice/">基本情報道場 科目A</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="fe-inventory-valuation">
+    <p class="topic">基本情報技術者試験・科目A</p>
+    <h1>先入先出法と総平均法の違い｜売上原価と期末在庫を計算する</h1>
+    <p class="lead">同じ商品の仕入れと販売を使って、先入先出法と総平均法の売上原価・期末在庫を見比べます。</p>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">💡 売れた商品の原価に、どの単価を使う？</h2>
+      <p class="callout"><strong>先入先出法は、先に仕入れた分から売れたとみなします。総平均法は、期首在庫とその期間の仕入れを合わせ、全体の平均単価を使います。</strong></p>
+      <p>文具店が同じノートを仕入れ、2回目の仕入れ後に12冊を販売します。期首在庫は0冊です。</p>
+      <ol class="visual-steps lesson-flow">
+        <li><span aria-hidden="true">1</span><div><strong>最初の仕入れ</strong><p>10冊 × 100円 = 1,000円</p></div></li>
+        <li><span aria-hidden="true">2</span><div><strong>次の仕入れ</strong><p>10冊 × 140円 = 1,400円</p></div></li>
+        <li><span aria-hidden="true">3</span><div><strong>12冊を販売</strong><p>合計20冊から12冊が売れ、期末に8冊残ります。</p></div></li>
+      </ol>
+      <table class="swot">
+        <caption>同じ販売12冊・在庫8冊を、2つの方法で計算</caption>
+        <thead><tr><th scope="col">計算するもの</th><th scope="col">先入先出法</th><th scope="col">総平均法</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">使う単価</th><td>最初の10冊は100円。次の仕入れ分は140円。</td><td>2,400円 ÷ 20冊 = 120円／冊</td></tr>
+          <tr><th scope="row">売上原価</th><td>10冊 × 100円 ＋ 2冊 × 140円<br><strong>1,280円</strong></td><td>12冊 × 120円<br><strong>1,440円</strong></td></tr>
+          <tr><th scope="row">期末在庫</th><td>8冊 × 140円<br><strong>1,120円</strong></td><td>8冊 × 120円<br><strong>960円</strong></td></tr>
+        </tbody>
+      </table>
+      <p>どちらも売上原価と期末在庫を足すと2,400円です。評価方法によって、同じ仕入原価を販売した分と残った分へどう配分するかが変わります。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="2" data-correct="正解。最初の10冊を100円、次の2冊を140円で計算すると1,280円です。" data-retry="使う単価を求めてから、販売数か期末の残数を掛けましょう。">
+        <fieldset>
+          <legend>ノートを100円で10冊、次に140円で10冊仕入れ、12冊を販売しました。先入先出法の売上原価はいくらですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>1,200円</label>
+          <label><input type="radio" name="answer" value="2" required>1,280円</label>
+          <label><input type="radio" name="answer" value="3" required>1,440円</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。平均単価は2,400円 ÷ 20冊 = 120円。期末在庫は8冊 × 120円 = 960円です。" data-retry="使う単価を求めてから、販売数か期末の残数を掛けましょう。">
+        <fieldset>
+          <legend>期首在庫0冊で、100円のノート10冊と140円のノート10冊を仕入れ、12冊を販売しました。総平均法による期末在庫8冊の金額はいくらですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>800円</label>
+          <label><input type="radio" name="answer" value="2" required>1,120円</label>
+          <label><input type="radio" name="answer" value="3" required>960円</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。期首在庫1,000円と仕入れ3,200円を足し、30冊で割ると平均単価は140円です。15冊 × 140円 = 2,100円です。" data-retry="使う単価を求めてから、販売数か期末の残数を掛けましょう。">
+        <fieldset>
+          <legend>期首に単価100円のノートが10冊あり、期間中に単価160円で20冊仕入れ、15冊を販売しました。総平均法の売上原価はいくらですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>2,100円</label>
+          <label><input type="radio" name="answer" value="2" required>2,400円</label>
+          <label><input type="radio" name="answer" value="3" required>1,800円</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <p><a href="/materials/fe/practice/?topic=fe-accounting&amp;start=1&amp;from_lesson=fe-inventory-valuation">科目A道場で「会計・財務」を練習する</a></p>
+    </section>
+    <p><a href="https://www.ipa.go.jp/shiken/syllabus/gaiyou.html">基本情報技術者試験の公式出題範囲（IPA）</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/it-passport/profit-statement/" data-analytics-event="material_click" data-material-id="it-passport-profit-statement" data-click-location="related_lessons">
+            <strong>粗利と営業利益の違いをカフェの売上で学ぶ</strong>
+            <span>カフェの売上から、売上原価とお店を運営する費用を順番に引き、粗利と営業利益を図で見比べます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/financial-statements/" data-analytics-event="material_click" data-material-id="it-passport-financial-statements" data-click-location="related_lessons">
+            <strong>財務諸表3つの違い｜B/S・P/L・C/F</strong>
+            <span>同じ店舗の1か月を、貸借対照表・損益計算書・キャッシュフロー計算書で見比べます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/fixed-variable-cost-profit/" data-analytics-event="material_click" data-material-id="fe-fixed-variable-cost-profit" data-click-location="related_lessons">
+            <strong>固定費・変動費・利益の関係｜売れる杯数が変わると？</strong>
+            <span>損益分岐点のジュース屋さんをもう一度。10杯・15杯・20杯の売上と費用を並べ、何が変わると利益が増減するかを学びます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/#fe-accounting">科目Aの会計・財務教材へ戻る</a></footer>
+</body>
+</html>
