@@ -150,7 +150,7 @@ GROUPS = {
     '共有と持ち出し': '''
         telework/screen-sharing telework/work-files fe-b-security/wrong-recipient
         fe-b-security/share-permissions fe-b-security/public-share-incident
-        fe-b-security/redact-document fe-b-security/synthetic-test-data
+        fe-b-security/redact-document fe-b-security/synthetic-test-data topics/pdf-redaction
     ''',
     'Wi-Fiの利用': '''
         telework/vpn-youtube telework/room-wifi telework/meeting-audio
@@ -240,6 +240,7 @@ GROUPS = {
 
 
 OVERRIDES = {
+    'topics/pdf-redaction': ['fe-b-security/redact-document', 'fe-b-security/wrong-recipient', 'fe-b-security/share-permissions'],
     'home-it/door-open-alert': ['home-it/laundry-done-alert', 'home-it/hallway-motion-light', 'home-it/nfc-bedtime'],
     'home-it/hallway-motion-light': ['home-it/door-open-alert', 'home-it/morning-ac', 'home-it/nfc-bedtime'],
     'home-it/laundry-done-alert': ['home-it/door-open-alert', 'home-it/tv-standby-power', 'home-it/nfc-bedtime'],
