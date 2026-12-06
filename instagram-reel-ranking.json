@@ -1,67 +1,67 @@
 {
   "account": "itzukan",
-  "generatedAt": "2026-12-05T18:44:19.068976+09:00",
+  "generatedAt": "2026-12-06T18:26:24.735484+09:00",
   "periods": {
     "week": {
-      "from": "2026-11-29",
-      "to": "2026-12-05",
+      "from": "2026-11-30",
+      "to": "2026-12-06",
       "items": [
         {
-          "url": "https://www.instagram.com/reel/DgWEbb7ODLy/",
-          "publishedAt": "2026-11-30T09:01:39+09:00",
-          "views": 581
-        },
-        {
-          "url": "https://www.instagram.com/reel/DgYpMIJi15S/",
-          "publishedAt": "2026-12-01T09:01:24+09:00",
-          "views": 548
+          "url": "https://www.instagram.com/reel/DglhFmFu3WC/",
+          "publishedAt": "2026-12-06T09:00:40+09:00",
+          "views": 1803
         },
         {
           "url": "https://www.instagram.com/reel/Dgi8Q0XJgWR/",
           "publishedAt": "2026-12-05T09:00:29+09:00",
-          "views": 512
+          "views": 1316
+        },
+        {
+          "url": "https://www.instagram.com/reel/DgWEbb7ODLy/",
+          "publishedAt": "2026-11-30T09:01:39+09:00",
+          "views": 593
         }
       ]
     },
     "month": {
-      "from": "2026-11-06",
-      "to": "2026-12-05",
+      "from": "2026-11-07",
+      "to": "2026-12-06",
       "items": [
         {
           "url": "https://www.instagram.com/reel/DfinqZODh4n/",
           "publishedAt": "2026-11-10T09:29:39+09:00",
-          "views": 71195
+          "views": 71355
         },
         {
           "url": "https://www.instagram.com/reel/Df5wwTwAERe/",
           "publishedAt": "2026-11-19T09:11:38+09:00",
-          "views": 15735
+          "views": 15770
         },
         {
           "url": "https://www.instagram.com/reel/DgOWCQys-Re/",
           "publishedAt": "2026-11-27T09:01:36+09:00",
-          "views": 10838
+          "views": 11076
         }
       ]
     },
     "sixMonths": {
-      "from": "2026-06-06",
-      "to": "2026-12-05",
+      "from": "2026-06-07",
+      "to": "2026-12-06",
       "items": [
         {
           "url": "https://www.instagram.com/reel/DfinqZODh4n/",
           "publishedAt": "2026-11-10T09:29:39+09:00",
-          "views": 71195
+          "views": 71355
         },
         {
           "url": "https://www.instagram.com/reel/Df5wwTwAERe/",
           "publishedAt": "2026-11-19T09:11:38+09:00",
-          "views": 15735
+          "views": 15770
         },
         {
           "url": "https://www.instagram.com/reel/DgOWCQys-Re/",
           "publishedAt": "2026-11-27T09:01:36+09:00",
-          "views": 10838
+          "views": 11076
         }
       ]
     }
