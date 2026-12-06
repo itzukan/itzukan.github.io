@@ -72,7 +72,16 @@
   const result = panel.querySelector('.daily-result');
   const lesson = panel.querySelector('.daily-lesson');
   const theme = panel.querySelector('.daily-theme strong');
-  const tomorrow = panel.querySelector('.daily-tomorrow');
+  const content = panel.querySelector('#daily-question-content');
+  const toggle = panel.querySelector('.daily-toggle');
+
+  function setExpanded(expanded) {
+    content.hidden = !expanded;
+    toggle.setAttribute('aria-expanded', String(expanded));
+    toggle.textContent = expanded ? '回答済み · 閉じる' : '回答済み · 解説を見る';
+  }
+
+  toggle.addEventListener('click', () => setExpanded(content.hidden));
 
   lesson.textContent = '図解で詳しく見る →';
 
@@ -116,8 +125,8 @@
     delete result.dataset.correct;
     lesson.href = question.url;
     lesson.hidden = true;
-    tomorrow.hidden = true;
-    tomorrow.querySelector('strong').textContent = questionForDay(day + 1).theme;
+    toggle.hidden = true;
+    setExpanded(true);
     choices.replaceChildren(...question.choices.map((choice, index) => {
       const label = document.createElement('label');
       const input = document.createElement('input');
@@ -143,7 +152,8 @@
     result.dataset.correct = correct;
     result.textContent = (correct ? '✓ 正解。' : '✕ 不正解。正解は「' + question.choices[question.answer] + '」です。') + question.explanation;
     lesson.hidden = false;
-    tomorrow.hidden = false;
+    toggle.hidden = false;
+    setExpanded(false);
   }
 
   form.addEventListener('submit', event => {
@@ -153,6 +163,7 @@
     if (selection === null) return;
     const answer = Number(selection);
     showResult(answer);
+    toggle.focus();
     const measure = canMeasure();
     try {
       localStorage.setItem(storageKey, String(answer));
