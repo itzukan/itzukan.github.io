@@ -15,8 +15,8 @@
 <script defer src="/assets/materials-search.js?v=8"></script>
 <script defer src="/assets/materials-ranking.js?v=5"></script>
 <script defer src="/assets/home-reels-period.js?v=5"></script>
-<script defer src="/assets/analytics.js"></script><link rel="stylesheet" href="/assets/daily-question.css?v=3">
-<script defer src="/assets/daily-question.js?v=4"></script>
+<script defer src="/assets/analytics.js"></script><link rel="stylesheet" href="/assets/daily-question.css?v=4">
+<script defer src="/assets/daily-question.js?v=5"></script>
 </head>
 <body><main class="wrap">
 <header data-library-header><a href="/materials/">IT図鑑トップ</a></header>
@@ -29,7 +29,12 @@
   <button type="button" class="daily-toggle" aria-expanded="true" aria-controls="daily-question-content" hidden>回答済み · 解説を見る</button>
   <div id="daily-question-content">
     <form>
-      <fieldset><legend></legend><div class="daily-choices"></div></fieldset>
+      <fieldset>
+        <legend></legend>
+        <ul class="daily-context" hidden></ul>
+        <pre class="daily-code" hidden></pre>
+        <div class="daily-choices"></div>
+      </fieldset>
       <button type="submit">答えを確認</button>
     </form>
     <p class="daily-result" role="status"></p>

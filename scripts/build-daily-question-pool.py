@@ -1,59 +1,124 @@
-"""Reuse selected, self-contained quiz forms from the lesson sources."""
-
-import json
-import re
+"""Build a daily quiz pool and preserve slots through the current JST date."""
+import argparse
+import hashlib
+from datetime import datetime, timedelta, timezone
 from html import unescape
+import json
 from pathlib import Path
+import re
+from urllib.parse import urlsplit
+from xml.etree import ElementTree
 
-ROOT = Path(__file__).resolve().parent
-SITE = ROOT.parent
-SELECTION = [
-    ("it-passport/dhcp-dns", "PCがWi-Fiに接続したとき", "DHCPとDNS"),
-    ("fe/stack-queue", "空のキューにA、B", "キュー"),
-    ("it-passport/hash-vs-encryption", "注文ファイルの中身を", "ハッシュ化と暗号化"),
-    ("it-passport/break-even", "ジュースの販売価格は1杯300円", "損益分岐点"),
-    ("fe/bit-operations", "2つの4ビット列 1100 と 1010 を、同じ位置ごとにAND", "ビット演算"),
-    ("it-passport/incident-problem", "ネットショップで決済が止まり", "インシデント管理"),
-    ("fe/cache-hit", "1,000回のアクセスのうち", "キャッシュのヒット率"),
-    ("it-passport/project-schedule", "写真撮影に4日", "プロジェクトの作業日程"),
-    ("it-passport/normalization", "注文表の注文502には", "データベースの正規化"),
-]
+SITE = Path(__file__).resolve().parent.parent
+OUTPUT = SITE / "assets/daily-question-data.json"
+FORM = re.compile(r'<form\b([^>]*\bdata-answer\s*=[^>]*)>(.*?)</form>', re.S | re.I)
+DEPENDENT = re.compile(r'(上図|下図|上の(?:図|表|例|式)|次の(?:図|表|コード|プログラム)|前の問題|先ほどの|図(?:の|で示した)|表(?:の例|で示した)|(?:同じ|この|先ほどの|上記の).{0,12}(?:例|図|表|条件|配列|コード|処理)|(?:図書館|この教材)の例|(?:上記|下記|以下|次)の.*(?:を見て|を参照))')
+TAG = re.compile(r'<[^>]+>')
 
 
-def extract_lesson(path, starts_with, theme):
-    source = (SITE / "materials" / path / "index.html").read_text(encoding="utf-8")
-    forms = re.findall(r"<form\b([^>]*\bdata-answer=[^>]*)>(.*?)</form>", source, re.S)
-    matches = []
-    for attributes, body in forms:
-        legend = re.search(r"<legend>([^<]+)</legend>", body)
-        if legend and unescape(legend[1]).startswith(starts_with):
-            matches.append((attributes, body, unescape(legend[1])))
-    if len(matches) != 1:
-        raise ValueError(f"Cannot identify a unique quiz: {path}")
-    attributes, body, prompt = matches[0]
-    values_and_labels = re.findall(r'<label>\s*<input\b[^>]*\bvalue="([^"]+)"[^>]*>([^<]+)</label>', body)
-    answer = re.search(r'\bdata-answer="([^"]+)"', attributes)[1]
-    explanation = unescape(re.search(r'\bdata-correct="([^"]+)"', attributes)[1])
-    values = [value for value, _ in values_and_labels]
-    if len(values) < 2 or len(set(values)) != len(values) or answer not in values:
-        raise ValueError(f"Invalid choices: {path}")
-    return {
-        "text": prompt,
-        "choices": [unescape(label).strip() for _, label in values_and_labels],
-        "answer": values.index(answer),
-        "explanation": re.sub(r"^正解[。！!]\s*", "", explanation),
-        "url": f"/materials/{path}/" + ('#quiz-title' if 'id="quiz-title"' in source else ''),
-        "theme": theme,
-    }
+def text(markup):
+    return " ".join(unescape(TAG.sub(" ", markup)).split())
 
 
-script = SITE / "assets" / "daily-question.js"
-source = script.read_text(encoding="utf-8")
-start = "    // BEGIN GENERATED QUESTIONS"
-end = "    // END GENERATED QUESTIONS"
-before, tail = source.split(start)
-_, after = tail.split(end)
-entries = [extract_lesson(*item) for item in SELECTION]
-generated = "\n".join("    " + json.dumps(entry, ensure_ascii=False) + "," for entry in entries)
-script.write_text(before + start + "\n" + generated + "\n" + end + after, encoding="utf-8")
-print(f"Generated {len(entries)} questions")
+def attr(markup, name):
+    match = re.search(r'(?:^|\s)' + re.escape(name) + r'\s*=\s*(["\'])(.*?)\1', markup, re.S | re.I)
+    return unescape(match[2]) if match else ""
+
+
+def first_text(name, markup):
+    match = re.search(rf'<{name}\b[^>]*>(.*?)</{name}>', markup, re.S | re.I)
+    return text(match[1]) if match else ""
+
+
+def extract():
+    questions = {}
+    skipped = 0
+    sitemap = ElementTree.parse(SITE / "sitemap.xml")
+    for location in sorted({node.text for node in sitemap.iter() if node.tag.endswith("}loc")}):
+        url = urlsplit(location)
+        if url.netloc != "free.itzukan.com" or not url.path.startswith("/materials/") or not url.path.endswith("/"):
+            continue
+        page = SITE / url.path.strip("/") / "index.html"
+        if not page.is_file():
+            continue
+        markup = page.read_text(encoding="utf-8")
+        theme = first_text("h1", markup)
+        for attributes, body in FORM.findall(markup):
+            prompt = first_text("legend", body)
+            explanation = re.sub(r"^(?:[✓✔]\s*)?正解[。！!]\s*", "", attr(attributes, "data-correct"))
+            pairs = []
+            for label in re.findall(r'<label\b[^>]*>(.*?)</label>', body, re.S | re.I):
+                input_tag = re.search(r'<input\b[^>]*>', label, re.I)
+                if input_tag and attr(input_tag[0], "name") == "answer":
+                    pairs.append((attr(input_tag[0], "value"), text(label)))
+            values = [value for value, _ in pairs]
+            answer = attr(attributes, "data-answer")
+            context = []
+            for block in re.findall(r'<(?:ul|ol)\b[^>]*class=["\'][^"\']*(?:question-context|dojo-question-conditions)[^"\']*["\'][^>]*>(.*?)</(?:ul|ol)>', body, re.S | re.I):
+                context.extend(text(line) for line in re.findall(r'<li\b[^>]*>(.*?)</li>', block, re.S | re.I))
+            code = re.search(r'<pre\b[^>]*class=["\'][^"\']*question-code[^"\']*["\'][^>]*>(.*?)</pre>', body, re.S | re.I)
+            if not (theme and prompt and explanation and len(values) >= 2 and len(set(values)) == len(values)
+                    and all(label for _, label in pairs) and answer in values) or (
+                    DEPENDENT.search(prompt) and not (context or code)):
+                skipped += 1
+                continue
+            identifier = hashlib.sha256(f"{url.path}\0{prompt}".encode()).hexdigest()[:24]
+            questions[identifier] = {
+                "text": prompt, "choices": [label for _, label in pairs], "answer": values.index(answer),
+                "explanation": explanation, "url": url.path + ("#quiz-title" if 'id="quiz-title"' in markup else ""),
+                "theme": theme,
+            }
+            if context:
+                questions[identifier]["context"] = context
+            if code:
+                questions[identifier]["code"] = unescape(TAG.sub("", code[1])).strip()
+    return questions, skipped
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    state = json.loads(OUTPUT.read_text(encoding="utf-8"))
+    pool, skipped = extract()
+    if not pool:
+        raise SystemExit("No usable lesson quizzes")
+    ids = sorted(pool)
+    existing = state["questions"]
+    schedule = state["schedule"]
+    if state["pool"] == ids and all(existing.get(key) == value for key, value in pool.items()):
+        if all(key in existing for key in schedule.values()):
+            print(f"Daily question pool: {len(ids)} eligible; {skipped} excluded")
+            return
+    if args.check:
+        raise SystemExit("Daily question data is stale. Run scripts/build-daily-question-pool.py.")
+    today = (datetime.now(timezone(timedelta(hours=9))).date() - datetime(1970, 1, 1).date()).days
+    pinned = {int(day): key for day, key in schedule.items() if int(day) <= today}
+    # Keep the full published question for locked slots, including choices and feedback.
+    locked = {}
+    for day, key in pinned.items():
+        old = existing[key]
+        if pool.get(key) != old:
+            snapshot = "locked-" + str(day)
+            locked[snapshot] = old
+            pinned[day] = snapshot
+    last = pinned.get(today)
+    used = set(pinned.values())
+    remaining = [key for key in ids if key not in used]
+    for day in range(today, today + 730):
+        if day in pinned:
+            continue
+        if not remaining:
+            remaining = ids.copy()
+        ordered = sorted(remaining, key=lambda key: hashlib.sha256(f"{day}:{key}".encode()).digest())
+        key = next((key for key in ordered if key != last), ordered[0])
+        pinned[day] = key
+        last = key
+        remaining.remove(key)
+    state = {"questions": {**pool, **locked}, "schedule": pinned, "pool": ids}
+    OUTPUT.write_text(json.dumps(state, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    print(f"Daily question pool: {len(ids)} eligible; {skipped} excluded")
+
+
+if __name__ == "__main__":
+    main()

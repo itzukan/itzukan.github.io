@@ -17,3 +17,4 @@
 .daily-lesson { color: #a6edf5; }
 .daily-question .daily-toggle { background: transparent; color: #a6edf5; border: 1px solid #657d99; padding: .4rem .75rem; }
 .daily-toggle[aria-expanded=true] { margin-bottom: .75rem; }
+.daily-code { white-space: pre-wrap; overflow-wrap: anywhere; }
