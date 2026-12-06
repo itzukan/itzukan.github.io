@@ -322,19 +322,6 @@ header[data-library-header]:has(> .materials-header:only-child) { border-bottom:
 .lesson-search-results a:hover, .lesson-search-results a:focus-visible { background: #234363; }
 
 .account-display-settings { margin-block: .25rem .75rem; }
-.account-display-settings label { display: block; margin-bottom: .25rem; font-weight: 750; }
-.account-display-settings select {
-  display: block;
-  width: 100%;
-  min-height: 44px;
-  padding: .4rem .7rem;
-  color: inherit;
-  background: var(--display-surface, #142239);
-  border: 1px solid var(--display-border, #7599b9);
-  border-radius: 8px;
-  font: inherit;
-}
-.account-display-settings select:focus-visible { outline: 2px solid var(--display-link, #67e8f9); outline-offset: 2px; }
 :root[data-display-theme="light"] {
   color-scheme: light;
   --display-background: #f6f8fc;
@@ -353,3 +340,15 @@ header[data-library-header]:has(> .materials-header:only-child) { border-bottom:
   --display-success-surface: #e1f2ea;
   --display-warning-surface: #f9efd9;
 }
+
+.theme-swatch-group{min-inline-size:0;margin:0;padding:0;border:0}
+.theme-swatch-group legend{padding:0;margin-bottom:.25rem;font-size:.875rem;font-weight:750}
+.theme-swatch-row{display:flex;gap:.5rem;align-items:flex-start}
+.theme-swatch-option{position:relative;display:grid;justify-items:center;gap:.15rem;min-width:48px;font-size:.75rem;line-height:1.3;cursor:pointer}
+.theme-swatch-option input{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.theme-swatch-circle{display:grid;place-items:center;width:44px;height:44px;border:1px solid #708399;border-radius:50%;background:#101b30;color:#fff}
+.theme-swatch-option input[value="light"] + .theme-swatch-circle{background:#fff;color:#17273e}
+.theme-swatch-option input:checked + .theme-swatch-circle{outline:2px solid currentColor;outline-offset:-5px}
+.theme-swatch-option input:checked + .theme-swatch-circle::after{content:"✓";font-size:1.2rem;font-weight:850}
+.theme-swatch-option input:focus-visible + .theme-swatch-circle{outline:2px solid #b38735;outline-offset:2px}
+.theme-swatch-group:disabled .theme-swatch-option{cursor:wait;opacity:.65}

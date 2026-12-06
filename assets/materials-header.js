@@ -48,8 +48,13 @@
             <a href="https://premium.itzukan.com/purchases">購入済み教材</a>
           </div>
           <section class="account-display-settings" aria-label="表示設定">
-            <label for="display-theme">背景色</label>
-            <select id="display-theme"><option value="dark">紺色</option><option value="light">明るい背景</option></select>
+            <fieldset id="display-theme" class="theme-swatch-group">
+              <legend>背景色</legend>
+              <div class="theme-swatch-row">
+                <label class="theme-swatch-option"><input type="radio" name="display-theme" value="dark" checked><span class="theme-swatch-circle" aria-hidden="true"></span>紺色</label>
+                <label class="theme-swatch-option"><input type="radio" name="display-theme" value="light"><span class="theme-swatch-circle" aria-hidden="true"></span>白色</label>
+              </div>
+            </fieldset>
             <p data-display-status role="status">このブラウザーに保存します。</p>
           </section>
           <p data-sync-status role="status" hidden></p>
@@ -73,7 +78,7 @@
   const search = header.querySelector('.materials-search');
   const menu = header.querySelector('nav');
   const input = search.querySelector('input');
-  const themeSelect = header.querySelector('#display-theme');
+  const themeChoices = header.querySelector('#display-theme');
   const themeStatus = header.querySelector('[data-display-status]');
   const themeStorage = 'itzukan-guest-display-theme';
   const defaultTheme = 'dark';
@@ -96,7 +101,7 @@
 
   function applyTheme(theme) {
     document.documentElement.dataset.displayTheme = theme;
-    themeSelect.value = theme;
+    for (const option of themeChoices.querySelectorAll('input')) option.checked = option.value === theme;
   }
 
   async function displayRequest(route, session, data) {
@@ -124,7 +129,7 @@
       displayRevision++;
       displaySession = null;
       applyTheme(readGuestTheme() || defaultTheme);
-      themeSelect.disabled = true;
+      themeChoices.disabled = true;
     }
     const revision = displayRevision;
     queueDisplay(async () => {
@@ -145,15 +150,15 @@
         applyTheme(settings.theme || defaultTheme);
         themeStatus.textContent = 'このGoogleアカウントで背景色を共有します。';
       } finally {
-        if (revision === displayRevision) themeSelect.disabled = false;
+        if (revision === displayRevision) themeChoices.disabled = false;
       }
     });
   }
 
   applyTheme(readGuestTheme() || defaultTheme);
   refreshDisplay(true);
-  themeSelect.addEventListener('change', () => {
-    const theme = themeSelect.value;
+  themeChoices.addEventListener('change', event => {
+    const theme = event.target.value;
     if (!validTheme(theme)) return;
     const session = displaySession;
     const revision = displayRevision;
@@ -167,7 +172,7 @@
       } catch { themeStatus.textContent = 'このページで背景色を変更しました。'; }
       return;
     }
-    themeSelect.disabled = true;
+    themeChoices.disabled = true;
     themeStatus.textContent = '設定を保存中…';
     queueDisplay(async () => {
       try {
@@ -180,7 +185,7 @@
         if (revision === displayRevision && session === displaySession) applyTheme(previousTheme);
         throw error;
       } finally {
-        if (revision === displayRevision) themeSelect.disabled = false;
+        if (revision === displayRevision) themeChoices.disabled = false;
       }
     });
   });
@@ -190,7 +195,7 @@
   window.addEventListener('storage', event => {
     if (event.key !== themeStorage && event.key !== null) return;
     guestTheme = null;
-    if (!displaySession && !themeSelect.disabled) applyTheme(readGuestTheme() || defaultTheme);
+    if (!displaySession && !themeChoices.disabled) applyTheme(readGuestTheme() || defaultTheme);
   });
   let syncPanel;
   const tools = document.createElement('div');
