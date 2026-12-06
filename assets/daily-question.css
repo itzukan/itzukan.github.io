@@ -15,6 +15,5 @@
 .daily-result[data-correct=true] { color: #a3f3bf; }
 .daily-result[data-correct=false] { color: #ffb4ae; }
 .daily-lesson { color: #a6edf5; }
-.daily-tomorrow { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .65rem; margin: 1rem 0 0; padding-top: .85rem; border-top: 1px solid #405a76; }
-.daily-tomorrow strong { color: #a6edf5; }
-.daily-tomorrow small { color: #bfcee0; }
+.daily-question .daily-toggle { background: transparent; color: #a6edf5; border: 1px solid #657d99; padding: .4rem .75rem; }
+.daily-toggle[aria-expanded=true] { margin-bottom: .75rem; }
