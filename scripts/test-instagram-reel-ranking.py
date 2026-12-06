@@ -24,7 +24,12 @@ def fixture(path, **params):
     if path == "123/media":
         if params.get("after"):
             return {"data": [media(3, "2026-09-10T00:00:00Z"), media(4, "2026-06-03T00:00:00Z")]}
-        return {"data": [media(1, "2026-11-27T00:00:00+0000"), media(2, "2026-11-04T00:00:00Z")],
+        assert "caption" in params["fields"].split(",")
+        return {"data": [
+                    {**media(1, "2026-11-27T00:00:00+0000"),
+                     "caption": "\n━━━━\nDNSとは？\n解説の本文\n#IT図鑑"},
+                    media(2, "2026-11-04T00:00:00Z"),
+                ],
                 "paging": {"next": "next page", "cursors": {"after": "page2"}}}
     id_ = int(path.split("/")[0])
     return {"data": [{"name": "views", "values": [{"value": id_ * 10}]}]}
@@ -37,6 +42,8 @@ class RankingTest(unittest.TestCase):
         self.assertEqual([r["views"] for r in result["month"]["items"]], [20, 10])
         self.assertEqual([r["views"] for r in result["sixMonths"]["items"]], [30, 20, 10])
         self.assertEqual(result["sixMonths"]["from"], "2026-06-04")
+        self.assertEqual(result["week"]["items"][0]["title"], "DNSとは？")
+        self.assertNotIn("title", result["month"]["items"][0])
 
     def test_success_then_api_failure_preserves_exact_bytes(self):
         def fail_partway(path, **params):

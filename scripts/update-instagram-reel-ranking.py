@@ -31,6 +31,15 @@ def graph_client(version, token):
     return read
 
 
+def caption_title(caption):
+    for line in (caption or "").splitlines():
+        title = " ".join(line.split())
+        if title.startswith(("#", "http://", "https://")) or not any(char.isalnum() for char in title):
+            continue
+        return title if len(title) <= 64 else title[:63].rstrip() + "…"
+    return None
+
+
 def reels(read, now):
     account = read("me", fields="user_id,username")
     if account.get("username", "").casefold() != "itzukan":
@@ -45,7 +54,7 @@ def reels(read, now):
     while True:
         page = read(
             f"{user_id}/media",
-            fields="id,media_product_type,permalink,timestamp",
+            fields="id,media_product_type,permalink,timestamp,caption",
             limit=50,
             **cursor,
         )
@@ -58,7 +67,7 @@ def reels(read, now):
             timestamp = re.sub(r"([+-][0-9]{2})([0-9]{2})$", lambda match: match[1] + ":" + match[2], row["timestamp"].replace("Z", "+00:00"))
             posted = datetime.fromisoformat(timestamp).astimezone(TOKYO)
             if month_cutoff(now.date()) <= posted.date() <= now.date():
-                found[row["id"]] = (row["permalink"], posted)
+                found[row["id"]] = (row["permalink"], posted, caption_title(row.get("caption")))
         pagination = page.get("paging", {})
         if not pagination.get("next"):
             break
@@ -70,7 +79,7 @@ def reels(read, now):
     if not found:
         raise ValueError("No Reels returned for @itzukan")
 
-    for media_id, (link, posted) in found.items():
+    for media_id, (link, posted, title) in found.items():
         if not isinstance(media_id, str) or not media_id.isdecimal():
             raise ValueError("Invalid Instagram media ID")
         data = read(f"{media_id}/insights", metric="views")
@@ -78,7 +87,10 @@ def reels(read, now):
         count = metric["values"][0]["value"]
         if type(count) is not int or count < 0:
             raise ValueError("Unexpected Instagram views value")
-        yield {"url": link, "publishedAt": posted.isoformat(), "views": count}
+        row = {"url": link, "publishedAt": posted.isoformat(), "views": count}
+        if title:
+            row["title"] = title
+        yield row
 
 
 def month_cutoff(day):

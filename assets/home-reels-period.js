@@ -57,7 +57,10 @@
     const links = card.querySelector('.home-reels-links');
     links.firstElementChild.href = `https://www.instagram.com/reel/${id}/`;
     if (!known) {
-      card.querySelector('.home-reels-summary strong').textContent = 'IT図鑑のリール';
+      const title = typeof row.title === 'string' && row.title.trim();
+      const posted = new Date(row.publishedAt);
+      card.querySelector('.home-reels-summary strong').textContent =
+        title || (Number.isFinite(posted.getTime()) ? `${day.format(posted)}公開のリール` : 'IT図鑑のリール');
       links.lastElementChild.remove();
     }
     return card;
