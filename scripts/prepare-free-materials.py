@@ -7,7 +7,7 @@ import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
-BUILDERS = ("build-materials-search.py", "build-related-materials.py")
+BUILDERS = ("build-materials-search.py", "build-related-materials.py", "build-daily-question-pool.py")
 
 
 def run(script, *args, quiet=False):

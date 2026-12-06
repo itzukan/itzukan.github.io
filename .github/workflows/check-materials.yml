@@ -7,6 +7,7 @@ on:
     paths:
       - 'materials/**'
       - 'assets/materials-search-index.json'
+      - 'assets/daily-question*'
       - 'assets/it-passport-quiz.js'
       - 'assets/lesson-topic-practice.css'
       - 'sitemap.xml'
