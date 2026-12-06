@@ -11,31 +11,31 @@
   <script defer src="/assets/it-passport-quiz.js?v=2"></script>
   <script defer src="/assets/material-feedback.js"></script>
   <style>
-    :root{color-scheme:dark;font-family:system-ui,sans-serif;background:#0b1120;color:#eef5ff;line-height:1.7}
+    :root{color-scheme:dark;font-family:system-ui,sans-serif;background:var(--display-control, #0b1120);color:var(--display-ink, #eef5ff);line-height:1.7}
     *{box-sizing:border-box}
     body{margin:0}
     .wrap{width:min(860px,calc(100% - 32px));margin:auto}
     header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;padding:16px 0;border-bottom:1px solid #31465d}
-    a{color:#67e8f9;text-underline-offset:.18em}header a:first-child{font-weight:800}
+    a{color:var(--display-link, #67e8f9);text-underline-offset:.18em}header a:first-child{font-weight:800}
     main{padding:24px 0 48px}
     h1,h2,p{margin:0}h1{font-size:clamp(1.65rem,5vw,2.6rem);line-height:1.25;margin:.2em 0 .4em}h2{font-size:clamp(1.15rem,3.5vw,1.4rem);line-height:1.4}
-    .topic{color:#8beaf6;font-size:.9rem;font-weight:700}.lead{color:#cad8eb}
-    section{margin-top:28px}.panel{background:#132036;border:1px solid #344a66;border-radius:14px;padding:clamp(12px,2.7vw,22px)}
+    .topic{color:var(--display-link, #8beaf6);font-size:.9rem;font-weight:700}.lead{color:var(--display-ink, #cad8eb)}
+    section{margin-top:28px}.panel{background:var(--display-control, #132036);border:1px solid #344a66;border-radius:14px;padding:clamp(12px,2.7vw,22px)}
     figure{margin:12px 0 0}.diagram{display:grid;grid-template-columns:1fr minmax(105px,.37fr) 1fr;gap:10px;align-items:stretch}
-    .data-card{min-width:0;border:1px solid #3a5573;border-radius:10px;overflow:hidden;background:#101a2e}
-    table{width:100%;border-collapse:collapse;font-size:.94rem}caption{text-align:left;padding:6px 10px;background:#1d3049;font-weight:800}
-    th,td{padding:5px 8px;text-align:left;border-top:1px solid #31465d}th{font-size:.8rem;color:#c9d9ec}th small{display:block;color:#8beaf6}
-    .match{background:#174457;color:#c5f7ff;font-weight:800}.bridge{display:grid;place-content:center;text-align:center;color:#8beaf6;font-size:.88rem;font-weight:800}
+    .data-card{min-width:0;border:1px solid #3a5573;border-radius:10px;overflow:hidden;background:var(--display-control, #101a2e)}
+    table{width:100%;border-collapse:collapse;font-size:.94rem}caption{text-align:left;padding:6px 10px;background:var(--display-raised, #1d3049);font-weight:800}
+    th,td{padding:5px 8px;text-align:left;border-top:1px solid #31465d}th{font-size:.8rem;color:var(--display-ink, #c9d9ec)}th small{display:block;color:var(--display-link, #8beaf6)}
+    .match{background:var(--display-raised, #174457);color:var(--display-ink, #c5f7ff);font-weight:800}.bridge{display:grid;place-content:center;text-align:center;color:var(--display-link, #8beaf6);font-size:.88rem;font-weight:800}
     .bridge-line{display:block;margin:3px 4px 9px;height:2px;background:currentColor;position:relative}
     .bridge-line::after{content:"";position:absolute;right:0;top:-4px;width:8px;height:8px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
-    figcaption,.note{font-size:.92rem;color:#c1d0e4;margin-top:9px}
-    .meanings{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0}.meanings div{border-left:3px solid #67e8f9;padding-left:9px}.meanings dd{margin:0;color:#c1d0e4;font-size:.92rem}.meanings dt{font-weight:800}
+    figcaption,.note{font-size:.92rem;color:var(--display-ink, #c1d0e4);margin-top:9px}
+    .meanings{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0}.meanings div{border-left:3px solid #67e8f9;padding-left:9px}.meanings dd{margin:0;color:var(--display-ink, #c1d0e4);font-size:.92rem}.meanings dt{font-weight:800}
     fieldset{padding:0;border:0;margin:12px 0 0;min-inline-size:0}legend{padding:0;font-weight:700}
-    #quiz label{display:flex;gap:8px;align-items:center;border:1px solid #4b6382;border-radius:8px;padding:7px 10px;margin-top:7px;cursor:pointer}input{accent-color:#67e8f9}#quiz label:has(input:checked){border-color:#67e8f9;background:#174457}
+    #quiz label{display:flex;gap:8px;align-items:center;border:1px solid #4b6382;border-radius:8px;padding:7px 10px;margin-top:7px;cursor:pointer}input{accent-color:#67e8f9}#quiz label:has(input:checked){border-color:#67e8f9;background:var(--display-raised, #174457)}
     button,.button{display:inline-block;margin-top:12px;background:#67e8f9;color:#0b1120;text-decoration:none;border:0;border-radius:8px;padding:9px 13px;font:inherit;font-weight:800;cursor:pointer}
     :focus-visible{outline:2px solid #fbd38d;outline-offset:3px}
-    #result:not([data-grade-result]):not(:empty){margin-top:10px;padding:8px 10px;background:#101a2e;border-left:3px solid #67e8f9}
-    .next p{margin-top:6px}footer{border-top:1px solid #31465d;padding:14px 0 28px;color:#c1d0e4;font-size:.9rem}
+    #result:not([data-grade-result]):not(:empty){margin-top:10px;padding:8px 10px;background:var(--display-control, #101a2e);border-left:3px solid #67e8f9}
+    .next p{margin-top:6px}footer{border-top:1px solid #31465d;padding:14px 0 28px;color:var(--display-ink, #c1d0e4);font-size:.9rem}
     @media(max-width:580px){
       .diagram{grid-template-columns:1fr;gap:5px}
       .bridge{grid-auto-flow:column;gap:10px;align-items:center;padding:2px}
@@ -45,7 +45,7 @@
     @media(max-width:360px){.meanings{grid-template-columns:1fr}}
   </style>
   <link rel="stylesheet" href="/assets/related-materials.css">
-<link rel="stylesheet" href="/assets/materials-header.css?v=7"><script defer src="/assets/materials-header.js?v=7"></script><script defer src="/assets/material-pin-sync.js?v=13"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
+<link rel="stylesheet" href="/assets/materials-header.css?v=8"><script defer src="/assets/materials-header.js?v=8"></script><script defer src="/assets/material-pin-sync.js?v=14"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
 <body>
   <header data-library-header class="wrap">
     <a href="/materials/">IT図鑑トップ</a> <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>

@@ -10,26 +10,26 @@
   <link rel="stylesheet" href="/assets/it-passport-lesson.css">
   <link rel="stylesheet" href="/assets/fe-lesson.css">
   <link rel="stylesheet" href="/assets/related-materials.css">
-  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
-  <script defer src="/assets/materials-header.js?v=7"></script>
-  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <link rel="stylesheet" href="/assets/materials-header.css?v=8">
+  <script defer src="/assets/materials-header.js?v=8"></script>
+  <script defer src="/assets/material-pin-sync.js?v=14"></script>
   <script defer src="/assets/materials-search.js?v=8"></script>
   <script defer src="/assets/it-passport-quiz.js?v=2"></script>
   <script defer src="/assets/analytics.js"></script>
   <script defer src="./run-example.js"></script>
   <style>
     .monthly-flow figure { margin: 12px 0 0; }
-    .monthly-flow .step { margin: 12px 0 4px; font-size: 1rem; color: #b8f6ff; }
+    .monthly-flow .step { margin: 12px 0 4px; font-size: 1rem; color: var(--display-link, #b8f6ff); }
     .monthly-flow .join-arrow { margin-block: 10px; }
     .monthly-flow td, .monthly-flow th { font-variant-numeric: tabular-nums; }
-    .monthly-flow [data-month="dec"] { background: #29415a; color: #dcefff; }
-    .monthly-flow [data-month="jan"] { background: #283b35; color: #c5f6dc; }
+    .monthly-flow [data-month="dec"] { background: var(--display-raised, #29415a); color: var(--display-ink, #dcefff); }
+    .monthly-flow [data-month="jan"] { background: var(--display-success-surface, #283b35); color: var(--display-ink, #c5f6dc); }
     .month-groups { margin-top: 6px; }
     .month-groups .example span { display: block; }
     .month-total { margin-top: 5px; font-size: 1.05rem; font-weight: 800; }
-    .monthly-sql pre { overflow-x: auto; margin: 12px 0; padding: 12px; border-radius: 8px; background: #0e192c; }
-    .monthly-sql .sql-month { color: #8beaf6; }
-    .monthly-sql .sql-total { color: #f8d381; }
+    .monthly-sql pre { overflow-x: auto; margin: 12px 0; padding: 12px; border-radius: 8px; background: var(--display-control, #0e192c); }
+    .monthly-sql .sql-month { color: var(--display-link, #8beaf6); }
+    .monthly-sql .sql-total { color: var(--display-warning, #f8d381); }
     .monthly-sql button { border: 0; font: inherit; font-weight: 800; cursor: pointer; }
     .monthly-sql button:disabled { opacity: .7; cursor: wait; }
     .monthly-trial { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border-radius: 8px; background: #8beaf6; color: #0b1120; font-weight: 800; }

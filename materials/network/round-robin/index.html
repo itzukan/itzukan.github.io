@@ -17,7 +17,7 @@
 #dns-round-robin-result-guide { scroll-margin-top: 7rem; }
 #dns-answer-quiz fieldset { min-width: 0; margin: .7rem 0; padding: 0; border: 0; }
 #dns-answer-quiz label { display: flex; gap: .5rem; align-items: center; min-height: 44px; margin-top: .4rem; padding: .35rem .65rem; border: 1px solid #7599b9; border-radius: .5rem; cursor: pointer; }
-#dns-answer-quiz label:has(input:checked) { border-color: #8beaf6; background: #174457; }
+#dns-answer-quiz label:has(input:checked) { border-color: #8beaf6; background: var(--display-raised, #174457); }
 #dns-answer-quiz button { min-height: 44px; padding: .45rem .8rem; border: 0; border-radius: .5rem; color: #0b1120; background: #8beaf6; font: inherit; font-weight: 750; cursor: pointer; }
 
 #dns-round-robin-command { scroll-margin-top: 7rem; }
@@ -26,26 +26,26 @@
     .round-robin-balancer { width: fit-content; margin: .85rem auto 0; text-align: center; }
     .round-robin-stem { display: block; width: 2px; height: .65rem; margin: 0 auto; background: #587590; }
     .round-robin-servers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
-    .round-robin-route { position: relative; padding-top: 1.5rem; color: #587590; }
+    .round-robin-route { position: relative; padding-top: 1.5rem; color: var(--display-link, #587590); }
     .round-robin-arrow { position: absolute; inset: 0 0 auto; height: 1.5rem; pointer-events: none; }
     .round-robin-arrow::before { content: ""; position: absolute; top: 0; height: 2px; background: currentColor; }
     .round-robin-route:first-child .round-robin-arrow::before { left: calc(50% - 1px); width: calc(100% + .4rem + 1px); }
     .round-robin-route:last-child .round-robin-arrow::before { right: calc(50% - 1px); width: calc(100% + .4rem + 1px); }
     .round-robin-arrow::after { content: ""; position: absolute; inset: 0 auto .4rem calc(50% - 1px); width: 2px; background: currentColor; }
     .round-robin-arrow i { position: absolute; bottom: .15rem; left: calc(50% - .28rem); border: .28rem solid transparent; border-top-color: currentColor; border-bottom: 0; }
-    .round-robin-route:has([data-current]) { color: #a5eef2; z-index: 1; }
+    .round-robin-route:has([data-current]) { color: var(--display-link, #a5eef2); z-index: 1; }
     #round-robin-practice:has([data-current]) .round-robin-stem { background: #a5eef2; }
     .round-robin-servers .chapter-node { display: flex; flex-direction: column; align-items: center; text-align: center; }
-    .round-robin-servers .chapter-node[data-current] { background: #15394a; border-color: #a5eef2; }
+    .round-robin-servers .chapter-node[data-current] { background: var(--display-raised, #15394a); border-color: #a5eef2; }
     .round-robin-servers small { min-height: 1.5em; }
     .round-robin-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
     .round-robin-actions[hidden] { display: none; }
     .round-robin-actions button { margin: 0; }
-    .round-robin-actions button + button { color: #c5eef7; background: transparent; border: 1px solid #587590; }
+    .round-robin-actions button + button { color: var(--display-ink, #c5eef7); background: transparent; border: 1px solid #587590; }
     .round-robin-history { overflow-wrap: anywhere; }
   </style>
   <link rel="stylesheet" href="/assets/related-materials.css">
-<link rel="stylesheet" href="/assets/materials-header.css?v=7"><script defer src="/assets/materials-header.js?v=7"></script><script defer src="/assets/material-pin-sync.js?v=13"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
+<link rel="stylesheet" href="/assets/materials-header.css?v=8"><script defer src="/assets/materials-header.js?v=8"></script><script defer src="/assets/material-pin-sync.js?v=14"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
 <body data-material-id="network-round-robin">
   <header data-library-header class="wrap">
     <a href="/materials/">IT図鑑トップ</a>

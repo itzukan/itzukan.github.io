@@ -12,20 +12,20 @@
   <link rel="stylesheet" href="/assets/related-materials.css">
   <style>
     .bookmark-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
-    .bookmark-grid li { display: grid; place-items: center; padding: 6px 2px; border: 1px solid #4a6683; border-radius: 7px; background: #223953; }
-    .bookmark-grid li.gold { border-color: #f7d679; color: #ffe59a; background: #40351d; }
+    .bookmark-grid li { display: grid; place-items: center; padding: 6px 2px; border: 1px solid #4a6683; border-radius: 7px; background: var(--display-raised, #223953); }
+    .bookmark-grid li.gold { border-color: #f7d679; color: var(--display-warning, #ffe59a); background: var(--display-warning-surface, #40351d); }
     .bookmark-shape { width: 14px; height: 19px; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 73%, 0 100%); }
     .bookmark-grid .blue .bookmark-shape { background: #77c9ff; }
     .bookmark-grid .white .bookmark-shape { background: #f3f6fa; }
     .bookmark-grid .gold .bookmark-shape { background: #f7d679; }
-    .probability-result { margin-top: 10px; text-align: center; color: #aaf2f8; font-weight: 750; }
+    .probability-result { margin-top: 10px; text-align: center; color: var(--display-link, #aaf2f8); font-weight: 750; }
     .coin-table { text-align: center; }
-    .coin-table td.match { background: #215047; color: #c2f9e4; font-weight: 750; }
+    .coin-table td.match { background: var(--display-success-surface, #215047); color: var(--display-ink, #c2f9e4); font-weight: 750; }
     .probability-pairs > li { text-align: center; }
   </style>
-  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
-  <script defer src="/assets/materials-header.js?v=7"></script>
-  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <link rel="stylesheet" href="/assets/materials-header.css?v=8">
+  <script defer src="/assets/materials-header.js?v=8"></script>
+  <script defer src="/assets/material-pin-sync.js?v=14"></script>
   <script defer src="/assets/materials-search.js?v=8"></script>
   <script defer src="/assets/analytics.js"></script>
   <script defer src="/assets/it-passport-quiz.js"></script>

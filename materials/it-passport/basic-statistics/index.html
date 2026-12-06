@@ -12,8 +12,8 @@
   <link rel="stylesheet" href="/assets/related-materials.css">
   <style>
     .stat-values { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; padding: 0; margin: 12px 0; list-style: none; }
-    .stat-values li { text-align: center; padding-block: 5px; border-radius: 5px; background: #213751; font-weight: 750; }
-    .stat-values .middle { color: #b7f5e3; border: 1px solid #68cdb2; background: #1b473e; }
+    .stat-values li { text-align: center; padding-block: 5px; border-radius: 5px; background: var(--display-raised, #213751); font-weight: 750; }
+    .stat-values .middle { color: var(--display-ink, #b7f5e3); border: 1px solid #68cdb2; background: var(--display-success-surface, #1b473e); }
     .histogram { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 12px; padding: 0; list-style: none; }
     .histogram li { display: grid; grid-template-rows: 6rem auto; min-width: 0; text-align: center; }
     .histogram .column { display: grid; align-items: end; margin-inline: 1px; border-bottom: 2px solid #87a3ba; background: repeating-linear-gradient(to top, #132036 0 23px, #2f4661 23px 24px); }
@@ -22,11 +22,12 @@
     .histogram small { padding: 4px 2px; font-size: .72rem; }
     .spread { width: 100%; table-layout: fixed; text-align: center; font-size: .87rem; border-spacing: 3px; }
     .spread th[scope=row] { width: 3rem; }
-    .spread td { padding-block: 4px; border-radius: 5px; background: #1d3049; color: #aaf2f8; overflow-wrap: anywhere; }
-  </style>
-  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
-  <script defer src="/assets/materials-header.js?v=7"></script>
-  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+    .spread td { padding-block: 4px; border-radius: 5px; background: var(--display-raised, #1d3049); color: var(--display-link, #aaf2f8); overflow-wrap: anywhere; }
+  :root[data-display-theme="light"] .histogram .zero { color: var(--display-ink); }
+</style>
+  <link rel="stylesheet" href="/assets/materials-header.css?v=8">
+  <script defer src="/assets/materials-header.js?v=8"></script>
+  <script defer src="/assets/material-pin-sync.js?v=14"></script>
   <script defer src="/assets/materials-search.js?v=8"></script>
   <script defer src="/assets/analytics.js"></script>
   <script defer src="/assets/it-passport-quiz.js"></script>

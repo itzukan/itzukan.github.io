@@ -17,31 +17,31 @@
     #firewall-rules {
       box-sizing: border-box; width: min(640px, calc(100% - 24px));
       max-height: calc(100dvh - 24px); padding: 0; overflow: auto;
-      border: 1px solid #587590; border-radius: 12px; background: #111d30; color: #edf5ff;
+      border: 1px solid #587590; border-radius: 12px; background: var(--display-control, #111d30); color: var(--display-ink, #edf5ff);
     }
     #firewall-rules::backdrop { background: rgb(4 10 19 / 78%); }
     .rule-dialog-header, .rule-dialog-body { padding: 14px 16px; }
-    .rule-dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; background: #203550; }
+    .rule-dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; background: var(--display-raised, #203550); }
     .rule-dialog-header h2, .rule-dialog-header p, .rule-dialog-header button { margin: 0; }
-    .rule-dialog-header button { background: #111d30; color: #edf5ff; border: 1px solid #8da8c1; }
+    .rule-dialog-header button { background: var(--display-control, #111d30); color: var(--display-ink, #edf5ff); border: 1px solid #8da8c1; }
     .rule-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .9rem; }
     .rule-table caption { text-align: left; padding-bottom: 6px; font-weight: bold; }
     .rule-table th, .rule-table td { padding: 7px 5px; text-align: left; border: 1px solid #587590; overflow-wrap: anywhere; }
-    .rule-table th { background: #203550; }
-    .rule-table td { background: #152f3d; }
+    .rule-table th { background: var(--display-raised, #203550); }
+    .rule-table td { background: var(--display-raised, #152f3d); }
     .rule-table th:last-child { width: 42%; }
     .rule-table td code { white-space: normal; overflow-wrap: anywhere; }
     .rule-decisions { display: grid; gap: 6px; padding-left: 0; list-style: none; }
     .rule-decisions li { padding: 6px 9px; border: 1px solid #587590; border-radius: 7px; }
-    .rule-decisions strong { display: block; color: #b8f6ff; }
-    .rule-decisions li + li strong { color: #ffccad; }
+    .rule-decisions strong { display: block; color: var(--display-link, #b8f6ff); }
+    .rule-decisions li + li strong { color: var(--display-warning, #ffccad); }
     @media (max-width: 420px) {
       .rule-dialog-header, .rule-dialog-body { padding: 10px; }
       .rule-dialog-header h2 { font-size: 1.05rem; }
     }
   </style>
   <link rel="stylesheet" href="/assets/related-materials.css">
-<link rel="stylesheet" href="/assets/materials-header.css?v=7"><script defer src="/assets/materials-header.js?v=7"></script><script defer src="/assets/material-pin-sync.js?v=13"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
+<link rel="stylesheet" href="/assets/materials-header.css?v=8"><script defer src="/assets/materials-header.js?v=8"></script><script defer src="/assets/material-pin-sync.js?v=14"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
 <body data-material-id="network-firewall">
   <header data-library-header class="wrap">
     <a href="/materials/">IT図鑑トップ</a>

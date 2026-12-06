@@ -9,21 +9,26 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/it-passport-lesson.css">
   <link rel="stylesheet" href="/assets/it-passport-visuals.css">
-  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=8">
   <link rel="stylesheet" href="/assets/related-materials.css">
   <style>
     .pixel-example { display: grid; align-items: center; gap: 12px; margin-block-start: 12px; }
     .pixel-example figure { margin: 0; }
     .pixel-example h3 { margin: 0; font-size: 1rem; }
     .pixel-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; width: min(100%, 14rem); margin-block-end: .4rem; }
-    .pixel-grid span { display: grid; place-items: center; aspect-ratio: 1; background: #18324c; color: #fff; font: bold 1rem monospace; }
+    .pixel-grid span { display: grid; place-items: center; aspect-ratio: 1; background: var(--display-raised, #18324c); color: #fff; font: bold 1rem monospace; }
     .pixel-grid span:nth-child(2), .pixel-grid span:nth-child(3) { background: #b8f6ff; color: #142233; }
     .pixel-grid span:nth-child(5), .pixel-grid span:nth-child(8) { background: #326b9c; }
     .pixel-grid span:nth-child(6), .pixel-grid span:nth-child(7) { background: #ffd28e; color: #312415; }
     @media (min-width: 690px) { .pixel-example { grid-template-columns: 14rem 1fr; } }
-  </style>
-  <script defer src="/assets/materials-header.js?v=7"></script>
-  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+
+/* Keep pixel values readable on each distinct swatch. */
+:root[data-display-theme="light"] .pixel-grid span { color: var(--display-ink); }
+:root[data-display-theme="light"] .pixel-grid span:is(:nth-child(5), :nth-child(8)) { color: #fff; }
+
+</style>
+  <script defer src="/assets/materials-header.js?v=8"></script>
+  <script defer src="/assets/material-pin-sync.js?v=14"></script>
   <script defer src="/assets/materials-search.js?v=8"></script>
   <script defer src="/assets/analytics.js"></script>
   <script defer src="/assets/it-passport-quiz.js?v=2"></script>

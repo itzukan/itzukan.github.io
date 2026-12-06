@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="/assets/it-passport-visuals.css?v=2">
   <link rel="stylesheet" href="/assets/related-materials.css">
   <style>
-    .venn { position: relative; isolation: isolate; max-width: 34rem; aspect-ratio: 2 / 1; margin-inline: auto; border: 1px solid #587390; border-radius: 10px; background: #0e192c; }
+    .venn { position: relative; isolation: isolate; max-width: 34rem; aspect-ratio: 2 / 1; margin-inline: auto; border: 1px solid #587390; border-radius: 10px; background: var(--display-control, #0e192c); }
     .venn::before, .venn::after { content: ""; position: absolute; z-index: -1; top: 5%; width: 44%; aspect-ratio: 1; border: 2px solid; border-radius: 50%; }
     .venn::before { left: 12%; border-color: #8beaf6; background: #3aafc34d; }
     .venn::after { right: 12%; border-color: #e1bafb; background: #ae78da4d; }
@@ -22,10 +22,12 @@
     .venn .member { top: 49%; }
     .venn .both { left: 50%; }
     .venn .outside { bottom: 5%; left: 91%; }
-  </style>
-  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
-  <script defer src="/assets/materials-header.js?v=7"></script>
-  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  :root[data-display-theme="light"] .venn::before { border-color: var(--display-link); }
+:root[data-display-theme="light"] .venn::after { border-color: #75518e; }
+</style>
+  <link rel="stylesheet" href="/assets/materials-header.css?v=8">
+  <script defer src="/assets/materials-header.js?v=8"></script>
+  <script defer src="/assets/material-pin-sync.js?v=14"></script>
   <script defer src="/assets/materials-search.js?v=8"></script>
   <script defer src="/assets/analytics.js"></script>
   <script defer src="/assets/it-passport-quiz.js"></script>
