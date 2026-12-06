@@ -352,3 +352,4 @@ header[data-library-header]:has(> .materials-header:only-child) { border-bottom:
 .theme-swatch-option input:checked + .theme-swatch-circle::after{content:"✓";font-size:1.2rem;font-weight:850}
 .theme-swatch-option input:focus-visible + .theme-swatch-circle{outline:2px solid #b38735;outline-offset:2px}
 .theme-swatch-group:disabled .theme-swatch-option{cursor:wait;opacity:.65}
+.material-pin-sync-body [role="status"]:empty { margin: 0; }

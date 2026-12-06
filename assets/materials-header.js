@@ -55,7 +55,7 @@
                 <label class="theme-swatch-option"><input type="radio" name="display-theme" value="light"><span class="theme-swatch-circle" aria-hidden="true"></span>白色</label>
               </div>
             </fieldset>
-            <p data-display-status role="status">このブラウザーに保存します。</p>
+            <p data-display-status role="status"></p>
           </section>
           <p data-sync-status role="status" hidden></p>
           <div class="material-pin-sync-actions">
@@ -97,6 +97,13 @@
       if (validTheme(theme)) return theme;
     } catch {}
     return guestTheme;
+  }
+
+  function rememberThemeHint(theme) {
+    try { localStorage.setItem('itzukan-display-theme-hint-v1', theme); } catch {}
+    if (location.protocol === 'https:' && (location.hostname === 'free.itzukan.com' || location.hostname === 'premium.itzukan.com')) {
+      document.cookie = 'itzukan_theme_hint=' + theme + '; Domain=itzukan.com; Path=/; Max-Age=604800; Secure; SameSite=Lax';
+    }
   }
 
   function applyTheme(theme) {
@@ -141,22 +148,27 @@
         if (revision !== displayRevision) return;
         displaySession = sessionKey;
         if (!sessionKey) {
-          applyTheme(readGuestTheme() || defaultTheme);
-          themeStatus.textContent = 'このブラウザーに保存します。';
+          const theme = readGuestTheme() || document.documentElement.dataset.displayTheme || defaultTheme;
+          applyTheme(theme);
+          if (accountChanged) rememberThemeHint(theme);
+          themeStatus.textContent = '';
           return;
         }
         const settings = await displayRequest('display-settings', sessionKey);
         if (revision !== displayRevision || displaySession !== sessionKey) return;
-        applyTheme(settings.theme || defaultTheme);
-        themeStatus.textContent = 'このGoogleアカウントで背景色を共有します。';
+        const theme = settings.theme || defaultTheme;
+        rememberThemeHint(theme);
+        applyTheme(theme);
+        themeStatus.textContent = '';
       } finally {
         if (revision === displayRevision) themeChoices.disabled = false;
       }
     });
   }
 
-  applyTheme(readGuestTheme() || defaultTheme);
-  refreshDisplay(true);
+  applyTheme(document.documentElement.dataset.displayTheme || readGuestTheme() || defaultTheme);
+  themeChoices.disabled = true;
+  refreshDisplay();
   themeChoices.addEventListener('change', event => {
     const theme = event.target.value;
     if (!validTheme(theme)) return;
@@ -168,8 +180,9 @@
       guestTheme = theme;
       try {
         localStorage.setItem(themeStorage, theme);
-        themeStatus.textContent = 'このブラウザーに保存しました。';
-      } catch { themeStatus.textContent = 'このページで背景色を変更しました。'; }
+        rememberThemeHint(theme);
+        themeStatus.textContent = '';
+      } catch { themeStatus.textContent = '背景色をこのブラウザーに保存できませんでした。'; }
       return;
     }
     themeChoices.disabled = true;
@@ -180,7 +193,10 @@
         const { version } = await displayRequest('display-settings', session);
         if (revision !== displayRevision || session !== displaySession) return;
         await displayRequest('display-settings', session, { theme, version });
-        if (revision === displayRevision) themeStatus.textContent = 'アカウントに保存しました。';
+        if (revision === displayRevision) {
+          rememberThemeHint(theme);
+          themeStatus.textContent = '';
+        }
       } catch (error) {
         if (revision === displayRevision && session === displaySession) applyTheme(previousTheme);
         throw error;
