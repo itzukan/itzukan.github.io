@@ -1,5 +1,7 @@
 form :is(output, [role="status"])[data-grade-result="correct"] { --grade-color: #a4ead2; }
 form :is(output, [role="status"])[data-grade-result="incorrect"] { --grade-color: #ffb1b1; }
+:root[data-display-theme="light"] form :is(output, [role="status"])[data-grade-result="correct"] { --grade-color: var(--display-positive); }
+:root[data-display-theme="light"] form :is(output, [role="status"])[data-grade-result="incorrect"] { --grade-color: var(--display-negative); }
 
 form :is(output, [role="status"])[data-grade-result]:not(:empty) {
   display: block;
@@ -8,7 +10,7 @@ form :is(output, [role="status"])[data-grade-result]:not(:empty) {
   border: 1px solid var(--grade-color);
   border-inline-start: 3px solid var(--grade-color);
   border-radius: 8px;
-  background: #0e192c;
+  background: var(--display-control, #0e192c);
 }
 
 form :is(output, [role="status"])[data-grade-result] > strong {

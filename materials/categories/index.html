@@ -22,14 +22,14 @@
       padding-block-start: 12px;
       border-block-start: 1px solid #344a66;
     }
-    .subject-title { margin: 0; font-size: 1rem; color: #c1d0e4; }
+    .subject-title { margin: 0; font-size: 1rem; color: var(--display-ink, #c1d0e4); }
     .exam-subtopics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 6px; }
     .exam-subtopic {
       min-width: 0;
       scroll-margin-top: 16px;
       border: 1px solid #344a66;
       border-radius: 8px;
-      background: #0e192c;
+      background: var(--display-control, #0e192c);
     }
     .exam-subtopic > summary {
       display: flex;
@@ -38,7 +38,7 @@
       gap: 4px;
       min-height: 44px;
       padding: 6px 8px;
-      color: #b8f6ff;
+      color: var(--display-link, #b8f6ff);
       font-size: .875rem;
       line-height: 1.35;
       font-weight: 750;
@@ -56,26 +56,26 @@
       content: "";
     }
     .exam-subtopic[open] { grid-column: 1 / -1; border-color: #6388a6; }
-    .exam-subtopic[open] > summary { border-bottom: 1px solid #344a66; min-height: 44px; background: #172940; border-radius: 7px 7px 0 0; }
+    .exam-subtopic[open] > summary { border-bottom: 1px solid #344a66; min-height: 44px; background: var(--display-raised, #172940); border-radius: 7px 7px 0 0; }
     .exam-subtopic[open] > summary::after { transform: translateY(2px) rotate(225deg); }
     .exam-subtopic > ul { padding: 4px 10px 8px; }
     .exam-subtopic > .topic-practice-link {
       padding-inline: 10px;
       border-block-end: 1px solid #273b55;
-      color: #b8f6ff;
+      color: var(--display-link, #b8f6ff);
       font-size: .875rem;
       font-weight: 700;
     }
     .exam-subtopic li + li { border-block-start: 1px solid #273b55; }
     .exam-subtopic a { align-items: baseline; flex-wrap: wrap; overflow-wrap: anywhere; }
-    .common-material { flex: none; margin-inline-start: 6px; border: 1px solid #496680; border-radius: 5px; padding: 1px 5px; color: #c1d0e4; font-size: .75rem; }
+    .common-material { flex: none; margin-inline-start: 6px; border: 1px solid #496680; border-radius: 5px; padding: 1px 5px; color: var(--display-ink, #c1d0e4); font-size: .75rem; }
     .panel[id] { scroll-margin-top: 16px; }
     .panel:target { border-color: #8beaf6; }
     .topics { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; }
     .topics a { display: inline-flex; align-items: center; min-height: 44px; }
     .home-it-groups { display: grid; gap: 10px; margin-top: 12px; }
-    .home-it-group { min-width: 0; padding: 8px 12px; border: 1px solid #344a66; border-radius: 8px; background: #0e192c; }
-    .home-it-group h3 { margin: 0; padding-block: 4px 8px; color: #b8f6ff; font-size: 1rem; }
+    .home-it-group { min-width: 0; padding: 8px 12px; border: 1px solid #344a66; border-radius: 8px; background: var(--display-control, #0e192c); }
+    .home-it-group h3 { margin: 0; padding-block: 4px 8px; color: var(--display-link, #b8f6ff); font-size: 1rem; }
     .home-it-group ul { gap: 0; border-block-start: 1px solid #273b55; }
     .home-it-group li + li { border-block-start: 1px solid #273b55; }
     .home-it-group a { padding-inline: 0; overflow-wrap: anywhere; }
@@ -86,7 +86,7 @@
       .home-it-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
   </style>
-<link rel="stylesheet" href="/assets/materials-header.css?v=7"><script defer src="/assets/materials-header.js?v=7"></script><script defer src="/assets/material-pin-sync.js?v=13"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
+<link rel="stylesheet" href="/assets/materials-header.css?v=8"><script defer src="/assets/materials-header.js?v=8"></script><script defer src="/assets/material-pin-sync.js?v=14"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
 <body>
   <header data-library-header class="wrap">
     <a href="/materials/">IT図鑑トップ</a>

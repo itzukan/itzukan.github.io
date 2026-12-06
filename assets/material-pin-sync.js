@@ -2,35 +2,14 @@
   'use strict';
 
   const signInBenefit = 'ピン留めした教材をPCとスマホで共有し、問題演習の続きも別の端末で解けます。';
-  const host = document.querySelector('[data-pin-sync-host]');
-  if (host) host.innerHTML = `
-    <details id="material-pin-sync" class="material-pin-sync" hidden>
-      <summary>
-        <span class="material-pin-sync-icon" aria-hidden="true"></span>
-        <span class="material-pin-account-initial" aria-hidden="true">?</span>
-      </summary>
-      <div class="material-pin-sync-body">
-        <div class="material-pin-account" data-sync-account hidden>
-          <span class="material-pin-account-label">ログイン中</span>
-          <p data-sync-email></p>
-          <a href="https://premium.itzukan.com/purchases">購入済み教材</a>
-        </div>
-        <p role="status">${signInBenefit}</p>
-        <div class="material-pin-sync-actions">
-          <button type="button" data-sync-login disabled>Googleでログイン</button>
-          <button type="button" data-pin-import hidden>このブラウザーのピン留めを引き継ぐ</button>
-          <button type="button" data-sync-logout hidden>ログアウト</button>
-          <a href="/materials/practice/sync-data/">同期で保存されるデータ</a>
-        </div>
-      </div>
-    </details>`;
-  const panel = host?.querySelector('#material-pin-sync');
+  const panel = document.querySelector('#material-pin-sync');
   const account = panel?.querySelector('[data-sync-account]');
   const email = panel?.querySelector('[data-sync-email]');
   const login = panel?.querySelector('[data-sync-login]');
   const logout = panel?.querySelector('[data-sync-logout]');
   const importPins = panel?.querySelector('[data-pin-import]');
-  const status = panel?.querySelector('[role="status"]');
+  const status = panel?.querySelector('[data-sync-status]');
+  const syncDetails = panel?.querySelector('[data-sync-details]');
   const summary = panel?.querySelector('summary');
   const initial = panel?.querySelector('.material-pin-account-initial');
   const storageKey = 'itzukan-material-pins-v1';
@@ -75,15 +54,16 @@
 
   function render() {
     if (panel) {
-      panel.hidden = !enabled;
-      login.hidden = !!sessionKey;
+      login.hidden = !enabled || !!sessionKey;
+      status.hidden = !enabled;
+      syncDetails.hidden = !enabled;
       login.disabled = busy || !auth;
       logout.hidden = !sessionKey;
       logout.disabled = busy;
       importPins.hidden = !saved || !guestPins().some(id => !saved.pins.includes(id));
       importPins.disabled = busy;
       panel.toggleAttribute('data-signed-in', !!sessionKey);
-      summary.setAttribute('aria-label', sessionKey ? 'アカウント（ログイン中）' : 'ログイン');
+      summary.setAttribute('aria-label', sessionKey ? 'アカウント・設定（ログイン中）' : 'アカウント・設定');
       initial.textContent = accountInitial || '?';
       account.hidden = !sessionKey;
       email.textContent = sessionKey ? accountEmail || 'メールアドレスの表示には再ログインが必要です。' : '';

@@ -3,13 +3,13 @@
   min-width: 0;
   margin-block: 20px;
   padding: clamp(12px, 3vw, 22px);
-  border: 1px solid #344a66;
+  border: 1px solid var(--display-border, #344a66);
   border-radius: 14px;
-  background: #132036;
-  color: #eef5ff;
+  background: var(--display-surface, #132036);
+  color: var(--display-ink, #eef5ff);
 }
 .related-materials h2 { margin: 0; font-size: 1.22rem; line-height: 1.4; }
-.related-materials .related-swipe { display: none; margin: 8px 0 0; color: #c1d0e4; font-size: .85rem; }
+.related-materials .related-swipe { display: none; margin: 8px 0 0; color: var(--display-muted, #c1d0e4); font-size: .85rem; }
 .related-materials .related-lessons {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -28,8 +28,8 @@
   padding: 12px;
   border: 1px solid #496886;
   border-radius: 9px;
-  background: #0e192c;
-  color: #8beaf6;
+  background: var(--display-control, #0e192c);
+  color: var(--display-link, #8beaf6);
   text-decoration: none;
   overflow-wrap: anywhere;
 }
@@ -37,7 +37,7 @@
 .related-materials .related-lessons a:focus-visible { outline: 2px solid #fbd38d; outline-offset: 2px; }
 .related-materials .related-lessons a:hover strong,
 .related-materials .related-lessons a:focus-visible strong { text-decoration: underline; }
-.related-materials .related-lessons a span { color: #c1d0e4; font-size: .875rem; }
+.related-materials .related-lessons a span { color: var(--display-muted, #c1d0e4); font-size: .875rem; }
 
 @media (max-width: 640px) {
   .related-materials .related-swipe { display: block; }

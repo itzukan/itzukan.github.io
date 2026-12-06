@@ -10,27 +10,27 @@
   <link rel="stylesheet" href="/assets/it-passport-lesson.css">
   <link rel="stylesheet" href="/assets/it-passport-visuals.css">
   <link rel="stylesheet" href="/assets/fe-lesson.css">
-  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=8">
   <link rel="stylesheet" href="/assets/related-materials.css">
   <style>
     .count-zero-flow h3 { margin-block: 18px 8px; }
-    .count-zero-flow caption { color: #b8f6ff; }
+    .count-zero-flow caption { color: var(--display-link, #b8f6ff); }
     .count-zero-flow .fe-table { min-width: 0; margin-block: 0; }
     .count-zero-flow .duo { margin-block: 0; }
-    .count-zero-flow .pending { background: #3c2d24; color: #ffdea3; font-weight: 700; }
-    .count-zero-flow .correct-count { background: #193d43; color: #b8f6ff; font-weight: 700; }
-    .count-zero-flow .count-arrow { text-align: center; margin: 8px 0; color: #b8f6ff; }
+    .count-zero-flow .pending { background: var(--display-raised, #3c2d24); color: var(--display-warning, #ffdea3); font-weight: 700; }
+    .count-zero-flow .correct-count { background: var(--display-raised, #193d43); color: var(--display-link, #b8f6ff); font-weight: 700; }
+    .count-zero-flow .count-arrow { text-align: center; margin: 8px 0; color: var(--display-link, #b8f6ff); }
     .count-zero-flow .count-results th, .count-zero-flow .count-results td { padding-inline: 5px; }
     .count-actions { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr); gap: 8px; max-width: 25rem; margin-block: 12px; }
-    .count-actions button { min-height: 44px; padding: 7px 5px; border: 1px solid #57718d; border-radius: 8px; background: #1d3049; color: #eef5ff; font: inherit; font-weight: 700; cursor: pointer; }
+    .count-actions button { min-height: 44px; padding: 7px 5px; border: 1px solid #57718d; border-radius: 8px; background: var(--display-raised, #1d3049); color: var(--display-ink, #eef5ff); font: inherit; font-weight: 700; cursor: pointer; }
     .count-actions button:hover, .count-actions button:focus-visible { border-color: #8beaf6; }
     .count-actions button:disabled { opacity: .65; cursor: wait; }
-    .count-actions code { display: block; color: #b8f6ff; font-size: .8rem; overflow-wrap: anywhere; }
-    .count-practice [role="status"] { color: #c1d0e4; font-size: .9rem; }
+    .count-actions code { display: block; color: var(--display-link, #b8f6ff); font-size: .8rem; overflow-wrap: anywhere; }
+    .count-practice [role="status"] { color: var(--display-ink, #c1d0e4); font-size: .9rem; }
     .count-practice [role="status"]:empty { display: none; }
-    .count-practice tr.different td { background: #193d43; color: #b8f6ff; font-weight: 750; }
+    .count-practice tr.different td { background: var(--display-raised, #193d43); color: var(--display-link, #b8f6ff); font-weight: 750; }
     .count-practice details, .count-zero-flow details { margin-top: 12px; }
-    .count-practice pre, .count-zero-flow pre { padding: 10px; background: #0e192c; border-radius: 6px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .count-practice pre, .count-zero-flow pre { padding: 10px; background: var(--display-control, #0e192c); border-radius: 6px; white-space: pre-wrap; overflow-wrap: anywhere; }
     .sql-trial-link {
       display: inline-flex;
       align-items: center;
@@ -42,8 +42,8 @@
       font-weight: 800;
     }
   </style>
-  <script defer src="/assets/materials-header.js?v=7"></script>
-  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-header.js?v=8"></script>
+  <script defer src="/assets/material-pin-sync.js?v=14"></script>
   <script defer src="/assets/materials-search.js?v=8"></script>
   <script defer src="/assets/analytics.js"></script>
   <script defer src="/assets/it-passport-quiz.js?v=2"></script>

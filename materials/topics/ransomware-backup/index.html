@@ -8,21 +8,21 @@
   <link rel="canonical" href="https://free.itzukan.com/materials/topics/ransomware-backup/">
   <link rel="stylesheet" href="/assets/it-passport-lesson.css">
   <link rel="stylesheet" href="/assets/related-materials.css">
-  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=8">
   <script defer src="/assets/analytics.js"></script>
   <script defer src="/assets/it-passport-quiz.js?v=2"></script>
-  <script defer src="/assets/materials-header.js?v=7"></script>
-  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-header.js?v=8"></script>
+  <script defer src="/assets/material-pin-sync.js?v=14"></script>
   <script defer src="/assets/materials-search.js?v=8"></script>
   <style>
     .backup-comparison { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; }
-    .backup-case { margin: 0; padding: .9rem; background: #101a2b; border: 1px solid #536b85; border-radius: .75rem; }
+    .backup-case { margin: 0; padding: .9rem; background: var(--display-control, #101a2b); border: 1px solid #536b85; border-radius: .75rem; }
     .backup-case figcaption { font-weight: 700; margin-bottom: .75rem; }
-    .backup-case.bad figcaption { color: #ffb7b1; }
-    .backup-case.good figcaption { color: #a3f3bf; }
-    .backup-node { display: block; padding: .55rem; background: #20354d; border-radius: .5rem; text-align: center; }
+    .backup-case.bad figcaption { color: var(--display-negative, #ffb7b1); }
+    .backup-case.good figcaption { color: var(--display-positive, #a3f3bf); }
+    .backup-node { display: block; padding: .55rem; background: var(--display-raised, #20354d); border-radius: .5rem; text-align: center; }
     .backup-path { margin: .55rem 0; text-align: center; }
-    .backup-path span { display: block; color: #a6edf5; }
+    .backup-path span { display: block; color: var(--display-link, #a6edf5); }
     @media (max-width: 680px) { .backup-comparison { grid-template-columns: 1fr; } }
   </style>
 </head>

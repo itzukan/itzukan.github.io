@@ -35,8 +35,34 @@
       <a href="/materials/sql/training-demo/">SQL無料体験</a>
       <a class="materials-paid-link" href="https://premium.itzukan.com/">有料教材</a>
     </nav>
-    <div data-pin-sync-host hidden></div>`;
-  const commonLinks = new Set([...header.querySelectorAll('a')].map(link => link.getAttribute('href')));
+    <div data-pin-sync-host hidden>
+      <details id="material-pin-sync" class="material-pin-sync">
+        <summary aria-label="アカウント・設定">
+          <span class="material-pin-sync-icon" aria-hidden="true"></span>
+          <span class="material-pin-account-initial" aria-hidden="true">?</span>
+        </summary>
+        <div class="material-pin-sync-body">
+          <div class="material-pin-account" data-sync-account hidden>
+            <span class="material-pin-account-label">ログイン中</span>
+            <p data-sync-email></p>
+            <a href="https://premium.itzukan.com/purchases">購入済み教材</a>
+          </div>
+          <section class="account-display-settings" aria-label="表示設定">
+            <label for="display-theme">背景色</label>
+            <select id="display-theme"><option value="dark">紺色</option><option value="light">明るい背景</option></select>
+            <p data-display-status role="status">このブラウザーに保存します。</p>
+          </section>
+          <p data-sync-status role="status" hidden></p>
+          <div class="material-pin-sync-actions">
+            <button type="button" data-sync-login hidden disabled>Googleでログイン</button>
+            <button type="button" data-pin-import hidden>このブラウザーのピン留めを引き継ぐ</button>
+            <button type="button" data-sync-logout hidden>ログアウト</button>
+            <a href="/materials/practice/sync-data/" data-sync-details hidden>同期で保存されるデータ</a>
+          </div>
+        </div>
+      </details>
+    </div>`;
+  const commonLinks = new Set([...header.querySelectorAll('.brand, nav a')].map(link => link.getAttribute('href')));
   for (const link of mount.querySelectorAll('a[href]')) {
     if (!link.matches('.lesson-search-link') && !commonLinks.has(link.getAttribute('href'))) continue;
     const parent = link.parentElement;
@@ -47,6 +73,125 @@
   const search = header.querySelector('.materials-search');
   const menu = header.querySelector('nav');
   const input = search.querySelector('input');
+  const themeSelect = header.querySelector('#display-theme');
+  const themeStatus = header.querySelector('[data-display-status]');
+  const themeStorage = 'itzukan-guest-display-theme';
+  const defaultTheme = 'dark';
+  const validTheme = value => value === 'light' || value === 'dark';
+  const displayEndpoint = location.origin === 'https://free.itzukan.com'
+    ? 'https://sync.itzukan.com/api/dojo-sync/' : '/api/dojo-sync/';
+  let guestTheme = null;
+  let displaySession = null;
+  let displayRevision = 0;
+  let displayConfig;
+  let displayQueue = Promise.resolve();
+
+  function readGuestTheme() {
+    try {
+      const theme = localStorage.getItem(themeStorage);
+      if (validTheme(theme)) return theme;
+    } catch {}
+    return guestTheme;
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.dataset.displayTheme = theme;
+    themeSelect.value = theme;
+  }
+
+  async function displayRequest(route, session, data) {
+    const response = await fetch(displayEndpoint + route, {
+      credentials: 'include', cache: 'no-store', signal: AbortSignal.timeout(5000),
+      method: data ? 'PUT' : 'GET',
+      headers: {
+        ...(session ? { 'X-Dojo-Session': session } : {}),
+        ...(data ? { 'Content-Type': 'application/json' } : {}),
+      },
+      ...(data ? { body: JSON.stringify(data) } : {}),
+    });
+    if (!response.ok) throw new Error('Display settings request failed');
+    return response.json();
+  }
+
+  function queueDisplay(action) {
+    displayQueue = displayQueue.then(action).catch(() => {
+      themeStatus.textContent = '設定を同期できませんでした。もう一度お試しください。';
+    });
+  }
+
+  function refreshDisplay(accountChanged = false) {
+    if (accountChanged) {
+      displayRevision++;
+      displaySession = null;
+      applyTheme(readGuestTheme() || defaultTheme);
+      themeSelect.disabled = true;
+    }
+    const revision = displayRevision;
+    queueDisplay(async () => {
+      try {
+        if (revision !== displayRevision) return;
+        displayConfig ??= await displayRequest('config');
+        if (!displayConfig.displaySettingsEnabled) return;
+        const { sessionKey } = await displayRequest('session');
+        if (revision !== displayRevision) return;
+        displaySession = sessionKey;
+        if (!sessionKey) {
+          applyTheme(readGuestTheme() || defaultTheme);
+          themeStatus.textContent = 'このブラウザーに保存します。';
+          return;
+        }
+        const settings = await displayRequest('display-settings', sessionKey);
+        if (revision !== displayRevision || displaySession !== sessionKey) return;
+        applyTheme(settings.theme || defaultTheme);
+        themeStatus.textContent = 'このGoogleアカウントで背景色を共有します。';
+      } finally {
+        if (revision === displayRevision) themeSelect.disabled = false;
+      }
+    });
+  }
+
+  applyTheme(readGuestTheme() || defaultTheme);
+  refreshDisplay(true);
+  themeSelect.addEventListener('change', () => {
+    const theme = themeSelect.value;
+    if (!validTheme(theme)) return;
+    const session = displaySession;
+    const revision = displayRevision;
+    const previousTheme = document.documentElement.dataset.displayTheme;
+    applyTheme(theme);
+    if (!session) {
+      guestTheme = theme;
+      try {
+        localStorage.setItem(themeStorage, theme);
+        themeStatus.textContent = 'このブラウザーに保存しました。';
+      } catch { themeStatus.textContent = 'このページで背景色を変更しました。'; }
+      return;
+    }
+    themeSelect.disabled = true;
+    themeStatus.textContent = '設定を保存中…';
+    queueDisplay(async () => {
+      try {
+        if (revision !== displayRevision || session !== displaySession) return;
+        const { version } = await displayRequest('display-settings', session);
+        if (revision !== displayRevision || session !== displaySession) return;
+        await displayRequest('display-settings', session, { theme, version });
+        if (revision === displayRevision) themeStatus.textContent = 'アカウントに保存しました。';
+      } catch (error) {
+        if (revision === displayRevision && session === displaySession) applyTheme(previousTheme);
+        throw error;
+      } finally {
+        if (revision === displayRevision) themeSelect.disabled = false;
+      }
+    });
+  });
+  window.addEventListener('free-account-change', () => refreshDisplay(true));
+  window.addEventListener('focus', () => refreshDisplay());
+  window.addEventListener('pageshow', event => { if (event.persisted) refreshDisplay(true); });
+  window.addEventListener('storage', event => {
+    if (event.key !== themeStorage && event.key !== null) return;
+    guestTheme = null;
+    if (!displaySession && !themeSelect.disabled) applyTheme(readGuestTheme() || defaultTheme);
+  });
   let syncPanel;
   const tools = document.createElement('div');
   tools.className = 'materials-header-tools';
@@ -190,6 +335,9 @@
   function placeAccount() {
     if (!syncPanel) {
       syncPanel = header.querySelector('#material-pin-sync');
+      syncPanel?.querySelector('summary').addEventListener('click', () => {
+        if (!syncPanel.open) show(null);
+      });
       syncPanel?.addEventListener('toggle', () => {
         if (syncPanel.open) show(null);
       });

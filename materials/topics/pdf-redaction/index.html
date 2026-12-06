@@ -8,21 +8,21 @@
   <link rel="canonical" href="https://free.itzukan.com/materials/topics/pdf-redaction/">
   <link rel="stylesheet" href="/assets/it-passport-lesson.css">
   <link rel="stylesheet" href="/assets/related-materials.css">
-  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
+  <link rel="stylesheet" href="/assets/materials-header.css?v=8">
   <script defer src="/assets/analytics.js"></script>
   <script defer src="/assets/it-passport-quiz.js?v=2"></script>
-  <script defer src="/assets/materials-header.js?v=7"></script>
-  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <script defer src="/assets/materials-header.js?v=8"></script>
+  <script defer src="/assets/material-pin-sync.js?v=14"></script>
   <script defer src="/assets/materials-search.js?v=8"></script>
   <style>
     .redaction-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; margin: 1rem 0 0; }
-    .redaction-example { padding: .85rem; border: 1px solid #536b85; border-radius: .7rem; background: #101a2a; }
+    .redaction-example { padding: .85rem; border: 1px solid #536b85; border-radius: .7rem; background: var(--display-control, #101a2a); }
     .redaction-example h3 { margin: 0 0 .7rem; font-size: 1rem; }
     .redaction-paper { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .65rem; background: #edf3fb; color: #172338; border-radius: .35rem; }
     .redaction-bar { display: inline-block; width: 5.5rem; height: 1em; background: #111; }
-    .redaction-layer { margin: .6rem 0 0; padding: .55rem; border-radius: .35rem; background: #20344c; }
-    .redaction-example.bad h3 { color: #ffb7b1; }
-    .redaction-example.good h3 { color: #a3f3bf; }
+    .redaction-layer { margin: .6rem 0 0; padding: .55rem; border-radius: .35rem; background: var(--display-raised, #20344c); }
+    .redaction-example.bad h3 { color: var(--display-negative, #ffb7b1); }
+    .redaction-example.good h3 { color: var(--display-positive, #a3f3bf); }
     .redaction-steps li + li { margin-top: .65rem; }
     @media (max-width: 680px) { .redaction-compare { grid-template-columns: 1fr; } }
   </style>

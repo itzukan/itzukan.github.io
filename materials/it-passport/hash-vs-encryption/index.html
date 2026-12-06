@@ -14,17 +14,17 @@
   <script defer src="/assets/material-feedback.js"></script>
   <style>
     .comparison-flow { display: grid; gap: 17px; list-style: none; padding: 0; margin: 1rem 0; }
-    .comparison-flow li { position: relative; display: grid; gap: 4px; align-content: start; padding: 10px 12px; border: 1px solid #496886; border-radius: 8px; background: #182b42; }
-    .comparison-flow li + li::before { content: "↓"; position: absolute; top: -20px; left: 16px; color: #a6ccdf; }
-    .comparison-flow strong { color: #b8f6ff; }
-    .comparison-flow small { color: #d0dceb; }
+    .comparison-flow li { position: relative; display: grid; gap: 4px; align-content: start; padding: 10px 12px; border: 1px solid #496886; border-radius: 8px; background: var(--display-raised, #182b42); }
+    .comparison-flow li + li::before { content: "↓"; position: absolute; top: -20px; left: 16px; color: var(--display-muted, #a6ccdf); }
+    .comparison-flow strong { color: var(--display-link, #b8f6ff); }
+    .comparison-flow small { color: var(--display-ink, #d0dceb); }
     @media (min-width: 650px) {
       .comparison-flow { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 23px; }
       .comparison-flow li + li::before { content: "→"; top: 50%; left: -21px; transform: translateY(-50%); }
     }
   </style>
   <link rel="stylesheet" href="/assets/related-materials.css">
-<link rel="stylesheet" href="/assets/materials-header.css?v=7"><script defer src="/assets/materials-header.js?v=7"></script><script defer src="/assets/material-pin-sync.js?v=13"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
+<link rel="stylesheet" href="/assets/materials-header.css?v=8"><script defer src="/assets/materials-header.js?v=8"></script><script defer src="/assets/material-pin-sync.js?v=14"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
 <body>
   <header data-library-header class="wrap">
     <a href="/materials/">IT図鑑トップ</a>

@@ -10,36 +10,36 @@
   <link rel="stylesheet" href="/assets/it-passport-lesson.css">
   <link rel="stylesheet" href="/assets/fe-lesson.css">
   <link rel="stylesheet" href="/assets/related-materials.css">
-  <link rel="stylesheet" href="/assets/materials-header.css?v=7">
-  <script defer src="/assets/materials-header.js?v=7"></script>
-  <script defer src="/assets/material-pin-sync.js?v=13"></script>
+  <link rel="stylesheet" href="/assets/materials-header.css?v=8">
+  <script defer src="/assets/materials-header.js?v=8"></script>
+  <script defer src="/assets/material-pin-sync.js?v=14"></script>
   <script defer src="/assets/materials-search.js?v=8"></script>
   <script defer src="/assets/it-passport-quiz.js?v=2"></script>
   <script defer src="/assets/analytics.js"></script>
   <script defer src="/assets/material-feedback.js"></script>
   <style>
-    .filter-key-point { border-color: #b59852; border-inline-start: 4px solid #f8d381; background: #222033; }
-    .filter-key-point h2, .filter-key-point .filter-step strong { color: #ffe09b; }
+    .filter-key-point { border-color: #b59852; border-inline-start: 4px solid #f8d381; background: var(--display-raised, #222033); }
+    .filter-key-point h2, .filter-key-point .filter-step strong { color: var(--display-warning, #ffe09b); }
     .filter-figure { margin: 12px 0 0; }
     .filter-figure > figcaption { margin-top: 10px; }
     .filter-flows { gap: 8px clamp(8px, 3vw, 16px); }
     .filter-lane { display: grid; grid-template-rows: auto auto 1fr auto 1fr; gap: 8px; min-width: 0; padding: 5px; border: 1px solid #496886; border-radius: 10px; }
-    .filter-lane-title { margin: 0; padding: 6px; border-radius: 5px; background: #1d3049; color: #b8f6ff; text-align: center; font-size: 1rem; }
-    .filter-lane-title span { display: block; margin-top: 2px; color: #eef5ff; font-size: .875rem; font-weight: 500; }
+    .filter-lane-title { margin: 0; padding: 6px; border-radius: 5px; background: var(--display-raised, #1d3049); color: var(--display-link, #b8f6ff); text-align: center; font-size: 1rem; }
+    .filter-lane-title span { display: block; margin-top: 2px; color: var(--display-ink, #eef5ff); font-size: .875rem; font-weight: 500; }
     @supports (grid-template-rows: subgrid) {
       .filter-lane { grid-row: span 5; grid-template-rows: subgrid; }
     }
-    .filter-step { min-width: 0; padding: clamp(7px, 2vw, 14px); border: 1px solid #496886; border-radius: 8px; background: #0e192c; }
+    .filter-step { min-width: 0; padding: clamp(7px, 2vw, 14px); border: 1px solid #496886; border-radius: 8px; background: var(--display-control, #0e192c); }
     .filter-step.is-filter { border-color: #8beaf6; }
     .filter-step h3, .filter-step h4 { margin: 0; font-size: 1rem; }
     .filter-step p { margin-top: 5px; font-size: .875rem; }
-    .filter-step strong { color: #b8f6ff; }
-    .filter-arrow { color: #8beaf6; text-align: center; line-height: 1; }
-    .filter-excluded { color: #ffd8a0; }
+    .filter-step strong { color: var(--display-link, #b8f6ff); }
+    .filter-arrow { color: var(--display-link, #8beaf6); text-align: center; line-height: 1; }
+    .filter-excluded { color: var(--display-warning, #ffd8a0); }
     .filter-sql { margin-top: 14px; }
-    .filter-sql summary { min-height: 44px; padding-block: 8px; color: #8beaf6; cursor: pointer; }
-    .filter-sql pre { padding: 10px; overflow-x: auto; border-radius: 8px; background: #0e192c; font-size: .9rem; }
-    .filter-sql mark { background: #174457; color: #b8f6ff; }
+    .filter-sql summary { min-height: 44px; padding-block: 8px; color: var(--display-link, #8beaf6); cursor: pointer; }
+    .filter-sql pre { padding: 10px; overflow-x: auto; border-radius: 8px; background: var(--display-control, #0e192c); font-size: .9rem; }
+    .filter-sql mark { background: var(--display-raised, #174457); color: var(--display-link, #b8f6ff); }
     .filter-trial { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border-radius: 8px; background: #8beaf6; color: #0b1120; font-weight: 800; }
   </style>
 </head>

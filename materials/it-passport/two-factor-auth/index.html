@@ -11,51 +11,52 @@
   <script defer src="/assets/it-passport-quiz.js?v=2"></script>
   <script defer src="/assets/material-feedback.js"></script>
   <style>
-    :root { color-scheme: dark; background: #0b1120; color: #eef5ff; font: 1rem/1.65 system-ui,sans-serif; }
+    :root { color-scheme: dark; background: var(--display-control, #0b1120); color: var(--display-ink, #eef5ff); font: 1rem/1.65 system-ui,sans-serif; }
     * { box-sizing: border-box; }
     body { margin: 0; }
     .wrap { width: min(860px, calc(100% - 32px)); margin-inline: auto; }
     header.wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; padding: 16px 0; border-bottom: 1px solid #31465d; }
-    a { color: #8beaf6; text-underline-offset: .2em; }
+    a { color: var(--display-link, #8beaf6); text-underline-offset: .2em; }
     header.wrap > a { font-weight: 800; }
     main { padding: 24px 0 36px; }
     h1, h2, h3, p, ol, ul { margin: 0; }
     h1 { margin: 6px 0 12px; font-size: clamp(1.65rem, 5vw, 2.5rem); line-height: 1.25; }
     h2 { font-size: 1.22rem; line-height: 1.4; }
     h3 { font-size: 1rem; margin-bottom: 8px; }
-    .topic { color: #8beaf6; font-weight: 750; font-size: .9rem; }
-    .lead, .hint, footer { color: #c1d0e4; }
-    .panel { margin-top: 20px; padding: clamp(12px, 3vw, 22px); border: 1px solid #344a66; border-radius: 14px; background: #132036; }
+    .topic { color: var(--display-link, #8beaf6); font-weight: 750; font-size: .9rem; }
+    .lead, .hint, footer { color: var(--display-ink, #c1d0e4); }
+    .panel { margin-top: 20px; padding: clamp(12px, 3vw, 22px); border: 1px solid #344a66; border-radius: 14px; background: var(--display-control, #132036); }
     .panel > p { margin-top: 9px; }
     .factors, .compare, .steps { display: grid; gap: 8px; }
     .factors { grid-template-columns: repeat(3, 1fr); padding: 0; margin-top: 12px; list-style: none; }
-    .factors li { padding: 7px; background: #1d3049; border-radius: 8px; text-align: center; font-size: .82rem; }
-    .factors strong { display: block; color: #b8f6ff; font-size: .94rem; }
+    .factors li { padding: 7px; background: var(--display-raised, #1d3049); border-radius: 8px; text-align: center; font-size: .82rem; }
+    .factors strong { display: block; color: var(--display-link, #b8f6ff); font-size: .94rem; }
     .compare { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 12px; gap: 12px; }
-    .case { min-width: 0; padding: 12px; border: 1px solid #3c5571; border-radius: 10px; background: #0f192c; }
+    .case { min-width: 0; padding: 12px; border: 1px solid #3c5571; border-radius: 10px; background: var(--display-control, #0f192c); }
     .steps { list-style: none; padding: 0; }
-    .steps li { display: grid; gap: 2px; padding: 7px 9px; border: 1px solid #3c5571; border-radius: 8px; background: #172940; }
-    .kind { width: fit-content; margin-top: 1px; padding: 0 7px; border-radius: 5px; background: #233e60; color: #cde6ff; font-size: .8rem; }
-    .kind.device { background: #1e5048; color: #c5f7e9; }
-    .mock-field { display: block; padding: 2px 8px; border: 1px solid #53749a; border-radius: 5px; background: #0b1527; color: #d5e9ff; font: .88rem/1.5 ui-monospace, monospace; letter-spacing: .15em; }
-    .down { color: #8beaf6; text-align: center; line-height: 1; }
-    .outcome { margin-top: 8px; padding: 7px 9px; border-inline-start: 3px solid #e9b969; color: #ffe3b3; font-size: .9rem; font-weight: 750; }
-    .outcome.two { border-color: #8beaf6; color: #b8f6ff; }
+    .steps li { display: grid; gap: 2px; padding: 7px 9px; border: 1px solid #3c5571; border-radius: 8px; background: var(--display-raised, #172940); }
+    .kind { width: fit-content; margin-top: 1px; padding: 0 7px; border-radius: 5px; background: #233e60; color: var(--display-ink, #cde6ff); font-size: .8rem; }
+    .kind.device { background: var(--display-raised, #1e5048); color: var(--display-ink, #c5f7e9); }
+    .mock-field { display: block; padding: 2px 8px; border: 1px solid #53749a; border-radius: 5px; background: var(--display-control, #0b1527); color: var(--display-ink, #d5e9ff); font: .88rem/1.5 ui-monospace, monospace; letter-spacing: .15em; }
+    .down { color: var(--display-link, #8beaf6); text-align: center; line-height: 1; }
+    .outcome { margin-top: 8px; padding: 7px 9px; border-inline-start: 3px solid #e9b969; color: var(--display-warning, #ffe3b3); font-size: .9rem; font-weight: 750; }
+    .outcome.two { border-color: #8beaf6; color: var(--display-link, #b8f6ff); }
     fieldset { border: 0; min-inline-size: 0; padding: 0; margin: 10px 0 0; }
     legend { padding: 0; font-weight: 750; }
     .quiz label { display: flex; gap: 8px; align-items: center; min-height: 44px; padding: 6px 10px; margin-top: 7px; border: 1px solid #4b6382; border-radius: 8px; cursor: pointer; }
-    .quiz label:has(input:checked) { border-color: #8beaf6; background: #174457; }
+    .quiz label:has(input:checked) { border-color: #8beaf6; background: var(--display-raised, #174457); }
     .quiz input { accent-color: #8beaf6; }
     .check { margin-top: 12px; padding: 8px 14px; min-height: 44px; border: 0; border-radius: 8px; background: #8beaf6; color: #0b1120; font: inherit; font-weight: 800; cursor: pointer; }
     .quiz + .quiz { margin-top: 18px; padding-top: 8px; border-top: 1px solid #344a66; }
     .quiz output:not(:empty) { display: block; }
-    #result:not(:empty), .quiz output:not(:empty) { margin-top: 8px; padding: 8px 10px; background: #101a2e; border-inline-start: 3px solid #8beaf6; }
+    #result:not(:empty), .quiz output:not(:empty) { margin-top: 8px; padding: 8px 10px; background: var(--display-control, #101a2e); border-inline-start: 3px solid #8beaf6; }
     :focus-visible { outline: 2px solid #fbd38d; outline-offset: 3px; }
     footer { border-top: 1px solid #31465d; padding: 14px 0 24px; font-size: .9rem; }
     @media (max-width: 590px) { .compare { grid-template-columns: 1fr; } }
-  </style>
+  :root[data-display-theme="light"] .kind { background: var(--display-raised); }
+</style>
   <link rel="stylesheet" href="/assets/related-materials.css">
-<link rel="stylesheet" href="/assets/materials-header.css?v=7"><script defer src="/assets/materials-header.js?v=7"></script><script defer src="/assets/material-pin-sync.js?v=13"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
+<link rel="stylesheet" href="/assets/materials-header.css?v=8"><script defer src="/assets/materials-header.js?v=8"></script><script defer src="/assets/material-pin-sync.js?v=14"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
 <body>
   <header data-library-header class="wrap">
     <a href="/materials/">IT図鑑トップ</a>

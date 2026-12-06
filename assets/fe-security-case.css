@@ -3,7 +3,7 @@
   padding: 9px 10px 9px 28px;
   border: 1px solid #496886;
   border-radius: 8px;
-  background: #0e192c;
+  background: var(--display-control, #0e192c);
 }
 .question-context li + li { margin-top: 5px; }
 .security-flow {
@@ -22,15 +22,15 @@
   padding: 8px;
   border: 1px solid #496886;
   border-radius: 8px;
-  background: #1d3049;
+  background: var(--display-raised, #1d3049);
 }
-.security-flow strong { display: block; color: #b8f6ff; }
+.security-flow strong { display: block; color: var(--display-link, #b8f6ff); }
 .security-flow li + li::before {
   content: "↓";
   position: absolute;
   top: -14px;
   left: 12px;
-  color: #a6ccdf;
+  color: var(--display-muted, #a6ccdf);
   font: 700 .8rem/1 system-ui, sans-serif;
 }
 .case-icon { font-size: 1.2rem; }

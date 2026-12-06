@@ -12,21 +12,21 @@
   <script defer src="/assets/it-passport-quiz.js?v=2"></script>
   <script defer src="/assets/analytics.js"></script>
   <script defer src="/assets/material-feedback.js"></script>
-<link rel="stylesheet" href="/assets/materials-header.css?v=7"><script defer src="/assets/materials-header.js?v=7"></script><script defer src="/assets/material-pin-sync.js?v=13"></script><script defer src="/assets/materials-search.js?v=8"></script>  <link rel="stylesheet" href="/assets/related-materials.css">
+<link rel="stylesheet" href="/assets/materials-header.css?v=8"><script defer src="/assets/materials-header.js?v=8"></script><script defer src="/assets/material-pin-sync.js?v=14"></script><script defer src="/assets/materials-search.js?v=8"></script>  <link rel="stylesheet" href="/assets/related-materials.css">
   <style>
     .cost-compare { display:grid; gap:.75rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); }
-    .cost-case { background:#101a2b; border:1px solid #425977; border-radius:10px; padding:.8rem; min-width:0; }
+    .cost-case { background:var(--display-control, #101a2b); border:1px solid #425977; border-radius:10px; padding:.8rem; min-width:0; }
     .cost-case h3 { margin:0 0 .45rem; }
     .cost-case dl { margin:0; }
     .cost-case dt { margin-top:.5rem; }
     .cost-case dd { margin:0; }
-    .cost-bar { height:.6rem; display:flex; overflow:hidden; background:#24324a; border-radius:1rem; margin:.25rem 0 .45rem; }
+    .cost-bar { height:.6rem; display:flex; overflow:hidden; background:var(--display-raised, #24324a); border-radius:1rem; margin:.25rem 0 .45rem; }
     .cost-bar span { width:var(--share); background:#6bcedb; }
     .cost-bar .fixed { background:#b496e6; }
     .cost-bar .variable { background:#efb875; }
     .cost-result { border-top:1px solid #425977; padding-top:.45rem; margin-top:.7rem; font-weight:700; }
-    .cost-result.loss { color:#ffb3b3; }
-    .cost-result.gain { color:#94e4bb; }
+    .cost-result.loss { color:var(--display-negative, #ffb3b3); }
+    .cost-result.gain { color:var(--display-positive, #94e4bb); }
   </style>
 </head>
 <body>
