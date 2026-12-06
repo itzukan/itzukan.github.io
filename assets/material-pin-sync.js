@@ -1,7 +1,6 @@
 (() => {
   'use strict';
 
-  const signInBenefit = 'ピン留めした教材をPCとスマホで共有し、問題演習の続きも別の端末で解けます。';
   const panel = document.querySelector('#material-pin-sync');
   const account = panel?.querySelector('[data-sync-account]');
   const email = panel?.querySelector('[data-sync-email]');
@@ -109,7 +108,7 @@
     try {
       ({ sessionKey, accountInitial, accountEmail = null } = await request('session'));
       saved = sessionKey ? await request('pins') : null;
-      report(sessionKey ? 'このアカウントのピン留めを端末間で同期します。' : signInBenefit);
+      report('');
     } catch {
       saved = null;
       report('ピン留めを読み込めませんでした。ページを開き直してください。');
