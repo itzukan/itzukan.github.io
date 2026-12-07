@@ -12,12 +12,12 @@
   <script defer src="/assets/analytics.js"></script>
   <link rel="stylesheet" href="/assets/related-materials.css">
 <link rel="stylesheet" href="/assets/materials-header.css?v=10"><script defer src="/assets/materials-header.js?v=10"></script><script defer src="/assets/material-pin-sync.js?v=15"></script><script defer src="/assets/materials-search.js?v=8"></script><style>
-.vpn-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;margin:1rem 0}
-.vpn-flow>div{position:relative;text-align:center;border:1px solid var(--display-border,#577391);border-radius:.6rem;padding:.55rem .25rem;overflow-wrap:anywhere}
-.vpn-flow>div:not(:last-child)::after{position:absolute;content:"›";right:-.51rem;top:35%;font-weight:700;color:var(--display-link,#a1ebff)}
-.vpn-flow strong,.vpn-flow small{display:block}
-.vpn-flow small{font-size:.76rem}
-.vpn-flow>div:nth-child(2){border-color:var(--display-link,#a1ebff)}
+.vpn-chapter{margin:1.65rem 0}.tunnel-figure{margin:1rem 0;padding:.75rem;border:1px solid var(--display-border,#577391);border-radius:.75rem;background:var(--display-surface,#162337)}.tunnel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;text-align:center;gap:.25rem}.tunnel span,.tunnel small,.office-path>*{display:block}.tunnel-line{border-radius:.5rem;background:#253f56;color:#c8f7ff;padding:.3rem;font-size:.8rem}.tunnel-line span:nth-child(2){font-size:1.4rem;line-height:1}.office-path{text-align:center;margin-top:.45rem}.office-path small,.tunnel-figure figcaption{color:var(--display-muted,#c3d5e9);font-size:.82rem}.tunnel-figure figcaption{margin-top:.75rem}.vpn-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}.vpn-comparison article{padding:.7rem;border:1px solid var(--display-border,#577391);border-radius:.65rem;background:var(--display-surface,#162337)}.vpn-comparison h3{font-size:.95rem;margin:0}.vpn-comparison p{line-height:1.5;font-size:.88rem}.vpn-comparison small{color:var(--display-muted,#c3d5e9)}.vpn-signals{padding:.2rem .75rem;border:1px solid var(--display-border,#577391);border-radius:.65rem}.vpn-signals>div{padding:.45rem 0}.vpn-signals>div+div{border-top:1px solid var(--display-border,#405974)}.vpn-signals dt{font-weight:700}.vpn-signals dd{margin:0;color:var(--display-muted,#c3d5e9)}.tunnel{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.5fr)}.tunnel .gateway{padding:.4rem .25rem;border:1px solid var(--display-border,#7295b1);border-radius:.55rem;font-size:.84rem;overflow-wrap:anywhere}.tunnel .gateway small{color:var(--display-muted,#c3d5e9);font-size:.71rem}.gateway-icon{font-size:1.25rem;color:var(--display-link,#a1ebff)}.office-path{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.5fr);gap:.25rem;margin-top:.2rem}.office-path>div{grid-column:3}.office-path span,.office-path small,.office-path strong{display:block}.office-path strong{font-size:.88rem}
+.route-example{margin-top:.85rem}.route-example h4{margin:0 0 .3rem;font-size:.83rem}.route-track{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.24fr) auto minmax(0,1fr);gap:.2rem;align-items:center;text-align:center}.route-node{padding:.35rem .14rem;border:1px solid var(--display-border,#5b7590);border-radius:.35rem;background:var(--display-surface,#101c2e);font-size:.74rem;line-height:1.35;overflow-wrap:anywhere}.route-company{background:#24435b;border-color:#8cdced}.route-company small{font-size:.63rem}.route-arrow{color:var(--display-link,#a1ebff);font-size:.85rem}.direct-route{grid-template-columns:minmax(0,1fr) minmax(1rem,1.5fr) minmax(0,1fr)}.direct-route .route-arrow{color:var(--display-muted,#c3d5e9)}.vpn-comparison .route-result{margin:.65rem 0 0;color:#a5f0c9;font-weight:700}@media(max-width:570px){.vpn-comparison{grid-template-columns:1fr}}
+
+:root[data-display-theme="light"] .vpn-chapter .route-company,
+:root[data-display-theme="light"] .vpn-chapter .tunnel-line{background:#e3f0fc;color:#143b5d;border-color:#557a9a}
+:root[data-display-theme="light"] .vpn-chapter .route-result{color:#15553e}
 </style>
 </head><body>
 <header class="wrap" data-library-header><a href="/materials/">IT図鑑トップ</a></header>
@@ -25,19 +25,50 @@
 
 <p><a href="/materials/network/#home-to-office">← 家から会社につながる仕組み</a></p>
 <h1>VPNとは？ 自宅から会社につながる仕組み</h1>
-<p>会社のVPNを使うと、自宅のPCから会社のVPNの入口まで、インターネット上に暗号化された通信経路を作れます。会社が許可している社内サービスに、自宅からアクセスするために使います。</p>
-<section class="panel" aria-labelledby="vpn-flow"><h2 id="vpn-flow">自宅から社内ポータルが開くまで</h2>
-<p class="callout"><strong>VPNの「接続済み」は、会社のVPNの入口までつながった目印です。</strong></p>
-<div class="vpn-flow" role="group" aria-label="自宅PCから会社のVPNの入口を通って社内ポータルへ">
-<div><strong>🏠 自宅PC</strong><small>VPNアプリで接続</small></div>
-<div><strong>🔐 会社の入口</strong><small>自宅PCからここまで暗号化</small></div>
-<div><strong>📄 社内ポータル</strong><small>許可された社内サービス</small></div>
-</div>
-<p>VPNアプリの「接続済み」は、会社のVPNの入口への接続を示します。指定の社内ポータルが開けば、そのサービスまで通信できたことも確かめられます。</p>
+<p>自宅PCのVPNアプリは、会社が用意した<strong>VPNゲートウェイ（VPN接続を受け付ける機器やサービス）</strong>につながります。自宅PCとゲートウェイの間で通信を暗号化し、そこを通って社内ポータルなどを開きます。</p>
+<section class="panel vpn-chapter" aria-labelledby="vpn-flow">
+<h2 id="vpn-flow">自宅から社内ポータルが開くまで</h2>
+<figure class="tunnel-figure">
+  <div class="tunnel" aria-label="VPNで暗号化する区間">
+    <div><span aria-hidden="true">💻</span><strong>自宅PC</strong></div>
+    <div class="tunnel-line"><span>🔒 暗号化</span><span aria-hidden="true">⟶</span><small>インターネット</small></div>
+    <div class="gateway"><span class="gateway-icon" aria-hidden="true">▤</span><strong>会社のVPNゲートウェイ</strong><small>VPN接続を受け付ける</small></div>
+  </div>
+  <div class="office-path"><div><span aria-hidden="true">↓</span><small>会社側のネットワーク</small><strong>📄 社内ポータル</strong></div></div>
+  <figcaption>この例でVPNが暗号化するのは、自宅PCからVPNゲートウェイまでです。ゲートウェイから社内ポータルへは、会社側のネットワークを通ります。</figcaption>
+</figure>
 </section>
-<section class="panel" aria-labelledby="vpn-scope"><h2 id="vpn-scope">VPNで経路を作り、リモートデスクトップで会社PCを操作する</h2>
-<p class="scope">社内ポータルを開くことと、会社PCの画面を操作することは別の作業です。会社PCの稼働や接続先名、利用権限も関係します。</p>
-<p><a href="/materials/network/remote-desktop/">リモートデスクトップの仕組みを見る →</a></p></section>
+<section class="panel vpn-chapter" aria-labelledby="vpn-routing">
+<h2 id="vpn-routing">VPNにつなぐと、どの通信が会社を通る？</h2>
+<p>社内ポータルと一般のWebサイトを開いた例です。どの通信をVPNへ通すかは、会社の設定によって変わります。</p>
+<div class="vpn-comparison">
+<article><h3>指定された通信だけ通す</h3><small>スプリットトンネルの例</small>
+<div class="route-example"><h4>社内ポータルを開く</h4><div class="route-track via-vpn">
+<span class="route-node">💻 自宅PC</span><span class="route-arrow" aria-hidden="true">→</span><span class="route-node route-company">🏢 会社<br><small>VPNゲートウェイ</small></span><span class="route-arrow" aria-hidden="true">→</span><span class="route-node">📄 社内ポータル</span>
+</div></div>
+<div class="route-example"><h4>一般のWebサイトを開く</h4><div class="route-track direct-route">
+<span class="route-node">💻 自宅PC</span><span class="route-arrow" aria-hidden="true">→</span><span class="route-node">🌐 一般サイト</span>
+</div></div>
+<p class="route-result">↗ 一般サイトは自宅から直接</p></article><article><h3>一般サイトの通信も通す</h3><small>フルトンネルの例</small>
+<div class="route-example"><h4>社内ポータルを開く</h4><div class="route-track via-vpn">
+<span class="route-node">💻 自宅PC</span><span class="route-arrow" aria-hidden="true">→</span><span class="route-node route-company">🏢 会社<br><small>VPNゲートウェイ</small></span><span class="route-arrow" aria-hidden="true">→</span><span class="route-node">📄 社内ポータル</span>
+</div></div>
+<div class="route-example"><h4>一般のWebサイトを開く</h4><div class="route-track via-vpn">
+<span class="route-node">💻 自宅PC</span><span class="route-arrow" aria-hidden="true">→</span><span class="route-node route-company">🏢 会社<br><small>VPNゲートウェイ</small></span><span class="route-arrow" aria-hidden="true">→</span><span class="route-node">🌐 一般サイト</span>
+</div></div>
+<p class="route-result">✓ 一般サイトも会社を経由</p></article></div>
+<p>一般のWebサイトが開くことだけでは、会社のVPNが使えているかは判断できません。<a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/vpn/vpn-routing">Microsoft LearnのVPN経路の解説</a></p>
+</section>
+<section class="panel vpn-chapter" aria-labelledby="vpn-evidence">
+<h2 id="vpn-evidence">「接続済み」で何が分かる？</h2>
+<dl class="vpn-signals">
+  <div><dt>🔒 VPNアプリ「接続済み」</dt><dd>会社のVPNゲートウェイにつながった。</dd></div>
+  <div><dt>📄 確認用ポータルが開いた</dt><dd>そのポータルまで通信できた。</dd></div>
+  <div><dt>🖥️ 会社PCの画面が開いた</dt><dd>リモートデスクトップで会社PCにログインできた。</dd></div>
+</dl>
+<p class="scope">VPNは社内へ通る経路を作ります。会社PCを操作するには、さらにPCへの到達とリモートログインが必要です。</p>
+<p><a href="/materials/network/remote-desktop/">リモートデスクトップの仕組みを見る →</a></p>
+</section>
 
     <aside class="panel" aria-labelledby="vpn-practice-title">
   <h2 id="vpn-practice-title">VPNは接続済み。でも会社PCが開かないときは？</h2>
