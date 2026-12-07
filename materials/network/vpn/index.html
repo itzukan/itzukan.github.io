@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head><script>(function(){var m=document.cookie.match(/(?:^|;\s*)itzukan_theme_hint=(dark|light)(?:;|$)/);var t=m&&m[1];if(!t)try{t=localStorage.getItem('itzukan-display-theme-hint-v1')||localStorage.getItem('itzukan-guest-display-theme');}catch(e){}if(t==='light'||t==='dark')document.documentElement.dataset.displayTheme=t;})();</script><style>:root[data-display-theme="light"]{background:#f6f8fc;color-scheme:light}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VPNとは？ 自宅から会社につながる仕組み | IT図鑑</title>
+  <meta name="description" content="会社のVPNを使うと、自宅から社内ポータルまでどうつながる？ VPNで暗号化される区間と、リモートデスクトップとの違いを図解します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/network/vpn/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/extra-chapters.css?v=2">
+  <script defer src="/assets/analytics.js"></script>
+  <link rel="stylesheet" href="/assets/related-materials.css">
+<link rel="stylesheet" href="/assets/materials-header.css?v=10"><script defer src="/assets/materials-header.js?v=10"></script><script defer src="/assets/material-pin-sync.js?v=15"></script><script defer src="/assets/materials-search.js?v=8"></script><style>
+.vpn-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;margin:1rem 0}
+.vpn-flow>div{position:relative;text-align:center;border:1px solid var(--display-border,#577391);border-radius:.6rem;padding:.55rem .25rem;overflow-wrap:anywhere}
+.vpn-flow>div:not(:last-child)::after{position:absolute;content:"›";right:-.51rem;top:35%;font-weight:700;color:var(--display-link,#a1ebff)}
+.vpn-flow strong,.vpn-flow small{display:block}
+.vpn-flow small{font-size:.76rem}
+.vpn-flow>div:nth-child(2){border-color:var(--display-link,#a1ebff)}
+</style>
+</head><body>
+<header class="wrap" data-library-header><a href="/materials/">IT図鑑トップ</a></header>
+<main class="wrap">
+
+<p><a href="/materials/network/#home-to-office">← 家から会社につながる仕組み</a></p>
+<h1>VPNとは？ 自宅から会社につながる仕組み</h1>
+<p>会社のVPNを使うと、自宅のPCから会社のVPNの入口まで、インターネット上に暗号化された通信経路を作れます。会社が許可している社内サービスに、自宅からアクセスするために使います。</p>
+<section class="panel" aria-labelledby="vpn-flow"><h2 id="vpn-flow">自宅から社内ポータルが開くまで</h2>
+<p class="callout"><strong>VPNの「接続済み」は、会社のVPNの入口までつながった目印です。</strong></p>
+<div class="vpn-flow" role="group" aria-label="自宅PCから会社のVPNの入口を通って社内ポータルへ">
+<div><strong>🏠 自宅PC</strong><small>VPNアプリで接続</small></div>
+<div><strong>🔐 会社の入口</strong><small>自宅PCからここまで暗号化</small></div>
+<div><strong>📄 社内ポータル</strong><small>許可された社内サービス</small></div>
+</div>
+<p>VPNアプリの「接続済み」は、会社のVPNの入口への接続を示します。指定の社内ポータルが開けば、そのサービスまで通信できたことも確かめられます。</p>
+</section>
+<section class="panel" aria-labelledby="vpn-scope"><h2 id="vpn-scope">VPNで経路を作り、リモートデスクトップで会社PCを操作する</h2>
+<p class="scope">社内ポータルを開くことと、会社PCの画面を操作することは別の作業です。会社PCの稼働や接続先名、利用権限も関係します。</p>
+<p><a href="/materials/network/remote-desktop/">リモートデスクトップの仕組みを見る →</a></p></section>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/network/remote-desktop/" data-analytics-event="material_click" data-material-id="network-remote-desktop" data-click-location="related_lessons">
+            <strong>リモートデスクトップとは？VPNとの違い</strong>
+            <span>リモートデスクトップとは、離れたPCの画面を見ながら操作する仕組みです。テレワークでのメリットやVPNとの違い、自宅PCと会社PCのどちらでアプリが動くかを図解します。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/telework/vpn-youtube/">
+            <strong>会社のVPNでYouTubeを開いたら、会社に分かる？</strong>
+            <span>VPNは、自宅の端末から会社の入口まで暗号化した経路を作る仕組みです。何が分かるかは、通信が通る場所と、会社がどこまで記録するかで変わります。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/topics/network-boundary/" data-analytics-event="material_click" data-material-id="topic-network-boundary" data-click-location="related_lessons">
+            <strong>ネットワーク境界とは？</strong>
+            <span>同じVPC（クラウド上のネットワーク）でも、WebとDBの接続範囲を分けます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+</main>
+</body>
+</html>
