@@ -13,7 +13,17 @@
   <script defer src="/assets/it-passport-quiz.js?v=2"></script>
   <script defer src="/assets/material-feedback.js"></script>
   <link rel="stylesheet" href="/assets/related-materials.css">
-<link rel="stylesheet" href="/assets/materials-header.css?v=10"><script defer src="/assets/materials-header.js?v=10"></script><script defer src="/assets/material-pin-sync.js?v=15"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
+<link rel="stylesheet" href="/assets/materials-header.css?v=10"><script defer src="/assets/materials-header.js?v=10"></script><script defer src="/assets/material-pin-sync.js?v=15"></script><script defer src="/assets/materials-search.js?v=8"></script>  <style>
+    #calendar-tokens { scroll-margin-top: 5rem; }
+    .calendar-flow { margin: 1rem auto; max-width: 28rem; text-align: center; }
+    .calendar-node { padding: .7rem; border: 1px solid currentColor; border-radius: .7rem; }
+    .calendar-node strong, .calendar-node small { display: block; }
+    .calendar-node-app { border-width: 2px; }
+    .calendar-transfer { display: grid; justify-items: center; gap: .15rem; padding: .45rem 0; }
+    .calendar-arrow { font-size: 1.35rem; line-height: 1; }
+    .calendar-token { padding: .15rem .6rem; border: 1px solid currentColor; border-radius: 999px; font-weight: 750; }
+  </style>
+</head>
 <body>
   <header data-library-header class="wrap">
     <a href="/materials/">IT図鑑トップ</a>
@@ -31,6 +41,32 @@
         <li><span class="topic-icon" aria-hidden="true">👤</span><strong>OIDC</strong><small>ログインした利用者を確認</small></li>
         <li><span class="topic-icon" aria-hidden="true">🪪</span><strong>IDトークンとアクセストークンで用途を分ける</strong></li>
       </ul>
+    </section>
+    <section class="panel" id="calendar-tokens" aria-labelledby="calendar-token-title">
+      <h2 id="calendar-token-title">ログインして、予定を読み出すまで</h2>
+      <div class="calendar-flow">
+        <div class="calendar-node">
+          <strong>🔐 ログインサービス</strong>
+          <small>利用者を認証し、2種類のトークンを発行</small>
+        </div>
+        <div class="calendar-transfer">
+          <span class="calendar-arrow" aria-hidden="true">↓</span>
+          <span class="calendar-token">IDトークン ＋ アクセストークン</span>
+        </div>
+        <div class="calendar-node calendar-node-app">
+          <strong>📱 予定表アプリ</strong>
+          <small>① IDトークンを検証して、ログインした人を確認</small>
+        </div>
+        <div class="calendar-transfer">
+          <span class="calendar-arrow" aria-hidden="true">↓</span>
+          <span class="calendar-token">アクセストークン</span>
+          <small>予定を読むリクエストに添える</small>
+        </div>
+        <div class="calendar-node">
+          <strong>📅 予定表API</strong>
+          <small>② 読み取りを許可されていれば、予定を返す</small>
+        </div>
+      </div>
     </section>
     <section class="panel" aria-labelledby="point-title">
       <h2 id="point-title">ポイント</h2>
