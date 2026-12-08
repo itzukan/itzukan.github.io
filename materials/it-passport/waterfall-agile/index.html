@@ -17,6 +17,18 @@
   <script defer src="/assets/analytics.js"></script>
   <script defer src="/assets/it-passport-quiz.js"></script>
   <script defer src="/assets/material-feedback.js"></script>
+  <style>
+    .change-comparison { scroll-margin-top: 5rem; margin-block: 1.75rem; }
+    .change-request { text-align: center; padding: .7rem; border: 1px solid currentColor; border-radius: .6rem; }
+    .change-branches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+    .change-branch { position: relative; min-width: 0; margin-top: 1.6rem; padding: .7rem; border: 1px solid currentColor; border-radius: .6rem; }
+    .change-branch::before { content: "↓"; position: absolute; top: -1.65rem; inset-inline-start: calc(50% - .4rem); }
+    .change-branch h4 { margin: 0 0 .6rem; text-align: center; }
+    .change-branch ol { list-style: none; padding: 0; margin: 0; }
+    .change-branch li { text-align: center; padding: .45rem .2rem; }
+    .change-branch li + li::before { content: "↓"; display: block; margin-bottom: .35rem; }
+    .change-branch small { display: block; }
+  </style>
 </head>
 <body>
   <header data-library-header class="wrap">
@@ -42,6 +54,28 @@
         <li><span aria-hidden="true">💬</span><div><strong>② 利用者の反応を聞く</strong><small>「予約の取り消しより、まず空き時間が一覧で見たい」と分かる。</small></div></li>
         <li><span aria-hidden="true">🔁</span><div><strong>③ 次の計画に反映する</strong><small>空き時間の一覧を先に作る。追加した版を試してもらい、また計画に反映する。</small></div></li>
       </ol>
+      <div class="change-comparison" id="requirement-change">
+        <h3>途中で「空き時間を一覧で見たい」と言われたら？</h3>
+        <div class="change-request"><strong>💬 共通の要望</strong><br>予約する前に空き時間を一覧で見たい</div>
+        <div class="change-branches">
+          <div class="change-branch">
+            <h4>ウォーターフォール型</h4>
+            <ol>
+              <li><strong>📋 影響を確認</strong><small>画面設計・テスト・公開日</small></li>
+              <li><strong>🗓️ 計画を見直す</strong><small>今回入れるか決める</small></li>
+              <li><strong>🛠️ 実装・テスト</strong><small>今回入れると決めた場合</small></li>
+            </ol>
+          </div>
+          <div class="change-branch">
+            <h4>アジャイル型</h4>
+            <ol>
+              <li><strong>📝 作業候補に追加</strong><small>空き時間の一覧</small></li>
+              <li><strong>🔃 優先順位を変更</strong><small>取り消し機能より一覧を先に</small></li>
+              <li><strong>👀 次の版を試す</strong><small>反応を次の計画へ</small></li>
+            </ol>
+          </div>
+        </div>
+      </div>
       <p class="note">スクラムはアジャイル開発で使われる枠組みの一つです。スクラムでは、短い開発の区切りをスプリントと呼びます。</p>
       <p><a href="/materials/it-passport/scrum-roles/" data-analytics-event="material_click" data-material-id="it-passport-scrum-roles" data-click-location="agile_scrum">スクラムの3つの役割を図解で見る →</a></p>
     </section>
