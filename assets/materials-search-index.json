@@ -497,7 +497,7 @@
   {
     "path": "/materials/topics/oauth-and-oidc/",
     "title": "OpenID Connect（OIDC）とは？OAuthとの違い",
-    "searchText": "● 無料図解＋確認問題 OpenID Connect（OIDC）とは？OAuthとの違い 予定表アプリを例に、ログインした人を確認する仕組みと、予定表を読む許可の違いを見比べます。 初心者向け セキュリティ・認証 教材を見る OpenID Connect（OIDC）とは？OAuthとの違い 図で仕組みを理解しよう ポイント 確認問題 Open ID Connect 認証 認可 IDトークン アクセストークン"
+    "searchText": "● 無料図解＋確認問題 OpenID Connect（OIDC）とは？OAuthとの違い 予定表アプリを例に、ログインした人を確認する仕組みと、予定表を読む許可の違いを見比べます。 初心者向け セキュリティ・認証 教材を見る OpenID Connect（OIDC）とは？OAuthとの違い 図で仕組みを理解しよう ログインして、予定を読み出すまで ポイント 確認問題 Open ID Connect 認証 認可 IDトークン アクセストークン"
   },
   {
     "path": "/materials/topics/oidc-vs-saml/",
