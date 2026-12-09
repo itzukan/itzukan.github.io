@@ -13,7 +13,8 @@
   <script defer src="/assets/it-passport-quiz.js?v=2"></script>
   <script defer src="/assets/material-feedback.js"></script>
   <link rel="stylesheet" href="/assets/related-materials.css">
-<link rel="stylesheet" href="/assets/materials-header.css?v=10"><script defer src="/assets/materials-header.js?v=10"></script><script defer src="/assets/material-pin-sync.js?v=15"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
+<link rel="stylesheet" href="/assets/materials-header.css?v=10"><script defer src="/assets/materials-header.js?v=10"></script><script defer src="/assets/material-pin-sync.js?v=15"></script><script defer src="/assets/materials-search.js?v=8"></script><link rel="stylesheet" href="/assets/material-risk.css">
+</head>
 <body>
   <header data-library-header class="wrap">
     <a href="/materials/">IT図鑑トップ</a>
@@ -24,6 +25,16 @@
     <p class="topic">セキュリティ・認証</p>
     <h1>認証境界とは？APIの呼び出し元の確認</h1>
     <p class="lead">社内システムから届いた注文要求が、許可されたサービスから来たか確かめます。</p>
+    <section class="material-risk" id="risk-example" aria-labelledby="risk-example-title">
+      <h2 id="risk-example-title">呼び出し元を確かめずに注文を受け付けると？</h2>
+      <div class="material-risk-flow">
+        <div class="material-risk-step"><b>📨 身元が未確認の要求</b><small>社内システムを名乗る</small></div>
+        <span class="material-risk-arrow" aria-hidden="true">→</span>
+        <div class="material-risk-step material-risk-impact"><b>📦 注文が書き換わる</b><small>許可のない変更で出荷に影響</small></div>
+      </div>
+      <div class="material-risk-action"><span aria-hidden="true">✓</span><div><b>身元と操作権限を確認</b><p>認証情報の有効性を検証し、対象の注文を操作できるかも確かめます。</p></div></div>
+    </section>
+
     <section class="panel topic-figure" aria-labelledby="diagram-title">
       <h2 id="diagram-title">図で仕組みを理解しよう</h2>
       <ol class="sequential">

@@ -23,6 +23,7 @@
     .calendar-arrow { font-size: 1.35rem; line-height: 1; }
     .calendar-token { padding: .15rem .6rem; border: 1px solid currentColor; border-radius: 999px; font-weight: 750; }
   </style>
+<link rel="stylesheet" href="/assets/material-risk.css">
 </head>
 <body>
   <header data-library-header class="wrap">
@@ -34,6 +35,16 @@
     <p class="topic">セキュリティ・認証</p>
     <h1>OpenID Connect（OIDC）とは？OAuthとの違い</h1>
     <p class="lead">OpenID Connect（OIDC）とは、OAuth 2.0を土台にした認証の仕様です。予定表アプリを使うとき、<strong>誰がログインしたか</strong>をアプリが確認するのに使うのがOpenID Connect（OIDC）です。<strong>予定表のデータを読んでよいか</strong>を決めるのにはOAuth 2.0を使います。</p>
+    <section class="material-risk" id="risk-example" aria-labelledby="risk-example-title">
+      <h2 id="risk-example-title">予定を読む許可だけでログインさせると？</h2>
+      <div class="material-risk-flow">
+        <div class="material-risk-step"><b>🎫 アクセストークン</b><small>予定表APIを使うための許可</small></div>
+        <span class="material-risk-arrow" aria-hidden="true">→</span>
+        <div class="material-risk-step material-risk-impact"><b>👤 アプリのログイン</b><small>本人確認を省くと別人を通すおそれ</small></div>
+      </div>
+      <div class="material-risk-action"><span aria-hidden="true">✓</span><div><b>アプリでIDトークンを検証</b><p>予定表APIにはアクセストークンを渡し、用途ごとに検証します。</p></div></div>
+    </section>
+
     <section class="panel topic-figure" aria-labelledby="diagram-title">
       <h2 id="diagram-title">図で仕組みを理解しよう</h2>
       <ul class="parallel">

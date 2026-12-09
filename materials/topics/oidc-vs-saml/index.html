@@ -24,6 +24,7 @@
     .login-message small { display: block; color: var(--display-ink, #d7e2ee); }
     @media (max-width: 680px) { .login-compare { grid-template-columns: 1fr; } }
   </style>
+<link rel="stylesheet" href="/assets/material-risk.css">
 </head>
 <body>
   <header class="wrap" data-library-header><a href="/materials/">IT図鑑トップ</a></header>
@@ -31,6 +32,16 @@
     <p class="topic">セキュリティ・認証</p>
     <h1>OpenID Connect（OIDC）とSAMLの違い</h1>
     <p class="lead">会社のアカウントで経費精算アプリに入る場面では、OIDCもSAMLも使えます。違うのは、アプリがログイン結果を何で受け取るかです。</p>
+    <section class="material-risk" id="risk-example" aria-labelledby="risk-example-title">
+      <h2 id="risk-example-title">別のアプリ向けのログイン結果を受け入れると？</h2>
+      <div class="material-risk-flow">
+        <div class="material-risk-step"><b>✉️ 別のアプリ向けの結果</b><small>宛先の確認を省略</small></div>
+        <span class="material-risk-arrow" aria-hidden="true">→</span>
+        <div class="material-risk-step material-risk-impact"><b>🧾 経費精算アプリ</b><small>想定外のログインを許すおそれ</small></div>
+      </div>
+      <div class="material-risk-action"><span aria-hidden="true">✓</span><div><b>自分のアプリ宛てか確認</b><p>OIDCでもSAMLでも、発行元・署名・宛先・有効期限などを検証します。</p></div></div>
+    </section>
+
     <section class="panel" aria-labelledby="diagram-title">
       <h2 id="diagram-title">💡 IDトークンとSAMLアサーションを見比べる</h2>
       <p>どちらも社員が会社のログインサービスで本人確認を済ませ、その結果を経費精算アプリが検証します。図ではログイン結果が届く部分を取り出しています。</p>

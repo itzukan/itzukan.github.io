@@ -13,7 +13,8 @@
   <script defer src="/assets/it-passport-quiz.js?v=2"></script>
   <script defer src="/assets/material-feedback.js"></script>
   <link rel="stylesheet" href="/assets/related-materials.css">
-<link rel="stylesheet" href="/assets/materials-header.css?v=10"><script defer src="/assets/materials-header.js?v=10"></script><script defer src="/assets/material-pin-sync.js?v=15"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
+<link rel="stylesheet" href="/assets/materials-header.css?v=10"><script defer src="/assets/materials-header.js?v=10"></script><script defer src="/assets/material-pin-sync.js?v=15"></script><script defer src="/assets/materials-search.js?v=8"></script><link rel="stylesheet" href="/assets/material-risk.css">
+</head>
 <body>
   <header data-library-header class="wrap">
     <a href="/materials/">IT図鑑トップ</a>
@@ -24,6 +25,16 @@
     <p class="topic">セキュリティ・認証</p>
     <h1>PHP2Shellから学ぶ認証前の脆弱性対策</h1>
     <p class="lead">IPAの注意喚起を基に、ログインを強くしても別途必要なサーバーの更新を学びます。</p>
+    <section class="material-risk" id="risk-example" aria-labelledby="risk-example-title">
+      <h2 id="risk-example-title">ログインを強くしても更新が抜けていたら？</h2>
+      <div class="material-risk-flow">
+        <div class="material-risk-step"><b>🖥️ 未更新の公開サーバー</b><small>ログイン前にも処理がある</small></div>
+        <span class="material-risk-arrow" aria-hidden="true">→</span>
+        <div class="material-risk-step material-risk-impact"><b>⚠ サイト停止・情報流出</b><small>公開サービスと利用者に影響</small></div>
+      </div>
+      <div class="material-risk-action"><span aria-hidden="true">✓</span><div><b>対象を確認して更新する</b><p>提供元の案内に従い、対象の環境と復旧手順を確認します。</p></div></div>
+    </section>
+
     <section class="panel topic-figure" aria-labelledby="diagram-title">
       <h2 id="diagram-title">図で仕組みを理解しよう</h2>
       <ol class="sequential">
