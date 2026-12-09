@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OPAQUEでパスワードを送らずに認証する | IT図鑑</title>
-  <meta name="description" content="利用者がパスワードを入力しても、それ自体をサーバーへ渡さずに認証する方式です。">
+  <meta name="description" content="パスワードを入力する場所は、手元の端末です。OPAQUEでは、端末とサーバーが確認用のデータをやり取りしてログインします。入力したパスワードはサーバーに渡しません。">
   <link rel="canonical" href="https://free.itzukan.com/materials/topics/opaque-login/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/it-passport-lesson.css">
@@ -13,7 +13,22 @@
   <script defer src="/assets/it-passport-quiz.js?v=2"></script>
   <script defer src="/assets/material-feedback.js"></script>
   <link rel="stylesheet" href="/assets/related-materials.css">
-<link rel="stylesheet" href="/assets/materials-header.css?v=10"><script defer src="/assets/materials-header.js?v=10"></script><script defer src="/assets/material-pin-sync.js?v=15"></script><script defer src="/assets/materials-search.js?v=8"></script><link rel="stylesheet" href="/assets/material-risk.css">
+<link rel="stylesheet" href="/assets/materials-header.css?v=10"><script defer src="/assets/materials-header.js?v=10"></script><script defer src="/assets/material-pin-sync.js?v=15"></script><script defer src="/assets/materials-search.js?v=8"></script><style>
+  .opaque-controls { display:flex; flex-wrap:wrap; gap:.5rem; margin:1rem 0; }
+  .opaque-stage { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr); gap:.35rem; align-items:center; }
+  .opaque-node { display:grid; gap:.4rem; text-align:center; padding:.5rem .25rem; background:#e8f1fa; color:#172d43; border:1px solid #839bb4; border-radius:.5rem; }
+  .opaque-input { background:#fff; border-radius:.25rem; padding:.15rem; font-size:.8rem; }
+  .opaque-packet { position:relative; z-index:1; justify-self:center; border-radius:.3rem; background:#ffd98c; color:#352407; padding:.2rem .3rem; white-space:nowrap; font-size:.76rem; font-weight:750; }
+  .opaque-node:last-child { grid-column:3; grid-row:1; }
+  .opaque-packet { grid-column:2; grid-row:1; }
+  .opaque-packet[hidden] { display:none; }
+  .opaque-controls [data-match="true"], .opaque-demo[data-result="success"] [data-server-state] { background:#d6f3e3; color:#154632; border-color:#478269; }
+  .opaque-controls [data-match="false"], .opaque-demo[data-result="failure"] [data-server-state] { background:#ffe1e8; color:#781a34; border-color:#ac4e66; }
+  .opaque-controls button { border:1px solid; }
+  .opaque-controls [data-playback]:disabled { opacity:.55; cursor:default; }
+  .opaque-status { margin:.75rem 0 0; min-height:3.2em; }
+</style>
+<script defer src="/assets/opaque-login-demo.js"></script>
 </head>
 <body>
   <header data-library-header class="wrap">
@@ -24,28 +39,31 @@
   <main class="wrap" data-feedback-material="topic-opaque-login">
     <p class="topic">セキュリティ・認証</p>
     <h1>OPAQUEでパスワードを送らずに認証する</h1>
-    <p class="lead">利用者がパスワードを入力しても、それ自体をサーバーへ渡さずに認証する方式です。</p>
-    <section class="material-risk" id="risk-example" aria-labelledby="risk-example-title">
-      <h2 id="risk-example-title">偽の画面にパスワードを入力すると？</h2>
-      <div class="material-risk-flow">
-        <div class="material-risk-step"><b>⌨️ 偽の入力画面</b><small>パスワードを入力</small></div>
-        <span class="material-risk-arrow" aria-hidden="true">→</span>
-        <div class="material-risk-step material-risk-impact"><b>👤 偽サイトの運営者</b><small>入力された内容を取得できる</small></div>
-      </div>
-      <div class="material-risk-action"><span aria-hidden="true">✓</span><div><b>いつもの入口からログイン</b><p>会社指定のURLやブックマークを使います。</p></div></div>
-    </section>
-
+    <p class="lead">パスワードを入力する場所は、手元の端末です。OPAQUEでは、端末とサーバーが確認用のデータをやり取りしてログインします。入力したパスワードはサーバーに渡しません。</p>
     <section class="panel topic-figure" aria-labelledby="diagram-title">
-      <h2 id="diagram-title">図で仕組みを理解しよう</h2>
-      <ol class="sequential">
-        <li><span class="topic-icon" aria-hidden="true">⌨️</span><strong>利用者が端末で入力</strong></li>
-        <li><span class="topic-icon" aria-hidden="true">🔄</span><strong>クライアントとサーバーが暗号プロトコルを実行</strong></li>
-        <li><span class="topic-icon" aria-hidden="true">✅</span><strong>双方が共有鍵を確立</strong></li>
-      </ol>
+      <h2 id="diagram-title">パスワードを入れてから、ログインするまで</h2>
+      <div class="opaque-demo">
+        <div class="opaque-controls">
+          <button type="button" data-match="true">合っている場合を再生</button>
+          <button type="button" data-match="false">間違っている場合を再生</button>
+          <button type="button" data-playback disabled>一時停止</button>
+        </div>
+        <div class="opaque-stage">
+          <div class="opaque-node"><b>手元の端末</b><span class="opaque-input">パスワード ●●●●</span></div>
+          <span class="opaque-packet" aria-hidden="true" hidden></span>
+          <div class="opaque-node"><b>サーバー</b><span class="opaque-input" data-server-state>確認前</span></div>
+        </div>
+        <p class="opaque-status" role="status">最後にサーバーへ送るのは、端末が作った「認証の証明」です。パスワードが合うと、端末は登録時の鍵を取り出し、その鍵から今回の通信専用の確認データを作れます。</p>
+        <noscript><p>端末から確認を始め、サーバーが返事を送ります。入力が合っていれば端末は証明を返せます。入力が違えば端末側で止まります。</p></noscript>
+      </div>
+    </section>
+    <section class="panel" id="risk-example" aria-labelledby="risk-example-title">
+      <h2 id="risk-example-title">偽の入力画面には注意</h2>
+      <p>偽サイトに入力すると、その画面でパスワードを読み取られるおそれがあります。ログインはいつものブックマークなどから始めます。</p>
     </section>
     <section class="panel" aria-labelledby="point-title">
-      <h2 id="point-title">ポイント</h2>
-      <p>OPAQUEはパスワード認証付き鍵交換です。登録時の記録を使い、認証時にサーバーへ平文のパスワードを渡さずに双方を認証します。利用者を偽サイトから自動で守るわけではありません。</p>
+      <h2 id="point-title">「認証の証明」の中身は？</h2>
+      <p>証明の中身は、端末とサーバーの今回のやり取りから、認証用の鍵を使って作った短い確認データ（認証タグ）です。サーバーは自分で計算した値と照合します。認証タグの送信で、パスワードや認証用の鍵そのものが渡ることはありません。</p>
     </section>
     <section class="panel" aria-labelledby="quiz-title">
       <h2 id="quiz-title">確認問題</h2>
