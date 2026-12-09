@@ -3,45 +3,83 @@
 <head><script>(function(){var m=document.cookie.match(/(?:^|;\s*)itzukan_theme_hint=(dark|light)(?:;|$)/);var t=m&&m[1];if(!t)try{t=localStorage.getItem('itzukan-display-theme-hint-v1')||localStorage.getItem('itzukan-guest-display-theme');}catch(e){}if(t==='light'||t==='dark')document.documentElement.dataset.displayTheme=t;})();</script><style>:root[data-display-theme="light"]{background:#f6f8fc;color-scheme:light}</style>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="翌朝の在宅勤務に備えて会社の資料を自分宛てに送りたい。見る人が自分だけでも、資料を置く場所によって、会社が管理できる範囲が変わります。">
+  <meta name="description" content="会社が閲覧権限を止めても、私用メールに添付した顧客資料のコピーは残ります。何が漏れるか、会社の共有フォルダーと見比べます。">
   <link rel="canonical" href="https://free.itzukan.com/materials/telework/work-files/">
   <script defer src="/assets/analytics.js"></script>
   <title>会社の資料を私用メールに送ってもいい？ | IT図鑑</title>
   <link rel="stylesheet" href="../assets/styles.css?v=3">
   <script type="module" src="../assets/lesson.mjs"></script>
   <link rel="stylesheet" href="/assets/related-materials.css">
-<link rel="stylesheet" href="/assets/materials-header.css?v=10"><script defer src="/assets/materials-header.js?v=10"></script><script defer src="/assets/material-pin-sync.js?v=15"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
+<link rel="stylesheet" href="/assets/materials-header.css?v=10"><script defer src="/assets/materials-header.js?v=10"></script><script defer src="/assets/material-pin-sync.js?v=15"></script><script defer src="/assets/materials-search.js?v=8"></script><style>
+  .file-risk { margin:1rem 0; }
+  .file-risk figcaption { font-weight:750; margin-bottom:.7rem; }
+  .file-risk-compare { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem; }
+  .file-risk-screen { --surface:#e6f4ef; --heading:#164d3a; min-width:0; overflow:hidden; border:1px solid var(--heading); border-radius:.6rem; background:#fff; color:#172b42; }
+  .file-risk-screen.is-private { --surface:#fde4e9; --heading:#85283e; }
+  .file-risk-screen h3 { margin:0; padding:.5rem; background:var(--surface); color:var(--heading); font-size:.9rem; }
+  .file-risk-content { padding:.55rem; display:grid; gap:.4rem; text-align:center; }
+  .file-risk-document { display:grid; justify-items:center; align-content:center; gap:.15rem; min-height:5.2rem; border:1px solid #a7b6c5; border-radius:.35rem; background:#f1f5f9; font-size:.84rem; }
+  .file-risk-document span { font-size:1.65rem; }
+  .file-risk-screen strong { color:var(--heading); font-size:.84rem; }
+  .file-risk-consequence { margin:.65rem 0 0; }
+  .file-actions { display:grid; gap:.75rem; }
+  .file-action { display:grid; grid-template-columns:auto minmax(0,1fr); gap:.65rem; align-items:start; border:1px solid #8196aa; border-radius:.55rem; padding:.7rem; }
+  .file-action-icon { font-size:1.35rem; line-height:1.25; }
+  .file-action h3 { margin:0 0 .25rem; font-size:1rem; }
+  .file-action p { margin:.25rem 0; }
+  .file-report { display:flex; flex-wrap:wrap; gap:.35rem; list-style:none; margin:.45rem 0 0; padding:0; }
+  .file-report li { border:1px solid #8196aa; border-radius:.35rem; padding:.1rem .45rem; font-size:.875rem; }
+</style></head>
 <body>
   <header data-library-header><a href="/materials/">IT図鑑トップ</a><a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a><a href="../">テレワーク教材一覧</a></header>
   <main data-theme="TW-06">
     <section class="hero">
       <p class="meta">06 · 会社資料</p>
       <h1>会社の資料を私用メールに送ってもいい？</h1>
-      <p class="lede">翌朝の在宅勤務に備えて会社の資料を自分宛てに送りたい。見る人が自分だけでも、資料を置く場所によって、会社が管理できる範囲が変わります。</p>
+      <p class="lede">私用メールに添付した顧客名簿は、会社が元のファイルを閲覧できなくしても、受信箱にコピーが残ります。</p>
     </section>
-    <section class="panel">
-      <h2>資料をどこに置くかで、管理できる人が変わる</h2>
-      <figure class="lesson-diagram">
-        <figcaption>会社が指定した保管先</figcaption>
-        <ol class="diagram-path">
-          <li><span aria-hidden="true">📄</span>会社資料</li>
-          <li><span aria-hidden="true">📁</span>指定の保管先</li>
-          <li><span aria-hidden="true">🏢</span>会社が権限を管理</li>
-        </ol>
+    <section class="panel" aria-labelledby="file-risk-title">
+      <h2 id="file-risk-title">会社が閲覧権限を止めたあと、資料はどうなる？</h2>
+      <figure class="file-risk">
+        <figcaption>同じ顧客名簿を、自宅で見ようとした場合</figcaption>
+        <div class="file-risk-compare">
+          <div class="file-risk-screen">
+            <h3>🏢 会社の共有フォルダー</h3>
+            <div class="file-risk-content">
+              <div class="file-risk-document"><span aria-hidden="true">🔒</span>顧客名簿.xlsx</div>
+              <strong>閲覧できない</strong>
+            </div>
+          </div>
+          <div class="file-risk-screen is-private">
+            <h3>✉️ 私用メールの受信箱</h3>
+            <div class="file-risk-content">
+              <div class="file-risk-document"><span aria-hidden="true">📎</span>顧客名簿.xlsx</div>
+              <strong>添付のコピーは開ける</strong>
+            </div>
+          </div>
+        </div>
       </figure>
-      <figure class="lesson-diagram">
-        <figcaption>私用メールに転送</figcaption>
-        <ol class="diagram-path">
-          <li><span aria-hidden="true">📄</span>会社資料</li>
-          <li><span aria-hidden="true">✉️</span>個人の受信箱</li>
-          <li><span aria-hidden="true">⚠️</span>会社の管理外になる場合</li>
-        </ol>
-      </figure>
+      <p class="file-risk-consequence"><strong>⚠ 私用メールが乗っ取られると、顧客の氏名や連絡先が流出するおそれがあります。</strong> 元ファイルの閲覧権限を止めても、添付のコピーは回収できません。</p>
     </section>
-    <section class="panel">
-      <h2>どうすればいい？</h2>
-      <p>転送する前に社内ルールを確認し、会社が許可した保存先や、自宅からのアクセス方法を使います。分からなければ、どの資料をいつまでに使いたいかを上長や担当者へ伝えて相談します。</p>
-      <p>すでに送った場合は、会社の手順に従って、宛先・送った時刻・資料の種類を報告します。</p>
+    <section class="panel" aria-labelledby="file-actions-title">
+      <h2 id="file-actions-title">どうすればいい？</h2>
+      <div class="file-actions">
+        <article class="file-action">
+          <span class="file-action-icon" aria-hidden="true">📁</span>
+          <div>
+            <h3>送る前は、会社指定の共有先を使う</h3>
+            <p>自宅からの開き方が分からなければ、上長や担当者に<strong>どの資料を・いつまでに使いたいか</strong>を伝えて相談します。</p>
+          </div>
+        </article>
+        <article class="file-action">
+          <span class="file-action-icon" aria-hidden="true">☎️</span>
+          <div>
+            <h3>送ってしまったら、すぐ社内に報告する</h3>
+            <p>会社の手順に沿って、次の3点を伝えます。</p>
+            <ul class="file-report"><li>送り先</li><li>送った時刻</li><li>資料の種類</li></ul>
+          </div>
+        </article>
+      </div>
     </section>
     <section class="panel telework-paid" aria-labelledby="telework-paid-title">
       <h2 id="telework-paid-title">テレワークの準備とトラブル対応を学ぶ</h2>

@@ -497,17 +497,17 @@
   {
     "path": "/materials/topics/oauth-and-oidc/",
     "title": "OpenID Connect（OIDC）とは？OAuthとの違い",
-    "searchText": "● 無料図解＋確認問題 OpenID Connect（OIDC）とは？OAuthとの違い 予定表アプリを例に、ログインした人を確認する仕組みと、予定表を読む許可の違いを見比べます。 初心者向け セキュリティ・認証 教材を見る OpenID Connect（OIDC）とは？OAuthとの違い 図で仕組みを理解しよう ログインして、予定を読み出すまで ポイント 確認問題 Open ID Connect 認証 認可 IDトークン アクセストークン"
+    "searchText": "● 無料図解＋確認問題 OpenID Connect（OIDC）とは？OAuthとの違い 予定表アプリを例に、ログインした人を確認する仕組みと、予定表を読む許可の違いを見比べます。 初心者向け セキュリティ・認証 教材を見る OpenID Connect（OIDC）とは？OAuthとの違い 予定を読む許可だけでログインさせると？ 図で仕組みを理解しよう ログインして、予定を読み出すまで ポイント 確認問題 Open ID Connect 認証 認可 IDトークン アクセストークン"
   },
   {
     "path": "/materials/topics/oidc-vs-saml/",
     "title": "OpenID Connect（OIDC）とSAMLの違い",
-    "searchText": "● 無料図解＋確認問題 OpenID Connect（OIDC）とSAMLの違い 同じ会社アカウントでアプリに入る例から、IDトークンとSAMLアサーションを見比べます。 セキュリティ・認証 教材を見る OpenID Connect（OIDC）とSAMLの違い 💡 IDトークンとSAMLアサーションを見比べる 確認問題 OpenID Connect OIDC SAML 違い SSO IDトークン アサーション ログイン連携"
+    "searchText": "● 無料図解＋確認問題 OpenID Connect（OIDC）とSAMLの違い 同じ会社アカウントでアプリに入る例から、IDトークンとSAMLアサーションを見比べます。 セキュリティ・認証 教材を見る OpenID Connect（OIDC）とSAMLの違い 別のアプリ向けのログイン結果を受け入れると？ 💡 IDトークンとSAMLアサーションを見比べる 確認問題 OpenID Connect OIDC SAML 違い SSO IDトークン アサーション ログイン連携"
   },
   {
     "path": "/materials/topics/sso-saml-oauth/",
     "title": "SAMLとOAuthの違いとは？",
-    "searchText": "● 無料図解＋確認問題 SAMLとOAuthの違いとは？ 会社のシングルサインオン（SSO）と、日程調整アプリに予定表を読む許可を渡す流れを見比べます。 初心者向け セキュリティ・認証 教材を見る SAMLとOAuthの違いとは？ 💡 ログインとアクセス許可を見比べる SSO（シングルサインオン）とは？ 確認問題 SAML 2.0 OAuth 2.0 OAuth SAML 違い SSO シングルサインオン 認証 認可"
+    "searchText": "● 無料図解＋確認問題 SAMLとOAuthの違いとは？ 会社のシングルサインオン（SSO）と、日程調整アプリに予定表を読む許可を渡す流れを見比べます。 初心者向け セキュリティ・認証 教材を見る SAMLとOAuthの違いとは？ 予定表への許可を広く渡すと？ 💡 ログインとアクセス許可を見比べる SSO（シングルサインオン）とは？ 確認問題 SAML 2.0 OAuth 2.0 OAuth SAML 違い SSO シングルサインオン 認証 認可"
   },
   {
     "path": "/materials/it-passport/break-even/",

@@ -13,7 +13,8 @@
   <script defer src="/assets/it-passport-quiz.js?v=2"></script>
   <script defer src="/assets/material-feedback.js"></script>
   <link rel="stylesheet" href="/assets/related-materials.css">
-<link rel="stylesheet" href="/assets/materials-header.css?v=10"><script defer src="/assets/materials-header.js?v=10"></script><script defer src="/assets/material-pin-sync.js?v=15"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
+<link rel="stylesheet" href="/assets/materials-header.css?v=10"><script defer src="/assets/materials-header.js?v=10"></script><script defer src="/assets/material-pin-sync.js?v=15"></script><script defer src="/assets/materials-search.js?v=8"></script><link rel="stylesheet" href="/assets/material-risk.css">
+</head>
 <body>
   <header data-library-header class="wrap">
     <a href="/materials/">IT図鑑トップ</a>
@@ -24,6 +25,16 @@
     <p class="topic">セキュリティ・認証</p>
     <h1>相互TLS（mTLS）とは？</h1>
     <p class="lead">配送サービスが注文APIに接続し、双方が相手を確認する場面です。</p>
+    <section class="material-risk" id="risk-example" aria-labelledby="risk-example-title">
+      <h2 id="risk-example-title">注文APIが接続元を確かめなかったら？</h2>
+      <div class="material-risk-flow">
+        <div class="material-risk-step"><b>💻 想定外の接続元</b><small>配送サービスか確認できていない</small></div>
+        <span class="material-risk-arrow" aria-hidden="true">→</span>
+        <div class="material-risk-step material-risk-impact"><b>📦 注文API</b><small>許可のない接続を受け入れるおそれ</small></div>
+      </div>
+      <div class="material-risk-action"><span aria-hidden="true">✓</span><div><b>接続元と操作権限を確認</b><p>相互TLSでクライアントも検証し、注文に対する操作権限はAPIで判定します。</p></div></div>
+    </section>
+
     <section class="panel topic-figure" aria-labelledby="diagram-title">
       <h2 id="diagram-title">図で仕組みを理解しよう</h2>
       <ol class="sequential">

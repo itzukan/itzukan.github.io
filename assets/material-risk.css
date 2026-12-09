@@ -1,0 +1,34 @@
+.material-risk {
+  margin: 1.25rem 0;
+  padding: clamp(.65rem, 3vw, 1rem);
+  border: 1px solid #8296ab;
+  border-radius: .7rem;
+}
+.material-risk h2 { margin: 0 0 .7rem; }
+.material-risk-flow {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+  align-items: stretch;
+  gap: clamp(.25rem, 2vw, .65rem);
+}
+.material-risk-step, .material-risk-action {
+  padding: .55rem;
+  border: 1px solid #8198ae;
+  border-radius: .45rem;
+  background: #e8f1f8;
+  color: #172b42;
+  overflow-wrap: anywhere;
+}
+.material-risk-step { display: grid; gap: .2rem; align-content: center; }
+.material-risk-impact { background: #fce4e9; color: #761e35; border-color: #a44c60; }
+.material-risk-arrow { align-self: center; font-weight: 800; }
+.material-risk-action {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  gap: .5rem;
+  margin-top: .65rem;
+  background: #e3f3eb;
+  color: #164535;
+  border-color: #568673;
+}
+.material-risk-action p { margin: .15rem 0 0; }

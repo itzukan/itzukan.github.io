@@ -10,7 +10,8 @@
   <link rel="stylesheet" href="../assets/styles.css?v=3">
   <script type="module" src="../assets/lesson.mjs"></script>
   <link rel="stylesheet" href="/assets/related-materials.css">
-<link rel="stylesheet" href="/assets/materials-header.css?v=10"><script defer src="/assets/materials-header.js?v=10"></script><script defer src="/assets/material-pin-sync.js?v=15"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
+<link rel="stylesheet" href="/assets/materials-header.css?v=10"><script defer src="/assets/materials-header.js?v=10"></script><script defer src="/assets/material-pin-sync.js?v=15"></script><script defer src="/assets/materials-search.js?v=8"></script><link rel="stylesheet" href="/assets/material-risk.css">
+</head>
 <body>
   <header data-library-header><a href="/materials/">IT図鑑トップ</a><a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a><a href="../">テレワーク教材一覧</a></header>
   <main data-theme="TW-05">
@@ -19,6 +20,16 @@
       <h1>心当たりのないログイン承認が続いたら？</h1>
       <p class="lede">自分ではログインしていないのに、会社アカウントへの承認通知が10回来ました。「承認」は、通知を出したログインを許可する操作です。</p>
     </section>
+    <section class="material-risk" id="risk-example" aria-labelledby="risk-example-title">
+      <h2 id="risk-example-title">覚えのない通知を承認したら？</h2>
+      <div class="material-risk-flow">
+        <div class="material-risk-step"><b>📲 承認通知</b><small>本人はログインしていない</small></div>
+        <span class="material-risk-arrow" aria-hidden="true">→</span>
+        <div class="material-risk-step material-risk-impact"><b>🚪 他人がログイン</b><small>会社のメールや資料を見られるおそれ</small></div>
+      </div>
+      <div class="material-risk-action"><span aria-hidden="true">✓</span><div><b>承認せず、社内窓口へ報告</b><p>時刻・回数・アカウントを伝えます。押してしまった場合は、そのことも伝えます。</p></div></div>
+    </section>
+
     <section class="panel">
       <h2>心当たりのない通知が来たときの対応</h2>
       <figure class="lesson-diagram">

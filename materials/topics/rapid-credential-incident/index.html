@@ -13,7 +13,8 @@
   <script defer src="/assets/it-passport-quiz.js?v=2"></script>
   <script defer src="/assets/material-feedback.js"></script>
   <link rel="stylesheet" href="/assets/related-materials.css">
-<link rel="stylesheet" href="/assets/materials-header.css?v=10"><script defer src="/assets/materials-header.js?v=10"></script><script defer src="/assets/material-pin-sync.js?v=15"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
+<link rel="stylesheet" href="/assets/materials-header.css?v=10"><script defer src="/assets/materials-header.js?v=10"></script><script defer src="/assets/material-pin-sync.js?v=15"></script><script defer src="/assets/materials-search.js?v=8"></script><link rel="stylesheet" href="/assets/material-risk.css">
+</head>
 <body>
   <header data-library-header class="wrap">
     <a href="/materials/">IT図鑑トップ</a>
@@ -24,6 +25,16 @@
     <p class="topic">セキュリティ・認証</p>
     <h1>AIが悪用された攻撃事例から学ぶ検知と初動</h1>
     <p class="lead">Microsoftが公表した事例を基に、認証情報と特権を守る流れを整理します。</p>
+    <section class="material-risk" id="risk-example" aria-labelledby="risk-example-title">
+      <h2 id="risk-example-title">身に覚えのない管理権限追加を見逃すと？</h2>
+      <div class="material-risk-flow">
+        <div class="material-risk-step"><b>🔑 不審な管理権限の追加</b><small>確認されずに残る</small></div>
+        <span class="material-risk-arrow" aria-hidden="true">→</span>
+        <div class="material-risk-step material-risk-impact"><b>🗂️ データや設定へアクセス</b><small>閲覧や変更の範囲が広がるおそれ</small></div>
+      </div>
+      <div class="material-risk-action"><span aria-hidden="true">✓</span><div><b>窓口へ報告し、記録を確認</b><p>誰がいつ権限を追加したかを確認し、必要に応じてアクセスを止めます。</p></div></div>
+    </section>
+
     <section class="panel topic-figure" aria-labelledby="diagram-title">
       <h2 id="diagram-title">図で仕組みを理解しよう</h2>
       <ol class="sequential">
