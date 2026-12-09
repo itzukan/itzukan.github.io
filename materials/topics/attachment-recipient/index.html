@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ja">
+<head><script>(function(){var m=document.cookie.match(/(?:^|;\s*)itzukan_theme_hint=(dark|light)(?:;|$)/);var t=m&&m[1];if(!t)try{t=localStorage.getItem('itzukan-display-theme-hint-v1')||localStorage.getItem('itzukan-guest-display-theme');}catch(e){}if(t==='light'||t==='dark')document.documentElement.dataset.displayTheme=t;})();</script><style>:root[data-display-theme="light"]{background:#f6f8fc;color-scheme:light}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>添付した見積書、宛名は合ってる？｜送信前の誤送信チェック | IT図鑑</title>
+  <meta name="description" content="見積書の誤送信で個人情報や取引条件が漏れると、対応コストや取引先の信用にどう響くか。事例と送信前の確認方法を図解します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/topics/attachment-recipient/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/fe-security-case.css">
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+  <link rel="stylesheet" href="/assets/related-materials.css">
+<link rel="stylesheet" href="/assets/materials-header.css?v=10"><script defer src="/assets/materials-header.js?v=10"></script><script defer src="/assets/material-pin-sync.js?v=15"></script><script defer src="/assets/materials-search.js?v=8"></script><style>
+.misdelivery { margin-inline: 0; }
+.misdelivery-scene { display:grid; grid-template-columns:.75fr .95fr 1.3fr; gap:.45rem; align-items:stretch; text-align:center; font-weight:700; }
+.misdelivery-sender,.misdelivery-recipient { display:grid; place-content:center; gap:.3rem; border:1px solid currentColor; border-radius:.65rem; padding:.45rem .15rem; }
+.misdelivery-sender { grid-row:span 2; }
+.misdelivery-sender span,.misdelivery-recipient span { font-size:clamp(1.4rem, 5vw, 2.5rem); }
+.misdelivery-route { display:grid; place-content:center; gap:.15rem; }
+.misdelivery-route span { white-space:nowrap; font-size:clamp(.8rem, 3.5vw, 1.6rem); }
+.misdelivery-scene .intended { opacity:.8; }
+.misdelivery-scene .misdirected { background:#582333; color:#fff0f1; border-radius:.65rem; padding-block:.35rem; }
+.misdelivery-loss { margin-top:1rem; border:1px solid #db8695; border-radius:.7rem; padding:.65rem; background:#361c2a; color:#ffe8ed; }
+.misdelivery-loss h3 { margin:0 0 .55rem; color:inherit; font-size:.95rem; }
+.misdelivery-effects { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.4rem; padding:0; list-style:none; margin:0; }
+.misdelivery-effects li { border:1px solid #db8695; background:#522333; color:#ffe8ed; border-radius:.55rem; padding:.5rem .25rem; text-align:center; font-size:.82rem; line-height:1.4; }
+.misdelivery-effects span { display:block; font-size:1.45rem; }
+.misdelivery-effects strong { display:block; color:inherit; }
+.recipient-illustration { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:.45rem; margin:1rem 0; }
+.recipient-window { align-self:stretch; overflow:hidden; border:1px solid #7a92a9; border-radius:.6rem; background:#f3f6fa; color:#172b40; }
+.recipient-window h3 { margin:0; padding:.4rem .5rem; background:#dbe6f1; color:#182e42; font-size:.85rem; }
+.recipient-window-body { padding:.5rem; font-size:.83rem; overflow-wrap:anywhere; }
+.recipient-window-body small { display:block; line-height:1.4; }
+.recipient-window-body b { display:block; margin-top:.35rem; padding:.25rem; border-radius:.3rem; }
+.recipient-window-body .wrong { background:#f9dce1; color:#852239; }
+.recipient-window-body .expected { background:#d7f1e5; color:#16503a; }
+.recipient-sheet { background:white; border:1px solid #afbecc; border-radius:.15rem; padding:.35rem; box-shadow:0 2px 0 #cbd7e2; }
+.recipient-sheet p { margin:.15rem 0; }
+.recipient-mismatch { text-align:center; font-weight:800; line-height:1.15; }
+.recipient-mismatch span { display:block; font-size:1.4rem; }
+.recipient-action { margin:.75rem 0; }
+.misdelivery figcaption { margin-top:.75rem; font-size:.9rem; }
+</style></head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/categories/#security">セキュリティ</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="topic-attachment-recipient">
+    <p class="topic">セキュリティ</p>
+    <h1>添付した見積書、宛名は合ってる？｜送信前の誤送信チェック</h1>
+    <figure class="panel misdelivery" aria-labelledby="risk-title">
+      <h2 id="risk-title">見積書を送り間違えると？</h2>
+      <div class="misdelivery-scene" role="img" aria-label="自社の見積書は、本来の宛先には届かず、別の取引先に届いて開封されます。担当者の個人情報や取引条件が相手に見えてしまいます。">
+        <div class="misdelivery-sender"><span aria-hidden="true">💻</span>自社</div>
+        <div class="misdelivery-route intended"><span aria-hidden="true">┈┈✕┈┈▷</span><small>届かない</small></div>
+        <div class="misdelivery-recipient intended"><span aria-hidden="true">🏢</span>本来の取引先</div>
+        <div class="misdelivery-route misdirected"><span aria-hidden="true">📄 ━➜</span><small>誤送信</small></div>
+        <div class="misdelivery-recipient misdirected"><span aria-hidden="true">🏢 📂</span>別の取引先が開封</div>
+      </div>
+      <div class="misdelivery-loss">
+        <h3>⚠ 誤送信で会社が被る損失</h3>
+        <ul class="misdelivery-effects">
+          <li><span aria-hidden="true">🔓</span><strong>情報が漏れる</strong>個人情報・取引条件</li>
+          <li><span aria-hidden="true">⏱️</span><strong>対応に時間を奪われる</strong>調査・取引先への説明</li>
+          <li><span aria-hidden="true">📉</span><strong>信用を失う</strong>次の発注にも影響</li>
+        </ul>
+      </div>
+      <figcaption>担当者の氏名や直通番号、値引き条件が載った見積書を、別の会社に送ってしまった例です。</figcaption>
+    </figure>
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">送信直前に、宛先と添付を開いて照合する</h2>
+      <p>北町商事の佐藤さんに見積書を送る前に、下書きと添付PDFを開きます。</p>
+      <div class="recipient-illustration">
+        <div class="recipient-window">
+          <h3>✉️ メール下書き</h3>
+          <div class="recipient-window-body">
+            <small>宛先　佐藤さん</small>
+            <small>sato@higashi.example</small>
+            <b class="wrong">✕ 東町商事</b>
+          </div>
+        </div>
+        <div class="recipient-mismatch"><span aria-hidden="true">≠</span>不一致</div>
+        <div class="recipient-window">
+          <h3>📎 添付PDF</h3>
+          <div class="recipient-window-body">
+            <div class="recipient-sheet">
+              <p>見積書</p>
+              <b class="expected">✓ 北町商事 御中</b>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="callout recipient-action"><strong>送信を止める → 宛先を北町商事に直す → PDFと再照合</strong></p>
+      <p>表示名は同じ「佐藤」でも、アドレスが属する会社が違います。取引先の連絡先で正しいアドレスを確かめます。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="2" data-correct="正解。取引先の連絡先とPDFの宛名を照合します。宛先が確かめられるまで送信を保留します。" data-retry="表示名やファイル名だけでは、相手の会社は確かめられません。">
+        <fieldset><legend>同じ「田中」という表示名の候補が2件あります。南川社向けのPDFを添付したとき、送信前に何を確認しますか？</legend>
+          <label><input type="radio" name="answer" value="1" required>候補のうち、最近メールを送った田中さんか</label>
+          <label><input type="radio" name="answer" value="2" required>選んだアドレスとPDFの宛名が、どちらも南川社のものか</label>
+          <label><input type="radio" name="answer" value="3" required>添付ファイルの名前が「見積書.pdf」になっているか</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+    </section>
+    <section class="panel" id="paid-practice" aria-labelledby="paid-practice-title">
+      <h2 id="paid-practice-title">社員が最初に社外へ資料を送る前に</h2>
+      <p>新人や新しく送付を担当する人に、最初の社外送付の前に取り組んでもらえる実習です。「仕事のファイル誤送信を防ぐ｜送信前の実務5問」では、別の会社の見積書、社内メモが残った資料、外部にも公開された共有リンクなどを見て、どこを確かめ、いつ送信を止めるかを練習します。</p>
+      <p><strong>有料実習・税込300円</strong>　全5問・約10〜15分</p>
+      <p><a href="https://premium.itzukan.com/courses/file-send-five/#sample">購入前に、問題と選択肢を見る →</a></p>
+    </section>
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <ul class="related-lessons">
+        <li><a href="/materials/fe-b-security/wrong-recipient/"><strong>顧客資料を誤送信したときの初動</strong><span>送信後に確認し、社内に報告する手順。</span></a></li>
+        <li><a href="/materials/fe-b-security/share-permissions/"><strong>社外に資料を共有するときの権限</strong><span>相手と利用目的に合わせて共有範囲を決める。</span></a></li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/#security">セキュリティ教材一覧</a></footer>
+</body>
+</html>
