@@ -155,8 +155,18 @@ $('grade').addEventListener('click', () => {
   $('feedback').replaceChildren(verdict, document.createTextNode(correct
     ? '列名・値・並び順が一致しました。'
     : '列名・行数・値・並び順を確認してください。'));
+  const revealVerdict = () => {
+    const bounds = $('feedback').getBoundingClientRect();
+    const viewport = window.visualViewport;
+    const top = viewport?.offsetTop ?? 0;
+    const bottom = top + (viewport?.height ?? window.innerHeight);
+    if (bounds.top < top || bounds.bottom > bottom) {
+      $('feedback').scrollIntoView({ block: 'center' });
+    }
+  };
   if (!correct) {
     $('trialFirstCorrect').hidden = true;
+    revealVerdict();
     return;
   }
   const done = read(doneKey);
@@ -170,5 +180,6 @@ $('grade').addEventListener('click', () => {
   if (firstCorrect) $('trialFirstCorrect').hidden = false;
   $('gradeGuide').textContent = $('trialFirstCorrect').hidden
     ? '正解です！次の問題に進むか、SQLを書き換えて復習できます。' : '';
+  revealVerdict();
 });
 route();worker=new Worker('./worker.js?v=trial-parity-1');send('init').then(()=>{ready=true;$('run').disabled=false;gradeState();$('status').textContent='準備完了'}).catch(e=>{$('status').textContent='SQLiteの読み込みに失敗しました：'+e.message});})();
