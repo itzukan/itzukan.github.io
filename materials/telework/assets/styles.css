@@ -31,3 +31,18 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:750}label.choice{display
 .telework-paid{margin-top:1rem}
 .telework-paid .button{background:#f0cf79;border-color:#f0cf79;color:#0c1424;text-decoration:none}
 .telework-paid .button:hover{background:#ffe3a3;border-color:#ffe3a3}
+
+@media screen {
+  :root[data-display-theme="light"] { color-scheme: light; background: #f6f8fc; color: #172b42; }
+  :root[data-display-theme="light"] header { border-color: #8196aa; }
+  :root[data-display-theme="light"] :is(a, strong, .meta, .arrow, .lesson-diagram figcaption) { color: #075872; }
+  :root[data-display-theme="light"] a:hover { color: #063749; }
+  :root[data-display-theme="light"] :is(.lede, footer) { color: #405572; }
+  :root[data-display-theme="light"] :is(.card, .panel) { background: #fff; border-color: #8196aa; }
+  :root[data-display-theme="light"] :is(.diagram-path li, .route span:not(.arrow)) { background: #e8f1f8; border-color: #7891aa; }
+  :root[data-display-theme="light"] .diagram-path li+li::before { color: #075872; }
+  :root[data-display-theme="light"] dt { color: #704712; }
+  :root[data-display-theme="light"] button[aria-pressed=false] { color: #075872; border-color: #7891aa; }
+  :root[data-display-theme="light"] :is(a, button, input):focus-visible { outline-color: #95600b; }
+  :root[data-display-theme="light"] .telework-paid .button { color: #172b42; }
+}
