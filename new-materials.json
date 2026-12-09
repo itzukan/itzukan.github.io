@@ -1,12 +1,12 @@
 {
   "paths": [
+    "/materials/topics/attachment-recipient/",
     "/materials/network/vpn/",
     "/materials/fe/password-salt/",
     "/materials/fe/parity-bit/",
     "/materials/fe/transaction-read-anomalies/",
     "/materials/fe/state-transition-testing/",
     "/materials/fe/shared-exclusive-lock/",
-    "/materials/fe/page-replacement/",
-    "/materials/fe/hash-table-collision/"
+    "/materials/fe/page-replacement/"
   ]
 }
