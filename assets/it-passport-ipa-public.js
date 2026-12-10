@@ -9,6 +9,32 @@
   const source = panel.querySelector('#ipa-source');
   const study = panel.querySelector('#ipa-study');
   const labels = ['ア', 'イ', 'ウ', 'エ'];
+  const series6 = [
+    { number: 1, page: 2, correct: 3,
+      prompt: "マーケティングオートメーション（MA）の活用として適切なものはどれですか？",
+      choices: ["蓄積した大量のデータを分析して事業戦略に使う","販売した商品単位で販売情報を集計・分析する","ソフトウェアロボットに定型的な手作業を代行させる","見込み顧客を見つけ、獲得し、関心を高める活動を効率化する"],
+      reasons: ["データ分析で意思決定を支援するBIなどの例です。","販売時点のデータを収集・活用するPOSなどの例です。","定型操作の代行はRPAの例です。","MAは見込み顧客の獲得や育成などのマーケティング活動を自動化・効率化します。"] },
+    { number: 3, page: 3, correct: 2,
+      prompt: "先に将来の目標を定め、そこから逆算して今やるべきことを考える方法はどれですか？",
+      choices: ["PoC","PoV","バックキャスティング","フォアキャスティング"],
+      reasons: ["PoCは概念やアイデアの実現可能性を検証します。","PoVは事業などにとっての価値を確かめます。","目指す未来を起点に、そこへ至る道筋と今の行動を考えます。","現状や過去の傾向を基に将来を見通す方法です。"] },
+    { number: 4, page: 3, correct: 1,
+      prompt: "金融にインターネットなどの技術を取り入れ、新しい金融サービスを提供する動きは何と呼ばれますか？",
+      choices: ["オムニチャネル","フィンテック","ブロックチェーン","ワントゥワンマーケティング"],
+      reasons: ["店舗やWebなど複数の窓口を連携させる考え方です。","フィンテックは金融と技術を組み合わせ、新しいサービスや価値を生む取組です。","ブロックチェーンは取引の記録に使える技術の一つです。","顧客一人ひとりに合わせた販売・販促を行う考え方です。"] },
+    { number: 5, page: 3, correct: 1,
+      prompt: "ベンチャーキャピタルの説明はどれですか？",
+      choices: ["他社と共同出資して会社を作る手法","成長が見込まれる新興企業に出資し、株式の売却益などを目指す企業","外部機関と知識や技術を持ち寄り、新しい市場や技術を生む手法","期限を決めて社内の関係部門から人を集める組織"],
+      reasons: ["共同で事業会社を設けるジョイントベンチャーなどの説明です。","ベンチャーキャピタルは新興企業に成長資金を提供し、株式の売却などで利益を得ることを目指します。","外部の知見や技術を取り入れるオープンイノベーションです。","特定の目的のために設けるプロジェクト組織の例です。"] },
+    { number: 6, page: 4, correct: 3,
+      prompt: "技術戦略を立て、技術開発の推進を担う経営の役職はどれですか？",
+      choices: ["CEO","CFO","COO","CTO"],
+      reasons: ["CEOは経営全体の最高責任者です。","CFOは財務の最高責任者です。","COOは業務執行の最高責任者です。","CTOは最高技術責任者です。技術の方針や開発に責任を持ちます。"] },
+    { number: 7, page: 4, correct: 1,
+      prompt: "システム開発の初期に、業務プロセスをモデル化する目的はどれですか？",
+      choices: ["大量のデータから統計やAIでパターンを見つける","業務の流れを可視化し、設計の前提や関係者の理解をそろえる","従業員の経験や知識を全社に広め、新しいアイデアを生む","開発に必要な人員を集め、チームを編成する"],
+      reasons: ["蓄積したデータを分析する目的です。","業務の手順や担当、情報の流れを見える形にして、認識をそろえた上でシステムを設計できます。","知識やノウハウを共有・活用するナレッジマネジメントに関わります。","プロジェクトの体制づくりに関する説明です。"] },
+  ];
   const series7 = [
     { number: 16, page: 8, correct: 1,
       prompt: "他人のメールの利用者IDとパスワードについて、不正アクセス禁止法で規制される行為の組合せはどれですか？ a 正当な理由なく、本人に無断で第三者に提供する。 b これらを無効化するマルウェアを作る。 c 本人に無断で使ってメールサーバーのメールを読む。",
@@ -835,6 +861,11 @@
       choices: ['コストや製品・サービスの品質を改善するために業務プロセスを見直す', '顧客満足度を上げるためにITサービス品質を継続的に改善する', '情報資産を洗い出し、リスクを特定・分析・評価して管理する', '製品やサービスの開発プロセスの成熟度を評価して改善する'],
       reasons: ['主に業務プロセスの改善の説明です。', '主にITサービスマネジメントの説明です。', '守るべき情報がどこにあり、どんなリスクがあるかを明らかにして、組織として対策を管理します。', '開発活動のプロセス改善の説明です。'] }
   ];
+  const editions = {
+    8: { source: '2026r08', questions: series8 },
+    7: { source: '2025r07', questions: series7 },
+    6: { source: '2024r06', questions: series6 },
+  };
   const year = panel.querySelector('#ipa-year');
   const answerSource = panel.querySelector('#ipa-answer-source');
   let questions = [];
@@ -848,7 +879,7 @@
     start.hidden = true;
     panel.querySelector('#ipa-step').textContent = '第' + (index + 1) + '問 / 全' + questions.length + '問';
     prompt.textContent = question.prompt;
-    const edition = year.value === '8' ? '2026r08' : '2025r07';
+    const edition = editions[year.value].source;
     const sourceBase = 'https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/' + edition;
     source.href = sourceBase + '_ip_qs.pdf#page=' + question.page;
     answerSource.href = sourceBase + '_ip_ans.pdf#page=1';
@@ -893,7 +924,7 @@
 
   start.addEventListener('click', () => {
     panel.querySelector('#ipa-summary').textContent = '';
-    const pool = [...(year.value === '8' ? series8 : series7)];
+    const pool = [...editions[year.value].questions];
     for (let i = pool.length - 1; i > 0; i -= 1) {
       const j = Math.floor(Math.random() * (i + 1));
       [pool[i], pool[j]] = [pool[j], pool[i]];
