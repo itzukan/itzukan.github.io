@@ -37,6 +37,21 @@
       prompt: 'レスポンシブWebデザインの例はどれですか？',
       choices: ['PCやスマホの画面サイズに合わせてサイトの配置が変わる', '動画再生で利用者に適した配信サーバからデータを受け取る', 'スマホの加速度センサーなどを使って歩数を測る', 'マウスを重ねると操作説明をポップアップで表示する'],
       reasons: ['画面幅に応じて列数や配置を変えることで、それぞれの端末で読みやすくできます。', '配信サーバの選択は通信負荷や応答速度の改善です。', '端末のセンサーから値を取得する機能です。', '説明を表示するツールチップの例です。'] },
+    { number: 63, page: 30, correct: 2, topic: 'バックアップから復元する',
+      url: '/materials/fe-b-security/backup-restore/',
+      prompt: 'ランサムウェアでPC内のファイルが使えなくなった場合に備えて、被害を小さくする対策はどれですか？',
+      choices: ['UPSを導入する', 'データを暗号化して保存する', 'データのバックアップを取る', 'ログインパスワードを変更する'],
+      reasons: ['UPSは停電時に電力を供給します。使えなくなったファイルを復元する装置ではありません。', '保管時の暗号化は盗み見対策です。ランサムウェアで使用不能になったファイルの復元にはバックアップが必要です。', '感染前のデータをバックアップから復元できます。バックアップ自体も巻き込まれないよう、保存先を隔離します。', 'パスワード変更はアカウント保護に役立ちますが、使えなくなったファイルは元に戻りません。'] },
+    { number: 64, page: 30, correct: 2, topic: 'ネットワーク入門',
+      url: '/materials/network/',
+      prompt: 'キャリアアグリゲーションは、どんな方法で通信を改善しますか？',
+      choices: ['移動する携帯電話の接続先を次の基地局に切り替える', '携帯電話の通信のセキュリティを強化する', '異なる周波数帯の電波を束ねて無線通信を高速化する', 'アクセスポイントを経由して無線LANの端末同士が通信する'],
+      reasons: ['基地局の切り替えはハンドオーバーです。', 'キャリアアグリゲーションの目的は通信容量や速度の向上です。', '複数の周波数帯などの搬送波を同時に使い、データを送れる幅を広げます。', 'アクセスポイントを介した端末の通信は無線LANの構成例です。'] },
+    { number: 65, page: 31, correct: 3, topic: 'DHCPとDNS',
+      url: '/materials/it-passport/dhcp-dns/',
+      prompt: 'DNSサーバが担当する処理はどれですか？',
+      choices: ['PCの代わりにインターネット上のWebサーバへ接続して応答を中継する', 'サーバとPCの間でファイルを転送する', 'PCにIPアドレスを割り当て、サブネットマスクやゲートウェイを通知する', 'ドメイン名からIPアドレスを調べたり、IPアドレスから対応するドメイン名を調べたりする'],
+      reasons: ['PCの代理でWeb通信を中継するのはフォワードプロキシです。', 'ファイル転送はFTPなどの役割です。', 'アドレスやゲートウェイの設定を配るのはDHCPです。', 'DNSは正引きでドメイン名からIPアドレスを調べます。逆引きには、対象のIPアドレスに対応するPTRレコードが必要です。'] },
     { number: 75, page: 37, correct: 3, topic: '違う相手に送る前の確認',
       url: '/materials/fe-b-security/wrong-recipient/',
       prompt: 'メールのBccに入れた宛先の扱いで正しいものはどれですか？',
@@ -45,7 +60,7 @@
   ];
   const year = panel.querySelector('#ipa-year');
   const answerSource = panel.querySelector('#ipa-answer-source');
-  let questions = series8;
+  let questions = [];
   let index = 0;
   let score = 0;
 
@@ -98,7 +113,12 @@
 
   start.addEventListener('click', () => {
     panel.querySelector('#ipa-summary').textContent = '';
-    questions = year.value === '8' ? series8 : series7;
+    const pool = [...(year.value === '8' ? series8 : series7)];
+    for (let i = pool.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    questions = pool.slice(0, 3);
     index = 0;
     score = 0;
     showQuestion();
