@@ -30,7 +30,6 @@
           <li><a href="/materials/categories/">カテゴリ別一覧</a></li>
         </ul>
       </details>
-      <a class="question-series-link" href="/materials/practice/">問題シリーズ</a>
       <a href="/materials/all/">全教材</a>
       <a href="/materials/sql/training-demo/">SQL無料体験</a>
       <a class="materials-paid-link" href="https://premium.itzukan.com/">有料教材</a>
@@ -217,6 +216,7 @@
   const tools = document.createElement('div');
   tools.className = 'materials-header-tools';
   tools.innerHTML = `
+      <a class="question-series-link" href="/materials/practice/">問題シリーズ</a>
     <button type="button" aria-label="メニュー" aria-controls="header-materials-menu" aria-expanded="false"><span class="header-dots" aria-hidden="true"></span></button>
     <button type="button" aria-label="ピン留めした教材" aria-controls="header-materials-pins" aria-expanded="false"><span class="header-bookmark" aria-hidden="true"></span></button>
     <button type="button" aria-label="検索" aria-controls="search-materials" aria-expanded="false"><span class="header-search-icon" aria-hidden="true"></span></button>`;
