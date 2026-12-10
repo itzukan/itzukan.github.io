@@ -1,75 +1,75 @@
 {
   "account": "itzukan",
-  "generatedAt": "2026-12-09T22:34:32.457617+09:00",
+  "generatedAt": "2026-12-11T00:57:34.929099+09:00",
   "periods": {
     "week": {
-      "from": "2026-12-03",
-      "to": "2026-12-09",
+      "from": "2026-12-05",
+      "to": "2026-12-11",
       "items": [
         {
           "url": "https://www.instagram.com/reel/DglhFmFu3WC/",
           "publishedAt": "2026-12-06T09:00:40+09:00",
-          "views": 3914,
+          "views": 3942,
           "title": "同じサーバーなのに、Webと管理用の接続はどうやって区別する？🤔"
         },
         {
           "url": "https://www.instagram.com/reel/Dgi8Q0XJgWR/",
           "publishedAt": "2026-12-05T09:00:29+09:00",
-          "views": 1404,
+          "views": 1413,
           "title": "ファイアウォールとは、仕組みを説明できますか？🤔"
         },
         {
           "url": "https://www.instagram.com/reel/DgoGLZwMDz-/",
           "publishedAt": "2026-12-07T09:03:18+09:00",
-          "views": 956,
+          "views": 973,
           "title": "インデックスを増やすと、DBは速くなる？ 遅くなる？🤔"
         }
       ]
     },
     "month": {
-      "from": "2026-11-10",
-      "to": "2026-12-09",
+      "from": "2026-11-12",
+      "to": "2026-12-11",
       "items": [
-        {
-          "url": "https://www.instagram.com/reel/DfinqZODh4n/",
-          "publishedAt": "2026-11-10T09:29:39+09:00",
-          "views": 71736,
-          "title": "自宅にいるのに、"
-        },
         {
           "url": "https://www.instagram.com/reel/Df5wwTwAERe/",
           "publishedAt": "2026-11-19T09:11:38+09:00",
-          "views": 15798,
+          "views": 15807,
           "title": "会社PCでWebサイトを開くとき、"
         },
         {
           "url": "https://www.instagram.com/reel/DgOWCQys-Re/",
           "publishedAt": "2026-11-27T09:01:36+09:00",
-          "views": 11599,
+          "views": 11681,
           "title": "会社のPCを自宅から操作したい。VPNにつなげば、会社の画面も表示される？💻"
+        },
+        {
+          "url": "https://www.instagram.com/reel/DglhFmFu3WC/",
+          "publishedAt": "2026-12-06T09:00:40+09:00",
+          "views": 3942,
+          "title": "同じサーバーなのに、Webと管理用の接続はどうやって区別する？🤔"
         }
       ]
     },
     "sixMonths": {
-      "from": "2026-06-10",
-      "to": "2026-12-09",
+      "from": "2026-06-12",
+      "to": "2026-12-11",
       "items": [
         {
           "url": "https://www.instagram.com/reel/DfinqZODh4n/",
           "publishedAt": "2026-11-10T09:29:39+09:00",
-          "views": 71736,
+          "views": 71804,
           "title": "自宅にいるのに、"
         },
         {
           "url": "https://www.instagram.com/reel/Df5wwTwAERe/",
           "publishedAt": "2026-11-19T09:11:38+09:00",
-          "views": 15798,
+          "views": 15807,
           "title": "会社PCでWebサイトを開くとき、"
         },
         {
           "url": "https://www.instagram.com/reel/DgOWCQys-Re/",
           "publishedAt": "2026-11-27T09:01:36+09:00",
-          "views": 11599,
+          "views": 11681,
           "title": "会社のPCを自宅から操作したい。VPNにつなげば、会社の画面も表示される？💻"
         }
       ]
