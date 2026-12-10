@@ -12,8 +12,6 @@
 .daily-question button { min-height: 44px; padding: .5rem 1rem; background: #90eaf4; color: #101b2a; border: 0; border-radius: .55rem; font: inherit; font-weight: 700; cursor: pointer; }
 .daily-question :focus-visible { outline: 2px solid #90eaf4; outline-offset: 3px; }
 .daily-result:empty { margin: 0; }
-.daily-result[data-correct=true] { color: var(--display-positive, #a3f3bf); }
-.daily-result[data-correct=false] { color: var(--display-negative, #ffb4ae); }
 .daily-lesson { color: var(--display-link, #a6edf5); }
 .daily-question .daily-toggle { background: transparent; color: var(--display-link, #a6edf5); border: 1px solid #657d99; padding: .4rem .75rem; }
 .daily-toggle[aria-expanded=true] { margin-bottom: .75rem; }
@@ -22,5 +20,30 @@
 :root[data-display-theme="light"] .daily-choices label { background: var(--display-control); border-color: var(--display-border); }
 :root[data-display-theme="light"] .daily-choices label:has(input:checked) { border-color: var(--display-link); }
 :root[data-display-theme="light"] .daily-question :is(.daily-theme, .daily-lesson, .daily-toggle) { color: var(--display-link); }
-:root[data-display-theme="light"] .daily-result[data-correct=true] { color: var(--display-positive); }
-:root[data-display-theme="light"] .daily-result[data-correct=false] { color: var(--display-negative); }
+
+.daily-result[data-correct=true],
+.daily-question:has(.daily-result[data-correct=true]) .daily-toggle[aria-expanded=false] {
+  --daily-verdict-bg: #dcf8e8;
+  --daily-verdict-fg: #125037;
+  --daily-verdict-border: #4d9971;
+}
+.daily-result[data-correct=false],
+.daily-question:has(.daily-result[data-correct=false]) .daily-toggle[aria-expanded=false] {
+  --daily-verdict-bg: #ffe5e8;
+  --daily-verdict-fg: #861d35;
+  --daily-verdict-border: #bd6274;
+}
+.daily-result:not(:empty) {
+  padding: .7rem .85rem;
+  border: 1px solid var(--daily-verdict-border);
+  border-radius: .55rem;
+  background: var(--daily-verdict-bg);
+  color: var(--daily-verdict-fg);
+}
+.daily-verdict { display: block; font-size: clamp(1.25rem, 6vw, 1.65rem); line-height: 1.25; color: inherit; }
+.daily-explanation { display: block; margin-top: .4rem; }
+:root .daily-question:has(.daily-result[data-correct]) .daily-toggle[aria-expanded=false] {
+  background: var(--daily-verdict-bg);
+  color: var(--daily-verdict-fg);
+  border-color: var(--daily-verdict-border);
+}

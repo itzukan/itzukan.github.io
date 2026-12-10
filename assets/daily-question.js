@@ -121,7 +121,13 @@
     form.querySelector('fieldset').disabled = true;
     form.querySelector('button').hidden = true;
     result.dataset.correct = correct;
-    result.textContent = (correct ? '✓ 正解。' : '✕ 不正解。正解は「' + question.choices[question.answer] + '」です。') + question.explanation;
+    const badge = document.createElement('strong');
+    badge.className = 'daily-verdict';
+    badge.textContent = correct ? '✓ 正解' : '✕ 不正解';
+    const explanation = document.createElement('span');
+    explanation.className = 'daily-explanation';
+    explanation.textContent = (correct ? '' : '正解は「' + question.choices[question.answer] + '」です。 ') + question.explanation;
+    result.replaceChildren(badge, explanation);
     lesson.hidden = false;
     toggle.hidden = false;
     setExpanded(expanded);
