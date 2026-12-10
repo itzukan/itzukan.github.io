@@ -44,3 +44,83 @@
 .subject-switch a[aria-current="page"] { border-bottom: 2px solid #8beaf6; color: var(--display-ink, #eef5ff); font-weight: 750; text-decoration: none; }
 .progress-recovery { margin-top: 1rem; }
 .progress-recovery .note:empty { display: none; }
+
+#ipa-public {
+  --ipa-accent: #8beaf6;
+  --ipa-chip: #20394d;
+  --ipa-success: #99ebc8;
+  --ipa-error: #ffbaba;
+  margin-block: 1.25rem;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border-block-start: 3px solid var(--ipa-accent);
+  font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans JP", sans-serif;
+  line-height: 1.65;
+}
+:root[data-display-theme="light"] #ipa-public {
+  --ipa-accent: #175974;
+  --ipa-chip: #e1edf4;
+  --ipa-success: #176247;
+  --ipa-error: #a3203d;
+}
+#ipa-public [hidden], #ipa-summary:empty { display: none; }
+#ipa-title { margin: 0 0 .35rem; font-size: clamp(1.25rem, 3vw, 1.55rem); line-height: 1.35; }
+#ipa-public .note { font-size: .85rem; }
+#ipa-run {
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--display-border, #344a66);
+}
+#ipa-step { margin: 0 0 .35rem; color: var(--ipa-accent); font-size: .82rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+#ipa-prompt { margin: 0 0 .9rem; font-size: clamp(1.12rem, 2.8vw, 1.35rem); line-height: 1.55; }
+.ipa-choices { display: grid; gap: .55rem; }
+.ipa-choices button {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  align-items: start;
+  gap: .65rem;
+  min-height: 48px;
+  padding: .6rem .75rem;
+  border: 1px solid var(--display-border, #536782);
+  border-radius: 10px;
+  background: var(--display-control, #0e192c);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.ipa-choice-label {
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: var(--ipa-chip);
+  color: var(--ipa-accent);
+  font-size: .85rem;
+  font-weight: 750;
+  min-height: 1.65rem;
+}
+.ipa-choices button:enabled { cursor: pointer; }
+.ipa-choices button:enabled:hover { border-color: var(--ipa-accent); }
+.ipa-choices button:focus-visible { outline: 2px solid var(--ipa-accent); outline-offset: 2px; }
+#ipa-feedback { margin-top: 1rem; padding: .85rem; overflow-wrap: anywhere; }
+#ipa-feedback[data-correct="true"] { --grade-color: var(--ipa-success); }
+#ipa-feedback[data-correct="false"] { --grade-color: var(--ipa-error); }
+#ipa-verdict { margin: 0; color: var(--grade-color); font-size: 1.05rem; }
+#ipa-reasons { padding-inline-start: 1.2rem; }
+#ipa-reasons li + li { margin-top: .4rem; }
+
+#setup #resume-panel:not([hidden]) {
+  padding: 1rem;
+  border: 1px solid var(--display-link, #8beaf6);
+  border-radius: 12px;
+  background: var(--display-raised, #20394d);
+}
+#setup #resume-panel h2 { margin-top: 0; }
+#setup .dojo-practice-mode,
+#setup .dojo-finish-mode {
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border-block-start: 3px solid var(--display-link, #8beaf6);
+}
+#setup .dojo-finish-mode { border-block-start-color: var(--display-warning, #b59852); }
+#setup .dojo-practice-mode h2,
+#setup .dojo-finish-mode h2 { margin: 0 0 .4rem; line-height: 1.4; }
+#setup .dojo-finish-mode p + p { margin-top: .55rem; }

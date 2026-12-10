@@ -221,8 +221,9 @@ window.createItPassportExam = ({ count = 100, series = 'it-passport', sync, shuf
   }
 
   function renderSetup() {
-    open.textContent = state?.finished ? '前回の結果を見る' : state ? count + '問の続きから' : count + '問通しを始める';
-    restart.hidden = !state;
+    const answered = state?.answers.filter(answer => answer !== null).length ?? 0;
+    open.textContent = state?.finished ? '前回の結果を見る' : answered ? count + '問の続きから' : count + '問通しを始める';
+    restart.hidden = !state?.finished && !answered;
     restart.disabled = loadingAccount || Boolean(cloud?.loading);
     open.disabled = loadingAccount || bank.size < count || Boolean(cloud?.loading);
     reviewResume.hidden = state?.review?.current == null;
@@ -230,21 +231,21 @@ window.createItPassportExam = ({ count = 100, series = 'it-passport', sync, shuf
     if (dailyCard) {
       const remaining = dueIds().length;
       const quick = practice?.quick;
-      const daily = practice?.daily;
       const mode = quickResult && (quick || !remaining) ? 'quick' : 'daily';
       const active = practice?.[mode];
+      const started = active && active.queue.length < active.total;
       dailyCard.hidden = loadingAccount || bank.size < count || (!quickResult && !remaining);
       dailyOpen.disabled = open.disabled;
-      get('exam-daily-label').textContent = mode === 'quick' ? '3問で練習' : '今日の復習3問';
+      get('exam-daily-label').textContent = mode === 'quick' ? '教材からランダム出題' : '今日の復習3問';
       dailyOpen.textContent = mode === 'quick'
-        ? (quick ? '3問の練習の続きから' : 'まず3問解く')
-        : (daily ? '今日の復習の続きから' : '復習を' + Math.min(3, remaining) + '問解く');
-      get('exam-daily-count').textContent = active
+        ? (started ? '教材3問の続きから' : '教材から3問解く')
+        : (started ? '今日の復習の続きから' : '復習を' + (active?.total ?? Math.min(3, remaining)) + '問解く');
+      get('exam-daily-count').textContent = started
         ? '今回の' + (mode === 'quick' ? '練習' : '復習') + 'はあと' + active.queue.length + '問。'
         : mode === 'quick' ? 'ランダムに出題し、1問ずつ答え合わせできます。' : '復習が' + remaining + '問残っています。';
     }
-    get('exam-saved').textContent = state && !state.finished
-      ? state.answers.filter(answer => answer !== null).length + ' / ' + count + '問 回答済み'
+    get('exam-saved').textContent = answered && !state.finished
+      ? answered + ' / ' + count + '問 回答済み'
       : '';
     updateStatus();
   }
@@ -494,7 +495,7 @@ window.createItPassportExam = ({ count = 100, series = 'it-passport', sync, shuf
     get('setup').hidden = true;
     results.hidden = true;
     reviewExercise.hidden = false;
-    get('exam-review-title').textContent = batch ? (mode === 'quick' ? '3問で練習' : '今日の復習3問') : question.subject + 'の解き直し';
+    get('exam-review-title').textContent = batch ? (mode === 'quick' ? '教材からランダム出題' : '今日の復習3問') : question.subject + 'の解き直し';
     get('exam-review-back').textContent = batch ? '道場トップへ戻る' : count + '問通しの結果に戻る';
     get('exam-review-remaining').textContent = batch
       ? '第' + (batch.total - batch.queue.length + 1) + '問 / ' + batch.total + '問'

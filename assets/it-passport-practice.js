@@ -211,6 +211,7 @@
     if (sync?.signedIn()) {
       const saved = sync.snapshot();
       if (saved) {
+        if (saved.answers?.length === 0) return;
         resumable = restorePortable(saved);
         get('resume-panel').hidden = false;
         get('resume').hidden = !resumable;
@@ -218,7 +219,7 @@
         get('resume-status').textContent = resumable
           ? progressLabel(resumable) + ' · アカウントに保存済み'
           : '保存した問題が更新されています。新しい練習を始められます。';
-      } else if (syncImport && localResume()) {
+      } else if (syncImport && localResume()?.answers.length > 0) {
         get('resume-panel').hidden = false;
         get('resume-status').textContent = 'このブラウザーに途中の練習があります。';
         syncImport.hidden = false;
@@ -226,7 +227,7 @@
       return;
     }
     const saved = localResume();
-    if (!savedRaw) return;
+    if (!savedRaw || saved?.answers.length === 0) return;
     resumable = saved;
     get('resume-panel').hidden = false;
     get('restart-note').hidden = false;
