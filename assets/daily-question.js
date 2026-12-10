@@ -23,7 +23,8 @@
   function setExpanded(expanded) {
     content.hidden = !expanded;
     toggle.setAttribute('aria-expanded', String(expanded));
-    toggle.textContent = expanded ? '回答済み · 閉じる' : '回答済み · 解説を見る';
+    const verdict = result.dataset.correct === 'true' ? '✓ 正解' : '✕ 不正解';
+    toggle.textContent = expanded ? '解説を閉じる' : verdict + ' · 解説を見る';
   }
 
   toggle.addEventListener('click', () => setExpanded(content.hidden));
@@ -108,13 +109,13 @@
     }));
     try {
       const saved = localStorage.getItem(storageKey);
-      if (saved !== null && question.choices[Number(saved)]) showResult(Number(saved));
+      if (saved !== null && question.choices[Number(saved)]) showResult(Number(saved), false);
     } catch {}
     panel.hidden = false;
     return true;
   }
 
-  function showResult(answer) {
+  function showResult(answer, expanded) {
     const correct = answer === question.answer;
     form.elements.answer[answer].checked = true;
     form.querySelector('fieldset').disabled = true;
@@ -123,7 +124,7 @@
     result.textContent = (correct ? '✓ 正解。' : '✕ 不正解。正解は「' + question.choices[question.answer] + '」です。') + question.explanation;
     lesson.hidden = false;
     toggle.hidden = false;
-    setExpanded(false);
+    setExpanded(expanded);
   }
 
   form.addEventListener('submit', async event => {
@@ -134,8 +135,8 @@
     if (!question || submittedDay !== currentDay || form.querySelector('fieldset').disabled) return;
     if (selection === null) return;
     const answer = Number(selection);
-    showResult(answer);
-    toggle.focus();
+    showResult(answer, true);
+    result.focus();
     const measure = canMeasure();
     try {
       localStorage.setItem(storageKey, String(answer));
