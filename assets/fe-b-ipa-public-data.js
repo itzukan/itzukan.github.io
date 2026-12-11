@@ -1,4 +1,83 @@
 window.itzukanFeIpaEditions = {
+  "5": {
+    "booklet": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_b_qs.pdf",
+    "answer": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_b_ans.pdf",
+    "questions": [
+      {
+        "number": 1,
+        "page": 4,
+        "correct": 0,
+        "field": "technology",
+        "category": "繰返し",
+        "prompt": "2以上の整数Nを受け取り、N以下の素数の一覧を返します。外側の繰返しの上限 a と、候補 i を素数から除く条件 b は？",
+        "code": "各 i を2から a まで調べる\n  素数候補 ← true\n  各 j を2から √i の整数部分まで調べる\n    if (b)\n      素数候補 ← false\n      内側の繰返しを終了\n    endif\n  繰返し終わり\n  素数候補なら i を一覧に加える\n繰返し終わり",
+        "choices": [
+          "a = N ／ b = i ÷ j の余りが0",
+          "a = N ／ b = i ÷ j の商が1ではない",
+          "a = N＋1 ／ b = i ÷ j の余りが0",
+          "a = N＋1 ／ b = i ÷ j の商が1ではない"
+        ],
+        "reasons": [
+          "N以下を調べ、2から平方根までに割り切る数が見つかれば素数から除きます。",
+          "商が1かどうかでは、割り切れるか判定できません。",
+          "割り切れる条件は合っていますが、N＋1が素数のとき余計に追加します。",
+          "上限を超えるうえ、商では割り切れるか確認できません。"
+        ]
+      },
+      {
+        "number": 2,
+        "page": 5,
+        "correct": 7,
+        "field": "technology",
+        "category": "手続",
+        "prompt": "手続2を呼び出すと、出力はどの順に並びますか？",
+        "code": "手続1:\n  A を出力\n  手続3を呼ぶ\n\n手続2:\n  手続3を呼ぶ\n  B を出力\n  手続1を呼ぶ\n\n手続3:\n  C を出力",
+        "choices": [
+          "A → B → B → C",
+          "A → C",
+          "A → C → B → C",
+          "B → A → B → C",
+          "B → C → B → A",
+          "C → B",
+          "C → B → A",
+          "C → B → A → C"
+        ],
+        "reasons": [
+          "最初に手続3を呼ぶので、先頭はCです。",
+          "手続1だけを呼んだ場合の出力です。",
+          "手続2は手続1ではなく手続3から呼び始めます。",
+          "Bの前に手続3からのCが出ます。",
+          "Bは1回だけで、先頭は手続3からのCです。",
+          "手続2の最後に手続1が呼ばれます。",
+          "手続1はAを出したあとにも手続3を呼びます。",
+          "手続3のC、手続2のB、手続1のA、手続1が呼ぶ手続3のCの順です。"
+        ],
+        "topic": "手続を呼ぶ順番",
+        "url": "/materials/fe-b/function-in-loop/"
+      },
+      {
+        "number": 3,
+        "page": 6,
+        "correct": 3,
+        "field": "technology",
+        "category": "整列",
+        "prompt": "配列 {2,1,3,5,4} をクイックソートします。最初は中央の3を基準に左右から探し、下の繰返しを抜けた直後に配列を出力します。再帰呼び出しの前、最初の出力は？",
+        "code": "i ← 1, j ← 5, 基準 ← data[3]\nwhile (true)\n  data[i] < 基準 の間、i を増やす\n  基準 < data[j] の間、j を減らす\n  if (i ≧ j)\n    繰返しを終了\n  endif\n  data[i] と data[j] を交換\n  i を1増やし、j を1減らす\nendwhile\n配列を出力\nその後、左右の範囲を再帰的に整列",
+        "choices": [
+          "1 2 3 4 5",
+          "1 2 3 5 4",
+          "2 1 3 4 5",
+          "2 1 3 5 4"
+        ],
+        "reasons": [
+          "すべての整列が済んだ結果です。この設問では再帰呼び出しより先に出力します。",
+          "左側の2と1は最初の繰返しでは交換されません。",
+          "右側の5と4も最初の繰返しでは交換されません。",
+          "iとjは両方とも値3の位置で止まります。i≧jが成り立つため交換せず、そのまま出力します。"
+        ]
+      }
+    ]
+  },
   "6": {
     "booklet": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_fe_kamoku_b_qs.pdf",
     "answer": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_fe_kamoku_b_ans.pdf",
