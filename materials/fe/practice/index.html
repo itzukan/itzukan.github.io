@@ -10,10 +10,12 @@
   <link rel="stylesheet" href="/assets/it-passport-lesson.css">
   <link rel="stylesheet" href="/assets/it-passport-exam.css?v=4">
   <script defer src="/assets/dojo-sync.js?v=8"></script>
-  <script defer src="/assets/it-passport-exam.js?v=15"></script>
-  <script defer src="/assets/it-passport-practice.js?v=28"></script>
+  <script defer src="/assets/fe-ipa-public-data.js?v=1"></script>
+  <script defer src="/assets/it-passport-ipa-public.js?v=90"></script>
+  <script defer src="/assets/it-passport-exam.js?v=19"></script>
+  <script defer src="/assets/it-passport-practice.js?v=33"></script>
   <script defer src="/assets/analytics.js?v=dojo-lesson"></script>
-  <link rel="stylesheet" href="/assets/practice-dojo.css?v=11">
+  <link rel="stylesheet" href="/assets/practice-dojo.css?v=18">
 <link rel="stylesheet" href="/assets/materials-header.css?v=11"><script defer src="/assets/materials-header.js?v=11"></script><script defer src="/assets/material-pin-sync.js?v=15"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
 <body data-dojo="fe" data-exam-count="60">
   <header data-library-header class="wrap">
@@ -23,62 +25,99 @@
   </header>
   <main class="wrap">
     <h1>基本情報道場 科目A</h1>
-    <p class="lead">科目Aのオリジナル問題を練習できます。60問通しでは、最後にまとめて答え合わせができます。</p>
+    <p class="lead">IPAの過去問と、IT図鑑の教材に沿った練習問題を選べます。</p>
     <section id="setup" class="panel" aria-labelledby="setup-title">
-      <section id="exam-daily" class="practice-review-guide exam-daily" aria-labelledby="exam-daily-title" hidden>
-        <h2 id="exam-daily-title"><span aria-hidden="true">💡 </span><span id="exam-daily-label">今日の復習3問</span></h2>
-        <p id="exam-daily-count" class="note"></p>
-        <div class="actions"><button type="button" id="exam-daily-open"></button></div>
+      <nav class="actions dojo-source-picker" aria-label="出題元を選ぶ">
+        <a href="#ipa-public" data-dojo-source="ipa">IPA過去問で解く</a>
+        <a href="#setup-title" data-dojo-source="materials">IT図鑑の練習問題で解く</a>
+      </nav>
+      <div id="dojo-materials">
+        <section id="exam-daily" class="practice-review-guide exam-daily" aria-labelledby="exam-daily-title" hidden>
+          <h2 id="exam-daily-title"><span aria-hidden="true">💡 </span><span id="exam-daily-label">今日の復習3問</span></h2>
+          <p id="exam-daily-count" class="note"></p>
+          <div class="actions"><button type="button" id="exam-daily-open"></button></div>
+        </section>
+        <div class="resume" id="transfer-panel" hidden>
+          <h2>別の端末からの続き</h2>
+          <p id="transfer-status" class="note" role="status"></p>
+          <div class="actions">
+            <button type="button" id="accept-transfer" hidden>リンクの続きから再開</button>
+            <button type="button" id="cancel-transfer" class="secondary">閉じる</button>
+          </div>
+        </div>
+        <div class="resume" id="resume-panel" hidden>
+          <h2>途中の練習</h2>
+          <p class="note" id="resume-status"></p>
+          <div class="actions">
+            <button type="button" id="resume" hidden>続きから再開</button>
+            <button type="button" data-sync-import class="secondary" hidden>このブラウザーの続きから再開して同期</button>
+            <button type="button" data-sync-delete class="secondary" hidden>同期した途中経過を削除</button>
+          </div>
+        </div>
+        <h2 id="setup-title" tabindex="-1">何問解きますか？</h2>
+        <p id="bank-status" class="note" role="status">教材の確認問題を読み込み中…</p>
+        <p id="restart-note" class="note" hidden>ここで新しく始めると、保存済みの途中経過が置き換わります。</p>
+        <div class="actions">
+          <button type="button" data-count="10" disabled>10問</button>
+          <button type="button" data-count="20" disabled>20問</button>
+          <button type="button" data-count="30" disabled>30問</button>
+          <button type="button" id="retry" class="secondary" hidden>再読み込み</button>
+        </div>
+        <p data-topic-practice-link><a href="?topic=">小分野を選んで練習する →</a></p>
+        <form class="topic-picker" id="topic-picker" hidden>
+          <label for="topic-select">小分野</label>
+          <div class="actions">
+            <select id="topic-select" required><option value="">小分野を選ぶ</option></select>
+            <button type="submit" id="topic-start" disabled>練習を始める</button>
+          </div>
+        </form>
+        <p data-general-practice-link hidden><a href="./">道場トップへ戻る →</a></p>
+        <div class="exam-mode">
+          <h3>60問通し</h3>
+          <p class="note">答え合わせは最後にまとめて。分野ごとの正解率と、復習する教材がわかります。</p>
+          <p class="note">Googleでログインすると、PCやスマホで続きから解けます。</p>
+          <div class="actions">
+            <button type="button" id="exam-open" disabled>60問通しを始める</button>
+            <button type="button" id="exam-review-resume" hidden>復習の続きから</button>
+            <button type="button" id="exam-restart" class="secondary" hidden>最初から解く</button>
+            <button type="button" id="exam-sync-reload" class="secondary" hidden>同期した記録を読み直す</button>
+            <button type="button" id="exam-clear" class="secondary" hidden>同期した記録を削除</button>
+          </div>
+          <p id="exam-saved" class="note" role="status"></p>
+          <p id="exam-sync-status" class="note" role="status" hidden></p>
+        </div>
+      </div>
+      <section id="ipa-public" class="panel" aria-labelledby="ipa-title">
+        <h2 id="ipa-title">IPA過去問で解く</h2>
+        <div id="ipa-settings">
+          <p class="note">登録不要。問題文と選択肢はIPA公開問題を読みやすく言い換えています。中分類はIT図鑑による分類です。</p>
+          <form id="ipa-options">
+            <div class="ipa-filters">
+              <label>年度<select id="ipa-year"><option value="all">すべての年度</option><option value="8" selected>令和8年度</option></select></label>
+              <label>分野<select id="ipa-field"><option value="all">すべての分野</option><option value="strategy">ストラテジ系</option><option value="management">マネジメント系</option><option value="technology">テクノロジ系</option></select></label>
+              <label>中分類<select id="ipa-subfield"><option value="all">すべての中分類</option></select></label>
+              <label>出題数<select id="ipa-count"><option value="5">5問</option><option value="10" selected>10問</option><option value="20">20問</option><option value="all">すべて</option></select></label>
+            </div>
+            <label class="ipa-shuffle"><input id="ipa-shuffle" type="checkbox"> 順番をまぜる</label>
+            <p id="ipa-available" class="note" role="status"></p>
+            <div class="actions"><button type="submit" id="ipa-start">過去問を始める</button></div>
+          </form>
+        </div>
+        <p id="ipa-summary" tabindex="-1" hidden></p>
+        <div id="ipa-run" hidden>
+          <p id="ipa-step"></p>
+          <h3 id="ipa-prompt" tabindex="-1"></h3>
+          <div id="ipa-choices" class="ipa-choices"></div>
+          <div id="ipa-feedback" class="practice-result" hidden>
+            <h4 id="ipa-verdict" tabindex="-1"></h4>
+            <p><strong>選択肢ごとの解説（IT図鑑）</strong></p>
+            <ul id="ipa-reasons"></ul>
+            <a id="ipa-study"></a>
+          </div>
+          <div class="actions"><button type="button" id="ipa-next" hidden></button><button type="button" id="ipa-exit" class="secondary">出題設定に戻る</button></div>
+          <p class="note"><a id="ipa-source">IPA 問題冊子</a> · <a id="ipa-answer-source">IPA 公式解答例</a></p>
+        </div>
       </section>
-      <div class="resume" id="transfer-panel" hidden>
-        <h2>別の端末からの続き</h2>
-        <p id="transfer-status" class="note" role="status"></p>
-        <div class="actions">
-          <button type="button" id="accept-transfer" hidden>リンクの続きから再開</button>
-          <button type="button" id="cancel-transfer" class="secondary">閉じる</button>
-        </div>
-      </div>
-      <div class="resume" id="resume-panel" hidden>
-        <h2>途中の練習</h2>
-        <p class="note" id="resume-status"></p>
-        <div class="actions">
-          <button type="button" id="resume" hidden>続きから再開</button>
-          <button type="button" data-sync-import class="secondary" hidden>このブラウザーの続きから再開して同期</button>
-          <button type="button" data-sync-delete class="secondary" hidden>同期した途中経過を削除</button>
-        </div>
-      </div>
-      <h2 id="setup-title" tabindex="-1">何問解きますか？</h2>
-      <p id="bank-status" class="note" role="status">教材の確認問題を読み込み中…</p>
-      <p id="restart-note" class="note" hidden>ここで新しく始めると、保存済みの途中経過が置き換わります。</p>
-      <div class="actions">
-        <button type="button" data-count="10" disabled>10問</button>
-        <button type="button" data-count="20" disabled>20問</button>
-        <button type="button" data-count="30" disabled>30問</button>
-        <button type="button" id="retry" class="secondary" hidden>再読み込み</button>
-      </div>
-      <p data-topic-practice-link><a href="?topic=">小分野を選んで練習する →</a></p>
-      <form class="topic-picker" id="topic-picker" hidden>
-        <label for="topic-select">小分野</label>
-        <div class="actions">
-          <select id="topic-select" required><option value="">小分野を選ぶ</option></select>
-          <button type="submit" id="topic-start" disabled>練習を始める</button>
-        </div>
-      </form>
-      <p data-general-practice-link hidden><a href="./">道場トップへ戻る →</a></p>
-      <div class="exam-mode">
-        <h3>60問通し</h3>
-        <p class="note">答え合わせは最後にまとめて。分野ごとの正解率と、復習する教材がわかります。</p>
-        <p class="note">Googleでログインすると、PCやスマホで続きから解けます。</p>
-        <div class="actions">
-          <button type="button" id="exam-open" disabled>60問通しを始める</button>
-          <button type="button" id="exam-review-resume" hidden>復習の続きから</button>
-          <button type="button" id="exam-restart" class="secondary" hidden>最初から解く</button>
-          <button type="button" id="exam-sync-reload" class="secondary" hidden>同期した記録を読み直す</button>
-          <button type="button" id="exam-clear" class="secondary" hidden>同期した記録を削除</button>
-        </div>
-        <p id="exam-saved" class="note" role="status"></p>
-        <p id="exam-sync-status" class="note" role="status" hidden></p>
-      </div>
       <noscript><p>問題を解くにはJavaScriptを有効にしてください。</p></noscript>
     </section>
     <section id="exam-exercise" class="panel" aria-labelledby="exam-progress" hidden>
@@ -176,6 +215,7 @@
         </div>
         <div class="actions">
           <button type="button" id="next" hidden>次の問題</button>
+          <button type="button" id="practice-exit" class="secondary">出題設定に戻る</button>
           <button type="button" id="exit-topic-review" class="secondary" hidden>元の結果に戻る</button>
         </div>
         <div class="practice-study-links" id="practice-study-links" hidden>

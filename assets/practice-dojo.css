@@ -135,7 +135,7 @@
 #setup .dojo-finish-mode h3 { margin: 0 0 .4rem; line-height: 1.4; }
 #setup .dojo-finish-mode p + p { margin-top: .55rem; }
 
-body[data-dojo="it-passport"] .dojo-source-picker {
+.dojo-source-picker {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: .5rem;
