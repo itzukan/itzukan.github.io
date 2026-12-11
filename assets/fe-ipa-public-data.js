@@ -199,7 +199,9 @@ window.itzukanFeIpaEditions = {
           "この区間もHTTPSです。",
           "TLS終端後でWebサーバーの手前なので、WAFがHTTPのリクエストを調べられます。",
           "Webサーバーへのリクエストはすでに届いており、ここを流れるのはデータベース用の通信です。"
-        ]
+        ],
+        "topic": "WAFとファイアウォール",
+        "url": "/materials/network/firewall/#waf"
       },
       {
         "number": 11,
@@ -1011,7 +1013,9 @@ window.itzukanFeIpaEditions = {
           "無線LANの暗号化規格の説明です。",
           "ログを集約して分析するSIEMの説明です。",
           "複数の防御機能をまとめたUTMの説明です。"
-        ]
+        ],
+        "topic": "WAFとファイアウォール",
+        "url": "/materials/network/firewall/#waf"
       },
       {
         "number": 11,
