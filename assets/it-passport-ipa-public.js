@@ -2548,7 +2548,7 @@
       choices: ['コストや製品・サービスの品質を改善するために業務プロセスを見直す', '顧客満足度を上げるためにITサービス品質を継続的に改善する', '情報資産を洗い出し、リスクを特定・分析・評価して管理する', '製品やサービスの開発プロセスの成熟度を評価して改善する'],
       reasons: ['主に業務プロセスの改善の説明です。', '主にITサービスマネジメントの説明です。', '守るべき情報がどこにあり、どんなリスクがあるかを明らかにして、組織として対策を管理します。', '開発活動のプロセス改善の説明です。'] }
   ];
-  const feEditions = window.itzukanFeIpaEditions;
+  const feEditions = window.itzukanIpaEditions ?? window.itzukanFeIpaEditions;
   const editions = feEditions ?? {
     8: { source: '2026r08', questions: series8 },
     7: { source: '2025r07', questions: series7 },
@@ -2574,6 +2574,7 @@
   const boundaries = { "-2": [35, 55], "-1": [35, 56], 0: [35, 56], 1: [35, 55], 2: [35, 55], 3: [35, 55], 4: [35, 54], 5: [35, 55], 6: [35, 55], 7: [35, 55], 8: [34, 54] };
 
   function showSource() {
+    if (!materials) return;
     const ipa = location.hash === '#ipa-public';
     panel.hidden = !ipa;
     materials.hidden = ipa;
