@@ -22,6 +22,13 @@
     .pixel-grid span:nth-child(6), .pixel-grid span:nth-child(7) { background: #ffd28e; color: #312415; }
     @media (min-width: 690px) { .pixel-example { grid-template-columns: 14rem 1fr; } }
 
+.edge-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; margin-block: 1rem; }
+.edge-compare figure { margin: 0; }
+.edge-preview { display: grid; grid-template-columns: repeat(6, 1fr); width: min(100%, 9rem); background: #fff; outline: 1px solid #687e97; }
+.edge-preview span { aspect-ratio: 1; }
+.edge-preview .ink { background: #162b4a; }
+.edge-preview .blend { background: #8392a7; }
+
 /* Keep pixel values readable on each distinct swatch. */
 :root[data-display-theme="light"] .pixel-grid span { color: var(--display-ink); }
 :root[data-display-theme="light"] .pixel-grid span:is(:nth-child(5), :nth-child(8)) { color: #fff; }
@@ -58,6 +65,23 @@
         </div>
       </div>
       <p class="diagram-note">実際のファイルサイズは、圧縮やファイル形式の情報によって変わります。</p>
+    </section>
+    <section class="panel" id="antialiasing" aria-labelledby="antialiasing-title">
+      <h2 id="antialiasing-title">アンチエイリアシングは斜めの線のギザギザを目立たなくする</h2>
+      <div class="edge-compare">
+        <figure><div class="edge-preview" aria-hidden="true"><span class="ink"></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="ink"></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="ink"></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="ink"></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="ink"></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="ink"></span></div><figcaption>補正前<br>濃い画素だけで描く</figcaption></figure>
+        <figure><div class="edge-preview" aria-hidden="true"><span class="ink"></span><span class="blend"></span><span></span><span></span><span></span><span></span><span class="blend"></span><span class="ink"></span><span class="blend"></span><span></span><span></span><span></span><span></span><span class="blend"></span><span class="ink"></span><span class="blend"></span><span></span><span></span><span></span><span></span><span class="blend"></span><span class="ink"></span><span class="blend"></span><span></span><span></span><span></span><span></span><span class="blend"></span><span class="ink"></span><span class="blend"></span><span></span><span></span><span></span><span></span><span class="blend"></span><span class="ink"></span></div><figcaption>補正後<br>境目に中間色を足す</figcaption></figure>
+      </div>
+      <p>斜めの線が画素の一部だけを通るところに、線と背景の中間色を使うと、輪郭が滑らかに見えます。図は境目の画素を拡大した模式図です。</p>
+      <form class="quiz" data-answer="2" data-correct="境目の画素に中間色を使うと、線と背景が急に切り替わる場所が目立ちにくくなります。" data-retry="補正後の図で、濃い線のすぐ隣のマスを見ましょう。">
+        <fieldset>
+          <legend>補正後の斜め線で変わったのはどこですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>画像全体の画素数が増えた</label>
+          <label><input type="radio" name="answer" value="2" required>線と背景の境目に中間色が加わった</label>
+          <label><input type="radio" name="answer" value="3" required>画像の表示範囲が狭くなった</label>
+        </fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
     </section>
     <section class="panel" aria-labelledby="quiz-title">
       <h2 id="quiz-title">確認問題</h2>

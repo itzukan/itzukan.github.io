@@ -527,7 +527,9 @@ window.itzukanFeIpaEditions = {
           "光の当たり方などを反映して立体の明暗を表します。",
           "立体の表面に模様や画像を貼り付けます。",
           "光の反射を変えて、表面に細かな凹凸があるように見せます。"
-        ]
+        ],
+        "topic": "アンチエイリアシング",
+        "url": "/materials/it-passport/image-pixels-size/#antialiasing"
       },
       {
         "number": 7,
