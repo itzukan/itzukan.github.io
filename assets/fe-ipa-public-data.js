@@ -4,6 +4,27 @@ window.itzukanFeIpaEditions = {
     "answer": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_fe_kamoku_a_ans.pdf",
     "questions": [
       {
+        "number": 1,
+        "page": 2,
+        "correct": 2,
+        "category": "基礎理論",
+        "prompt": "入力(X,Y)を (0,0)・(0,1)・(1,0)・(1,1) の順に並べます。未知の演算結果Zに対し、X AND Zは 0・0・0・1、X OR Zは 1・1・1・1 になります。Zの並びは？",
+        "choices": [
+          "0・0・0・1",
+          "0・1・0・1",
+          "1・1・0・1",
+          "1・1・1・0"
+        ],
+        "reasons": [
+          "最初の組ではXもZも0になり、X OR Zが0になります。",
+          "最初の組ではX OR Zを1にするためにZが1である必要があります。",
+          "Xが0の最初の2組ではORでZを判定します。Xが1の最後の2組ではANDでZを判定します。",
+          "3番目でXもZも1になるため、X AND Zが1になってしまいます。"
+        ],
+        "topic": "AND・ORの論理演算",
+        "url": "/materials/it-passport/logic-operations/"
+      },
+      {
         "number": 2,
         "page": 2,
         "correct": 3,
@@ -23,6 +44,27 @@ window.itzukanFeIpaEditions = {
         ],
         "topic": "ハッシュ表の衝突",
         "url": "/materials/fe/hash-table-collision/"
+      },
+      {
+        "number": 3,
+        "page": 3,
+        "correct": 1,
+        "category": "コンピュータ構成要素",
+        "prompt": "同じプログラムをCPU XとYで実行したら、処理時間が同じでした。違うのはアクセス時間だけです。キャッシュにヒットしたときはXが40ns、Yが20ns、主記憶から読むときはXが400ns、Yが580nsです。ヒット率は？",
+        "choices": [
+          "0.75",
+          "0.90",
+          "0.95",
+          "0.96"
+        ],
+        "reasons": [
+          "0.75ではヒット時のXの遅れが平均15ns、主記憶でXが取り戻す時間が平均45nsになり、処理時間は一致しません。",
+          "ヒット時はXが20ns遅く、主記憶では180ns速いので、20×0.90＝180×0.10で平均差は0になります。",
+          "0.95ではヒット時のXの遅れが平均19ns、主記憶で取り戻す時間は平均9nsです。",
+          "0.96でもヒット時の平均の遅れと、主記憶で取り戻す平均時間は一致しません。"
+        ],
+        "topic": "キャッシュのヒット率と平均時間",
+        "url": "/materials/fe/cache-hit/"
       },
       {
         "number": 4,
@@ -65,6 +107,27 @@ window.itzukanFeIpaEditions = {
         ],
         "topic": "トランザクション",
         "url": "/materials/it-passport/transaction/"
+      },
+      {
+        "number": 10,
+        "page": 5,
+        "correct": 3,
+        "category": "セキュリティ",
+        "prompt": "アプリがデータベースに送るSQLを組み立てるとき、SQLインジェクション対策として有効なのは？",
+        "choices": [
+          "Webページに出力するURLをhttpまたはhttpsに限る",
+          "外部の入力からサーバー上のファイル名を直接決めない",
+          "任意のサイトからスタイルシートを読み込めないようにする",
+          "プレースホルダーを使い、SQLの構造と入力値を分ける"
+        ],
+        "reasons": [
+          "Webページに出力するURLの制約です。SQLに渡る値は分離されません。",
+          "サーバー上のファイルを扱う処理の対策です。",
+          "外部スタイルシートの読み込みに関する対策です。",
+          "パラメーターとして値を別に渡せば、入力値がSQLの命令として組み込まれません。"
+        ],
+        "topic": "SQLインジェクションを防ぐには？",
+        "url": "/materials/security/#chapter-10"
       }
     ]
   },
