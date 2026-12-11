@@ -1890,7 +1890,8 @@
       choices: ['コストや製品・サービスの品質を改善するために業務プロセスを見直す', '顧客満足度を上げるためにITサービス品質を継続的に改善する', '情報資産を洗い出し、リスクを特定・分析・評価して管理する', '製品やサービスの開発プロセスの成熟度を評価して改善する'],
       reasons: ['主に業務プロセスの改善の説明です。', '主にITサービスマネジメントの説明です。', '守るべき情報がどこにあり、どんなリスクがあるかを明らかにして、組織として対策を管理します。', '開発活動のプロセス改善の説明です。'] }
   ];
-  const editions = {
+  const feEditions = window.itzukanFeIpaEditions;
+  const editions = feEditions ?? {
     8: { source: '2026r08', questions: series8 },
     7: { source: '2025r07', questions: series7 },
     6: { source: '2024r06', questions: series6 },
@@ -2047,10 +2048,12 @@
     const pool = questionPool(false);
     const totals = new Map();
     for (const question of pool) {
-      const category = subfieldByQuestion.get(question.edition + ':' + question.number);
+      const category = question.category ?? subfieldByQuestion.get(question.edition + ':' + question.number);
       if (category) totals.set(category, (totals.get(category) || 0) + 1);
     }
-    const options = subfields.flatMap((label, i) => {
+    const options = feEditions
+      ? [...totals].map(([label, total]) => new Option(label + ' ' + total + '問', label))
+      : subfields.flatMap((label, i) => {
       const value = String(i + 1);
       return totals.has(value) ? [new Option(label + ' ' + totals.get(value) + '問', value)] : [];
     });
@@ -2061,6 +2064,12 @@
 
   function questionPool(filterSubfield = true) {
     const years = year.value === 'all' ? Object.keys(editions).reverse() : [year.value];
+    if (feEditions) {
+      return years.flatMap(edition => editions[edition].questions
+        .filter(question => field.value === 'all' || (question.field ?? 'technology') === field.value)
+        .filter(question => !filterSubfield || subfield.value === 'all' || question.category === subfield.value)
+        .map(question => ({ ...question, edition })));
+    }
     return years.flatMap(edition => {
       const [strategyEnd, managementEnd] = boundaries[edition];
       return [...editions[edition].questions].sort((a, b) => a.number - b.number)
@@ -2097,10 +2106,10 @@
     run.hidden = false;
     panel.querySelector('#ipa-step').textContent = '第' + (index + 1) + '問 / 全' + questions.length + '問';
     prompt.textContent = question.prompt;
-    const edition = editions[question.edition].source;
-    const sourceBase = 'https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/' + edition;
-    source.href = sourceBase + '_ip_qs.pdf#page=' + question.page;
-    answerSource.href = sourceBase + '_ip_ans.pdf#page=1';
+    const edition = editions[question.edition];
+    const sourceBase = 'https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/' + edition.source;
+    source.href = (edition.booklet ?? sourceBase + '_ip_qs.pdf') + '#page=' + question.page;
+    answerSource.href = (edition.answer ?? sourceBase + '_ip_ans.pdf') + '#page=1';
     source.textContent = 'IPA 令和' + question.edition + '年度・問' + question.number;
     feedback.hidden = true;
     next.hidden = true;
