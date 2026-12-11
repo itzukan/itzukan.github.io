@@ -203,3 +203,30 @@
   margin-top: 1.25rem;
   padding-top: .75rem;
 }
+
+/* Give the exercise page one predictable way back to the series. */
+[data-dojo-header] .materials-header-tools .question-series-link {
+  display: none;
+}
+
+.dojo-series-back {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  margin-block-end: .6rem;
+  padding-inline: .75rem;
+  border: 1px solid var(--display-border, #49637e);
+  border-radius: .65rem;
+  color: var(--display-link, #8beaf6);
+  font-size: .9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.dojo-series-back:hover,
+.dojo-series-back:focus-visible {
+  border-color: currentColor;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
