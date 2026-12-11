@@ -1,4 +1,37 @@
 window.itzukanFeIpaEditions = {
+  "5": {
+    "booklet": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_b_qs.pdf",
+    "answer": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_b_ans.pdf",
+    "questions": [
+      {
+        "number": 6,
+        "page": 12,
+        "correct": 0,
+        "field": "technology",
+        "category": "フィッシング",
+        "prompt": "複合機が送るメールの初期設定をそのまま使うことと、最も直接つながるリスクはどれですか？",
+        "context": [
+          "人事業務の委託先は、採用予定者の書類を複合機でスキャンしてPDF化します。",
+          "複合機はスキャンした本人に通知メールを送ります。PDFは暗号化して添付し、大きなファイルは認証が必要な社内サーバーに保存してリンクを送ります。",
+          "メールの差出人アドレス、件名、本文、添付ファイル名は常に初期設定のままです。初期設定の情報はメーカーのWebサイトで公開されています。"
+        ],
+        "choices": [
+          "従業員が複合機の通知に見える偽メールを信じてリンクを開き、フィッシングにより採用予定者の個人情報が漏れる",
+          "本物の通知が迷惑メールだと思われ、削除された書類を再スキャンするため作業が遅れる",
+          "メールを盗聴された結果、攻撃者が添付ファイルを暗号化し、会社に身代金を要求する",
+          "メールを盗聴した攻撃者が、記載のリンクだけを使って社内サーバーの個人情報を取得する"
+        ],
+        "reasons": [
+          "通知の見た目が公開されていると、本物に似た偽メールを見抜きにくくなります。通知だけを頼りにリンクを開くと、認証情報や個人情報を奪われるおそれがあります。",
+          "メールを誤って削除する話です。公開された形式を偽メールに使われるリスクとは異なります。",
+          "盗聴で得たコピーを暗号化しても、委託先が持つ元のPDFは使えなくなりません。",
+          "ケースのサーバーでは従業員ごとの認証が必要です。リンクを知るだけでは個人情報を取得できません。"
+        ],
+        "topic": "フィッシングへの対応",
+        "url": "/materials/topics/https-and-fake-sites/"
+      }
+    ]
+  },
   "6": {
     "booklet": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_fe_kamoku_b_qs.pdf",
     "answer": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_fe_kamoku_b_ans.pdf",
