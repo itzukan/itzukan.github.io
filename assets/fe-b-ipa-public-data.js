@@ -1,4 +1,62 @@
 window.itzukanFeIpaEditions = {
+  "7": {
+    "booklet": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_fe_kamoku_b_qs.pdf",
+    "answer": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_fe_kamoku_b_ans.pdf",
+    "questions": [
+      {
+        "number": 1,
+        "page": 4,
+        "correct": 5,
+        "field": "technology",
+        "category": "繰返し",
+        "prompt": "nからmまでに含まれる4の倍数を数えます。mはnより10以上大きい正の整数です。最初の倍数を探す範囲 a と、その後の繰返し b は？",
+        "code": "先頭 ← n\nfor (a)\n  if (先頭 mod 4 = 0)\n    繰返しを終了\n  endif\n  先頭 ← 先頭 + 1\nendfor\n個数 ← 0\nfor (b)\n  個数 ← 個数 + 1\nendfor",
+        "choices": [
+          "a: 最大2回 ／ b: nから先頭の値ずつ増やす",
+          "a: 最大2回 ／ b: 先頭から1ずつ増やす",
+          "a: 最大2回 ／ b: 先頭から4ずつ増やす",
+          "a: 最大3回 ／ b: nから先頭の値ずつ増やす",
+          "a: 最大3回 ／ b: 先頭から1ずつ増やす",
+          "a: 最大3回 ／ b: 先頭から4ずつ増やす"
+        ],
+        "reasons": [
+          "nが4の倍数の次の数なら、2回の加算では次の倍数に届きません。bもnから始めています。",
+          "2回の加算では足りない場合があり、1ずつ進むと倍数以外も数えます。",
+          "間隔4は合っていますが、例えばn=5なら、先頭は2回の加算で7にしか届きません。",
+          "先頭の探し方は合っていますが、bはnから始めず、間隔は4にします。",
+          "最初の倍数の次に1だけ足しても、次の倍数にはなりません。",
+          "最初の倍数までは0〜3回の加算で届きます。そこからmを超えない範囲で4ずつ増やすと、倍数だけを数えられます。"
+        ],
+        "topic": "繰返し処理の進み方",
+        "url": "/materials/fe-b/loop-sum/"
+      },
+      {
+        "number": 2,
+        "page": 6,
+        "correct": 0,
+        "field": "technology",
+        "category": "繰返し",
+        "prompt": "1円・5円・10円硬貨で、10円より大きい金額 n をぴったり作る組合せを数えます。10円硬貨の枚数ごとに残額を調べるとき、繰返し条件は？",
+        "code": "合計 ← 0\n残額 ← n\nwhile (［空欄］)\n  合計 ← 合計 + (残額 ÷ 5 の商) + 1\n  残額 ← 残額 − 10\nendwhile\nreturn 合計",
+        "choices": [
+          "残額 ≧ 0",
+          "残額 ≧ 5",
+          "残額 ≧ 10",
+          "残額 ＞ 0",
+          "残額 ＞ 5",
+          "残額 ＞ 10"
+        ],
+        "reasons": [
+          "残額が0でも、1円硬貨と5円硬貨をどちらも使わない1通りがあります。負になった時点で終了します。",
+          "残額が0〜4円のとき、5円硬貨を使わない組合せを落とします。",
+          "残額が10円未満でも、1円・5円硬貨でちょうど払える場合があります。",
+          "残額0の、10円硬貨だけで払う組合せを落とします。",
+          "残額5円のときの2通りも数えられません。",
+          "残額10円のとき、10円硬貨を追加せず1円・5円硬貨で払う組合せも数えられません。"
+        ]
+      }
+    ]
+  },
   "8": {
     "booklet": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_fe_kamoku_b_qs.pdf",
     "answer": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_fe_kamoku_b_ans.pdf",
