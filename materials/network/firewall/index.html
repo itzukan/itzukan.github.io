@@ -94,6 +94,21 @@
 ------------      ---------- ----------------
 free.itzukan.com         443             <mark>True</mark></code></pre></div><p>TcpTestSucceeded の True は、TCP接続が成立したという意味です。</p></div>
 <div class="chapter-example os-specific os-mac"><div class="chapter-code"><strong>Mac ターミナル</strong><pre tabindex="0"><code>Connection to free.itzukan.com port 443 [tcp/https] <mark>succeeded!</mark></code></pre></div><p>succeeded! は、TCP接続が成立したという意味です。</p></div></div>
+<section class="chapter-flow" id="waf" aria-labelledby="waf-title">
+  <h2 id="waf-title">WAFはWebへのリクエストの中身を調べる</h2>
+  <p><strong>💡 通信の許可ルールを通過しても、Webへのリクエストに問題があればWAFが遮断できます。</strong> WAFはWebアプリケーションファイアウォールの略です。</p>
+  <div class="chapter-flow-row">
+    <div class="chapter-node"><strong>🛡️ ファイアウォール</strong><small>TCP 443への通信を許可</small></div>
+    <span class="chapter-arrow" aria-hidden="true">→</span>
+    <div class="chapter-node"><strong>🔓 TLS終端</strong><small>HTTPSの暗号化をここで解除</small></div>
+    <span class="chapter-arrow" aria-hidden="true">→</span>
+    <div class="chapter-node"><strong>🔍 WAF</strong><small>Webへのリクエストを調べる</small></div>
+    <span class="chapter-arrow" aria-hidden="true">→</span>
+    <div class="chapter-node"><strong>🌐 Webサーバー</strong><small>許可されたリクエストを処理</small></div>
+  </div>
+  <p class="note">WAF自身に復号機能がない構成の例です。TLSを終端する装置とWAFが同じサービスに組み込まれることもあります。</p>
+  <details><summary>確認問題　復号機能のないWAFを、TLS終端より前に置くとどうなる？</summary><p>この構成では、WAFは暗号化されたリクエストの中身を検査できません。内容を調べるにはTLS終端後、Webサーバーに届く前に置きます。</p></details>
+</section>
 <div class="panel block-check"><h2>✅ 答え</h2><p>ネットに接続できても、目的の通信がファイアウォールで拒否されれば宛先に届きません。</p></div>
 <div class="panel block-check"><h2>まとめ</h2><p>接続に失敗する原因には相手が待ち受けていない、経路に問題がある場合もあります。接続結果と管理者が確認するルール・ログを照合します。</p></div>
 <p class="note">参考資料 <a href="https://learn.microsoft.com/ja-jp/windows/security/operating-system-security/network-security/windows-firewall/">MicrosoftのWindowsファイアウォールの概要</a></p>
