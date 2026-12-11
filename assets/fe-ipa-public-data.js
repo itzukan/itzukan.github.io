@@ -239,7 +239,9 @@ window.itzukanFeIpaEditions = {
           "スプリントの成果を関係者と確認します。",
           "日々の確認で、スプリントゴールに向けた進捗を点検し、計画を調整します。",
           "次のスプリントに向けて、チームの作業の進め方を振り返ります。"
-        ]
+        ],
+        "topic": "スクラムの4つのイベント",
+        "url": "/materials/it-passport/scrum-roles/#scrum-events"
       },
       {
         "number": 13,
@@ -643,7 +645,9 @@ window.itzukanFeIpaEditions = {
           "スプリントの進め方を振り返って、改善を考えます。",
           "成果を関係者と確認し、今後の方向を話し合います。",
           "開発者が毎日、目標に向けた進捗を確認し、必要なら作業計画を調整します。"
-        ]
+        ],
+        "topic": "スクラムの4つのイベント",
+        "url": "/materials/it-passport/scrum-roles/#scrum-events"
       },
       {
         "number": 13,
