@@ -1,4 +1,73 @@
 window.itzukanFeIpaEditions = {
+  "5": {
+    "booklet": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_a_qs.pdf",
+    "answer": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_a_ans.pdf",
+    "questions": [
+      {
+        "number": 1,
+        "page": 2,
+        "correct": 2,
+        "category": "基礎理論",
+        "prompt": "16進数の小数 0.C を10進数に直すといくつですか？",
+        "choices": [
+          "0.12",
+          "0.55",
+          "0.75",
+          "0.84"
+        ],
+        "reasons": [
+          "Cが12を表す点は合っていますが、16進数の小数第1位は16分の1の位です。",
+          "Cの値12を16で割ると0.55にはなりません。",
+          "Cは12です。小数第1位なので12×(1÷16)＝0.75です。",
+          "0.84は12÷16の計算結果と一致しません。"
+        ],
+        "topic": "2進数・10進数・16進数の変換",
+        "url": "/materials/it-passport/base-conversion/"
+      },
+      {
+        "number": 7,
+        "page": 5,
+        "correct": 1,
+        "category": "データベース",
+        "prompt": "トランザクションの更新が、すべて確定するか、すべて取り消されるかのどちらかになる性質は？",
+        "choices": [
+          "一貫性",
+          "原子性",
+          "耐久性",
+          "独立性"
+        ],
+        "reasons": [
+          "一貫性は処理前後でデータの制約を満たすことです。",
+          "引き落としと入金の一方だけが確定しないよう、全体を一まとまりにします。",
+          "耐久性は確定した更新の結果が障害後も失われないことです。",
+          "独立性は同時進行するトランザクションの影響を制御することです。"
+        ],
+        "topic": "トランザクション",
+        "url": "/materials/it-passport/transaction/"
+      },
+      {
+        "number": 8,
+        "page": 5,
+        "correct": 3,
+        "category": "ネットワーク",
+        "prompt": "IPv4ネットワークで相手に応答を求め、通信が届くか調べるものは？",
+        "choices": [
+          "BOOTP",
+          "DHCP",
+          "MIB",
+          "ping"
+        ],
+        "reasons": [
+          "端末が起動時にネットワーク設定などを得るためのプロトコルです。",
+          "端末にIPアドレスなどの設定を自動配布します。",
+          "ネットワーク管理で参照する管理情報の定義です。",
+          "pingはICMPのエコー要求を送り、エコー応答が返るか確認します。"
+        ],
+        "topic": "pingとICMP",
+        "url": "/materials/network/#chapter-8"
+      }
+    ]
+  },
   "6": {
     "booklet": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_fe_kamoku_a_qs.pdf",
     "answer": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_fe_kamoku_a_ans.pdf",
