@@ -1,4 +1,73 @@
 window.itzukanFeIpaEditions = {
+  "7": {
+    "booklet": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_fe_kamoku_a_qs.pdf",
+    "answer": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_fe_kamoku_a_ans.pdf",
+    "questions": [
+      {
+        "number": 2,
+        "page": 2,
+        "correct": 1,
+        "category": "基礎理論",
+        "prompt": "浮動小数点数の演算で生じる丸め誤差とは何ですか？",
+        "choices": [
+          "演算結果が表現できる最大値を超える",
+          "桁数の制限で、下の桁を四捨五入や切り捨てなどで処理する",
+          "桁をそろえたときに、小さい値の下位桁の情報が落ちる",
+          "ほぼ等しい値の差を取り、上位の有効数字が打ち消される"
+        ],
+        "reasons": [
+          "扱える範囲を超えるオーバーフローです。",
+          "表現できる桁数に合わせて値を丸めると、元の値との差が生じます。",
+          "大きな値と小さな値の演算で起きる情報落ちです。",
+          "近い値の差を取るときに起きる桁落ちです。"
+        ],
+        "topic": "浮動小数点数の誤差",
+        "url": "/materials/fe/floating-point-errors/"
+      },
+      {
+        "number": 4,
+        "page": 3,
+        "correct": 2,
+        "category": "システム構成要素",
+        "prompt": "MTBFが4,000時間、MTTRが1,000時間の装置があります。毎年、MTBFを100時間延ばし、MTTRを100時間短縮すると、6年後の稼働率は？",
+        "choices": [
+          "0.88",
+          "0.90",
+          "0.92",
+          "0.94"
+        ],
+        "reasons": [
+          "6年後は故障まで4,600時間、復旧まで400時間です。この組み合わせを式に入れます。",
+          "稼働率の分母には、6年後の故障までの時間と復旧までの時間を足します。",
+          "4,600 ÷ (4,600 ＋ 400) ＝ 0.92です。",
+          "復旧時間がゼロにはならないので、6年後の400時間を含めて割合を計算します。"
+        ],
+        "topic": "MTBF・MTTRと稼働率",
+        "url": "/materials/fe/availability-mtbf-mttr/"
+      },
+      {
+        "number": 13,
+        "page": 7,
+        "correct": 3,
+        "category": "ソフトウェア開発管理技術",
+        "prompt": "スクラムで、プロダクトバックログに載せる内容と並び順に責任を持つのは誰ですか？",
+        "choices": [
+          "開発者",
+          "顧客",
+          "スクラムマスター",
+          "プロダクトオーナー"
+        ],
+        "reasons": [
+          "開発者は開発計画を立て、取り組んだ成果を届けます。",
+          "顧客は要望や反応を伝える立場です。",
+          "スクラムマスターはチームがスクラムをうまく使えるよう支援します。",
+          "プロダクトオーナーは価値を最大化するために、プロダクトバックログの内容と順序に責任を持ちます。"
+        ],
+        "topic": "スクラムの3つの役割",
+        "url": "/materials/it-passport/scrum-roles/"
+      }
+    ]
+  },
   "8": {
     "booklet": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_fe_kamoku_a_qs.pdf",
     "answer": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_fe_kamoku_a_ans.pdf",
