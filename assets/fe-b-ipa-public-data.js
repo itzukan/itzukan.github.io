@@ -1,4 +1,85 @@
 window.itzukanFeIpaEditions = {
+  "6": {
+    "booklet": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_fe_kamoku_b_qs.pdf",
+    "answer": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_fe_kamoku_b_ans.pdf",
+    "questions": [
+      {
+        "number": 1,
+        "page": 4,
+        "correct": 1,
+        "field": "technology",
+        "category": "条件分岐",
+        "prompt": "互いに異なる整数 x・y・z の最大値を返します。x を返す最初の条件は？",
+        "code": "if (［空欄］)\n  return x\nelseif (y > z)\n  return y\nelse\n  return z\nendif",
+        "choices": [
+          "x > y",
+          "x > y and x > z",
+          "x > y and y > z",
+          "x > z",
+          "x > z and z > y",
+          "z > y"
+        ],
+        "reasons": [
+          "zがさらに大きくてもxを返してしまいます。",
+          "xがyとzの両方より大きいときだけxを返します。偽ならyとzの大きい方を返せばよいです。",
+          "xが最大でもyよりzが大きい場合を落とします。",
+          "yがさらに大きい場合を除けません。",
+          "xが最大でもzよりyが大きい場合を落とします。",
+          "yとzの比較だけではxが最大か判断できません。"
+        ],
+        "topic": "配列の最大値を探す",
+        "url": "/materials/fe-b/scan-max/"
+      },
+      {
+        "number": 2,
+        "page": 5,
+        "correct": 3,
+        "field": "technology",
+        "category": "ビット演算",
+        "prompt": "0と1の文字列を符号なしの2進数として読み、整数に変換します。例えば10010は18です。iは左端を1とし、値(i)はその桁の0または1を表します。空欄はどれですか？",
+        "code": "結果 ← 0\n長さ ← 文字数\nfor (i を1から長さまで増やす)\n  結果 ← ［空欄］\nendfor\nreturn 結果",
+        "choices": [
+          "結果 ＋ 値(長さ−i＋1)",
+          "結果 ＋ 値(i)",
+          "結果 × 2 ＋ 値(長さ−i＋1)",
+          "結果 × 2 ＋ 値(i)"
+        ],
+        "reasons": [
+          "桁を逆に読むうえ、2倍しないので1の個数しか数えられません。",
+          "左から読めますが、位取りを反映できません。",
+          "2倍して足す処理は合っていますが、右から読むと10010が01001として扱われます。",
+          "左から1桁進むごとに既存の値を2倍して位を上げ、新しい桁の0か1を足します。"
+        ],
+        "topic": "2進数と10進数の変換",
+        "url": "/materials/it-passport/base-conversion/"
+      },
+      {
+        "number": 3,
+        "page": 6,
+        "correct": 3,
+        "field": "technology",
+        "category": "二次元配列",
+        "prompt": "無向グラフで頂点 u と v をつなぐ辺を、隣接行列に記録します。行列はすべて0で初期化され、つながっている2頂点に対応する行と列の交点を1にします。各辺について行う処理は？",
+        "code": "行列 ← すべて0\n各辺 (u, v) について\n  ［空欄］\n繰返し終わり\nreturn 行列",
+        "choices": [
+          "行列[u,u] ← 1",
+          "行列[u,u] ← 1 と 行列[v,v] ← 1",
+          "行列[u,v] ← 1",
+          "行列[u,v] ← 1 と 行列[v,u] ← 1",
+          "行列[v,u] ← 1",
+          "行列[v,v] ← 1"
+        ],
+        "reasons": [
+          "頂点uからu自身への辺を表してしまいます。",
+          "どちらも対角成分で、uとvの接続を表しません。",
+          "uから見たvへの接続だけが記録されます。",
+          "方向を区別しないため、uから見たvとvから見たuの両方に1を入れます。",
+          "vから見たuへの接続だけが記録されます。",
+          "頂点vからv自身への辺を表してしまいます。"
+        ]
+      }
+    ]
+  },
   "7": {
     "booklet": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_fe_kamoku_b_qs.pdf",
     "answer": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_fe_kamoku_b_ans.pdf",
