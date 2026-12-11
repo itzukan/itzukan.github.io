@@ -135,25 +135,50 @@
 #setup .dojo-finish-mode h3 { margin: 0 0 .4rem; line-height: 1.4; }
 #setup .dojo-finish-mode p + p { margin-top: .55rem; }
 
-.dojo-source-picker {
+#setup .dojo-source-picker {
+  --source-track: #0e1827;
+  --source-divider: #3d5068;
+  --source-idle: #b7c6d8;
+  --source-selected: #233d53;
+  --source-ink: #eafaff;
+  --source-accent: #8beaf6;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .5rem;
+  gap: .25rem;
+  padding: .25rem;
   margin: 0 0 1rem;
+  background: var(--source-track);
+  border: 1px solid var(--source-divider);
+  border-radius: .85rem;
 }
-.dojo-source-picker a {
+:root[data-display-theme="light"] #setup .dojo-source-picker {
+  --source-track: #e6edf4;
+  --source-divider: #a5b6c6;
+  --source-idle: #3d5167;
+  --source-selected: #fff;
+  --source-ink: #123b53;
+  --source-accent: #08749a;
+}
+.dojo-source-picker a[data-dojo-source] {
   display: grid;
   place-items: center;
-  padding: .55rem .35rem;
+  min-height: 44px;
+  padding: .45rem .35rem;
+  border: 1px solid transparent;
+  border-radius: .6rem;
+  color: var(--source-idle);
   text-align: center;
-  border: 1px solid currentColor;
-  border-radius: .65rem;
-}
-.dojo-source-picker a[aria-current="true"] {
-  font-weight: 800;
   text-decoration: none;
-  outline: 2px solid currentColor;
-  outline-offset: -2px;
+}
+.dojo-source-picker a[data-dojo-source]:hover {
+  color: var(--source-ink);
+}
+.dojo-source-picker a[data-dojo-source][aria-current="true"] {
+  background: var(--source-selected);
+  color: var(--source-ink);
+  border-color: var(--source-divider);
+  box-shadow: inset 0 -3px var(--source-accent), 0 1px 3px #0002;
+  font-weight: 800;
 }
 .ipa-filters {
   display: grid;
