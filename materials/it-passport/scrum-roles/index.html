@@ -37,6 +37,16 @@
       </ul>
       <p>3つは同じスクラムチームの中の責任です。完成した機能を届けることには、チーム全体が責任を持ちます。</p>
     </section>
+    <section class="panel" id="scrum-events" aria-labelledby="events-title">
+      <h2 id="events-title">予約アプリで見比べる、スクラムの4つのイベント</h2>
+      <p class="callout"><strong>💡 デイリースクラムでは、開発者が毎日、目標への進み具合を確かめて作業計画を調整します。</strong></p>
+      <ol class="visual-steps lesson-flow">
+        <li><span aria-hidden="true">🗓️</span><div><strong>開始時｜スプリントプランニング</strong><small>「利用者が空き時間を見て予約できる」を目標にして、どの作業をどう進めるか決める。</small></div></li>
+        <li><span aria-hidden="true">🔁</span><div><strong>毎日｜デイリースクラム</strong><small>開発者が15分で確認。空き時間の表示はできたので、予約が重ならないかのテストを優先する。</small></div></li>
+        <li><span aria-hidden="true">👥</span><div><strong>終盤｜スプリントレビュー</strong><small>できた予約機能を利用部門と確認。「スマホでも空き時間を見やすくしたい」という反応を受け、次に作るものを話す。</small></div></li>
+        <li><span aria-hidden="true">🛠️</span><div><strong>締めくくり｜スプリントレトロスペクティブ</strong><small>チームで作業を振り返り、次回はテスト用の予約データを早めに準備すると決める。</small></div></li>
+      </ol>
+    </section>
     <section class="panel" aria-labelledby="quiz-title">
       <h2 id="quiz-title">確認問題</h2>
       <form class="quiz" data-answer="1" data-correct="プロダクトオーナーは、価値が高い仕事を優先できるようプロダクトバックログを管理します。" data-retry="優先順位、チームの改善、実装のどれが問われているかを確認しましょう。">
@@ -65,6 +75,26 @@
           <label><input type="radio" name="answer" value="1" required>プロダクトオーナー（PO）</label>
           <label><input type="radio" name="answer" value="2" required>スクラムマスター</label>
           <label><input type="radio" name="answer" value="3" required>開発者（Developers）</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="2" data-correct="デイリースクラムでは、開発者が目標への進捗を毎日確認し、作業計画を調整します。" data-retry="スプリントを始めるとき、開発期間中の毎日、終盤に成果を確認するときの違いを見てみましょう。">
+        <fieldset>
+          <legend>開発者が朝、予約機能の進み具合を確認し、今日先に行うテストを決めました。どのイベントですか？</legend>
+          <label><input type="radio" name="answer" value="1" required>スプリントプランニング</label>
+          <label><input type="radio" name="answer" value="2" required>デイリースクラム</label>
+          <label><input type="radio" name="answer" value="3" required>スプリントレビュー</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="スプリントレトロスペクティブでは、チームが作業の進め方を振り返り、改善を決めます。" data-retry="利用者と成果を確認する場と、チームで進め方を振り返る場を見比べましょう。">
+        <fieldset>
+          <legend>テスト用データの準備が遅れました。次回から開発の初日に準備するとチームで決めるイベントは？</legend>
+          <label><input type="radio" name="answer" value="1" required>スプリントレビュー</label>
+          <label><input type="radio" name="answer" value="2" required>スプリントプランニング</label>
+          <label><input type="radio" name="answer" value="3" required>スプリントレトロスペクティブ</label>
         </fieldset>
         <button type="submit">答えを確認</button>
         <output aria-live="polite"></output>
