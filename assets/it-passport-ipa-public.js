@@ -11,6 +11,15 @@
   const labels = ['ア', 'イ', 'ウ', 'エ', 'オ', 'カ', 'キ', 'ク', 'ケ', 'コ'];
   const code = panel.querySelector('#ipa-code');
   const context = panel.querySelector('#ipa-context');
+  const series1 = [
+    {"number": 1, "page": 2, "correct": 3, "category": "2", "prompt": "令和元年度秋期の設問です。A社に雇用されているYさんが、労働者派遣でB社へ派遣されます。成立する関係はどれですか？", "choices": ["A社とB社の間の業務委託関係", "A社とYさんの間の労働者派遣契約", "B社とYさんの間の雇用関係", "B社とYさんの間の指揮命令関係"], "reasons": ["派遣元と派遣先の間に結ぶのは労働者派遣契約です。", "派遣元と労働者の間は雇用関係です。", "Yさんを雇用しているのは派遣元A社です。", "派遣先B社がYさんに業務の指示をします。"]},
+    {"number": 2, "page": 3, "correct": 0, "category": "1", "prompt": "単位は億円です。売上高1,000、売上原価780、販管費130、営業外収益20、営業外費用16の見込みです。その後、販管費に含まれる広告宣伝費が5増え、営業外収益に含まれる受取配当金が3増えました。営業利益と経常利益はそれぞれいくらですか？", "choices": ["85／92", "85／93", "220／92", "220／93"], "reasons": ["営業利益は1,000−780−135＝85。経常利益は85＋23−16＝92です。", "営業利益は85で合っています。営業外収益23と費用16の差は7なので、経常利益は92です。", "220は販管費を引く前の売上総利益です。", "販管費を引いて営業利益を出し、営業外収益と費用を反映して経常利益を求めます。"], "topic": "損益計算書", "url": "/materials/it-passport/profit-statement/"},
+    {"number": 3, "page": 4, "correct": 2, "category": "5", "prompt": "IoTを活用している例として最も適切なものはどれですか？", "choices": ["会員が自宅からオンラインオークションに参加する", "外部に置いたグループウェアに社員がネット経由でアクセスする", "薬の容器にセンサーを付け、薬局がネット経由で服用履歴を確認する", "録画した授業をWebで配信する"], "reasons": ["人がPCを使ってネットで取引に参加する例です。", "サービスの設置場所を変え、ネットで利用できるようにする例です。", "薬の容器という物にセンサーを付け、そのデータをネット経由で活用します。", "動画をネットで配信する例です。"]},
+    {"number": 4, "page": 4, "correct": 3, "category": "5", "prompt": "情報を縦と横の二次元パターンで表すコードはどれですか？", "choices": ["ASCIIコード", "Gコード", "JANコード", "QRコード"], "reasons": ["文字などを数値に対応付ける文字コードです。", "工作機械などに動きを指示するコードです。", "商品の識別番号で、一般に一次元バーコードで表示されます。", "縦横に配置したマスのパターンで情報を表します。"]},
+    {"number": 5, "page": 4, "correct": 3, "category": "3", "prompt": "原材料の調達から商品の販売までを一体として管理し、商品の供給を最適化する仕組みはどれですか？", "choices": ["ASP", "CRM", "ERP", "SCM"], "reasons": ["ネット経由でアプリケーションを提供する事業者やサービスを指します。", "顧客との関係を管理する仕組みです。", "経営資源の情報を統合する仕組みです。設問は原材料から販売までの供給の流れに着目しています。", "調達から生産・流通・販売までを、取引先も含めて調整する考え方です。"]},
+    {"number": 6, "page": 4, "correct": 2, "category": "2", "prompt": "令和元年度秋期の設問です。行政機関が保有する文書の開示を請求する権利や手続きを定める法律はどれですか？", "choices": ["公益通報者保護法", "個人情報保護法", "情報公開法", "不正アクセス禁止法"], "reasons": ["公益のために通報した人の保護などを定める法律です。", "個人情報の適正な取扱いなどを定める法律です。", "行政機関の保有する情報の公開に関する法律で、行政文書の開示請求などを扱います。", "不正アクセス行為などを規制する法律です。"]},
+  ];
+
   const series2 = [
     {"number": 12, "page": 7, "correct": 2, "category": "2", "prompt": "令和2年度の設問です。A社は設計済みのプログラムを、①B社との請負契約でB社に開発してもらうか、②B社から派遣されたCさんにA社で開発してもらいます。会社間の契約に著作権の帰属を定めていません。①と②の帰属先は、設問ではどれですか？", "choices": ["A社／A社", "A社／Cさん", "B社／A社", "B社／Cさん"], "reasons": ["①はB社が開発を請け負います。発注したことだけでA社に著作権が移るわけではありません。", "①も②も公式解答と異なります。請負と、発注先で職務として開発する派遣の前提を区別します。", "設問では、①はB社の職務著作、②はA社の指揮の下での職務著作として扱っています。", "①は合っていますが、②は個人Cさんへの帰属ではなく、設問の前提ではA社です。"]},
     {"number": 13, "page": 7, "correct": 1, "category": "2", "prompt": "令和2年度の設問です。不正アクセス禁止法の禁止行為に当たるものを選んでください。a 他人のID・パスワードを無断で使い、自社サーバーにネットワーク経由でログインした。b 閲覧権限のない人事情報を見る目的で、他人のネットワーク用ID・パスワードを無断で入手した。c 保管されていたUSBメモリを無断で持ち出し、PCに接続して人事情報をコピーした。", "choices": ["aのみ", "aとb", "a、b、c", "bとc"], "reasons": ["実際にログインしていなくても、不正アクセスの目的で他人の認証情報を取得するbも該当します。", "aは他人の認証情報を使った不正アクセスで、bはその目的で他人の識別符号を取得する行為です。", "cも問題のある行為ですが、USBメモリから直接コピーする行為はこの設問で問う禁止行為には当たりません。", "bは該当しますが、cではなくネットワーク経由で他人の認証情報を使ったaが該当します。"]},
@@ -2141,6 +2150,7 @@
     8: { source: '2026r08', questions: series8 },
     7: { source: '2025r07', questions: series7 },
     6: { source: '2024r06', questions: series6 },
+    1: { source: '2019r01a', questions: series1, label: '令和元年度 秋期' },
     2: { source: '2020r02o', questions: series2 },
     3: { source: '2021r03', questions: series3 },
     4: { source: '2022r04', questions: series4 },
@@ -2155,7 +2165,7 @@
   const available = panel.querySelector('#ipa-available');
   const materials = document.querySelector('#dojo-materials');
   const sources = [...document.querySelectorAll('[data-dojo-source]')];
-  const boundaries = { 2: [35, 55], 3: [35, 55], 4: [35, 54], 5: [35, 55], 6: [35, 55], 7: [35, 55], 8: [34, 54] };
+  const boundaries = { 1: [35, 55], 2: [35, 55], 3: [35, 55], 4: [35, 54], 5: [35, 55], 6: [35, 55], 7: [35, 55], 8: [34, 54] };
 
   function showSource() {
     const ipa = location.hash === '#ipa-public';
@@ -2371,7 +2381,7 @@
     const sourceBase = 'https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/' + edition.source;
     source.href = (edition.booklet ?? sourceBase + '_ip_qs.pdf') + '#page=' + question.page;
     answerSource.href = (edition.answer ?? sourceBase + '_ip_ans.pdf') + '#page=1';
-    source.textContent = 'IPA 令和' + question.edition + '年度・問' + question.number;
+    source.textContent = 'IPA ' + (edition.label ?? ('令和' + question.edition + '年度')) + '・問' + question.number;
     feedback.hidden = true;
     next.hidden = true;
     choices.replaceChildren(...question.choices.map((choice, position) => {
