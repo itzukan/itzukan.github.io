@@ -8,8 +8,9 @@
   const next = panel.querySelector('#ipa-next');
   const source = panel.querySelector('#ipa-source');
   const study = panel.querySelector('#ipa-study');
-  const labels = ['ア', 'イ', 'ウ', 'エ', 'オ', 'カ', 'キ', 'ク', 'ケ'];
+  const labels = ['ア', 'イ', 'ウ', 'エ', 'オ', 'カ', 'キ', 'ク', 'ケ', 'コ'];
   const code = panel.querySelector('#ipa-code');
+  const context = panel.querySelector('#ipa-context');
   const series4 = [
     { number: 66, page: 30, correct: 0,
       prompt: "電池容量100mAhの意味を表す例はどれですか？",
@@ -2110,6 +2111,15 @@
     if (code) {
       code.textContent = question.code || "";
       code.hidden = !question.code;
+    }
+    if (context) {
+      const conditions = question.context ?? [];
+      context.replaceChildren(...conditions.map(condition => {
+        const item = document.createElement('li');
+        item.textContent = condition;
+        return item;
+      }));
+      context.hidden = !conditions.length;
     }
     const edition = editions[question.edition];
     const sourceBase = 'https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/' + edition.source;
