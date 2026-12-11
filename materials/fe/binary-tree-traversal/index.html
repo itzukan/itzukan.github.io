@@ -63,6 +63,29 @@
         <li><span class="visual-icon" aria-hidden="true">⏪</span><div><strong>帰りがけ順（後順）</strong><p>D → E → B → C → <mark>A</mark></p><small>左・右を調べ終えて親を記録</small></div></li>
       </ul>
     </section>
+    <section class="panel" id="bst-inorder" aria-labelledby="bst-title">
+      <h2 id="bst-title">二分探索木を通りがけ順で読むと昇順になる</h2>
+      <p class="callout"><strong>💡 二分探索木では、どの節でも左の値は親より小さく、右の値は親より大きくなります。</strong></p>
+      <figure class="tree-example">
+        <figcaption>根は8。左に4、右に12。4の左に2、右に6。</figcaption>
+        <div class="tree-grid" aria-hidden="true">
+          <span class="node node-a">8</span><span class="node node-b">4</span><span class="node node-c">12</span>
+          <span class="node node-d">2</span><span class="node node-e">6</span>
+          <i class="branch branch-ab"></i><i class="branch branch-ac"></i><i class="branch branch-bd"></i><i class="branch branch-be"></i>
+        </div>
+      </figure>
+      <p>左の部分を <strong>2 → 4 → 6</strong> の順で読み、根の <strong>8</strong>、右の <strong>12</strong> と続けます。左の部分でも「左 → 親 → 右」を繰り返すのがポイントです。</p>
+      <form class="quiz" data-answer="2" data-correct="二分探索木では、左の部分の値が小さいので先に読み、親を記録したあと右の部分を読みます。" data-retry="一番小さいのは根ではなく、左の枝を最後までたどった2です。">
+        <fieldset>
+          <legend>上の二分探索木を通りがけ順で読むと？</legend>
+          <label><input type="radio" name="answer" value="1" required>8 → 4 → 2 → 6 → 12</label>
+          <label><input type="radio" name="answer" value="2" required>2 → 4 → 6 → 8 → 12</label>
+          <label><input type="radio" name="answer" value="3" required>2 → 6 → 4 → 12 → 8</label>
+        </fieldset>
+        <button type="submit">答えを確認</button>
+        <output aria-live="polite"></output>
+      </form>
+    </section>
     <section class="panel" aria-labelledby="quiz-title">
       <h2 id="quiz-title">確認問題</h2>
       <form class="quiz" data-answer="1" data-correct="正解。親を先に記録するので、Aの後に左部分のB、D、E、最後に右のCを記録します。" data-retry="図を見返して、もう一度考えてみましょう。">

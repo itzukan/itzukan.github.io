@@ -871,8 +871,8 @@ window.itzukanFeIpaEditions = {
           "f・gを含む右の部分木の値はaより大きくなります。",
           "最も右にあるgが最大です。"
         ],
-        "topic": "二分木の通りがけ順",
-        "url": "/materials/fe/binary-tree-traversal/"
+        "topic": "二分探索木の通りがけ順",
+        "url": "/materials/fe/binary-tree-traversal/#bst-inorder"
       },
       {
         "number": 4,
