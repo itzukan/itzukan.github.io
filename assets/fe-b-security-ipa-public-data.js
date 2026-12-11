@@ -1,4 +1,39 @@
 window.itzukanFeIpaEditions = {
+  "6": {
+    "booklet": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_fe_kamoku_b_qs.pdf",
+    "answer": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_fe_kamoku_b_ans.pdf",
+    "questions": [
+      {
+        "number": 6,
+        "page": 14,
+        "correct": 2,
+        "field": "technology",
+        "category": "認証",
+        "prompt": "社外からクラウドサービスへの直接接続を許可するとき、不正アクセスのリスクを下げる対策は？",
+        "context": [
+          "現状は私有PCから会社PCをリモート操作し、社内ネットワークからIDとパスワードでクラウドにログインします。",
+          "回線の混雑を減らすため、グループウェアとオンライン会議は会社PCや社内ネットワークを経由せず私有PCから直接利用できるようにします。",
+          "リモート操作では、会社PCから私有PCへのファイル保存・コピーを禁止しています。"
+        ],
+        "choices": [
+          "社内ネットワークからクラウドへの通信を監視する",
+          "社内ネットワークとクラウド間の通信速度を制限する",
+          "社外からクラウドにログインするときに二要素認証を導入する",
+          "グループウェアだけを直接接続の対象にする",
+          "ファイル保存・コピーを禁止する設定を無効にする"
+        ],
+        "reasons": [
+          "私有PCからの直接接続は社内ネットワークを通りません。",
+          "通信量の制御はログイン時の本人確認を強化しません。",
+          "パスワードに加えて別の種類の認証要素が必要になるので、パスワードだけを入手した第三者はログインできません。",
+          "対象は減りますが、直接接続を許すグループウェアの認証は強化されません。",
+          "私有PCへの保存を許してもクラウドへのログインは保護されません。"
+        ],
+        "topic": "二要素認証",
+        "url": "/materials/it-passport/two-factor-auth/"
+      }
+    ]
+  },
   "7": {
     "booklet": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_fe_kamoku_b_qs.pdf",
     "answer": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_fe_kamoku_b_ans.pdf",
