@@ -1898,6 +1898,195 @@
     5: { source: '2023r05', questions: series5 },
   };
   const year = panel.querySelector('#ipa-year');
+  const field = panel.querySelector('#ipa-field');
+  const count = panel.querySelector('#ipa-count');
+  const shuffle = panel.querySelector('#ipa-shuffle');
+  const settings = panel.querySelector('#ipa-settings');
+  const summary = panel.querySelector('#ipa-summary');
+  const available = panel.querySelector('#ipa-available');
+  const materials = document.querySelector('#dojo-materials');
+  const sources = [...document.querySelectorAll('[data-dojo-source]')];
+  const boundaries = { 4: [35, 54], 5: [35, 55], 6: [35, 55], 7: [35, 55], 8: [34, 54] };
+
+  function showSource() {
+    const ipa = location.hash === '#ipa-public';
+    panel.hidden = !ipa;
+    materials.hidden = ipa;
+    for (const link of sources) {
+      const active = link.dataset.dojoSource === (ipa ? 'ipa' : 'materials');
+      if (active) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  window.addEventListener('hashchange', showSource);
+  showSource();
+
+  // IT図鑑による分類。年度と公式問番号で対応付ける。
+  const subfields = ["企業活動","法務","経営戦略マネジメント","技術戦略マネジメント","ビジネスインダストリ","システム戦略","システム企画","システム開発技術","ソフトウェア開発管理技術","プロジェクトマネジメント","サービスマネジメント","システム監査","基礎理論","アルゴリズムとプログラミング","コンピュータ構成要素","システム構成要素","ソフトウェア","ハードウェア","情報デザイン","情報メディア","データベース","ネットワーク","セキュリティ"];
+  const byEdition = {
+    4: {
+      1: [11, 12, 26, 28, 30, 31],
+      2: [5, 10, 23],
+      3: [2, 19, 34],
+      5: [3, 18, 20, 22, 24, 32],
+      6: [4, 7, 15, 17, 25],
+      7: [8],
+      8: [42, 45, 47],
+      9: [35, 38],
+      10: [36, 43, 48, 50, 52],
+      11: [39, 41, 44, 46, 49, 51, 54],
+      12: [37, 40, 53],
+      13: [57, 59, 67],
+      17: [63, 71],
+      18: [66],
+      19: [33],
+      21: [65],
+      22: [61, 62, 68],
+      23: [55, 56, 58, 60, 64, 69, 70],
+    },
+    5: {
+      1: [3, 6, 8, 13, 20, 24, 27, 28],
+      2: [2, 9, 10, 15, 18, 22, 25, 29, 30, 34],
+      3: [1, 21],
+      5: [11, 12, 14, 16, 19, 26, 31, 33, 35],
+      6: [5, 7, 17, 23],
+      7: [4, 32],
+      8: [42, 43],
+      9: [39, 40, 49],
+      10: [38, 41, 45, 54, 55],
+      11: [36, 44, 46, 47, 48, 51],
+      12: [37, 50, 52, 53],
+      13: [74, 76, 77, 91, 96],
+      14: [60, 64, 69],
+      15: [85, 88],
+      16: [63, 70, 71, 93],
+      17: [75, 80, 82],
+      18: [98],
+      21: [59, 66, 78, 100],
+      22: [68, 83, 87, 92, 97],
+      23: [56, 57, 58, 61, 62, 65, 67, 72, 73, 79, 81, 84, 86, 89, 90, 94, 95, 99],
+    },
+    6: {
+      1: [8, 9, 13, 14, 18, 24, 26, 30],
+      2: [2, 10, 11, 12, 27, 32, 35],
+      3: [1, 3, 5, 22, 29, 34],
+      4: [6, 17],
+      5: [4, 15, 19, 25, 28],
+      6: [7, 16, 23, 31],
+      7: [20, 21, 33],
+      8: [45],
+      9: [40, 47, 50],
+      10: [36, 37, 41, 49, 51, 52],
+      11: [38, 39, 43, 44, 46],
+      12: [42, 48, 53, 54, 55],
+      13: [65, 83, 85, 95],
+      14: [62, 88],
+      15: [56, 59, 76, 78, 99],
+      16: [67, 69],
+      17: [58, 80, 97],
+      19: [68],
+      21: [60, 74, 81, 93],
+      22: [61, 70, 71, 79, 84, 87, 92, 96],
+      23: [57, 63, 64, 66, 72, 73, 75, 77, 82, 86, 89, 90, 91, 94, 98, 100],
+    },
+    7: {
+      1: [5, 9, 15, 22, 23, 26, 29, 34],
+      2: [1, 2, 3, 6, 12, 16, 30],
+      3: [4, 21, 35],
+      4: [7, 14],
+      5: [8, 10, 11, 19, 25, 28, 32, 33],
+      6: [17, 24, 27, 31],
+      7: [13, 18, 20],
+      8: [46, 47],
+      9: [39, 44],
+      10: [40, 41, 45, 48, 55],
+      11: [36, 37, 42, 49, 50, 54],
+      12: [38, 43, 51, 52, 53],
+      13: [63, 66, 80, 85, 86],
+      14: [78, 98, 99],
+      15: [67, 75, 81],
+      16: [94],
+      17: [62, 76, 96],
+      19: [72],
+      20: [79],
+      21: [61, 65, 82, 95],
+      22: [56, 57, 58, 60, 64, 71],
+      23: [59, 68, 69, 70, 73, 74, 77, 83, 84, 87, 88, 89, 90, 91, 92, 93, 97, 100],
+    },
+    8: {
+      1: [3, 9, 10, 14, 16, 24, 25, 26, 30],
+      2: [1, 5, 11, 13, 17, 21, 29],
+      3: [7, 15, 23, 32],
+      4: [4],
+      5: [8, 18, 27, 28, 31, 33],
+      6: [2, 6, 12, 19, 22],
+      7: [20, 34],
+      8: [36, 52],
+      9: [38, 43],
+      10: [37, 39, 45, 49, 50],
+      11: [42, 44, 46, 48, 53, 54],
+      12: [35, 40, 41, 47, 51],
+      13: [82, 84, 98],
+      14: [67, 85, 88],
+      15: [61, 78, 99],
+      16: [62, 87],
+      17: [73, 74, 97],
+      19: [58, 60, 66],
+      21: [56, 57, 69, 72],
+      22: [64, 65, 68, 75, 76, 81],
+      23: [55, 59, 63, 70, 71, 77, 79, 80, 83, 86, 89, 90, 91, 92, 93, 94, 95, 96, 100],
+    },
+  };
+  const subfieldByQuestion = new Map(Object.entries(byEdition).flatMap(([edition, groups]) =>
+    Object.entries(groups).flatMap(([category, numbers]) =>
+      numbers.map(number => [edition + ':' + number, category]))));
+  const subfield = panel.querySelector('#ipa-subfield');
+
+  function updateSubfields() {
+    const selected = subfield.value;
+    const pool = questionPool(false);
+    const totals = new Map();
+    for (const question of pool) {
+      const category = subfieldByQuestion.get(question.edition + ':' + question.number);
+      if (category) totals.set(category, (totals.get(category) || 0) + 1);
+    }
+    const options = subfields.flatMap((label, i) => {
+      const value = String(i + 1);
+      return totals.has(value) ? [new Option(label + ' ' + totals.get(value) + '問', value)] : [];
+    });
+    subfield.replaceChildren(new Option('すべての中分類', 'all'), ...options);
+    subfield.value = totals.has(selected) ? selected : 'all';
+    subfield.disabled = options.length === 0;
+  }
+
+  function questionPool(filterSubfield = true) {
+    const years = year.value === 'all' ? Object.keys(editions).reverse() : [year.value];
+    return years.flatMap(edition => {
+      const [strategyEnd, managementEnd] = boundaries[edition];
+      return [...editions[edition].questions].sort((a, b) => a.number - b.number)
+        .filter(({ number }) => field.value === 'all' || field.value ===
+          (number <= strategyEnd ? 'strategy' : number <= managementEnd ? 'management' : 'technology'))
+        .filter(({ number }) => !filterSubfield || subfield.value === 'all' ||
+          subfieldByQuestion.get(edition + ':' + number) === subfield.value)
+        .map(question => ({ ...question, edition }));
+    });
+  }
+
+  function selectedCount(pool) {
+    return count.value === 'all' ? pool.length : Math.min(Number(count.value), pool.length);
+  }
+
+  function updateCount() {
+    const pool = questionPool();
+    available.textContent = pool.length ? '対象 ' + pool.length + '問から ' + selectedCount(pool) + '問出題' : 'この条件に該当する公開問題はありません。';
+    start.disabled = !pool.length;
+  }
+  panel.querySelector('#ipa-options').addEventListener('change', event => {
+    if (event.target === year || event.target === field) updateSubfields();
+    updateCount();
+  });
+  updateSubfields();
+  updateCount();
   const answerSource = panel.querySelector('#ipa-answer-source');
   let questions = [];
   let index = 0;
@@ -1905,16 +2094,14 @@
 
   function showQuestion() {
     const question = questions[index];
-    year.disabled = true;
     run.hidden = false;
-    start.hidden = true;
     panel.querySelector('#ipa-step').textContent = '第' + (index + 1) + '問 / 全' + questions.length + '問';
     prompt.textContent = question.prompt;
-    const edition = editions[year.value].source;
+    const edition = editions[question.edition].source;
     const sourceBase = 'https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/' + edition;
     source.href = sourceBase + '_ip_qs.pdf#page=' + question.page;
     answerSource.href = sourceBase + '_ip_ans.pdf#page=1';
-    source.textContent = 'IPA 令和' + year.value + '年度・問' + question.number;
+    source.textContent = 'IPA 令和' + question.edition + '年度・問' + question.number;
     feedback.hidden = true;
     next.hidden = true;
     choices.replaceChildren(...question.choices.map((choice, position) => {
@@ -1953,17 +2140,27 @@
     prompt.focus();
   }
 
-  start.addEventListener('click', () => {
-    panel.querySelector('#ipa-summary').textContent = '';
-    const pool = [...editions[year.value].questions];
-    for (let i = pool.length - 1; i > 0; i -= 1) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [pool[i], pool[j]] = [pool[j], pool[i]];
+  panel.querySelector('#ipa-options').addEventListener('submit', event => {
+    event.preventDefault();
+    const pool = questionPool();
+    if (!pool.length) return;
+    summary.hidden = true;
+    if (shuffle.checked) {
+      for (let i = pool.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
     }
-    questions = pool.slice(0, 3);
+    questions = pool.slice(0, selectedCount(pool));
     index = 0;
     score = 0;
+    settings.hidden = true;
     showQuestion();
+  });
+  panel.querySelector('#ipa-exit').addEventListener('click', () => {
+    run.hidden = true;
+    settings.hidden = false;
+    start.focus();
   });
   next.addEventListener('click', () => {
     index += 1;
@@ -1972,11 +2169,9 @@
       return;
     }
     run.hidden = true;
-    year.disabled = false;
-    start.hidden = false;
-    start.textContent = 'もう一度3問解く';
-    const result = panel.querySelector('#ipa-summary');
-    result.textContent = questions.length + '問完了　' + score + '問正解';
-    result.focus();
+    settings.hidden = false;
+    summary.textContent = questions.length + '問完了　' + score + '問正解';
+    summary.hidden = false;
+    summary.focus();
   });
 })();

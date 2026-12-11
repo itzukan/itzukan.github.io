@@ -1,6 +1,6 @@
 'use strict';
 
-window.createItPassportExam = ({ count = 100, series = 'it-passport', sync, shuffled, showSetup, startTenFromQuick, trackDojo, trackLaterReview, renderTopicReview, startTopicReview }) => {
+window.createItPassportExam = ({ count = 100, canOpenExam = () => true, series = 'it-passport', sync, shuffled, showSetup, startTenFromQuick, trackDojo, trackLaterReview, renderTopicReview, startTopicReview }) => {
   const get = id => document.getElementById(id);
   const subjects = ['ストラテジ系', 'マネジメント系', 'テクノロジ系'];
   const open = get('exam-open');
@@ -222,12 +222,13 @@ window.createItPassportExam = ({ count = 100, series = 'it-passport', sync, shuf
 
   function renderSetup() {
     const answered = state?.answers.filter(answer => answer !== null).length ?? 0;
-    open.textContent = state?.finished ? '前回の結果を見る' : answered ? count + '問の続きから' : count + '問通しを始める';
+    open.textContent = state?.finished ? '前回の結果を見る' : answered ? count + '問の続きから' : open.dataset.startLabel || count + '問通しを始める';
     restart.hidden = !state?.finished && !answered;
-    restart.disabled = loadingAccount || Boolean(cloud?.loading);
-    open.disabled = loadingAccount || bank.size < count || Boolean(cloud?.loading);
+    const unavailable = loadingAccount || bank.size < count || Boolean(cloud?.loading);
+    restart.disabled = loadingAccount || Boolean(cloud?.loading) || !canOpenExam();
+    open.disabled = unavailable || !canOpenExam();
     reviewResume.hidden = state?.review?.current == null;
-    reviewResume.disabled = open.disabled;
+    reviewResume.disabled = unavailable;
     if (dailyCard) {
       const remaining = dueIds().length;
       const quick = practice?.quick;
@@ -235,7 +236,7 @@ window.createItPassportExam = ({ count = 100, series = 'it-passport', sync, shuf
       const active = practice?.[mode];
       const started = active && active.queue.length < active.total;
       dailyCard.hidden = loadingAccount || bank.size < count || (!quickResult && !remaining);
-      dailyOpen.disabled = open.disabled;
+      dailyOpen.disabled = unavailable;
       get('exam-daily-label').textContent = mode === 'quick' ? '教材からランダム出題' : '今日の復習3問';
       dailyOpen.textContent = mode === 'quick'
         ? (started ? '教材3問の続きから' : '教材から3問解く')

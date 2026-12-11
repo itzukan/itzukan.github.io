@@ -2,6 +2,7 @@
   'use strict';
 
   const get = id => document.getElementById(id);
+  const allCount = document.querySelector('[data-count=all]');
   const countButtons = [...document.querySelectorAll('[data-count]')];
   const form = get('practice-question');
   const review = get('review');
@@ -57,6 +58,7 @@
   const sync = window.dojoSync;
   const exam = window.createItPassportExam?.({
     count: Number(document.body.dataset.examCount) || 100,
+    canOpenExam: () => !hasMaterialFilter(),
     series, sync, shuffled, showSetup, startTenFromQuick, trackDojo, trackLaterReview, renderTopicReview, startTopicReview,
   });
   let laterDojoVisit = false;
@@ -124,11 +126,64 @@
     return found;
   }
 
+  const materialFilters = get('material-filters');
+  const materialField = get('material-field');
+  const materialSubfield = get('material-subfield');
+  let partialBank = false;
+
+  function filteredBank() {
+    if (!materialFilters || topicMode) return bank;
+    return bank.filter(question =>
+      (!materialField.value || question.subject === materialField.value) &&
+      (!materialSubfield.value || question.topic?.id === materialSubfield.value));
+  }
+
+  function populateMaterialFilter(select, items, key, label, defaultLabel) {
+    const selected = select.value;
+    const groups = new Map();
+    for (const item of items) {
+      const value = key(item);
+      if (!value) continue;
+      const group = groups.get(value) || { label: label(item), count: 0 };
+      group.count++;
+      groups.set(value, group);
+    }
+    select.replaceChildren(new Option(defaultLabel, ''), ...[...groups].map(([value, group]) =>
+      new Option(group.label + ' ' + group.count + '問', value)));
+    select.value = groups.has(selected) ? selected : '';
+  }
+
+  function updateMaterialFilters() {
+    populateMaterialFilter(materialSubfield,
+      bank.filter(question => !materialField.value || question.subject === materialField.value),
+      question => question.topic?.id, question => question.topic.label, 'すべての中分類');
+    updateMaterialCount();
+  }
+
+  function hasMaterialFilter() {
+    return Boolean(get('material-field')?.value || get('material-subfield')?.value);
+  }
+
+  function updateMaterialCount() {
+    const pool = filteredBank();
+    countButtons.forEach(button => {
+      button.disabled = button === allCount ? !pool.length : Number(button.dataset.count) > pool.length;
+    });
+    exam?.renderSetup();
+    get('bank-status').textContent = '対象 ' + pool.length + '問。出題順はランダムです。' +
+      (hasMaterialFilter() ? '100問は絞り込みを解除すると選べます。' : '') +
+      (partialBank ? '一部の教材を読み込めませんでした。' : '');
+  }
+
+  materialField?.addEventListener('change', updateMaterialFilters);
+  materialSubfield?.addEventListener('change', updateMaterialCount);
+
   async function loadBank() {
     get('retry').hidden = true;
     get('bank-status').textContent = '教材の確認問題を読み込み中…';
     countButtons.forEach(button => { button.disabled = true; });
     if (topicPicker) topicPicker.hidden = true;
+    if (materialFilters) materialFilters.hidden = true;
     try {
       const catalogue = await readPage('/materials/categories/');
       const links = catalogue.querySelectorAll('#' + series + ' .subject a[data-material-id]');
@@ -152,13 +207,20 @@
         }
       }
       bank = [...unique.values()].map(question => ({ ...question, ...lessons.get(question.path) }));
-      countButtons.forEach(button => { button.disabled = Number(button.dataset.count) > bank.length; });
+      countButtons.forEach(button => { button.disabled = button === allCount ? !bank.length : Number(button.dataset.count) > bank.length; });
       const partial = loaded.some(lesson => lesson.status === 'rejected');
       exam?.setBank(partial ? [] : bank);
       const availability = countButtons.some(button => button.disabled) ? '問題が揃うと選べる問題数が増えます。' : '出題順は毎回ランダムです。';
       get('bank-status').textContent = topicMode
         ? '選んだ小分野から最大3問を出題します。' + (partial ? '一部の教材を読み込めませんでした。' : '')
         : '出題できる問題は現在' + bank.length + '問です。' + (partial ? '一部の教材を読み込めませんでした。' : availability);
+      if (materialFilters && !topicMode) {
+        partialBank = partial;
+        populateMaterialFilter(materialField, bank, question => question.subject,
+          question => question.subject, 'すべての分野');
+        materialFilters.hidden = !bank.length;
+        updateMaterialFilters();
+      }
       get('retry').hidden = !partial && bank.length > 0;
       if (topicMode) {
         await sync?.ready;
@@ -178,7 +240,7 @@
     if (!saved || !Array.isArray(saved.questions) || !Array.isArray(saved.answers)) return null;
     const count = saved.questions.length;
     if (topicMode ? count < 1 || count > 3 || typeof saved.topicId !== 'string'
-      : !countButtons.some(button => Number(button.dataset.count) === count)) return null;
+      : !(allCount && count >= 1 && count <= 1000) && !countButtons.some(button => Number(button.dataset.count) === count)) return null;
     if (!Number.isInteger(saved.index) || saved.index < 0 || saved.index >= count
         || ![saved.index, saved.index + 1].includes(saved.answers.length)) return null;
 
@@ -267,7 +329,7 @@
     const status = get('transfer-status');
     try {
       const encoded = transferToken.slice(transferPrefix.length);
-      if (!transferToken.startsWith(transferPrefix) || !/^[A-Za-z0-9_-]{1,5000}$/.test(encoded)) throw new Error();
+      if (!transferToken.startsWith(transferPrefix) || !/^[A-Za-z0-9_-]+$/.test(encoded) || encoded.length > (allCount ? 256000 : 5000)) throw new Error();
       const binary = atob(encoded.replaceAll('-', '+').replaceAll('_', '/'));
       const saved = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(binary, c => c.charCodeAt(0))));
       imported = restorePortable(saved);
@@ -406,6 +468,7 @@
     get('result').hidden = true;
     get('next').hidden = true;
     get('exit-topic-review')?.toggleAttribute('hidden', !topicReview);
+    get('practice-exit')?.toggleAttribute('hidden', Boolean(topicReview));
     if (studyLinks) studyLinks.hidden = true;
     review.open = false;
     review.hidden = Boolean(question.code || question.context.length);
@@ -466,9 +529,9 @@
     });
   }
 
-  function start(count, avoidPrevious = false, topicId = null) {
+  function start(count, avoidPrevious = false, topicId = null, selection = bank) {
     if (topicMode && !topicId) return;
-    const pool = topicId ? topicChoices.get(topicId)?.items || [] : bank;
+    const pool = topicId ? topicChoices.get(topicId)?.items || [] : selection;
     if (count < 1 || count > pool.length) return;
     activeTopic = topicId;
     closeTransfer();
@@ -794,7 +857,7 @@
     get('retry-missed-questions').textContent = '間違えた' + missed.length + '問を解き直す';
     get('practice-next-ten').hidden = topicMode;
     get('practice-next-ten').classList.toggle('secondary', missed.length > 0);
-    get('practice-next-ten').disabled = bank.length < 10;
+    get('practice-next-ten').disabled = filteredBank().length < 10;
     const storageNote = get('practice-review-storage');
     storageNote.hidden = true;
     const revision = accountRevision;
@@ -849,8 +912,8 @@
   });
   get('exit-topic-review')?.addEventListener('click', exitTopicReview);
   get('retry-missed-questions')?.addEventListener('click', () => startReview(reviewBatch, 'result'));
-  get('practice-next-ten')?.addEventListener('click', () => start(10, true));
-  get('again').addEventListener('click', () => start(questions.length, false, activeTopic));
+  get('practice-next-ten')?.addEventListener('click', () => start(10, true, null, filteredBank()));
+  get('again').addEventListener('click', () => start(Math.min(questions.length, filteredBank().length), false, activeTopic, filteredBank()));
   function showSetup() {
     get('summary').hidden = true;
     get('exercise').hidden = true;
@@ -861,6 +924,7 @@
     get('setup-title').focus();
   }
   get('choose').addEventListener('click', showSetup);
+  get('practice-exit')?.addEventListener('click', showSetup);
   get('exit-practice-review')?.addEventListener('click', showSetup);
   get('resume').addEventListener('click', () => {
     if (!resumable) return;
@@ -920,7 +984,10 @@
   });
   get('cancel-transfer').addEventListener('click', closeTransfer);
   get('retry').addEventListener('click', loadBank);
-  countButtons.forEach(button => button.addEventListener('click', () => start(Number(button.dataset.count))));
+  countButtons.forEach(button => button.addEventListener('click', () => {
+    const pool = filteredBank();
+    start(button === allCount ? pool.length : Number(button.dataset.count), false, null, pool);
+  }));
   review.addEventListener('toggle', showReview);
   window.addEventListener('resize', resizeReview);
   loadBank();
