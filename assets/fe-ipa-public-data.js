@@ -1,4 +1,73 @@
 window.itzukanFeIpaEditions = {
+  "6": {
+    "booklet": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_fe_kamoku_a_qs.pdf",
+    "answer": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_fe_kamoku_a_ans.pdf",
+    "questions": [
+      {
+        "number": 2,
+        "page": 2,
+        "correct": 3,
+        "category": "アルゴリズムとプログラミング",
+        "prompt": "英小文字をハッシュ表に入れます。格納先はASCIIコードを10進数にしたときの一の位です。小文字のASCIIコードはアルファベット順に1ずつ増えます。格納先が同じになる組は？",
+        "choices": [
+          "aとi",
+          "bとr",
+          "cとl",
+          "dとx"
+        ],
+        "reasons": [
+          "値の差は8です。",
+          "値の差は16です。",
+          "値の差は9です。",
+          "値の差は20です。差が10の倍数なら一の位が同じになり、ハッシュ表で衝突します。"
+        ],
+        "topic": "ハッシュ表の衝突",
+        "url": "/materials/fe/hash-table-collision/"
+      },
+      {
+        "number": 4,
+        "page": 3,
+        "correct": 3,
+        "category": "システム構成要素",
+        "prompt": "今年のMTBFは3,000時間、MTTRは1,000時間です。翌年はMTBFを20%延ばし、MTTRを10%短縮します。翌年の稼働率は何%ですか？",
+        "choices": [
+          "69%",
+          "73%",
+          "77%",
+          "80%"
+        ],
+        "reasons": [
+          "故障しにくく、復旧も早くなるので、現在の75%より高くなります。",
+          "短縮した後の復旧時間を使います。MTTRは1,100時間ではなく900時間です。",
+          "約77%は改善前のMTTRを残して計算した場合です。",
+          "翌年の値は3,600時間と900時間です。3,600 ÷ (3,600 ＋ 900) ＝ 80%です。"
+        ],
+        "topic": "MTBF・MTTRと稼働率",
+        "url": "/materials/fe/availability-mtbf-mttr/"
+      },
+      {
+        "number": 7,
+        "page": 4,
+        "correct": 2,
+        "category": "データベース",
+        "prompt": "データベースのトランザクションにおける原子性とは何ですか？",
+        "choices": [
+          "同じ処理を何回実行しても結果が同じになる",
+          "確定した更新は機器の障害が起きても残る",
+          "ひとまとまりの処理はすべて確定するか、すべて取り消される",
+          "他のトランザクションの途中の処理から影響を受けない"
+        ],
+        "reasons": [
+          "何度実行しても同じ結果になる性質は冪等性です。",
+          "確定後の更新が失われない性質は耐久性です。",
+          "例えば、送金は引き落としと入金をまとめて確定します。途中で失敗すれば両方を取り消します。",
+          "同時に動く処理を分ける性質は独立性です。"
+        ],
+        "topic": "トランザクション",
+        "url": "/materials/it-passport/transaction/"
+      }
+    ]
+  },
   "7": {
     "booklet": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_fe_kamoku_a_qs.pdf",
     "answer": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_fe_kamoku_a_ans.pdf",
