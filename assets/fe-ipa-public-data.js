@@ -7,6 +7,7 @@ window.itzukanFeIpaEditions = {
         "number": 1,
         "page": 2,
         "correct": 2,
+        "field": "technology",
         "category": "基礎理論",
         "prompt": "16進数の小数 0.C を10進数に直すといくつですか？",
         "choices": [
@@ -28,6 +29,7 @@ window.itzukanFeIpaEditions = {
         "number": 2,
         "page": 2,
         "correct": 2,
+        "field": "technology",
         "category": "アルゴリズムとプログラミング",
         "prompt": "前後の要素を記録する双方向リストが A → K → T の順に並んでいます。AとKの間にGを挿入するとき、既存要素のポインタのうち更新する組み合わせは？",
         "choices": [
@@ -47,6 +49,7 @@ window.itzukanFeIpaEditions = {
         "number": 3,
         "page": 3,
         "correct": 3,
+        "field": "technology",
         "category": "コンピュータ構成要素",
         "prompt": "主記憶へのアクセスを速くするメモリインタリーブの仕組みは？",
         "choices": [
@@ -66,6 +69,7 @@ window.itzukanFeIpaEditions = {
         "number": 4,
         "page": 3,
         "correct": 3,
+        "field": "technology",
         "category": "システム構成要素",
         "prompt": "エッジコンピューティングに当てはまる処理はどれですか？",
         "choices": [
@@ -85,6 +89,7 @@ window.itzukanFeIpaEditions = {
         "number": 5,
         "page": 4,
         "correct": 1,
+        "field": "technology",
         "category": "マルチメディア",
         "prompt": "3Dグラフィックスのクリッピングは何をする処理ですか？",
         "choices": [
@@ -104,6 +109,7 @@ window.itzukanFeIpaEditions = {
         "number": 6,
         "page": 4,
         "correct": 2,
+        "field": "technology",
         "category": "データベース",
         "prompt": "注文コードが顧客コードを決め、顧客コードが顧客住所を決めます。商品コードは仕入先コードと販売価格を決め、仕入先コードは仕入先住所と担当者コードを決めます。矢印の前の項目が後ろの項目を決めるとき、正しいつながりは？",
         "choices": [
@@ -125,6 +131,7 @@ window.itzukanFeIpaEditions = {
         "number": 7,
         "page": 5,
         "correct": 1,
+        "field": "technology",
         "category": "データベース",
         "prompt": "トランザクションの更新が、すべて確定するか、すべて取り消されるかのどちらかになる性質は？",
         "choices": [
@@ -146,6 +153,7 @@ window.itzukanFeIpaEditions = {
         "number": 8,
         "page": 5,
         "correct": 3,
+        "field": "technology",
         "category": "ネットワーク",
         "prompt": "IPv4ネットワークで相手に応答を求め、通信が届くか調べるものは？",
         "choices": [
@@ -167,6 +175,7 @@ window.itzukanFeIpaEditions = {
         "number": 9,
         "page": 5,
         "correct": 2,
+        "field": "technology",
         "category": "セキュリティ",
         "prompt": "ドライブバイダウンロード攻撃の例は？",
         "choices": [
@@ -186,6 +195,7 @@ window.itzukanFeIpaEditions = {
         "number": 10,
         "page": 6,
         "correct": 2,
+        "field": "technology",
         "category": "セキュリティ",
         "prompt": "通信はPCからファイアウォール、TLSを終端する装置、Webサーバー、データベースの順に進みます。TLS終端まではHTTPS、その次はHTTP、最後はデータベース用の通信です。復号機能のないWAFを置く場所は？",
         "choices": [
@@ -207,6 +217,7 @@ window.itzukanFeIpaEditions = {
         "number": 11,
         "page": 7,
         "correct": 3,
+        "field": "technology",
         "category": "アルゴリズムとプログラミング",
         "prompt": "正の整数m＝a、n＝bから始め、等しくなるまで大きい方から小さい方を引きます。先にnを書き換え、次にmを書き換えると、ちょうど2回で等しくなりました。aとbの関係は？",
         "choices": [
@@ -228,6 +239,7 @@ window.itzukanFeIpaEditions = {
         "number": 12,
         "page": 7,
         "correct": 2,
+        "field": "technology",
         "category": "ソフトウェア開発管理技術",
         "prompt": "スクラムで開発者が進捗や障害になっていることを持ち寄り、当日の作業計画を確認するイベントは？",
         "choices": [
@@ -249,6 +261,7 @@ window.itzukanFeIpaEditions = {
         "number": 13,
         "page": 8,
         "correct": 3,
+        "field": "management",
         "category": "プロジェクトマネジメント",
         "prompt": "Aが終わった後にB→E（6日＋5日）、C（8日）、D→F（4日＋4日）が並行し、すべて終わるとGを始めます。Aが1日遅れました。1日短縮する追加費用はBが6、Cが3、Dが2、Eが2.5です。当初の完了日に間に合わせる最安の作業は？",
         "choices": [
@@ -270,6 +283,7 @@ window.itzukanFeIpaEditions = {
         "number": 14,
         "page": 8,
         "correct": 2,
+        "field": "management",
         "category": "システム監査",
         "prompt": "会社が在宅勤務の規程を作りました。平成28年の情報セキュリティ管理基準に沿った監査で、指摘すべき項目は？",
         "choices": [
@@ -291,6 +305,7 @@ window.itzukanFeIpaEditions = {
         "number": 15,
         "page": 9,
         "correct": 3,
+        "field": "strategy",
         "category": "システム戦略",
         "prompt": "ハイブリッドクラウドに当てはまる構成は？",
         "choices": [
@@ -310,6 +325,7 @@ window.itzukanFeIpaEditions = {
         "number": 16,
         "page": 9,
         "correct": 1,
+        "field": "strategy",
         "category": "企業活動",
         "prompt": "ダイバーシティマネジメントの説明は？",
         "choices": [
@@ -329,6 +345,7 @@ window.itzukanFeIpaEditions = {
         "number": 17,
         "page": 10,
         "correct": 2,
+        "field": "strategy",
         "category": "システム戦略",
         "prompt": "ERPの目的に当てはまるものは？",
         "choices": [
@@ -348,6 +365,7 @@ window.itzukanFeIpaEditions = {
         "number": 18,
         "page": 10,
         "correct": 2,
+        "field": "strategy",
         "category": "経営戦略マネジメント",
         "prompt": "新製品の採用時期で消費者を分けるとき、アーリーアダプターに当てはまる層は？",
         "choices": [
@@ -367,6 +385,7 @@ window.itzukanFeIpaEditions = {
         "number": 19,
         "page": 11,
         "correct": 3,
+        "field": "strategy",
         "category": "企業活動",
         "prompt": "CIOが統括するのは何に関する戦略の立案と実行ですか？",
         "choices": [
@@ -386,6 +405,7 @@ window.itzukanFeIpaEditions = {
         "number": 20,
         "page": 11,
         "correct": 0,
+        "field": "strategy",
         "category": "法務",
         "prompt": "ソフトウェアのボリュームライセンス契約の例は？",
         "choices": [
@@ -411,6 +431,7 @@ window.itzukanFeIpaEditions = {
         "number": 1,
         "page": 2,
         "correct": 2,
+        "field": "technology",
         "category": "基礎理論",
         "prompt": "入力(X,Y)を (0,0)・(0,1)・(1,0)・(1,1) の順に並べます。未知の演算結果Zに対し、X AND Zは 0・0・0・1、X OR Zは 1・1・1・1 になります。Zの並びは？",
         "choices": [
@@ -432,6 +453,7 @@ window.itzukanFeIpaEditions = {
         "number": 2,
         "page": 2,
         "correct": 3,
+        "field": "technology",
         "category": "アルゴリズムとプログラミング",
         "prompt": "英小文字をハッシュ表に入れます。格納先はASCIIコードを10進数にしたときの一の位です。小文字のASCIIコードはアルファベット順に1ずつ増えます。格納先が同じになる組は？",
         "choices": [
@@ -453,6 +475,7 @@ window.itzukanFeIpaEditions = {
         "number": 3,
         "page": 3,
         "correct": 1,
+        "field": "technology",
         "category": "コンピュータ構成要素",
         "prompt": "同じプログラムをCPU XとYで実行したら、処理時間が同じでした。違うのはアクセス時間だけです。キャッシュにヒットしたときはXが40ns、Yが20ns、主記憶から読むときはXが400ns、Yが580nsです。ヒット率は？",
         "choices": [
@@ -474,6 +497,7 @@ window.itzukanFeIpaEditions = {
         "number": 4,
         "page": 3,
         "correct": 3,
+        "field": "technology",
         "category": "システム構成要素",
         "prompt": "今年のMTBFは3,000時間、MTTRは1,000時間です。翌年はMTBFを20%延ばし、MTTRを10%短縮します。翌年の稼働率は何%ですか？",
         "choices": [
@@ -495,6 +519,7 @@ window.itzukanFeIpaEditions = {
         "number": 5,
         "page": 4,
         "correct": 2,
+        "field": "technology",
         "category": "ソフトウェア",
         "prompt": "あるWebサービスの出力を別のWebサービスの入力に渡して処理をつなぐ、ロジックマッシュアップの例は？",
         "choices": [
@@ -514,6 +539,7 @@ window.itzukanFeIpaEditions = {
         "number": 6,
         "page": 4,
         "correct": 0,
+        "field": "technology",
         "category": "マルチメディア",
         "prompt": "画面に描いた斜めの線の縁がギザギザに見えるとき、滑らかに見せる技法は？",
         "choices": [
@@ -535,6 +561,7 @@ window.itzukanFeIpaEditions = {
         "number": 7,
         "page": 4,
         "correct": 2,
+        "field": "technology",
         "category": "データベース",
         "prompt": "データベースのトランザクションにおける原子性とは何ですか？",
         "choices": [
@@ -556,6 +583,7 @@ window.itzukanFeIpaEditions = {
         "number": 8,
         "page": 5,
         "correct": 2,
+        "field": "technology",
         "category": "ネットワーク",
         "prompt": "LANをつなぐ機器の説明で正しいものはどれですか？",
         "choices": [
@@ -577,6 +605,7 @@ window.itzukanFeIpaEditions = {
         "number": 9,
         "page": 5,
         "correct": 2,
+        "field": "technology",
         "category": "セキュリティ",
         "prompt": "許可を得て行うセキュリティ評価のうち、ペネトレーションテストの説明はどれですか？",
         "choices": [
@@ -596,6 +625,7 @@ window.itzukanFeIpaEditions = {
         "number": 10,
         "page": 5,
         "correct": 3,
+        "field": "technology",
         "category": "セキュリティ",
         "prompt": "アプリがデータベースに送るSQLを組み立てるとき、SQLインジェクション対策として有効なのは？",
         "choices": [
@@ -617,6 +647,7 @@ window.itzukanFeIpaEditions = {
         "number": 11,
         "page": 6,
         "correct": 2,
+        "field": "technology",
         "category": "システム開発技術",
         "prompt": "上位モジュールから結合テストを進めます。まだ組み込んでいない下位モジュールの代わりに呼び出されるものは？",
         "choices": [
@@ -636,6 +667,7 @@ window.itzukanFeIpaEditions = {
         "number": 12,
         "page": 6,
         "correct": 3,
+        "field": "technology",
         "category": "ソフトウェア開発管理技術",
         "prompt": "スクラムで、開発者が毎日、スプリントゴールに向けた進捗と次の作業計画を確認するイベントは？",
         "choices": [
@@ -657,6 +689,7 @@ window.itzukanFeIpaEditions = {
         "number": 13,
         "page": 6,
         "correct": 2,
+        "field": "management",
         "category": "プロジェクトマネジメント",
         "prompt": "A（30日）の後にB（5日）・C（30日）・D（20日）を並行して進めます。E（40日）はBの後、F（25日）はB・Cの後、G（30日）はB・C・Dの後です。E・F・Gのすべてが終わったらH（30日）を始めます。最短で何日ですか？",
         "choices": [
@@ -678,6 +711,7 @@ window.itzukanFeIpaEditions = {
         "number": 14,
         "page": 7,
         "correct": 2,
+        "field": "management",
         "category": "サービスマネジメント",
         "prompt": "開発部門と運用部門が別の会社組織で、新しいサービスを円滑に設計・移行するには？",
         "choices": [
@@ -697,6 +731,7 @@ window.itzukanFeIpaEditions = {
         "number": 15,
         "page": 7,
         "correct": 3,
+        "field": "strategy",
         "category": "ビジネスインダストリ",
         "prompt": "分析の前に、決まった項目のないデータを、表のような構造を持つデータに加工しているのは？",
         "choices": [
@@ -716,6 +751,7 @@ window.itzukanFeIpaEditions = {
         "number": 16,
         "page": 8,
         "correct": 3,
+        "field": "strategy",
         "category": "経営戦略マネジメント",
         "prompt": "企業のコアコンピタンスとは何ですか？",
         "choices": [
@@ -735,6 +771,7 @@ window.itzukanFeIpaEditions = {
         "number": 17,
         "page": 8,
         "correct": 0,
+        "field": "strategy",
         "category": "経営戦略マネジメント",
         "prompt": "マーケティング戦略でいうブルーオーシャンとは？",
         "choices": [
@@ -754,6 +791,7 @@ window.itzukanFeIpaEditions = {
         "number": 18,
         "page": 8,
         "correct": 3,
+        "field": "strategy",
         "category": "ビジネスインダストリ",
         "prompt": "HRテックに当てはまるサービスはどれですか？",
         "choices": [
@@ -773,6 +811,7 @@ window.itzukanFeIpaEditions = {
         "number": 19,
         "page": 9,
         "correct": 3,
+        "field": "technology",
         "category": "基礎理論",
         "prompt": "製造条件xを横軸、品質特性yを縦軸にした散布図では、点が左上から右下に向かって並んでいます。図から読み取れることは？",
         "choices": [
@@ -792,6 +831,7 @@ window.itzukanFeIpaEditions = {
         "number": 20,
         "page": 9,
         "correct": 0,
+        "field": "strategy",
         "category": "法務",
         "prompt": "日本で産業財産権と呼ばれる4つの権利の組み合わせはどれですか？",
         "choices": [
@@ -817,6 +857,7 @@ window.itzukanFeIpaEditions = {
         "number": 1,
         "page": 2,
         "correct": 3,
+        "field": "technology",
         "category": "基礎理論",
         "prompt": "学習済みの大規模言語モデルに対するファインチューニングとは何ですか？",
         "choices": [
@@ -838,6 +879,7 @@ window.itzukanFeIpaEditions = {
         "number": 2,
         "page": 2,
         "correct": 1,
+        "field": "technology",
         "category": "基礎理論",
         "prompt": "浮動小数点数の演算で生じる丸め誤差とは何ですか？",
         "choices": [
@@ -859,6 +901,7 @@ window.itzukanFeIpaEditions = {
         "number": 3,
         "page": 3,
         "correct": 1,
+        "field": "technology",
         "category": "アルゴリズムとプログラミング",
         "prompt": "二分探索木の根はaです。aの左・右の子はb・c、bの左・右の子はd・e、cの左・右の子はf・gです。すべて異なる値を小さい順に並べると？",
         "choices": [
@@ -880,6 +923,7 @@ window.itzukanFeIpaEditions = {
         "number": 4,
         "page": 3,
         "correct": 2,
+        "field": "technology",
         "category": "システム構成要素",
         "prompt": "MTBFが4,000時間、MTTRが1,000時間の装置があります。毎年、MTBFを100時間延ばし、MTTRを100時間短縮すると、6年後の稼働率は？",
         "choices": [
@@ -901,6 +945,7 @@ window.itzukanFeIpaEditions = {
         "number": 5,
         "page": 4,
         "correct": 0,
+        "field": "technology",
         "category": "ソフトウェア",
         "prompt": "ローコード開発ツールの使い方に当てはまるものは？",
         "choices": [
@@ -920,6 +965,7 @@ window.itzukanFeIpaEditions = {
         "number": 6,
         "page": 5,
         "correct": 2,
+        "field": "technology",
         "category": "データベース",
         "prompt": "商品表の条件 supplier_id IN ('M002', 'M004') と同じ行を取得できる方法はどれですか？ 商品表には仕入先M003の商品もあります。",
         "choices": [
@@ -941,6 +987,7 @@ window.itzukanFeIpaEditions = {
         "number": 7,
         "page": 5,
         "correct": 3,
+        "field": "technology",
         "category": "ネットワーク",
         "prompt": "1 GBの動画に20%の制御情報を加え、40 Mbpsの回線で送ると5分かかりました。回線利用率はおよそ何%ですか？",
         "choices": [
@@ -960,6 +1007,7 @@ window.itzukanFeIpaEditions = {
         "number": 8,
         "page": 6,
         "correct": 3,
+        "field": "technology",
         "category": "ネットワーク",
         "prompt": "HTTPとHTTPSを比べたとき、HTTPSでできることはどれですか？",
         "choices": [
@@ -981,6 +1029,7 @@ window.itzukanFeIpaEditions = {
         "number": 9,
         "page": 6,
         "correct": 2,
+        "field": "technology",
         "category": "セキュリティ",
         "prompt": "暗号の危殆化に当てはまる事例はどれですか？",
         "choices": [
@@ -1002,6 +1051,7 @@ window.itzukanFeIpaEditions = {
         "number": 10,
         "page": 6,
         "correct": 0,
+        "field": "technology",
         "category": "セキュリティ",
         "prompt": "WAFの働きとして適切なものはどれですか？",
         "choices": [
@@ -1023,6 +1073,7 @@ window.itzukanFeIpaEditions = {
         "number": 11,
         "page": 7,
         "correct": 2,
+        "field": "technology",
         "category": "データベース",
         "prompt": "E-Rモデルのエンティティについて、正しい説明はどれですか？",
         "choices": [
@@ -1044,6 +1095,7 @@ window.itzukanFeIpaEditions = {
         "number": 12,
         "page": 7,
         "correct": 3,
+        "field": "technology",
         "category": "アルゴリズムとプログラミング",
         "prompt": "異なるクラスのオブジェクトを同じインターフェースで操作しても、各クラスに応じた動作ができる性質は何ですか？",
         "choices": [
@@ -1063,6 +1115,7 @@ window.itzukanFeIpaEditions = {
         "number": 13,
         "page": 7,
         "correct": 3,
+        "field": "technology",
         "category": "ソフトウェア開発管理技術",
         "prompt": "スクラムで、プロダクトバックログに載せる内容と並び順に責任を持つのは誰ですか？",
         "choices": [
@@ -1084,6 +1137,7 @@ window.itzukanFeIpaEditions = {
         "number": 14,
         "page": 8,
         "correct": 3,
+        "field": "management",
         "category": "プロジェクトマネジメント",
         "prompt": "作業A（3日）の後にB（6日）・E（5日）・F（14日）を開始します。BとEが終わるとC（8日）・G（11日）・H（15日）を開始できます。C・F・Gが終わったらD（6日）を行い、DとHが終わったらI（5日）を行います。最短で何日ですか？",
         "choices": [
@@ -1105,6 +1159,7 @@ window.itzukanFeIpaEditions = {
         "number": 15,
         "page": 8,
         "correct": 2,
+        "field": "management",
         "category": "システム監査",
         "prompt": "サーバー室の物理的な安全対策を監査しました。設問で指定された平成28年の情報セキュリティ管理基準に照らし、指摘すべき状況はどれですか？",
         "choices": [
@@ -1126,6 +1181,7 @@ window.itzukanFeIpaEditions = {
         "number": 16,
         "page": 9,
         "correct": 3,
+        "field": "strategy",
         "category": "ビジネスインダストリ",
         "prompt": "レジの購入記録から、一緒に買われやすい商品の組み合わせを見つける分析は？",
         "choices": [
@@ -1145,6 +1201,7 @@ window.itzukanFeIpaEditions = {
         "number": 17,
         "page": 9,
         "correct": 1,
+        "field": "strategy",
         "category": "ビジネスインダストリ",
         "prompt": "インターネット上の生成AIサービスで、入力データの学習利用をオプトアウトするのはどんなときですか？",
         "choices": [
@@ -1164,6 +1221,7 @@ window.itzukanFeIpaEditions = {
         "number": 18,
         "page": 9,
         "correct": 3,
+        "field": "strategy",
         "category": "ビジネスインダストリ",
         "prompt": "売れる数が少ない商品も幅広く扱い、その売上を積み上げるロングテールに適した施策は？",
         "choices": [
@@ -1183,6 +1241,7 @@ window.itzukanFeIpaEditions = {
         "number": 19,
         "page": 10,
         "correct": 3,
+        "field": "strategy",
         "category": "企業活動",
         "prompt": "喫茶店の客1人当たり売上は500円、変動費は100円です。月の固定費は30万円、営業日は20日、客席は10席です。月10万円の利益を出すには、1席につき1日平均何人必要ですか？",
         "choices": [
@@ -1204,6 +1263,7 @@ window.itzukanFeIpaEditions = {
         "number": 20,
         "page": 10,
         "correct": 1,
+        "field": "strategy",
         "category": "企業活動",
         "prompt": "商品やサービスのカーボンフットプリントは何を表しますか？",
         "choices": [
@@ -1229,6 +1289,7 @@ window.itzukanFeIpaEditions = {
         "number": 1,
         "page": 4,
         "correct": 1,
+        "field": "technology",
         "category": "基礎理論",
         "prompt": "入力0から出力0・1になる確率をそれぞれa・b、入力1から出力0・1になる確率をそれぞれc・dとします。必ず成り立つ関係はどれですか？",
         "choices": [
@@ -1250,6 +1311,7 @@ window.itzukanFeIpaEditions = {
         "number": 2,
         "page": 4,
         "correct": 2,
+        "field": "technology",
         "category": "アルゴリズムとプログラミング",
         "prompt": "クイックソートはどんな手順で整列しますか？",
         "choices": [
@@ -1269,6 +1331,7 @@ window.itzukanFeIpaEditions = {
         "number": 3,
         "page": 5,
         "correct": 1,
+        "field": "technology",
         "category": "コンピュータ構成要素",
         "topic": "CPUとGPUの違い",
         "url": "/materials/topics/cpu-and-gpu/",
@@ -1290,6 +1353,7 @@ window.itzukanFeIpaEditions = {
         "number": 4,
         "page": 5,
         "correct": 1,
+        "field": "technology",
         "category": "システム構成要素",
         "prompt": "クラウドのサービスモデルでPaaSに当たるのはどれですか？",
         "choices": [
@@ -1311,8 +1375,8 @@ window.itzukanFeIpaEditions = {
         "number": 5,
         "page": 6,
         "correct": 1,
-        "category": "ソフトウェア",
         "field": "technology",
+        "category": "ソフトウェア",
         "prompt": "仮想記憶で同時に動かす処理を増やした結果、ページの入替えが多発し応答が急に遅くなりました。この現象は？",
         "choices": [
           "オーバレイ",
@@ -1333,6 +1397,7 @@ window.itzukanFeIpaEditions = {
         "number": 6,
         "page": 6,
         "correct": 1,
+        "field": "technology",
         "category": "基礎理論",
         "prompt": "A・Bをそれぞれ反転し、その2つの出力をNANDに入れ、最後にもう一度反転します。Aが 0 1 0 0 0 1 0、Bが 0 0 0 1 0 1 0 のとき、出力Yはどれですか？",
         "choices": [
@@ -1354,8 +1419,8 @@ window.itzukanFeIpaEditions = {
         "number": 7,
         "page": 7,
         "correct": 3,
-        "category": "データベース",
         "field": "technology",
+        "category": "データベース",
         "prompt": "商品コードを主キーとします。A111の在庫は0、A222は50、A333はNULL、A444は20です。仕入先コードはA333だけNULLです。主キー制約に違反する操作は？",
         "choices": [
           "仕入先コードがNULLの行を削除",
@@ -1376,8 +1441,8 @@ window.itzukanFeIpaEditions = {
         "number": 8,
         "page": 7,
         "correct": 0,
-        "category": "ネットワーク",
         "field": "technology",
+        "category": "ネットワーク",
         "prompt": "無線LANで複数の端末の送信が衝突する可能性を減らす仕組みは？",
         "choices": [
           "CSMA/CA",
@@ -1396,8 +1461,8 @@ window.itzukanFeIpaEditions = {
         "number": 9,
         "page": 8,
         "correct": 2,
-        "category": "セキュリティ",
         "field": "technology",
+        "category": "セキュリティ",
         "prompt": "二要素認証に当たる組合せはどれですか？",
         "choices": [
           "クライアント証明書とハードウェアトークン",
@@ -1418,8 +1483,8 @@ window.itzukanFeIpaEditions = {
         "number": 10,
         "page": 8,
         "correct": 2,
-        "category": "セキュリティ",
         "field": "technology",
+        "category": "セキュリティ",
         "prompt": "CSIRTを最もよく説明しているのは？",
         "choices": [
           "顧客に提供する製品やサービスの脆弱性に対応する組織",
@@ -1438,8 +1503,8 @@ window.itzukanFeIpaEditions = {
         "number": 11,
         "page": 8,
         "correct": 0,
-        "category": "システム開発技術",
         "field": "technology",
+        "category": "システム開発技術",
         "prompt": "開発者ごとにコードの書き方がばらばらで保守しにくくなっています。新規開発で直接役立つ対策は？",
         "choices": [
           "コーディング規約を見直し、開発者に教育する",
@@ -1458,8 +1523,8 @@ window.itzukanFeIpaEditions = {
         "number": 12,
         "page": 9,
         "correct": 2,
-        "category": "プロジェクトマネジメント",
         "field": "management",
+        "category": "プロジェクトマネジメント",
         "prompt": "バーンダウンチャートで日ごとの進み具合を見る方法は？",
         "choices": [
           "完成した成果物の累計が増える様子を見る",
@@ -1478,8 +1543,8 @@ window.itzukanFeIpaEditions = {
         "number": 13,
         "page": 9,
         "correct": 0,
-        "category": "プロジェクトマネジメント",
         "field": "management",
+        "category": "プロジェクトマネジメント",
         "prompt": "クリティカルパス上の作業に人員などを追加し、全体の日程を短縮する方法は？",
         "choices": [
           "クラッシング",
@@ -1624,6 +1689,7 @@ window.itzukanFeIpaEditions = {
         "number": 20,
         "page": 13,
         "correct": 1,
+        "field": "strategy",
         "category": "法務",
         "prompt": "A社はB社から業務フロー図の著作権を譲り受け、委託先C社への提示を検討しています。契約に著作者人格権の特段の記載がないとき、A社ができないことは？",
         "choices": [
