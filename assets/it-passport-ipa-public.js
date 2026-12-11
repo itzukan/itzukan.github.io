@@ -11,6 +11,16 @@
   const labels = ['ア', 'イ', 'ウ', 'エ', 'オ', 'カ', 'キ', 'ク', 'ケ', 'コ'];
   const code = panel.querySelector('#ipa-code');
   const context = panel.querySelector('#ipa-context');
+  const seriesH30a = [
+    {"number": 1, "page": 2, "correct": 0, "category": "2", "prompt": "ネットワーク接続とアクセス制御機能の組合せのうち、当時の公開問題で不正アクセス行為の対象になり得るのはどれですか？", "choices": ["接続あり・制御あり", "接続あり・制御なし", "接続なし・制御あり", "接続なし・制御なし"], "reasons": ["通信回線を通じたアクセスと、アクセス制御の両方がある組合せです。", "接続はありますが、アクセス制御がありません。", "アクセス制御はありますが、ネットワークによる接続がありません。", "接続とアクセス制御の両方がありません。"]},
+    {"number": 2, "page": 2, "correct": 2, "category": "5", "prompt": "競合製品と比較し、自社製品をどの点で差別化するかを明確にすることを何と呼びますか？", "choices": ["インストアプロモーション", "ターゲティング", "ポジショニング", "リベート"], "reasons": ["店頭で購買を後押しする販促活動です。", "どの顧客層を狙うかを決めることです。", "競合と比べた自社の独自の立ち位置を決めることです。", "取引条件に応じた割戻しです。"]},
+    {"number": 3, "page": 2, "correct": 2, "category": "5", "prompt": "検索結果で自社のWebページが上位に表示されるようにする取り組みを何と呼びますか？", "choices": ["DNS", "RSS", "SEO", "SNS"], "reasons": ["DNSはドメイン名などに対応する情報を調べる仕組みです。", "RSSはサイトの更新情報を配信する形式です。", "SEOは検索エンジン最適化の略です。", "SNSは人同士の交流や情報共有を支えるサービスです。"]},
+    {"number": 4, "page": 3, "correct": 2, "category": "2", "prompt": "コアタイムを設けるフレックスタイム制について、適切な説明の組合せはどれですか？ a コアタイムは勤務が必要。 b 実労働時間に関係なく残業時間は事前に決まる。 c 上司による労働時間管理は必要。", "choices": ["a・b", "a・b・c", "a・c", "bのみ"], "reasons": ["bは誤りで、cも当てはまります。", "労働時間の把握が必要なので、bは誤りです。", "コアタイムの勤務と労働時間の管理が必要です。", "残業時間を実労働時間と無関係に決めるという説明は誤りです。"]},
+    {"number": 5, "page": 3, "correct": 2, "category": "1", "prompt": "作業A・B・Cはそれぞれ機械Xの後にYを使います。所要時間（X、Y）はAが（8、10）分、Bが（10、5）分、Cが（6、8）分です。機械ごとに同時に1作業までで、両機械で同じ作業順に進めるとき、最も早く終わる順番はどれですか？", "choices": ["A→B→C", "A→C→B", "C→A→B", "C→B→A"], "reasons": ["機械Yの終了時刻は順に18、23、32分です。", "機械Yの終了時刻は順に18、26、31分です。", "機械Yの終了時刻は順に14、24、29分で、候補の中で最短です。", "機械Yの終了時刻は順に14、21、34分です。"]},
+    {"number": 6, "page": 4, "correct": 0, "category": "1", "prompt": "販売計画は仕入単価1,000円、販売単価1,500円、仕入数と販売数は各1,000個です。実績は仕入単価1,000円、販売単価1,350円、仕入数と販売数は各1,100個でした。実績利益は計画利益の何％ですか？ 小数点以下は切り捨てます。", "choices": ["77%", "99%", "110%", "129%"], "reasons": ["計画50万円、実績38万5千円なので、比率は77%です。", "価格と数量の比率を掛けるだけでは利益の比率になりません。", "110%は個数の比率です。", "実績利益は計画利益より小さく、100%を下回ります。"]},
+    {"number": 7, "page": 4, "correct": 2, "category": "2", "prompt": "開発したプログラムと、その開発に使ったアルゴリズムについて、著作権法による保護の適切な組合せはどれですか？", "choices": ["どちらも保護対象外", "アルゴリズムのみ", "プログラムのみ", "両方とも対象"], "reasons": ["創作性のあるプログラムの表現は保護の対象です。", "アルゴリズムそのものは処理手順であり、保護の対象から外れます。", "プログラムの表現は保護の対象になり得ます。アルゴリズムそのものは含まれません。", "プログラムの表現と、処理手順そのものは区別されます。"]},
+  ];
+
   const seriesH31 = [
     {"number": 97, "page": 40, "correct": 0, "category": "15", "prompt": "CPUについて正しい説明はどれですか？", "choices": ["1GHzは動作のタイミングを合わせるクロックが1秒間に10億周期であることを示す", "32ビット・64ビットはCPUの処理速度を示す", "一次・二次キャッシュの順番は容量が大きい順を示す", "デュアルコア・クアッドコアは消費電力を半分・4分の1にできることを示す"], "reasons": ["G（ギガ）は10億です。1GHzは1秒間にクロックが10億周期あることを示します。", "32ビットや64ビットは扱うデータなどの幅に関わる区分です。", "一次・二次はキャッシュの階層です。CPUに近い方から順に呼びます。", "デュアルやクアッドはコアの数を示す語です。"], "topic": "CPU・メモリ・ストレージ", "url": "/materials/it-passport/cpu-memory-storage/"},
     {"number": 98, "page": 40, "correct": 0, "category": "17", "prompt": "A2とB2に2科目の点数があります。合計120点以上で両方が50点以上のときだけ「合格」、それ以外は「不合格」と表示する式はどれですか？", "choices": ["IF(AND(A2+B2>=120,A2>=50,B2>=50),\"合格\",\"不合格\")", "IF(AND(A2+B2>=120,A2>=50,B2>=50),\"不合格\",\"合格\")", "IF(OR(A2+B2>=120,A2>=50,B2>=50),\"合格\",\"不合格\")", "IF(OR(A2+B2>=120,A2>=50,B2>=50),\"不合格\",\"合格\")"], "reasons": ["ANDは三つの条件すべてを判定し、IFは成立時に「合格」を返します。", "条件は合っていますが、成立時と不成立時の表示が逆です。", "ORだと、例えば一方が50点以上なだけでも合格になります。", "ORでは三つすべての条件を求められず、表示の順番も逆です。"]},
@@ -2347,6 +2357,7 @@
     8: { source: '2026r08', questions: series8 },
     7: { source: '2025r07', questions: series7 },
     6: { source: '2024r06', questions: series6 },
+    '-1': { source: '2018h30a', questions: seriesH30a, label: '平成30年度 秋期' },
     0: { source: '2019h31h', questions: seriesH31, label: '平成31年度 春期' },
     1: { source: '2019r01a', questions: series1, label: '令和元年度 秋期' },
     2: { source: '2020r02o', questions: series2 },
@@ -2363,7 +2374,7 @@
   const available = panel.querySelector('#ipa-available');
   const materials = document.querySelector('#dojo-materials');
   const sources = [...document.querySelectorAll('[data-dojo-source]')];
-  const boundaries = { 0: [35, 56], 1: [35, 55], 2: [35, 55], 3: [35, 55], 4: [35, 54], 5: [35, 55], 6: [35, 55], 7: [35, 55], 8: [34, 54] };
+  const boundaries = { "-1": [35, 56], 0: [35, 56], 1: [35, 55], 2: [35, 55], 3: [35, 55], 4: [35, 54], 5: [35, 55], 6: [35, 55], 7: [35, 55], 8: [34, 54] };
 
   function showSource() {
     const ipa = location.hash === '#ipa-public';
@@ -2526,7 +2537,7 @@
         .filter(question => !filterSubfield || subfield.value === 'all' || question.category === subfield.value)
         .map(question => ({ ...question, edition })));
     }
-    return years.flatMap(edition => {
+    return years.sort((a, b) => Number(b) - Number(a)).flatMap(edition => {
       const [strategyEnd, managementEnd] = boundaries[edition];
       return [...editions[edition].questions].sort((a, b) => a.number - b.number)
         .filter(({ number }) => field.value === 'all' || field.value ===
