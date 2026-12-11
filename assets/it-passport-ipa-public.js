@@ -2722,7 +2722,7 @@
       const value = String(i + 1);
       return totals.has(value) ? [new Option(label + ' ' + totals.get(value) + '問', value)] : [];
     });
-    subfield.replaceChildren(new Option('すべての中分類', 'all'), ...options);
+    subfield.replaceChildren(new Option(subfield.options[0].textContent, 'all'), ...options);
     subfield.value = totals.has(selected) ? selected : 'all';
     subfield.disabled = options.length === 0;
   }
@@ -2784,11 +2784,13 @@
       }));
       context.hidden = !conditions.length;
     }
-    const edition = editions[question.edition];
-    const sourceBase = 'https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/' + edition.source;
-    source.href = (edition.booklet ?? sourceBase + '_ip_qs.pdf') + '#page=' + question.page;
-    answerSource.href = (edition.answer ?? sourceBase + '_ip_ans.pdf') + '#page=1';
-    source.textContent = 'IPA ' + (edition.label ?? ('令和' + question.edition + '年度')) + '・問' + question.number;
+    if (source && answerSource) {
+      const edition = editions[question.edition];
+      const sourceBase = 'https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/' + edition.source;
+      source.href = (edition.booklet ?? sourceBase + '_ip_qs.pdf') + '#page=' + question.page;
+      answerSource.href = (edition.answer ?? sourceBase + '_ip_ans.pdf') + '#page=1';
+      source.textContent = 'IPA ' + (edition.label ?? ('令和' + question.edition + '年度')) + '・問' + question.number;
+    }
     feedback.hidden = true;
     next.hidden = true;
     choices.replaceChildren(...question.choices.map((choice, position) => {
