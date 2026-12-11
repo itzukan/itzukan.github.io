@@ -218,7 +218,9 @@ window.itzukanFeIpaEditions = {
           "最初にnをb−aにするとaに等しくなり、1回で終了します。",
           "a＞bなので最初に書き換えるのはmです。",
           "1回目のnはb−a、2回目のmは2a−bです。等しくなる式2a−b＝b−aを整理すると、3a＝2bです。"
-        ]
+        ],
+        "topic": "余りを使って最大公約数を求める",
+        "url": "/materials/fe-b/gcd-remainder/"
       },
       {
         "number": 12,
@@ -277,7 +279,9 @@ window.itzukanFeIpaEditions = {
           "会社が端末の設定や管理状況を把握しやすくなります。",
           "感染から業務端末を守るため、会社が対策の要件を決め、実施状況を管理します。",
           "業務用端末を本人だけが使う規程は、第三者の利用を防ぐ対策です。"
-        ]
+        ],
+        "topic": "システム監査の見方",
+        "url": "/materials/it-passport/system-audit/"
       },
       {
         "number": 15,
@@ -477,7 +481,7 @@ window.itzukanFeIpaEditions = {
         "reasons": [
           "故障しにくく、復旧も早くなるので、現在の75%より高くなります。",
           "短縮した後の復旧時間を使います。MTTRは1,100時間ではなく900時間です。",
-          "約77%は改善前のMTTRを残して計算した場合です。",
+          "約77%は今年のMTBFを使い、MTTRだけを改善したときの値です。",
           "翌年の値は3,600時間と900時間です。3,600 ÷ (3,600 ＋ 900) ＝ 80%です。"
         ],
         "topic": "MTBF・MTTRと稼働率",
@@ -860,7 +864,9 @@ window.itzukanFeIpaEditions = {
           "どの節も左の部分木、節自身、右の部分木の順に読むと昇順になります。",
           "f・gを含む右の部分木の値はaより大きくなります。",
           "最も右にあるgが最大です。"
-        ]
+        ],
+        "topic": "二分木の通りがけ順",
+        "url": "/materials/fe/binary-tree-traversal/"
       },
       {
         "number": 4,
@@ -1102,7 +1108,9 @@ window.itzukanFeIpaEditions = {
           "非常時の避難に必要な設備です。",
           "社外から無断で入れる状態です。物理的な入退室管理の不備を指摘します。",
           "場所が容易に分からないようにする対策です。"
-        ]
+        ],
+        "topic": "システム監査の見方",
+        "url": "/materials/it-passport/system-audit/"
       },
       {
         "number": 16,
@@ -1328,7 +1336,9 @@ window.itzukanFeIpaEditions = {
           "最後の反転で中央のNANDがAND相当になります。AもBも0の位置でだけYが1です。",
           "1番目はAもBも0なので、Yは1です。",
           "1番目と7番目は入力が両方0なので、Yは1です。"
-        ]
+        ],
+        "topic": "ANDとNOTの確認",
+        "url": "/materials/it-passport/logic-operations/"
       },
       {
         "number": 7,
@@ -1472,7 +1482,9 @@ window.itzukanFeIpaEditions = {
           "質問や対話で本人の発見や成長を支援します。",
           "順番に予定していた作業を重ねて進める方法です。",
           "経験者が助言や相談を通じて成長を支援します。"
-        ]
+        ],
+        "topic": "クリティカルパスの読み方",
+        "url": "/materials/it-passport/project-schedule/"
       },
       {
         "number": 14,
@@ -1514,7 +1526,9 @@ window.itzukanFeIpaEditions = {
           "当事者に自分の作業を監査させると独立性を確保しにくくなります。",
           "経営上の必要性を理解し、何をどこまで監査するかを明確にします。",
           "監査対象部門から独立した体制が必要です。"
-        ]
+        ],
+        "topic": "システム監査と独立性",
+        "url": "/materials/it-passport/system-audit/"
       },
       {
         "number": 16,
