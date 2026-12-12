@@ -2819,6 +2819,12 @@
           study.textContent = question.topic + 'の教材で復習';
         }
         feedback.dataset.correct = String(correct);
+        const reference = feedback.querySelector('#ipa-reference');
+        if (reference) {
+          reference.hidden = !question.reference;
+          if (question.reference) reference.href = question.reference;
+          else reference.removeAttribute('href');
+        }
         feedback.hidden = false;
         next.textContent = index === questions.length - 1 ? '結果を見る' : '次の問題';
         next.hidden = false;
