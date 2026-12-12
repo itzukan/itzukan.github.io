@@ -2765,6 +2765,15 @@
   let questions = [];
   let index = 0;
   let score = 0;
+  let firstAnswerShown = false;
+  const awsExamId = document.body.dataset.awsPractice;
+
+  function trackAwsPractice(eventName) {
+    if (!['clf-c02', 'saa-c03'].includes(awsExamId)) return;
+    if (window.itzukanAnalyticsOptOut !== false ||
+        window.itzukanAnalyticsConsent !== 'granted') return;
+    window.gtag?.('event', eventName, { exam_id: awsExamId });
+  }
 
   function showQuestion() {
     const question = questions[index];
@@ -2823,6 +2832,10 @@
         next.textContent = index === questions.length - 1 ? '結果を見る' : '次の問題';
         next.hidden = false;
         panel.querySelector('#ipa-verdict').focus();
+        if (!firstAnswerShown) {
+          firstAnswerShown = true;
+          trackAwsPractice('aws_practice_first_answer');
+        }
       });
       return button;
     }));
@@ -2843,6 +2856,7 @@
     questions = pool.slice(0, selectedCount(pool));
     index = 0;
     score = 0;
+    firstAnswerShown = false;
     settings.hidden = true;
     showQuestion();
   });
@@ -2852,6 +2866,7 @@
     start.focus();
   });
   next.addEventListener('click', () => {
+    if (run.hidden || next.hidden) return;
     index += 1;
     if (index < questions.length) {
       showQuestion();
@@ -2862,5 +2877,6 @@
     summary.textContent = questions.length + '問完了　' + score + '問正解';
     summary.hidden = false;
     summary.focus();
+    trackAwsPractice('aws_practice_complete');
   });
 })();
