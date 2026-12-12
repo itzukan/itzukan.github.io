@@ -55,12 +55,15 @@
   } catch (e) {
     // Storage may be disabled. URL flag still works for this page.
   }
-  var dojoQa = ['it-passport', 'fe', 'fe-b', 'fe-b-security'].includes(document.body.dataset.dojo) &&
+  var awsPractice = ['clf-c02', 'saa-c03'].includes(document.body.dataset.awsPractice);
+  var dojoQa = (awsPractice || ['it-passport', 'fe', 'fe-b', 'fe-b-security'].includes(document.body.dataset.dojo)) &&
     (query.get('utm_source')?.trim().toLowerCase() === 'itzukan_qa' || query.get('utm_medium')?.trim().toLowerCase() === 'qa');
   var excluded = setting === '1' || dojoQa;
   if (setting !== '0' && !excluded) {
     try { excluded = window.localStorage.getItem(key) === '1'; } catch (e) {}
   }
+  // AWS practice requires a positive signal from the consent provider.
+  if (awsPractice && window.itzukanAnalyticsConsent !== 'granted') excluded = true;
   window.itzukanAnalyticsOptOut = excluded;
   if (excluded) {
     window['ga-disable-G-J0PDHL2KZL'] = true;
