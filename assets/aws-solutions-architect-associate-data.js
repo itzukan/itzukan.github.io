@@ -1211,6 +1211,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/streams/latest/dev/enhanced-consumers.html",
         "number": 64,
         "category": "高パフォーマンスなアーキテクチャ"
+      },
+      {
+        "prompt": "アプリ用EC2からDBに接続できない。一時的な疎通テストで、DBのネットワークインターフェースまで来た接続について送信元IP、宛先ポート、許可・拒否の結果を記録したい。通信の中身は収集しなくてよい。どの方法が適切か？",
+        "choices": [
+          "DBのCloudWatch CPUメトリクスを確認する",
+          "DBのネットワークインターフェースにVPC Flow Logsを設定する",
+          "CloudTrailの管理イベントでDBへのTCP接続を記録する",
+          "Route 53 Resolverのクエリログを有効にする"
+        ],
+        "correct": 1,
+        "reasons": [
+          "CPU使用率では、どの送信元のどの接続が許可・拒否されたかは分かりません。",
+          "VPC Flow LogsはインターフェースのIP通信を記録します。送信元、宛先ポート、許可・拒否の結果を確認できます。",
+          "管理イベントはAWSリソースに対する管理操作を記録します。アプリからDBへのTCP通信の結果は対象外です。",
+          "DNSの問い合わせを確認できますが、その後DBへの接続が許可されたかは分かりません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html",
+        "number": 65,
+        "category": "セキュアなアーキテクチャ"
       }
     ]
   }
