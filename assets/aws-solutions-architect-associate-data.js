@@ -1287,6 +1287,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries.html",
         "number": 68,
         "category": "弾力性に優れたアーキテクチャ"
+      },
+      {
+        "prompt": "EC2の業務アプリがRDS for PostgreSQLの専用DBユーザーで接続する。アプリに固定のDBパスワードを配らず、EC2に割り当てたIAMロールで新規接続を認証したい。対応する構成はどれか？",
+        "choices": [
+          "IAMデータベース認証を有効にし、接続許可を持つロールで短時間有効な認証トークンを作る",
+          "RDSのバックアップを暗号化し、暗号化キーをDBパスワードとして使う",
+          "EC2のセキュリティグループからの通信を許可し、DBユーザーの認証を省略する",
+          "アプリのDBパスワードをSecrets Managerに置き、毎回読み出してパスワード認証する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "IAMデータベース認証では、許可されたIAMロールで生成したトークンを接続時のパスワードの代わりに使います。トークンは生成から15分間有効です。",
+          "暗号化キーは保存データの保護に使います。DBユーザーのログインを認証するものではありません。",
+          "ネットワーク上の到達許可と、DBの接続時に行うユーザー認証は別です。",
+          "パスワード保管を改善する方法ですが、この構成のDB接続はパスワード認証です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.Connecting.html",
+        "number": 69,
+        "category": "セキュアなアーキテクチャ"
       }
     ]
   }
