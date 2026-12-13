@@ -1002,6 +1002,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/fsx/latest/LustreGuide/fsx-data-repositories.html",
         "number": 53,
         "category": "高パフォーマンスなアーキテクチャ"
+      },
+      {
+        "prompt": "取引先が毎晩、既存のSFTPクライアントから出荷実績を送る。受け取ったファイルはS3に保管する。取引先が変更できるのは接続先と認証設定だけで、自社ではSFTPサーバーのOSを管理したくない。どの構成が適切か？",
+        "choices": [
+          "取引先にS3の署名付きURLを渡す",
+          "自社EC2にSFTPサーバーを立て、受信後にS3へコピーする",
+          "AWS DataSyncを定期実行し、取引先からの送信を待つ",
+          "S3を保存先にしたAWS Transfer FamilyのSFTPサーバーを使う"
+        ],
+        "correct": 3,
+        "reasons": [
+          "S3の署名付きURLはHTTPリクエストで使います。既存のSFTPクライアントをそのまま使う条件に合いません。",
+          "SFTPで受信できますが、自社でEC2上のOSやサーバーを運用します。",
+          "DataSyncは転送元と転送先を指定してデータをコピーするサービスです。この案ではSFTPクライアントが接続する受け口を提供しません。",
+          "Transfer FamilyがSFTPの受け口を運用し、受信ファイルをS3に保存できます。取引先はSFTPのまま接続できます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/transfer/latest/userguide/create-server-sftp.html",
+        "number": 54,
+        "category": "高パフォーマンスなアーキテクチャ"
       }
     ]
   }
