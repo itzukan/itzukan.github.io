@@ -1040,6 +1040,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/athena/latest/ug/performance-tuning-data-optimization-techniques.html",
         "number": 55,
         "category": "コストを最適化したアーキテクチャ"
+      },
+      {
+        "prompt": "予約APIはLinuxコンテナとして動作し、既存のHTTPサーバーを変更できない。常時2つ以上のコンテナを維持し、Application Load Balancerで振り分けたい。EC2ホストの台数やOSをチームで管理しない構成はどれか？",
+        "choices": [
+          "EC2上でDockerを起動し、2台のEC2をロードバランサーに登録する",
+          "ECSのEC2起動タイプを使い、チームが管理するEC2にタスクを配置する",
+          "ECSサービスをFargateで実行し、ロードバランサーのターゲットをタスクのIPアドレスにする",
+          "ECSの単発Fargateタスクを2つ起動し、終了したタスクは手動で起動し直す"
+        ],
+        "correct": 2,
+        "reasons": [
+          "HTTPを振り分けられますが、EC2の台数とOSをチームで管理します。",
+          "ECSはタスクを配置しますが、この案では配置先のEC2をチームが管理します。",
+          "Fargateが実行基盤を管理し、ECSサービスが必要なタスク数を維持します。ロードバランサーはタスクのIPアドレスを宛先にします。",
+          "単発タスクを手動で起動するだけでは、停止したタスクが置き換わらず必要数を維持できません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html",
+        "number": 56,
+        "category": "弾力性に優れたアーキテクチャ"
       }
     ]
   }
