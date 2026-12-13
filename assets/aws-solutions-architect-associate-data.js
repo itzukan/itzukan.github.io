@@ -1021,6 +1021,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/transfer/latest/userguide/create-server-sftp.html",
         "number": 54,
         "category": "高パフォーマンスなアーキテクチャ"
+      },
+      {
+        "prompt": "S3に保存した1年分の明細をAmazon Athenaで集計している。分析者は毎回、特定の1日と少数の数値列だけを使う。今は日付で分割していないCSVをスキャンしている。読み取るデータ量を抑えるにはどうするか？",
+        "choices": [
+          "日付で分けず、CSVを大きなファイル1個にまとめる",
+          "日付ごとのCSVに変換するが、集計では日付の条件を付けない",
+          "日付でパーティション分割したParquetに変換し、クエリで対象日と必要な列を指定する",
+          "Parquetに変換し、毎回全期間の全列を取得してから分析端末で絞り込む"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ファイル数は減りますが、対象外の日付や列を読み飛ばす仕組みは追加されません。",
+          "データを分割しても、日付のパーティションをクエリで絞らなければ、対象外の日付もスキャンされます。",
+          "日付条件で読むパーティションを絞り、列指向のParquetで必要な数値列だけを読みます。",
+          "取得後に端末で絞ると、Athenaは全期間の全列を読みます。日付と列をクエリで指定する必要があります。"
+        ],
+        "reference": "https://docs.aws.amazon.com/athena/latest/ug/performance-tuning-data-optimization-techniques.html",
+        "number": 55,
+        "category": "コストを最適化したアーキテクチャ"
       }
     ]
   }
