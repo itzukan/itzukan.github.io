@@ -1610,6 +1610,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-batch-replication-existing-config.html",
         "number": 85,
         "category": "弾力性に優れたアーキテクチャ"
+      },
+      {
+        "prompt": "Auroraクラスターに3台のAuroraレプリカがある。集計アプリはリーダーエンドポイントへ1本の接続を開き、すべての読み取りSQLをその接続で実行している。負荷が1台に偏るため、複数のレプリカへ集計負荷を分散したい。どうするか？",
+        "choices": [
+          "書き込み用のクラスターエンドポイントへ1本だけ接続する",
+          "1本の接続を使い続け、リーダーエンドポイントがSQLごとに振り分けるのを待つ",
+          "レプリカを追加し、同じ1本の接続を使い続ける",
+          "リーダーエンドポイントへの複数の接続を用意し、それらに集計クエリを割り振る"
+        ],
+        "correct": 3,
+        "reasons": [
+          "書き込み用エンドポイントはプライマリに接続するため、集計をレプリカへ分散できません。",
+          "リーダーエンドポイントが負荷分散する単位は新規接続です。同じ接続のSQLは同じレプリカへ送られます。",
+          "レプリカを追加しても、すでに開いている接続の行き先は変わりません。",
+          "複数の接続を開くと、それぞれが利用可能なレプリカに振り分けられます。アプリが複数の接続を利用することで負荷を分散できます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Endpoints.Reader.html",
+        "number": 86,
+        "category": "高パフォーマンスなアーキテクチャ"
       }
     ]
   }
