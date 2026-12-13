@@ -1268,6 +1268,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-management.html",
         "number": 67,
         "category": "セキュアなアーキテクチャ"
+      },
+      {
+        "prompt": "宿泊予約サイトで、トップページは表示されても空室検索の結果欄だけが壊れることがある。深夜に利用者がいなくても、ブラウザーから検索フォームに入力し、結果が見えるかを定期的に検証したい。どれが適切か？",
+        "choices": [
+          "EC2のCPU使用率にCloudWatchアラームを設定する",
+          "Application Load Balancerのルートパスに対するヘルスチェックだけを使う",
+          "AWS X-Rayで実際の利用者のリクエストだけをトレースする",
+          "CloudWatch Syntheticsのカナリアで検索操作と結果の表示を定期確認する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "CPUが正常でも画面の一部は壊れます。CPUアラームは空室検索を操作しません。",
+          "トップページが応答することは分かりますが、その後の検索操作と結果欄の表示は確認できません。",
+          "既存リクエストの処理経路を調べる用途です。利用者がいない時間に検索操作を発生させません。",
+          "CloudWatch Syntheticsでブラウザー操作をスケジュールし、入力から結果の表示までを利用者がいない時間にも確認できます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries.html",
+        "number": 68,
+        "category": "弾力性に優れたアーキテクチャ"
       }
     ]
   }
