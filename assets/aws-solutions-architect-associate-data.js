@@ -1439,6 +1439,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-sharding.html",
         "number": 76,
         "category": "高パフォーマンスなアーキテクチャ"
+      },
+      {
+        "prompt": "API GatewayのREST APIで、店舗ごとの営業時間を返す公開GETを提供する。1分以内の古い情報は許容できる。店舗IDの異なる応答を混ぜず、API Gateway側で同じ店舗の繰り返し問い合わせによるバックエンド負荷を減らすには？",
+        "choices": [
+          "GETに60秒のキャッシュを設定し、店舗IDをキャッシュキーに含める",
+          "GETに60秒のキャッシュを設定し、全店舗で同じキーを共有する",
+          "APIのスロットリング上限を引き上げる",
+          "バックエンドのタイムアウトを短くする"
+        ],
+        "correct": 0,
+        "reasons": [
+          "店舗IDごとに応答が分かれ、同じ店舗への問い合わせは有効期間内ならキャッシュから返せます。",
+          "店舗が異なっても同じキャッシュ項目を使うため、別の店舗の営業時間を返すおそれがあります。",
+          "より多くの呼び出しが許可されます。既存の応答を再利用する仕組みではありません。",
+          "長い処理を早めに打ち切りますが、同じ問い合わせをバックエンドに送る回数は減りません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html",
+        "number": 77,
+        "category": "高パフォーマンスなアーキテクチャ"
       }
     ]
   }
