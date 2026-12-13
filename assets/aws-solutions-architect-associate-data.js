@@ -1382,6 +1382,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html",
         "number": 73,
         "category": "高パフォーマンスなアーキテクチャ"
+      },
+      {
+        "prompt": "CloudFrontで世界に動画を配信する。動画はキャッシュ可能でキャッシュキーも統一済みだが、公開直後に各地域のキャッシュが空のため、同じ動画へのリクエストが配信元に集中する。配信元の手前で、地域をまたいでリクエストをまとめるには何を使うか？",
+        "choices": [
+          "CloudFront Origin Shield",
+          "CloudFront Origin Access Control（OAC）",
+          "CloudFrontの署名付きCookie",
+          "Route 53のレイテンシールーティング"
+        ],
+        "correct": 0,
+        "reasons": [
+          "Origin Shieldは配信元の手前に追加のキャッシュを置きます。各地域から同じファイルを取りに行くリクエストを集約し、配信元の負荷を抑えます。",
+          "OACはCloudFrontから対応する配信元へのアクセスを認証します。追加の共通キャッシュは作りません。",
+          "署名付きCookieは視聴者のアクセスを制御します。配信元へ向かう取得処理をまとめる設定ではありません。",
+          "DNSの応答先を遅延に基づいて選ぶ方式です。CloudFrontの地域キャッシュ間で取得を集約しません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/origin-shield.html",
+        "number": 74,
+        "category": "高パフォーマンスなアーキテクチャ"
       }
     ]
   }
