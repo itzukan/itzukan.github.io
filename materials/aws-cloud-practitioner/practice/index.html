@@ -10,7 +10,9 @@
   <link rel="stylesheet" href="/assets/it-passport-lesson.css">
   <script defer src="/assets/analytics.js?v=dojo-lesson"></script>
   <script defer src="/assets/aws-cloud-practitioner-data.js?v=2"></script>
-  <script defer src="/assets/it-passport-ipa-public.js?v=answer-selection-1"></script>
+  <script defer src="/assets/dojo-sync.js?v=public-progress-1"></script>
+  <script defer src="/assets/dojo-public-progress.js?v=1"></script>
+  <script defer src="/assets/it-passport-ipa-public.js?v=public-progress-1"></script>
   <link rel="stylesheet" href="/assets/practice-dojo.css?v=22">
   <link rel="stylesheet" href="/assets/it-passport-exam.css?v=4">
 <link rel="stylesheet" href="/assets/materials-header.css?v=11"><script defer src="/assets/materials-header.js?v=12"></script><script defer src="/assets/material-pin-sync.js?v=15"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
@@ -20,9 +22,10 @@
     <a class="dojo-series-back" href="/materials/practice/"><span aria-hidden="true">←</span> IT資格道場へ戻る</a>
     <h1>AWS Cloud Practitioner 練習問題</h1>
     <p class="lead">CLF-C02対応・IT図鑑オリジナル</p>
-      <section id="ipa-public" class="panel" aria-labelledby="ipa-title">
+      <section id="ipa-public" data-public-series="aws-cloud-practitioner" class="panel" aria-labelledby="ipa-title">
         <h2 id="ipa-title">出題設定</h2>
         <div id="ipa-settings">
+          <div class="actions"><button type="button" id="ipa-resume" hidden>続きから再開</button></div>
           <p class="note"><a href="https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/">AWS公式試験ガイド（CLF-C02）</a></p>
           <form id="ipa-options">
             <div class="ipa-filters">
@@ -38,6 +41,7 @@
             <div class="actions"><button type="submit" id="ipa-start">問題を解く</button></div>
           </form>
         </div>
+        <p class="note" id="ipa-progress-status" role="status" hidden></p>
         <p id="ipa-summary" tabindex="-1" hidden></p>
         <div id="ipa-run" hidden>
           <p id="ipa-step"></p>

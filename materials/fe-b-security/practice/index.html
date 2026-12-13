@@ -8,10 +8,11 @@
   <link rel="canonical" href="https://free.itzukan.com/materials/fe-b-security/practice/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/it-passport-lesson.css">
-  <script defer src="/assets/dojo-sync.js?v=8"></script>
+  <script defer src="/assets/dojo-sync.js?v=public-progress-1"></script>
   <script defer src="/assets/it-passport-practice.js?v=28"></script>
   <script defer src="/assets/fe-b-security-ipa-public-data.js?v=4"></script>
-  <script defer src="/assets/it-passport-ipa-public.js?v=answer-selection-1"></script>
+  <script defer src="/assets/dojo-public-progress.js?v=1"></script>
+  <script defer src="/assets/it-passport-ipa-public.js?v=public-progress-1"></script>
   <script defer src="/assets/analytics.js?v=dojo-lesson"></script>
   <link rel="stylesheet" href="/assets/practice-dojo.css?v=22">
   <link rel="stylesheet" href="/assets/fe-security-case.css">
@@ -72,9 +73,10 @@
       </form>
       <p data-general-practice-link hidden><a href="./">道場トップへ戻る →</a></p>
       </div>
-      <section hidden id="ipa-public" class="panel" aria-labelledby="ipa-title">
+      <section hidden id="ipa-public" data-public-series="fe-b-security" class="panel" aria-labelledby="ipa-title">
         <h2 id="ipa-title">IPA過去問で解く</h2>
         <div id="ipa-settings">
+          <div class="actions"><button type="button" id="ipa-resume" hidden>続きから再開</button></div>
           <p class="note">登録不要。問題文と選択肢はIPA公開問題を読みやすく言い換えています。中分類はIT図鑑による分類です。</p>
           <form id="ipa-options">
             <div class="ipa-filters">
@@ -88,6 +90,7 @@
             <div class="actions"><button type="submit" id="ipa-start">過去問を始める</button></div>
           </form>
         </div>
+        <p class="note" id="ipa-progress-status" role="status" hidden></p>
         <p id="ipa-summary" tabindex="-1" hidden></p>
         <div id="ipa-run" hidden>
           <p id="ipa-step"></p>
