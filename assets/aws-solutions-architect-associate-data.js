@@ -1781,6 +1781,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-modifying-external-accounts.html",
         "number": 94,
         "category": "セキュアなアーキテクチャ"
+      },
+      {
+        "prompt": "社外のCIサービスからAWSへアプリをデプロイする。CIはジョブごとにOIDCトークンを発行できる。AWSの長期アクセスキーを保存せず、指定のリポジトリの本番ブランチからだけデプロイを許可したい。どの構成が適切か？",
+        "choices": [
+          "CIサービスをIAMのOIDCプロバイダーとして登録し、対象ジョブだけが引き受けられるデプロイ用IAMロールを用意する",
+          "IAMユーザーのアクセスキーをCIのシークレット機能に保存する",
+          "CIサービスのOIDCトークンをS3バケットに保存し、後続ジョブで再利用する",
+          "CIサービスのネットワークからの通信だけを許可し、IAM認証を省略する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ロールの信頼ポリシーで発行元と対象リポジトリ・ブランチに対応するトークンの条件を確認し、ロールに必要なデプロイ権限を付けます。ジョブは一時認証情報を利用できます。",
+          "見えにくく保管しても、長期アクセスキーをCIに保存しないという要件は満たせません。",
+          "ジョブのトークンはそのジョブの認証に使います。保存して後続ジョブに転用しても、対象ジョブを個別に認証する構成にはなりません。",
+          "接続元を絞るだけではAWS APIの実行主体を認証できず、対象のリポジトリとブランチも識別できません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_oidc.html",
+        "number": 95,
+        "category": "セキュアなアーキテクチャ"
       }
     ]
   }
