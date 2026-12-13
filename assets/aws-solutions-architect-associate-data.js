@@ -1553,6 +1553,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
         "number": 82,
         "category": "セキュアなアーキテクチャ"
+      },
+      {
+        "prompt": "Linux EC2上のアプリが、EBSのgp3データボリューム上のext4にログを保存している。Elastic Volumesで容量を100 GiBから200 GiBに変更し、OSもデバイスの増量を認識しているが、アプリが使うファイルシステムの容量は増えていない。次に何をするか？",
+        "choices": [
+          "gp3のIOPSを増やして空き容量を確保する",
+          "ボリュームのスナップショットを取得するだけにする",
+          "ファイルシステムを作り直して既存ログを消す",
+          "対象デバイスを確認し、パーティションがあれば拡張してからext4を拡張する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "IOPSは入出力の性能です。ファイルシステムから見える容量は変わりません。",
+          "スナップショットは変更前の保護に役立ちますが、取得だけでは利用できる容量は増えません。",
+          "ファイルシステムを作り直すとログに影響します。ext4は既存のファイルシステムを拡張できます。",
+          "EBSデバイスの容量を増やした後は、必要ならパーティションを拡張し、OS内でファイルシステムを拡張すると追加容量を使えます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/ebs/latest/userguide/requesting-ebs-volume-modifications.html",
+        "number": 83,
+        "category": "高パフォーマンスなアーキテクチャ"
       }
     ]
   }
