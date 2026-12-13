@@ -1534,6 +1534,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html",
         "number": 81,
         "category": "弾力性に優れたアーキテクチャ"
+      },
+      {
+        "prompt": "AWS Organizations配下の開発用OUでは、各アカウントの管理者がIAM権限を付与できる。ただし、管理者が許可を付与しても、開発アカウントのユーザーやロールに特定のEC2操作を実行させたくない。組織側で適用する方法はどれか？",
+        "choices": [
+          "各開発アカウントでCost Explorerのレポートを共有する",
+          "開発用OUに対象操作を明示的に拒否するサービスコントロールポリシー（SCP）を適用する",
+          "代表となる1つの開発用IAMロールだけにアクセス許可境界を設定する",
+          "CloudTrailで対象操作を記録し、操作があったら通知する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "支出の分析や共有には使えますが、操作の許可範囲は制限しません。",
+          "SCPはOU配下のメンバーアカウントで利用できる権限に上限を設けます。IAMポリシーに許可があっても、SCPの明示的な拒否が優先されます。",
+          "そのロールの権限に上限を設けられますが、他のロールやユーザーを含むOU全体には適用されません。",
+          "操作を監査し、事後対応できます。実行前の権限判定で拒否する仕組みではありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+        "number": 82,
+        "category": "セキュアなアーキテクチャ"
       }
     ]
   }
