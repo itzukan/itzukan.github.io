@@ -1078,6 +1078,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-secrets-manager.html",
         "number": 57,
         "category": "セキュアなアーキテクチャ"
+      },
+      {
+        "prompt": "非公開のS3バケットにある帳票について、IAM認証を経た通常と異なるオブジェクト読み取りを検知し、調査用の検出結果を出したい。自社でアクセスパターンを判定する仕組みは運用しない。どの機能を使うか？",
+        "choices": [
+          "AWS Configでバケットの構成変更履歴を記録する",
+          "Amazon Macieで帳票に含まれる機微データを検出する",
+          "CloudTrailのS3データイベントを保管するだけにする",
+          "Amazon GuardDutyのS3 Protectionを有効にする"
+        ],
+        "correct": 3,
+        "reasons": [
+          "構成変更を追跡します。オブジェクト読み取りの異常を分析する機能とは目的が異なります。",
+          "Macieの機微データ検出はファイルに何が含まれるかを調べます。この問題で検知したいのは、誰がどのようにアクセスしたかの異常です。",
+          "操作の記録は調査に役立ちますが、ログの保管だけでは通常と異なるアクセスを判定しません。",
+          "GuardDutyのS3 ProtectionはS3のデータイベントを分析し、疑わしいアクセスについて検出結果を生成します。"
+        ],
+        "reference": "https://docs.aws.amazon.com/guardduty/latest/ug/s3-protection.html",
+        "number": 58,
+        "category": "セキュアなアーキテクチャ"
       }
     ]
   }
