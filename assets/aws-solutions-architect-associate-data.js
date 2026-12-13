@@ -1591,6 +1591,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-best-practices.html",
         "number": 84,
         "category": "コストを最適化したアーキテクチャ"
+      },
+      {
+        "prompt": "S3に3年分の設計資料がある。別リージョンへのレプリケーションを有効にすると、新しく保存した資料は複製されたが、設定より前の資料は複製先にない。既存のルールと同じ範囲で古い資料も複製し、結果をレポートで確認するには？",
+        "choices": [
+          "S3のライブレプリケーションが古い資料を自動で処理するまで待つ",
+          "S3のライフサイクルルールで対象資料のストレージクラスを変更する",
+          "既存のレプリケーション設定を使ってS3 Batch Replicationを実行する",
+          "S3 Inventoryで古い資料の一覧を出すだけにする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ライブレプリケーションを設定しただけでは、設定前からあるオブジェクトはさかのぼって複製されません。",
+          "ストレージクラスの変更は保管方法を変える処理です。別のバケットに複製しません。",
+          "Batch Replicationなら、既存のルールに基づいて設定前のオブジェクトを複製できます。ジョブ完了後は結果のレポートを確認できます。",
+          "一覧は対象の調査に役立ちますが、一覧を作るだけではオブジェクトは移動しません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-batch-replication-existing-config.html",
+        "number": 85,
+        "category": "弾力性に優れたアーキテクチャ"
       }
     ]
   }
