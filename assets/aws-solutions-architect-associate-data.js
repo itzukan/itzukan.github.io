@@ -1230,6 +1230,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html",
         "number": 65,
         "category": "セキュアなアーキテクチャ"
+      },
+      {
+        "prompt": "単一リージョンのDynamoDBに配送先の変更を保存する。保存成功直後の確認画面では、古い住所が一瞬でも見えてはいけない。確認画面は対象項目の主キーを持っており、その間に別の更新はない。どの読み取り方が適切か？",
+        "choices": [
+          "テーブルを主キーで強い整合性を指定して読み取る",
+          "テーブルを主キーで既定の結果整合性のまま読み取る",
+          "配送先のグローバルセカンダリインデックスで強い整合性を指定する",
+          "DynamoDB Streamsの最新の変更レコードを待たずに参照する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "テーブルで強い整合性を指定すると、読み取り前に成功した書き込みを反映した結果が返ります。主キーがあるため対象を直接取得できます。",
+          "既定の読み取りでは、直前に成功した変更がまだ反映されていない場合があります。",
+          "グローバルセカンダリインデックスは結果整合性の読み取りのみをサポートします。",
+          "Streamsは非同期の変更処理に使います。書き込み成功直後に最新レコードが読める保証はありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html",
+        "number": 66,
+        "category": "高パフォーマンスなアーキテクチャ"
       }
     ]
   }
