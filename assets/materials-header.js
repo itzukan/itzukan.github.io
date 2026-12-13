@@ -216,7 +216,7 @@
   const tools = document.createElement('div');
   tools.className = 'materials-header-tools';
   tools.innerHTML = `
-      <a class="question-series-link" href="/materials/practice/">問題シリーズ</a>
+      <a class="question-series-link" href="/materials/practice/">IT資格道場</a>
     <button type="button" aria-label="メニュー" aria-controls="header-materials-menu" aria-expanded="false"><span class="header-dots" aria-hidden="true"></span></button>
     <button type="button" aria-label="ピン留めした教材" aria-controls="header-materials-pins" aria-expanded="false"><span class="header-bookmark" aria-hidden="true"></span></button>
     <button type="button" aria-label="検索" aria-controls="search-materials" aria-expanded="false"><span class="header-search-icon" aria-hidden="true"></span></button>`;

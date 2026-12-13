@@ -3,84 +3,64 @@
 <head><script>(function(){var m=document.cookie.match(/(?:^|;\s*)itzukan_theme_hint=(dark|light)(?:;|$)/);var t=m&&m[1];if(!t)try{t=localStorage.getItem('itzukan-display-theme-hint-v1')||localStorage.getItem('itzukan-guest-display-theme');}catch(e){}if(t==='light'||t==='dark')document.documentElement.dataset.displayTheme=t;})();</script><style>:root[data-display-theme="light"]{background:#f6f8fc;color-scheme:light}</style>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>問題シリーズ｜IT図鑑</title>
-  <meta name="description" content="ITパスポート・基本情報・応用情報・情報処理安全確保支援士の問題を解けます。">
+  <title>IT資格道場｜IT図鑑</title>
+  <meta name="description" content="IPA試験の過去問と、IT図鑑のAWS認定試験向け練習問題を解けます。">
   <link rel="canonical" href="https://free.itzukan.com/materials/practice/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/it-passport-lesson.css">
   <script defer src="/assets/analytics.js"></script>
   <style>
-    .series-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 14px; }
-    .series-grid article { display: flex; flex-direction: column; align-items: flex-start; }
-    .series-icon { display: inline-grid; place-items: center; width: 46px; height: 46px; margin-bottom: 10px; border-radius: 10px; background: var(--display-raised, #1d3049); font-size: 1.5rem; }
-    .series-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: auto; padding-top: 10px; }
-    .series-links a { display: inline-flex; align-items: center; min-height: 44px; }
-    .series-start { padding: 7px 14px; border-radius: 8px; background: #8beaf6; color: #0b1120; font-weight: 800; text-decoration: none; }
-    .series-start:hover { background: #b8f6ff; }
+    .series-main { max-width: 52rem; padding-bottom: 2rem; }
+    .series-hero { display:flex; align-items:center; justify-content:center; gap:.8rem; padding:1.5rem 0 .85rem; border-bottom:3px solid var(--display-link,#8beaf6); }
+    .series-hero h1 { margin:0; font-size:clamp(1.85rem,8vw,3rem); line-height:1.15; }
+    .series-roof { display:grid; place-items:center; width:3.4rem; flex:none; }
+    .series-roof::before { content:""; width:100%; height:1.1rem; background:var(--display-link,#8beaf6); clip-path:polygon(19% 0,81% 0,86% 52%,100% 90%,100% 100%,0 100%,0 90%,14% 52%); }
+    .series-roof::after { content:""; width:68%; height:1.25rem; border:2px solid currentColor; border-top:0; background:linear-gradient(90deg,transparent 47%,currentColor 47% 53%,transparent 53%); }
+    .series-group { margin-top:1.55rem; }
+    .series-group h2 { margin:0 0 .65rem; padding-inline-start:.65rem; border-inline-start:.3rem solid var(--display-link,#8beaf6); font-size:1.25rem; line-height:1.4; }
+    .series-list,.series-sublist { list-style:none; margin:0; padding:0; }
+    .series-list { background:var(--display-surface,#132036); border:1px solid var(--display-border,#344a66); border-radius:.8rem; }
+    .series-list > li + li { border-top:1px solid var(--display-border,#344a66); }
+    .series-start,.series-family h3 { display:flex; align-items:center; gap:.65rem; padding:.65rem .9rem; min-height:3.15rem; margin:0; box-sizing:border-box; font-size:1rem; font-weight:750; }
+    .series-start:any-link { color:var(--display-ink,#eef5ff); text-decoration:none; }
+    .series-start::after { content:""; flex:none; margin-inline-start:auto; width:.45rem; height:.45rem; border:solid var(--display-link,#8beaf6); border-width:2px 2px 0 0; transform:rotate(45deg); }
+    .series-start:hover { background:var(--display-raised,#1d3049); }
+    .series-start:focus-visible { outline-offset:-3px; }
+    .series-book { flex:none; font-size:1.05rem; }
+    .series-sublist { margin:0 .75rem .6rem 1.55rem; border-inline-start:1px solid var(--display-border,#344a66); }
+    .series-sublist .series-start { min-height:44px; padding-block:.38rem; font-size:.95rem; color:var(--display-link,#8beaf6); }
   </style>
-<link rel="stylesheet" href="/assets/materials-header.css?v=11"><script defer src="/assets/materials-header.js?v=11"></script><script defer src="/assets/material-pin-sync.js?v=15"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
+<link rel="stylesheet" href="/assets/materials-header.css?v=11"><script defer src="/assets/materials-header.js?v=12"></script><script defer src="/assets/material-pin-sync.js?v=15"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
 <body>
   <header data-library-header class="wrap">
     <a href="/materials/">IT図鑑トップ</a>
     <a href="/materials/categories/">カテゴリ別の無料教材</a>
   </header>
-  <main class="wrap">
-    <h1>問題シリーズ</h1>
-    <p class="lead">資格試験の過去問・IT図鑑の練習問題</p>
-    <div class="series-grid">
-      <article class="panel" aria-labelledby="passport-title">
-        <span class="series-icon" aria-hidden="true">📘</span>
-        <h2 id="passport-title">ITパスポート道場</h2>
-        <div class="series-links">
-          <a class="series-start" href="/materials/it-passport/practice/">問題を解く →</a>
-          <a href="/materials/categories/#it-passport">先に教材を読む</a>
-        </div>
-      </article>
-      <article class="panel" aria-labelledby="fe-title">
-        <span class="series-icon" aria-hidden="true">💻</span>
-        <h2 id="fe-title">基本情報道場 科目A</h2>
-        <div class="series-links">
-          <a class="series-start" href="/materials/fe/practice/">問題を解く →</a>
-          <a href="/materials/categories/#fe">先に教材を読む</a>
-        </div>
-      </article>
-      <article class="panel" aria-labelledby="fe-b-title">
-        <span class="series-icon" aria-hidden="true">⌨️</span>
-        <h2 id="fe-b-title">基本情報道場 科目B・擬似言語</h2>
-        <div class="series-links">
-          <a class="series-start" href="/materials/fe-b/practice/">擬似言語を解く →</a>
-          <a href="/materials/categories/#fe-b">擬似言語の教材を読む</a>
-        </div>
-      </article>
-      <article class="panel" aria-labelledby="fe-b-security-title">
-        <span class="series-icon" aria-hidden="true">🔒</span>
-        <h2 id="fe-b-security-title">基本情報道場 科目B・情報セキュリティ</h2>
-        <div class="series-links">
-          <a class="series-start" href="/materials/fe-b-security/practice/">情報セキュリティを解く →</a>
-          <a href="/materials/categories/#fe-b-security">図解の教材を読む</a>
-        </div>
-      </article>
-      <article class="panel" aria-labelledby="ap-title">
-        <span class="series-icon" aria-hidden="true">📗</span>
-        <h2 id="ap-title">応用情報技術者</h2>
-        <div class="series-links"><a class="series-start" href="/materials/ap/practice/">問題を解く →</a></div>
-      </article>
-      <article class="panel" aria-labelledby="sc-title">
-        <span class="series-icon" aria-hidden="true">🛡️</span>
-        <h2 id="sc-title">情報処理安全確保支援士</h2>
-        <div class="series-links"><a class="series-start" href="/materials/sc/practice/">問題を解く →</a></div>
-      </article>
-      <article class="panel" aria-labelledby="aws-title">
-        <span class="series-icon" aria-hidden="true">☁️</span>
-        <h2 id="aws-title">AWS Cloud Practitioner</h2>
-        <div class="series-links"><a class="series-start" href="/materials/aws-cloud-practitioner/practice/">問題を解く →</a></div>
-      </article>
-      <article class="panel" aria-labelledby="saa-title">
-        <span class="series-icon" aria-hidden="true">☁️</span>
-        <h2 id="saa-title">AWS Solutions Architect – Associate</h2>
-        <div class="series-links"><a class="series-start" href="/materials/aws-solutions-architect-associate/practice/">問題を解く →</a></div>
-      </article>
-    </div>
+  <main class="wrap series-main">
+    <div class="series-hero"><span class="series-roof" aria-hidden="true"></span><h1>IT資格道場</h1></div>
+    <section class="series-group" aria-labelledby="ipa-group">
+      <h2 id="ipa-group">IPA試験</h2>
+      <ul class="series-list">
+        <li><a class="series-start" href="/materials/it-passport/practice/"><span class="series-book" aria-hidden="true">📖</span><span>ITパスポート</span></a></li>
+        <li class="series-family">
+          <h3><span class="series-book" aria-hidden="true">📖</span>基本情報</h3>
+          <ul class="series-sublist">
+            <li><a class="series-start" href="/materials/fe/practice/"><span>科目A</span></a></li>
+            <li><a class="series-start" href="/materials/fe-b/practice/"><span>科目B・擬似言語</span></a></li>
+            <li><a class="series-start" href="/materials/fe-b-security/practice/"><span>科目B・情報セキュリティ</span></a></li>
+          </ul>
+        </li>
+        <li><a class="series-start" href="/materials/ap/practice/"><span class="series-book" aria-hidden="true">📖</span><span>応用情報</span></a></li>
+        <li><a class="series-start" href="/materials/sc/practice/"><span class="series-book" aria-hidden="true">📖</span><span>情報処理安全確保支援士</span></a></li>
+      </ul>
+    </section>
+    <section class="series-group" aria-labelledby="aws-group">
+      <h2 id="aws-group">AWS認定</h2>
+      <ul class="series-list">
+        <li><a class="series-start" href="/materials/aws-cloud-practitioner/practice/"><span class="series-book" aria-hidden="true">📖</span><span>Cloud Practitioner</span></a></li>
+        <li><a class="series-start" href="/materials/aws-solutions-architect-associate/practice/"><span class="series-book" aria-hidden="true">📖</span><span>Solutions Architect – Associate</span></a></li>
+      </ul>
+    </section>
   </main>
   <footer class="wrap"><a href="/materials/">無料教材一覧へ戻る</a></footer>
 </body>
