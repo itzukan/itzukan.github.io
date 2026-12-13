@@ -1724,6 +1724,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-short-and-long-polling.html",
         "number": 91,
         "category": "コストを最適化したアーキテクチャ"
+      },
+      {
+        "prompt": "EC2 Auto ScalingグループでWebアプリを運用している。セキュリティ更新済みのAMIを起動テンプレートに追加した。既存のEC2を順次入れ替え、最低限必要な正常台数を確保しながら新AMIに統一するには？",
+        "choices": [
+          "起動テンプレートの新しい版を指定するだけで既存EC2の更新を待つ",
+          "すべての既存EC2を同時に終了する",
+          "グループの希望台数を増やし、既存EC2はそのまま残す",
+          "新しい起動テンプレートを指定し、最小正常率を設定してインスタンスの更新を開始する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "テンプレートは新しく起動するインスタンスに適用されます。変更だけでは既存のインスタンスは置き換わりません。",
+          "一斉終了すると、必要な正常台数を満たさない時間が生じます。",
+          "新AMIで台数を増やせても、旧AMIで動くインスタンスが残ります。",
+          "インスタンスの更新で段階的に置き換え、最小正常率で更新中に維持する正常な容量の下限を指定できます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/asg-instance-refresh.html",
+        "number": 92,
+        "category": "弾力性に優れたアーキテクチャ"
       }
     ]
   }
