@@ -1154,6 +1154,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-recommendations.html",
         "number": 61,
         "category": "コストを最適化したアーキテクチャ"
+      },
+      {
+        "prompt": "毎時ほぼ一定額のコンピューティング利用があり、1年間の利用額をコミットできる。現在はEC2を使うが、半年後に一部をFargateとLambdaへ移行する予定だ。移行後も対象の利用に割引を適用するには、どれを選ぶか？",
+        "choices": [
+          "EC2 Instance Savings Plans",
+          "EC2のオンデマンドキャパシティ予約",
+          "EC2のスタンダードリザーブドインスタンス",
+          "Compute Savings Plans"
+        ],
+        "correct": 3,
+        "reasons": [
+          "指定リージョン・インスタンスファミリーのEC2利用向けです。FargateとLambdaには適用されません。",
+          "指定したEC2のキャパシティを確保する仕組みです。予約自体にFargateやLambdaの割引はありません。",
+          "対象条件のEC2利用に適用される料金割引です。FargateやLambdaの利用へは引き継げません。",
+          "Compute Savings Plansは、コミットした範囲で対象のEC2、Fargate、Lambdaの利用に適用されます。実行基盤が変わる計画に合います。"
+        ],
+        "reference": "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html",
+        "number": 62,
+        "category": "コストを最適化したアーキテクチャ"
       }
     ]
   }
