@@ -1116,6 +1116,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-choosing-signed-urls-cookies.html",
         "number": 59,
         "category": "セキュアなアーキテクチャ"
+      },
+      {
+        "prompt": "画像編集サービスを東京とシンガポールの両リージョンで常時公開している。利用者を国ごとに固定せず、AWSの遅延データに基づいて応答を早く返せる方へDNSで案内したい。Route 53のどのルーティングポリシーを使うか？",
+        "choices": [
+          "レイテンシールーティング",
+          "位置情報ルーティング",
+          "加重ルーティング",
+          "フェイルオーバールーティング"
+        ],
+        "correct": 0,
+        "reasons": [
+          "レイテンシーレコードを作成したリージョンから、AWSの遅延データに基づいて、より低い遅延が見込まれるリージョンを選びます。",
+          "利用者側の地域を基準に、あらかじめ設定した接続先へ案内します。遅延による比較は行いません。",
+          "指定した比率に基づき応答を振り分けます。遅延が小さい方を選ぶ仕組みではありません。",
+          "主系が正常な間は主系へ案内し、障害時に待機系へ切り替える方式です。通常時に両方を遅延に応じて使う要件とは異なります。"
+        ],
+        "reference": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-latency.html",
+        "number": 60,
+        "category": "高パフォーマンスなアーキテクチャ"
       }
     ]
   }
