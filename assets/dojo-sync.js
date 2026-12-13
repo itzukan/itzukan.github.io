@@ -1,6 +1,22 @@
 (() => {
   'use strict';
 
+  const endpoint = location.origin === 'https://free.itzukan.com'
+    ? 'https://sync.itzukan.com/api/dojo-sync/' : '/api/dojo-sync/';
+  async function requestDojoSync(route, method = 'GET', body, session) {
+    const headers = { Accept: 'application/json' };
+    if (session) headers['X-Dojo-Session'] = session;
+    if (body !== undefined) headers['Content-Type'] = 'application/json';
+    const response = await fetch(endpoint + route, {
+      method, headers, cache: 'no-store', credentials: 'include', signal: AbortSignal.timeout(8000),
+      ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
+      keepalive: body !== undefined && route.startsWith('progress/public-'),
+    });
+    if (!response.ok) throw Object.assign(new Error('Sync request failed'), { status: response.status });
+    return response.json();
+  }
+  window.requestDojoSync = requestDojoSync;
+
   const panel = document.getElementById('dojo-sync');
   if (!panel) return;
 
@@ -9,8 +25,6 @@
   const status = panel.querySelector('[role="status"]');
   const series = document.body.dataset.dojo;
   const progress = 'progress/' + series + (new URLSearchParams(location.search).has('topic') ? '-topic' : '');
-  const endpoint = location.origin === 'https://free.itzukan.com'
-    ? 'https://sync.itzukan.com/api/dojo-sync/' : '/api/dojo-sync/';
   let sessionKey = null;
   let accountEmail = null;
   let version = null;
@@ -20,16 +34,8 @@
   let queue = Promise.resolve();
   let pending;
 
-  async function request(route, method = 'GET', body, session = sessionKey) {
-    const headers = { Accept: 'application/json' };
-    if (session) headers['X-Dojo-Session'] = session;
-    if (body !== undefined) headers['Content-Type'] = 'application/json';
-    const response = await fetch(endpoint + route, {
-      method, headers, cache: 'no-store', credentials: 'include', signal: AbortSignal.timeout(8000),
-      ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
-    });
-    if (!response.ok) throw Object.assign(new Error('Sync request failed'), { status: response.status });
-    return response.json();
+  function request(route, method = 'GET', body, session = sessionKey) {
+    return requestDojoSync(route, method, body, session);
   }
 
   function setControls() {

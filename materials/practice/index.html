@@ -29,7 +29,11 @@
     .series-book { flex:none; font-size:1.05rem; }
     .series-sublist { margin:0 .75rem .6rem 1.55rem; border-inline-start:1px solid var(--display-border,#344a66); }
     .series-sublist .series-start { min-height:44px; padding-block:.38rem; font-size:.95rem; color:var(--display-link,#8beaf6); }
+    .series-resume { flex:none; padding:.15rem .45rem; border:1px solid currentColor; border-radius:1rem; color:var(--display-link,#8beaf6); font-size:.72rem; line-height:1.45; white-space:nowrap; }
   </style>
+  <script defer src="/assets/dojo-sync.js?v=public-progress-1"></script>
+  <script defer src="/assets/dojo-public-progress.js?v=1"></script>
+  <script defer src="/assets/dojo-resume-badges.js?v=2"></script>
 <link rel="stylesheet" href="/assets/materials-header.css?v=11"><script defer src="/assets/materials-header.js?v=12"></script><script defer src="/assets/material-pin-sync.js?v=15"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
 <body>
   <header data-library-header class="wrap">
@@ -41,24 +45,24 @@
     <section class="series-group" aria-labelledby="ipa-group">
       <h2 id="ipa-group">IPA試験</h2>
       <ul class="series-list">
-        <li><a class="series-start" href="/materials/it-passport/practice/"><span class="series-book" aria-hidden="true">📖</span><span>ITパスポート</span></a></li>
+        <li><a class="series-start" href="/materials/it-passport/practice/" data-practice-href="/materials/it-passport/practice/" data-resume-series="it-passport"><span class="series-book" aria-hidden="true">📖</span><span>ITパスポート</span><span class="series-resume" hidden>続きあり</span></a></li>
         <li class="series-family">
           <h3><span class="series-book" aria-hidden="true">📖</span>基本情報</h3>
           <ul class="series-sublist">
-            <li><a class="series-start" href="/materials/fe/practice/"><span>科目A</span></a></li>
-            <li><a class="series-start" href="/materials/fe-b/practice/"><span>科目B・擬似言語</span></a></li>
-            <li><a class="series-start" href="/materials/fe-b-security/practice/"><span>科目B・情報セキュリティ</span></a></li>
+            <li><a class="series-start" href="/materials/fe/practice/" data-practice-href="/materials/fe/practice/" data-resume-series="fe"><span>科目A</span><span class="series-resume" hidden>続きあり</span></a></li>
+            <li><a class="series-start" href="/materials/fe-b/practice/" data-practice-href="/materials/fe-b/practice/" data-resume-series="fe-b"><span>科目B・擬似言語</span><span class="series-resume" hidden>続きあり</span></a></li>
+            <li><a class="series-start" href="/materials/fe-b-security/practice/" data-practice-href="/materials/fe-b-security/practice/" data-resume-series="fe-b-security"><span>科目B・情報セキュリティ</span><span class="series-resume" hidden>続きあり</span></a></li>
           </ul>
         </li>
-        <li><a class="series-start" href="/materials/ap/practice/"><span class="series-book" aria-hidden="true">📖</span><span>応用情報</span></a></li>
-        <li><a class="series-start" href="/materials/sc/practice/"><span class="series-book" aria-hidden="true">📖</span><span>情報処理安全確保支援士</span></a></li>
+        <li><a class="series-start" href="/materials/ap/practice/" data-practice-href="/materials/ap/practice/" data-resume-series="ap"><span class="series-book" aria-hidden="true">📖</span><span>応用情報</span><span class="series-resume" hidden>続きあり</span></a></li>
+        <li><a class="series-start" href="/materials/sc/practice/" data-practice-href="/materials/sc/practice/" data-resume-series="sc"><span class="series-book" aria-hidden="true">📖</span><span>情報処理安全確保支援士</span><span class="series-resume" hidden>続きあり</span></a></li>
       </ul>
     </section>
     <section class="series-group" aria-labelledby="aws-group">
       <h2 id="aws-group">AWS認定</h2>
       <ul class="series-list">
-        <li><a class="series-start" href="/materials/aws-cloud-practitioner/practice/"><span class="series-book" aria-hidden="true">📖</span><span>Cloud Practitioner</span></a></li>
-        <li><a class="series-start" href="/materials/aws-solutions-architect-associate/practice/"><span class="series-book" aria-hidden="true">📖</span><span>Solutions Architect – Associate</span></a></li>
+        <li><a class="series-start" href="/materials/aws-cloud-practitioner/practice/" data-practice-href="/materials/aws-cloud-practitioner/practice/" data-resume-series="aws-cloud-practitioner"><span class="series-book" aria-hidden="true">📖</span><span>Cloud Practitioner</span><span class="series-resume" hidden>続きあり</span></a></li>
+        <li><a class="series-start" href="/materials/aws-solutions-architect-associate/practice/" data-practice-href="/materials/aws-solutions-architect-associate/practice/" data-resume-series="aws-solutions-architect-associate"><span class="series-book" aria-hidden="true">📖</span><span>Solutions Architect – Associate</span><span class="series-resume" hidden>続きあり</span></a></li>
       </ul>
     </section>
   </main>

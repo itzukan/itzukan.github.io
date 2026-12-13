@@ -2764,7 +2764,42 @@
   const answerSource = panel.querySelector('#ipa-answer-source');
   let questions = [];
   let index = 0;
-  let score = 0;
+  let answers = [];
+  const resume = panel.querySelector('#ipa-resume');
+  const progressStatus = panel.querySelector('#ipa-progress-status');
+  const questionId = question => question.edition + ':' + question.number;
+  const bank = new Map(Object.entries(editions).flatMap(([edition, entry]) =>
+    entry.questions.map(question => [questionId({ ...question, edition }), { ...question, edition }])));
+  const progress = window.createDojoPublicProgress(panel.dataset.publicSeries, saved => {
+    const valid = Array.isArray(saved?.questions) && Array.isArray(saved.answers)
+      && saved.answers.length > 0 && Number.isInteger(saved.index) && saved.index >= 0
+      && saved.index < saved.questions.length && [saved.index, saved.index + 1].includes(saved.answers.length)
+      && saved.questions.every(id => bank.has(id)) && saved.answers.every((answer, position) =>
+        Number.isInteger(answer) && answer >= 0 && answer < bank.get(saved.questions[position]).choices.length);
+    resume.hidden = !valid;
+  }, message => {
+    progressStatus.textContent = message;
+    progressStatus.hidden = !message;
+  }, () => {
+    run.hidden = true;
+    settings.hidden = false;
+    summary.hidden = true;
+  });
+
+  function saveRound() {
+    if (answers.length) progress.save({ questions: questions.map(questionId), index, answers: [...answers] });
+  }
+
+  resume.addEventListener('click', () => {
+    const saved = progress.snapshot();
+    if (!saved) return;
+    questions = saved.questions.map(id => bank.get(id));
+    answers = [...saved.answers];
+    index = saved.index;
+    settings.hidden = true;
+    summary.hidden = true;
+    showQuestion();
+  });
 
   function showQuestion() {
     const question = questions[index];
@@ -2803,44 +2838,52 @@
       answer.textContent = choice;
       button.append(label, answer);
       button.addEventListener('click', () => {
-        const correct = position === question.correct;
-        score += Number(correct);
-        button.dataset.answerSelected = 'true';
-        for (const item of choices.children) item.disabled = true;
-        panel.querySelector('#ipa-verdict').textContent =
-          (correct ? '✓ 正解' : '✕ 不正解') + '　選んだ答えは ' + labels[position] +
-          (correct ? '' : ' ／ 正解は ' + labels[question.correct]);
-        panel.querySelector('#ipa-reasons').replaceChildren(...question.reasons.map((reason, i) => {
-          const item = document.createElement('li');
-          item.textContent = labels[i] + (i === question.correct ? '（正解）' : '') + '　' + reason;
-          return item;
-        }));
-        study.hidden = !question.url;
-        if (question.url) {
-          study.href = question.url;
-          study.textContent = question.topic + 'の教材で復習';
-        }
-        feedback.dataset.correct = String(correct);
-        const reference = feedback.querySelector('#ipa-reference');
-        if (reference) {
-          reference.hidden = !question.reference;
-          if (question.reference) reference.href = question.reference;
-          else reference.removeAttribute('href');
-        }
-        feedback.hidden = false;
-        next.textContent = index === questions.length - 1 ? '結果を見る' : '次の問題';
-        next.hidden = false;
-        panel.querySelector('#ipa-verdict').focus();
+        answers.push(position);
+        showAnswer(position, true);
+        saveRound();
       });
       return button;
     }));
+    if (answers.length > index) showAnswer(answers[index], false);
     prompt.focus();
+
+    function showAnswer(position, focus) {
+      const correct = position === question.correct;
+      const button = choices.children[position];
+      button.dataset.answerSelected = 'true';
+      for (const item of choices.children) item.disabled = true;
+      panel.querySelector('#ipa-verdict').textContent =
+        (correct ? '✓ 正解' : '✕ 不正解') + '　選んだ答えは ' + labels[position] +
+        (correct ? '' : ' ／ 正解は ' + labels[question.correct]);
+      panel.querySelector('#ipa-reasons').replaceChildren(...question.reasons.map((reason, i) => {
+        const item = document.createElement('li');
+        item.textContent = labels[i] + (i === question.correct ? '（正解）' : '') + '　' + reason;
+        return item;
+      }));
+      study.hidden = !question.url;
+      if (question.url) {
+        study.href = question.url;
+        study.textContent = question.topic + 'の教材で復習';
+      }
+      feedback.dataset.correct = String(correct);
+      const reference = feedback.querySelector('#ipa-reference');
+      if (reference) {
+        reference.hidden = !question.reference;
+        if (question.reference) reference.href = question.reference;
+        else reference.removeAttribute('href');
+      }
+      feedback.hidden = false;
+      next.textContent = index === questions.length - 1 ? '結果を見る' : '次の問題';
+      next.hidden = false;
+      if (focus) panel.querySelector('#ipa-verdict').focus();
+    }
   }
 
   panel.querySelector('#ipa-options').addEventListener('submit', event => {
     event.preventDefault();
     const pool = questionPool();
     if (!pool.length) return;
+    if (!resume.hidden && !window.confirm('新しく始めると、次に答えたときに保存済みの途中経過が置き換わります。')) return;
     summary.hidden = true;
     if (shuffle.checked) {
       for (let i = pool.length - 1; i > 0; i -= 1) {
@@ -2850,7 +2893,7 @@
     }
     questions = pool.slice(0, selectedCount(pool));
     index = 0;
-    score = 0;
+    answers = [];
     settings.hidden = true;
     showQuestion();
   });
@@ -2862,11 +2905,14 @@
   next.addEventListener('click', () => {
     index += 1;
     if (index < questions.length) {
+      saveRound();
       showQuestion();
       return;
     }
     run.hidden = true;
     settings.hidden = false;
+    progress.save(null);
+    const score = answers.filter((answer, position) => answer === questions[position].correct).length;
     summary.textContent = questions.length + '問完了　' + score + '問正解';
     summary.hidden = false;
     summary.focus();
