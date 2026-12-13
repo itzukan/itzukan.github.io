@@ -1059,6 +1059,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html",
         "number": 56,
         "category": "弾力性に優れたアーキテクチャ"
+      },
+      {
+        "prompt": "RDS for PostgreSQLの管理用ユーザーのパスワードを定期的に更新したい。普段のアプリは別のDBユーザーを使う。管理用パスワードを安全に保管し、DB側の変更と保管値の更新を自前のコードなしでそろえるには？",
+        "choices": [
+          "RDSのマスターパスワードをSecrets Managerで管理する設定を有効にする",
+          "Systems Manager Parameter Storeに暗号化して保存するだけにする",
+          "DBのストレージ暗号化に使うKMSキーを定期的にローテーションする",
+          "CloudWatchでパスワード変更日を通知するだけにする"
+        ],
+        "correct": 0,
+        "reasons": [
+          "RDSがマスターパスワードを生成し、Secrets Managerに保管します。ローテーションではDB側と保管するシークレットの両方が更新されます。",
+          "暗号化して保管できますが、保存しただけではDBのパスワードと保管値を自動更新しません。",
+          "暗号化キーの更新と、DBにログインするパスワードの更新は別です。",
+          "変更日を知らせてもDBやシークレットの値は変更されません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-secrets-manager.html",
+        "number": 57,
+        "category": "セキュアなアーキテクチャ"
       }
     ]
   }
