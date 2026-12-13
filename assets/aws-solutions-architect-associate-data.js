@@ -1496,6 +1496,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/target-tracking-create-policy.html",
         "number": 79,
         "category": "高パフォーマンスなアーキテクチャ"
+      },
+      {
+        "prompt": "EC2のワーカーがSQS標準キューから変換依頼を受け取る。処理は通常30秒だが、大きなファイルは数分かかる。異常終了した依頼の再試行を長く遅らせず、処理が続いている間に他のワーカーから見えるようになる事態を減らすには？ 変換処理には重複対策がある。",
+        "choices": [
+          "受け取った直後にメッセージを削除する",
+          "すべての依頼に一律で数時間の可視性タイムアウトを設定する",
+          "ワーカーが処理中に対象メッセージの可視性タイムアウトを短い間隔で延長し、成功後に削除する",
+          "メッセージ保持期間を数分に短縮する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "処理前に削除すると、途中で失敗してもその依頼をキューから再取得できません。",
+          "正常に処理していないワーカーが止まっても、長いタイムアウトが切れるまで再試行できません。",
+          "処理が続くときだけ可視性を延長します。ワーカーが止まれば更新も止まり、最後の期限が切れた後に再試行できます。",
+          "キューに置いておける全体の期間を変える設定です。処理中だけ他のワーカーから見えない時間は調整できません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html",
+        "number": 80,
+        "category": "弾力性に優れたアーキテクチャ"
       }
     ]
   }
