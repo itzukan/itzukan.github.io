@@ -964,6 +964,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13.html",
         "number": 51,
         "category": "弾力性に優れたアーキテクチャ"
+      },
+      {
+        "prompt": "SQS標準キューからLambdaが出荷依頼を受け、出荷指示をデータベースに保存する。保存直後にLambdaが停止し、同じ依頼が再配信されても、新しい出荷指示を作らない設計はどれか？",
+        "choices": [
+          "同時実行数を1に制限する",
+          "キューの可視性タイムアウトを延ばす",
+          "Lambdaのローカルメモリーに直前の依頼IDを保持する",
+          "依頼IDをデータベースの一意キーにして、同じIDの指示があれば登録済みとして扱う"
+        ],
+        "correct": 3,
+        "reasons": [
+          "同時実行を止めても、同じ依頼が時間をおいて再配信されることはあります。",
+          "再配信までの待ち時間は変わりますが、保存後に処理が途切れた場合の重複は防げません。",
+          "実行環境が変わったり終了したりすると、メモリーに置いた情報は引き継げません。",
+          "同じ依頼IDでは出荷指示が1件だけになるよう、データベースで一意性を保証します。再配信時に登録済みとして扱えば、何度処理しても指示は増えません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html",
+        "number": 52,
+        "category": "弾力性に優れたアーキテクチャ"
       }
     ]
   }
