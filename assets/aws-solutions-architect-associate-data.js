@@ -1572,6 +1572,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/ebs/latest/userguide/requesting-ebs-volume-modifications.html",
         "number": 83,
         "category": "高パフォーマンスなアーキテクチャ"
+      },
+      {
+        "prompt": "半年稼働しているAWS環境で月の支出予算を設ける。実績がまだ予算未満でも、現在の推移から月末に予算を超えそうなら運用担当にメールで知らせたい。どの方法が最も適切か？",
+        "choices": [
+          "AWS Budgetsで実績額が予算の100%に達したときだけ通知する",
+          "AWS Budgetsで月末の予測額が予算の100%を超えたときに通知する",
+          "Cost Explorerで前月の確定額を表示するだけにする",
+          "CloudWatchでEC2のCPU使用率が100%になったら通知する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "実績額がしきい値に達するまで通知されないため、超過見込みを早めに知る用途には合いません。",
+          "予測額を基準にする通知なら、実績が予算未満の段階でも、データに基づく予測がしきい値を超えた時点で知らせられます。",
+          "前月の支出は確認できますが、表示するだけでは当月の予測額を基準にメール通知できません。",
+          "CPU使用率はリソースの負荷を表します。月末までのAWS利用料金の予測ではありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-best-practices.html",
+        "number": 84,
+        "category": "コストを最適化したアーキテクチャ"
       }
     ]
   }
