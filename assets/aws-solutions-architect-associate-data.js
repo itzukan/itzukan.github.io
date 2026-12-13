@@ -1135,6 +1135,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-latency.html",
         "number": 60,
         "category": "高パフォーマンスなアーキテクチャ"
+      },
+      {
+        "prompt": "複数のEC2で業務アプリが動いている。直近のCPUやメモリーなどの使用状況から、過剰なサイズのインスタンスを見つけ、変更候補を出したい。変更自体はチームがテストして判断する。どのサービスが適切か？",
+        "choices": [
+          "AWS BudgetsでEC2の月額予算を設定する",
+          "AWS Cost ExplorerでEC2のサービス別支出を表示する",
+          "AWS Compute OptimizerでEC2の推奨事項を確認する",
+          "Amazon EC2 Auto Scalingで希望するインスタンス台数を固定する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "予算超過の把握には役立ちますが、稼働中のインスタンスに適したサイズを示す設定ではありません。",
+          "サービス別の支出は分かりますが、この表示だけではリソース使用状況から変更先を判断できません。",
+          "既存インスタンスの仕様と利用メトリクスから、過剰なサイズや変更候補を確認できます。推奨は過去の実績に基づくため、ピーク時などの要件を確認してから変更します。",
+          "グループの台数を指定する設定です。個々のインスタンスタイプの適正サイズを提案する機能ではありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-recommendations.html",
+        "number": 61,
+        "category": "コストを最適化したアーキテクチャ"
       }
     ]
   }
