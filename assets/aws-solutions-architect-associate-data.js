@@ -1800,6 +1800,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_oidc.html",
         "number": 95,
         "category": "セキュアなアーキテクチャ"
+      },
+      {
+        "prompt": "月末の帳票作成で、指定したアベイラビリティゾーンに同じタイプのEC2を10台起動する。処理期間は数日で、長期利用の割引よりも、そのゾーンで必要な起動枠を事前に確保することが重要だ。何を選ぶか？",
+        "choices": [
+          "Compute Savings Plansで時間当たりの利用額を契約する",
+          "EC2のリージョン単位のリザーブドインスタンスを購入する",
+          "EC2 Spotの入札上限を設定する",
+          "指定ゾーンとインスタンスタイプでEC2オンデマンドキャパシティ予約を作る"
+        ],
+        "correct": 3,
+        "reasons": [
+          "対象の利用に割引を適用する仕組みです。指定ゾーンの起動枠は確保されません。",
+          "リージョン単位のリザーブドインスタンスは料金割引の仕組みで、特定ゾーンの起動枠は確保しません。",
+          "Spotは余剰キャパシティを利用する仕組みです。指定した時期やゾーンでの起動枠を確保するものではありません。",
+          "指定ゾーンに指定タイプのキャパシティを確保できます。必要な期間に合わせて予約し、対象条件に合うEC2を起動します。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html",
+        "number": 96,
+        "category": "コストを最適化したアーキテクチャ"
       }
     ]
   }
