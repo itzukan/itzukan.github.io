@@ -1363,6 +1363,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/privatelink-interface-endpoints.html",
         "number": 72,
         "category": "セキュアなアーキテクチャ"
+      },
+      {
+        "prompt": "Lambdaで動く在庫照会APIは、平日の始業時にアクセスが集中する。実行時間の内訳を見ると、コードの処理は速いが、新しい実行環境の初期化で最初の応答が遅い。混雑する時間帯の前に実行環境を用意しておく設定はどれか？",
+        "choices": [
+          "関数のタイムアウトを長くする",
+          "予約済み同時実行数だけを設定する",
+          "リージョンの同時実行クォータの引き上げだけを申請する",
+          "APIが呼ぶエイリアスにプロビジョンド同時実行数を設定する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "処理を待てる上限が伸びますが、呼び出し前に初期化は行われません。",
+          "関数専用の同時実行枠を確保できますが、実行環境は前もって初期化されません。",
+          "アカウント全体で使える同時実行の上限が変わるだけで、実行環境は事前に用意されません。",
+          "指定した数の実行環境を事前に初期化します。枠を超える呼び出しでは新しい環境の初期化が起こる場合があるため、必要数は負荷を見て決めます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html",
+        "number": 73,
+        "category": "高パフォーマンスなアーキテクチャ"
       }
     ]
   }
