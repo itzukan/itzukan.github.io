@@ -1401,6 +1401,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/origin-shield.html",
         "number": 74,
         "category": "高パフォーマンスなアーキテクチャ"
+      },
+      {
+        "prompt": "AWS Backupで業務DBの復旧ポイントを保管する。設定を確認する猶予期間を過ぎたら、管理者やルートユーザーでも保存期限より前に削除できないようにしたい。どの設定が適切か？",
+        "choices": [
+          "AWS Backup Vault Lockのガバナンスモードを使う",
+          "AWS Backup Vault Lockのコンプライアンスモードを使う",
+          "バックアッププランの保持日数を設定するだけにする",
+          "バックアップボールトの暗号化にカスタマーマネージドKMSキーを指定するだけにする"
+        ],
+        "correct": 1,
+        "reasons": [
+          "適切なIAM権限がある利用者はガバナンスモードのロックを管理できます。設定後に解除を許さない要件には合いません。",
+          "コンプライアンスモードは猶予期間を過ぎると、復旧ポイントがある間はロックを解除できず、保持期間中の復旧ポイントの早期削除を防ぎます。",
+          "保持日数は通常の削除時期を決めますが、それだけでは権限を持つ利用者による早期削除を防げません。",
+          "暗号化キーは保存データを保護します。保持期限まで削除を防ぐロックではありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html",
+        "number": 75,
+        "category": "セキュアなアーキテクチャ"
       }
     ]
   }
