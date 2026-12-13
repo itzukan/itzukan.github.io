@@ -1192,6 +1192,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intro-lifecycle-rules.html",
         "number": 63,
         "category": "コストを最適化したアーキテクチャ"
+      },
+      {
+        "prompt": "Kinesis Data Streamsの同じデータを、監視ダッシュボードと速報集計がそれぞれ全件読む。入力側には余裕があるが、片方が読み取り帯域を使うと他方の読み取りが遅れる。ストリームを複製せず、各アプリに独立した読み取り帯域を確保するには？",
+        "choices": [
+          "両アプリの読み取り間隔を短くする",
+          "レコードの保持期間を長くする",
+          "1つの読み取り処理を2アプリで交互に使う",
+          "各アプリを拡張ファンアウトのコンシューマーとして登録する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ポーリングを増やしても読み取り帯域は共有されるので、競合の解決にはなりません。",
+          "過去のデータを再読できる期間は長くなりますが、アプリごとの帯域は確保されません。",
+          "交互に読む構成では、それぞれが同じデータを独立して全件読む要件を満たせません。",
+          "拡張ファンアウトでは、登録したコンシューマーごとに各シャードの専用読み取り帯域が割り当てられます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/streams/latest/dev/enhanced-consumers.html",
+        "number": 64,
+        "category": "高パフォーマンスなアーキテクチャ"
       }
     ]
   }
