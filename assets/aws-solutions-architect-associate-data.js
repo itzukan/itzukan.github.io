@@ -1762,6 +1762,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html",
         "number": 93,
         "category": "高パフォーマンスなアーキテクチャ"
+      },
+      {
+        "prompt": "アカウントAの分析ロールが、アカウントBのS3にある帳票を読む。S3の読み取りは両アカウントで許可済みだが、帳票を暗号化したBのカスタマーマネージドKMSキーで復号する権限がない。必要最小限の追加設定はどれか？",
+        "choices": [
+          "BのKMSキーポリシーだけで分析ロールの復号を許可する",
+          "Aの分析ロールのIAMポリシーだけでBのキーによる復号を許可する",
+          "BのキーポリシーとAの分析ロールのIAMポリシーの両方で、対象キーによる復号を許可する",
+          "BのS3バケットポリシーで読み取りをもう一度許可する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "キーの所有者側の許可は必要ですが、別アカウントの呼び出し元側にもIAMの許可が必要です。",
+          "呼び出し元が許可しても、キーの所有者が別アカウントからの利用を認めていないと復号できません。",
+          "KMSキーを別アカウントから使うには、所有者側と利用者側の両方の許可が必要です。対象キーの復号に権限を絞ります。",
+          "S3オブジェクトを読む許可とKMSキーで復号する許可は別です。すでにあるS3許可を重ねても復号できません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-modifying-external-accounts.html",
+        "number": 94,
+        "category": "セキュアなアーキテクチャ"
       }
     ]
   }
