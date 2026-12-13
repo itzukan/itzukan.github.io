@@ -1325,6 +1325,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-archive-considerations.html",
         "number": 70,
         "category": "コストを最適化したアーキテクチャ"
+      },
+      {
+        "prompt": "返金申請を受け付けた後、担当者が承認するまで最長6時間待つ。承認を受け取ったときだけ同じ処理を再開したい。待機中にアプリが承認状態を繰り返し問い合わせる構成は避けたい。どれが適切か？",
+        "choices": [
+          "Lambdaを起動したまま承認を待つ",
+          "Step Functionsのスタンダードワークフローを使い、タスクトークンを使ったコールバックを待つ",
+          "Step Functionsのエクスプレスワークフローで、同じタスクトークンのコールバックを待つ",
+          "Step Functionsで固定の6時間を待ち、承認の有無を確認せず次の処理へ進む"
+        ],
+        "correct": 1,
+        "reasons": [
+          "Lambdaの実行時間には上限があり、6時間の待機を1回の実行に含められません。",
+          "スタンダードワークフローなら、承認処理からタスクトークンが返るまで処理を止め、返った時点で続けられます。",
+          "タスクトークンでコールバックを待つ連携方式は、エクスプレスでは利用できません。",
+          "固定時間の待機では、早く承認されてもすぐ進めません。また、未承認でも先に進んでしまいます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html",
+        "number": 71,
+        "category": "弾力性に優れたアーキテクチャ"
       }
     ]
   }
