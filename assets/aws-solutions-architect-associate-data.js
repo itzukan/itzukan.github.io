@@ -1249,6 +1249,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html",
         "number": 66,
         "category": "高パフォーマンスなアーキテクチャ"
+      },
+      {
+        "prompt": "複数の社内アプリが同じ非公開S3バケットを使う。データはコピーせず、アプリごとに専用の接続先を用意して、許可するオブジェクトの範囲を個別に設定したい。どれを使うか？",
+        "choices": [
+          "S3のストレージクラスをアプリごとに分ける",
+          "バケットのバージョニングを有効にして、アプリごとに別の版を指定する",
+          "アプリごとにS3アクセスポイントを作り、バケットポリシーと組み合わせて個別の許可を設定する",
+          "同じバケットのURLを全アプリで共有し、IAMロールの許可だけを個別に設定する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ストレージクラスは保管費用や取り出し条件の違いです。アプリ専用の接続先と権限は作りません。",
+          "バージョニングはオブジェクトの世代を管理します。アプリごとの接続先を提供する機能ではありません。",
+          "同じバケットに複数のアクセスポイントを関連付け、それぞれにポリシーを設定できます。アクセス判定では関連するバケット側のポリシーも使われます。",
+          "IAMロールでアクセス範囲は分けられますが、この案では接続先をアプリごとに分けられません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-management.html",
+        "number": 67,
+        "category": "セキュアなアーキテクチャ"
       }
     ]
   }
