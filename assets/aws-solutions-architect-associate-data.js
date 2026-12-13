@@ -1686,6 +1686,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html",
         "number": 89,
         "category": "セキュアなアーキテクチャ"
+      },
+      {
+        "prompt": "複数のLambda実行環境から、同じ共有辞書ファイルを通常のファイルパスで読みたい。ライブラリはファイルを開いて必要な部分だけを読むため、呼び出しごとにS3から辞書全体をコピーする構成は避けたい。どの方法が適切か？",
+        "choices": [
+          "同じEFSをアクセスポイント経由で各関数のローカルディレクトリにマウントする",
+          "各実行環境の /tmp に同じパスを作れば、ファイルは全実行環境で共有される",
+          "Lambdaの一時ストレージ容量を増やすだけで、実行環境間でファイルを共有する",
+          "辞書をS3に置き、S3のオブジェクトURLをローカルファイルパスとして直接開く"
+        ],
+        "correct": 0,
+        "reasons": [
+          "LambdaはEFSをローカルディレクトリにマウントできます。各実行環境から同じ共有ファイルを参照できます。",
+          "/tmp は実行環境ごとの領域です。同じパス名でも別の環境からは見えません。",
+          "一時ストレージの容量は増えますが、実行環境ごとに分かれている点は変わりません。",
+          "オブジェクトURLはHTTPでアクセスするためのものです。そのまま通常のローカルファイルパスとして開けません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-filesystem-efs.html",
+        "number": 90,
+        "category": "高パフォーマンスなアーキテクチャ"
       }
     ]
   }
