@@ -1306,6 +1306,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.Connecting.html",
         "number": 69,
         "category": "セキュアなアーキテクチャ"
+      },
+      {
+        "prompt": "EC2を使う業務システムで、障害時に使う直近の日次EBSスナップショットとは別に、監査用の年度末スナップショットを1年以上保管する。年度末分はめったに復元せず、取り出しに最大72時間かかってもよい。日次分をすぐ復元できる状態に保ちながら、年度末分の保管費用を抑えるには？",
+        "choices": [
+          "日次分と年度末分をまとめてEBS Snapshots Archiveへ移す",
+          "すべて標準階層に置き、年度末分だけ高速スナップショット復元を有効にする",
+          "日次分は標準階層に残し、年度末分だけEBS Snapshots Archiveへ移す",
+          "年度末分のスナップショットを削除し、稼働中のEBSボリュームで代替する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "アーカイブしたスナップショットは標準階層に戻すまでボリューム復元に使えないため、日次分の要件を満たしません。",
+          "高速スナップショット復元は復元後の初期化待ちを減らす機能です。長期保管料金を下げる方法ではありません。",
+          "すぐ使う日次分は標準階層に残し、年単位で保管する年度末分だけをアーカイブします。アーカイブは復元待ちを許容できる場合に向きます。",
+          "稼働中のボリュームは内容が変わるため、年度末時点のデータを保持できません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-archive-considerations.html",
+        "number": 70,
+        "category": "コストを最適化したアーキテクチャ"
       }
     ]
   }
