@@ -983,6 +983,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html",
         "number": 52,
         "category": "弾力性に優れたアーキテクチャ"
+      },
+      {
+        "prompt": "複数のLinux EC2で画像解析を並列実行する。解析ソフトは共有ファイルシステム上のパスからデータを読む。元データはS3にあり、S3との連携機能で読み込める高スループットのファイルシステムが必要だ。どの構成が適切か？",
+        "choices": [
+          "各EC2のEBSにS3から同じデータを個別コピーする",
+          "S3のデータリポジトリを関連付けたFSx for Lustreを各EC2からマウントする",
+          "EFSをマウントし、S3からEFSへの転送処理を別に運用する",
+          "S3をCloudFrontのオリジンにし、各EC2からHTTPSで取得する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "インスタンスごとにコピーを作るため、同じ共有ファイルシステムを参照できません。",
+          "Lustreは並列処理向けのファイルシステムです。S3のデータリポジトリを関連付ければ、マウントしたファイルシステムからデータを読めます。",
+          "EFSは共有ファイルシステムですが、この案ではS3との転送を別に構成して運用する必要があります。",
+          "HTTPSでファイルを配信する構成です。解析ソフトが必要とする共有ファイルシステムを提供しません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/fsx/latest/LustreGuide/fsx-data-repositories.html",
+        "number": 53,
+        "category": "高パフォーマンスなアーキテクチャ"
       }
     ]
   }
