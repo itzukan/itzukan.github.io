@@ -1344,6 +1344,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html",
         "number": 71,
         "category": "弾力性に優れたアーキテクチャ"
+      },
+      {
+        "prompt": "社内サーバーはDirect ConnectでAWSのVPCに接続済み。ファイルを非公開のS3バケットに送る通信は、VPC内のプライベートIPを宛先にしなければならない。社内サーバーから使う接続先には何を選ぶか？",
+        "choices": [
+          "S3のゲートウェイエンドポイント",
+          "VPCのインターネットゲートウェイ",
+          "S3のインターフェイスエンドポイント",
+          "S3の静的ウェブサイトエンドポイント"
+        ],
+        "correct": 2,
+        "reasons": [
+          "S3へのVPC内の経路をルートテーブルに追加する方式です。社内サーバーから接続するためのプライベートIPは提供しません。",
+          "VPCとインターネットをつなぎます。S3への接続先をVPCのプライベートIPにはしません。",
+          "VPCにプライベートIPを持つエンドポイントを作れます。社内サーバーはDirect Connect経由でその接続先を利用できます。",
+          "ウェブサイトの公開向けで、VPCにあるプライベートIPでファイルを送る要件に合いません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/privatelink-interface-endpoints.html",
+        "number": 72,
+        "category": "セキュアなアーキテクチャ"
       }
     ]
   }
