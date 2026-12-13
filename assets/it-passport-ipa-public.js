@@ -2805,9 +2805,11 @@
       button.addEventListener('click', () => {
         const correct = position === question.correct;
         score += Number(correct);
+        button.dataset.answerSelected = 'true';
         for (const item of choices.children) item.disabled = true;
         panel.querySelector('#ipa-verdict').textContent =
-          (correct ? '✓ 正解' : '✕ 不正解') + '　正解は ' + labels[question.correct];
+          (correct ? '✓ 正解' : '✕ 不正解') + '　選んだ答えは ' + labels[position] +
+          (correct ? '' : ' ／ 正解は ' + labels[question.correct]);
         panel.querySelector('#ipa-reasons').replaceChildren(...question.reasons.map((reason, i) => {
           const item = document.createElement('li');
           item.textContent = labels[i] + (i === question.correct ? '（正解）' : '') + '　' + reason;

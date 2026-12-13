@@ -230,3 +230,39 @@
   text-decoration: underline;
   text-underline-offset: .2em;
 }
+
+
+/* The selected answer stays visible after grading disables the controls. */
+:root {
+  --dojo-answer-accent: #8beaf6;
+  --dojo-answer-surface: #203d53;
+  --dojo-answer-badge-ink: #0b1120;
+}
+:root[data-display-theme="light"] {
+  --dojo-answer-accent: #07597b;
+  --dojo-answer-surface: #e0eff6;
+  --dojo-answer-badge-ink: #fff;
+}
+.ipa-choices button[data-answer-selected],
+:root .quiz :is(#choices, #exam-choices, #exam-review-choices) label:has(input:checked) {
+  border-color: var(--dojo-answer-accent);
+  background: var(--dojo-answer-surface);
+  box-shadow: inset 0 0 0 1px var(--dojo-answer-accent);
+  opacity: 1;
+}
+.ipa-choices button[data-answer-selected]::after,
+.quiz :is(#choices, #exam-choices, #exam-review-choices) label:has(input:checked)::after {
+  content: "✓ 選んだ答え";
+  width: max-content;
+  padding: .1rem .45rem;
+  border-radius: .35rem;
+  color: var(--dojo-answer-badge-ink);
+  background: var(--dojo-answer-accent);
+  font-size: .75rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.ipa-choices button[data-answer-selected]::after { grid-column: 2; }
+.quiz :is(#choices, #exam-choices, #exam-review-choices) label:has(input:checked) {
+  flex-wrap: wrap;
+}
