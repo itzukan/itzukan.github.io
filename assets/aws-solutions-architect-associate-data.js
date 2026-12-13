@@ -1458,6 +1458,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html",
         "number": 77,
         "category": "高パフォーマンスなアーキテクチャ"
+      },
+      {
+        "prompt": "ニューヨークの店舗向けに、現地時刻の毎朝8時にLambdaで売上レポートを作る。夏時間の切り替えでUTC上の起動時刻が変わっても、設定を手動で更新したくない。どのスケジュールが適切か？",
+        "choices": [
+          "EventBridge Schedulerで24時間間隔のrate式を使う",
+          "毎日13時UTCに固定したcron式を使う",
+          "EventBridge SchedulerでタイムゾーンをAmerica/New_Yorkに指定し、毎朝8時のcron式を使う",
+          "Lambda内で24時間待ってから同じ関数を起動する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "実行間隔が24時間に固定されるため、夏時間が切り替わると現地時刻がずれる場合があります。",
+          "UTC時刻を固定すると、夏時間の期間と標準時の期間で現地の起動時刻が異なります。",
+          "指定したタイムゾーンの時計に基づいて実行されます。夏時間が変わっても現地の8時を保てます。",
+          "Lambdaの実行時間の上限を超えます。固定の24時間待機では夏時間による時刻のずれも解消しません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/scheduler/latest/UserGuide/schedule-types.html",
+        "number": 78,
+        "category": "弾力性に優れたアーキテクチャ"
       }
     ]
   }
