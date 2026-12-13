@@ -1705,6 +1705,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-filesystem-efs.html",
         "number": 90,
         "category": "高パフォーマンスなアーキテクチャ"
+      },
+      {
+        "prompt": "EC2のワーカーが配送依頼をSQSで待っている。依頼が少ない時間帯は、受信リクエストの大半が空で返り、API呼び出しが増えている。依頼が到着したらすぐ受け取れる状態を保ち、空振りを減らす設定はどれか？",
+        "choices": [
+          "受信リクエストに待機時間を設定し、ロングポーリングにする",
+          "可視性タイムアウトを延ばす",
+          "メッセージの配信遅延を設定する",
+          "メッセージの保持期間を短縮する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "メッセージがなければ受信リクエストは指定した時間まで待ちます。待機中にメッセージが届けば期限を待たず返るため、空の応答を減らせます。",
+          "取得済みのメッセージを他のワーカーから隠す時間です。取得前の空振りには効きません。",
+          "メッセージを受け取れるようになる時刻を遅らせます。到着後に速く受け取る条件に合いません。",
+          "メッセージがキューに残る期間の設定です。受信リクエスト自体を待機させません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-short-and-long-polling.html",
+        "number": 91,
+        "category": "コストを最適化したアーキテクチャ"
       }
     ]
   }
