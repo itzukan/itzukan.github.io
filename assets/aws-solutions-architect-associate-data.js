@@ -1629,6 +1629,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Endpoints.Reader.html",
         "number": 86,
         "category": "高パフォーマンスなアーキテクチャ"
+      },
+      {
+        "prompt": "CloudFrontのオリジングループで、主系がHTTP 503を返すと待機系へ切り替える設定にした。商品一覧を読むGETは復旧したが、注文登録のPOSTでは主系の503がそのまま返った。POSTも主系障害時に受け付けたい場合、まずどの判断が正しいか？",
+        "choices": [
+          "CloudFrontのキャッシュ保持時間を延ばすとPOSTも切り替わる",
+          "CloudFrontのオリジンフェイルオーバーはPOSTが対象外なので、注文API側で切り替えを設計する",
+          "CloudFrontのオリジングループに503をもう一度登録するとPOSTが対象になる",
+          "CloudFrontの署名付きCookieを追加するとPOSTが切り替わる"
+        ],
+        "correct": 1,
+        "reasons": [
+          "キャッシュ保持時間では、オリジンフェイルオーバーの対象となるHTTPメソッドは変わりません。",
+          "オリジンフェイルオーバーはGET、HEAD、条件を満たすOPTIONSが対象です。POSTの可用性は、APIや配信先の構成で別途確保します。",
+          "503を指定する設定は対象メソッドにだけ適用されます。POSTを対象に追加できません。",
+          "署名付きCookieは閲覧者のアクセス制御です。POSTを待機系に送る仕組みではありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html",
+        "number": 87,
+        "category": "弾力性に優れたアーキテクチャ"
       }
     ]
   }
