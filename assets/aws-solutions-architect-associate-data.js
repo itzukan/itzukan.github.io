@@ -1515,6 +1515,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html",
         "number": 80,
         "category": "弾力性に優れたアーキテクチャ"
+      },
+      {
+        "prompt": "CloudFormationで作った環境で、運用担当がコンソールからSQSの設定を変更した可能性がある。現在のキューの設定と、デプロイ済みスタックで明示した期待値の差を、リソースを変更せずに確認したい。まず何を使うか？",
+        "choices": [
+          "CloudFormationでスタックのドリフト検出を実行する",
+          "現行テンプレートと同じ内容で変更セットを作る",
+          "CloudTrailのイベント履歴で最後の操作だけを見る",
+          "CloudWatchでキューにあるメッセージ数を表示する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ドリフト検出は、対応リソースの実際の設定と、テンプレートやパラメーターで明示した期待値を比較します。",
+          "変更セットは提案したスタック更新の影響を確認するためのものです。通常の変更セットを同じテンプレートで作るだけでは、実環境との差の確認にはなりません。",
+          "変更操作の調査には役立ちますが、その操作だけでは現在の設定とスタックの期待値を比較できません。",
+          "メッセージ数は運用状態を示すメトリクスです。設定が期待値からずれているかは分かりません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html",
+        "number": 81,
+        "category": "弾力性に優れたアーキテクチャ"
       }
     ]
   }
