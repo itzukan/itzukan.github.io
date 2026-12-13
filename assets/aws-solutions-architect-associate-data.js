@@ -1097,6 +1097,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/guardduty/latest/ug/s3-protection.html",
         "number": 58,
         "category": "セキュアなアーキテクチャ"
+      },
+      {
+        "prompt": "会員限定の動画をCloudFrontで配信する。ブラウザーは1本の動画を再生する間に、プレイリストと多数の動画断片を別々のURLで取得する。ログイン済みの視聴者にだけ一定時間アクセスを許可し、既存のファイルURLを変更しない方法はどれか？",
+        "choices": [
+          "プレイリスト1ファイルだけに署名付きURLを発行し、動画断片は無署名のまま制限する",
+          "CloudFrontの署名付きCookieを発行し、対象動画のパスと有効期限を指定する",
+          "S3へのオリジンアクセス制御だけを設定する",
+          "CloudFrontのキャッシュ有効期間を短くする"
+        ],
+        "correct": 1,
+        "reasons": [
+          "プレイリストの署名は動画断片のリクエストには引き継がれません。",
+          "署名付きCookieなら設定したパスと有効期限の範囲で複数の非公開ファイルを許可し、既存のファイルURLを変えずに配信できます。",
+          "CloudFrontからS3へのアクセスを制御する設定です。CloudFrontにアクセスする視聴者の会員資格は判定しません。",
+          "キャッシュの更新頻度は変えられますが、会員だけにアクセスを許可する仕組みは追加されません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-choosing-signed-urls-cookies.html",
+        "number": 59,
+        "category": "セキュアなアーキテクチャ"
       }
     ]
   }
