@@ -926,6 +926,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13-bp02.html",
         "number": 49,
         "category": "弾力性に優れたアーキテクチャ"
+      },
+      {
+        "prompt": "注文システムの目標はRPO 5分、RTO 30分。復旧訓練では10:00に注文受付が止まり、別リージョンで10:22に再開した。復旧したデータには9:52までの注文がそろい、それ以降に成立した注文は復旧できなかった。どの評価が正しいか？",
+        "choices": [
+          "RPOとRTOの両方を満たした",
+          "RPOを満たし、RTOは満たさなかった",
+          "RPOは満たさず、RTOを満たした",
+          "RPOとRTOのどちらも満たさなかった"
+        ],
+        "correct": 2,
+        "reasons": [
+          "停止は22分でRTOを満たしますが、データが戻った時刻は停止の8分前です。RPO 5分を超えています。",
+          "復旧したデータの古さとサービスの停止時間を入れ替えています。データの差は8分、停止は22分です。",
+          "データの差は10:00から9:52を引いた8分で、RPO 5分を超過します。停止は10:00から10:22までの22分で、RTO 30分以内です。",
+          "RPOは未達ですが、22分でサービスを再開しているのでRTOは達成しています。"
+        ],
+        "reference": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html",
+        "number": 50,
+        "category": "弾力性に優れたアーキテクチャ"
       }
     ]
   }
