@@ -1648,6 +1648,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html",
         "number": 87,
         "category": "弾力性に優れたアーキテクチャ"
+      },
+      {
+        "prompt": "AWSの月額支出は予算内だが、一部サービスで普段の利用パターンから大きく外れた支出が起きたら知りたい。サービスごとに固定の予算を決めず、通知後にどのアカウントやリージョンが増加に寄与したかも調べたい。何を使うか？",
+        "choices": [
+          "AWS Budgetsで月の合計予算に対する実績通知だけを設定する",
+          "AWS Cost Anomaly Detectionで支出を監視し、異常通知を設定する",
+          "Cost Explorerで前月の請求額を手動で開くだけにする",
+          "CloudWatchで全EC2のCPU使用率を監視する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "合計予算に達しなければ通知されません。個別サービスの普段と異なる支出を見る要件に合いません。",
+          "支出履歴から通常と異なるパターンを検出できます。検出結果をサービスやアカウント、リージョンなどに分けて調べられます。",
+          "過去の支出を調べられますが、この構成だけでは異常の自動検出や通知は行いません。",
+          "EC2の負荷を示す指標です。AWS全体の請求額の異常は判定できません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html",
+        "number": 88,
+        "category": "コストを最適化したアーキテクチャ"
       }
     ]
   }
