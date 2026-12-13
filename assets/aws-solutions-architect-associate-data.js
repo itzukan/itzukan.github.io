@@ -1667,6 +1667,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html",
         "number": 88,
         "category": "コストを最適化したアーキテクチャ"
+      },
+      {
+        "prompt": "ECS on Fargateで、起動時に非公開のECRからイメージを取得する。起動後はコンテナの業務コードがDynamoDBの指定テーブルに書き込む。この2つの許可を分けるとき、どこに割り当てるか？",
+        "choices": [
+          "ECRの取得とDynamoDBの書き込みを、両方ともタスク実行ロールに付ける",
+          "ECRの取得とDynamoDBの書き込みを、両方ともタスクロールに付ける",
+          "ECRの取得をタスクロール、DynamoDBの書き込みをタスク実行ロールに付ける",
+          "ECRの取得をタスク実行ロール、DynamoDBの書き込みをタスクロールに付ける"
+        ],
+        "correct": 3,
+        "reasons": [
+          "タスク実行ロールは実行基盤が使うもので、コンテナ内の業務コードに書き込み権限を渡しません。",
+          "タスクロールの権限はコンテナ内のコードが使います。起動前のECRからのイメージ取得は実行基盤の仕事です。",
+          "権限の向きが逆です。イメージ取得は実行基盤、DynamoDB操作は業務コードが行います。",
+          "実行基盤が使うタスク実行ロールにイメージ取得を許可します。業務コードが使うタスクロールには、指定テーブルへの書き込みだけを許可します。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html",
+        "number": 89,
+        "category": "セキュアなアーキテクチャ"
       }
     ]
   }
