@@ -1477,6 +1477,25 @@ window.itzukanIpaEditions = {
         "reference": "https://docs.aws.amazon.com/scheduler/latest/UserGuide/schedule-types.html",
         "number": 78,
         "category": "弾力性に優れたアーキテクチャ"
+      },
+      {
+        "prompt": "ALBの後ろでECSサービスが検索APIを提供する。CPU使用率は低いままだが、タスク1個が毎分に受けるリクエストが増えると、外部サービスの応答待ちが増える。負荷試験で決めた1タスク当たりのリクエスト数を目安に、タスク数を自動調整するには？",
+        "choices": [
+          "ECS Service Auto Scalingのターゲット追跡で、ALBのターゲット当たりのリクエスト数を使う",
+          "ECS Service Auto Scalingのターゲット追跡で、平均CPU使用率だけを使う",
+          "ECSタスクのCPU割り当てだけを増やす",
+          "ALBのヘルスチェック間隔を短くする"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ターゲット当たりのリクエスト数を目標値に近づけるようにタスク数を調整できます。",
+          "CPUが低いままでも応答待ちが増えるため、この設問の負荷をCPUだけでは捉えられません。",
+          "タスク1個の計算容量を変える設定です。流入に合わせてタスク数を変えません。",
+          "タスクの健全性を確認する頻度が変わります。負荷に応じた台数調整の指標にはなりません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/target-tracking-create-policy.html",
+        "number": 79,
+        "category": "高パフォーマンスなアーキテクチャ"
       }
     ]
   }
