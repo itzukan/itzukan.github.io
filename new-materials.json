@@ -1,12 +1,12 @@
 {
   "paths": [
-    "/materials/topics/attachment-recipient/",
-    "/materials/network/vpn/",
-    "/materials/fe/password-salt/",
-    "/materials/fe/parity-bit/",
-    "/materials/fe/transaction-read-anomalies/",
-    "/materials/fe/state-transition-testing/",
-    "/materials/fe/shared-exclusive-lock/",
-    "/materials/fe/page-replacement/"
+    "/materials/fe/two-pointers/",
+    "/materials/fe/topological-sort/",
+    "/materials/fe/sliding-window/",
+    "/materials/fe/postfix-notation/",
+    "/materials/fe/graph-adjacency/",
+    "/materials/fe/deque/",
+    "/materials/fe/counting-sort/",
+    "/materials/topics/attachment-recipient/"
   ]
 }
