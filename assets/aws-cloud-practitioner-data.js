@@ -847,6 +847,462 @@ window.itzukanIpaEditions = {
           "会社の複数AWSアカウントをまとめて管理します。予約アプリ利用者の登録・認証は行いません。"
         ],
         "reference": "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html"
+      },
+      {
+        "number": 46,
+        "category": "クラウドの概念",
+        "prompt": "開発チームは新機能の案を試すたびに、従来はサーバー購入の承認を何週間も待っていた。クラウドで検証環境をすぐに作り、試し終わったら片付けられるようになった。主に得られた利点はどれか。",
+        "choices": [
+          "規模の経済",
+          "アジリティ（俊敏性）",
+          "データの耐久性",
+          "マルチAZ構成"
+        ],
+        "correct": 1,
+        "reasons": [
+          "大規模な調達などで単位コストを下げる効果を指します。",
+          "必要な時に環境を素早く準備できるため、試行や改善のサイクルを短縮できます。",
+          "データを失いにくくする性質であり、検証環境の準備時間とは別です。",
+          "同一リージョンで複数の可用性ゾーンに配置する設計であり、環境の立ち上げ速度そのものではありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain1.html"
+      },
+      {
+        "number": 47,
+        "category": "クラウドの概念",
+        "prompt": "北米にあるサービスを日本にも展開する。日本の利用者から処理先までのネットワーク遅延を減らすため、アプリと主要データを利用者に近い場所にも配置したい。AWSのどの単位を選ぶか。",
+        "choices": [
+          "北米の同じリージョン内にある別のAZ",
+          "請求の管理アカウント",
+          "利用者に近いAWSリージョン",
+          "IAMロール"
+        ],
+        "correct": 2,
+        "reasons": [
+          "AZが別でも同じ北米リージョン内にあるため、日本の利用者に近い運用場所にはなりません。",
+          "複数アカウントの請求を管理する単位で、処理の地理的な場所を変えません。",
+          "リージョンはサービスを展開する地理的な単位です。利用者に近いリージョンを選ぶと物理的な距離を縮められます。",
+          "権限を表す仕組みで、処理の場所を選ぶものではありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain1.html"
+      },
+      {
+        "number": 48,
+        "category": "クラウドの概念",
+        "prompt": "障害訓練で、担当者がバックアップからデータを所定時間内に復元できるか定期的に確認する。AWS Well-Architected Frameworkのどの柱に最も直接関係するか。",
+        "choices": [
+          "信頼性",
+          "パフォーマンス効率",
+          "コスト最適化",
+          "持続可能性"
+        ],
+        "correct": 0,
+        "reasons": [
+          "障害に備えて回復手順を検証し、障害後にサービスを復旧できるようにするのは信頼性の取り組みです。",
+          "負荷に対して適切なリソースの種類やサイズを使うことが主眼です。",
+          "支出に見合った価値を得ることが主眼で、今回は復旧能力を評価しています。",
+          "ワークロードの環境負荷を減らすことが主眼です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain1.html"
+      },
+      {
+        "number": 49,
+        "category": "クラウドの概念",
+        "prompt": "同じ処理件数と応答時間を満たしたまま、消費する計算資源を減らして環境負荷を下げたい。重視するWell-Architectedの柱はどれか。",
+        "choices": [
+          "セキュリティ",
+          "運用上の優秀性",
+          "信頼性",
+          "持続可能性"
+        ],
+        "correct": 3,
+        "reasons": [
+          "情報やシステムを保護することが主眼です。",
+          "運用を支え、手順やプロセスを改善して価値を届けることが主眼です。",
+          "システムが正しく動作し、障害から回復できることが主眼です。",
+          "同じ仕事をより少ないリソースで行うなど、ワークロードの環境負荷を減らすことが持続可能性の目的です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain1.html"
+      },
+      {
+        "number": 50,
+        "category": "クラウドの概念",
+        "prompt": "社内で購入済みのソフトウェアライセンスを、契約条件が許す範囲でAWS上でも使う方針を何というか。",
+        "choices": [
+          "BYOL（Bring Your Own License）",
+          "ライセンス込みの料金モデル",
+          "オンデマンド容量予約",
+          "AWSの一括請求"
+        ],
+        "correct": 0,
+        "reasons": [
+          "利用者が既に保有しているライセンスを持ち込む方式です。利用できる条件は契約や製品に依存します。",
+          "ソフトウェアライセンス費用がサービス料金に含まれる方式で、手持ちのライセンスを持ち込む方式とは異なります。",
+          "必要なEC2キャパシティを確保する仕組みで、ソフトウェアライセンスの方式ではありません。",
+          "複数AWSアカウントの請求をまとめるもので、製品の使用許諾とは別の話です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain1.html"
+      },
+      {
+        "number": 51,
+        "category": "クラウドの概念",
+        "prompt": "顧客DBのAWS移行で、システムを止められるのは短時間だけ。切り替えの直前に全件を一度にコピーする代わりに、どの方針が切り替え時のデータ転送を抑えやすいか。",
+        "choices": [
+          "切り替え後に最初のバックアップを取る",
+          "先に初期コピーし、運用を続けながら変更分を宛先へ同期する",
+          "移行先DBの構成だけ作ってデータを移さない",
+          "切り替え当日に元DBの削除を先に行う"
+        ],
+        "correct": 1,
+        "reasons": [
+          "データが移っていないと切り替えられず、停止中の作業時間を減らせません。",
+          "初期コピー後に変更を繰り返し同期することで、切り替え時に残った差分を小さくできます。",
+          "構成だけでは既存データを参照できず、移行は完了しません。",
+          "復旧できないおそれがあり、停止時間の短縮策ではありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain1.html"
+      },
+      {
+        "number": 52,
+        "category": "セキュリティとコンプライアンス",
+        "prompt": "初期設定を終えたAWSアカウントで、ルートユーザーしかできない例外作業を除き、ルート認証情報のリスクを最小化したい。適切な運用はどれか。",
+        "choices": [
+          "全担当者にルートパスワードを配布する",
+          "自動処理用にルートアクセスキーを発行する",
+          "ルートにMFAを設定し、日常は適切な権限の別IDを使う",
+          "ルートの認証要素をパスワードだけにする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "共有すると誰が操作したかわかりにくくなり、漏えい時の影響も大きくなります。",
+          "広い権限を持つルート認証情報を長期間使わず、自動処理には用途に合う権限を使います。",
+          "ルートを多要素認証で保護し、日常作業を別のIDへ分けることで露出を抑えられます。",
+          "パスワードだけでは、漏えい時に別の認証要素で防御できません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain2.html"
+      },
+      {
+        "number": 53,
+        "category": "セキュリティとコンプライアンス",
+        "prompt": "Webアプリに大量のトラフィックを送りつけるDDoSへのマネージド保護を検討している。DDoS対策を主目的とするAWSサービスはどれか。",
+        "choices": [
+          "AWS Shield",
+          "AWS Artifact",
+          "AWS Secrets Manager",
+          "Amazon Macie"
+        ],
+        "correct": 0,
+        "reasons": [
+          "AWS上のアプリケーションに対するDDoS保護を提供します。",
+          "AWSのコンプライアンスに関する資料などを取得するサービスです。",
+          "DB認証情報などのシークレットを管理します。",
+          "S3に保存された機密データの検出を支援します。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain2.html"
+      },
+      {
+        "number": 54,
+        "category": "セキュリティとコンプライアンス",
+        "prompt": "複数のAWSセキュリティサービスから届く検出結果を共通の画面に集め、まとまった形で優先度を確認したい。どのサービスが適切か。",
+        "choices": [
+          "AWS Health Dashboard",
+          "Amazon Route 53",
+          "AWS Certificate Manager",
+          "AWS Security Hub"
+        ],
+        "correct": 3,
+        "reasons": [
+          "利用しているAWSサービスの障害や予定メンテナンスを確認します。",
+          "DNSなどを提供するネットワークサービスで、セキュリティの検出結果をまとめる用途ではありません。",
+          "TLS証明書を発行・管理するサービスです。",
+          "複数サービスのセキュリティ検出結果を集約し、確認や対応の優先づけを支援します。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain2.html"
+      },
+      {
+        "number": 55,
+        "category": "セキュリティとコンプライアンス",
+        "prompt": "利用者のブラウザーからWebサイトへ送る情報が、ネットワークの途中で読まれにくくなるようにしたい。どの対策が直接対応するか。",
+        "choices": [
+          "利用者とWebサイトの間をHTTPS（TLS）にする",
+          "バックアップファイルだけを暗号化する",
+          "Webサーバーのディスクだけを暗号化する",
+          "S3のオブジェクトを保管するストレージクラスを変える"
+        ],
+        "correct": 0,
+        "reasons": [
+          "TLSはブラウザーとWebサイトの間を通る通信データを暗号化します。",
+          "保存されたコピーの保護であり、ブラウザーとの通信を暗号化しません。",
+          "保管中のデータの暗号化であり、データをネットワークで送るときの対策ではありません。",
+          "ストレージクラスはアクセス頻度やコストなどの区分であり、Web通信の暗号方式ではありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain2.html"
+      },
+      {
+        "number": 56,
+        "category": "クラウド技術とサービス",
+        "prompt": "既存の社内アプリがPostgreSQLを使用している。SQLとトランザクションを使い続けながら、DBインスタンスのバックアップなどの運用をAWSに任せたい。どれが適切か。",
+        "choices": [
+          "Amazon DynamoDB",
+          "Amazon RDS for PostgreSQL",
+          "Amazon ElastiCache",
+          "Amazon SQS"
+        ],
+        "correct": 1,
+        "reasons": [
+          "キーバリューやドキュメントのNoSQLデータベースで、PostgreSQLエンジンは提供しません。",
+          "PostgreSQLのマネージド リレーショナルデータベースを利用できます。",
+          "インメモリのキャッシュ向けで、PostgreSQLエンジンを運用するサービスではありません。",
+          "メッセージキューであり、リレーショナルデータベースではありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html"
+      },
+      {
+        "number": 57,
+        "category": "クラウド技術とサービス",
+        "prompt": "ゲームのスコアをプレイヤーIDで検索する。複雑な結合は不要で、キーバリューのデータをマネージドNoSQLに保管したい。どれが適切か。",
+        "choices": [
+          "Amazon EFS",
+          "Amazon CloudFront",
+          "Amazon DynamoDB",
+          "AWS CloudTrail"
+        ],
+        "correct": 2,
+        "reasons": [
+          "共有のファイルストレージで、アプリのNoSQLデータベースとして提供されるものではありません。",
+          "コンテンツ配信を高速化するサービスで、データベースではありません。",
+          "キーバリューおよびドキュメント型のマネージドNoSQLデータベースです。",
+          "AWSアカウント内の操作履歴などを記録するサービスです。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html"
+      },
+      {
+        "number": 58,
+        "category": "クラウド技術とサービス",
+        "prompt": "写真のアップロード受付と、時間のかかる画像変換を分けたい。受付側は変換依頼を保存し、変換側は空いた時に取り出せるようにするには何を使うか。",
+        "choices": [
+          "Amazon SQS",
+          "Amazon Route 53",
+          "AWS Artifact",
+          "Amazon EBS"
+        ],
+        "correct": 0,
+        "reasons": [
+          "キューに依頼メッセージを入れ、処理側が取得できます。受付側と処理側を緩く結合できます。",
+          "DNSのサービスであり、画像変換の依頼を蓄えるものではありません。",
+          "監査資料などを確認するサービスです。",
+          "EC2向けのブロックストレージで、マネージド メッセージキューではありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html"
+      },
+      {
+        "number": 59,
+        "category": "クラウド技術とサービス",
+        "prompt": "全世界に公開している静的ファイルを利用者の近くでキャッシュし、元のWebサーバーへ戻る通信を減らしたい。どのAWSサービスを使うか。",
+        "choices": [
+          "Amazon Inspector",
+          "Amazon SQS",
+          "AWS Budgets",
+          "Amazon CloudFront"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ワークロードの脆弱性などを検出するサービスです。",
+          "システム間のメッセージをたくわえるキューを提供します。",
+          "利用額の予算などを設定し、しきい値の通知を受けるサービスです。",
+          "エッジロケーションでコンテンツをキャッシュし、利用者の近くから配信できます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html"
+      },
+      {
+        "number": 60,
+        "category": "クラウド技術とサービス",
+        "prompt": "example.comの名前でサイトにアクセスした人を、AWS上のサイトの公開先へ案内するためにDNSレコードを管理したい。どのAWSサービスを使うか。",
+        "choices": [
+          "Amazon ElastiCache",
+          "Amazon Route 53",
+          "AWS CloudShell",
+          "Amazon Macie"
+        ],
+        "correct": 1,
+        "reasons": [
+          "アプリケーション向けのインメモリキャッシュで、権威DNSの提供サービスではありません。",
+          "ホストゾーンでDNSレコードを管理し、ドメイン名からサービスの公開先へ案内できます。",
+          "ブラウザーでAWS CLIを使う環境で、DNSレコードの管理サービスとは別です。",
+          "S3の機密データの検出を支援するサービスです。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html"
+      },
+      {
+        "number": 61,
+        "category": "クラウド技術とサービス",
+        "prompt": "EC2で動く業務アプリに、ファイルシステムを作ってマウントできる永続的なディスクを追加したい。EC2にアタッチするブロックストレージはどれか。",
+        "choices": [
+          "Amazon S3",
+          "Amazon SQS",
+          "Amazon EBS",
+          "Amazon CloudFront"
+        ],
+        "correct": 2,
+        "reasons": [
+          "オブジェクトストレージで、EC2用のブロックデバイスではありません。",
+          "メッセージキューであり、ファイルシステム用のディスクにはなりません。",
+          "EC2にアタッチできる永続的なブロックストレージを提供します。",
+          "コンテンツを利用者の近くから配信するCDNです。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html"
+      },
+      {
+        "number": 62,
+        "category": "クラウド技術とサービス",
+        "prompt": "人気ランキングが何度も読み込まれ、データベースの負荷が高い。元データとは別に、短時間だけ同じ集計結果をメモリに置いて使い回したい。どのサービスが適切か。",
+        "choices": [
+          "Amazon ElastiCache",
+          "AWS Direct Connect",
+          "AWS Certificate Manager",
+          "AWS CloudTrail"
+        ],
+        "correct": 0,
+        "reasons": [
+          "インメモリキャッシュをマネージドで利用でき、同じ読み込みが繰り返されるときのDB負荷を減らせます。",
+          "AWSへの専用ネットワーク接続で、結果のキャッシュ機能ではありません。",
+          "Webサービス等に使う証明書を発行・管理します。",
+          "AWS APIなどの操作履歴を調べるためのサービスです。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html"
+      },
+      {
+        "number": 63,
+        "category": "クラウド技術とサービス",
+        "prompt": "同じWebアプリを動かす複数のEC2に受信リクエストを振り分け、正常なサーバーへだけ流したい。どの機能を使うか。",
+        "choices": [
+          "AWS Pricing Calculator",
+          "Amazon Cognito",
+          "AWS Artifact",
+          "Elastic Load Balancing"
+        ],
+        "correct": 3,
+        "reasons": [
+          "AWS利用料を見積もる機能で、通信は振り分けません。",
+          "アプリの利用者認証などを提供し、EC2への通信の振り分けは行いません。",
+          "AWSサービスのコンプライアンス資料などを確認します。",
+          "バックエンドの正常性を確認しながら、受信した通信を複数のターゲットに分散します。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html"
+      },
+      {
+        "number": 64,
+        "category": "請求・料金・サポート",
+        "prompt": "定常的にコンピューティングを利用する見込みがある。対象サービスへの1時間あたりの利用額を一定期間コミットし、該当する使用分の料金を抑える方法はどれか。",
+        "choices": [
+          "EC2スポットインスタンス",
+          "Savings Plans",
+          "AWS Budgets",
+          "オンデマンド利用のみ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "空き容量を安価に利用する方式で、一定利用額へのコミットとは異なります。",
+          "対象コンピューティングの1時間あたりの利用額について期間を決めて約束し、対象利用の割引を受ける仕組みです。",
+          "予算や通知の機能です。利用の単価を割引する仕組みではありません。",
+          "長期コミットなしで利用する方式で、この設問の割引方式ではありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html"
+      },
+      {
+        "number": 65,
+        "category": "請求・料金・サポート",
+        "prompt": "バッチ処理は途中停止しても再実行でき、処理の開始時刻も柔軟に選べる。AWSの空きEC2容量を使い、コストを抑える選択肢はどれか。",
+        "choices": [
+          "EC2 Dedicated Hosts",
+          "キャパシティ予約",
+          "EC2スポットインスタンス",
+          "S3 Intelligent-Tiering"
+        ],
+        "correct": 2,
+        "reasons": [
+          "物理サーバーを専有するための仕組みで、空き容量を低料金で利用する方式ではありません。",
+          "指定場所でEC2を起動するキャパシティの確保が目的です。",
+          "AWSの空きEC2容量を利用できますが中断される場合があり、再実行できる処理に向いています。",
+          "S3のストレージクラスで、EC2の調達方法ではありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html"
+      },
+      {
+        "number": 66,
+        "category": "請求・料金・サポート",
+        "prompt": "S3の画像を公開する新サービス。画像を保存する量は同じだが、AWSからインターネット利用者へ送る量が大きく増える。見積もりで別に確認すべきものはどれか。",
+        "choices": [
+          "インターネット向けデータ転送（送信）の料金",
+          "IAMロール数に比例する画像配信料金",
+          "利用端末のバッテリー容量",
+          "ルートユーザーのMFA登録件数"
+        ],
+        "correct": 0,
+        "reasons": [
+          "保管容量とは別に、AWSからインターネットへのデータ転送に料金が発生する場合があるので、対象サービスの条件を確認します。",
+          "IAMロール数によって外部へのデータ転送料が決まるわけではありません。",
+          "利用端末の仕様は、AWSの該当データ転送の料金項目ではありません。",
+          "MFAを保有する数は画像配信に伴うデータ転送量と関係ありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html"
+      },
+      {
+        "number": 67,
+        "category": "請求・料金・サポート",
+        "prompt": "各サービスの料金や利用明細を取り込み、社内の分析基盤で月別・アカウント別に集計したい。詳細なコストと使用量の明細をエクスポートする仕組みはどれか。",
+        "choices": [
+          "AWS Pricing Calculator",
+          "AWS Config",
+          "AWS Budgetsの通知メール",
+          "AWS Cost and Usage Reports（CUR）"
+        ],
+        "correct": 3,
+        "reasons": [
+          "想定する構成の料金を見積もるもので、実際の使用量明細を定期出力しません。",
+          "リソースの構成変更やルール準拠状況を記録・評価します。",
+          "予算との比較結果などの通知で、詳細な利用明細の継続エクスポートとは異なります。",
+          "実際のコスト・使用量データを詳細に出力でき、他の基盤での分析に使えます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html"
+      },
+      {
+        "number": 68,
+        "category": "請求・料金・サポート",
+        "prompt": "AWSで稼働する第三者製の監視ソフトを探し、製品ごとの利用条件を確認してAWS経由で契約したい。どのサービスが入口になるか。",
+        "choices": [
+          "AWS Artifact",
+          "AWS Marketplace",
+          "Amazon Route 53",
+          "AWS Health Dashboard"
+        ],
+        "correct": 1,
+        "reasons": [
+          "AWSの監査報告書などが対象で、第三者製ソフトウェアの購入サービスではありません。",
+          "ソフトウェアやサービスを検索し、製品条件を確認してサブスクライブできるマーケットプレイスです。",
+          "DNSなどを提供するサービスで、ソフトウェアを契約する場所ではありません。",
+          "影響のあるAWS運用イベントなどを確認するサービスで、製品の契約は行いません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html"
+      },
+      {
+        "number": 69,
+        "category": "請求・料金・サポート",
+        "prompt": "AWSからの請求に不明な項目があり、一般公開の掲示板ではなく、自分のアカウントの問い合わせとしてAWSにケースを作成したい。何を使うか。",
+        "choices": [
+          "Amazon CloudWatch Logs",
+          "AWS re:Postの公開質問",
+          "AWS Support Center",
+          "AWS Pricing Calculator"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ログを収集・閲覧するサービスで、AWSへの問い合わせ窓口ではありません。",
+          "一般的な技術情報やコミュニティの回答を得る場所で、個別請求のケースを作る場所ではありません。",
+          "AWSアカウントのサポートケースを作成し、対応状況や回答を確認できます。",
+          "今後の利用料を見積もるツールで、個別請求の問い合わせは作成できません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html"
       }
     ]
   }
