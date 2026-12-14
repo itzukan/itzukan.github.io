@@ -44,8 +44,9 @@
     if (qa) destination.searchParams.set('it_admin', '1');
     offer.href = destination.href;
   }
-  if (qa || location.origin !== 'https://free.itzukan.com' || typeof window.gtag !== 'function') return;
+  if (qa || location.origin !== 'https://free.itzukan.com') return;
 
+  const permitted = () => window.itzukanAnalyticsConsent?.() === true && typeof window.gtag === 'function';
   const lessonPrefix = source === 'home' ? 'sql_home' : source && `sql_lesson_${source}`;
   const progressPrefix = active ? 'sql_reel' : (lessonPrefix || 'sql_untagged');
   const firstSteps = new Map([
@@ -55,7 +56,7 @@
   const trackedSteps = new Set();
   window.addEventListener('itzukan:learning', event => {
     const step = firstSteps.get(event.detail?.name);
-    if (!step || trackedSteps.has(step)) return;
+    if (!permitted() || !step || trackedSteps.has(step)) return;
     trackedSteps.add(step);
 
     const eventName = `${progressPrefix}_${step}`;
@@ -67,10 +68,16 @@
     window.gtag('event', eventName);
   });
 
+  const trackView = name => {
+    let sent = false;
+    const send = () => { if (!sent && permitted()) { sent = true; window.gtag('event', name); } };
+    send();
+    window.addEventListener('itzukan:sql-consent', send);
+  };
   if (lessonPrefix && !active) {
     const prefix = source === 'index_search_update' ? 'sql_lesson_index' : lessonPrefix;
-    const track = step => window.gtag('event', `${prefix}_${step}`);
-    track('trial_view');
+    const track = step => permitted() && window.gtag('event', `${prefix}_${step}`);
+    trackView(prefix + "_trial_view");
     window.addEventListener('itzukan:learning', event => {
       if (event.detail?.name === 'sql_demo_finished') track('trial_complete');
     });
@@ -78,15 +85,15 @@
     const trackedOffers = ['on_where', 'index_search_update'].includes(source) ? offers : [completionOffer];
     for (const offer of trackedOffers) {
       offer.addEventListener('click', () => {
-        window.gtag('event', `${prefix}_paid_click`, {click_location: offer.dataset.clickLocation});
+        if (permitted()) window.gtag('event', `${prefix}_paid_click`, {click_location: offer.dataset.clickLocation});
       });
     }
   }
 
   if (!active) return;
-  window.gtag('event', 'sql_reel_trial_view');
+  trackView('sql_reel_trial_view');
   window.addEventListener('itzukan:learning', event => {
-    if (event.detail?.name === 'sql_demo_complete') window.gtag('event', 'sql_reel_trial_complete');
+    if (permitted() && event.detail?.name === 'sql_demo_complete') window.gtag('event', 'sql_reel_trial_complete');
   });
-  completionOffer.addEventListener('click', () => window.gtag('event', 'sql_reel_paid_click'));
+  completionOffer.addEventListener('click', () => permitted() && window.gtag('event', 'sql_reel_paid_click'));
 })();

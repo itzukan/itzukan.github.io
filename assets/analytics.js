@@ -67,7 +67,19 @@
     return;
   }
 
-  window.dataLayer = window.dataLayer || [];
+  var sqlTrial = /^\/materials\/sql\/training-demo(?:\/|\/index\.html)$/.test(window.location.pathname);
+  var query = new URLSearchParams(window.location.search);
+  var markedQa = query.get('utm_source')?.trim().toLowerCase() === 'itzukan_qa' ||
+    query.get('utm_medium')?.trim().toLowerCase() === 'qa';
+  var permitted = () => !sqlTrial || (typeof window.itzukanAnalyticsConsent === 'function' &&
+    window.itzukanAnalyticsConsent() && navigator.globalPrivacyControl !== true &&
+    navigator.doNotTrack !== '1' && !markedQa);
+  var initialized = false;
+  function sync() {
+    if (sqlTrial) window['ga-disable-G-J0PDHL2KZL'] = !permitted();
+    if (initialized || !permitted()) return;
+    initialized = true;
+    window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
   window.gtag('js', new Date());
   window.gtag('config', 'G-J0PDHL2KZL');
@@ -76,8 +88,12 @@
   script.async = true;
   script.src = 'https://www.googletagmanager.com/gtag/js?id=G-J0PDHL2KZL';
   document.head.appendChild(script);
+  }
+  sync();
+  if (sqlTrial) window.addEventListener('itzukan:sql-consent', sync);
 
   document.addEventListener('click', function (event) {
+    if (!permitted()) return;
     var target = event.target;
     if (!target || !target.closest) return;
     var link = target.closest('a[data-material-id]');
