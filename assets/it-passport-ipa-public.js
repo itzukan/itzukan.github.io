@@ -2872,6 +2872,14 @@
         if (question.reference) reference.href = question.reference;
         else reference.removeAttribute('href');
       }
+      const illustration = feedback.querySelector('#ipa-explanation-image');
+      if (illustration) {
+        illustration.hidden = !question.illustration;
+        if (question.illustration) {
+          illustration.src = question.illustration.src;
+          illustration.alt = question.illustration.alt;
+        }
+      }
       feedback.hidden = false;
       next.textContent = index === questions.length - 1 ? '結果を見る' : '次の問題';
       next.hidden = false;

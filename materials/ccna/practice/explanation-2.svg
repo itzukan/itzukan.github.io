@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" font-family="sans-serif">
+<rect width="640" height="240" rx="18" fill="#e9f2fb"/>
+<text x="24" y="52" font-size="28" font-weight="bold" fill="#172b40">/27の32アドレス</text>
+<rect x="20" y="88" width="186" height="104" rx="12" fill="#fff" stroke="#58718a"/>
+<text x="113" y="131" text-anchor="middle" font-size="22" font-weight="bold" fill="#172b40">1個</text>
+<text x="113" y="165" text-anchor="middle" font-size="16" fill="#294963">ネットワーク</text>
+<path d="M208 140h12m-5-5 5 5-5 5" fill="none" stroke="#235d79" stroke-width="2"/>
+<rect x="225" y="88" width="186" height="104" rx="12" fill="#c2eadc" stroke="#58718a"/>
+<text x="318" y="131" text-anchor="middle" font-size="22" font-weight="bold" fill="#172b40">30個</text>
+<text x="318" y="165" text-anchor="middle" font-size="16" fill="#294963">端末用</text>
+<path d="M413 140h12m-5-5 5 5-5 5" fill="none" stroke="#235d79" stroke-width="2"/>
+<rect x="430" y="88" width="186" height="104" rx="12" fill="#fff" stroke="#58718a"/>
+<text x="523" y="131" text-anchor="middle" font-size="22" font-weight="bold" fill="#172b40">1個</text>
+<text x="523" y="165" text-anchor="middle" font-size="16" fill="#294963">ブロードキャスト</text>
+</svg>
