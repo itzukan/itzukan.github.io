@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja">
+<head><script>(function(){var m=document.cookie.match(/(?:^|;\s*)itzukan_theme_hint=(dark|light)(?:;|$)/);var t=m&&m[1];if(!t)try{t=localStorage.getItem('itzukan-display-theme-hint-v1')||localStorage.getItem('itzukan-guest-display-theme');}catch(e){}if(t==='light'||t==='dark')document.documentElement.dataset.displayTheme=t;})();</script><style>:root[data-display-theme="light"]{background:#f6f8fc;color-scheme:light}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>トポロジカルソートとは？ 作業の前後関係から順番を決める｜基本情報技術者試験 | IT図鑑</title>
+  <meta name="description" content="文化祭の準備を例に、前提の済んだ作業から順番に並べる方法を図解します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe/topological-sort/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css">
+  <link rel="stylesheet" href="/assets/fe-lesson.css">
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+  <link rel="stylesheet" href="/assets/related-materials.css">
+<link rel="stylesheet" href="/assets/materials-header.css?v=11"><script defer src="/assets/materials-header.js?v=11"></script><script defer src="/assets/material-pin-sync.js?v=15"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/fe/practice/">基本情報道場</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="fe-topological-sort">
+    <p class="topic">基本情報技術者試験・科目A</p>
+    <h1>トポロジカルソートとは？ 作業の前後関係から順番を決める</h1>
+    <p class="lead">文化祭の準備を例に、前提の済んだ作業から順番に並べる方法を図解します。</p>
+
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">文化祭の準備は何から始める？</h2>
+      <p class="callout"><strong>💡 まだ終わっていない前提作業がないものから選びます。</strong> 矢印の元の作業は、矢印の先よりも先に終えます。</p>
+      <div class="duo">
+        <div class="example"><h3>作業の前後関係</h3>
+          <div class="number-row"><span>A 案内を印刷</span><b>→</b><mark>C 案内を掲示</mark></div>
+          <div class="number-row"><span>B 掲示板を設置</span><b>→</b><mark>C 案内を掲示</mark></div>
+          <p>CにはAとBの両方が必要です。AとBの間には前後関係がありません。</p>
+        </div>
+        <div class="example"><h3>条件を守る順番は2通り</h3>
+          <div class="number-row"><span>A</span><b>→</b><span>B</span><b>→</b><mark>C</mark></div>
+          <div class="number-row"><span>B</span><b>→</b><span>A</span><b>→</b><mark>C</mark></div>
+          <p>AとBのどちらから始めても、Cは最後です。</p>
+        </div>
+      </div>
+      <p>作業を1件選んだら、その作業とそこから出る矢印を取り除きます。残った図で、入ってくる矢印がない作業をまた選びます。作業が残っているのに選べる作業がなくなったら、前後関係が一周する循環が残っており、すべての条件を守る順番はありません。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="2" data-correct="正解。Cを始める前にBとAの両方が済んでいます。" data-retry="CはAとBの両方より後に置きます。">
+        <fieldset><legend>AとBが終わってからCを始めるとき、条件を守る順番はどれですか？</legend><label><input type="radio" name="answer" value="1" required>A → C → B</label><label><input type="radio" name="answer" value="2" required>B → A → C</label><label><input type="radio" name="answer" value="3" required>C → A → B</label></fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。Bには前提がありません。CにはB、DにはCが必要です。" data-retry="未完了の前提がない作業を探します。">
+        <fieldset><legend>A → C、B → C、C → D の関係があります。Aだけを終えたあと、次に選べる作業はどれですか？</legend><label><input type="radio" name="answer" value="1" required>C</label><label><input type="radio" name="answer" value="2" required>D</label><label><input type="radio" name="answer" value="3" required>B</label></fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。各作業に先に済ませる作業があり、条件が一周しているので始められません。" data-retry="どの作業にも「その前に行う作業」が指定されています。">
+        <fieldset><legend>AはBより先、BはCより先、CはAより先という条件があります。すべての条件を守れる順番はいくつありますか？</legend><label><input type="radio" name="answer" value="1" required>0通り</label><label><input type="radio" name="answer" value="2" required>1通り</label><label><input type="radio" name="answer" value="3" required>3通り</label></fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+    </section>
+    <p><a href="https://algs4.cs.princeton.edu/42digraph/">参考資料　Algorithms, 4th Edition「Directed Graphs」</a></p>
+    <p class="next-lesson"><a href="/materials/fe/practice/">基本情報の演習を続ける →</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/fe/breadth-first-search/" data-analytics-event="material_click" data-material-id="fe-breadth-first-search" data-click-location="related_lessons">
+            <strong>幅優先探索で最少の区間数を求める</strong>
+            <span>駅Aから駅Eまで、移動する区間が最も少ない経路を探します。幅優先探索（BFS）は、出発点から1区間、2区間と近い順に調べる方法です。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/time-complexity/" data-analytics-event="material_click" data-material-id="fe-time-complexity" data-click-location="related_lessons">
+            <strong>時間計算量とは？ O(n)とO(n²)を回数で比べる</strong>
+            <span>注文ラベルを1枚ずつ見る作業と、全件を照合する作業を比べて、データが増えたときの処理回数を読みます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/binary-tree-traversal/" data-analytics-event="material_click" data-material-id="fe-binary-tree-traversal" data-click-location="related_lessons">
+            <strong>二分木の巡回｜行きがけ順・通りがけ順・帰りがけ順</strong>
+            <span>同じ5つの節の二分木で、親を記録するタイミングを変える3種類の巡回順を図解します。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/#fe">基本情報の教材一覧</a></footer>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+<head><script>(function(){var m=document.cookie.match(/(?:^|;\s*)itzukan_theme_hint=(dark|light)(?:;|$)/);var t=m&&m[1];if(!t)try{t=localStorage.getItem('itzukan-display-theme-hint-v1')||localStorage.getItem('itzukan-guest-display-theme');}catch(e){}if(t==='light'||t==='dark')document.documentElement.dataset.displayTheme=t;})();</script><style>:root[data-display-theme="light"]{background:#f6f8fc;color-scheme:light}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>隣接行列と隣接リストの違い｜基本情報技術者試験 | IT図鑑</title>
+  <meta name="description" content="3駅の路線図を、駅の組み合わせを示す表と、駅ごとの行き先リストで表します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe/graph-adjacency/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css">
+  <link rel="stylesheet" href="/assets/fe-lesson.css">
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+  <link rel="stylesheet" href="/assets/related-materials.css">
+<link rel="stylesheet" href="/assets/materials-header.css?v=11"><script defer src="/assets/materials-header.js?v=11"></script><script defer src="/assets/material-pin-sync.js?v=15"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/fe/practice/">基本情報道場</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="fe-graph-adjacency">
+    <p class="topic">基本情報技術者試験・科目A</p>
+    <h1>隣接行列と隣接リストの違い</h1>
+    <p class="lead">3駅の路線図を、駅の組み合わせを示す表と、駅ごとの行き先リストで表します。</p>
+
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">同じ路線図を2通りのデータで表す</h2>
+      <p class="callout"><strong>💡 隣接行列は駅の組を表で調べ、隣接リストは各駅から直通できる駅を並べます。</strong></p>
+      <figure class="example"><figcaption>3駅の路線図。線のある区間は双方向に直通できます。</figcaption>
+        <div class="number-row"><span>A駅</span><b aria-label="とつながる">―</b><mark>B駅</mark><b aria-label="とつながる">―</b><span>C駅</span></div>
+      </figure>
+      <div class="duo">
+        <div class="example"><h3>隣接行列</h3>
+          <table><caption>行が出発駅、列が到着駅。直通は1。</caption>
+            <thead><tr><th scope="col">駅</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead>
+            <tbody><tr><th scope="row">A</th><td>0</td><td>1</td><td>0</td></tr>
+              <tr><th scope="row">B</th><td>1</td><td>0</td><td>1</td></tr>
+              <tr><th scope="row">C</th><td>0</td><td>1</td><td>0</td></tr></tbody>
+          </table>
+        </div>
+        <div class="example"><h3>隣接リスト</h3>
+          <ul><li>A駅 → B駅</li><li>B駅 → A駅、C駅</li><li>C駅 → B駅</li></ul>
+          <p>各駅のリストに、直通できる駅だけを書きます。</p>
+        </div>
+      </div>
+      <p>たとえばA駅とC駅はB駅経由で行き来できますが、直通ではないので行列のA行・C列は0です。駅が多く直通区間が少ないときは、全組み合わせを持つ行列よりも、接続先だけを持つリストで少ない記憶領域に収めやすくなります。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="2" data-correct="正解。A駅とC駅の間に直通の線はありません。" data-retry="乗り換えて行けるかではなく、直通の線があるかを見ます。">
+        <fieldset><legend>図の隣接行列で、A行・C列の値はいくつですか？</legend><label><input type="radio" name="answer" value="1" required>1</label><label><input type="radio" name="answer" value="2" required>0</label><label><input type="radio" name="answer" value="3" required>2</label></fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。B駅からA駅、C駅の両方に直通の線が伸びています。" data-retry="B駅から直接つながっている線を1本ずつ見ます。">
+        <fieldset><legend>図の隣接リストで、B駅のリストに入る駅はどれですか？</legend><label><input type="radio" name="answer" value="1" required>A駅だけ</label><label><input type="radio" name="answer" value="2" required>B駅とC駅</label><label><input type="radio" name="answer" value="3" required>A駅とC駅</label></fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。リストは接続先だけを保存します。行列は直通がない組の分も欄を持ちます。" data-retry="直通先の数と、全駅の組み合わせの数を比べます。">
+        <fieldset><legend>100駅で、各駅から直通できる駅が数駅ずつしかありません。直通先を保存する領域を小さくしやすいのはどちらですか？</legend><label><input type="radio" name="answer" value="1" required>隣接リスト</label><label><input type="radio" name="answer" value="2" required>隣接行列</label></fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="next-lesson"><a href="/materials/fe/breadth-first-search/">路線のつながりを使って幅優先探索を学ぶ →</a></p>
+    <p class="next-lesson"><a href="/materials/fe/practice/">基本情報の演習を続ける →</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/fe/time-complexity/" data-analytics-event="material_click" data-material-id="fe-time-complexity" data-click-location="related_lessons">
+            <strong>時間計算量とは？ O(n)とO(n²)を回数で比べる</strong>
+            <span>注文ラベルを1枚ずつ見る作業と、全件を照合する作業を比べて、データが増えたときの処理回数を読みます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/binary-tree-traversal/" data-analytics-event="material_click" data-material-id="fe-binary-tree-traversal" data-click-location="related_lessons">
+            <strong>二分木の巡回｜行きがけ順・通りがけ順・帰りがけ順</strong>
+            <span>同じ5つの節の二分木で、親を記録するタイミングを変える3種類の巡回順を図解します。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/breadth-first-search/" data-analytics-event="material_click" data-material-id="fe-breadth-first-search" data-click-location="related_lessons">
+            <strong>幅優先探索で最少の区間数を求める</strong>
+            <span>駅Aから駅Eまで、移動する区間が最も少ない経路を探します。幅優先探索（BFS）は、出発点から1区間、2区間と近い順に調べる方法です。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/#fe">基本情報の教材一覧</a></footer>
+</body>
+</html>
