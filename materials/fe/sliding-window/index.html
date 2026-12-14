@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head><script>(function(){var m=document.cookie.match(/(?:^|;\s*)itzukan_theme_hint=(dark|light)(?:;|$)/);var t=m&&m[1];if(!t)try{t=localStorage.getItem('itzukan-display-theme-hint-v1')||localStorage.getItem('itzukan-guest-display-theme');}catch(e){}if(t==='light'||t==='dark')document.documentElement.dataset.displayTheme=t;})();</script><style>:root[data-display-theme="light"]{background:#f6f8fc;color-scheme:light}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>直近3日間の合計をずらして求める｜基本情報技術者試験 | IT図鑑</title>
+  <meta name="description" content="カフェの注文数を例に、区間を1日ずらすたびに端の2件だけで合計を更新する方法を図解します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe/sliding-window/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css">
+  <link rel="stylesheet" href="/assets/fe-lesson.css">
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+  <link rel="stylesheet" href="/assets/related-materials.css">
+<link rel="stylesheet" href="/assets/materials-header.css?v=11"><script defer src="/assets/materials-header.js?v=11"></script><script defer src="/assets/material-pin-sync.js?v=15"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/fe/practice/">基本情報道場</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="fe-sliding-window">
+    <p class="topic">基本情報技術者試験・科目A</p>
+    <h1>直近3日間の合計をずらして求める</h1>
+    <p class="lead">カフェの注文数を例に、区間を1日ずらすたびに端の2件だけで合計を更新する方法を図解します。</p>
+
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">カフェの注文数を3日ずつ集計する</h2>
+      <p class="callout"><strong>💡 1日ずらすときは、外れた1日分を引いて、新しく入る1日分を足します。</strong></p>
+      <div class="duo">
+        <div class="example"><h3>① 月曜〜水曜の合計</h3><div class="number-row"><mark>月 4</mark><mark>火 7</mark><mark>水 5</mark><span>木 6</span></div><p>4 + 7 + 5 = 16件</p></div>
+        <div class="example"><h3>② 火曜〜木曜にずらす</h3><div class="number-row"><span>月 4</span><mark>火 7</mark><mark>水 5</mark><mark>木 6</mark></div><p>16 − 4（外れた月）+ 6（入った木）= 18件</p></div>
+      </div>
+      <p>印を付けた3日間が集計する区間です。火曜と水曜は両方の区間に残るので、その分は前の合計を使えます。この方法をスライディングウィンドウと呼びます。最初の合計を求めた後は、区間をずらすたびに1回引き、1回足します。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="2" data-correct="正解。月は新しい区間から外れるため、月の件数を引きます。" data-retry="新しい3日間に残らない曜日を探しましょう。">
+        <fieldset><legend>月・火・水の合計から、火・水・木の合計を作るとき、何を引きますか？</legend><label><input type="radio" name="answer" value="1" required>火の注文数</label><label><input type="radio" name="answer" value="2" required>月の注文数</label><label><input type="radio" name="answer" value="3" required>木の注文数</label></fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。20 − 8 + 3 = 15件です。" data-retry="外れる8を引き、入る3を足します。">
+        <fieldset><legend>前の合計が20件で、外れる日が8件、入る日が3件なら、新しい合計はいくつですか？</legend><label><input type="radio" name="answer" value="1" required>25件</label><label><input type="radio" name="answer" value="2" required>31件</label><label><input type="radio" name="answer" value="3" required>15件</label></fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。出ていく値の引き算と入ってくる値の足し算が各1回です。" data-retry="前後両方の区間に共通する日は、前の合計に含まれています。">
+        <fieldset><legend>10日間の区間を1日ずらす場合、前回の合計があれば、合計の更新に足し引きは合わせて何回必要ですか？</legend><label><input type="radio" name="answer" value="1" required>2回</label><label><input type="radio" name="answer" value="2" required>9回</label><label><input type="radio" name="answer" value="3" required>10回</label></fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="next-lesson"><a href="/materials/fe/time-complexity/">時間計算量の考え方を復習する →</a></p>
+    <p class="next-lesson"><a href="/materials/fe/practice/">基本情報の演習を続ける →</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/fe-b/range-sum/" data-analytics-event="material_click" data-material-id="fe-b-range-sum" data-click-location="related_lessons">
+            <strong>累計の差から途中の範囲の合計を求める</strong>
+            <span>先頭からの累計を並べておくと、欲しい区間より前の合計を引けます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe-b/prefix-total/" data-analytics-event="material_click" data-material-id="fe-b-prefix-total" data-click-location="related_lessons">
+            <strong>配列を先頭からの累計に変える</strong>
+            <span>書き換え済みの直前の要素を使い、先頭からの累計を作ります。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/time-complexity/" data-analytics-event="material_click" data-material-id="fe-time-complexity" data-click-location="related_lessons">
+            <strong>時間計算量とは？ O(n)とO(n²)を回数で比べる</strong>
+            <span>注文ラベルを1枚ずつ見る作業と、全件を照合する作業を比べて、データが増えたときの処理回数を読みます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/#fe">基本情報の教材一覧</a></footer>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja">
+<head><script>(function(){var m=document.cookie.match(/(?:^|;\s*)itzukan_theme_hint=(dark|light)(?:;|$)/);var t=m&&m[1];if(!t)try{t=localStorage.getItem('itzukan-display-theme-hint-v1')||localStorage.getItem('itzukan-guest-display-theme');}catch(e){}if(t==='light'||t==='dark')document.documentElement.dataset.displayTheme=t;})();</script><style>:root[data-display-theme="light"]{background:#f6f8fc;color-scheme:light}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>計数ソートとは？ 同じ値の個数を数えて並べる｜基本情報技術者試験 | IT図鑑</title>
+  <meta name="description" content="サイズ別の注文を例に、値ごとの個数を数えて小さい順に並べる方法を図解します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe/counting-sort/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css">
+  <link rel="stylesheet" href="/assets/fe-lesson.css">
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+  <link rel="stylesheet" href="/assets/related-materials.css">
+<link rel="stylesheet" href="/assets/materials-header.css?v=11"><script defer src="/assets/materials-header.js?v=11"></script><script defer src="/assets/material-pin-sync.js?v=15"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/fe/practice/">基本情報道場</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="fe-counting-sort">
+    <p class="topic">基本情報技術者試験・科目A</p>
+    <h1>計数ソートとは？ 同じ値の個数を数えて並べる</h1>
+    <p class="lead">サイズ別の注文を例に、値ごとの個数を数えて小さい順に並べる方法を図解します。</p>
+
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">Tシャツの注文をサイズ順にそろえる</h2>
+      <p class="callout"><strong>💡 値ごとの個数を数え、小さい値からその個数だけ出力します。</strong></p>
+      <p>S・M・Lをそれぞれ1・2・3で表します。サイズ番号だけを並べ替える例です。</p>
+      <div class="duo">
+        <div class="example"><h3>① 注文順</h3><div class="number-row"><span>3</span><span>1</span><span>3</span><span>2</span></div></div>
+        <div class="example"><h3>② サイズ別に数える</h3><div class="number-row"><span>1：1件</span><span>2：1件</span><mark>3：2件</mark></div></div>
+        <div class="example"><h3>③ 小さいサイズから出力</h3><div class="number-row"><span>1</span><span>2</span><mark>3</mark><mark>3</mark></div></div>
+      </div>
+      <p>値が無いサイズは0件なので出力しません。この方式では値の範囲の分だけ集計欄を用意するため、値が少数でも値の範囲が広いと集計欄が大きくなります。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">確認問題</h2>
+      <form class="quiz" data-answer="2" data-correct="正解。先頭と3番目の2件がサイズ2です。" data-retry="注文列に値2が何回現れるかを数えます。">
+        <fieldset><legend>「2、3、2、1」を集計すると、サイズ2は何件ですか？</legend><label><input type="radio" name="answer" value="1" required>1件</label><label><input type="radio" name="answer" value="2" required>2件</label><label><input type="radio" name="answer" value="3" required>3件</label></fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="3" data-correct="正解。1を2回、3を1回出します。2は0件なので出しません。" data-retry="0件の値は出力に含めず、2件の値は2回出します。">
+        <fieldset><legend>値1が2件、値2が0件、値3が1件です。小さい順に出力するとどうなりますか？</legend><label><input type="radio" name="answer" value="1" required>1、2、3</label><label><input type="radio" name="answer" value="2" required>1、1、2、3</label><label><input type="radio" name="answer" value="3" required>1、1、3</label></fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+      <form class="quiz" data-answer="1" data-correct="正解。値が1と100万だけでも、間の値を含む100万個分の欄を用意します。" data-retry="注文の件数でなく、最小値から最大値までの広さを比べます。">
+        <fieldset><legend>値の範囲に合わせて集計欄を作るとき、集計欄が特に大きくなるのはどの場合ですか？</legend><label><input type="radio" name="answer" value="1" required>値が1と100万に分かれる</label><label><input type="radio" name="answer" value="2" required>値が1から3までで、注文が多い</label><label><input type="radio" name="answer" value="3" required>すべての値が1</label></fieldset>
+        <button type="submit">答えを確認</button><output aria-live="polite"></output>
+      </form>
+    </section>
+    <p class="next-lesson"><a href="/materials/it-passport/selection-vs-bubble-sort/">選択ソートとバブルソートを見比べる →</a></p>
+    <p class="next-lesson"><a href="/materials/fe/practice/">基本情報の演習を続ける →</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/fe-b/insertion-position/" data-analytics-event="material_click" data-material-id="fe-b-insertion-position" data-click-location="related_lessons">
+            <strong>整列済みの部分に1つ挿入する</strong>
+            <span>挿入する値より大きな要素だけを右にずらし、空いた位置に値を入れます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/selection-vs-bubble-sort/" data-analytics-event="material_click" data-material-id="it-passport-selection-vs-bubble-sort" data-click-location="related_lessons">
+            <strong>選択ソートとバブルソートの違い</strong>
+            <span>同じ4枚の数字カードで1周目を比較し、最小を先頭に移す選択ソートと、隣を比べるバブルソートを図解します。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/time-complexity/" data-analytics-event="material_click" data-material-id="fe-time-complexity" data-click-location="related_lessons">
+            <strong>時間計算量とは？ O(n)とO(n²)を回数で比べる</strong>
+            <span>注文ラベルを1枚ずつ見る作業と、全件を照合する作業を比べて、データが増えたときの処理回数を読みます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/#fe">基本情報の教材一覧</a></footer>
+</body>
+</html>

@@ -239,6 +239,13 @@ GROUPS = {
     '自宅ITハック': 'home-it/wake-on-lan home-it/morning-ac home-it/hallway-motion-light home-it/nfc-bedtime network/remote-desktop telework/room-wifi home-it/guest-wifi-qr home-it/airplay-photos home-it/tv-standby-power home-it/door-open-alert home-it/laundry-done-alert',
     'SQLの月別集計': 'sql/monthly-sales fe/left-join-count-zero fe/left-join sql/index-search-update',
     'VPNの仕組み': 'network/vpn network/remote-desktop telework/vpn-youtube topics/network-boundary',
+    'Deque': 'fe/stack-queue fe-b/stack-top fe-b/circular-queue fe/deque',
+    'Topological sort': 'fe/binary-tree-traversal fe/time-complexity fe/breadth-first-search fe/topological-sort',
+    'Counting sort': 'fe/time-complexity it-passport/selection-vs-bubble-sort fe-b/insertion-position fe/counting-sort',
+    'Fixed sliding window': 'fe/time-complexity fe-b/prefix-total fe-b/range-sum fe/sliding-window',
+    'Two pointers': 'fe/binary-search fe/time-complexity fe-b/binary-boundary fe/two-pointers',
+    'Adjacency representation': 'fe/breadth-first-search fe/binary-tree-traversal fe/time-complexity fe/graph-adjacency',
+    'Postfix notation': 'fe/stack-queue fe-b/stack-top fe-b/stack-brackets fe/postfix-notation',
 }
 
 
