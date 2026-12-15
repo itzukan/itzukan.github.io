@@ -1064,6 +1064,234 @@ window.itzukanIpaEditions = {
           "端末種別という入力項目の比率が変化しています。正解が届いたら性能への影響も調べます。"
         ],
         "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html"
+      },
+      {
+        "number": 57,
+        "category": "AIと機械学習の基礎",
+        "prompt": "海外支店から届いた英語の会議音声を、英語の逐語録と日本語訳の両方で保管したい。専用のAWSサービスをどの順で使うか？",
+        "choices": [
+          "Amazon Translate → Amazon Transcribe",
+          "Amazon Transcribe → Amazon Translate",
+          "Amazon Polly → Amazon Translate",
+          "Amazon Transcribe → Amazon Comprehend"
+        ],
+        "correct": 1,
+        "reasons": [
+          "Translateが受け付けるのは翻訳対象のテキストや文書です。音声のままでは先に書き起こせません。",
+          "音声を英語の文章にして保存し、その文章を日本語に翻訳します。",
+          "Pollyは文章から音声を合成します。元の録音を英語の文章に戻せません。",
+          "書き起こしの後に文章の分析はできますが、日本語訳を作る役割がありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html"
+      },
+      {
+        "number": 58,
+        "category": "AIと機械学習の基礎",
+        "prompt": "駅の放送システムで、すでに確定した案内文を読み上げる。話す速さや休止も指定したい。音声合成を担当するサービスは？",
+        "choices": [
+          "Amazon Lex",
+          "Amazon Transcribe",
+          "Amazon Translate",
+          "Amazon Polly"
+        ],
+        "correct": 3,
+        "reasons": [
+          "利用者の意図を認識し、対話を組み立てるサービスです。今回は対話が不要です。",
+          "録音から文章への変換に使います。今回の入出力は逆です。",
+          "文章を別の言語に訳します。音声ファイルの合成は担いません。",
+          "文章から音声を合成します。対応する音声ではSSMLを使って間や読み方も調整できます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html"
+      },
+      {
+        "number": 59,
+        "category": "AIと機械学習の基礎",
+        "prompt": "宿泊予約のチャットで「来週泊まりたい」と言われたら、予約の意図を識別し、不足している宿泊日や人数を順番に聞いて埋めたい。インテントとスロットを設定するサービスは？",
+        "choices": [
+          "Amazon Lex",
+          "Amazon Comprehend",
+          "Amazon Polly",
+          "Amazon Transcribe"
+        ],
+        "correct": 0,
+        "reasons": [
+          "インテントで目的を表し、予約に必要な項目をスロットとして対話の中で集めます。",
+          "文章から情報を抽出できますが、スロットを埋める対話そのものは管理しません。",
+          "質問文の読み上げに使えますが、何を次に聞くかは管理しません。",
+          "音声を文字にできますが、予約の進み具合は管理しません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html"
+      },
+      {
+        "number": 60,
+        "category": "AIと機械学習の基礎",
+        "prompt": "英語のアンケート回答1万件がすでにテキストで保存されている。独自モデルを学習せず、肯定・否定・中立・混合に分ける専用の感情分析APIを使いたい。どのサービスか？",
+        "choices": [
+          "Amazon Translate",
+          "Amazon Lex",
+          "Amazon Comprehend",
+          "Amazon Polly"
+        ],
+        "correct": 2,
+        "reasons": [
+          "言語間の翻訳が目的です。感情の区分は返しません。",
+          "対話形式のアプリを構築します。保存済みテキストをまとめて感情分析する専用サービスではありません。",
+          "対応言語のテキストについて、感情の区分と各区分のスコアを返せます。",
+          "入力文を音声にします。感情の分類を取得するAPIではありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html"
+      },
+      {
+        "number": 61,
+        "category": "生成AIの基礎",
+        "prompt": "印刷会社の見積額は、用紙代と部数と固定の料金表から一意に決まる。見積金額には一円の違いも許されない。生成AIも使って顧客に分かりやすく説明するには？",
+        "choices": [
+          "毎回AIに料金表から暗算させる",
+          "AIに過去の似た見積額をそのまま出させる",
+          "金額は計算プログラムで確定して固定表示し、AIには説明文の下書きを任せる",
+          "AIに複数回答させて金額の平均を取る"
+        ],
+        "correct": 2,
+        "reasons": [
+          "正しい金額が常に再現される保証がありません。",
+          "過去と部数や単価が違えば金額は変わります。",
+          "決まった規則で正確に計算する処理と、読みやすい文章を作る処理を分けられます。",
+          "候補の平均が料金表に従った正しい値になる保証はありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      },
+      {
+        "number": 62,
+        "category": "生成AIの基礎",
+        "prompt": "大量の文書で幅広い言語の規則を先に学習したモデルを、翻訳・要約・質問応答など複数の仕事の土台として利用する。このモデルの呼び方は？",
+        "choices": [
+          "基盤モデル",
+          "単一の文書の埋め込みベクトル",
+          "検索インデックス",
+          "評価用データセット"
+        ],
+        "correct": 0,
+        "reasons": [
+          "広い範囲のデータで事前学習し、多様な用途に応用できるモデルを指します。",
+          "文章の特徴を数値で表した結果です。複数の仕事を実行するモデルそのものではありません。",
+          "関連文書を取り出すための構造です。言語を生成する能力そのものではありません。",
+          "性能を調べるための例の集まりです。学習済みモデルとは区別します。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      },
+      {
+        "number": 63,
+        "category": "基盤モデルの活用",
+        "prompt": "長文を要約するAIの新旧2版を公平に比べたい。評価者が新しい版を好む先入観と、常に左側の案を選ぶ傾向の両方を抑える方法は？",
+        "choices": [
+          "新しい版を必ず左に置き、版を表示する",
+          "版を隠し、同じ原文への2案の左右を毎回無作為にする",
+          "版だけを隠し、新しい版を必ず左に置く",
+          "新しい版には短い原文、旧版には長い原文を使う"
+        ],
+        "correct": 1,
+        "reasons": [
+          "版と位置の両方が得点に影響し得ます。",
+          "どの版かという先入観を抑え、表示位置の偏りも一方だけに集中しにくくします。",
+          "版は分からなくても、左を好む人の評価が新しい版に偏ります。",
+          "原文の難しさによる差とモデルによる差を切り分けられません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
+      },
+      {
+        "number": 64,
+        "category": "基盤モデルの活用",
+        "prompt": "社内文書検索で候補の文章を数値ベクトルに変換済みだ。質問のベクトルに近いものを大量の候補から効率よく探す機能を使いたい。どれが最も直接的か？",
+        "choices": [
+          "生成した文章の文法検査",
+          "作成日時の新しい順の並べ替え",
+          "ファイル名の完全一致検索",
+          "Amazon OpenSearch Serviceのベクトル検索"
+        ],
+        "correct": 3,
+        "reasons": [
+          "生成後の文章を点検する処理です。文書候補は検索しません。",
+          "新しい文書が質問と意味的に近いとは限りません。",
+          "質問と表現が異なる関連文書を、意味の近さで選べません。",
+          "ベクトル間の近さを基に、質問に関連しそうな文章を取り出せます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
+      },
+      {
+        "number": 65,
+        "category": "責任あるAI",
+        "prompt": "採用支援AIで二つの候補を比べている。モデルAは判断が簡潔な条件分岐で追え、Bは多数の層がある。両方が必要な精度を満たすとき、担当者が判定の手順を直接追えることを最優先する選択は？",
+        "choices": [
+          "条件分岐をたどれるA",
+          "層の数が多いという理由だけでB",
+          "推論が速い方を必ず選ぶ",
+          "両方の点数を平均して判定理由を残さない"
+        ],
+        "correct": 0,
+        "reasons": [
+          "どの条件を通って結論に至ったかを担当者が確認できます。公平性の評価は別に必要です。",
+          "層の多さは判定手順の読み取りやすさを保証しません。",
+          "処理速度と、人が判定の過程を追えるかは別の観点です。",
+          "複数の判定を混ぜて理由を記録しないと、最終判断を追いにくくなります。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html"
+      },
+      {
+        "number": 66,
+        "category": "責任あるAI",
+        "prompt": "商品の説明を作るAIが「再生素材100%」と回答した。担当者は断言の根拠に使った文章をすぐ確認したい。画面に何を添えるのが有効か？",
+        "choices": [
+          "回答が完成するまでの秒数",
+          "同じ回答を別の文体で書いた文章",
+          "参照した仕様書の版と該当箇所へのリンク",
+          "AIによる「自信があります」という一文"
+        ],
+        "correct": 2,
+        "reasons": [
+          "生成の速さから素材の割合は検証できません。",
+          "言い換えても、根拠が正しいかは確かめられません。",
+          "その商品と版が合い、記載が主張を裏付けるかを人が確認できます。",
+          "自己評価だけでは事実を照らし合わせられません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html"
+      },
+      {
+        "number": 67,
+        "category": "セキュリティとガバナンス",
+        "prompt": "AI用データの保管規則で、保存時の暗号化に使う鍵を自社のポリシーで管理し、誰がその鍵を利用できるか制御したい。AWSで鍵を作成し管理するサービスは？",
+        "choices": [
+          "Amazon Macie",
+          "AWS CloudTrail",
+          "AWS Artifact",
+          "AWS Key Management Service（AWS KMS）"
+        ],
+        "correct": 3,
+        "reasons": [
+          "S3の機密データを発見するサービスです。暗号鍵を作成して利用権限を管理する役割ではありません。",
+          "鍵の利用に関するAPIの履歴を調べられますが、鍵自体を管理しません。",
+          "監査報告書などの入手に使います。暗号鍵は管理しません。",
+          "カスタマーマネージドキーを作成し、キーポリシーなどで利用を制御できます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html"
+      },
+      {
+        "number": 68,
+        "category": "セキュリティとガバナンス",
+        "prompt": "承認済みの部門だけが読める人事規程と、全社員向けの一般規程を同じ検索基盤に置く。文書検索付きAIで、質問者に閲覧権限がない本文をモデルに渡さないために必要な処理は？",
+        "choices": [
+          "最後に回答画面の文字色を変える",
+          "検索時に質問者の閲覧権限で文書を絞り、許可された結果だけを渡す",
+          "全件をモデルへ渡し、秘密の内容は答えないよう依頼する",
+          "回答後に禁止語を取り除く"
+        ],
+        "correct": 1,
+        "reasons": [
+          "出力時の表示を変えても、すでにモデルへ渡った本文には影響しません。",
+          "モデルへ入力する前に、アクセス権に応じて検索結果を制限できます。",
+          "モデルへの入力時点で権限外の本文まで渡っています。",
+          "出力の確認だけでは、入力に含める文書の範囲を制限できません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html"
       }
     ]
   }
