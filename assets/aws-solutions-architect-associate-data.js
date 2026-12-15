@@ -2047,6 +2047,158 @@ window.itzukanIpaEditions = {
           "指定範囲だけを受信するので、不要な部分の転送を省けます。"
         ],
         "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance-guidelines.html"
+      },
+      {
+        "number": 109,
+        "category": "セキュアなアーキテクチャ",
+        "prompt": "複数のS3バケットに保存したCSVの中から、個人情報に該当しそうな値を含むファイルを探したい。オブジェクトの内容を検査して検出結果を得るサービスは？",
+        "choices": [
+          "AWS CloudTrail",
+          "AWS Config",
+          "Amazon Macie",
+          "Amazon CloudWatch メトリクス"
+        ],
+        "correct": 2,
+        "reasons": [
+          "操作の履歴を残します。保存したCSVの項目を分類するサービスではありません。",
+          "リソースの設定やルールへの準拠を確認します。ファイル内の個人情報は探しません。",
+          "S3の対応オブジェクトを分析し、機密データの種類や検出場所を報告できます。",
+          "リクエスト数などを監視します。数値だけからファイル内の情報は判定できません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+      },
+      {
+        "number": 110,
+        "category": "セキュアなアーキテクチャ",
+        "prompt": "自社のAWS Organizations組織を信頼範囲として、組織の外からアクセスできる可能性があるS3バケットやIAMロールを洗い出したい。実際にアクセスされた記録がなくても評価できるものは？",
+        "choices": [
+          "IAM Access Analyzer の外部アクセス分析",
+          "S3のアクセスログ",
+          "AWS CloudTrailのイベント履歴だけ",
+          "Amazon Macieの機密データ検出だけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "リソースに付与されたポリシーを分析し、信頼範囲外への許可を検出します。",
+          "発生した要求の記録です。まだ使われていない許可は判断できません。",
+          "実行された操作を調査できますが、現在の許可範囲全体を判定する機能ではありません。",
+          "ファイルの内容を分類しても、IAMロールの信頼関係は分析できません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html"
+      },
+      {
+        "number": 111,
+        "category": "セキュアなアーキテクチャ",
+        "prompt": "今後追加されるメンバーアカウントも含め、組織内の複数リージョンで行われた管理操作を中央のS3バケットに継続記録したい。どの設計が合うか？",
+        "choices": [
+          "管理アカウントだけで通常の証跡を作る",
+          "各担当者が月末にイベント履歴を確認する",
+          "全VPCでフローログを有効にする",
+          "CloudTrailのマルチリージョンの組織の証跡を作る"
+        ],
+        "correct": 3,
+        "reasons": [
+          "管理アカウントの通常の証跡だけではメンバー全体の記録になりません。",
+          "中央への連続保存ではなく、新規参加時にも手作業が必要です。",
+          "IP通信の記録であり、管理APIの実行者や操作内容の記録ではありません。",
+          "組織全体に適用でき、新しいメンバーも証跡の対象になります。配信先には適切な書き込み許可が必要です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/creating-trail-organization.html"
+      },
+      {
+        "number": 112,
+        "category": "セキュアなアーキテクチャ",
+        "prompt": "各アカウントでAWS Configの記録とルール評価を有効にした。監査用アカウントで複数リージョンの設定と準拠状況をまとめて照会したい。各チームの設定は変更しない。何を使うか？",
+        "choices": [
+          "AWS Organizationsの一括請求",
+          "AWS Config アグリゲーター",
+          "CloudTrailのイベント履歴",
+          "AWS Budgets"
+        ],
+        "correct": 1,
+        "reasons": [
+          "費用をまとめる機能で、設定の準拠結果は集約しません。",
+          "複数のアカウントやリージョンの設定と準拠データを読み取り用に集約できます。",
+          "過去の管理操作と、現在のルール評価結果は別の情報です。",
+          "支出や使用量に関する監視で、設定ルールの評価を集める機能はありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/config/latest/developerguide/aggregate-data.html"
+      },
+      {
+        "number": 113,
+        "category": "セキュアなアーキテクチャ",
+        "prompt": "社内文書専用のAWSアカウントで、将来作るS3バケットも含めてパブリックなポリシーやACLによる一般公開をまとめて防ぎたい。どの管理単位を使うか？",
+        "choices": [
+          "アカウント単位でS3 Block Public Accessの全設定を有効にする",
+          "既存バケットでバージョニングを有効にする",
+          "現在の文書バケットだけに公開制限を設定する",
+          "デフォルト暗号化だけを指定する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "アカウント配下のバケットに共通の公開制限が適用されます。各バケットの設定漏れを減らせます。",
+          "過去のデータは残せますが、公開範囲の制限にはなりません。",
+          "既存分は保護できますが、将来の別バケットまでは対象になりません。",
+          "保存時の暗号化と、誰が読み出せるかの制御は別です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+      },
+      {
+        "number": 114,
+        "category": "セキュアなアーキテクチャ",
+        "prompt": "公開WebサイトのApplication Load Balancerで使うTLS証明書を、毎年担当者が差し替える作業を減らしたい。DNS検証用レコードは維持できる。更新を任せる構成は？",
+        "choices": [
+          "外部で発行した証明書をACMにインポートするだけ",
+          "期限をカレンダーに登録して手作業で更新する",
+          "ACMでDNS検証した対象のパブリック証明書を発行し、ALBで使用し続ける",
+          "証明書のファイルをS3で世代管理する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "インポートした証明書はACMのマネージド更新の対象外です。",
+          "更新忘れの対策にはなりますが、証明書の再発行と差し替えは人が行います。",
+          "対象サービスで使用中で検証条件も維持されていれば、ACMによる自動更新を利用できます。",
+          "過去のファイルを保管しても有効期限は更新されません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html"
+      },
+      {
+        "number": 115,
+        "category": "セキュアなアーキテクチャ",
+        "prompt": "新しいIAMロールに対し、後から付けるIDベースのポリシーで許可できる操作の上限を設定したい。ロール自体への許可は別途付与する。どの仕組みか？",
+        "choices": [
+          "ロールの信頼ポリシー",
+          "リソースへのコスト配分タグ",
+          "CloudTrailの証跡",
+          "IAMのアクセス許可の境界"
+        ],
+        "correct": 3,
+        "reasons": [
+          "誰がそのロールを引き受けられるかを定めます。引き受けた後の操作の上限ではありません。",
+          "請求の分類に使うだけでは操作の上限を定義できません。",
+          "実行された操作の記録で、付与できる権限を制限しません。",
+          "IDベースのポリシーで許可できる範囲に上限を設けます。境界を付けただけでは権限は付与されません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html"
+      },
+      {
+        "number": 116,
+        "category": "コストを最適化したアーキテクチャ",
+        "prompt": "S3でSSE-KMSを使い、同じバケットに小さなファイルを大量に新規保存している。暗号化方式は維持したい。KMSへの呼び出し回数を減らせる機能は？",
+        "choices": [
+          "オブジェクトのバージョニング",
+          "S3バケットキー",
+          "S3 Transfer Acceleration",
+          "S3イベント通知"
+        ],
+        "correct": 1,
+        "reasons": [
+          "更新前のデータも保持する機能です。暗号鍵の取得回数を減らす目的ではありません。",
+          "S3がバケット単位の短期鍵を使ってデータキーを作ることで、KMSへのリクエストを減らせます。",
+          "遠距離転送の高速化が目的です。鍵の利用方法は変わりません。",
+          "新規保存などを通知します。暗号化時のKMS呼び出しは削減しません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html"
       }
     ]
   }
