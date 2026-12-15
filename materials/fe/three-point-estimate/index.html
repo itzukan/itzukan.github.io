@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<head><script>(function(){var m=document.cookie.match(/(?:^|;\s*)itzukan_theme_hint=(dark|light)(?:;|$)/);var t=m&&m[1];if(!t)try{t=localStorage.getItem('itzukan-display-theme-hint-v1')||localStorage.getItem('itzukan-guest-display-theme');}catch(e){}if(t==='light'||t==='dark')document.documentElement.dataset.displayTheme=t;})();</script><style>:root[data-display-theme="light"]{background:#f6f8fc;color-scheme:light}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>三点見積りとは？ 作業日数を幅で考える｜基本情報技術者試験 | IT図鑑</title>
+  <meta name="description" content="店舗の引っ越しで、順調な場合・通常・遅れた場合の3通りを考えます。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe/three-point-estimate/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css">
+  <link rel="stylesheet" href="/assets/fe-lesson.css">
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+  <link rel="stylesheet" href="/assets/related-materials.css">
+<link rel="stylesheet" href="/assets/materials-header.css?v=11"><script defer src="/assets/materials-header.js?v=11"></script><script defer src="/assets/material-pin-sync.js?v=15"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/fe/practice/">基本情報道場</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="fe-three-point-estimate">
+    <p class="topic">基本情報技術者試験・科目A</p>
+    <h1>三点見積りとは？ 作業日数を幅で考える</h1>
+    <p class="lead">店舗の引っ越しで、順調な場合・通常・遅れた場合の3通りを考えます。</p>
+
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">レジの移設に何日かかる？</h2>
+<svg viewBox="0 0 300 154" role="img" aria-label="レジの移設に何日かかる？。楽観値|準備済みで2日、最頻値|通常なら3日、悲観値|部品待ちで10日" style="display:block;width:100%;max-width:470px;margin:1em auto">
+<rect y="0" width="300" height="46" rx="9" fill="#b5e8ff"/><g font-size="15" fill="#142539"><text x="10" y="29" font-weight="bold">楽観値</text><text x="123" y="29">準備済みで2日</text></g><path d="M95 23h18l-6 -6m6 6-6 6" stroke="#142539" fill="none"/>
+<rect y="53" width="300" height="46" rx="9" fill="#ffdc94"/><g font-size="15" fill="#142539"><text x="10" y="82" font-weight="bold">最頻値</text><text x="123" y="82">通常なら3日</text></g><path d="M95 76h18l-6 -6m6 6-6 6" stroke="#142539" fill="none"/>
+<rect y="106" width="300" height="46" rx="9" fill="#9debcf"/><g font-size="15" fill="#142539"><text x="10" y="135" font-weight="bold">悲観値</text><text x="123" y="135">部品待ちで10日</text></g><path d="M95 129h18l-6 -6m6 6-6 6" stroke="#142539" fill="none"/>
+</svg>
+<p>ここでは最頻値を4倍するPERTの加重平均を使います。重みの合計は1＋4＋1＝6。予想日数は（2＋4×3＋10）÷6＝4日です。</p><p class="callout">単純平均なら5日です。三点見積りには複数の計算方法があるので、指定された式を確認しましょう。見積りは期限の保証ではありません。</p></section>
+<section class="panel" aria-labelledby="quiz-title"><h2 id="quiz-title">確認問題</h2>
+<form class="quiz" data-answer="2" data-correct="正解。2＋20＋14＝36。重みの合計6で割ると6日です。" data-retry="最頻値だけを4倍し、合計を6で割ります。"><fieldset><legend>楽観2日、最頻5日、悲観14日。重みを順に1、4、1とした見積りは？</legend><label><input type="radio" name="answer" value="1" required> 5日</label><label><input type="radio" name="answer" value="2" required> 6日</label><label><input type="radio" name="answer" value="3" required> 7日</label></fieldset><button type="submit">答えを確認</button><output aria-live="polite"></output></form>
+<form class="quiz" data-answer="3" data-correct="正解。最も起こりそうな値が最頻値です。最短や最長とは限りません。" data-retry="順調な場合と難航する場合を除いて考えます。"><fieldset><legend>三点見積りで、最も起こりそうな条件での所要時間を何と呼びますか？</legend><label><input type="radio" name="answer" value="1" required> 楽観値</label><label><input type="radio" name="answer" value="2" required> 悲観値</label><label><input type="radio" name="answer" value="3" required> 最頻値</label></fieldset><button type="submit">答えを確認</button><output aria-live="polite"></output></form>
+<form class="quiz" data-answer="1" data-correct="正解。悲観値の重みは1なので、増加分は6÷6で1日です。" data-retry="変化した項だけで差を計算します。"><fieldset><legend>重み1、4、1の三点見積りで、悲観値だけが6日増えました。見積りは何日増えますか？</legend><label><input type="radio" name="answer" value="1" required> 1日</label><label><input type="radio" name="answer" value="2" required> 4日</label><label><input type="radio" name="answer" value="3" required> 6日</label></fieldset><button type="submit">答えを確認</button><output aria-live="polite"></output></form>
+</section>
+    <p class="next-lesson"><a href="/materials/fe/practice/">基本情報の演習を続ける →</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/fe/wbs/" data-analytics-event="material_click" data-material-id="fe-wbs" data-click-location="related_lessons">
+            <strong>WBSとは？ 大きな仕事を担当できる単位に分ける</strong>
+            <span>商品ページ制作を例に、プロジェクト全体から担当や工数を見積もれる作業単位まで分ける流れを図解します。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/earned-value-management/" data-analytics-event="material_click" data-material-id="fe-earned-value-management" data-click-location="related_lessons">
+            <strong>EVMとは？ 進み具合と費用をPV・EV・ACで見分ける</strong>
+            <span>商品ページの制作を例に、PV・EV・ACの3本の棒を比べ、予定より遅れているか、費用を使いすぎているかを見分けます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/project-schedule/" data-analytics-event="material_click" data-material-id="it-passport-project-schedule" data-click-location="related_lessons">
+            <strong>アローダイアグラムで作業日程を読む</strong>
+            <span>新メニューの公開準備を図にして、並行作業の完了まで何日かかるか、クリティカルパスを使って考えます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/#fe">基本情報の教材一覧</a></footer>
+</body>
+</html>
