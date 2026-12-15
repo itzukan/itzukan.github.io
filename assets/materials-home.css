@@ -1,16 +1,3 @@
-.materials-footer nav {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-}
-.materials-footer nav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--display-ink, #e0e9f6);
-  text-underline-offset: 4px;
-}
 .discovery-section { margin-top: 20px; }
 .discovery-section h2 { margin: 0 0 8px; font-size: 1.18rem; }
 .category-grid, .compact-links { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
@@ -34,8 +21,6 @@
   .compact-links a:has(small) { flex-direction: column; align-items: start; gap: .12rem; }
   .compact-links small { flex: none; }
 }
-.materials-footer { display: grid; justify-items: center; gap: 8px; }
-.materials-footer nav { justify-content: center; }
 #free-materials { scroll-margin-top: 20px; }
 
 .hero { margin: clamp(18px, 4vw, 40px) 0 16px; }

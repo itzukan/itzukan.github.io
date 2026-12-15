@@ -11,7 +11,7 @@
 <script defer src="./analytics-consent.js?v=1"></script><script defer src="/assets/analytics.js?v=sql-consent-1"></script>
 <script defer src="./reel-funnel.js?v=16"></script>
 <script defer src="/assets/material-next.js"></script>
-<link rel="stylesheet" href="/assets/materials-header.css?v=11"><script defer src="/assets/materials-header.js?v=11"></script><script defer src="/assets/material-pin-sync.js?v=15"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
+<link rel="stylesheet" href="/assets/materials-header.css?v=12"><script defer src="/assets/materials-header.js?v=11"></script><script defer src="/assets/material-pin-sync.js?v=15"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
 <body data-view="mission">
 <header data-library-header class="trial-site-header"><nav aria-label="教材メニュー">
 <a href="/materials/">IT図鑑トップ</a> <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
@@ -51,9 +51,9 @@
 </div></section></div><section id="deepLesson" class="panel" role="tabpanel" hidden aria-labelledby="lessonTab"><div class="lesson-return"><strong>詳細解説を読んでいます</strong><button id="returnToSql" type="button">← SQL入力に戻る</button></div><p class="step-label">READ & UNDERSTAND / 解いてから深める</p><div id="lessonContent"></div></section>
 
 <div class="bottom-nav"><button class="route-btn" id="prevMissionBottom" type="button">← 前の問題</button><a class="route-btn trial-chapter-link" id="chapterBottom" href="/materials/sql/course/learn/">体験の学習ホーム</a><button class="route-btn" id="nextMissionBottom" type="button">次の問題 →</button></div></div></main>
-<footer class="trial-footer">
+<div data-lesson-links role="navigation" aria-label="教材の関連リンク" class="trial-footer">
   <a href="/materials/sql/">無料SQL入門</a>
-</footer>
+</div>
 <dialog id="helpDialog" aria-labelledby="helpDialogTitle"><div class="help-dialog-head"><h2 id="helpDialogTitle"></h2><button id="closeHelp" type="button" aria-label="閉じる">✕</button></div><div id="helpDialogBody"></div></dialog>
 <script src="./trial-ui.js?v=trial-completion-1"></script>
 <script src="./autocomplete.js?v=trial-parity-1"></script>
@@ -62,4 +62,20 @@
   <p>このページの使われ方を改善するため、許可した場合にだけ Google Analytics を使います。許可せずに問題を解けます。</p>
   <p><button type="button" id="sql-analytics-allow">許可する</button> <button type="button" id="sql-analytics-deny">許可しない・取り消す</button></p>
   <p id="sql-analytics-status" role="status">アクセス解析：無効です</p>
-</details></body></html>
+</details><footer class="materials-footer">
+  <nav aria-label="フッターメニュー">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/practice/">IT資格道場</a>
+    <a href="/materials/all/">全教材</a>
+    <a href="https://premium.itzukan.com/">有料教材</a>
+    <a href="https://www.instagram.com/itzukan/">Instagram</a>
+    <a href="https://www.youtube.com/@itzukan">YouTube</a>
+  </nav>
+  <strong id="sister-sites">姉妹サイト</strong>
+  <nav aria-labelledby="sister-sites">
+    <a href="https://nazejinrui.github.io/">なぜ人類：歴史を地図と絵本で読む</a>
+    <a href="https://nazesoccer.github.io/">なぜサッカー：名勝負と戦術を動く図で見る</a>
+  </nav>
+  <small>© IT図鑑</small>
+</footer>
+</body></html>

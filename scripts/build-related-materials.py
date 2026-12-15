@@ -383,7 +383,7 @@ def insert_page(source, block):
         return re.sub(r'^[ \t]*' + re.escape(START) + r'.*?' + re.escape(END),
                       lambda _: block, source, count=1, flags=re.M | re.S)
     main_end = source.rindex('</main>')
-    footer = source.find('<footer', source.index('<main'), main_end)
+    footer = source.find('<div data-lesson-links', source.index('<main'), main_end)
     insertion = main_end if footer == -1 else footer
     line_start = source.rfind('\n', 0, insertion) + 1
     if not source[line_start:insertion].strip():
