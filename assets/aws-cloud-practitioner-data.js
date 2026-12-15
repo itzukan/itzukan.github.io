@@ -1531,6 +1531,158 @@ window.itzukanIpaEditions = {
           "メモリ上のキャッシュに検索結果を置き、ヒットしたときのDBへの問い合わせを減らせます。"
         ],
         "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html"
+      },
+      {
+        "number": 82,
+        "category": "請求・料金・サポート",
+        "prompt": "市販ソフトの契約で、物理サーバーのソケット数を把握し、使うホストを自社で指定する必要がある。EC2で最も適した選択は？",
+        "choices": [
+          "Dedicated Instances",
+          "Dedicated Hosts",
+          "スポットインスタンス",
+          "Compute Savings Plans"
+        ],
+        "correct": 1,
+        "reasons": [
+          "他社と物理機器を共有しない構成ですが、ホスト単位の配置管理には制約があります。",
+          "専用の物理サーバーを割り当て、ソケット数やコア数を把握しながら配置を管理できます。",
+          "余剰キャパシティを使う選択で、物理ホストを指定する仕組みではありません。",
+          "利用額の約束による割引であり、物理ホストの可視性は変わりません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html"
+      },
+      {
+        "number": 83,
+        "category": "請求・料金・サポート",
+        "prompt": "来月のイベント当日、特定のアベイラビリティーゾーンで指定タイプのEC2を確実に起動したい。料金の割引より、そのゾーンで必要台数分の枠を先に確保することが目的だ。何を使うか？",
+        "choices": [
+          "リージョン指定のリザーブドインスタンス",
+          "AWS Budgets",
+          "スポットインスタンス",
+          "オンデマンドキャパシティ予約"
+        ],
+        "correct": 3,
+        "reasons": [
+          "リージョン単位の割引が目的で、特定ゾーンに枠は確保されません。",
+          "支出を監視します。サーバーの起動枠は確保しません。",
+          "空き状況に左右されるため、必要な枠の保証には使えません。",
+          "指定ゾーンの条件に合う容量を確保します。予約中は使っていない枠も費用の対象です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html"
+      },
+      {
+        "number": 84,
+        "category": "請求・料金・サポート",
+        "prompt": "毎月、複数アカウントで同じサービスを利用している。AWS Organizationsの一括請求で、対象サービスの数量割引にどのような利点があるか？",
+        "choices": [
+          "対象の利用量をまとめて料金階層の判定に使える場合がある",
+          "全サービスが一律に半額になる",
+          "利用量が最も少ないアカウントだけが課金される",
+          "参加アカウントごとにすべての無料枠が増える"
+        ],
+        "correct": 0,
+        "reasons": [
+          "個別では届かなかった数量区分に、組織全体で届くことがあります。対象サービスの条件に従います。",
+          "割引の対象や段階はサービスによって異なります。",
+          "ほかのアカウントの利用分も請求に含まれます。",
+          "一括請求はアカウント数だけ無料枠を増やす機能ではありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html"
+      },
+      {
+        "number": 85,
+        "category": "請求・料金・サポート",
+        "prompt": "クラウド移行の設計から実装までを委託できる、業界経験のあるAWSパートナー企業を探したい。候補を専門分野から探す入口は？",
+        "choices": [
+          "AWS Artifact",
+          "AWS Health Dashboard",
+          "AWS Partner Solutions Finder",
+          "AWS Pricing Calculator"
+        ],
+        "correct": 2,
+        "reasons": [
+          "監査報告書などの取得に使います。委託先の検索画面ではありません。",
+          "自社に影響するサービス障害や保守情報を確認できます。",
+          "AWSパートナーの専門分野や提供サービスから候補を調べられます。",
+          "想定する構成の費用を見積もるツールです。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html"
+      },
+      {
+        "number": 86,
+        "category": "請求・料金・サポート",
+        "prompt": "社内の設計チームが、AWSへの移行で繰り返し使える具体的なパターンや段階的な手順をまとめた公式資料を探している。どれが適切か？",
+        "choices": [
+          "AWSの請求書",
+          "AWS Prescriptive Guidance",
+          "AWS Service Health",
+          "Service Quotas"
+        ],
+        "correct": 1,
+        "reasons": [
+          "費用の内訳が中心で、移行の進め方は説明しません。",
+          "移行やシステムの現代化などに関する実践的なガイドやパターンを提供します。",
+          "サービスの稼働状況を調べる情報源です。",
+          "サービスの利用上限を確認する機能です。移行パターン集ではありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html"
+      },
+      {
+        "number": 87,
+        "category": "請求・料金・サポート",
+        "prompt": "個人情報や社内情報を含まない一般的なAWSの疑問について、ほかの利用者の公開回答を検索し、自分でも質問できる場所は？",
+        "choices": [
+          "AWS Support Centerの個別ケース",
+          "AWS Cost Explorer",
+          "AWS CloudTrail",
+          "AWS re:Post"
+        ],
+        "correct": 3,
+        "reasons": [
+          "アカウントの問い合わせをサポート担当者とやり取りする場所です。",
+          "利用額を分析する画面で、公開の質疑応答は行いません。",
+          "アカウントの操作履歴を記録します。他の利用者の回答を検索する機能はありません。",
+          "公開の技術質問と回答を共有できます。アカウント固有の情報は書き込まないようにします。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html"
+      },
+      {
+        "number": 88,
+        "category": "請求・料金・サポート",
+        "prompt": "機器の検査記録をS3に置く。元データから再作成でき、低頻度の参照時にはすぐ読めればよい。単一AZに保存することを許容する低頻度アクセス向けクラスは？",
+        "choices": [
+          "S3 One Zone-IA",
+          "S3 Standard-IA",
+          "S3 Glacier Deep Archive",
+          "S3 Standard"
+        ],
+        "correct": 0,
+        "reasons": [
+          "一つのAZに保管する低頻度アクセス向けのクラスです。AZを失った場合に再作成できるデータ向けです。",
+          "低頻度アクセス向けですが、複数のAZにまたがって保管します。",
+          "取り出す前に復元を待つため、すぐ読める条件に合いません。",
+          "頻繁なアクセスを想定した複数AZのクラスです。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html"
+      },
+      {
+        "number": 89,
+        "category": "請求・料金・サポート",
+        "prompt": "社内から毎日1GBずつS3 Standardへ通常のインターネット経由でアップロードする。ダウンロードは行わない。保存料以外に、ファイルを細かく分けて送るほど増えやすい費用は？",
+        "choices": [
+          "利用者ごとのS3ログイン料金",
+          "ファイルごとに確保する仮想マシン料金",
+          "PUTリクエスト料金",
+          "S3からインターネットへのデータ転送料"
+        ],
+        "correct": 2,
+        "reasons": [
+          "S3の通常の料金は、ログイン利用者の人数で決まりません。",
+          "S3に直接保存するために自社のEC2を起動する必要はありません。",
+          "1ファイルを1回のPUTで送る場合、同じ合計容量でもファイル数が増えればリクエスト数が増えます。",
+          "今回の転送方向はS3へのアップロードです。利用者への配信は行っていません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html"
       }
     ]
   }
