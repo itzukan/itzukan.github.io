@@ -608,6 +608,234 @@ window.itzukanIpaEditions = {
           "既存の基盤モデルを引き継いで調整する条件に合いません。"
         ],
         "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
+      },
+      {
+        "number": 33,
+        "category": "AIと機械学習の基礎",
+        "prompt": "通信販売の注文で、AIが追加確認の対象にした50件のうち、本当に確認が必要だったのは40件。この80%に当たる指標は？",
+        "choices": [
+          "正解率",
+          "再現率",
+          "平均絶対誤差",
+          "適合率"
+        ],
+        "correct": 3,
+        "reasons": [
+          "全注文について、確認が不要と正しく判定した件数も含めて求めます。",
+          "実際に確認が必要な全注文が分母です。見逃しの件数も必要です。",
+          "数値予測のずれの大きさを扱う指標です。",
+          "確認対象と予測した50件を分母に、正しく対象にした40件を割ります。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html"
+      },
+      {
+        "number": 34,
+        "category": "AIと機械学習の基礎",
+        "prompt": "リサイクル店で、商品の状態や使用年数から中古品の買取金額を円単位で予測したい。過去の買取金額を正解例にする。どの課題に当たるか？",
+        "choices": [
+          "二値分類",
+          "回帰",
+          "クラスタリング",
+          "物体検出"
+        ],
+        "correct": 1,
+        "reasons": [
+          "買い取るかどうかなど、二つの区分に分ける課題に合います。",
+          "金額のように大小や差に意味がある数値を予測します。",
+          "正解の金額を与えず、似た品をまとめる用途です。",
+          "写真の中の対象物と位置を見つける課題です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html"
+      },
+      {
+        "number": 35,
+        "category": "AIと機械学習の基礎",
+        "prompt": "倉庫ロボットを仮想環境で練習させる。短時間で目的地に着けば加点し、遠回りをすれば減点する。行動を繰り返して得点の合計を増やす学習方法は？",
+        "choices": [
+          "強化学習",
+          "教師あり学習による分類",
+          "クラスタリング",
+          "次元削減"
+        ],
+        "correct": 0,
+        "reasons": [
+          "行動の結果として報酬を受け取り、累積報酬が増えるように行動方針を学びます。",
+          "各場面で正解の動作ラベルを与えて分類させる条件ではありません。",
+          "似た状態をまとめるだけでは、報酬を最大化する行動を学べません。",
+          "情報を少数の変数で表す処理です。行動の評価方法を表しません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html"
+      },
+      {
+        "number": 36,
+        "category": "生成AIの基礎",
+        "prompt": "展示会の案内AIを試作する。初月は利用が数日間だけで、モデルの処理能力を事前に確保する要件はない。利用モデルは入出力トークン課金に対応する。試作期間の固定負担を避けるには？",
+        "choices": [
+          "期間を決めて推論能力を予約する",
+          "自前のGPUサーバーを常時稼働させる",
+          "オンデマンド推論で使った分を支払う",
+          "最初に独自モデルを一から学習する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "一定の処理能力を確保したい用途に向きますが、使わない期間の負担が生じ得ます。",
+          "利用のない日にも稼働時間に応じた費用がかかります。",
+          "モデルの処理能力を事前に購入せず、実際の入出力に応じて試せます。",
+          "試作前に学習用の計算資源やデータの費用が必要です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      },
+      {
+        "number": 37,
+        "category": "生成AIの基礎",
+        "prompt": "カタログ制作で「木の机の上に青いマグカップ」という指示から、撮影していない商品イメージを新しく作りたい。直接使える機能は？",
+        "choices": [
+          "テキストからの画像生成",
+          "画像からの説明文生成",
+          "画像の類似検索",
+          "画像分類"
+        ],
+        "correct": 0,
+        "reasons": [
+          "文章で条件を指定し、それに合う画像を生成します。",
+          "画像を入力して文章を得るので、入出力の向きが逆です。",
+          "登録済み画像から似たものを探します。新しい構図を生成する処理ではありません。",
+          "画像に商品区分などのラベルを付ける機能です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      },
+      {
+        "number": 38,
+        "category": "生成AIの基礎",
+        "prompt": "店舗の案内AIが在庫検索と配送予定照会の両方を使う。モデルや接続先が増えても、利用できるツールの発見や呼び出しを共通の取り決めで行いたい。どれが該当するか？",
+        "choices": [
+          "ベクトル埋め込み",
+          "コンテキストウィンドウ",
+          "教師あり学習",
+          "Model Context Protocol（MCP）"
+        ],
+        "correct": 3,
+        "reasons": [
+          "検索用に内容の特徴を数値化します。ツールの接続規約にはなりません。",
+          "一度に扱える情報量の範囲です。ツールの呼び出し方は決めません。",
+          "正解例から学ぶ手法です。外部システムとの通信規約ではありません。",
+          "AIアプリから外部ツールなどを発見し、利用するための共通仕様です。接続先の権限管理は別途必要です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      },
+      {
+        "number": 39,
+        "category": "基盤モデルの活用",
+        "prompt": "会議要約を人が作った見本と比較する。見本に含まれる単語のうち、生成した要約にも現れる割合を測りたい。どれを使うか？",
+        "choices": [
+          "推論の平均応答時間",
+          "ROUGE-1の再現率",
+          "生成文のトークン数",
+          "BERTScoreによる意味の類似度"
+        ],
+        "correct": 1,
+        "reasons": [
+          "速さを測る値なので、文章の一致は評価できません。",
+          "見本の単語数を基準に、重複回数を考慮した単語の一致を測ります。言い換えは一致しないことがあります。",
+          "長さの目安です。同じ長さでも単語は異なることがあります。",
+          "文脈を踏まえた表現の近さを測るため、単語そのものの一致率とは異なります。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
+      },
+      {
+        "number": 40,
+        "category": "基盤モデルの活用",
+        "prompt": "旅費申請のアシスタントに、申請内容に応じて経路検索を使うか規程を検索するかを決めさせ、結果を見て必要な情報を追加で取得させたい。中心となる仕組みは？",
+        "choices": [
+          "毎回同じ文章を返す定型テンプレート",
+          "規程文書を一度だけ検索して要約する処理",
+          "許可されたツールを選択して実行するAIエージェント",
+          "経路検索の結果をまとめて保存するキャッシュ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "入力ごとに必要な処理を選び直せません。",
+          "回答の根拠は補えますが、結果を見て経路検索などを追加実行する手順がありません。",
+          "目標と途中の結果に応じて次の処理を選べます。申請の確定などには別途承認を設けられます。",
+          "前の結果を再利用できますが、次に必要な処理を判断しません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
+      },
+      {
+        "number": 41,
+        "category": "責任あるAI",
+        "prompt": "問い合わせ分類モデルが、意味を保ったまま句読点や空白を少し変えるだけで別の部門へ振り分ける。優先して評価したい特性は？",
+        "choices": [
+          "透明性",
+          "頑健性",
+          "機密性",
+          "処理能力"
+        ],
+        "correct": 1,
+        "reasons": [
+          "仕組みや判断の根拠を利用者に説明できるかに関係します。",
+          "意味を変えない小さな入力の変化でも、期待する判定が保たれるかを調べます。",
+          "権限のない人が情報を見られないようにする性質です。",
+          "一定時間に処理できる件数に関係します。判定の一貫性を表す値ではありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html"
+      },
+      {
+        "number": 42,
+        "category": "責任あるAI",
+        "prompt": "観光案内AIの評価用アンケートをスマホアプリの利用者だけから集めた。窓口や電話だけを使う人の意見が抜ける。評価データの偏りを減らすには？",
+        "choices": [
+          "窓口や電話の利用者からも回答を集め、利用者構成と照らす",
+          "同じアプリの回答を複製して件数を増やす",
+          "回答を収集日時順からランダム順に変える",
+          "アプリ内だけで回答件数を10倍にする"
+        ],
+        "correct": 0,
+        "reasons": [
+          "抜けていた利用者層を含め、想定する利用者全体をどの程度代表しているか点検できます。",
+          "未収集の利用者層の意見は増えません。",
+          "順番を変えても回答者の構成は同じです。",
+          "件数が増えてもアプリを使わない層は含まれません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html"
+      },
+      {
+        "number": 43,
+        "category": "セキュリティとガバナンス",
+        "prompt": "社内FAQ向けAIを評価する。必要なのは相談の内容と回答の妥当性で、記入者の氏名や社員番号は不要だ。データ最小化に沿う準備は？",
+        "choices": [
+          "全項目を暗号化してそのまま評価に渡す",
+          "社員番号で並べ替えてから渡す",
+          "氏名を別の列にもコピーしておく",
+          "不要な項目を取り除き、自由記述の識別情報も点検する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "暗号化しても、不要な項目まで評価処理の対象になります。",
+          "並べ替えても不要な識別情報は残ります。",
+          "同じ情報の保存場所が増えます。",
+          "目的に必要な情報に絞り、本文に紛れた個人情報も確認します。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html"
+      },
+      {
+        "number": 44,
+        "category": "セキュリティとガバナンス",
+        "prompt": "AI用の文書を置くS3バケットについて、社内で定めた暗号化設定に合っているかを継続評価し、設定が変わった時期も追いたい。どれが適切か？",
+        "choices": [
+          "Amazon Macie",
+          "AWS Artifact",
+          "AWS Configの設定記録とルール",
+          "AWS Cost Explorer"
+        ],
+        "correct": 2,
+        "reasons": [
+          "オブジェクト内の機密データの発見に向きます。バケット設定の変更履歴が主な目的ではありません。",
+          "AWSの監査報告書を取得できます。自社バケットを個別に継続評価しません。",
+          "対象リソースの設定履歴を残し、指定したルールへの適合状況を確認できます。",
+          "料金や使用量を分析するためのサービスです。暗号化設定の適合判定はできません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html"
       }
     ]
   }
