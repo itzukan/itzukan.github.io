@@ -68,15 +68,16 @@
   }
 
   var sqlTrial = /^\/materials\/sql\/training-demo(?:\/|\/index\.html)$/.test(window.location.pathname);
-  var query = new URLSearchParams(window.location.search);
+  var apPractice = /^\/materials\/ap\/practice(?:\/|\/index\.html)$/.test(window.location.pathname);
+  var consentRequired = sqlTrial || apPractice;
   var markedQa = query.get('utm_source')?.trim().toLowerCase() === 'itzukan_qa' ||
     query.get('utm_medium')?.trim().toLowerCase() === 'qa';
-  var permitted = () => !sqlTrial || (typeof window.itzukanAnalyticsConsent === 'function' &&
+  var permitted = () => !consentRequired || (typeof window.itzukanAnalyticsConsent === 'function' &&
     window.itzukanAnalyticsConsent() && navigator.globalPrivacyControl !== true &&
     navigator.doNotTrack !== '1' && !markedQa);
   var initialized = false;
   function sync() {
-    if (sqlTrial) window['ga-disable-G-J0PDHL2KZL'] = !permitted();
+    if (consentRequired) window['ga-disable-G-J0PDHL2KZL'] = !permitted();
     if (initialized || !permitted()) return;
     initialized = true;
     window.dataLayer = window.dataLayer || [];
@@ -91,6 +92,12 @@
   }
   sync();
   if (sqlTrial) window.addEventListener('itzukan:sql-consent', sync);
+  if (apPractice) {
+    window.addEventListener('itzukan:ap-consent', sync);
+    window.addEventListener('itzukan:ap-first-answer', function () {
+      if (permitted() && initialized) window.gtag('event', 'ap_practice_first_answer');
+    });
+  }
 
   document.addEventListener('click', function (event) {
     if (!permitted()) return;
