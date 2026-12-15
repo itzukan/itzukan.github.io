@@ -526,6 +526,91 @@
           "一度の認証で複数のアプリを使いやすくします。追加認証が必要な場所を決める機能ではありません。"
         ],
         "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 37,
+        "category": "クラウドの概念",
+        "prompt": "Windows Serverの仮想マシンをAzureで借りた。Azure側がホストを保守している場合でも、仮想マシン内のWindows Updateは原則として誰の担当か？",
+        "choices": [
+          "クラウド利用者",
+          "Microsoftのデータセンター担当者",
+          "接続回線を提供する通信事業者"
+        ],
+        "correct": 0,
+        "reasons": [
+          "IaaSでは仮想マシン内のゲストOSを利用者が管理します。更新の自動化を構成する場合も、適用方針は利用者が決めます。",
+          "Microsoftは物理設備と仮想化基盤を管理しますが、利用者のゲストOSの更新とは責任が異なります。",
+          "回線提供者は通信を提供します。仮想マシン内のOSは管理しません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 38,
+        "category": "クラウドの概念",
+        "prompt": "取引先との契約で、業務基盤を一つの組織だけが使用するクラウドに置くことが求められた。設置場所ではなく、利用する組織の範囲で分類するとどれか？",
+        "choices": [
+          "パブリッククラウド",
+          "プライベートクラウド",
+          "ハイブリッドクラウド"
+        ],
+        "correct": 1,
+        "reasons": [
+          "一般の顧客にサービスを提供するモデルです。特定組織専用のクラウドとは異なります。",
+          "一つの組織が専用で使うクラウドです。自社内だけでなく外部施設にも設置できます。",
+          "パブリッククラウドとプライベートクラウドを組み合わせて使うモデルです。専用という条件だけでは該当しません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 39,
+        "category": "クラウドの概念",
+        "prompt": "勤怠管理を始めたい。開発やサーバー管理はせず、提供済みの勤怠アプリをブラウザーから社員が使う。利用するサービスの分類は？",
+        "choices": [
+          "PaaS",
+          "IaaS",
+          "SaaS"
+        ],
+        "correct": 2,
+        "reasons": [
+          "アプリを開発・実行するための基盤を提供します。完成済みの勤怠アプリの利用とは異なります。",
+          "仮想サーバーなどの基盤を借り、自分でOSやアプリを運用する形です。",
+          "完成したソフトウェアをサービスとして利用する形なので、勤怠アプリの利用が当てはまります。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 40,
+        "category": "クラウドの概念",
+        "prompt": "社内向けの検証サーバーは数時間使う日と、まったく使わない日がある。計算リソースを使った分だけ支払うという考え方はどれか？",
+        "choices": [
+          "従量課金",
+          "初期一括購入",
+          "固定額課金"
+        ],
+        "correct": 0,
+        "reasons": [
+          "使用量に応じて料金が変わります。ディスクなど別の項目の料金は、計算リソースと分けて確認します。",
+          "機器を先に買う方法で、使った時間に比例して購入額が変わるわけではありません。",
+          "期間ごとに一定額を払う方式です。利用量に応じて金額が変わる方式とは異なります。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 41,
+        "category": "クラウドの概念",
+        "prompt": "以前と同じ処理負荷をかけたとき、事前に決めた時間内に応答できるかを見積もり、再現できるようにしたい。最も近いクラウドの利点はどれか？",
+        "choices": [
+          "弾力性",
+          "性能の予測可能性",
+          "高可用性"
+        ],
+        "correct": 1,
+        "reasons": [
+          "需要に応じてリソースを増減する特性です。一定の負荷で応答時間を見通すことが目的の場面とは異なります。",
+          "負荷試験や観測で性能を把握し、同じ条件で期待どおりに動くかを見通せることです。クラウド利用だけで性能が保証されるという意味ではありません。",
+          "障害やメンテナンスがあってもサービスを使えるようにする特性です。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
       }
     ] }
   };
