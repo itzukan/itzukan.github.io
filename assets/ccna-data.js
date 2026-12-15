@@ -680,6 +680,234 @@ window.itzukanIpaEditions = {
           "アプリが利用する通信の取り決めを扱います。ルーターの転送処理を担う区分ではありません。"
         ],
         "reference": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=4"
+      },
+      {
+        "number": 36,
+        "category": "ネットワークの基礎",
+        "prompt": "データセンターで各リーフスイッチを全スパインスイッチに接続した。同じ層の機器同士は直結しない。異なるリーフ間を最短で結ぶ経路は？",
+        "choices": [
+          "リーフ同士を直接通る",
+          "リーフ→スパイン→リーフ",
+          "リーフ→スパイン→スパイン→リーフ",
+          "必ず拠点外のWANを経由する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "同じ層の機器を結ぶ回線がありません。",
+          "双方のリーフが同じスパインに接続されているため、中継は1台です。",
+          "スパイン同士の直結が必要になる経路です。",
+          "データセンター内の接続だけで両リーフ間を結べます。"
+        ],
+        "reference": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=1"
+      },
+      {
+        "number": 37,
+        "category": "ネットワークの基礎",
+        "prompt": "仮想マシンを複数動かす場合と比べて、同一ホスト上の一般的なLinuxコンテナ同士が共有するものは？",
+        "choices": [
+          "アプリの全設定",
+          "すべてのプロセスの一覧",
+          "書き込み可能なファイルの全内容",
+          "ホストOSのカーネル"
+        ],
+        "correct": 3,
+        "reasons": [
+          "コンテナごとに異なる設定を渡せます。",
+          "通常は名前空間によってプロセスの見える範囲を分けます。",
+          "個別の書き込み層があり、共有したい領域は別に指定します。",
+          "各コンテナがホストのカーネルを利用します。仮想マシンでは各ゲストOSが自分のカーネルを動かします。"
+        ],
+        "reference": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=2"
+      },
+      {
+        "number": 38,
+        "category": "ネットワークの基礎",
+        "prompt": "複数拠点のサーバーに同じIPv6アドレスを割り当て、経路選択で最も近い1拠点に要求を届ける方式は？",
+        "choices": [
+          "エニーキャスト",
+          "マルチキャスト",
+          "ブロードキャスト",
+          "リンクローカル通信"
+        ],
+        "correct": 0,
+        "reasons": [
+          "同じ宛先を複数拠点から通知し、経路上の近さで一つが選ばれます。",
+          "グループに参加した複数の受信者に配信します。",
+          "同じ範囲の全員に送る考え方で、IPv6にはブロードキャストがありません。",
+          "同じリンク内に範囲が限られ、離れた拠点の選択には使えません。"
+        ],
+        "reference": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=2"
+      },
+      {
+        "number": 39,
+        "category": "ネットワークアクセス",
+        "prompt": "隣り合う3教室で2.4GHz帯の無線LANを使う。チャネル幅20MHz、利用可能範囲1〜11で、周波数の重なりを避ける組合せは？",
+        "choices": [
+          "1・2・3",
+          "1・6・7",
+          "1・6・11",
+          "1・10・11"
+        ],
+        "correct": 2,
+        "reasons": [
+          "隣の番号とは中心周波数が5MHzしか離れず、大きく重なります。",
+          "6と7が隣り合っているため重なります。",
+          "中心周波数の間隔がそれぞれ25MHzになり、20MHz幅を分けて使えます。",
+          "1からは離れていても10と11が重なります。"
+        ],
+        "reference": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=2"
+      },
+      {
+        "number": 40,
+        "category": "ネットワークアクセス",
+        "prompt": "同じVLANの端末宛てにユニキャストフレームが届いた。宛先MACアドレスは未学習。通常のスイッチが転送する範囲は？",
+        "choices": [
+          "受信ポートだけ",
+          "受信ポートを除く同一VLANの転送可能なポート",
+          "別のVLANも含む全ポート",
+          "常に上位ルーターのポートだけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "受信したポートに同じフレームを送り返しません。",
+          "宛先の位置が不明なので、同じVLAN内でフラッディングします。",
+          "VLANごとに転送範囲は分かれています。",
+          "スイッチは未知の宛先を一律にルーターへ渡す動作はしません。"
+        ],
+        "reference": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=2"
+      },
+      {
+        "number": 41,
+        "category": "ネットワークアクセス",
+        "prompt": "同じスイッチに接続した営業部と総務部のPCは、別々のVLANとIPサブネットに属する。両者がIPで通信するために必要な機能は？",
+        "choices": [
+          "VLAN間ルーティング",
+          "リンクの束ね合わせ",
+          "隣接機器の自動検出",
+          "MACアドレスの学習だけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ルーターやL3スイッチが、異なるサブネット間でパケットを転送します。",
+          "帯域や冗長性を確保しますが、サブネット間の転送は行いません。",
+          "接続相手を把握できますが、転送経路は提供しません。",
+          "同一VLAN内の転送先を覚える動作です。別VLANには渡せません。"
+        ],
+        "reference": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=2"
+      },
+      {
+        "number": 42,
+        "category": "IP接続",
+        "prompt": "IPv6の宛先2001:db8:10::5の1台だけを指定するホスト経路のプレフィックス長は？",
+        "choices": [
+          "/32",
+          "/64",
+          "/127",
+          "/128"
+        ],
+        "correct": 3,
+        "reasons": [
+          "IPv4なら1台を表しますが、IPv6では残り96ビットが可変です。",
+          "一般的なIPv6サブネットの長さで、複数の端末を含みます。",
+          "末尾1ビットが変化できるため二つのアドレスを含みます。",
+          "IPv6アドレスの全128ビットを固定し、一つだけに一致します。"
+        ],
+        "reference": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=3"
+      },
+      {
+        "number": 43,
+        "category": "IP接続",
+        "prompt": "支店ルーターの経路表に「宛先 192.0.2.0/24、次ホップ 198.51.100.1」とある。NATなしで192.0.2.8へ送るとき、次ホップが示すものは？",
+        "choices": [
+          "最終的に受け取る端末",
+          "送信元端末のIPアドレス",
+          "次にパケットを渡すルーターのIPアドレス",
+          "宛先のサブネットマスク"
+        ],
+        "correct": 2,
+        "reasons": [
+          "最終宛先は192.0.2.8です。",
+          "次ホップは送信元を特定する欄ではありません。",
+          "198.51.100.1に中継を頼みます。パケットの宛先IPは192.0.2.8のままです。",
+          "マスクに対応するのは宛先の末尾にある/24です。"
+        ],
+        "reference": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=3"
+      },
+      {
+        "number": 44,
+        "category": "IPサービス",
+        "prompt": "拠点の送信速度が契約帯域を一時的に超える。超過分を可能な範囲でキューにためて後から送信し、速度を平準化する処理は？",
+        "choices": [
+          "シェーピング",
+          "ポリシング",
+          "分類",
+          "マーキング"
+        ],
+        "correct": 0,
+        "reasons": [
+          "送信を遅らせて流量を整えます。バッファには上限があります。",
+          "超過分を破棄したり印を変えたりします。後で送るために待たせる処理とは異なります。",
+          "通信を種類ごとに分けるだけでは送信速度は変わりません。",
+          "優先度などの印を付けます。待ち時間はそれだけでは制御できません。"
+        ],
+        "reference": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=4"
+      },
+      {
+        "number": 45,
+        "category": "IPサービス",
+        "prompt": "機器のsyslogで重大度0〜4だけを記録する。次のうち記録されるメッセージは？",
+        "choices": [
+          "5 Notice",
+          "3 Error",
+          "6 Informational",
+          "7 Debug"
+        ],
+        "correct": 1,
+        "reasons": [
+          "通常だが重要な通知です。5は対象範囲の外です。",
+          "数値が小さいほど重大です。3は0〜4に含まれます。",
+          "一般的な情報で、指定した上限4を超えます。",
+          "詳細なデバッグ情報は重大度の数値が最も大きく、対象外です。"
+        ],
+        "reference": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=4"
+      },
+      {
+        "number": 46,
+        "category": "セキュリティの基礎",
+        "prompt": "ネットワーク機器で、担当者がいつ作業を始め、どの操作をしたかを後で確認したい。AAAで利用記録を残す役割は？",
+        "choices": [
+          "認証",
+          "認可",
+          "アカウンティング",
+          "暗号化"
+        ],
+        "correct": 2,
+        "reasons": [
+          "接続する人の本人確認を行います。",
+          "その人に許可する操作を決定します。",
+          "操作や接続時間などの利用実績を記録し、事後確認に使います。",
+          "通信内容を第三者に読まれにくくします。操作履歴を作る役割ではありません。"
+        ],
+        "reference": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=4"
+      },
+      {
+        "number": 47,
+        "category": "自動化とプログラマビリティ",
+        "prompt": "管理システムが返したJSONで、ポートの有効状態を文字列ではなく真偽値で表す値はどれか。",
+        "choices": [
+          "\"true\"",
+          "1",
+          "True",
+          "true"
+        ],
+        "correct": 3,
+        "reasons": [
+          "引用符で囲むと文字列です。",
+          "数値の1です。JSONの真偽値とは型が違います。",
+          "JSONでは真偽値を小文字で書きます。",
+          "引用符なしの小文字で表すのがJSONの真偽値です。無効ならfalseを使えます。"
+        ],
+        "reference": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=4"
       }
     ]
   }
