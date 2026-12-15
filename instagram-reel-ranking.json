@@ -1,75 +1,75 @@
 {
   "account": "itzukan",
-  "generatedAt": "2026-12-15T01:19:43.710714+09:00",
+  "generatedAt": "2026-12-16T05:51:50.909901+09:00",
   "periods": {
     "week": {
-      "from": "2026-12-09",
-      "to": "2026-12-15",
+      "from": "2026-12-10",
+      "to": "2026-12-16",
       "items": [
+        {
+          "url": "https://www.instagram.com/reel/Dg8sJlBPmK1/",
+          "publishedAt": "2026-12-15T08:59:51+09:00",
+          "views": 836,
+          "title": "自宅のPCがスリープ中。別の端末から起こせる？"
+        },
         {
           "url": "https://www.instagram.com/reel/Dg3iqg0T6Qx/",
           "publishedAt": "2026-12-13T09:00:52+09:00",
-          "views": 476,
+          "views": 483,
           "title": "会社の売上データにアクセスするためのトークンが漏れたら、別のPCでも売上を見られる？🤔"
         },
         {
           "url": "https://www.instagram.com/reel/Dgv0S-cuw7u/",
           "publishedAt": "2026-12-10T09:00:58+09:00",
-          "views": 395,
+          "views": 401,
           "title": "ネットショップのサーバーを2台にしても、片方が止まったとき、本当に注文できる？"
-        },
-        {
-          "url": "https://www.instagram.com/reel/DgyY79Ss02Y/",
-          "publishedAt": "2026-12-11T08:59:36+09:00",
-          "views": 307,
-          "title": "自宅から会社のサイトへ。パスワードを会社のサーバーに渡さずに、ログインできるのでしょうか？"
         }
       ]
     },
     "month": {
-      "from": "2026-11-16",
-      "to": "2026-12-15",
+      "from": "2026-11-17",
+      "to": "2026-12-16",
       "items": [
         {
           "url": "https://www.instagram.com/reel/Df5wwTwAERe/",
           "publishedAt": "2026-11-19T09:11:38+09:00",
-          "views": 15833,
+          "views": 15834,
           "title": "会社PCでWebサイトを開くとき、"
         },
         {
           "url": "https://www.instagram.com/reel/DgOWCQys-Re/",
           "publishedAt": "2026-11-27T09:01:36+09:00",
-          "views": 11724,
+          "views": 11734,
           "title": "会社のPCを自宅から操作したい。VPNにつなげば、会社の画面も表示される？💻"
         },
         {
           "url": "https://www.instagram.com/reel/DglhFmFu3WC/",
           "publishedAt": "2026-12-06T09:00:40+09:00",
-          "views": 4005,
+          "views": 4013,
           "title": "同じサーバーなのに、Webと管理用の接続はどうやって区別する？🤔"
         }
       ]
     },
     "sixMonths": {
-      "from": "2026-06-16",
-      "to": "2026-12-15",
+      "from": "2026-06-17",
+      "to": "2026-12-16",
       "items": [
         {
           "url": "https://www.instagram.com/reel/DfinqZODh4n/",
           "publishedAt": "2026-11-10T09:29:39+09:00",
-          "views": 72004,
+          "views": 72010,
           "title": "自宅にいるのに、"
         },
         {
           "url": "https://www.instagram.com/reel/Df5wwTwAERe/",
           "publishedAt": "2026-11-19T09:11:38+09:00",
-          "views": 15833,
+          "views": 15834,
           "title": "会社PCでWebサイトを開くとき、"
         },
         {
           "url": "https://www.instagram.com/reel/DgOWCQys-Re/",
           "publishedAt": "2026-11-27T09:01:36+09:00",
-          "views": 11724,
+          "views": 11734,
           "title": "会社のPCを自宅から操作したい。VPNにつなげば、会社の画面も表示される？💻"
         }
       ]
