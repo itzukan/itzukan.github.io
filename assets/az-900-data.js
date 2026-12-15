@@ -951,6 +951,210 @@
           "表示名の文字数は仮想マシンの利用単価を決める要素ではありません。"
         ],
         "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 62,
+        "category": "Azure のアーキテクチャとサービス",
+        "prompt": "あるリージョン内の可用性ゾーン一つが停止しても、商品画像を読み書きできるようにしたい。画像の複製先は同じリージョン内に限定する。対応リージョンのAzure Storageでどれを選ぶか？",
+        "choices": [
+          "ローカル冗長ストレージ（LRS）",
+          "ゾーン冗長ストレージ（ZRS）",
+          "地理冗長ストレージ（GRS）"
+        ],
+        "correct": 1,
+        "reasons": [
+          "一つの物理的な場所の中で複製します。複数の可用性ゾーンにはまたがりません。",
+          "同一リージョンの複数ゾーンに同期して複製します。",
+          "別のリージョンにも複製されるため、保存地域の条件に合いません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 63,
+        "category": "Azure のアーキテクチャとサービス",
+        "prompt": "支店の担当者がデスクトップアプリでAzureの複数のストレージアカウントを一覧し、BLOBを選んでダウンロードしたい。コマンド入力は避けたい。どれが合うか？",
+        "choices": [
+          "AzCopy",
+          "Azure File Sync",
+          "Azure Storage Explorer"
+        ],
+        "correct": 2,
+        "reasons": [
+          "コマンドラインでデータを転送するためのツールです。",
+          "Windows ServerとAzureファイル共有を同期する用途です。BLOBを個別に選ぶ画面ではありません。",
+          "デスクトップの画面でアカウントやコンテナーをたどり、ファイルを選択して転送できます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 64,
+        "category": "Azure のアーキテクチャとサービス",
+        "prompt": "社内向けWebアプリと、データ処理用サーバーのアドレス範囲を分けたい。どちらも同じAzure仮想ネットワーク内に置く。何を二つ作るか？",
+        "choices": [
+          "サブネット",
+          "管理グループ",
+          "可用性セット"
+        ],
+        "correct": 0,
+        "reasons": [
+          "仮想ネットワークのアドレス空間を重複しない範囲に分けられます。通信の制限には別途規則が必要です。",
+          "複数のサブスクリプションをまとめる仕組みで、アドレス空間を分割しません。",
+          "仮想マシンを障害や更新の影響が分かれるように配置します。IPアドレスの範囲は決めません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 65,
+        "category": "Azure のアーキテクチャとサービス",
+        "prompt": "既存の社内アプリがLDAPとKerberosに依存している。Azure上に移した後もドメイン参加を使い、ドメインコントローラーの保守は自社で行わない。どれが合うか？",
+        "choices": [
+          "Microsoft Entra ID単体",
+          "Microsoft Entra Domain Services",
+          "Azure仮想マシンに自社で構築するドメインコントローラー"
+        ],
+        "correct": 1,
+        "reasons": [
+          "クラウドのID管理を担いますが、従来のドメイン参加やLDAPをそのまま提供する構成にはなりません。",
+          "ドメイン参加やLDAP、Kerberosなどをマネージドサービスとして利用できます。",
+          "要件の機能を持たせられますが、仮想マシンやドメインコントローラーの保守が自社に残ります。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 66,
+        "category": "Azure のアーキテクチャとサービス",
+        "prompt": "営業担当者が会社のネットワークからアクセスした場合も、それだけでは信頼せず、IDや端末の状態などを確認して必要な範囲だけ許可する。何の考え方か？",
+        "choices": [
+          "高可用性",
+          "地理冗長化",
+          "ゼロトラスト"
+        ],
+        "correct": 2,
+        "reasons": [
+          "故障時もサービスを継続できるようにする考え方です。",
+          "別の地域にデータを複製します。アクセスを許可する条件とは異なります。",
+          "接続した場所だけに頼らず、明示的な検証と最小限の権限を重視します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 67,
+        "category": "Azure のアーキテクチャとサービス",
+        "prompt": "倉庫の入退室管理、社員の認証、アプリの権限管理、保存データの暗号化を重ね、一つの対策に問題があっても他の対策で影響を抑える。この方針は？",
+        "choices": [
+          "多層防御",
+          "負荷分散",
+          "水平スケーリング"
+        ],
+        "correct": 0,
+        "reasons": [
+          "物理的な対策からデータの保護まで、異なる層で備えます。",
+          "リクエストを複数の処理先に振り分ける仕組みです。",
+          "サーバーなどの台数を変えて処理能力を調整します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 68,
+        "category": "Azure のアーキテクチャとサービス",
+        "prompt": "Azureで稼働する仮想マシンやストレージのセキュリティ対策をまとめて点検し、構成を改善する推奨事項を確認したい。クラウドのセキュリティ態勢管理を担うサービスは？",
+        "choices": [
+          "Azure Service Health",
+          "Azure Cost Management",
+          "Microsoft Defender for Cloud"
+        ],
+        "correct": 2,
+        "reasons": [
+          "サービス障害や予定メンテナンスなど、自社に関係する稼働情報を伝えます。",
+          "利用額の分析や予算の管理が目的です。",
+          "クラウドリソースのセキュリティ態勢を評価し、改善点を示します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 69,
+        "category": "Azure のアーキテクチャとサービス",
+        "prompt": "注文処理アプリを、必要なライブラリと一緒にイメージにまとめて環境間で移したい。ホストのOSカーネルを共有し、アプリごとにゲストOSを用意しない。どの方式か？",
+        "choices": [
+          "仮想マシン",
+          "コンテナー",
+          "物理サーバーの専有"
+        ],
+        "correct": 1,
+        "reasons": [
+          "各マシンがゲストOSを持ちます。",
+          "アプリと依存関係をひとまとめにし、互換性のあるホストのカーネルを共有します。",
+          "物理マシンの割り当て方法です。アプリをイメージにまとめて実行する方式を示しません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 70,
+        "category": "Azure の管理とガバナンス",
+        "prompt": "開発チームの全員に、特定のリソースグループとその配下だけを閲覧できる権限をまとめて設定したい。Azure RBACで閲覧者ロールを割り当てるスコープは？",
+        "choices": [
+          "対象のリソースグループ",
+          "上位のサブスクリプション全体",
+          "対象グループ内の仮想マシン1台"
+        ],
+        "correct": 0,
+        "reasons": [
+          "配下のリソースに権限が継承されます。同じサブスクリプション内の別グループには広がりません。",
+          "配下の他のリソースグループにも権限が届きます。",
+          "同じグループ内の他のリソースには権限が広がりません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 71,
+        "category": "Azure の管理とガバナンス",
+        "prompt": "サービスの一部が使えないという連絡が来た。Azure全体の状態や契約中のサービスの通知に加えて、該当する仮想マシン1台の稼働状態と過去の状態変化を調べたい。何を開くか？",
+        "choices": [
+          "Azure Status",
+          "Azure Resource Health",
+          "Azure料金計算ツール"
+        ],
+        "correct": 1,
+        "reasons": [
+          "広範囲の障害情報を公開する画面で、個々の仮想マシンの履歴は表示しません。",
+          "個別のリソースについて現在と過去の正常性を調べられます。",
+          "利用する構成の費用を見積もるツールです。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 72,
+        "category": "Azure の管理とガバナンス",
+        "prompt": "予約サイトの平均応答時間が5分間にわたって基準を超えたとき、当番へメールで知らせたい。Azure Monitorで準備する組合せは？",
+        "choices": [
+          "メトリックのグラフとダッシュボード",
+          "リソースロックとタグ",
+          "アラートルールとアクショングループ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "傾向を見られますが、表示するだけではメールを送りません。",
+          "誤操作防止や分類に使います。応答時間に連動した通知にはなりません。",
+          "ルールに時間やしきい値を設定し、アクショングループに通知方法を指定できます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 73,
+        "category": "Azure の管理とガバナンス",
+        "prompt": "開発部で月の利用額が予算の80%に達したら通知する設定をした。通知以外の自動処理は設定していない。80%に達した後、稼働中の仮想マシンはどうなるか？",
+        "choices": [
+          "通知が届き、仮想マシンはそのまま稼働する",
+          "通知と同時に全台が停止する",
+          "全台が自動的に安いサイズへ変わる"
+        ],
+        "correct": 0,
+        "reasons": [
+          "予算の通知だけではリソースは停止しません。停止には別の操作や自動化が必要です。",
+          "通知するしきい値は、仮想マシンの停止命令ではありません。",
+          "予算機能は、通知だけで稼働中の構成を変更しません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
       }
     ] }
   };
