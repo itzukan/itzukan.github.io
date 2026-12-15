@@ -952,6 +952,210 @@ window.itzukanIpaEditions = {
           "合計額だけでは高額商品と通常商品の比率が見えません。"
         ],
         "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 57,
+        "category": "データの基本概念",
+        "prompt": "文房具店では1回の会計で商品1種類ごとに売上明細を1行追加する。各行には商品コード、単価、個数がある。この表の1行は何を表すか？",
+        "choices": [
+          "全商品の価格を決める規則",
+          "個数という一つの列",
+          "販売明細1件のレコード"
+        ],
+        "correct": 2,
+        "reasons": [
+          "価格の決め方ではなく、販売した商品の単価などが記録されています。",
+          "個数は各行にある一つの項目です。行全体には商品コードや単価も含まれます。",
+          "1件について複数の項目の値をまとめたものがレコードです。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 58,
+        "category": "データの基本概念",
+        "prompt": "商品名、単価、在庫数を型の決まった列に分け、同じ並びで全商品を1件ずつ保存する。この表の分類は？",
+        "choices": [
+          "非構造化データ",
+          "構造化データ",
+          "半構造化データ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "録音や画像など、業務項目に分けた固定の表を前提にしないデータが代表例です。",
+          "商品ごとにどの列に何の値が入るかが定義されています。",
+          "JSONのように項目や階層を柔軟に持てる表現が代表例です。今回は固定の表に整理されています。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 59,
+        "category": "データの基本概念",
+        "prompt": "問い合わせ件数の予測まで終わった。次は人件費の上限を守り、待ち時間がなるべく短くなるよう窓口ごとの配置人数を提案する。どの分析に当たるか？",
+        "choices": [
+          "処方的分析",
+          "記述的分析",
+          "診断的分析"
+        ],
+        "correct": 0,
+        "reasons": [
+          "制約を考慮しながら、具体的に取るべき行動を提案します。",
+          "先月の件数や平均待ち時間など、起きたことを集計します。",
+          "待ち時間が長くなった原因を探る段階に当たります。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 60,
+        "category": "データの基本概念",
+        "prompt": "口座振替の処理中に、別の集計処理がまだ確定していない引き落としを読まないようにする。トランザクションのどの性質に関係するか？",
+        "choices": [
+          "永続性",
+          "分離性",
+          "原子性"
+        ],
+        "correct": 1,
+        "reasons": [
+          "確定した変更が障害後も残ることを扱います。",
+          "並行する処理がどの段階の変更を参照できるかに関係します。未確定の値を読ませない分離レベルを選びます。",
+          "振替全体が成功するか取り消されるかという性質です。他の処理からの見え方は分離性で扱います。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 61,
+        "category": "リレーショナルデータ",
+        "prompt": "同じ講座に複数の人が参加でき、同じ人が複数の講座を受けられる。同じ人の同じ講座への二重登録だけを防ぎたい。受講表の主キーはどれがよいか？",
+        "choices": [
+          "受講者IDだけ",
+          "講座IDだけ",
+          "受講者IDと講座IDの組"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ある受講者が一度登録すると、別の講座に登録できなくなります。",
+          "一つの講座に二人目が登録できなくなります。",
+          "同じ組の重複だけが拒否されます。各IDが別の組で使われることは妨げません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 62,
+        "category": "リレーショナルデータ",
+        "prompt": "会員表には田中さんと林さんが1行ずついる。注文表には田中さんの注文が2件だけある。会員表から会員IDで注文表にLEFT JOINした。集約せずそのまま表示すると何行になるか？",
+        "choices": [
+          "3行",
+          "2行",
+          "1行"
+        ],
+        "correct": 0,
+        "reasons": [
+          "田中さんは注文に対応して2行、林さんも注文側の列がNULLの状態で1行残ります。",
+          "注文と一致した行だけを数えた値です。左側にある林さんの行も残ります。",
+          "注文のない会員だけを選ぶ条件は指定していません。田中さんの2件も表示されます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 63,
+        "category": "リレーショナルデータ",
+        "prompt": "返品受付のたびに、同じ複数のSQL文を実行して在庫と返金記録を更新する。受付番号を引数にしてデータベース側でまとめて呼び出したい。どれを作るか？",
+        "choices": [
+          "通常のビュー",
+          "ストアドプロシージャ",
+          "インデックス"
+        ],
+        "correct": 1,
+        "reasons": [
+          "問い合わせ結果を表のように参照する定義です。複数の更新処理を引数付きで実行する役割とは違います。",
+          "引数を受け取って複数の文を実行できます。更新を一括で確定するには中でトランザクションも管理します。",
+          "行を検索する効率を高めます。返金などの処理手順は定義できません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 64,
+        "category": "非リレーショナルデータ",
+        "prompt": "利用者ごとの設定を、会員IDを手掛かりに一つの値として保存・取得する。値の中身は検索せず、別のデータとの結合もしない。アクセスの仕方を最も直接表すデータモデルは？",
+        "choices": [
+          "キーと値の組",
+          "グラフ",
+          "星型の分析モデル"
+        ],
+        "correct": 0,
+        "reasons": [
+          "一つのキーから対応する値をそのまま取得します。",
+          "人同士の紹介関係など、つながりをたどる処理に向きます。",
+          "明細を日付や商品などの観点で分析する構造です。会員IDによる単純な取得には不要です。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 65,
+        "category": "非リレーショナルデータ",
+        "prompt": "Azure Storageで仮想ディスクのように、指定した位置のデータを何度も読み書きする。ランダムな位置の更新向けに設計されたBLOBの種類は？",
+        "choices": [
+          "追加BLOB",
+          "ブロックBLOB",
+          "ページBLOB"
+        ],
+        "correct": 2,
+        "reasons": [
+          "末尾へ順に追記するための形式です。すでに書いた位置を更新する条件に合いません。",
+          "ファイルやメディアの保存に向きます。ディスクのように位置を指定してページ単位で書き換える用途には別の形式が適します。",
+          "範囲を指定してページ単位で読み書きできるため、仮想ディスクなどに向きます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 66,
+        "category": "分析ワークロード",
+        "prompt": "受注明細が1行1商品になっている。注文Aに3商品、注文Bに2商品が記録されているとき、Power BIで重複を除いて注文の件数を出すには？",
+        "choices": [
+          "明細の行数を数える",
+          "注文IDを重複なしで数える",
+          "商品ごとの数量を合計する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "3行と2行で5になります。これは明細行の数です。",
+          "異なる注文IDはAとBの2件です。明細の多い注文も1件として扱えます。",
+          "購入された点数が求まります。注文の回数とは異なります。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 67,
+        "category": "分析ワークロード",
+        "prompt": "動画の視聴ログを5分ごとに区切り、各時刻を重ならない一つの区間だけに数えたい。時刻の区切り方は？",
+        "choices": [
+          "1分ごとに直近5分を集計する",
+          "視聴が途切れてから10分で区切る",
+          "開始時刻を含み終了時刻を含まない5分間を連続して並べる"
+        ],
+        "correct": 2,
+        "reasons": [
+          "前後の区間が4分重なるので、同じ視聴が何回も含まれます。",
+          "利用状況に応じて区間の長さが変わり、固定の5分になりません。",
+          "例えば10時05分の記録は、10時05分から始まる区間だけに入ります。このような区切りをタンブリングウィンドウと呼びます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 68,
+        "category": "分析ワークロード",
+        "prompt": "売上分析で「年→四半期→月」の順に、グラフから期間を掘り下げたい。日付の項目をどう準備するか？",
+        "choices": [
+          "年・四半期・月の順に階層を設定する",
+          "売上金額に通貨記号を付ける",
+          "年だけを記録して月の情報を削除する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ドリルダウンに対応するグラフで、年から四半期、さらに月へと詳細を確認できます。",
+          "金額の表示形式は変わりますが、時間の粒度は切り替わりません。",
+          "元の月が分からなくなり、月別の集計ができません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
       }
     ]
   }
