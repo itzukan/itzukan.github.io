@@ -1303,6 +1303,234 @@ window.itzukanIpaEditions = {
           "今後の利用料を見積もるツールで、個別請求の問い合わせは作成できません。"
         ],
         "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html"
+      },
+      {
+        "number": 70,
+        "category": "クラウドの概念",
+        "prompt": "AWSへの移行費用を比較している。現状の自社運用費をサーバー購入代だけで見積もった。比較漏れを減らすには？",
+        "choices": [
+          "クラウドの料金も初月だけにする",
+          "購入価格に利用者数を掛ける",
+          "同じ期間の電力・冷却・保守・運用費も含める",
+          "購入済みなので現状の運用費はゼロとする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "長期で発生する費用が抜け、比較期間がそろいません。",
+          "共用サーバーの購入費を人数分重複して数えることになります。",
+          "設備を使い続けるための支出も含め、両案で対象期間と費用の範囲をそろえます。",
+          "購入後も電力や保守などの費用は発生します。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain1.html"
+      },
+      {
+        "number": 71,
+        "category": "クラウドの概念",
+        "prompt": "月末を含む利用実績を見ると、仮想マシンのメモリやCPUには大幅な余裕がある。必要な性能を維持してサイズを適正化するには？",
+        "choices": [
+          "小さいタイプでピーク時の負荷を再現し、要件を満たせば変更する",
+          "同じサイズのまま長期の利用契約をする",
+          "毎月の予算を低く設定する",
+          "利用の少ない深夜のCPUだけで最小サイズを選ぶ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "利用実績と必要性能の両方を基にサイズを見直すのがライトサイジングです。",
+          "単価の割引は期待できますが、余分な容量は残ります。",
+          "予算を変えても仮想マシンの容量は変わりません。",
+          "月末の負荷やメモリ不足を見落とす可能性があります。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain1.html"
+      },
+      {
+        "number": 72,
+        "category": "クラウドの概念",
+        "prompt": "画像処理でCPUとGPUの候補を比較し、同じ時間内に処理できる画像数を測って適切な計算資源を選ぶ。最も直接関係する設計の柱は？",
+        "choices": [
+          "信頼性",
+          "セキュリティ",
+          "運用上の優秀性",
+          "パフォーマンス効率"
+        ],
+        "correct": 3,
+        "reasons": [
+          "障害が起きても処理を継続・復旧できるかが主な関心です。",
+          "データやシステムを保護するための柱です。",
+          "日々の運用や手順を改善する視点です。ここでの比較軸は処理能力です。",
+          "処理の特性に合うリソースを選び、求める性能を効率よく実現します。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain1.html"
+      },
+      {
+        "number": 73,
+        "category": "クラウドの概念",
+        "prompt": "事業部ごとに注文1件あたりのクラウド費用を集計し、同じ品質で費用を下げる案を検討する。主な評価軸に合う設計の柱は？",
+        "choices": [
+          "持続可能性",
+          "コスト最適化",
+          "信頼性",
+          "セキュリティ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "環境への影響が評価の中心です。今回は注文ごとの金額を比べています。",
+          "業務で得られる成果と支出の関係を測り、不要な費用を減らします。",
+          "障害への備えや復旧を扱います。評価指標は復旧時間などです。",
+          "権限や情報の保護を扱います。注文単価を評価する柱ではありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain1.html"
+      },
+      {
+        "number": 74,
+        "category": "クラウドの概念",
+        "prompt": "クラウドへの移行前に棚卸しをしたところ、利用者がいなくなった旧集計システムが見つかった。依存先がなく必要な記録も保管済みなら、不要な運用をなくす方針は？",
+        "choices": [
+          "現状維持（Retain）",
+          "そのまま移行（Rehost）",
+          "廃止（Retire）",
+          "再設計（Refactor）"
+        ],
+        "correct": 2,
+        "reasons": [
+          "現在の環境に残すため保守は続きます。",
+          "置き場所が変わってもシステムは動き続けます。",
+          "不要と確認したシステムを停止し、移行と継続運用の対象から外します。",
+          "構造を変えて使い続けるための開発が必要になります。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain1.html"
+      },
+      {
+        "number": 75,
+        "category": "クラウドの概念",
+        "prompt": "新しい業務ソフトをEC2上で試す。既存ライセンスはなく、対応する製品の使用料をインスタンス料金に含めたい。どの選択が適切か？",
+        "choices": [
+          "ライセンス込みのイメージを選ぶ",
+          "自社ライセンスの持ち込みを選ぶ",
+          "空の追加ディスクを購入する",
+          "料金アラートを設定する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "対象ソフトの使用料を含む料金で利用でき、対象分を別途持ち込む必要がありません。",
+          "持ち込める契約を既に持っていることが前提です。",
+          "容量を増やしてもソフトウェアの使用権は得られません。",
+          "支出を把握する機能で、ライセンス条件は変わりません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain1.html"
+      },
+      {
+        "number": 76,
+        "category": "クラウドの概念",
+        "prompt": "毎週作る研修環境で、手作業の設定漏れが繰り返されている。環境構築の自動化で直接期待できる改善は？",
+        "choices": [
+          "研修参加者の通信回線が速くなる",
+          "同じ定義を繰り返し使い、手順のばらつきを減らせる",
+          "研修中の利用料が無料になる",
+          "すべての障害が契約上の補償対象になる"
+        ],
+        "correct": 1,
+        "reasons": [
+          "構築手順は参加者の回線容量を変更しません。",
+          "検証済みの定義を再利用できます。定義自体の誤りにはテストが必要です。",
+          "自動構築しても、作成したリソースには料金が発生し得ます。",
+          "構築方法とサービスの補償条件は別です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain1.html"
+      },
+      {
+        "number": 77,
+        "category": "クラウド技術とサービス",
+        "prompt": "工場で装置の制御は自社設備に残し、AWSに送った稼働データを分析する。両環境を連携させた構成を何と呼ぶか。",
+        "choices": [
+          "全面的なクラウド移行",
+          "オンプレミスのみ",
+          "マルチリージョン構成",
+          "ハイブリッド構成"
+        ],
+        "correct": 3,
+        "reasons": [
+          "工場側の制御機能は自社設備で動いています。",
+          "分析処理がAWSで実行されています。",
+          "複数のAWSリージョンを利用する条件は示されていません。",
+          "自社環境とクラウドの役割を分け、連携して一つの業務を支えています。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html"
+      },
+      {
+        "number": 78,
+        "category": "クラウド技術とサービス",
+        "prompt": "録音済みの問い合わせ音声から、検索できる文字起こしを作りたい。音声を直接入力できるサービスは？",
+        "choices": [
+          "Amazon Transcribe",
+          "Amazon Polly",
+          "Amazon Translate",
+          "Amazon Comprehend"
+        ],
+        "correct": 0,
+        "reasons": [
+          "音声を認識してテキストに変換します。",
+          "文章を読み上げ音声にするので変換の向きが逆です。",
+          "テキストを別の言語に翻訳します。音声の書き起こしは前段で行います。",
+          "テキストを分析するため、録音のままでは使えません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html"
+      },
+      {
+        "number": 79,
+        "category": "クラウド技術とサービス",
+        "prompt": "大量のアンケートの英文コメントを、肯定的・否定的などに分類したい。学習コードを書かずに感情分析を使えるサービスは？",
+        "choices": [
+          "Amazon Textract",
+          "Amazon Polly",
+          "Amazon Comprehend",
+          "Amazon Rekognition"
+        ],
+        "correct": 2,
+        "reasons": [
+          "書類画像から文字や表を読み取ります。既に文字になった意見の感情は判定しません。",
+          "文字列を音声に変換します。",
+          "自然言語処理で文章の感情を分析し、判定結果とスコアを返せます。",
+          "画像や動画の分析を行います。文章の感情分析とは入力が異なります。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html"
+      },
+      {
+        "number": 80,
+        "category": "クラウド技術とサービス",
+        "prompt": "小売店が領収書のスキャン画像から、品目や合計額などを構造化して抽出したい。経費書類の解析機能があるのは？",
+        "choices": [
+          "Amazon Translate",
+          "Amazon Textract",
+          "Amazon Transcribe",
+          "Amazon S3"
+        ],
+        "correct": 1,
+        "reasons": [
+          "文章を翻訳しますが、画像の項目と金額の関係は抽出しません。",
+          "経費書類の画像から明細や合計などの項目と値を抽出できます。",
+          "音声をテキストに変換するため、領収書画像は対象外です。",
+          "画像を保管できますが、保管だけで明細には分解されません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html"
+      },
+      {
+        "number": 81,
+        "category": "クラウド技術とサービス",
+        "prompt": "通販サイトで同じ商品情報が短時間に何度も読み出される。元のDBは残し、よく使う検索結果をメモリ上に一時保存したい。何を追加するか？",
+        "choices": [
+          "Amazon Redshift",
+          "Amazon EBS",
+          "Amazon SQS",
+          "Amazon ElastiCache"
+        ],
+        "correct": 3,
+        "reasons": [
+          "大量データを分析するデータウェアハウスです。アプリの一時キャッシュとは用途が異なります。",
+          "仮想マシン向けのブロックストレージで、キャッシュサービスではありません。",
+          "処理依頼をキューにためます。同じキーで検索結果を繰り返し読み出す用途には向きません。",
+          "メモリ上のキャッシュに検索結果を置き、ヒットしたときのDBへの問い合わせを減らせます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html"
       }
     ]
   }
