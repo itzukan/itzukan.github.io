@@ -380,6 +380,234 @@ window.itzukanIpaEditions = {
           "アプリのログやメトリクスを監視します。第三者の監査報告書は配布しません。"
         ],
         "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html"
+      },
+      {
+        "number": 21,
+        "category": "AIと機械学習の基礎",
+        "prompt": "工場で実際に不良だった100個のうち、検査AIが不良と判定できたのは90個だった。この90%に当たる指標は？",
+        "choices": [
+          "適合率",
+          "正解率",
+          "再現率",
+          "F1スコア"
+        ],
+        "correct": 2,
+        "reasons": [
+          "不良と判定した個数のうち、本当に不良だった割合です。",
+          "良品も含む全検査数に対する正しい判定の割合です。",
+          "実際の不良100個を分母にして、検出した90個を割ります。",
+          "適合率と再現率の調和平均です。誤検出の情報も必要です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html"
+      },
+      {
+        "number": 22,
+        "category": "AIと機械学習の基礎",
+        "prompt": "季節商品の売上モデルを作る。来月の売上を予測する性能を測るため、時間順にデータを分ける方法は？",
+        "choices": [
+          "過去の月で学習し、後の月を最終評価用に残す",
+          "全期間で学習し、同じ期間で評価する",
+          "最新月だけで学習し、それ以前を評価する",
+          "最終評価月の結果で何度もモデルを選び、その月で報告する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "予測時点より先の売上を学習に混ぜず、実際の利用順序を再現できます。",
+          "学習時に見たデータの評価になり、将来への性能を過大に見積もりかねません。",
+          "新しい情報で過去を予測するため、運用の時間順序と逆です。",
+          "評価月に合わせて選んだ結果になります。モデル選定には別の検証期間を使います。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html"
+      },
+      {
+        "number": 23,
+        "category": "AIと機械学習の基礎",
+        "prompt": "毎晩まとめて翌日の全商品の需要を予測する。翌朝までに処理が終わればよく、推論用のサーバーを常時待機させたくない。どれが合うか？",
+        "choices": [
+          "常時稼働するリアルタイム推論",
+          "毎晩の追加学習だけ",
+          "学習データへのラベル付けだけ",
+          "夜間のバッチ推論"
+        ],
+        "correct": 3,
+        "reasons": [
+          "すぐに応答するために待機する構成は今回の条件から外れます。",
+          "モデルを更新しても、翌日の予測値を出す処理が残ります。",
+          "正解例の準備であり、予測を実行しません。",
+          "まとまった入力に対してジョブを実行し、結果を翌朝までに保存できます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html"
+      },
+      {
+        "number": 24,
+        "category": "生成AIの基礎",
+        "prompt": "修理受付で、キズの写真と「左の角を見て」という文章を同じモデルに渡して要約したい。モデルを選ぶときに必須の条件は？",
+        "choices": [
+          "画像だけを出力できる",
+          "画像と文章の両方を入力でき、文章を生成できる",
+          "文章を数値ベクトルだけに変換できる",
+          "音声だけを文字に変換できる"
+        ],
+        "correct": 1,
+        "reasons": [
+          "欲しい結果は文章の要約です。画像出力の能力だけでは入力条件を満たせません。",
+          "異なる種類の入力をまとめて扱えるマルチモーダルモデルが合います。",
+          "類似検索に使えますが、写真から説明文を作れません。",
+          "音声の書き起こしでは写真のキズを扱えません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      },
+      {
+        "number": 25,
+        "category": "生成AIの基礎",
+        "prompt": "旅行案内AIが、実在しない列車の発車時刻をもっともらしく案内した。回答のどの問題に当たるか？",
+        "choices": [
+          "ハルシネーション",
+          "推論の遅延",
+          "入力のトークン分割",
+          "出力の途中打ち切り"
+        ],
+        "correct": 0,
+        "reasons": [
+          "自然な文章に見えても、事実にない内容を生成しています。",
+          "回答を返す速さについての問題で、内容の真偽とは別です。",
+          "文章をモデルが扱う単位に区切る通常の処理です。",
+          "文が最後まで出ない問題です。架空の時刻を述べたことは説明できません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      },
+      {
+        "number": 26,
+        "category": "基盤モデルの活用",
+        "prompt": "議事録全体を分割せず、指示と一緒に一度で渡したい。利用候補のモデルごとに、入力と出力の合計に上限がある。まず何を比較するか？",
+        "choices": [
+          "利用できる画像の解像度",
+          "並列に実行できるリクエスト数",
+          "埋め込みベクトルの次元数",
+          "コンテキストウィンドウの大きさ"
+        ],
+        "correct": 3,
+        "reasons": [
+          "文章のみを渡すので、画像の画素数は条件に関係しません。",
+          "同時に扱える件数と、1回で扱える長さは異なります。",
+          "文章の特徴を表す数値の個数です。入力できる文章量を表しません。",
+          "議事録と指示を入れても、要約の出力分を確保できる長さが必要です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
+      },
+      {
+        "number": 27,
+        "category": "基盤モデルの活用",
+        "prompt": "レビューを「好意的」「中立」「否定的」に分類させたい。指示文に分類基準だけを書き、見本のレビューも正解例も入れずに依頼した。この手法は？",
+        "choices": [
+          "Few-shotプロンプティング",
+          "ファインチューニング",
+          "Zero-shotプロンプティング",
+          "検索拡張生成"
+        ],
+        "correct": 2,
+        "reasons": [
+          "いくつかの入力と正解の見本を指示文に添えます。",
+          "学習データを用いてモデルの重みを調整します。",
+          "その場の指示に解答例を含めず、モデルに依頼しています。",
+          "外部の文書を検索して指示に加える処理はありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
+      },
+      {
+        "number": 28,
+        "category": "基盤モデルの活用",
+        "prompt": "同じ業務に使う生成モデル2つの応答速度を比較する。利用者のうち遅い側の体験も考慮し、95%のリクエストが何秒以内で完了したかを知りたい。使う値は？",
+        "choices": [
+          "応答時間の平均値",
+          "応答時間の95パーセンタイル",
+          "1秒当たりの処理件数",
+          "最大応答時間"
+        ],
+        "correct": 1,
+        "reasons": [
+          "極端に遅い処理の影響を受けます。95%の境目は示しません。",
+          "時間を短い順に並べたときに約95%が収まる境目です。",
+          "全体の処理能力を示します。各利用者の待ち時間の分布は分かりません。",
+          "最も遅かった1件の値で、95%の境目とは異なります。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
+      },
+      {
+        "number": 29,
+        "category": "責任あるAI",
+        "prompt": "記事の下書きを作るAIで、担当者が内容を確かめるまで公開できない運用にしたい。どこに人の判断を入れるか？",
+        "choices": [
+          "毎月の請求額を人が確認する",
+          "公開後に一部の記事を抜き取って確認する",
+          "モデルを採用するときだけ担当者が評価する",
+          "記事ごとに承認が済むまで下書きに留める"
+        ],
+        "correct": 3,
+        "reasons": [
+          "費用の監督はできますが、個々の記事の公開は止められません。",
+          "確認前に読者へ届く記事が残ります。",
+          "導入後に作られる個々の記事を確認できません。",
+          "公開前に人が判断し、誤りがあれば修正や差し戻しができます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html"
+      },
+      {
+        "number": 30,
+        "category": "セキュリティとガバナンス",
+        "prompt": "学習用の表で誤りが発覚した。その表のどの版をどのように加工し、どのモデルに使ったかを追いたい。継続して記録すべきものは？",
+        "choices": [
+          "データの来歴と学習ジョブの対応",
+          "推論画面の配色変更の履歴",
+          "モデル別の月間利用額だけ",
+          "直近の推論結果だけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "元データから加工・学習までのつながりをたどり、影響のあるモデルを絞れます。",
+          "画面の変更と学習データの版は結び付きません。",
+          "金額からは加工の順序や元データを特定できません。",
+          "一つの出力から、学習時のデータの流れは復元できません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html"
+      },
+      {
+        "number": 31,
+        "category": "セキュリティとガバナンス",
+        "prompt": "VPC内のアプリからAmazon Bedrockの推論APIを呼ぶ。インターネットゲートウェイやNATを通さずに、プライベートIPで接続するには？",
+        "choices": [
+          "AWS Artifactから監査報告書を取得する",
+          "AWS KMSで保存データの暗号鍵を管理する",
+          "AWS PrivateLinkのインターフェイスVPCエンドポイントをBedrock Runtime用に作る",
+          "Amazon CloudWatchで推論の回数を監視する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "報告書の取得ではネットワーク経路は変わりません。",
+          "保存データを守る機能で、接続経路は提供しません。",
+          "VPC内のプライベートIPから推論APIを利用できます。呼び出し権限は別途必要です。",
+          "利用状況を監視しても、プライベート接続は作られません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html"
+      },
+      {
+        "number": 32,
+        "category": "基盤モデルの活用",
+        "prompt": "顧客への返信文に独自の文体を学ばせたい。承認済みの問い合わせと模範返信の組が多数あり、対応する基盤モデルの重みを追加学習で調整する。どの方法か？",
+        "choices": [
+          "検索インデックスの更新",
+          "教師ありファインチューニング",
+          "推論時の温度調整",
+          "モデルの事前学習をゼロから行う"
+        ],
+        "correct": 1,
+        "reasons": [
+          "探せる文書は増えますが、モデルの重みは変わりません。",
+          "入力と望ましい出力の組を使い、既存モデルを目的に合わせて調整します。",
+          "生成時のばらつきを変える設定です。模範返信を学習させる操作ではありません。",
+          "既存の基盤モデルを引き継いで調整する条件に合いません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
       }
     ]
   }
