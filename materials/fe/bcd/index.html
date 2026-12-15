@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head><script>(function(){var m=document.cookie.match(/(?:^|;\s*)itzukan_theme_hint=(dark|light)(?:;|$)/);var t=m&&m[1];if(!t)try{t=localStorage.getItem('itzukan-display-theme-hint-v1')||localStorage.getItem('itzukan-guest-display-theme');}catch(e){}if(t==='light'||t==='dark')document.documentElement.dataset.displayTheme=t;})();</script><style>:root[data-display-theme="light"]{background:#f6f8fc;color-scheme:light}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BCDとは？ 10進数を1桁ずつ4ビットで表す｜基本情報技術者試験 | IT図鑑</title>
+  <meta name="description" content="順番待ちの番号表示を使って、同じ25をBCDと普通の2進数で表したときの違いを図解します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe/bcd/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css">
+  <link rel="stylesheet" href="/assets/fe-lesson.css">
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+  <link rel="stylesheet" href="/assets/related-materials.css">
+<link rel="stylesheet" href="/assets/materials-header.css?v=11"><script defer src="/assets/materials-header.js?v=11"></script><script defer src="/assets/material-pin-sync.js?v=15"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/fe/practice/">基本情報道場</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="fe-bcd">
+    <p class="topic">基本情報技術者試験・科目A</p>
+    <h1>BCDとは？ 10進数を1桁ずつ4ビットで表す</h1>
+    <p class="lead">順番待ちの番号表示を使って、同じ25をBCDと普通の2進数で表したときの違いを図解します。</p>
+
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">受付番号「25」をどう記録する？</h2>
+<p>受付の表示板に数字を2つ並べます。十の位の「2」と一の位の「5」を別々に記録するのが、BCD（二進化十進数）の考え方です。</p>
+<svg viewBox="0 0 300 190" style="width:100%;max-width:420px;display:block" role="img" aria-label="受付番号25の十の位2は0010、一の位5は0101。つなぐと0010 0101">
+<rect x="81" y="3" width="138" height="74" rx="9" fill="#142539" stroke="currentColor"/>
+<g text-anchor="middle" font-family="monospace">
+<text x="120" y="60" font-size="56" fill="#8deaf4">2</text><text x="180" y="60" font-size="56" fill="#ffdb87">5</text>
+<path d="M120 79L76 109l2 -10m-2 10h11M180 79l44 30-2 -10m2 10h-11" stroke="currentColor" stroke-width="2" fill="none"/>
+<rect x="6" y="115" width="138" height="65" rx="8" fill="#8deaf4"/><rect x="156" y="115" width="138" height="65" rx="8" fill="#ffdb87"/>
+<g fill="#142539" font-size="17"><text x="75" y="138">8 4 2 1</text><text x="225" y="138">8 4 2 1</text>
+<text x="75" y="166" font-weight="bold">0 0 1 0</text><text x="225" y="166" font-weight="bold">0 1 0 1</text></g></g></svg>
+<p>各桁の上段はビットの重みです。下段で1があるところだけ足すと、左は2、右は4＋1で5。並べると <strong>0010 0101</strong> になります。</p>
+<h3>普通の2進数なら？</h3>
+<p>25全体を16＋8＋1に分けるので、8ビットでは <strong>0001 1001</strong>。これをBCDとして4ビットずつ読むと、0001は1、1001は9なので「19」になります。</p>
+<p class="callout">ここで使う8421形式のBCDでは、各桁は0000〜1001（0〜9）。1010〜1111は数字1桁には使いません。</p>
+</section><section class="panel" aria-labelledby="quiz-title"><h2 id="quiz-title">確認問題</h2>
+<form class="quiz" data-answer="2" data-correct="正解。3は0011、2は0010。十の位から並べます。" data-retry="32全体を変換せず、3と2に分けます。"><fieldset><legend>受付番号32を8421形式のBCDで表すと？</legend><label><input type="radio" name="answer" value="1" required> 0010 0000</label><label><input type="radio" name="answer" value="2" required> 0011 0010</label><label><input type="radio" name="answer" value="3" required> 0010 0011</label></fieldset><button type="submit">答えを確認</button><output aria-live="polite"></output></form>
+<form class="quiz" data-answer="1" data-correct="正解。0100は4、0000は0、0111は7です。" data-retry="真ん中の4ビットも1桁です。"><fieldset><legend>BCDの0100 0000 0111が示す受付番号は？</legend><label><input type="radio" name="answer" value="1" required> 407</label><label><input type="radio" name="answer" value="2" required> 47</label><label><input type="radio" name="answer" value="3" required> 470</label></fieldset><button type="submit">答えを確認</button><output aria-live="polite"></output></form>
+<form class="quiz" data-answer="3" data-correct="正解。1010は8＋2で10です。10を表すには0001 0000の2桁が必要です。" data-retry="1の位置の重みを足して9を超えるものを探します。"><fieldset><legend>8421形式のBCDで、数字1桁に使えないものは？</legend><label><input type="radio" name="answer" value="1" required> 1001</label><label><input type="radio" name="answer" value="2" required> 0110</label><label><input type="radio" name="answer" value="3" required> 1010</label></fieldset><button type="submit">答えを確認</button><output aria-live="polite"></output></form>
+</section>
+    <p class="next-lesson"><a href="/materials/fe/practice/">基本情報の演習を続ける →</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/it-passport/base-conversion/" data-analytics-event="material_click" data-material-id="it-passport-base-conversion" data-click-location="related_lessons">
+            <strong>基数変換とは？ 2進数・10進数・16進数の変え方</strong>
+            <span>桁の重みと4桁ずつのグループを図にして、2進数・10進数・16進数の整数を相互に変換する方法を学びます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/bit-operations/" data-analytics-event="material_click" data-material-id="fe-bit-operations" data-click-location="related_lessons">
+            <strong>AND・OR・XORの違い</strong>
+            <span>ビット列を演算するときは、左から同じ位置の0・1を1組ずつ見比べます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/parity-bit/" data-analytics-event="material_click" data-material-id="fe-parity-bit" data-click-location="related_lessons">
+            <strong>偶数パリティと奇数パリティの違い</strong>
+            <span>同じ4ビットに検査用の1ビットを足し、1ビットと2ビットが反転したときの検査結果を図解します。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/#fe">基本情報の教材一覧</a></footer>
+</body>
+</html>

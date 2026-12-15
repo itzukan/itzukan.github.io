@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head><script>(function(){var m=document.cookie.match(/(?:^|;\s*)itzukan_theme_hint=(dark|light)(?:;|$)/);var t=m&&m[1];if(!t)try{t=localStorage.getItem('itzukan-display-theme-hint-v1')||localStorage.getItem('itzukan-guest-display-theme');}catch(e){}if(t==='light'||t==='dark')document.documentElement.dataset.displayTheme=t;})();</script><style>:root[data-display-theme="light"]{background:#f6f8fc;color-scheme:light}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>差分配列で時間帯ごとの予約数を求める｜基本情報技術者試験 | IT図鑑</title>
+  <meta name="description" content="貸し自転車の予約を例に、開始時に足し、終了時に引いて、同時に必要な台数を求めます。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe/difference-array/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css">
+  <link rel="stylesheet" href="/assets/fe-lesson.css">
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+  <link rel="stylesheet" href="/assets/related-materials.css">
+<link rel="stylesheet" href="/assets/materials-header.css?v=11"><script defer src="/assets/materials-header.js?v=11"></script><script defer src="/assets/material-pin-sync.js?v=15"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/fe/practice/">基本情報道場</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="fe-difference-array">
+    <p class="topic">基本情報技術者試験・科目A</p>
+    <h1>差分配列で時間帯ごとの予約数を求める</h1>
+    <p class="lead">貸し自転車の予約を例に、開始時に足し、終了時に引いて、同時に必要な台数を求めます。</p>
+
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">自転車が2台必要なのは何時から？</h2>
+<p>予約Aは9時から11時まで、予約Bは10時から12時まで。返却時刻にはもう使っていないものとします。</p>
+<svg role="img" aria-label="10時台だけ予約が重なり2台必要。9時台と11時台は1台、12時以降は0台" viewBox="0 0 320 190" style="width:100%;max-width:490px;display:block">
+<rect x="137" y="1" width="60" height="184" fill="#ffbc3025" stroke="currentColor" stroke-dasharray="4 4"/>
+<rect x="77" y="34" width="120" height="29" rx="5" fill="#84e6f5"/>
+<rect x="137" y="70" width="120" height="29" rx="5" fill="#ffd77e"/>
+<g font-size="16" text-anchor="middle" fill="currentColor">
+<text x="37" y="55">予約A</text><text x="37" y="91">予約B</text>
+<text x="37" y="132">増減</text><text x="37" y="170">台数</text>
+<text x="107" y="23">9時台</text><text x="107" y="132">+1</text><text x="107" y="170" font-weight="bold">1台</text>
+<text x="167" y="23">10時台</text><text x="167" y="132">+1</text><text x="167" y="170" font-weight="bold">2台</text>
+<text x="227" y="23">11時台</text><text x="227" y="132">−1</text><text x="227" y="170" font-weight="bold">1台</text>
+<text x="287" y="23">12時台</text><text x="287" y="132">−1</text><text x="287" y="170" font-weight="bold">0台</text>
+</g></svg>
+<p class="callout">重なるのは<strong>10時台だけ</strong>。11時にはAが返ってくるので、残るのはBの1台です。</p>
+<h3>予約が増えても、書き込むのは両端だけ</h3>
+<p>各時刻に「前の時間から何台変わったか」を記録するのが差分配列です。初めは全て0。予約Aなら9時に＋1、11時に−1を加えます。同じ時刻の増減は合算します。</p>
+<p>最後に左から順に足すと、必要な台数に戻せます。例えば11時台は、直前の2台に−1を足して1台です。</p>
+<p>予約が何時間続いても更新は1件あたり2か所。予約がN件、時間枠がT個なら、増減の記録と集計を合わせた時間計算量は O(N＋T) です。</p>
+</section><section class="panel" aria-labelledby="quiz-title"><h2 id="quiz-title">確認問題</h2>
+<form class="quiz" data-answer="3" data-correct="正解。15時台はまだ利用中で、16時から不要になります。" data-retry="返却した時刻には利用が終わっています。"><fieldset><legend>13時に貸し出して16時に返却する1台の増減は？</legend><label><input type="radio" name="answer" value="1" required> 13時に＋1、15時に−1</label><label><input type="radio" name="answer" value="2" required> 13時に＋1、17時に−1</label><label><input type="radio" name="answer" value="3" required> 13時に＋1、16時に−1</label></fieldset><button type="submit">答えを確認</button><output aria-live="polite"></output></form>
+<form class="quiz" data-answer="1" data-correct="正解。貸出しの＋3と返却の−2を合算すると＋1です。" data-retry="必要な台数は返却で減ります。"><fieldset><legend>14時に3台を貸し出し、同時に2台が返却されます。14時の差分は？</legend><label><input type="radio" name="answer" value="1" required> ＋1</label><label><input type="radio" name="answer" value="2" required> ＋5</label><label><input type="radio" name="answer" value="3" required> −1</label></fieldset><button type="submit">答えを確認</button><output aria-live="polite"></output></form>
+<form class="quiz" data-answer="2" data-correct="正解。0から順に3台、2台、4台と変わります。" data-retry="最後の差分だけでなく、9時からの増減を足します。"><fieldset><legend>朝は利用0台。9時から順に差分が＋3、−1、＋2のとき、11時台の利用台数は？</legend><label><input type="radio" name="answer" value="1" required> 2台</label><label><input type="radio" name="answer" value="2" required> 4台</label><label><input type="radio" name="answer" value="3" required> 6台</label></fieldset><button type="submit">答えを確認</button><output aria-live="polite"></output></form>
+</section>
+    <p class="next-lesson"><a href="/materials/fe/practice/">基本情報の演習を続ける →</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/fe-b/prefix-total/" data-analytics-event="material_click" data-material-id="fe-b-prefix-total" data-click-location="related_lessons">
+            <strong>配列を先頭からの累計に変える</strong>
+            <span>書き換え済みの直前の要素を使い、先頭からの累計を作ります。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe-b/range-sum/" data-analytics-event="material_click" data-material-id="fe-b-range-sum" data-click-location="related_lessons">
+            <strong>累計の差から途中の範囲の合計を求める</strong>
+            <span>先頭からの累計を並べておくと、欲しい区間より前の合計を引けます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/sliding-window/" data-analytics-event="material_click" data-material-id="fe-sliding-window" data-click-location="related_lessons">
+            <strong>直近3日間の合計をずらして求める</strong>
+            <span>カフェの注文数を例に、区間を1日ずらすたびに端の2件だけで合計を更新する方法を図解します。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/#fe">基本情報の教材一覧</a></footer>
+</body>
+</html>

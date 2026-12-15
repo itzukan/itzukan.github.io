@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja">
+<head><script>(function(){var m=document.cookie.match(/(?:^|;\s*)itzukan_theme_hint=(dark|light)(?:;|$)/);var t=m&&m[1];if(!t)try{t=localStorage.getItem('itzukan-display-theme-hint-v1')||localStorage.getItem('itzukan-guest-display-theme');}catch(e){}if(t==='light'||t==='dark')document.documentElement.dataset.displayTheme=t;})();</script><style>:root[data-display-theme="light"]{background:#f6f8fc;color-scheme:light}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ハミング距離とは？ 違うビットを数える｜基本情報技術者試験 | IT図鑑</title>
+  <meta name="description" content="4つのランプを見比べて、ハミング距離の数え方と1ビットの誤りを直せる条件を図解します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe/hamming-distance/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css">
+  <link rel="stylesheet" href="/assets/fe-lesson.css">
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+  <link rel="stylesheet" href="/assets/related-materials.css">
+<link rel="stylesheet" href="/assets/materials-header.css?v=11"><script defer src="/assets/materials-header.js?v=11"></script><script defer src="/assets/material-pin-sync.js?v=15"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/fe/practice/">基本情報道場</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="fe-hamming-distance">
+    <p class="topic">基本情報技術者試験・科目A</p>
+    <h1>ハミング距離とは？ 違うビットを数える</h1>
+    <p class="lead">4つのランプを見比べて、ハミング距離の数え方と1ビットの誤りを直せる条件を図解します。</p>
+
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">自転車の充電ランプ、どこが変わった？</h2>
+<p>点灯を1、消灯を0とします。同じ長さのビット列を並べ、違う位置を数えたものが<strong>ハミング距離</strong>です。</p>
+<figure style="margin:1em 0">
+<svg role="img" aria-label="充電前1000、充電後1110。左から2番目と3番目が点灯した" viewBox="0 0 300 132" style="display:block;width:100%;max-width:420px">
+<rect x="125" y="4" width="108" height="122" rx="12" fill="#ffbe3520" stroke="currentColor" stroke-dasharray="4 3"/>
+<g fill="currentColor" font-size="15"><text x="0" y="34">充電前</text><text x="0" y="114">充電後</text><text x="146" y="71">↓　　↓</text></g>
+<circle cx="95" cy="28" r="18" stroke="currentColor" fill="#ffd34e"/><text x="95" y="34" text-anchor="middle" font-size="18" fill="#162036">1</text>
+<circle cx="151" cy="28" r="18" stroke="currentColor" fill="#1b3047"/><text x="151" y="34" text-anchor="middle" font-size="18" fill="white">0</text>
+<circle cx="207" cy="28" r="18" stroke="currentColor" fill="#1b3047"/><text x="207" y="34" text-anchor="middle" font-size="18" fill="white">0</text>
+<circle cx="263" cy="28" r="18" stroke="currentColor" fill="#1b3047"/><text x="263" y="34" text-anchor="middle" font-size="18" fill="white">0</text>
+<circle cx="95" cy="108" r="18" stroke="currentColor" fill="#ffd34e"/><text x="95" y="114" text-anchor="middle" font-size="18" fill="#162036">1</text>
+<circle cx="151" cy="108" r="18" stroke="currentColor" fill="#ffd34e"/><text x="151" y="114" text-anchor="middle" font-size="18" fill="#162036">1</text>
+<circle cx="207" cy="108" r="18" stroke="currentColor" fill="#ffd34e"/><text x="207" y="114" text-anchor="middle" font-size="18" fill="#162036">1</text>
+<circle cx="263" cy="108" r="18" stroke="currentColor" fill="#1b3047"/><text x="263" y="114" text-anchor="middle" font-size="18" fill="white">0</text>
+</svg><figcaption>2番目と3番目が変化。距離は<strong>2</strong>です。</figcaption></figure>
+<p>排他的論理和（XOR）を使うと、1000 XOR 1110 ＝ 0110。結果の1を数えても同じ答えになります。</p>
+<h3>通信中の誤りを直すには？</h3>
+<p>「消灯」は000、「点灯」は111だけを送るリモコンを考えます。届いた信号が101なら、どちらが近いでしょうか。</p>
+<div class="number-row"><span>000</span><b>← 2</b><mark>101</mark><b>1 →</b><span>111</span></div>
+<p>誤りが最大1ビットなら、元は111と判断できます。正しい信号どうしの距離が3以上あれば、1ビット変わっても元の信号が一番近いからです。</p>
+<p>一方、00と11では、01が届くとどちらも距離1。誤りには気づけても、元がどちらか決められません。</p>
+</section><section class="panel" aria-labelledby="quiz-title"><h2 id="quiz-title">確認問題</h2>
+<form class="quiz" data-answer="2" data-correct="正解。左端と右端の2か所が違います。" data-retry="左から1桁ずつ比べます。"><fieldset><legend>1011と0010のハミング距離は？</legend><label><input type="radio" name="answer" value="1" required> 1</label><label><input type="radio" name="answer" value="2" required> 2</label><label><input type="radio" name="answer" value="3" required> 3</label></fieldset><button type="submit">答えを確認</button><output aria-live="polite"></output></form>
+<form class="quiz" data-answer="3" data-correct="正解。1は左から1、3、4番目の3個です。" data-retry="XORでは違う位置だけが1です。"><fieldset><legend>同じ長さの2列をXORした結果が10110なら、距離は？</legend><label><input type="radio" name="answer" value="1" required> 5</label><label><input type="radio" name="answer" value="2" required> 2</label><label><input type="radio" name="answer" value="3" required> 3</label></fieldset><button type="submit">答えを確認</button><output aria-live="polite"></output></form>
+<form class="quiz" data-answer="1" data-correct="正解。000とは距離1、111とは距離2です。" data-retry="1か所だけ変えて届く信号を探します。"><fieldset><legend>000と111だけを送る機器で010を受信。誤りが最大1ビットなら元の信号は？</legend><label><input type="radio" name="answer" value="1" required> 000</label><label><input type="radio" name="answer" value="2" required> 111</label><label><input type="radio" name="answer" value="3" required> 特定できない</label></fieldset><button type="submit">答えを確認</button><output aria-live="polite"></output></form>
+</section>
+    <p class="next-lesson"><a href="/materials/fe/practice/">基本情報の演習を続ける →</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/fe/parity-bit/" data-analytics-event="material_click" data-material-id="fe-parity-bit" data-click-location="related_lessons">
+            <strong>偶数パリティと奇数パリティの違い</strong>
+            <span>同じ4ビットに検査用の1ビットを足し、1ビットと2ビットが反転したときの検査結果を図解します。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/bit-operations/" data-analytics-event="material_click" data-material-id="fe-bit-operations" data-click-location="related_lessons">
+            <strong>AND・OR・XORの違い</strong>
+            <span>ビット列を演算するときは、左から同じ位置の0・1を1組ずつ見比べます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/base-conversion/" data-analytics-event="material_click" data-material-id="it-passport-base-conversion" data-click-location="related_lessons">
+            <strong>基数変換とは？ 2進数・10進数・16進数の変え方</strong>
+            <span>桁の重みと4桁ずつのグループを図にして、2進数・10進数・16進数の整数を相互に変換する方法を学びます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/#fe">基本情報の教材一覧</a></footer>
+</body>
+</html>

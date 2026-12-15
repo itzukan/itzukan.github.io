@@ -215,6 +215,8 @@ GROUPS = {
     'fe/capacity-management': 'fe/capacity-management it-passport/sla fe/availability-mtbf-mttr fe/recovery-rpo-rto',
     'fe/audit-evidence-working-papers': 'fe/audit-evidence-working-papers it-passport/system-audit it-passport/internal-control fe-b-security/shared-admin-audit',
     'fe/lossless-lossy-compression': 'fe/lossless-lossy-compression it-passport/image-pixels-size it-passport/sound-digitization topics/compression-formats',
+    'Palette': 'fe/palette it-passport/image-pixels-size it-passport/base-conversion fe/lossless-lossy-compression',
+    'Run length': 'fe/run-length fe/lossless-lossy-compression it-passport/image-pixels-size topics/compression-formats',
     'fe/floating-point-errors': 'fe/floating-point-errors it-passport/base-conversion fe/bit-shift fe/twos-complement',
     'fe/threat-vulnerability-risk': 'fe/threat-vulnerability-risk it-passport/security-cia it-passport/two-factor-auth it-passport/project-risk-response',
     'fe/inventory-valuation': 'fe/inventory-valuation it-passport/profit-statement it-passport/financial-statements fe/fixed-variable-cost-profit',
@@ -231,6 +233,9 @@ GROUPS = {
     'fe/balanced-scorecard': 'fe/balanced-scorecard it-passport/kgi-kpi it-passport/swot it-passport/ppm',
     'fe/rfi-rfp-rfq': 'fe/rfi-rfp-rfq it-passport/rfi-rfp it-passport/sla fe/functional-nonfunctional-requirements',
     'fe/parity-bit': 'fe/parity-bit fe/bit-operations fe/bit-shift it-passport/base-conversion',
+    'BCD': 'fe/bcd it-passport/base-conversion fe/bit-operations fe/parity-bit',
+    'Gray code': 'fe/gray-code it-passport/base-conversion fe/bit-operations fe/parity-bit',
+    'Hamming distance': 'fe/hamming-distance fe/parity-bit fe/bit-operations it-passport/base-conversion',
     'fe/twos-complement': 'fe/twos-complement fe/bit-shift fe/bit-operations it-passport/base-conversion',
     'fe/password-salt': 'fe/password-salt it-passport/hash-vs-encryption it-passport/two-factor-auth fe/digital-signature',
     'fe/digital-signature': 'fe/digital-signature it-passport/hash-vs-encryption fe-b-security/download-integrity it-passport/security-cia',
@@ -243,9 +248,11 @@ GROUPS = {
     'Topological sort': 'fe/binary-tree-traversal fe/time-complexity fe/breadth-first-search fe/topological-sort',
     'Counting sort': 'fe/time-complexity it-passport/selection-vs-bubble-sort fe-b/insertion-position fe/counting-sort',
     'Fixed sliding window': 'fe/time-complexity fe-b/prefix-total fe-b/range-sum fe/sliding-window',
+    'Difference array': 'fe/difference-array fe-b/prefix-total fe-b/range-sum fe/sliding-window',
     'Two pointers': 'fe/binary-search fe/time-complexity fe-b/binary-boundary fe/two-pointers',
     'Adjacency representation': 'fe/breadth-first-search fe/binary-tree-traversal fe/time-complexity fe/graph-adjacency',
     'Postfix notation': 'fe/stack-queue fe-b/stack-top fe-b/stack-brackets fe/postfix-notation',
+    'Horner': 'fe/horner it-passport/base-conversion fe/time-complexity fe/postfix-notation',
 }
 
 
