@@ -1,12 +1,12 @@
 {
   "paths": [
-    "/materials/fe/run-length/",
-    "/materials/fe/palette/",
-    "/materials/fe/horner/",
-    "/materials/fe/hamming-distance/",
-    "/materials/fe/gray-code/",
-    "/materials/fe/difference-array/",
-    "/materials/fe/bcd/",
-    "/materials/fe/two-pointers/"
+    "/materials/fe/weighted-proposals/",
+    "/materials/fe/value-chain/",
+    "/materials/fe/three-point-estimate/",
+    "/materials/fe/effort-estimation/",
+    "/materials/fe/competitive-strategy/",
+    "/materials/fe/benchmarking/",
+    "/materials/fe/audit-independence/",
+    "/materials/fe/audit-follow-up/"
   ]
 }
