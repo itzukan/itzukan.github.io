@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+<head><script>(function(){var m=document.cookie.match(/(?:^|;\s*)itzukan_theme_hint=(dark|light)(?:;|$)/);var t=m&&m[1];if(!t)try{t=localStorage.getItem('itzukan-display-theme-hint-v1')||localStorage.getItem('itzukan-guest-display-theme');}catch(e){}if(t==='light'||t==='dark')document.documentElement.dataset.displayTheme=t;})();</script><style>:root[data-display-theme="light"]{background:#f6f8fc;color-scheme:light}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>インデックスカラーとは？ 色番号とパレットの仕組み｜基本情報技術者試験 | IT図鑑</title>
+  <meta name="description" content="ドット絵の色番号と色の対応表から、画素とパレットのデータ量を計算します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe/palette/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css">
+  <link rel="stylesheet" href="/assets/fe-lesson.css">
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+  <link rel="stylesheet" href="/assets/related-materials.css">
+<link rel="stylesheet" href="/assets/materials-header.css?v=11"><script defer src="/assets/materials-header.js?v=11"></script><script defer src="/assets/material-pin-sync.js?v=15"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/fe/practice/">基本情報道場</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="fe-palette">
+    <p class="topic">基本情報技術者試験・科目A</p>
+    <h1>インデックスカラーとは？ 色番号とパレットの仕組み</h1>
+    <p class="lead">ドット絵の色番号と色の対応表から、画素とパレットのデータ量を計算します。</p>
+
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">花の色を一度に変えるには？</h2>
+<p>ドット絵の各マスには色番号を記録し、番号に対応する色を別の表（パレット）に登録します。01の色だけを変えてみましょう。</p>
+<svg viewBox="0 0 300 181" style="width:100%;max-width:460px;display:block" role="img" aria-label="左の花びら4枚は01で桃色。右は01の登録色だけを水色に変更。中央の黄色と緑の茎はそのまま">
+<rect x="0" y="0" width="39" height="35" fill="#edf2f5"/><text x="19" y="23" text-anchor="middle" fill="#112437" font-size="16">00</text>
+<rect x="40" y="0" width="39" height="35" fill="#ffacc2"/><text x="59" y="23" text-anchor="middle" fill="#112437" font-size="16">01</text>
+<rect x="80" y="0" width="39" height="35" fill="#edf2f5"/><text x="99" y="23" text-anchor="middle" fill="#112437" font-size="16">00</text>
+<rect x="0" y="36" width="39" height="35" fill="#ffacc2"/><text x="19" y="59" text-anchor="middle" fill="#112437" font-size="16">01</text>
+<rect x="40" y="36" width="39" height="35" fill="#ffdc66"/><text x="59" y="59" text-anchor="middle" fill="#112437" font-size="16">10</text>
+<rect x="80" y="36" width="39" height="35" fill="#ffacc2"/><text x="99" y="59" text-anchor="middle" fill="#112437" font-size="16">01</text>
+<rect x="0" y="72" width="39" height="35" fill="#edf2f5"/><text x="19" y="95" text-anchor="middle" fill="#112437" font-size="16">00</text>
+<rect x="40" y="72" width="39" height="35" fill="#ffacc2"/><text x="59" y="95" text-anchor="middle" fill="#112437" font-size="16">01</text>
+<rect x="80" y="72" width="39" height="35" fill="#edf2f5"/><text x="99" y="95" text-anchor="middle" fill="#112437" font-size="16">00</text>
+<rect x="0" y="108" width="39" height="35" fill="#edf2f5"/><text x="19" y="131" text-anchor="middle" fill="#112437" font-size="16">00</text>
+<rect x="40" y="108" width="39" height="35" fill="#89db96"/><text x="59" y="131" text-anchor="middle" fill="#112437" font-size="16">11</text>
+<rect x="80" y="108" width="39" height="35" fill="#edf2f5"/><text x="99" y="131" text-anchor="middle" fill="#112437" font-size="16">00</text>
+<text x="60" y="168" text-anchor="middle" fill="currentColor">01 ＝ 桃色</text><rect x="180" y="0" width="39" height="35" fill="#edf2f5"/><text x="199" y="23" text-anchor="middle" fill="#112437" font-size="16">00</text>
+<rect x="220" y="0" width="39" height="35" fill="#80defd"/><text x="239" y="23" text-anchor="middle" fill="#112437" font-size="16">01</text>
+<rect x="260" y="0" width="39" height="35" fill="#edf2f5"/><text x="279" y="23" text-anchor="middle" fill="#112437" font-size="16">00</text>
+<rect x="180" y="36" width="39" height="35" fill="#80defd"/><text x="199" y="59" text-anchor="middle" fill="#112437" font-size="16">01</text>
+<rect x="220" y="36" width="39" height="35" fill="#ffdc66"/><text x="239" y="59" text-anchor="middle" fill="#112437" font-size="16">10</text>
+<rect x="260" y="36" width="39" height="35" fill="#80defd"/><text x="279" y="59" text-anchor="middle" fill="#112437" font-size="16">01</text>
+<rect x="180" y="72" width="39" height="35" fill="#edf2f5"/><text x="199" y="95" text-anchor="middle" fill="#112437" font-size="16">00</text>
+<rect x="220" y="72" width="39" height="35" fill="#80defd"/><text x="239" y="95" text-anchor="middle" fill="#112437" font-size="16">01</text>
+<rect x="260" y="72" width="39" height="35" fill="#edf2f5"/><text x="279" y="95" text-anchor="middle" fill="#112437" font-size="16">00</text>
+<rect x="180" y="108" width="39" height="35" fill="#edf2f5"/><text x="199" y="131" text-anchor="middle" fill="#112437" font-size="16">00</text>
+<rect x="220" y="108" width="39" height="35" fill="#89db96"/><text x="239" y="131" text-anchor="middle" fill="#112437" font-size="16">11</text>
+<rect x="260" y="108" width="39" height="35" fill="#edf2f5"/><text x="279" y="131" text-anchor="middle" fill="#112437" font-size="16">00</text>
+<text x="240" y="168" text-anchor="middle" fill="currentColor">01 ＝ 水色</text><path d="M132 68H168l-10 -10m10 10-10 10" stroke="currentColor" stroke-width="3" fill="none"/></svg>
+<p class="callout">花びら4枚が同時に変わりました。画素の番号はそのままです。00は背景、10は花の中心、11は茎を表します。</p>
+<h3>4色の画像には何バイト必要？</h3>
+<p>番号は00、01、10、11の4通り。1画素に2ビット使います。パレットには1色あたり赤・緑・青を各1バイトで記録します。</p>
+<div class="example"><strong>画素の番号</strong><p>横3 × 縦4 × 2ビット ＝ 24ビット（3バイト）</p></div>
+<div class="example"><strong>パレット</strong><p>4色 × 3バイト ＝ 12バイト</p></div>
+<p>合わせて<strong>15バイト</strong>。全12画素に直接RGBを記録する場合は36バイトです。ここでは圧縮せず、番号を隙間なく詰め、ヘッダーは含めません。</p>
+</section><section class="panel" aria-labelledby="quiz-title"><h2 id="quiz-title">確認問題</h2>
+<form class="quiz" data-answer="2" data-correct="正解。10を使っているのは中央の1マスです。" data-retry="各マスの番号を見ます。"><fieldset><legend>花の図でパレットの10を赤に変えると、どこが赤になりますか？</legend><label><input type="radio" name="answer" value="1" required> 花びら4枚</label><label><input type="radio" name="answer" value="2" required> 花の中心だけ</label><label><input type="radio" name="answer" value="3" required> 茎だけ</label></fieldset><button type="submit">答えを確認</button><output aria-live="polite"></output></form>
+<form class="quiz" data-answer="3" data-correct="正解。3ビットなら000から111まで8通りです。" data-retry="1ビット増えると組合せは2倍になります。"><fieldset><legend>8色を区別できる固定長の色番号は最小で何ビット？</legend><label><input type="radio" name="answer" value="1" required> 2ビット</label><label><input type="radio" name="answer" value="2" required> 8ビット</label><label><input type="radio" name="answer" value="3" required> 3ビット</label></fieldset><button type="submit">答えを確認</button><output aria-live="polite"></output></form>
+<form class="quiz" data-answer="1" data-correct="正解。番号は32ビットで4バイト、パレットは12バイト。合計16バイトです。" data-retry="番号をバイトに換算し、4色分の表を加えます。"><fieldset><legend>4色の画像が16画素あります。番号を各2ビット、パレットを各色3バイトとすると、隙間やヘッダーを除いた合計は？</legend><label><input type="radio" name="answer" value="1" required> 16バイト</label><label><input type="radio" name="answer" value="2" required> 4バイト</label><label><input type="radio" name="answer" value="3" required> 48バイト</label></fieldset><button type="submit">答えを確認</button><output aria-live="polite"></output></form>
+</section>
+    <p class="next-lesson"><a href="/materials/fe/practice/">基本情報の演習を続ける →</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/it-passport/image-pixels-size/" data-analytics-event="material_click" data-material-id="it-passport-image-pixels-size" data-click-location="related_lessons">
+            <strong>画像のデータ量｜画素数と色のビット数</strong>
+            <span>画素（ピクセル）の並びと色のビット数を図で見て、圧縮前の画像データ量を計算します。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/base-conversion/" data-analytics-event="material_click" data-material-id="it-passport-base-conversion" data-click-location="related_lessons">
+            <strong>基数変換とは？ 2進数・10進数・16進数の変え方</strong>
+            <span>桁の重みと4桁ずつのグループを図にして、2進数・10進数・16進数の整数を相互に変換する方法を学びます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/lossless-lossy-compression/" data-analytics-event="material_click" data-material-id="fe-lossless-lossy-compression" data-click-location="related_lessons">
+            <strong>可逆圧縮と非可逆圧縮の違い｜元のデータに戻せる？</strong>
+            <span>同じ画像を保管するときと公開するときで、復元できる範囲とファイルサイズを考えます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/#fe">基本情報の教材一覧</a></footer>
+</body>
+</html>

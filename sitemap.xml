@@ -8,6 +8,8 @@
   <url><loc>https://free.itzukan.com/materials/fe/practice/</loc></url>
   <url><loc>https://free.itzukan.com/materials/fe/binary-search/</loc></url>
   <url><loc>https://free.itzukan.com/materials/fe/hash-table-collision/</loc></url>
+  <url><loc>https://free.itzukan.com/materials/fe/horner/</loc></url>
+  <url><loc>https://free.itzukan.com/materials/fe/difference-array/</loc></url>
   <url><loc>https://free.itzukan.com/materials/fe/postfix-notation/</loc></url>
   <url><loc>https://free.itzukan.com/materials/fe/deque/</loc></url>
   <url><loc>https://free.itzukan.com/materials/fe/topological-sort/</loc></url>
@@ -276,6 +278,9 @@
   <url><loc>https://free.itzukan.com/materials/fe/state-transition-testing/</loc></url>
   <url><loc>https://free.itzukan.com/materials/fe/decision-table-testing/</loc></url>
   <url><loc>https://free.itzukan.com/materials/fe/bit-shift/</loc></url>
+  <url><loc>https://free.itzukan.com/materials/fe/bcd/</loc></url>
+  <url><loc>https://free.itzukan.com/materials/fe/gray-code/</loc></url>
+  <url><loc>https://free.itzukan.com/materials/fe/hamming-distance/</loc></url>
   <url><loc>https://free.itzukan.com/materials/fe/parity-bit/</loc></url>
   <url><loc>https://free.itzukan.com/materials/fe-b/stack-brackets/</loc></url>
   <url><loc>https://free.itzukan.com/materials/fe/recovery-rpo-rto/</loc></url>
@@ -291,6 +296,8 @@
   <url><loc>https://free.itzukan.com/materials/fe-b/undo-redo-stacks/</loc></url>
   <url><loc>https://free.itzukan.com/materials/fe/capacity-management/</loc></url>
   <url><loc>https://free.itzukan.com/materials/fe/audit-evidence-working-papers/</loc></url>
+  <url><loc>https://free.itzukan.com/materials/fe/palette/</loc></url>
+  <url><loc>https://free.itzukan.com/materials/fe/run-length/</loc></url>
   <url><loc>https://free.itzukan.com/materials/fe/lossless-lossy-compression/</loc></url>
   <url><loc>https://free.itzukan.com/materials/fe/floating-point-errors/</loc></url>
   <url><loc>https://free.itzukan.com/materials/fe/threat-vulnerability-risk/</loc></url>

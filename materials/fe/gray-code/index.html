@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+<head><script>(function(){var m=document.cookie.match(/(?:^|;\s*)itzukan_theme_hint=(dark|light)(?:;|$)/);var t=m&&m[1];if(!t)try{t=localStorage.getItem('itzukan-display-theme-hint-v1')||localStorage.getItem('itzukan-guest-display-theme');}catch(e){}if(t==='light'||t==='dark')document.documentElement.dataset.displayTheme=t;})();</script><style>:root[data-display-theme="light"]{background:#f6f8fc;color-scheme:light}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>グレイコードとは？ ダイヤルで見る1ビットの変化｜基本情報技術者試験 | IT図鑑</title>
+  <meta name="description" content="4段階のつまみを例に、隣り合う位置で1ビットだけ変えると読み違いを減らせる理由を図解します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe/gray-code/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css">
+  <link rel="stylesheet" href="/assets/fe-lesson.css">
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+  <link rel="stylesheet" href="/assets/related-materials.css">
+<link rel="stylesheet" href="/assets/materials-header.css?v=11"><script defer src="/assets/materials-header.js?v=11"></script><script defer src="/assets/material-pin-sync.js?v=15"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/fe/practice/">基本情報道場</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="fe-gray-code">
+    <p class="topic">基本情報技術者試験・科目A</p>
+    <h1>グレイコードとは？ ダイヤルで見る1ビットの変化</h1>
+    <p class="lead">4段階のつまみを例に、隣り合う位置で1ビットだけ変えると読み違いを減らせる理由を図解します。</p>
+
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">風量を「弱」から「中」に変えたのに、一瞬「切」？</h2>
+<p>扇風機のつまみの位置を、2個のセンサーで読み取るとします。下の列では「中」と「強」に割り当てる符号を入れ替えました。</p>
+<svg role="img" aria-label="切、弱、中、強の順に、通常の2進数は00、01、10、11。グレイコードは00、01、11、10。黄色は弱から中で変わる桁" viewBox="0 0 320 160" style="width:100%;max-width:460px;display:block">
+<g font-size="16" text-anchor="middle" fill="currentColor">
+<text x="45" y="72">2進数</text><text x="45" y="119">グレイ</text><text x="45" y="138">コード</text>
+<path d="M168 10H215l-6 -5m6 5-6 5" stroke="currentColor" fill="none"/>
+<text x="112" y="36">切</text><rect x="91" y="48" width="20" height="34" rx="4" fill="#d4e6f5"/><text x="101" y="72" font-size="21" fill="#12243a">0</text>
+<rect x="113" y="48" width="20" height="34" rx="4" fill="#d4e6f5"/><text x="123" y="72" font-size="21" fill="#12243a">0</text>
+<rect x="91" y="104" width="20" height="34" rx="4" fill="#d4e6f5"/><text x="101" y="128" font-size="21" fill="#12243a">0</text>
+<rect x="113" y="104" width="20" height="34" rx="4" fill="#d4e6f5"/><text x="123" y="128" font-size="21" fill="#12243a">0</text>
+<text x="167" y="36">弱</text><rect x="146" y="48" width="20" height="34" rx="4" fill="#d4e6f5"/><text x="156" y="72" font-size="21" fill="#12243a">0</text>
+<rect x="168" y="48" width="20" height="34" rx="4" fill="#d4e6f5"/><text x="178" y="72" font-size="21" fill="#12243a">1</text>
+<rect x="146" y="104" width="20" height="34" rx="4" fill="#d4e6f5"/><text x="156" y="128" font-size="21" fill="#12243a">0</text>
+<rect x="168" y="104" width="20" height="34" rx="4" fill="#d4e6f5"/><text x="178" y="128" font-size="21" fill="#12243a">1</text>
+<text x="222" y="36">中</text><rect x="201" y="48" width="20" height="34" rx="4" fill="#ffd36a"/><text x="211" y="72" font-size="21" fill="#12243a">1</text>
+<rect x="223" y="48" width="20" height="34" rx="4" fill="#ffd36a"/><text x="233" y="72" font-size="21" fill="#12243a">0</text>
+<rect x="201" y="104" width="20" height="34" rx="4" fill="#ffd36a"/><text x="211" y="128" font-size="21" fill="#12243a">1</text>
+<rect x="223" y="104" width="20" height="34" rx="4" fill="#d4e6f5"/><text x="233" y="128" font-size="21" fill="#12243a">1</text>
+<text x="277" y="36">強</text><rect x="256" y="48" width="20" height="34" rx="4" fill="#d4e6f5"/><text x="266" y="72" font-size="21" fill="#12243a">1</text>
+<rect x="278" y="48" width="20" height="34" rx="4" fill="#d4e6f5"/><text x="288" y="72" font-size="21" fill="#12243a">1</text>
+<rect x="256" y="104" width="20" height="34" rx="4" fill="#d4e6f5"/><text x="266" y="128" font-size="21" fill="#12243a">1</text>
+<rect x="278" y="104" width="20" height="34" rx="4" fill="#d4e6f5"/><text x="288" y="128" font-size="21" fill="#12243a">0</text>
+</g></svg>
+<p>黄色は「弱」から「中」で変わる桁です。</p>
+<h3>2桁が変わるとき</h3>
+<div class="number-row"><span>01</span><b>→</b><mark>00</mark><b>→</b><span>10</span></div>
+<p>右のセンサーだけ先に切り替わると、途中の00を「切」と読みます。左が先なら11で「強」です。</p>
+<h3>1桁だけ変わるとき</h3>
+<div class="number-row"><span>01</span><b>→</b><span>11</span></div>
+<p>右は1のまま。左の切り替わりが少し遅れても、読めるのは「弱」か「中」です。</p>
+<p class="callout"><strong>グレイコード</strong>は隣り合う位置で1ビットだけ変わる符号です。切り替わりの時間差による読み違いを減らせますが、センサーの故障まで防げるわけではありません。</p>
+</section><section class="panel" aria-labelledby="quiz-title"><h2 id="quiz-title">確認問題</h2>
+<form class="quiz" data-answer="1" data-correct="正解。左が1になり、右もまだ1です。" data-retry="右の1を残します。"><fieldset><legend>01から10に切り替わる途中、左の桁だけ先に変わると？</legend><label><input type="radio" name="answer" value="1" required> 11</label><label><input type="radio" name="answer" value="2" required> 00</label><label><input type="radio" name="answer" value="3" required> 10</label></fieldset><button type="submit">答えを確認</button><output aria-live="polite"></output></form>
+<form class="quiz" data-answer="3" data-correct="正解。右、左、右の順に1桁ずつ変わります。" data-retry="矢印ごとに違う桁を数えます。"><fieldset><legend>隣同士で必ず1ビットだけ変わる並びは？</legend><label><input type="radio" name="answer" value="1" required> 00 → 01 → 10 → 11</label><label><input type="radio" name="answer" value="2" required> 00 → 11 → 01 → 10</label><label><input type="radio" name="answer" value="3" required> 00 → 01 → 11 → 10</label></fieldset><button type="submit">答えを確認</button><output aria-live="polite"></output></form>
+<form class="quiz" data-answer="2" data-correct="正解。同時に切り替える桁を1つに絞ると、別の位置の符号が途中に現れにくくなります。" data-retry="変わる桁の数に注目します。"><fieldset><legend>つまみにグレイコードを使う主な狙いは？</legend><label><input type="radio" name="answer" value="1" required> センサーを1個に減らす</label><label><input type="radio" name="answer" value="2" required> 切り替わりの時間差で別の位置と誤認するのを減らす</label><label><input type="radio" name="answer" value="3" required> 故障したセンサーを自動で修復する</label></fieldset><button type="submit">答えを確認</button><output aria-live="polite"></output></form>
+</section>
+    <p class="next-lesson"><a href="/materials/fe/practice/">基本情報の演習を続ける →</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/it-passport/base-conversion/" data-analytics-event="material_click" data-material-id="it-passport-base-conversion" data-click-location="related_lessons">
+            <strong>基数変換とは？ 2進数・10進数・16進数の変え方</strong>
+            <span>桁の重みと4桁ずつのグループを図にして、2進数・10進数・16進数の整数を相互に変換する方法を学びます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/bit-operations/" data-analytics-event="material_click" data-material-id="fe-bit-operations" data-click-location="related_lessons">
+            <strong>AND・OR・XORの違い</strong>
+            <span>ビット列を演算するときは、左から同じ位置の0・1を1組ずつ見比べます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/parity-bit/" data-analytics-event="material_click" data-material-id="fe-parity-bit" data-click-location="related_lessons">
+            <strong>偶数パリティと奇数パリティの違い</strong>
+            <span>同じ4ビットに検査用の1ビットを足し、1ビットと2ビットが反転したときの検査結果を図解します。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/#fe">基本情報の教材一覧</a></footer>
+</body>
+</html>

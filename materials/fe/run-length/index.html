@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head><script>(function(){var m=document.cookie.match(/(?:^|;\s*)itzukan_theme_hint=(dark|light)(?:;|$)/);var t=m&&m[1];if(!t)try{t=localStorage.getItem('itzukan-display-theme-hint-v1')||localStorage.getItem('itzukan-guest-display-theme');}catch(e){}if(t==='light'||t==='dark')document.documentElement.dataset.displayTheme=t;})();</script><style>:root[data-display-theme="light"]{background:#f6f8fc;color-scheme:light}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ランレングス圧縮とは？ 同じ色が続く長さで記録する｜基本情報技術者試験 | IT図鑑</title>
+  <meta name="description" content="ドット絵の1行を色と個数の組に置き換え、圧縮でデータが増える場合も比べます。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe/run-length/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css">
+  <link rel="stylesheet" href="/assets/fe-lesson.css">
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+  <link rel="stylesheet" href="/assets/related-materials.css">
+<link rel="stylesheet" href="/assets/materials-header.css?v=11"><script defer src="/assets/materials-header.js?v=11"></script><script defer src="/assets/material-pin-sync.js?v=15"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/fe/practice/">基本情報道場</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="fe-run-length">
+    <p class="topic">基本情報技術者試験・科目A</p>
+    <h1>ランレングス圧縮とは？ 同じ色が続く長さで記録する</h1>
+    <p class="lead">ドット絵の1行を色と個数の組に置き換え、圧縮でデータが増える場合も比べます。</p>
+
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">ドット絵の1行を友達に伝えるなら？</h2>
+<p>左から順に「青、青、青…」と読み上げる代わりに、同じ色が何マス続くかを伝えます。</p>
+<svg viewBox="0 0 300 122" style="width:100%;max-width:460px;display:block" role="img" aria-label="青が5マス、黄が3マス、青が2マス。10マスを3組にまとめる">
+<rect x="1" y="4" width="28" height="32" rx="3" fill="#8deaf4"/><text x="15" y="26" text-anchor="middle" fill="#142539">青</text>
+<rect x="31" y="4" width="28" height="32" rx="3" fill="#8deaf4"/><text x="45" y="26" text-anchor="middle" fill="#142539">青</text>
+<rect x="61" y="4" width="28" height="32" rx="3" fill="#8deaf4"/><text x="75" y="26" text-anchor="middle" fill="#142539">青</text>
+<rect x="91" y="4" width="28" height="32" rx="3" fill="#8deaf4"/><text x="105" y="26" text-anchor="middle" fill="#142539">青</text>
+<rect x="121" y="4" width="28" height="32" rx="3" fill="#8deaf4"/><text x="135" y="26" text-anchor="middle" fill="#142539">青</text>
+<rect x="151" y="4" width="28" height="32" rx="3" fill="#ffdb87"/><text x="165" y="26" text-anchor="middle" fill="#142539">黄</text>
+<rect x="181" y="4" width="28" height="32" rx="3" fill="#ffdb87"/><text x="195" y="26" text-anchor="middle" fill="#142539">黄</text>
+<rect x="211" y="4" width="28" height="32" rx="3" fill="#ffdb87"/><text x="225" y="26" text-anchor="middle" fill="#142539">黄</text>
+<rect x="241" y="4" width="28" height="32" rx="3" fill="#8deaf4"/><text x="255" y="26" text-anchor="middle" fill="#142539">青</text>
+<rect x="271" y="4" width="28" height="32" rx="3" fill="#8deaf4"/><text x="285" y="26" text-anchor="middle" fill="#142539">青</text>
+<path d="M2 41v9h146v-9 M75 50v21l-5 -6m5 6 5 -6" stroke="currentColor" fill="none"/><text x="75" y="98" text-anchor="middle" fill="currentColor" font-size="17">青×5</text>
+<path d="M152 41v9h86v-9 M195 50v21l-5 -6m5 6 5 -6" stroke="currentColor" fill="none"/><text x="195" y="98" text-anchor="middle" fill="currentColor" font-size="17">黄×3</text>
+<path d="M242 41v9h56v-9 M270 50v21l-5 -6m5 6 5 -6" stroke="currentColor" fill="none"/><text x="270" y="98" text-anchor="middle" fill="currentColor" font-size="17">青×2</text>
+</svg>
+<p class="callout">最初と最後の青は別の組です。青を7マスにまとめると、黄色がどこに入るか分からなくなります。</p>
+<p>このように連続する同じ値を「値と長さ」で表すのがランレングス法（連長符号化）です。各色を指定の数だけ順に並べれば元に戻せるので、可逆圧縮です。</p>
+<h3>色が交互に変わると？</h3>
+<p>ここでは色も個数もそれぞれ1バイト、ヘッダーは含めません。</p>
+<div class="example"><strong>青5、黄3、青2</strong><p>10マス → 3組 × 2バイト ＝ 6バイト。4バイト減ります。</p></div>
+<div class="example"><strong>青黄青黄青黄青黄青黄</strong><p>10マス → 10組 × 2バイト ＝ 20バイト。毎回「1個」と記録するため、元の2倍です。</p></div>
+</section><section class="panel" aria-labelledby="quiz-title"><h2 id="quiz-title">確認問題</h2>
+<form class="quiz" data-answer="3" data-correct="正解。黒の前に白が2マス、後ろに3マスあります。" data-retry="色が変わる位置で区切ります。"><fieldset><legend>白白黒白白白をランレングス法で表すと？</legend><label><input type="radio" name="answer" value="1" required> 白5、黒1</label><label><input type="radio" name="answer" value="2" required> 白3、黒1、白2</label><label><input type="radio" name="answer" value="3" required> 白2、黒1、白3</label></fieldset><button type="submit">答えを確認</button><output aria-live="polite"></output></form>
+<form class="quiz" data-answer="1" data-correct="正解。赤を4つ、青を2つ、最後に赤を1つ並べます。" data-retry="組の順番を変えずに展開します。"><fieldset><legend>赤4、青2、赤1を元に戻すと？</legend><label><input type="radio" name="answer" value="1" required> 赤赤赤赤青青赤</label><label><input type="radio" name="answer" value="2" required> 赤赤赤赤赤青青</label><label><input type="radio" name="answer" value="3" required> 赤赤赤赤青赤</label></fieldset><button type="submit">答えを確認</button><output aria-live="polite"></output></form>
+<form class="quiz" data-answer="2" data-correct="正解。4組それぞれに2バイトが必要で、合計8バイトです。" data-retry="色の種類ではなく連続するまとまりを数えます。"><fieldset><legend>色と個数を各1バイトで記録します。黒黒白白黒黒白白の圧縮後のサイズは？</legend><label><input type="radio" name="answer" value="1" required> 4バイト</label><label><input type="radio" name="answer" value="2" required> 8バイト</label><label><input type="radio" name="answer" value="3" required> 16バイト</label></fieldset><button type="submit">答えを確認</button><output aria-live="polite"></output></form>
+</section>
+    <p class="next-lesson"><a href="/materials/fe/practice/">基本情報の演習を続ける →</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/fe/lossless-lossy-compression/" data-analytics-event="material_click" data-material-id="fe-lossless-lossy-compression" data-click-location="related_lessons">
+            <strong>可逆圧縮と非可逆圧縮の違い｜元のデータに戻せる？</strong>
+            <span>同じ画像を保管するときと公開するときで、復元できる範囲とファイルサイズを考えます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/image-pixels-size/" data-analytics-event="material_click" data-material-id="it-passport-image-pixels-size" data-click-location="related_lessons">
+            <strong>画像のデータ量｜画素数と色のビット数</strong>
+            <span>画素（ピクセル）の並びと色のビット数を図で見て、圧縮前の画像データ量を計算します。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/topics/compression-formats/" data-analytics-event="material_click" data-material-id="topic-compression-formats" data-click-location="related_lessons">
+            <strong>gzip・Brotli・Snappy・Zstandard・LZ4の選び方</strong>
+            <span>Webの配信データとログの集計で、圧縮率と処理時間を比べます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/#fe">基本情報の教材一覧</a></footer>
+</body>
+</html>
