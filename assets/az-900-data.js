@@ -322,6 +322,210 @@
           "Azureリソースの一覧や構成状況を横断的に検索するサービスで、基盤障害の通知を確認する用途とは異なります。"
         ],
         "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 25,
+        "category": "Azure の管理とガバナンス",
+        "prompt": "新規サイトの開設前に、仮想マシンのサイズや稼働時間を変えて月額を比較したい。何を使うか？",
+        "choices": [
+          "コスト分析",
+          "Azure 料金計算ツール",
+          "予算アラート"
+        ],
+        "correct": 1,
+        "reasons": [
+          "既に利用したサービスの費用を集計し、支出の内訳を調べます。",
+          "作成前でも予定の構成と稼働時間を入力して概算費用を比較できます。",
+          "費用の実績や予測が設定した基準に達したときに通知します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 26,
+        "category": "Azure の管理とガバナンス",
+        "prompt": "複数のリソースグループに営業部と開発部のリソースが混在している。移動せずに部門コードを付け、コスト分析で集計するには？",
+        "choices": [
+          "管理グループ",
+          "リソースロック",
+          "タグ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "サブスクリプションを階層化します。同じグループ内の個別のリソースは区別できません。",
+          "削除や変更を制限します。費用を分類する機能はありません。",
+          "部門コードをキーと値の組で付けると、対応する利用明細を部門別に集計できます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 27,
+        "category": "Azure の管理とガバナンス",
+        "prompt": "複数のデータベースをスキャンし、個人情報を含む列を分類してデータの所在を把握したい。どれが適切か？",
+        "choices": [
+          "Microsoft Purview",
+          "Azure Policy",
+          "Azure Advisor"
+        ],
+        "correct": 0,
+        "reasons": [
+          "対応するデータソースをスキャンし、列の内容に応じた分類を付けられます。",
+          "リソースの設定が組織のルールに沿っているかを評価します。列の内容は分類しません。",
+          "リソースの利用状況や構成を分析して改善策を提案します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 28,
+        "category": "Azure の管理とガバナンス",
+        "prompt": "出先のPCには管理ツールをインストールできない。ブラウザーですぐに Azure CLI のコマンドを実行するには何を開くか？",
+        "choices": [
+          "Azure Service Health",
+          "Azure Advisor",
+          "Azure Cloud Shell"
+        ],
+        "correct": 2,
+        "reasons": [
+          "障害や計画メンテナンスを確認する画面です。コマンドは実行できません。",
+          "改善の推奨事項を確認するサービスで、操作用の端末ではありません。",
+          "ブラウザーでシェルを開き、用意されている Azure CLI を利用できます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 29,
+        "category": "Azure の管理とガバナンス",
+        "prompt": "工場の物理サーバーを現地に残したまま、Azureの管理対象に登録し、Azure Policy を適用したい。何を使うか？",
+        "choices": [
+          "Azure Migrate",
+          "Azure Arc",
+          "Azure ExpressRoute"
+        ],
+        "correct": 1,
+        "reasons": [
+          "Azureへの移行に向けた評価や移行作業を支援します。今回は現地での継続管理が目的です。",
+          "Azure外の対応サーバーをAzureリソースとして扱い、ポリシーを適用できます。",
+          "拠点とAzureを閉域で接続します。回線だけではサーバーは管理対象に登録されません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 30,
+        "category": "Azure の管理とガバナンス",
+        "prompt": "利用率の低い仮想マシンを特定し、費用を抑えるためのサイズ変更の推奨事項を確認したい。何を使うか？",
+        "choices": [
+          "Azure Advisor",
+          "Azure 料金計算ツール",
+          "Azure Service Health"
+        ],
+        "correct": 0,
+        "reasons": [
+          "実際の使用状況から、コストを抑えられる仮想マシンの候補と改善策を提示します。",
+          "入力した構成の費用を見積もります。稼働中のマシンの利用率は分析しません。",
+          "Azure側の障害などを通知します。自社のマシンのサイズは評価しません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 31,
+        "category": "Azure の管理とガバナンス",
+        "prompt": "仮想マシンのCPU使用率が直近5分間の平均で90％を超えたら、担当者にメールを送りたい。何を設定するか？",
+        "choices": [
+          "予算アラート",
+          "Azure Monitor のメトリックアラート",
+          "Azure Policy の監査"
+        ],
+        "correct": 1,
+        "reasons": [
+          "判定するのは費用です。CPU使用率を条件にはできません。",
+          "CPU使用率の集計期間としきい値を指定し、アクショングループで通知先を設定できます。",
+          "構成のルール違反を評価します。刻々と変わるCPU使用率の監視には適しません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 32,
+        "category": "Azure の管理とガバナンス",
+        "prompt": "注文画面だけが遅い。Webアプリのリクエストごとに、外部APIやデータベースの呼び出しに何秒かかったか追いたい。どれを使うか？",
+        "choices": [
+          "Azure Activity Log",
+          "Azure Resource Health",
+          "Application Insights"
+        ],
+        "correct": 2,
+        "reasons": [
+          "リソースの作成や設定変更など、管理操作を記録します。注文処理の内訳は記録しません。",
+          "個別のリソースの稼働状態を確認できます。アプリ内の呼び出しは追跡しません。",
+          "アプリに計測を組み込むと、リクエストと関連する依存先の呼び出しを対応付けて遅延箇所を調べられます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 33,
+        "category": "Azure の管理とガバナンス",
+        "prompt": "昨日ポータルで仮想マシンのサイズが変更された。誰が何時に実行したか、Azureの標準記録から調べるには？",
+        "choices": [
+          "Azure Activity Log",
+          "Microsoft Entra のサインインログ",
+          "CPU使用率のグラフ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "リソースに対する管理操作の実行者、時刻、成否を記録します。",
+          "認証の時刻や成否は分かりますが、その後のサイズ変更の記録とは異なります。",
+          "負荷の変化は分かっても、変更操作をした人は特定できません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 34,
+        "category": "Azure のアーキテクチャとサービス",
+        "prompt": "本社とAzureを通信事業者経由で接続する。公共のインターネットを通らない専用の接続が要件なら、どれを選ぶか？",
+        "choices": [
+          "インターネット経由のサイト間VPN",
+          "仮想ネットワーク ピアリング",
+          "Azure ExpressRoute"
+        ],
+        "correct": 2,
+        "reasons": [
+          "暗号化できますが、経路には公共のインターネットを使います。",
+          "Azureの仮想ネットワーク同士を接続します。本社からの専用接続は用意しません。",
+          "接続事業者を通じて、公共のインターネットを経由せずに本社とMicrosoftのネットワークを接続できます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 35,
+        "category": "Azure のアーキテクチャとサービス",
+        "prompt": "毎日何度も読み出す商品画像を保存する。保存単価より読み出し単価を抑えたい。Blobのどのアクセス層が適するか？",
+        "choices": [
+          "ホット",
+          "クール",
+          "アーカイブ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "頻繁なアクセス向けです。クールより保存単価は高くても、読み出しの単価を抑えられます。",
+          "アクセスが少ないデータ向けです。保存は割安でも、頻繁な読み出しには費用がかさみます。",
+          "長期保管向けで、読み出す前にオンラインの層に戻す必要があります。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 36,
+        "category": "Azure のアーキテクチャとサービス",
+        "prompt": "会社の指定拠点以外から経費精算アプリにサインインするときだけ、追加の本人確認を求めたい。場所に応じて適用を判断する仕組みは？",
+        "choices": [
+          "Azure RBAC",
+          "Microsoft Entra 条件付きアクセス",
+          "シングルサインオン"
+        ],
+        "correct": 1,
+        "reasons": [
+          "Azureリソースの操作権限を割り当てます。サインイン場所に応じた本人確認の設定ではありません。",
+          "アクセス元の場所と対象アプリを条件に、多要素認証を要求するポリシーを設定できます。",
+          "一度の認証で複数のアプリを使いやすくします。追加認証が必要な場所を決める機能ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
       }
     ] }
   };
