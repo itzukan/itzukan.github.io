@@ -815,6 +815,142 @@
           "誤削除や変更からリソースを保護します。外部アカウントの参加は管理しません。"
         ],
         "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 54,
+        "category": "クラウドの概念",
+        "prompt": "工場の古い業務アプリには独自のOS設定が必要だ。物理機器の管理を任せつつ、OSの構成とアプリは自社で管理する。最も適したサービスモデルは？",
+        "choices": [
+          "SaaS",
+          "PaaS",
+          "IaaS"
+        ],
+        "correct": 2,
+        "reasons": [
+          "完成済みのアプリを利用する形で、基盤OSの構成は通常変更できません。",
+          "アプリを配置できますが、基盤のOS管理をサービス側に任せるため独自のOS設定には制約があります。",
+          "仮想マシンなどを利用し、物理機器を管理せずにゲストOSを自社で構成できます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 55,
+        "category": "クラウドの概念",
+        "prompt": "処理を複数台に分割できないため、仮想マシンを1台のまま、より多くのメモリを持つサイズに変更した。この拡張方法は？",
+        "choices": [
+          "スケールイン",
+          "スケールアップ",
+          "スケールアウト"
+        ],
+        "correct": 1,
+        "reasons": [
+          "台数を減らす方法です。今回は1台のままです。",
+          "同じ台数で1台あたりの処理能力や容量を増やす垂直方向の拡張です。",
+          "台数を増やして処理を分散する方法です。今回のアプリには適しません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 56,
+        "category": "クラウドの概念",
+        "prompt": "イベント発生時にコードを動かすサーバーレス方式を選んだ。担当者は「サーバーがなくなる」と理解している。実際に変わるのはどこか？",
+        "choices": [
+          "実行用サーバーの準備や管理をサービス側に任せられる",
+          "アプリの不具合もすべてサービス側が修正する",
+          "処理は利用者の端末内だけで実行される"
+        ],
+        "correct": 0,
+        "reasons": [
+          "実際にはサーバーが動きます。開発者は基盤の管理負担を減らし、コードの実装に集中できます。",
+          "自社で書いたコードの動作確認や修正は依然として必要です。",
+          "サーバーレスの関数はクラウド側の実行環境で動きます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 57,
+        "category": "クラウドの概念",
+        "prompt": "研究チームが一般の利用者にも提供されているクラウド事業者の基盤を契約した。研究データはチームだけが閲覧できる。基盤の提供形態は？",
+        "choices": [
+          "プライベートクラウド",
+          "パブリッククラウド",
+          "ハイブリッドクラウド"
+        ],
+        "correct": 1,
+        "reasons": [
+          "データの閲覧制限だけでは、クラウド基盤自体が組織専用とはいえません。",
+          "事業者が広く提供するクラウドでも、個別のデータは権限で非公開にできます。",
+          "組織専用環境などを組み合わせているという条件はありません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 58,
+        "category": "クラウドの概念",
+        "prompt": "クラウドの拠点障害を想定し、別拠点で処理を復旧してデータを利用できるかを訓練した。この訓練で特に確認する性質は？",
+        "choices": [
+          "コストの予測可能性",
+          "スケーラビリティ",
+          "信頼性"
+        ],
+        "correct": 2,
+        "reasons": [
+          "支出の見通しを確認するには見積もりと実績の比較などが必要です。",
+          "需要に合わせて容量を変えられるかが焦点です。今回は障害後の復旧を試しています。",
+          "障害から回復し、求められる機能を提供できるかが重要です。復旧手順の実地確認もその一部です。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 59,
+        "category": "Azure のアーキテクチャとサービス",
+        "prompt": "開発部と営業部にそれぞれ独立したAzureの請求集計と利用上限の単位を用意し、両方を同じ管理グループに置きたい。部門ごとに作るものは？",
+        "choices": [
+          "サブスクリプション",
+          "可用性ゾーン",
+          "タグ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "課金や多くのクォータの境界になります。管理グループにまとめれば共通ルールも適用できます。",
+          "リージョン内で物理的な障害の影響を分けます。部門の請求を管理する仕組みではありません。",
+          "費用を部門別に集計できますが、新たなクォータの境界は作りません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 60,
+        "category": "Azure の管理とガバナンス",
+        "prompt": "Azureの構成をチームでレビューし、過去の変更履歴も残したい。担当者の手操作を減らして同じ構成を繰り返し作る方法は？",
+        "choices": [
+          "構築後の画面を画像で残す",
+          "ポータルの操作手順を口頭で引き継ぐ",
+          "構成をコードで定義し、バージョン管理してデプロイする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "完成時の確認に使えますが、画像だけから同じ環境を自動構築できません。",
+          "手順の差が出やすく、変更履歴も残りません。",
+          "Infrastructure as Codeでは構成の差分をレビューし、同じ定義を複数回利用できます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 61,
+        "category": "Azure の管理とガバナンス",
+        "prompt": "同じ構成の仮想マシンの費用を2リージョンで見積もる。稼働時間も通貨も同じだが金額が違う。前提として正しいものは？",
+        "choices": [
+          "同じサイズなら世界中で必ず同一料金になる",
+          "同じサービスでもリージョンによって単価が異なることがある",
+          "リソースグループの表示名の長さで料金が変わる"
+        ],
+        "correct": 1,
+        "reasons": [
+          "地域ごとの価格差があるため、サイズの一致だけでは同額とは限りません。",
+          "候補のリージョンごとに単価を確認し、同じ稼働時間で比較します。",
+          "表示名の文字数は仮想マシンの利用単価を決める要素ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
       }
     ] }
   };
