@@ -110,6 +110,196 @@ window.itzukanIpaEditions = {
           "src": "/materials/ccna/practice/explanation-5.svg",
           "alt": "スイッチ間の1本で2 VLAN。スイッチ A VLAN 10・20。802.1Qトランク 両VLANを運ぶ。スイッチ B VLAN 10・20"
         }
+      },
+      {
+        "number": 6,
+        "category": "ネットワークの基礎",
+        "prompt": "天井の無線アクセスポイントに、1本のLANケーブルで通信と電力の両方を届けたい。給電側と受電側に必要な対応はどれか。",
+        "choices": [
+          "VLAN",
+          "PoE",
+          "DHCP",
+          "NTP"
+        ],
+        "correct": 1,
+        "reasons": [
+          "同じ物理ネットワークを論理的に分ける仕組みです。電源は供給しません。",
+          "対応するスイッチなどから、通信に使うLANケーブルを通じて機器に給電できます。",
+          "IPアドレスなどの設定を端末に配ります。電力とは別です。",
+          "機器の時計を合わせるために使います。"
+        ],
+        "reference": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=1"
+      },
+      {
+        "number": 7,
+        "category": "ネットワークの基礎",
+        "prompt": "ファイル転送用のアプリを設計している。途中で失われたデータを再送し、送った順序でアプリにバイト列を渡す機能を持つトランスポート層のプロトコルはどれか。",
+        "choices": [
+          "UDP",
+          "IP",
+          "Ethernet",
+          "TCP"
+        ],
+        "correct": 3,
+        "reasons": [
+          "データグラムを送りますが、UDP自体には再送や順序保証がありません。",
+          "宛先までパケットを届ける役割を担い、到着順を保証しません。",
+          "同一リンク上でフレームを運ぶ技術です。端末間のバイト列を管理しません。",
+          "シーケンス番号や確認応答を使い、欠落した部分を再送して順に渡します。"
+        ],
+        "reference": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=1"
+      },
+      {
+        "number": 8,
+        "category": "ネットワークアクセス",
+        "prompt": "スイッチのポート3に端末Aから端末B宛てのフレームが届いた。この受信によって、スイッチが動的に学習する組合せはどれか。同一VLAN内とする。",
+        "choices": [
+          "AのMACアドレスとポート3",
+          "BのMACアドレスとポート3",
+          "AのIPアドレスとポート3",
+          "BのIPアドレスとポート3"
+        ],
+        "correct": 0,
+        "reasons": [
+          "送信元Aのフレームが入ってきたポートを記憶し、次にAへ送るときに使います。",
+          "Bは宛先です。今回の受信だけではBの接続ポートは分かりません。",
+          "MACアドレス表に登録するのは送信元のMACアドレスです。",
+          "宛先IPアドレスはこの学習のキーではありません。"
+        ],
+        "reference": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=2"
+      },
+      {
+        "number": 9,
+        "category": "ネットワークアクセス",
+        "prompt": "受付で来客用Wi-Fiを案内する。端末の無線ネットワーク一覧で「Guest-Lounge」と表示される識別子を何と呼ぶか。",
+        "choices": [
+          "チャネル",
+          "BSSID",
+          "SSID",
+          "サブネットマスク"
+        ],
+        "correct": 2,
+        "reasons": [
+          "電波で使う周波数帯の区分です。",
+          "個々の無線セルを識別し、一般にMACアドレスの形式を取ります。",
+          "利用者が接続先の無線ネットワークを選ぶときに見る識別子です。",
+          "IPv4アドレスのネットワーク部分を区別します。"
+        ],
+        "reference": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=2"
+      },
+      {
+        "number": 10,
+        "category": "IP接続",
+        "prompt": "IPv6のリンクローカルアドレスだけで通信できる範囲はどれか。",
+        "choices": [
+          "同じ組織の全拠点",
+          "同じリンク上の機器同士",
+          "同じ国の全ネットワーク",
+          "インターネット上の全端末"
+        ],
+        "correct": 1,
+        "reasons": [
+          "会社が同じでも、ルーターで分かれたリンクには届きません。",
+          "リンク内で使うアドレスで、ルーターは別リンクへ転送しません。",
+          "地理的な境界で範囲は決まりません。",
+          "インターネット全体で経路制御されるアドレスではありません。"
+        ],
+        "reference": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=2"
+      },
+      {
+        "number": 11,
+        "category": "IPサービス",
+        "prompt": "店舗の端末を起動するたび、空いているIPv4アドレスを一定期間貸し出し、デフォルトゲートウェイも自動で知らせたい。どのサービスを使うか。",
+        "choices": [
+          "DNS",
+          "NTP",
+          "DHCP",
+          "syslog"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ドメイン名に対応するIPアドレスなどを照会する仕組みです。",
+          "端末の時刻を同期します。",
+          "アドレスの貸出期間を管理し、ゲートウェイなどの設定も配布できます。",
+          "機器が発生させたログを記録・転送するために使います。"
+        ],
+        "reference": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=3"
+      },
+      {
+        "number": 12,
+        "category": "IPサービス",
+        "prompt": "社内ポータルのドメイン名 portal.example に対応するIPv4アドレスをAレコードから調べる。端末が問い合わせるサービスはどれか。",
+        "choices": [
+          "DNS",
+          "DHCP",
+          "ARP",
+          "NTP"
+        ],
+        "correct": 0,
+        "reasons": [
+          "Aレコードにはドメイン名に対応するIPv4アドレスが登録されます。",
+          "端末にDNSサーバーのアドレスを配布できますが、Aレコードの検索はDNSの役目です。",
+          "同じリンク内で既知のIPv4アドレスに対応するMACアドレスを調べます。",
+          "時計を合わせるためのサービスです。"
+        ],
+        "reference": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=3"
+      },
+      {
+        "number": 13,
+        "category": "IPサービス",
+        "prompt": "複数店舗の障害記録を時系列で並べたい。時計が数分ずれている機器を共通の時刻源に継続して同期する仕組みはどれか。",
+        "choices": [
+          "syslog",
+          "DNS",
+          "QoS",
+          "NTP"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ログを集めても、発生元の時計のずれは直りません。",
+          "時刻サーバーのドメイン名を解決できますが、時刻は同期しません。",
+          "通信の優先順位や帯域の扱いを制御します。",
+          "時刻サーバーとのやり取りを通じて機器の時計のずれを補正します。"
+        ],
+        "reference": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=3"
+      },
+      {
+        "number": 14,
+        "category": "自動化とプログラマビリティ",
+        "prompt": "ネットワーク管理用のREST APIで、登録済みの機器情報を変更せず取得する。一般的なHTTPメソッドはどれか。",
+        "choices": [
+          "PUT",
+          "DELETE",
+          "GET",
+          "PATCH"
+        ],
+        "correct": 2,
+        "reasons": [
+          "指定したリソースの作成や置換に使います。",
+          "指定したリソースの削除を求めます。",
+          "指定したリソースの情報を読み取るためのメソッドです。",
+          "リソースの一部を変更するときに使います。"
+        ],
+        "reference": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=4"
+      },
+      {
+        "number": 15,
+        "category": "自動化とプログラマビリティ",
+        "prompt": "機器情報のJSONで、ports の値を数値1と2が並ぶ配列として表したものはどれか。",
+        "choices": [
+          "{\"ports\":\"1,2\"}",
+          "{\"ports\":[1,2]}",
+          "{\"ports\":[\"1\",\"2\"]}",
+          "{\"ports\":{\"first\":1,\"second\":2}}"
+        ],
+        "correct": 1,
+        "reasons": [
+          "引用符で囲んだ「1,2」は一つの文字列です。",
+          "角括弧は配列を表します。1と2に引用符がないため、要素はどちらも数値です。",
+          "配列ですが、二つの要素は文字列です。",
+          "波括弧の中にキーと値の組があるのでオブジェクトです。"
+        ],
+        "reference": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf#page=4"
       }
     ]
   }
