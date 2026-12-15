@@ -748,6 +748,210 @@ window.itzukanIpaEditions = {
           "列の構成や型など、どのような形でデータを保持するかを定義します。"
         ],
         "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 45,
+        "category": "データの基本概念",
+        "prompt": "レジの販売処理が遅くなるのを避けたい。全店の5年分の売上を商品別・曜日別に何度も集計する。前夜までの記録でよい場合、どの構成が適切か？",
+        "choices": [
+          "夜間に明細を分析用のデータウェアハウスに取り込み、そこで集計する",
+          "レジの本番表で日中に毎回全履歴を読み直す",
+          "当日の売上だけを別の表に移して集計する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "レジの更新処理と大量の集計を別の環境で実行できます。集計に使う時点も要件に合います。",
+          "大量の読み取りが本番処理と同じ資源を使い、競合するおそれがあります。",
+          "負荷を分けても、過去5年分の比較ができません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 46,
+        "category": "データの基本概念",
+        "prompt": "商品カタログのXMLファイルでは、商品ごとに色やサイズを子要素として記録し、商品によってタグの数が異なる。構造の特徴は？",
+        "choices": [
+          "項目がなく画像のように扱うしかない",
+          "全商品を必ず同数の列で保持する",
+          "タグで階層や繰り返しを表せる"
+        ],
+        "correct": 2,
+        "reasons": [
+          "タグを使って商品ごとの項目と値を区別できます。",
+          "子要素を繰り返せるので、固定列の表と同じ制約はありません。",
+          "親子関係を持つ要素で表すため、商品ごとに色やサイズの個数を変えられます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 47,
+        "category": "データの基本概念",
+        "prompt": "オンライン注文の確定処理が正常にコミットされた直後に、データベースサーバーが停止した。復旧時にも確定済みの注文が失われないという性質は？",
+        "choices": [
+          "分離性",
+          "永続性",
+          "原子性"
+        ],
+        "correct": 1,
+        "reasons": [
+          "複数の取引が同時に進むとき、互いの処理がどう見えるかに関係します。",
+          "コミット済みの変更が障害を経ても保持される性質です。",
+          "一まとまりの処理をすべて反映するか、すべて取り消すかという性質です。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 48,
+        "category": "データの基本概念",
+        "prompt": "会員データから退会が増えた時期とプランを調べ、経営会議のためにPower BIで傾向を可視化する。主な担当は？",
+        "choices": [
+          "データアナリスト",
+          "データベース管理者",
+          "データエンジニア"
+        ],
+        "correct": 0,
+        "reasons": [
+          "事業上の疑問に合わせて数値を分析し、レポートにまとめます。",
+          "データベースの可用性やバックアップなどの運用を主に担当します。",
+          "各システムから分析基盤へデータを運ぶ処理の設計や保守を主に担当します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 49,
+        "category": "リレーショナルデータ",
+        "prompt": "配送表に3件の伝票がある。受取時刻の列は2件が入力済み、残り1件がNULLだ。SQLでCOUNT(*)とCOUNT(受取時刻)を実行した結果は順にいくつか？",
+        "choices": [
+          "2件と2件",
+          "3件と3件",
+          "3件と2件"
+        ],
+        "correct": 2,
+        "reasons": [
+          "COUNT(*)は受取時刻が未入力の行も数えます。",
+          "列を指定したCOUNTは、その列がNULLの行を数えません。",
+          "全行は3件です。そのうち受取時刻がNULLでない行は2件です。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 50,
+        "category": "リレーショナルデータ",
+        "prompt": "店舗の売上を店舗IDでグループ化し、売上合計が10万円以上になった店舗だけを表示する。SUM(金額)の結果に条件を付ける句は？",
+        "choices": [
+          "WHERE",
+          "HAVING",
+          "ORDER BY"
+        ],
+        "correct": 1,
+        "reasons": [
+          "グループ化する前に個々の行を絞り込む句です。",
+          "グループ化した後の集計値に条件を付けられます。",
+          "結果を並べ替えます。合計が小さい店舗を除く処理ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 51,
+        "category": "リレーショナルデータ",
+        "prompt": "商品ごとに在庫数を持つ表で、登録時と更新時に負の値を拒否したい。数量は整数でNULLは許可しないと決まっている。何を追加するか？",
+        "choices": [
+          "在庫数が0以上というCHECK制約",
+          "在庫数の既定値を0にする設定",
+          "在庫数へのUNIQUE制約"
+        ],
+        "correct": 0,
+        "reasons": [
+          "値が条件に合わない操作をデータベースで拒否できます。",
+          "値の指定がなければ0になりますが、負の値を明示した操作は防げません。",
+          "重複を防ぐ制約です。同じ在庫数の商品が複数ある場合も拒否されてしまいます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 52,
+        "category": "非リレーショナルデータ",
+        "prompt": "既存のアプリはMongoDBのドライバーを使って文書を読み書きしている。移行時に使っている操作の互換性を確認する前提で、Azure Cosmos DBのどのAPIを最初に調べるか？",
+        "choices": [
+          "Apache Cassandra用API",
+          "Gremlin用API",
+          "MongoDB用API"
+        ],
+        "correct": 2,
+        "reasons": [
+          "Cassandraのクライアントを使うワイドカラム型の処理に対応します。",
+          "頂点や辺をたどるグラフ操作を扱います。",
+          "MongoDBのプロトコルに対応しています。利用中のバージョンや機能が対応範囲かも確認します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 53,
+        "category": "分析ワークロード",
+        "prompt": "工場の装置から届く大量のログを分散処理したい。既存のApache Sparkの処理とノートブックを活用し、Azure上で共同編集しながら実行する。どれが該当するか？",
+        "choices": [
+          "Azure Database for MySQL",
+          "Azure Databricks",
+          "Azure Event Hubs"
+        ],
+        "correct": 1,
+        "reasons": [
+          "リレーショナルデータベースを運用するサービスです。Sparkの実行環境は提供しません。",
+          "Sparkを使った分散処理や共同で利用するノートブックを扱えます。",
+          "イベントを受け付けて処理側へ届けます。ノートブックで分散計算を行うサービスではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 54,
+        "category": "分析ワークロード",
+        "prompt": "営業部がPower BI、分析部がデータウェアハウス、開発部がデータ統合を利用する。これらをOneLakeを中心に一つのSaaS環境で使いたい。どの製品を選ぶか？",
+        "choices": [
+          "Microsoft Fabric",
+          "Azure Blob Storage",
+          "Azure SQL Managed Instance"
+        ],
+        "correct": 0,
+        "reasons": [
+          "共通のOneLake上でデータ統合、ウェアハウス、Power BIなどを利用できます。",
+          "オブジェクト保存のサービスです。単独でレポート作成やウェアハウスまで提供しません。",
+          "SQL Serverとの互換性を重視するデータベースで、OneLake上の分析製品群ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 55,
+        "category": "分析ワークロード",
+        "prompt": "注文は追加されるだけで、注文IDは登録順に増える。毎晩の取り込み中は新規注文がない。転送量を減らし、追加分だけを取り込むには？",
+        "choices": [
+          "全注文を毎朝コピーし、転送した後で重複を除く",
+          "各日の最後の注文1件だけを取り込む",
+          "前回取り込みに成功した最大IDを記録し、それを超える行を読み込む"
+        ],
+        "correct": 2,
+        "reasons": [
+          "不要な行も送るため転送量は減りません。",
+          "同じ日に複数あった注文の途中の分が抜けます。",
+          "注文IDの増加を利用した差分取り込みです。成功したところまで記録するので、処理に失敗した分も再度対象にできます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 56,
+        "category": "分析ワークロード",
+        "prompt": "支店ごとに高額商品と通常商品の売上構成比を比べたい。支店間で売上総額が大きく異なる。どのグラフなら全支店を同じ長さにそろえて内訳を比べられるか？",
+        "choices": [
+          "売上金額をそのまま使う積み上げ横棒グラフ",
+          "100%積み上げ横棒グラフ",
+          "売上総額だけを示す縦棒グラフ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "棒全体の長さは支店ごとの売上総額によって異なります。",
+          "各支店の総額を100%にそろえ、色分けされた割合を比較できます。",
+          "合計額だけでは高額商品と通常商品の比率が見えません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
       }
     ]
   }
