@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head><script>(function(){var m=document.cookie.match(/(?:^|;\s*)itzukan_theme_hint=(dark|light)(?:;|$)/);var t=m&&m[1];if(!t)try{t=localStorage.getItem('itzukan-display-theme-hint-v1')||localStorage.getItem('itzukan-guest-display-theme');}catch(e){}if(t==='light'||t==='dark')document.documentElement.dataset.displayTheme=t;})();</script><style>:root[data-display-theme="light"]{background:#f6f8fc;color-scheme:light}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>提案の重み付け評価｜予約システムを2社から選ぶ｜基本情報技術者試験 | IT図鑑</title>
+  <meta name="description" content="価格と機能の得点に重みを掛けて、2社の提案を同じ基準で比較します。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/fe/weighted-proposals/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/it-passport-visuals.css">
+  <link rel="stylesheet" href="/assets/fe-lesson.css">
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/analytics.js"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+  <link rel="stylesheet" href="/assets/related-materials.css">
+<link rel="stylesheet" href="/assets/materials-header.css?v=11"><script defer src="/assets/materials-header.js?v=11"></script><script defer src="/assets/material-pin-sync.js?v=15"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/fe/practice/">基本情報道場</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="fe-weighted-proposals">
+    <p class="topic">基本情報技術者試験・科目A</p>
+    <h1>提案の重み付け評価｜予約システムを2社から選ぶ</h1>
+    <p class="lead">価格と機能の得点に重みを掛けて、2社の提案を同じ基準で比較します。</p>
+
+    <section class="panel" aria-labelledby="diagram-title">
+      <h2 id="diagram-title">合計点は同じ。どちらに発注する？</h2>
+<p>美容室の予約システムを選びます。必須条件は両社とも合格。価格と機能は各100点満点で、高い点ほど高評価です。予約の重複を減らす機能を重視し、募集前に価格30％、機能70％と決めました。</p>
+<svg viewBox="0 0 300 125" style="width:100%;max-width:480px" role="img" aria-label="A社は価格27点と機能49点で76点。B社は価格21点と機能63点で84点">
+<g fill="currentColor" font-size="14"><text x="44" y="17">価格 × 0.3</text><text x="147" y="17">機能 × 0.7</text>
+<text x="0" y="52">A社</text><rect x="40" y="30" width="64.8" height="34" fill="#8deaf4"/><rect x="104.8" y="30" width="117.6" height="34" fill="#ffdb87"/><text x="52" y="52" fill="#142539">27</text><text x="145" y="52" fill="#142539">49</text><text x="228.4" y="52">76点</text>
+<text x="0" y="102">B社</text><rect x="40" y="80" width="50.4" height="34" fill="#8deaf4"/><rect x="90.4" y="80" width="151.2" height="34" fill="#ffdb87"/><text x="52" y="102" fill="#142539">21</text><text x="145" y="102" fill="#142539">63</text><text x="247.6" y="102">84点</text>
+</g></svg>
+<p>A社は価格90点・機能70点。90 × 0.3 ＋ 70 × 0.7 ＝ 76点。</p>
+<p>B社は価格70点・機能90点。70 × 0.3 ＋ 90 × 0.7 ＝ 84点。</p>
+<p class="callout">単純合計では両社160点。機能を重視すると、B社が価格で失う6点を機能の14点差で補い、8点上回ります。</p>
+</section><section class="panel" aria-labelledby="quiz-title"><h2 id="quiz-title">確認問題</h2>
+<form class="quiz" data-answer="3" data-correct="正解。価格24点と機能42点を足して66点です。" data-retry="機能の60点に0.7を掛けます。"><fieldset><legend>価格30％、機能70％。価格80点、機能60点の提案の総合点は？</legend><label><input type="radio" name="answer" value="1" required> 70点</label><label><input type="radio" name="answer" value="2" required> 74点</label><label><input type="radio" name="answer" value="3" required> 66点</label></fieldset><button type="submit">答えを確認</button><output aria-live="polite"></output></form>
+<form class="quiz" data-answer="1" data-correct="正解。どちらも45点と35点の合計80点です。" data-retry="2項目の平均を比べます。"><fieldset><legend>価格と機能の重みを各50％にした場合、価格90点・機能70点の案と価格70点・機能90点の案の差は？</legend><label><input type="radio" name="answer" value="1" required> 0点</label><label><input type="radio" name="answer" value="2" required> 10点</label><label><input type="radio" name="answer" value="3" required> 20点</label></fieldset><button type="submit">答えを確認</button><output aria-live="polite"></output></form>
+<form class="quiz" data-answer="2" data-correct="正解。必須条件は点数比較に進むための条件です。" data-retry="どの提案に点数を付けるか、募集時のルールを確認します。"><fieldset><legend>募集時に必須条件を満たさない提案は評価対象外と決めました。最安の提案だけ必須機能がない場合、どう扱いますか？</legend><label><input type="radio" name="answer" value="1" required> 価格を加点して採用する</label><label><input type="radio" name="answer" value="2" required> 評価対象から外す</label><label><input type="radio" name="answer" value="3" required> 開封後に必須条件を加点項目へ変える</label></fieldset><button type="submit">答えを確認</button><output aria-live="polite"></output></form>
+</section>
+    <p class="next-lesson"><a href="/materials/fe/practice/">基本情報の演習を続ける →</a></p>
+
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/fe/rfi-rfp-rfq/" data-analytics-event="material_click" data-material-id="fe-rfi-rfp-rfq" data-click-location="related_lessons">
+            <strong>RFI・RFP・RFQの違い｜社内システムの発注で見分ける</strong>
+            <span>経費精算システムの発注を例に、RFIで情報、RFPで提案、RFQで見積りを依頼する違いを図解します。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/it-passport/rfi-rfp/" data-analytics-event="material_click" data-material-id="it-passport-rfi-rfp" data-click-location="related_lessons">
+            <strong>RFIとRFPの違いとは？</strong>
+            <span>RFIは製品やサービスの情報を集める依頼、RFPは要件を伝えて提案を求める文書。予約システムの導入例で違いと使い分けを図解します。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/functional-nonfunctional-requirements/" data-analytics-event="material_click" data-material-id="fe-functional-nonfunctional-requirements" data-click-location="related_lessons">
+            <strong>機能要件と非機能要件の違い</strong>
+            <span>予約サイトを例に、何ができるかを決める機能要件と、速さなどを決める非機能要件の違いを図解。基本情報 科目A・ITパスポート向けの確認問題付き。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+  <footer class="wrap"><a href="/materials/categories/#fe">基本情報の教材一覧</a></footer>
+</body>
+</html>
