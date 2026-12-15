@@ -544,6 +544,210 @@ window.itzukanIpaEditions = {
           "項目の組合せを変えられるJSONなどが例です。画像に添えた項目ではなく写真本体が対象です。"
         ],
         "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 33,
+        "category": "データの基本概念",
+        "prompt": "倉庫で商品コードと個数を2列のCSVにする。商品コードにカンマが含まれる場合、カンマ区切り・二重引用符対応の形式で元の値を保つには？",
+        "choices": [
+          "コード内のカンマを削除する",
+          "コード全体を二重引用符で囲む",
+          "そのまま引用符なしで書く"
+        ],
+        "correct": 1,
+        "reasons": [
+          "列はずれを防げても商品コードが変わります。",
+          "囲んだ範囲のカンマを値の一部として扱えるため、個数は2列目に残ります。",
+          "コード内のカンマも区切りとして読まれ、列が増えます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 34,
+        "category": "リレーショナルデータ",
+        "prompt": "貸出管理の表に返却予定日の列を追加する。既存の行を残したまま表の構造を変えるSQLは？",
+        "choices": [
+          "UPDATE",
+          "INSERT",
+          "ALTER TABLEで列を追加する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "既存の列の値を更新する操作です。",
+          "行を追加します。列は増えません。",
+          "表の定義を変更できます。既存行を残すには、例えば空の値を許す列を追加します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 35,
+        "category": "分析ワークロード",
+        "prompt": "毎日届くセンサーの生データを加工前の形式のまま大量に保存し、分析時に読み方を決めたい。階層型のディレクトリも必要だ。どの保存先が適しているか？",
+        "choices": [
+          "Azure Data Lake Storage Gen2",
+          "Power BIのレポート",
+          "Azure SQL Databaseのビュー"
+        ],
+        "correct": 0,
+        "reasons": [
+          "階層構造を使って多様なファイルを保存し、後から分析できます。",
+          "分析結果を見せる画面で、生ファイルを階層別に蓄積する場所ではありません。",
+          "表などを参照するクエリ定義です。生ファイル用のディレクトリは提供しません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 36,
+        "category": "非リレーショナルデータ",
+        "prompt": "監視機器がログを1行ずつ末尾に書き足す。すでに書いた部分を更新しない前提で、末尾への追加に最適化されたBLOBは？",
+        "choices": [
+          "ページBLOB",
+          "ブロックBLOB",
+          "追加BLOB"
+        ],
+        "correct": 2,
+        "reasons": [
+          "仮想ディスクなど、指定位置の読み書きに向きます。",
+          "一般的なファイルの保存に適します。ブロックの一覧を管理して内容を確定する方式です。",
+          "新しいブロックを末尾に加える用途に向き、継続的なログの記録に合います。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 37,
+        "category": "非リレーショナルデータ",
+        "prompt": "Azure Cosmos DBで顧客IDだけをパーティションキーにした。顧客Pの注文1と注文2は商品も注文日も異なる。この2件に必ず共通するものは？",
+        "choices": [
+          "論理パーティション",
+          "項目のid",
+          "項目の更新時刻"
+        ],
+        "correct": 0,
+        "reasons": [
+          "同じパーティションキーの値を持つ項目が一つの論理パーティションになります。",
+          "同じ論理パーティション内で別々の項目を表すには、idを区別する必要があります。",
+          "注文ごとに更新できるので、更新時刻の一致は保証されません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 38,
+        "category": "非リレーショナルデータ",
+        "prompt": "古い写真をオンラインですぐ読める状態に残す。利用者が毎回操作せず、最終更新から90日たったブロックBLOBをホット層からクール層へ移すには？",
+        "choices": [
+          "コンテナーの一覧を出力する",
+          "ライフサイクル管理の規則を作る",
+          "ストレージの冗長性を変更する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "保存状況の把握はできますが、アクセス層は変わりません。",
+          "最終更新からの日数などを条件に、対象のBLOBを別のアクセス層へ自動で移せます。",
+          "複製の配置を決める設定です。経過日数による層の移動は行いません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 39,
+        "category": "分析ワークロード",
+        "prompt": "配達1万件の平均金額をPower BIで表示する。地域や月を選び直すたび、その条件に合う明細の合計金額を件数で割り直したい。どこに計算を定義するか？",
+        "choices": [
+          "更新時に全期間の平均を保存する計算列",
+          "レポートのタイトル用の固定画像",
+          "フィルターに応じて評価されるメジャー"
+        ],
+        "correct": 2,
+        "reasons": [
+          "更新時の値は、レポートで地域を選ぶたびには計算し直されません。",
+          "絞り込みに連動して画像内の数値は変わりません。",
+          "表示時の地域や月に合う明細を対象に、分子と分母を計算できます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 40,
+        "category": "分析ワークロード",
+        "prompt": "Power BIで複数ページに分かれた地域別売上レポートを作成した。上司は別の在庫レポートのグラフも含め、主要な値だけを1画面で見たい。Power BIサービスで何を作るか？",
+        "choices": [
+          "売上の元データを保管するフォルダー",
+          "複数のレポートからタイルを集めたダッシュボード",
+          "売上レポート内の新しい並べ替え順"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ファイルをまとめても、複数のグラフを一つの画面で確認できません。",
+          "異なるレポートの主要な図を、1ページの画面にまとめられます。",
+          "グラフの順序は変えられますが、在庫レポートのグラフは取り込めません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 41,
+        "category": "分析ワークロード",
+        "prompt": "全店舗の売上合計を毎月集計し、過去5年間の推移を1本の線で示したい。時間の間隔や増減を読み取るのに最も向く図は？",
+        "choices": [
+          "横軸を年月にした折れ線グラフ",
+          "月ごとに面積を分ける円グラフ",
+          "店舗の所在地を示す地図"
+        ],
+        "correct": 0,
+        "reasons": [
+          "時系列に沿って点を結ぶと、季節による変化や長期傾向を追えます。",
+          "全体への構成比を示すのに向きます。60か月の順序や増減を追うには不向きです。",
+          "地理的な偏りを示す図です。月の順番が軸に表れません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 42,
+        "category": "リレーショナルデータ",
+        "prompt": "受注表の状態は配送済みと配送待ちの2種類。元の行を残し、配送済みの行だけを集計対象から外して一覧表示したい。データを変更しない方法は？",
+        "choices": [
+          "DELETEで配送済みの行を削除する",
+          "SELECTのWHERE句で配送待ちの行を抽出する",
+          "UPDATEで配送済みの注文金額を0にする"
+        ],
+        "correct": 1,
+        "reasons": [
+          "元の受注記録が消えてしまいます。",
+          "状態が配送済みと配送待ちの2種類なら、待ちの行だけを表示して元の行を残せます。",
+          "元の金額が書き換わり、対象外にしたい行自体も残ります。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 43,
+        "category": "リレーショナルデータ",
+        "prompt": "従業員表に部署IDだけがあり、部署表に部署IDと部署名がある。全従業員に対応する部署が必ず1件あるとき、氏名と部署名を横に並べたい。使うSQL操作は？",
+        "choices": [
+          "部署IDでINNER JOINする",
+          "氏名の一覧と部署名の一覧をUNIONする",
+          "従業員表を部署IDでORDER BYする"
+        ],
+        "correct": 0,
+        "reasons": [
+          "両表から同じ部署IDを持つ行を結び、氏名と部署名を同じ行に出せます。",
+          "二つの結果が縦にまとめられ、誰がどの部署かは対応しません。",
+          "並び順を変えても、別の表にある部署名は取得できません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 44,
+        "category": "データの基本概念",
+        "prompt": "店舗が扱う商品一覧の列を、商品コード、商品名、価格の順で定めた。商品コードは文字列、価格は整数とする。このようにデータの構造や型を定めたものは？",
+        "choices": [
+          "レコード",
+          "バックアップ",
+          "スキーマ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "実際の商品1件に対応する値のまとまりです。",
+          "障害時などに復元するために保存したコピーです。",
+          "列の構成や型など、どのような形でデータを保持するかを定義します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
       }
     ]
   }
