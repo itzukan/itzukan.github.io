@@ -1,0 +1,310 @@
+window.itzukanIpaEditions = {
+  "1": {
+    "questions": [
+      {
+        "number": 1,
+        "category": "AIと機械学習の基礎",
+        "prompt": "食品工場で、カメラに映った箱のへこみを画像から検出したい。中心となるAI技術は？",
+        "choices": [
+          "音声認識",
+          "自然言語処理",
+          "コンピュータービジョン",
+          "音声合成"
+        ],
+        "correct": 2,
+        "reasons": [
+          "入力は音声ではなく画像です。",
+          "文章の意味を解析する用途です。箱の形状は画素から判断します。",
+          "画像から物体の位置や外観の特徴を捉え、異常の検出に利用できます。",
+          "文章を音声に変える技術です。画像の検査には使いません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html"
+      },
+      {
+        "number": 2,
+        "category": "AIと機械学習の基礎",
+        "prompt": "注文の行き先を既定の4倉庫のうち一つに振り分けたい。正しい倉庫が記録された過去の注文から学習する場合の課題は？",
+        "choices": [
+          "多クラス分類",
+          "回帰",
+          "クラスタリング",
+          "文章生成"
+        ],
+        "correct": 0,
+        "reasons": [
+          "倉庫という複数の候補から、注文ごとに一つの正解ラベルを予測します。",
+          "配送料など連続した数値を予測するときの課題です。",
+          "正解ラベルを与えず似た注文をまとめる方法です。",
+          "文面を作ることが目的ではなく、既定の選択肢から選びます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html"
+      },
+      {
+        "number": 3,
+        "category": "AIと機械学習の基礎",
+        "prompt": "配送時間を推定する学習済みモデルに、今届いた注文の届け先と荷物の重さを渡して所要時間を得た。この段階を何と呼ぶか。",
+        "choices": [
+          "データ収集",
+          "ラベル付け",
+          "学習",
+          "推論"
+        ],
+        "correct": 3,
+        "reasons": [
+          "予測材料を集める段階です。今回はモデルから予測値を得ています。",
+          "実際にかかった時間などの正解を記録する作業です。",
+          "事例を使ってモデルの重みなどを調整する作業です。",
+          "学習済みのモデルを使い、未知の入力に対する結果を求めています。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html"
+      },
+      {
+        "number": 4,
+        "category": "生成AIの基礎",
+        "prompt": "問い合わせ検索で「返品したい」と「買った物を返したい」を単語が違っても近い内容として探したい。文章を何に変換するとよいか。",
+        "choices": [
+          "文章の文字数",
+          "埋め込みベクトル",
+          "受付時刻",
+          "文書のハッシュ値"
+        ],
+        "correct": 1,
+        "reasons": [
+          "同じ長さでも内容が違う文章は多数あります。",
+          "意味の近い文章のベクトルが近くなるように学習したモデルを使い、類似度を比較できます。",
+          "新旧の並べ替えには使えますが、文意の近さは分かりません。",
+          "同一データの照合には向きますが、言い換えの類似度は表しません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      },
+      {
+        "number": 5,
+        "category": "生成AIの基礎",
+        "prompt": "文章生成APIで入出力トークン数に応じて課金される。同じ文字数の日本語と英語で料金が異なる理由として妥当なものは？",
+        "choices": [
+          "モデルがテキストを分割する単位は、必ずしも1文字ではない",
+          "必ず1文が1トークンになる",
+          "出力は常に無料になる",
+          "日本語はどのモデルでも必ず1文字が2トークンになる"
+        ],
+        "correct": 0,
+        "reasons": [
+          "入力も出力もモデルの分割方式でトークンに変換されます。同じ文字数でも個数は変わります。",
+          "1文でも複数のトークンに分かれます。",
+          "設問では出力トークンも課金対象です。",
+          "分割方式はモデルにより異なり、固定の換算はできません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      },
+      {
+        "number": 6,
+        "category": "生成AIの基礎",
+        "prompt": "社内マニュアルを検索に使うため、見出しごとに短いまとまりに分割した。検索時に関連する部分だけを渡しやすくするこの処理は？",
+        "choices": [
+          "蒸留",
+          "量子化",
+          "チャンキング",
+          "事前学習"
+        ],
+        "correct": 2,
+        "reasons": [
+          "別のモデルの振る舞いを学習する手法です。",
+          "重みなどを表す数値の精度を下げる手法です。",
+          "長い文書を検索しやすい単位に区切ります。手順の途中で分断しない工夫も重要です。",
+          "大量のデータからモデルの基礎能力を獲得する処理です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      },
+      {
+        "number": 7,
+        "category": "生成AIの基礎",
+        "prompt": "複数の提供元の基盤モデルを共通のAWSサービスから試し、推論用サーバーを自社で用意せず文章生成を始めたい。どのサービスが合うか？",
+        "choices": [
+          "Amazon S3",
+          "Amazon Transcribe",
+          "Amazon Textract",
+          "Amazon Bedrock"
+        ],
+        "correct": 3,
+        "reasons": [
+          "データを保存できますが、それ自体は基盤モデルを呼び出すためのサービスではありません。",
+          "主な用途は音声の文字起こしです。",
+          "主に書類画像から文字や項目を読み取ります。",
+          "複数の基盤モデルをマネージドな環境でAPIから利用できます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html"
+      },
+      {
+        "number": 8,
+        "category": "基盤モデルの活用",
+        "prompt": "商品名を指定の形式に直させたい。指示文に変換前と変換後の組を3件載せ、新商品の変換を依頼する方法は？",
+        "choices": [
+          "ゼロショット",
+          "少数例を使うプロンプト（Few-shot）",
+          "ファインチューニング",
+          "モデルの蒸留"
+        ],
+        "correct": 1,
+        "reasons": [
+          "見本を与えずに依頼する方法です。今回は3件の見本があります。",
+          "入力の中に見本を示して、期待する出力形式を伝えます。モデルの重みは変えません。",
+          "学習データで重みを更新します。指示文に例を入れるだけでは更新されません。",
+          "別のモデルを教師としてモデルを学習する手法です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
+      },
+      {
+        "number": 9,
+        "category": "基盤モデルの活用",
+        "prompt": "同じ入力から、毎回なるべく似た分類結果を得たい。利用モデルでは温度を調整できる。ほかの条件を固定したとき、まず試す設定は？",
+        "choices": [
+          "温度を上げる",
+          "最大出力長を大きくする",
+          "質問のたびに異なる例を示す",
+          "温度を下げる"
+        ],
+        "correct": 3,
+        "reasons": [
+          "候補の選び方が多様になり、結果のばらつきが増えやすくなります。",
+          "出せる文章の長さが変わり、候補選択のばらつきを直接は抑えません。",
+          "入力の条件が変わり、比較しにくくなります。",
+          "確率の高い候補が選ばれやすくなります。完全な一致や正しさまで保証する設定ではありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
+      },
+      {
+        "number": 10,
+        "category": "基盤モデルの活用",
+        "prompt": "社内の手当規程は毎月変わる。回答の根拠として最新の該当箇所を提示し、モデルの再学習は避けたい。どの設計が適切か？",
+        "choices": [
+          "Amazon Bedrock Knowledge Basesで規程を更新・同期し、検索した根拠を使って回答する",
+          "回答の最大文字数だけ増やす",
+          "最初の版で一度だけ追加学習する",
+          "すべての質問に同じ例文を付ける"
+        ],
+        "correct": 0,
+        "reasons": [
+          "検索拡張生成では文書の更新を検索側で反映し、該当箇所を回答と結び付けられます。",
+          "出力できる長さを増やしても最新の規程は提供されません。",
+          "今後の改定が反映されず、回答ごとの根拠も確保できません。",
+          "質問に関連する最新の条文を取り出す処理がありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
+      },
+      {
+        "number": 11,
+        "category": "基盤モデルの活用",
+        "prompt": "2種類の基盤モデルで要約品質を比較する。費用や速度よりも「元の社内報に書かれた事実を保てるか」が重要だ。どの評価が妥当か？",
+        "choices": [
+          "出力の長さだけを比べる",
+          "別々の記事を1本ずつ要約させて比較する",
+          "同一の評価用記事で、主要な事実の欠落や誤りを共通基準で採点する",
+          "最初の1文字が表示されるまでの時間だけを測る"
+        ],
+        "correct": 2,
+        "reasons": [
+          "同じ長さでも、誤った数値や人物が入ることがあります。",
+          "記事の難しさの影響とモデルの差を区別できません。",
+          "入力と評価基準をそろえ、事実を保持できるかを直接調べられます。",
+          "応答速度は測れますが、事実の正確さは評価できません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
+      },
+      {
+        "number": 12,
+        "category": "責任あるAI",
+        "prompt": "利用部門にAIの用途、評価条件、既知の限界を伝え、想定外の用途での利用を防ぎたい。何を整備するか？",
+        "choices": [
+          "月別のクラウド請求書",
+          "モデルカード",
+          "APIの応答時間グラフだけ",
+          "学習データのファイル名だけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "費用の内訳は分かりますが、適用限界は分かりません。",
+          "利用目的や検証条件、注意すべき制約を一つの文書で共有できます。",
+          "性能の一面しか分からず、適切な用途は判断できません。",
+          "ファイルの所在だけでは評価結果や適用範囲を伝えられません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html"
+      },
+      {
+        "number": 13,
+        "category": "責任あるAI",
+        "prompt": "音声案内を文字にするAIで、特定の話し方の場合だけ認識が悪いという声があった。公平性の点検として何を測るか？",
+        "choices": [
+          "同じ収録条件で話し方のグループごとに単語の誤り率を比較する",
+          "全グループをまとめた処理件数だけを数える",
+          "最も認識しやすい話者だけで再評価する",
+          "グループごとの音声の長さだけを比べる"
+        ],
+        "correct": 0,
+        "reasons": [
+          "条件をそろえた比較で、全体平均に隠れた差を見つけられます。",
+          "認識の誤りもグループ間の差も分かりません。",
+          "問題の起きた話し方が対象から外れます。",
+          "長さが同じでも認識結果が正しいとは限りません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html"
+      },
+      {
+        "number": 14,
+        "category": "責任あるAI",
+        "prompt": "商品案内用の生成AIで、社内ルールにより回答を控える話題を定義し、入力と出力をそのルールで評価したい。どの機能が目的に合うか？",
+        "choices": [
+          "AWS Cost Explorer",
+          "Amazon CloudWatchのCPUメトリクス",
+          "Amazon Bedrock Guardrailsの拒否トピック",
+          "S3のバージョニング"
+        ],
+        "correct": 2,
+        "reasons": [
+          "利用費を調べる機能です。文章の内容は評価しません。",
+          "計算負荷の監視で、どの話題に答えたかは判断できません。",
+          "対象外の話題を定義して入出力に適用できます。誤判定もあるため運用前後の評価が必要です。",
+          "過去のファイルを残す機能です。対話中の内容は判定しません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html"
+      },
+      {
+        "number": 15,
+        "category": "セキュリティとガバナンス",
+        "prompt": "営業向けの要約アプリが使うAWS権限を決める。必要なのは指定モデルの呼び出しと指定した文書の読み取りだけだ。適切な設計は？",
+        "choices": [
+          "全社員に管理者権限を配る",
+          "全モデルの管理権限を付ける",
+          "文書の削除権限も含める",
+          "必要な対象と操作に限定したIAMロールを利用する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "要約業務に関係ない操作まで可能になります。",
+          "推論のためにモデル管理の権限まで与える必要はありません。",
+          "読み取りだけの処理には削除権限は不要です。",
+          "処理に必要な範囲に権限を絞る最小権限の考え方です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html"
+      },
+      {
+        "number": 16,
+        "category": "セキュリティとガバナンス",
+        "prompt": "生成AIの業務利用で、モデルの設定を誰がいつ変更したか後から調べたい。AWSが記録対象とする設定変更APIの履歴を確認するサービスは？",
+        "choices": [
+          "AWS Budgets",
+          "AWS CloudTrail",
+          "Amazon Translate",
+          "利用料金のグラフだけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "利用額のしきい値を監視します。操作した主体を調べる機能ではありません。",
+          "記録された管理イベントから、操作の主体、時刻、APIなどを確認できます。会話本文の保存とは別の目的です。",
+          "文章を翻訳するサービスです。管理操作の履歴は収集しません。",
+          "可視化には元データが必要です。管理イベントの記録元は別途必要です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html"
+      }
+    ]
+  }
+};
