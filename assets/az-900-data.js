@@ -611,6 +611,210 @@
           "障害やメンテナンスがあってもサービスを使えるようにする特性です。"
         ],
         "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 42,
+        "category": "Azure のアーキテクチャとサービス",
+        "prompt": "期間限定の予約サイトで、同じ構成の仮想マシンをCPU使用率に応じて自動で増減したい。どれを使うか？",
+        "choices": [
+          "可用性セット",
+          "Azure Virtual Machine Scale Sets",
+          "Azure Virtual Desktop"
+        ],
+        "correct": 1,
+        "reasons": [
+          "故障や更新の影響を分散しますが、台数を負荷に合わせて増減する仕組みはありません。",
+          "共通の構成で仮想マシン群を管理し、負荷を基準とした自動スケーリングを設定できます。",
+          "利用者にデスクトップやアプリを配信するサービスです。Webサーバー群の台数管理とは目的が違います。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 43,
+        "category": "Azure のアーキテクチャとサービス",
+        "prompt": "在宅スタッフにブラウザーから会社のWindowsデスクトップ環境を提供したい。個人PCに業務アプリをインストールさせない場合の選択肢は？",
+        "choices": [
+          "Azure Files",
+          "Azure Cloud Shell",
+          "Azure Virtual Desktop"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ファイルを共有します。アプリを実行するデスクトップ画面は配信しません。",
+          "ブラウザーで管理コマンドを実行できますが、業務用Windowsデスクトップは提供しません。",
+          "Azureで動かすデスクトップや業務アプリを、対応するブラウザーなどから利用できます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 44,
+        "category": "Azure のアーキテクチャとサービス",
+        "prompt": "仮想ネットワーク内のアプリから、ストレージアカウントに自社のサブネットのプライベートIPアドレスで接続したい。何を配置するか？",
+        "choices": [
+          "プライベートエンドポイント",
+          "パブリックエンドポイント",
+          "仮想ネットワーク ピアリング"
+        ],
+        "correct": 0,
+        "reasons": [
+          "指定したサブネットにプライベートIPを持つネットワークインターフェイスを作り、対象サービスに接続します。",
+          "サービスの公開側の接続先です。自社サブネットのIPを割り当てる仕組みではありません。",
+          "二つの仮想ネットワークを接続します。ストレージ専用の接続先は作りません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 45,
+        "category": "Azure のアーキテクチャとサービス",
+        "prompt": "本社の既存インターネット回線を使い、拠点のネットワークとAzureの仮想ネットワークを暗号化したトンネルで結びたい。Azure側に何を用意するか？",
+        "choices": [
+          "Azure DNS",
+          "Azure VPN Gateway",
+          "Azure ExpressRoute"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ドメイン名に対応する情報を管理します。拠点間の通信経路は作りません。",
+          "サイト間VPNを使うと、既存回線を通じて拠点とAzureとの間に暗号化された経路を作れます。",
+          "接続事業者経由の閉域接続に使います。今回の既存インターネット回線を使う条件とは異なります。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 46,
+        "category": "Azure のアーキテクチャとサービス",
+        "prompt": "取得済みの独自ドメインで、公開Webサイトのドメイン名とIPアドレスの対応をAzureで管理したい。何を使うか？",
+        "choices": [
+          "Azure DNS",
+          "Azure Load Balancer",
+          "Azure Virtual Network"
+        ],
+        "correct": 0,
+        "reasons": [
+          "公開DNSゾーンにAレコードなどを作り、ドメイン名に対応する情報を管理できます。",
+          "届いた通信を複数のサーバーに振り分けます。ドメイン全体のDNSレコードを管理するサービスではありません。",
+          "Azure内のネットワークを構成します。公開DNSゾーンの運用とは異なります。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 47,
+        "category": "Azure のアーキテクチャとサービス",
+        "prompt": "支店のWindowsファイルサーバーでよく使う資料は手元に残し、全資料はAzureのファイル共有に集約したい。変更を継続的に同期するには？",
+        "choices": [
+          "Azure Data Box",
+          "Azure Storage Explorer",
+          "Azure File Sync"
+        ],
+        "correct": 2,
+        "reasons": [
+          "物理機器を使った一括移行に適しています。以後の編集は自動同期されません。",
+          "手動でファイルを管理できますが、支店サーバーの常時同期を担う仕組みではありません。",
+          "Windows ServerとAzure Filesを同期し、クラウド階層化を使えば頻繁に使うファイルを支店に残せます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 48,
+        "category": "Azure のアーキテクチャとサービス",
+        "prompt": "数十TBの撮影素材を一度だけAzureへ移す。回線では期限に間に合わないため、物理機器にコピーして返送したい。どれを使うか？",
+        "choices": [
+          "AzCopy",
+          "Azure Data Box",
+          "Azure File Sync"
+        ],
+        "correct": 1,
+        "reasons": [
+          "コマンドでデータを転送するツールです。今回の回線速度の制約は残ります。",
+          "専用機器にデータをコピーして返送し、Azureに取り込んでもらう移行方法です。",
+          "オンラインでファイルの変更を同期します。物理機器を配送するサービスではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 49,
+        "category": "Azure のアーキテクチャとサービス",
+        "prompt": "社内サーバーの構成や依存関係を調べ、Azureへ移行する前に仮想マシンの推奨サイズとコストを評価したい。どれから始めるか？",
+        "choices": [
+          "Azure Advisor",
+          "Azure Service Health",
+          "Azure Migrate"
+        ],
+        "correct": 2,
+        "reasons": [
+          "主に利用中のAzureリソースに対する改善案を提示します。移行前の社内サーバーの検出とは目的が違います。",
+          "利用サービスに関係する障害や保守予定を確認します。移行先のサイズは算定しません。",
+          "移行元を検出して評価し、移行先のサイズや費用の検討に使えます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 50,
+        "category": "Azure のアーキテクチャとサービス",
+        "prompt": "運用担当者が毎晩スクリプトから画像をBlobコンテナーに一括コピーしたい。Azure Storage向けの専用コマンドラインツールは？",
+        "choices": [
+          "AzCopy",
+          "Azure Storage Explorer",
+          "Azure File Sync"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ファイルをまとめて転送でき、スクリプトに組み込んで定期実行できます。",
+          "ストレージを画面で操作するアプリです。専用のコマンドラインツールを求める条件には合いません。",
+          "Windows ServerとAzure Filesを同期します。今回の転送先はBlobです。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 51,
+        "category": "Azure のアーキテクチャとサービス",
+        "prompt": "通販サイトが画像の加工依頼をいったん蓄え、別の処理プログラムが順次取り出す。画像本体はBlobに置き、依頼メッセージを渡すAzure Storageのサービスは？",
+        "choices": [
+          "Azure Files",
+          "Azure Queue Storage",
+          "Azure Disk Storage"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ファイル共有を提供します。処理待ちメッセージを取り出すための仕組みはありません。",
+          "依頼をメッセージとして蓄え、送る側と処理する側が別のタイミングで動けるようにします。",
+          "仮想マシンに接続するディスクです。メッセージの受け渡しを管理しません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 52,
+        "category": "Azure のアーキテクチャとサービス",
+        "prompt": "社員が一度サインインした後、連携済みの経費精算と勤怠管理の両方を、毎回パスワードを入れずに使いたい。どの機能か？",
+        "choices": [
+          "多要素認証",
+          "Azure RBAC",
+          "シングルサインオン"
+        ],
+        "correct": 2,
+        "reasons": [
+          "異なる種類の証拠を組み合わせて本人確認を強化します。複数アプリへの認証結果の利用とは別の役割です。",
+          "リソースに対して許す操作を制御します。認証結果をアプリ間で共有する機能ではありません。",
+          "一度の認証を連携先のアプリでも利用でき、再入力の手間を減らせます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 53,
+        "category": "Azure のアーキテクチャとサービス",
+        "prompt": "取引先の担当者に、取引先で使用中のアカウントのまま自社の業務アプリを利用してもらいたい。個別に招待する機能は？",
+        "choices": [
+          "Microsoft Entra B2B コラボレーション",
+          "Azure 管理グループ",
+          "Azure リソースロック"
+        ],
+        "correct": 0,
+        "reasons": [
+          "外部の利用者をゲストとして招待し、本人が持つIDで認証した上で必要な利用権限を付与できます。",
+          "サブスクリプションをまとめて管理します。社外の利用者を招待する機能はありません。",
+          "誤削除や変更からリソースを保護します。外部アカウントの参加は管理しません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
       }
     ] }
   };
