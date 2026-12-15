@@ -1,12 +1,12 @@
 {
   "paths": [
-    "/materials/fe/two-pointers/",
-    "/materials/fe/topological-sort/",
-    "/materials/fe/sliding-window/",
-    "/materials/fe/postfix-notation/",
-    "/materials/fe/graph-adjacency/",
-    "/materials/fe/deque/",
-    "/materials/fe/counting-sort/",
-    "/materials/topics/attachment-recipient/"
+    "/materials/fe/run-length/",
+    "/materials/fe/palette/",
+    "/materials/fe/horner/",
+    "/materials/fe/hamming-distance/",
+    "/materials/fe/gray-code/",
+    "/materials/fe/difference-array/",
+    "/materials/fe/bcd/",
+    "/materials/fe/two-pointers/"
   ]
 }
