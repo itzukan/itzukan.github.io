@@ -340,6 +340,210 @@ window.itzukanIpaEditions = {
           "説明を記載できますが、データの絞り込み条件を変更できません。"
         ],
         "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 21,
+        "category": "データの基本概念",
+        "prompt": "店舗の売上記録は100列ある。分析では日付と金額の2列だけを何度も集計する。必要な列を選んで読み込める列指向のファイル形式は？",
+        "choices": [
+          "CSV",
+          "JSON Lines",
+          "Apache Parquet"
+        ],
+        "correct": 2,
+        "reasons": [
+          "1行に各列の値を区切って並べます。列ごとの保存形式ではありません。",
+          "1行ずつ独立したJSONの値として記録します。列単位にはまとめません。",
+          "列ごとに値をまとめて保存するため、対応する分析ツールは日付と金額だけを読み込めます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 22,
+        "category": "リレーショナルデータ",
+        "prompt": "配送先の変更依頼が届いた。既存の注文1件の住所だけを書き換えたい。注文番号が主キーのとき、適切なSQL操作は？",
+        "choices": [
+          "UPDATEで注文番号をWHEREに指定する",
+          "INSERTで同じ注文番号の行を追加する",
+          "UPDATEでWHEREを省略する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "主キーに一致する行に限定し、SETで住所を変更できます。",
+          "同じ主キーをもう一度登録すると一意性の制約に違反します。",
+          "絞り込まないと他の注文の住所まで変更されます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 23,
+        "category": "リレーショナルデータ",
+        "prompt": "図書館で蔵書番号を検索するたびに全行を調べている。蔵書番号での完全一致検索を速くするため、書き込み時の追加負担を許容して作るものは？",
+        "choices": [
+          "貸出状況を集計するビュー",
+          "蔵書番号のインデックス",
+          "登録日時の既定値制約"
+        ],
+        "correct": 1,
+        "reasons": [
+          "貸出状況をまとめても、蔵書番号から該当行を探す手掛かりにはなりません。",
+          "番号を手掛かりに行を探せます。蔵書を追加するときには索引の更新も必要です。",
+          "日時を指定しなかったときの値を決める仕組みです。検索経路は変わりません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 24,
+        "category": "データの基本概念",
+        "prompt": "月末の売上レポートは毎日更新される。責任者が「次の月末に何個売れそうか」と尋ねた。過去の売上と季節性から数量を見積もる分析は？",
+        "choices": [
+          "記述的分析",
+          "予測的分析",
+          "処方的分析"
+        ],
+        "correct": 1,
+        "reasons": [
+          "これまでに何個売れたかを集計します。",
+          "過去の傾向を使って将来の販売数を見積もります。",
+          "発注量をいくつにすべきかなど、取るべき行動を提案します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 25,
+        "category": "データの基本概念",
+        "prompt": "新しい店舗システムの運用で、データベースのバックアップ方針を定め、障害に備えて復元を試す。中心となる担当は？",
+        "choices": [
+          "データアナリスト",
+          "データサイエンティスト",
+          "データベース管理者"
+        ],
+        "correct": 2,
+        "reasons": [
+          "売上の傾向を読み取り、業務判断に役立つレポートを作ります。",
+          "需要予測などの統計モデルを構築し評価します。",
+          "データベースを安全に運用し、障害時に復元できることを確認します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 26,
+        "category": "リレーショナルデータ",
+        "prompt": "PostgreSQL用に書かれた予約システムを移す。データベースエンジンを変えず、OSとエンジンの更新管理をAzureに任せたい。どれを選ぶか？",
+        "choices": [
+          "Azure Database for PostgreSQL フレキシブル サーバー",
+          "Azure SQL Managed Instance",
+          "Azure仮想マシンに自分で導入したPostgreSQL"
+        ],
+        "correct": 0,
+        "reasons": [
+          "PostgreSQLをマネージドサービスとして利用でき、更新作業の負担を減らせます。",
+          "SQL Server系のエンジンを使うため、PostgreSQLのまま移す条件を満たしません。",
+          "エンジンは同じですが、OSやデータベースの保守を自分たちで担います。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 27,
+        "category": "非リレーショナルデータ",
+        "prompt": "駅と駅を路線でつなぎ、途中にある乗換駅をたどるアプリを作る。頂点と辺を直接扱うAzure Cosmos DBのAPIは？",
+        "choices": [
+          "Table",
+          "Gremlin",
+          "Cassandra"
+        ],
+        "correct": 1,
+        "reasons": [
+          "キーでエンティティを調べる形式です。路線を辺としてたどる専用APIではありません。",
+          "駅を頂点、駅間の路線を辺とするグラフをたどれます。",
+          "ワイドカラム形式で行を扱います。グラフをたどるためのAPIとは異なります。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 28,
+        "category": "非リレーショナルデータ",
+        "prompt": "年に一度しか取り出さない画像をAzure Blob Storageに保存する。読み出しまで数時間かかってもよい。取り出し料金を除き、同じ冗長性で保存単価を最も抑える層は？",
+        "choices": [
+          "ホット",
+          "クール",
+          "アーカイブ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "頻繁にアクセスする場合に向き、保存単価は高めです。",
+          "アクセスが少なくてもすぐ読めるオンライン層です。さらに保存単価の低い層があります。",
+          "保存単価の低いオフライン層です。読み出し前にオンライン層に戻す時間と費用を見込みます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 29,
+        "category": "分析ワークロード",
+        "prompt": "毎晩閉店後に、その日確定した全店舗の伝票をまとめて読み込み、翌朝までに日報を作る。この処理方式は？",
+        "choices": [
+          "ストリーム処理",
+          "バッチ処理",
+          "対話型のクエリ処理"
+        ],
+        "correct": 1,
+        "reasons": [
+          "伝票が届くたびに連続して扱う場合に適します。",
+          "締め時刻で対象を区切り、まとめて処理する日報に合います。",
+          "利用者の操作に応じ、その場で結果を返す用途に向きます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 30,
+        "category": "分析ワークロード",
+        "prompt": "展示会の入場記録を流し込み、直近5分の入場者数をSQLに似たクエリで継続的に集計する。Azureのどのサービスがこの処理を直接担えるか？",
+        "choices": [
+          "Azure Stream Analytics",
+          "Azure Event Hubs",
+          "Azure Files"
+        ],
+        "correct": 0,
+        "reasons": [
+          "イベントを時間の窓に区切り、流れ続けるデータを集計できます。",
+          "大量のイベントを取り込み、処理側へ渡します。受け取っただけで時間別集計は行いません。",
+          "ファイル共有を提供します。流れるイベントに集計クエリを実行するサービスではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 31,
+        "category": "分析ワークロード",
+        "prompt": "売上分析用のモデルで、店舗表には各店舗が1行ずつ、明細表には同じ店舗の売上が何行もある。店舗IDで結ぶとき、店舗表から明細表を見た関係は？",
+        "choices": [
+          "1対1",
+          "多対多",
+          "1対多"
+        ],
+        "correct": 2,
+        "reasons": [
+          "1店舗に複数の明細があるため、両側が一意にはなりません。",
+          "店舗表では店舗IDが重複しないため、両側に同じIDが繰り返される関係ではありません。",
+          "店舗側の1行に、同じ店舗IDを持つ複数の明細が対応します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 32,
+        "category": "データの基本概念",
+        "prompt": "博物館で資料の写真と、撮影日や展示室を記録した表を管理する。表や付随情報を除いた写真そのものの画素内容はどう分類するか？",
+        "choices": [
+          "構造化データ",
+          "非構造化データ",
+          "半構造化データ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "撮影日や展示室を決まった列に並べた表が該当します。",
+          "写真に写る内容は、商品表のように決まった業務項目の値には分類されていません。",
+          "項目の組合せを変えられるJSONなどが例です。画像に添えた項目ではなく写真本体が対象です。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
       }
     ]
   }
