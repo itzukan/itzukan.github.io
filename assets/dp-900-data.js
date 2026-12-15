@@ -272,6 +272,74 @@ window.itzukanIpaEditions = {
           "横軸を広告費、縦軸を売上にすると、各店舗の位置から傾向や外れ値を読み取れます。"
         ],
         "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 17,
+        "category": "リレーショナルデータ",
+        "prompt": "店舗のSQL ServerをAzureに移す。OSの保守は任せたいが、SQL Server Agentの既存ジョブは引き続き使いたい。どれが合うか？",
+        "choices": [
+          "Azure SQL Databaseの単一データベース",
+          "Azure SQL Managed Instance",
+          "Azure仮想マシン上のSQL Server"
+        ],
+        "correct": 1,
+        "reasons": [
+          "定期処理にはElastic Jobsなどを使えますが、SQL Server Agentは組み込まれていません。",
+          "OSの保守をサービス側に任せながら、対応するSQL Server Agentのジョブを実行できます。",
+          "Agentを使えますが、ゲストOSの管理責任は利用者に残ります。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 18,
+        "category": "非リレーショナルデータ",
+        "prompt": "複数のWindows端末から、既存の経理ソフトで同じ共有フォルダーを使いたい。SMB接続に対応するマネージドサービスは？",
+        "choices": [
+          "Azure Files",
+          "Azure Table Storage",
+          "Azure Queue Storage"
+        ],
+        "correct": 0,
+        "reasons": [
+          "SMB共有をネットワークドライブとして割り当てられます。",
+          "キーで行を取得するサービスで、共有フォルダーを提供しません。",
+          "処理待ちのメッセージをやり取りする用途です。ファイルを共有できません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 19,
+        "category": "非リレーショナルデータ",
+        "prompt": "世界各地に読者がいる記事アプリでAzure Cosmos DBを使う。遠い地域への通信時間を減らすため、読者の近くから同じ記事を読みたい。どの機能を使うか？",
+        "choices": [
+          "項目の有効期限（TTL）",
+          "変更フィード",
+          "複数リージョンへのデータの複製"
+        ],
+        "correct": 2,
+        "reasons": [
+          "古い記事を自動削除できますが、読み取る地域は増えません。",
+          "記事の更新を順に取得できます。別の地域に読み取り先を用意する機能ではありません。",
+          "読者の近くにも複製を置き、アプリが近いリージョンを優先して読み取れるようにします。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 20,
+        "category": "分析ワークロード",
+        "prompt": "日々の売上をPower BIで比較する。店舗を一つ選ぶと、同じページの折れ線グラフと商品別の表を両方ともその店舗に絞りたい。ページ上に何を置くか？",
+        "choices": [
+          "店舗を選べるスライサー",
+          "店舗数を示すカード",
+          "店舗名を示すテキストボックス"
+        ],
+        "correct": 0,
+        "reasons": [
+          "選択した店舗で、連動する複数の表示をまとめて絞れます。",
+          "集計値の表示が目的で、店舗を選ぶ一覧にはなりません。",
+          "説明を記載できますが、データの絞り込み条件を変更できません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
       }
     ]
   }

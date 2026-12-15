@@ -304,6 +304,82 @@ window.itzukanIpaEditions = {
           "可視化には元データが必要です。管理イベントの記録元は別途必要です。"
         ],
         "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html"
+      },
+      {
+        "number": 17,
+        "category": "AIと機械学習の基礎",
+        "prompt": "雑貨店で、過去の購入傾向が似た顧客をいくつかの集団に分けたい。お手本となるグループ分けはない。どの手法が適切か？",
+        "choices": [
+          "回帰",
+          "二値分類",
+          "多クラス分類",
+          "クラスタリング"
+        ],
+        "correct": 3,
+        "reasons": [
+          "購入額などの連続した数値を予測する手法です。",
+          "会員になるかどうかなど、既知の二つの区分を予測します。",
+          "あらかじめ決めた複数の区分と正解例が必要です。",
+          "正解の区分を与えず、購入頻度や商品構成などの近さでまとめます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html"
+      },
+      {
+        "number": 18,
+        "category": "責任あるAI",
+        "prompt": "在庫予測モデルが普段の3倍の発注を勧めた。担当者は今回の予測に特に影響した入力項目を知りたい。何を示すのがよいか？",
+        "choices": [
+          "全商品の平均予測誤差",
+          "今回の予測への各特徴量の寄与",
+          "予測処理の平均応答時間",
+          "モデルの学習に使った計算料金"
+        ],
+        "correct": 1,
+        "reasons": [
+          "全体の精度は分かりますが、この商品の予測の内訳は分かりません。",
+          "特売予定や直近の販売数が、基準と比べて予測をどちらに動かしたかを説明できます。",
+          "結果が返る速さを示す指標です。",
+          "費用を比較できますが、予測に影響した項目を特定できません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html"
+      },
+      {
+        "number": 19,
+        "category": "セキュリティとガバナンス",
+        "prompt": "要約AIの入力候補としてS3に保管した文書に、個人の連絡先が含まれるか事前に調べたい。機密データの検出結果を得られるサービスは？",
+        "choices": [
+          "Amazon Macie",
+          "AWS KMS",
+          "AWS CloudTrail",
+          "AWS Config"
+        ],
+        "correct": 0,
+        "reasons": [
+          "S3のオブジェクトを分析し、対応する形式の個人情報などを検出して報告します。",
+          "暗号鍵を管理します。暗号化する前の文書の内容を分類する機能ではありません。",
+          "APIの操作履歴を残します。文書内の連絡先は探しません。",
+          "リソースの設定やその変化を記録します。文書の本文を分析する用途とは異なります。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html"
+      },
+      {
+        "number": 20,
+        "category": "セキュリティとガバナンス",
+        "prompt": "生成AIサービスの採用審査で、AWS側の管理体制について第三者が監査したSOC報告書を入手したい。どこで対象の報告書を探すか？",
+        "choices": [
+          "AWS Health",
+          "AWS Cost Explorer",
+          "AWS Artifact",
+          "Amazon CloudWatch"
+        ],
+        "correct": 2,
+        "reasons": [
+          "障害やメンテナンスなど、サービスの稼働に関する情報を確認します。",
+          "利用料金や使用量の推移を確認します。",
+          "AWSの監査報告書を取得できます。対象サービスや監査期間も報告書で確認します。",
+          "アプリのログやメトリクスを監視します。第三者の監査報告書は配布しません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html"
       }
     ]
   }
