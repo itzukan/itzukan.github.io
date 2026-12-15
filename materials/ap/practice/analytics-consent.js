@@ -28,16 +28,18 @@
 
   const choices = document.getElementById('ipa-choices');
   const step = document.getElementById('ipa-step');
+  const candidates = new WeakSet();
   choices.addEventListener('click', event => {
     const button = event.target.closest?.('button');
-    if (!button || button.parentElement !== choices || button.disabled ||
-        !/^第1問\s*\//.test(step.textContent)) return;
-    // The runner accepts the option during this click and then disables its buttons.
-    // Rendering a saved answer and starting or resuming a round do not click an option.
-    queueMicrotask(() => {
-      if (button.disabled && button.dataset.answerSelected === 'true' && allowed()) {
-        window.dispatchEvent(new Event('itzukan:ap-first-answer'));
-      }
-    });
+    if (button && button.parentElement === choices && !button.disabled &&
+        /^第1問\s*\//.test(step.textContent)) candidates.add(event);
   }, true);
+  choices.addEventListener('click', event => {
+    // The choice's own handler accepts the answer and disables its buttons before bubbling.
+    if (!candidates.has(event)) return;
+    const button = event.target.closest('button');
+    if (button.disabled && button.dataset.answerSelected === 'true' && allowed()) {
+      window.dispatchEvent(new Event('itzukan:ap-first-answer'));
+    }
+  });
 })();
