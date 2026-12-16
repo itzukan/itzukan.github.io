@@ -1206,6 +1206,414 @@
           "負荷に合わせる方法で、初期構成を再現する仕組みではありません。"
         ],
         "reference": "https://learn.microsoft.com/ja-jp/training/modules/describe-benefits-use-cloud-services/5-manageability-cloud"
+      },
+      {
+        "number": 77,
+        "category": "Azure の管理とガバナンス",
+        "prompt": "先月からAzureの利用額が急に増えた。仮想マシンとストレージのどちらの増加が大きいか、実績から確認するには？",
+        "choices": [
+          "料金計算ツールで現在の構成を見積もる",
+          "予算の通知先をサービスごとに分ける",
+          "コスト分析でサービス名ごとに月別の金額を比較する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "見積額から過去2か月の利用実績の差は分かりません。",
+          "通知先の変更は過去の請求内訳の分析になりません。",
+          "同じ範囲をサービス別に分けると、どの費目が増えたかを追えます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/cost-management-billing/costs/quick-acm-cost-analysis"
+      },
+      {
+        "number": 78,
+        "category": "Azure の管理とガバナンス",
+        "prompt": "テスト環境の月額は予想どおりだが、休日にも料金が発生していないか調べたい。コスト分析で最初に見る表示は？",
+        "choices": [
+          "テスト環境に絞った日別の費用",
+          "テスト環境の月間合計だけ",
+          "本番環境を含む年間の累積費用だけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "休日の日付とその日の費用を対応付けて確認できます。",
+          "月の中でいつ費用が発生したか分かりません。",
+          "対象の環境と日付の両方がまとめられてしまいます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/cost-management-billing/costs/quick-acm-cost-analysis"
+      },
+      {
+        "number": 79,
+        "category": "Azure の管理とガバナンス",
+        "prompt": "経理部がAzureの費用明細を毎週集計する。担当者によるダウンロードをやめ、ストレージに定期的にデータを届けたい。何を使う？",
+        "choices": [
+          "予算超過のメール通知",
+          "Cost Managementの定期エクスポート",
+          "料金計算ツールの見積もりの保存"
+        ],
+        "correct": 1,
+        "reasons": [
+          "条件に達したことを伝える機能で、明細を定期出力するものではありません。",
+          "出力先とスケジュールを決め、集計処理が読むファイルを用意できます。",
+          "想定構成の費用を保存しても、実際の利用明細は更新されません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/cost-management-billing/costs/tutorial-export-acm-data"
+      },
+      {
+        "number": 80,
+        "category": "Azure の管理とガバナンス",
+        "prompt": "月の半ばで実績は予算の60%。今のペースで月末に予算を超えそうな時点で知らせたい。どの条件にする？",
+        "choices": [
+          "予測コストが予算の100%に達すること",
+          "実際のコストが予算の100%に達すること",
+          "実際のコストが予算の60%に達すること"
+        ],
+        "correct": 0,
+        "reasons": [
+          "期間末までの見込みを使うため、実績が予算内でも通知の対象になります。",
+          "既に使った金額が予算に達するまで条件を満たしません。",
+          "月末の見込みに関係なく、実績が60%に達すれば条件を満たします。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/cost-management-billing/costs/tutorial-acm-create-budgets"
+      },
+      {
+        "number": 81,
+        "category": "Azure の管理とガバナンス",
+        "prompt": "リソースグループに「部門＝営業」と付けた。追加の仕組みは使っていない。中の既存VM自体に同じタグが付いていない理由は？",
+        "choices": [
+          "タグの反映は翌月の請求確定を待つ",
+          "VMは停止中にしかタグを保持できない",
+          "グループのタグは配下のリソースに自動では付かない"
+        ],
+        "correct": 2,
+        "reasons": [
+          "請求確定はVM自体にタグを追加する処理ではありません。",
+          "タグが付くかどうかは稼働中か停止中かで決まりません。",
+          "各VMにも必要なら、直接設定するか適用ルールを用意します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/azure-resource-manager/management/tag-resources"
+      },
+      {
+        "number": 82,
+        "category": "Azure の管理とガバナンス",
+        "prompt": "Cost Managementで親の部門タグを継承する設定を有効にした。費用明細では部門別に集計できるのに、VMのタグ一覧は変わらない。どう理解する？",
+        "choices": [
+          "次回のVM再起動で初めて実物にも書き込まれる",
+          "費用の利用記録にタグが反映され、VMそのものは変更されない",
+          "費用明細に部門が表示されたので全VMへの設定も完了した"
+        ],
+        "correct": 1,
+        "reasons": [
+          "この設定に再起動後の書き込み処理はありません。",
+          "コスト配分に使う継承と、実物のリソースへのタグ設定は別の処理です。",
+          "明細だけではリソース自体に付いたことを確認できません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/cost-management-billing/costs/enable-tag-inheritance"
+      },
+      {
+        "number": 83,
+        "category": "Azure の管理とガバナンス",
+        "prompt": "Azure Policyで、新しい命名規則に合わないリソースがどの程度あるか調べたい。最初の1か月は規則違反でも作成を止めない。適した効果は？",
+        "choices": [
+          "Deny",
+          "Audit",
+          "Disabled"
+        ],
+        "correct": 1,
+        "reasons": [
+          "条件に合わない作成を拒否するので試行期間の要件に合いません。",
+          "違反を記録し、作成そのものは拒否しません。",
+          "ルールの評価も止まるので違反の把握に使えません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/governance/policy/concepts/effect-audit"
+      },
+      {
+        "number": 84,
+        "category": "Azure の管理とガバナンス",
+        "prompt": "開発用のVMは会社指定のサイズだけにしたい。Azure Policyで、許可リストにないサイズの作成要求をその場で拒否する効果は？",
+        "choices": [
+          "Audit",
+          "Disabled",
+          "Deny"
+        ],
+        "correct": 2,
+        "reasons": [
+          "違反を記録しますが、作成そのものは止めません。",
+          "規則を評価しないため、サイズの制限は働きません。",
+          "条件に違反する作成要求を拒否します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/governance/policy/concepts/effect-deny"
+      },
+      {
+        "number": 85,
+        "category": "Azure の管理とガバナンス",
+        "prompt": "地域の制限、必須タグ、診断設定に関する複数のAzure Policy定義を、一つの基準として各部署にまとめて割り当てたい。何を作る？",
+        "choices": [
+          "イニシアティブ定義",
+          "リソースグループ",
+          "カスタムロール"
+        ],
+        "correct": 0,
+        "reasons": [
+          "複数のポリシー定義を一組として管理し、まとめて割り当てられます。",
+          "リソースをまとめる入れ物で、複数の規則をセットにする定義ではありません。",
+          "誰にどの操作を許すかを決めるための権限定義です。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/governance/policy/overview"
+      },
+      {
+        "number": 86,
+        "category": "Azure の管理とガバナンス",
+        "prompt": "Azure PolicyのModifyで不足タグを補う設定を割り当てた。以前に作ったリソースは非準拠と判定されたままだ。必要な権限を用意した上で、既存分にもタグを補うには？",
+        "choices": [
+          "準拠状況を再評価するだけにする",
+          "対象の割り当てで修復タスクを実行する",
+          "効果をAuditに変える"
+        ],
+        "correct": 1,
+        "reasons": [
+          "状態を調べ直しても、それ自体はタグを補う処理ではありません。",
+          "対象となる既存リソースにルールに沿った修正を適用できます。",
+          "記録に切り替えるとタグの追加を実行できません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/governance/policy/how-to/remediate-resources"
+      },
+      {
+        "number": 87,
+        "category": "Azure の管理とガバナンス",
+        "prompt": "保守期間中、Azureの管理操作でリソースの削除だけでなく構成の更新も止めたい。リソースロックはどれを選ぶ？",
+        "choices": [
+          "ReadOnly",
+          "CanNotDelete",
+          "ロックなしで閲覧者ロールを追加する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "管理操作による更新と削除の両方を制限します。",
+          "削除は防げますが構成の更新は可能です。",
+          "既に持っている更新権限が、閲覧者ロールの追加だけで消えるわけではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/azure-resource-manager/management/lock-resources"
+      },
+      {
+        "number": 88,
+        "category": "Azure の管理とガバナンス",
+        "prompt": "ストレージアカウントに削除ロックを付けた。中の画像ファイルも、このロックだけで削除から保護できるか？",
+        "choices": [
+          "アカウントのロックが全画像に自動で複製される",
+          "ReadOnlyに変更すれば画像データの削除もすべて防げる",
+          "アカウントの削除と画像データの削除は別なので、画像には別の保護が必要"
+        ],
+        "correct": 2,
+        "reasons": [
+          "中のファイルは管理用の子リソースと同じ扱いではありません。",
+          "ロックの種類を変えても、データ操作全般を制限する仕組みにはなりません。",
+          "リソースロックが制限するのは管理操作です。データの保護にはBLOBの論理削除などを検討します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/azure-resource-manager/management/lock-resources"
+      },
+      {
+        "number": 89,
+        "category": "Azure の管理とガバナンス",
+        "prompt": "ある担当者はAzure portal、別の担当者はAzure CLIで同じリソースを作成する。両方の管理要求を共通に受け付けるAzureの管理層は？",
+        "choices": [
+          "Azure Resource Manager",
+          "Azure Monitor",
+          "Azure Advisor"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ポータルやコマンドなどの異なる操作方法から来た管理要求を受け付けます。",
+          "主な役割は監視データの収集や分析です。",
+          "構成の改善案を示すサービスで、作成要求の共通窓口ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/azure-resource-manager/management/overview"
+      },
+      {
+        "number": 90,
+        "category": "Azure の管理とガバナンス",
+        "prompt": "検証用と本番用で同じARMテンプレートを使う。VMのサイズだけをデプロイ時に外から渡したい。どこに定義する？",
+        "choices": [
+          "出力",
+          "コメント",
+          "パラメーター"
+        ],
+        "correct": 2,
+        "reasons": [
+          "デプロイの結果として値を返す部分です。",
+          "説明を残すための欄で、実行時に外から値を受け取れません。",
+          "環境ごとの入力値を受け取れるので、テンプレートを複製せずに済みます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/azure-resource-manager/templates/parameters"
+      },
+      {
+        "number": 91,
+        "category": "Azure の管理とガバナンス",
+        "prompt": "ARMテンプレートでストレージアカウントを作成した。次の工程に、作成後に決まる接続先URLを結果として渡したい。どの部分を使う？",
+        "choices": [
+          "parameters",
+          "outputs",
+          "variables"
+        ],
+        "correct": 1,
+        "reasons": [
+          "実行前に受け取る入力を定義します。",
+          "作成したリソースの情報を取得してデプロイ結果に返せます。",
+          "テンプレート内の計算結果を再利用できますが、そのままでは外部に返りません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/azure-resource-manager/templates/outputs"
+      },
+      {
+        "number": 92,
+        "category": "Azure の管理とガバナンス",
+        "prompt": "ARMテンプレートの変更を本番に適用する前に、作成や変更が見込まれるリソースを確認したい。実際には変更しない操作は？",
+        "choices": [
+          "デプロイ後にアクティビティログを調べる",
+          "テンプレートの書式だけを確認する",
+          "what-ifで予定される差分を表示する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "実行後の記録なので適用前の確認になりません。",
+          "書式の検査だけでは、現在の環境に対する変更内容は分かりません。",
+          "今の構成と照らして、デプロイした場合の変更予測を確認できます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/azure-resource-manager/templates/deploy-what-if"
+      },
+      {
+        "number": 93,
+        "category": "Azure の管理とガバナンス",
+        "prompt": "Azureの構成を宣言的に記述したい。JSONのARMテンプレートより簡潔に書けて、デプロイ時にARMテンプレートへ変換される言語は？",
+        "choices": [
+          "Azure CLI",
+          "Bicep",
+          "Azure PowerShell"
+        ],
+        "correct": 1,
+        "reasons": [
+          "コマンドで操作するツールです。Bicepファイルのデプロイにも使えます。",
+          "Azureリソースを宣言する言語で、ARMテンプレートに変換して適用します。",
+          "PowerShellのコマンドレットで管理するためのツール群です。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/azure-resource-manager/bicep/overview"
+      },
+      {
+        "number": 94,
+        "category": "Azure の管理とガバナンス",
+        "prompt": "ブラウザーでAzure Cloud Shellを開いた。手元にある管理手順が「Get-Az」で始まるコマンドレットを使っている。手順をそのまま使うため選ぶ環境は？",
+        "choices": [
+          "PowerShell",
+          "BashでAzure CLIのコマンドとして直接実行する",
+          "ARMテンプレートの編集画面"
+        ],
+        "correct": 0,
+        "reasons": [
+          "Azモジュールのコマンドレットを実行できる環境です。",
+          "Azure CLIのコマンドは通常「az」で始まり、コマンドレットとは書式が異なります。",
+          "構成の定義を編集する画面で、コマンドレットの実行環境ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/cloud-shell/overview"
+      },
+      {
+        "number": 95,
+        "category": "Azure の管理とガバナンス",
+        "prompt": "Azureに障害が起きているか、サインインせずに世界各地のサービスの稼働状況をまず確認したい。どこを見る？",
+        "choices": [
+          "Azureの状態（Azure Status）の公開ページ",
+          "Azure Resource Health",
+          "自分のサブスクリプション向けのService Health通知"
+        ],
+        "correct": 0,
+        "reasons": [
+          "幅広い影響のある障害などを公開情報で確認できます。個別の影響は別途確認します。",
+          "自分の特定のリソースの状態を調べるための機能です。",
+          "契約に関連する情報を確認する用途で、全体の公開一覧とは異なります。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/service-health/overview"
+      },
+      {
+        "number": 96,
+        "category": "Azure の管理とガバナンス",
+        "prompt": "Azureのリソースログを、チーム共通のLog Analyticsワークスペースに送って調査したい。対応リソースで、収集するログの種類と送信先を指定するのは？",
+        "choices": [
+          "アラートの通知先",
+          "診断設定",
+          "コスト管理のエクスポート"
+        ],
+        "correct": 1,
+        "reasons": [
+          "異常時に連絡する相手を決めても、元のログは転送されません。",
+          "対象のログカテゴリーと送信先を組み合わせて設定します。",
+          "出力するのは費用データで、調べたいリソースの操作記録ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/platform/diagnostic-settings"
+      },
+      {
+        "number": 97,
+        "category": "Azure の管理とガバナンス",
+        "prompt": "APIの応答時間が悪化した。まず平均応答時間の推移を数値で追い、次に特定の失敗要求の詳細を調べる。使うデータの組み合わせは？",
+        "choices": [
+          "両方とも平均応答時間のメトリックだけ",
+          "両方ともリソースのタグだけ",
+          "推移はメトリック、個別の記録はログ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "平均値には個々の要求の詳しい記録が残りません。",
+          "タグは分類用の情報で、実行時の応答を記録しません。",
+          "時系列の数値で異常の時刻を探し、その付近の記録で原因を調べられます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/fundamentals/data-platform"
+      },
+      {
+        "number": 98,
+        "category": "Azure の管理とガバナンス",
+        "prompt": "夜間は利用者がほぼいない公開サイトで、ページが開かなくなったら最初の利用者が来る前に気付きたい。Application Insightsで適した方法は？",
+        "choices": [
+          "利用者が送った要求の失敗率だけを監視する",
+          "複数地点から定期的に可用性テストを行う",
+          "前日のページ閲覧数を集計する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "訪問がなければ障害があっても観測できません。",
+          "実際の訪問を待たずにテスト用の要求を送り、応答を確認できます。",
+          "過去の利用規模から現在の接続可否は分かりません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/app/availability"
+      },
+      {
+        "number": 99,
+        "category": "Azure の管理とガバナンス",
+        "prompt": "予定した保守の2時間だけ、対象のVMからのアラート通知を抑えたい。アラート自体は後から確認できるように残す。何を設定する？",
+        "choices": [
+          "保守中はアラートルール自体を無効にする",
+          "VMの監視データの収集を止める",
+          "アラート処理ルールで期間と対象を指定し、アクショングループを抑制する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "評価が止まり、保守中のアラートを後で確認する要件に合いません。",
+          "保守中の記録が欠け、振り返りに使えません。",
+          "発生したアラートを残したまま、対象期間の通知などの動作を抑えられます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/azure-monitor/alerts/alerts-processing-rules"
+      },
+      {
+        "number": 100,
+        "category": "Azure の管理とガバナンス",
+        "prompt": "Azure Advisorの推奨事項を部門別に整理している。単一拠点の障害時にも業務を継続するため、冗長性を高める提案は主にどの分類か？",
+        "choices": [
+          "信頼性",
+          "コスト",
+          "パフォーマンス"
+        ],
+        "correct": 0,
+        "reasons": [
+          "障害に耐え、サービスを継続するための備えを扱います。",
+          "支出を抑えることが主眼です。複製の追加で費用が増える場合もあります。",
+          "通常時の処理能力や応答の改善が中心です。今回の目的は障害時の継続です。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/advisor/advisor-overview"
       }
     ] }
   };
