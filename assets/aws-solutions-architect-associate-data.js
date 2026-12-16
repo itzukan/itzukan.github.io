@@ -2199,6 +2199,386 @@ window.itzukanIpaEditions = {
           "新規保存などを通知します。暗号化時のKMS呼び出しは削減しません。"
         ],
         "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html"
+      },
+      {
+        "number": 117,
+        "category": "弾力性に優れたアーキテクチャ",
+        "prompt": "Step Functionsで同時に始まった多数の処理が一時エラーになり、同じ間隔で一斉に再試行しています。再試行回数の上限を変えず、待ち時間にばらつきを持たせる設定は？",
+        "choices": [
+          "全処理の初回待ち時間を一律に倍にする",
+          "RetryのJitterStrategyにFULLを指定する",
+          "全処理の再試行回数を増やす",
+          "各処理のタイムアウトを同じ値にする"
+        ],
+        "correct": 1,
+        "reasons": [
+          "時刻が一斉に後ろへずれるだけで集中は残ります。",
+          "再試行までの待ち時間が範囲内でランダムになり、一斉実行を減らせます。",
+          "上限が変わり、待ち時間の分散にもなりません。",
+          "処理を待つ上限と再試行のタイミングは別の設定です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html"
+      },
+      {
+        "number": 118,
+        "category": "弾力性に優れたアーキテクチャ",
+        "prompt": "EventBridgeで受け取った注文イベントをアーカイブしています。集計処理の修正後、障害が起きた時間帯の注文だけを元のイベントバスから再処理したい。集計処理には重複対策があります。何を使いますか？",
+        "choices": [
+          "転送ルールの無効化と再有効化",
+          "CloudTrailの管理イベントの検索",
+          "新しいイベントバスの作成だけ",
+          "アーカイブで期間を指定したリプレイ"
+        ],
+        "correct": 3,
+        "reasons": [
+          "再有効化だけでは過去のイベントは戻りません。",
+          "管理操作の記録から注文データは再配信されません。",
+          "新しいバスに過去の注文が自動で移ることはありません。",
+          "保存済みの対象イベントを、元のイベントバスにもう一度送れます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-archive.html"
+      },
+      {
+        "number": 119,
+        "category": "セキュアなアーキテクチャ",
+        "prompt": "S3に新しく保存する月次資料を別のAWSアカウントにも共有します。SSE-KMSが必須で、鍵の利用許可も自社で管理します。S3の読み取り許可に加えて必要な設計は？",
+        "choices": [
+          "SSE-S3に変更する",
+          "バージョニングを有効にして鍵の設定を省く",
+          "カスタマーマネージドキーを使い、共有先の復号権限も設定する",
+          "AWS管理キーaws/s3を使い、S3側の許可だけで共有する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "SSE-KMSを使う条件を満たしません。",
+          "版の管理は復号権限を付与しません。",
+          "アカウントをまたぐ共有では、自社で利用許可を管理できるKMSキーが必要です。",
+          "aws/s3で暗号化したオブジェクトはアカウントをまたいで共有できません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html"
+      },
+      {
+        "number": 120,
+        "category": "セキュアなアーキテクチャ",
+        "prompt": "協力会社が自社のS3汎用バケットに納品します。全オブジェクトをバケット側で所有し、ACLを使わずポリシーでアクセスを管理したい。設定するObject Ownershipは？",
+        "choices": [
+          "Bucket owner enforced",
+          "Bucket owner preferred",
+          "Object writer",
+          "オブジェクトごとに公開ACLを付与"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ACLを無効にし、バケット所有者が全オブジェクトを所有します。",
+          "アップロード時のACLによって所有者が変わり得ます。",
+          "書き込んだアカウントが所有します。",
+          "所有権の統一にならず、意図しない公開につながります。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/ensure-object-ownership.html"
+      },
+      {
+        "number": 121,
+        "category": "セキュアなアーキテクチャ",
+        "prompt": "S3に保存するファイルはすでに暗号化されています。さらに、社員のアプリからバケットへ直接送るリクエストをHTTPSに限定したい。バケットポリシーで見る条件は？",
+        "choices": [
+          "保存時の暗号化方式",
+          "aws:SecureTransport",
+          "オブジェクトのサイズ",
+          "ストレージクラス"
+        ],
+        "correct": 1,
+        "reasons": [
+          "保存時の保護だけでは通信時の暗号化は確認できません。",
+          "リクエストがTLSを使っているかを判定できます。",
+          "サイズは通信方式を示しません。",
+          "保管先の特性と通信経路は別です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.html"
+      },
+      {
+        "number": 122,
+        "category": "セキュアなアーキテクチャ",
+        "prompt": "AWS KMSで自動ローテーション対応の対称キーを使っています。ローテーション後も、以前の暗号文を同じキーIDで復号できる理由は？",
+        "choices": [
+          "保存済みファイルをKMSが全て自動で再暗号化する",
+          "毎回別のキーIDが払い出される",
+          "アプリが旧鍵素材を手元に保存する",
+          "以前の鍵素材をKMSが保持し、復号時に対応するものを使う"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ローテーションだけでは既存データは書き換わりません。",
+          "通常の自動ローテーションではキーIDは維持されます。",
+          "アプリが鍵素材を保管する必要はありません。",
+          "論理的なキーは変わらず、暗号化時の鍵素材をKMSが選びます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html"
+      },
+      {
+        "number": 123,
+        "category": "セキュアなアーキテクチャ",
+        "prompt": "アプリがAWS KMSのEncryptで作った暗号文を別リージョンに複製します。災害時は元のリージョンを呼び出さず、再暗号化もせずに現地で復号したい。事前に用意する鍵は？",
+        "choices": [
+          "関連付けられたマルチリージョンキーのペア",
+          "同じ別名を付けただけの独立した二つの鍵",
+          "元リージョンだけにある単一リージョンキー",
+          "別々に作った鍵に同じ説明文を設定"
+        ],
+        "correct": 0,
+        "reasons": [
+          "関連する鍵は鍵素材とキーIDを共有し、各地域で利用許可を設定できます。",
+          "別名が同じでも鍵素材は一致しません。",
+          "元のリージョンへの依存が残ります。",
+          "説明文は暗号処理に使われません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-overview.html"
+      },
+      {
+        "number": 124,
+        "category": "セキュアなアーキテクチャ",
+        "prompt": "二つのリージョンのアプリが同じ外部サービスの認証情報を使います。Secrets Managerで主リージョンの値を更新したら、副リージョンにも自動で反映したい。適切な構成は？",
+        "choices": [
+          "初回だけ手動で値をコピーする",
+          "双方のシークレットに同じタグを付ける",
+          "シークレットのリージョン間レプリケーション",
+          "両方に同じ名前で独立したシークレットを作る"
+        ],
+        "correct": 2,
+        "reasons": [
+          "次の変更が副側に反映されません。",
+          "タグは分類用で中身を複製しません。",
+          "主側で変更した値をレプリカに自動で伝播できます。",
+          "同名にしても更新は同期されません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/replicate-secrets.html"
+      },
+      {
+        "number": 125,
+        "category": "セキュアなアーキテクチャ",
+        "prompt": "社内のWebアプリをApplication Load Balancer（ALB）の背後に置きます。既存のOIDC対応の認証基盤を使い、アプリへ転送する前に社員のログインを確認したい。何を使いますか？",
+        "choices": [
+          "ターゲットのヘルスチェック",
+          "パスに応じた転送だけ",
+          "スティッキーセッションだけ",
+          "HTTPSリスナーのauthenticate-oidcアクション"
+        ],
+        "correct": 3,
+        "reasons": [
+          "転送先の稼働状態を調べる機能です。",
+          "URLの振り分けだけでは本人を確認できません。",
+          "同じ転送先を使い続ける機能で、認証は行いません。",
+          "ALBが認証基盤と連携し、認証後に転送できます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/listener-authenticate-users.html"
+      },
+      {
+        "number": 126,
+        "category": "セキュアなアーキテクチャ",
+        "prompt": "取引先システムの接続時に、指定した認証局のクライアント証明書をALB自身で検証します。バックエンドに検証を任せない構成は？",
+        "choices": [
+          "送信先の重み付けルール",
+          "信頼ストアを指定した相互TLSの検証モード",
+          "相互TLSのパススルーモード",
+          "サーバー証明書だけを設定した通常のHTTPS"
+        ],
+        "correct": 1,
+        "reasons": [
+          "トラフィックの配分は証明書を検証しません。",
+          "ALBが信頼する認証局の情報を基に証明書を検証します。",
+          "証明書をアプリ側に渡して検証を任せます。",
+          "サーバーの証明だけでは接続元の証明書を確認できません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/mutual-authentication.html"
+      },
+      {
+        "number": 127,
+        "category": "セキュアなアーキテクチャ",
+        "prompt": "CloudFrontで公開する案内ページを古いHTTPのブックマークから開いても、GETリクエストをHTTPSの同じページへ誘導したい。どこを設定しますか？",
+        "choices": [
+          "ビューワープロトコルポリシーをRedirect HTTP to HTTPSにする",
+          "ビューワー側をHTTPS Onlyにする",
+          "オリジン側だけHTTPS Onlyにする",
+          "キャッシュの有効期間を短くする"
+        ],
+        "correct": 0,
+        "reasons": [
+          "利用者のブラウザーにHTTPSのURLへの移動を促します。",
+          "HTTPのリクエストは拒否され、自動転送されません。",
+          "CloudFrontから配信元までの設定ではブラウザーの接続は変わりません。",
+          "キャッシュ期間は接続方式を決めません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-https-viewers-to-cloudfront.html"
+      },
+      {
+        "number": 128,
+        "category": "セキュアなアーキテクチャ",
+        "prompt": "暗号化していない既存のRDS for MySQLインスタンスを、保存時に暗号化された構成に移します。書き込みを止めて移行できる場合、標準のスナップショット機能を使う手順は？",
+        "choices": [
+          "暗号化せず復元してからDBを再起動する",
+          "接続にTLSを必須とするだけ",
+          "スナップショットを暗号化してコピーし、コピーから新しいDBを復元する",
+          "既存DBの暗号化をその場でオンにする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "再起動では保管データの暗号化は変わりません。",
+          "通信時と保存時の保護は別です。",
+          "暗号化されたコピーを復元元にすれば暗号化されたDBを作れます。",
+          "既存の未暗号化DBを直接切り替えることはできません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html"
+      },
+      {
+        "number": 129,
+        "category": "セキュアなアーキテクチャ",
+        "prompt": "CloudTrailの証跡がS3に配信したログについて、配信後にファイルが変わっていないか後から検証したい。事前に有効にする機能は？",
+        "choices": [
+          "ログの保存先を低頻度アクセスに変更",
+          "ログファイルの整合性検証",
+          "ログの圧縮",
+          "オブジェクトへの費用タグ付け"
+        ],
+        "correct": 1,
+        "reasons": [
+          "保管階層を変えても検証用の記録は作られません。",
+          "署名されたダイジェストが配信され、後から整合性を検証できます。検証処理は別途行います。",
+          "圧縮だけでは配信時と同じ内容か証明できません。",
+          "費用の分類では内容を検証できません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html"
+      },
+      {
+        "number": 130,
+        "category": "弾力性に優れたアーキテクチャ",
+        "prompt": "Auroraの正常なレプリカAとBは同じサイズです。ライター障害時、通常の昇格でAを先に選ばせたい。昇格優先度の設定は？",
+        "choices": [
+          "Aを0、Bを10",
+          "Aを10、Bを0",
+          "両方を0",
+          "両方を15"
+        ],
+        "correct": 0,
+        "reasons": [
+          "数値が小さい方の優先度が高くなります。",
+          "この設定ではBが優先です。",
+          "優先度とサイズが同じならAを指定できません。",
+          "同順位なのでAを先にする指定にはなりません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html"
+      },
+      {
+        "number": 131,
+        "category": "弾力性に優れたアーキテクチャ",
+        "prompt": "対応するRDS for PostgreSQLで、通常時にも二つの待機先に読み取りを分散したい。三つのAZにライター1台と読み取り可能な待機先2台を置く構成は？",
+        "choices": [
+          "単一AZのDBインスタンス",
+          "単一AZのDBに自動バックアップを追加",
+          "マルチAZ DBクラスター",
+          "マルチAZ DBインスタンスで待機先1台"
+        ],
+        "correct": 2,
+        "reasons": [
+          "別のAZに待機先がありません。",
+          "バックアップは稼働中の読み取り先にはなりません。",
+          "三つのAZに分散し、二つの読み取り可能なインスタンスを持ちます。",
+          "この構成の待機先は読み取りに使えません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html"
+      },
+      {
+        "number": 132,
+        "category": "弾力性に優れたアーキテクチャ",
+        "prompt": "SQS標準キューのメッセージが送信から約2日後にデッドレターキューへ移りました。移動先の保持期間は4日です。再投入も削除もしなければ、移動後に調査できる期間はおよそ何日ですか？",
+        "choices": [
+          "4日",
+          "6日",
+          "0日",
+          "2日"
+        ],
+        "correct": 3,
+        "reasons": [
+          "移動時から改めて4日間にはなりません。",
+          "二つの保持期間を足す計算ではありません。",
+          "元の送信からまだ4日経過していません。",
+          "標準キューでは最初の送信時刻が維持され、4日から経過した2日を引きます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"
+      },
+      {
+        "number": 133,
+        "category": "弾力性に優れたアーキテクチャ",
+        "prompt": "ALB配下のEC2で、OSは正常でも業務アプリだけが応答しなくなることがあります。ALBが継続して異常と判定したインスタンスをAuto Scalingグループに交換させたい。追加する設定は？",
+        "choices": [
+          "希望容量を固定するだけ",
+          "グループでElastic Load Balancingのヘルスチェックを有効にする",
+          "EC2のステータスチェックだけを使う",
+          "ALBのアクセスログだけを有効にする"
+        ],
+        "correct": 1,
+        "reasons": [
+          "台数を決めても異常の判定基準は変わりません。",
+          "ロードバランサーの異常判定を交換判断に使えます。",
+          "OSが正常なままのアプリ障害を捉えられない場合があります。",
+          "ログ収集だけでは交換は実行されません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/health-checks-overview.html"
+      },
+      {
+        "number": 134,
+        "category": "弾力性に優れたアーキテクチャ",
+        "prompt": "ECSのローリング更新で新タスクが安定稼働できないとき、直近の完了済みデプロイへ自動で戻したい。過去に正常完了した版があります。何を使いますか？",
+        "choices": [
+          "イメージタグの一覧表示",
+          "サービスの希望タスク数の引き上げだけ",
+          "ロールバックを有効にしたデプロイサーキットブレーカー",
+          "タスクのログ保持期間の延長"
+        ],
+        "correct": 2,
+        "reasons": [
+          "タグを確認してもデプロイ状態は変わりません。",
+          "同じ不具合のあるタスクが増える可能性があります。",
+          "更新失敗を検出し、直近の完了済みデプロイへ戻せます。",
+          "原因調査には役立ちますが旧版へは戻りません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-circuit-breaker.html"
+      },
+      {
+        "number": 135,
+        "category": "高パフォーマンスなアーキテクチャ",
+        "prompt": "回線が不安定な拠点から大きな動画をS3へ送ります。複数の部分を並行送信し、通信失敗時は失敗した部分だけ再送したい。適切な方式は？",
+        "choices": [
+          "動画全体を単一のPUTで送信",
+          "保存後にS3のクラスを変更",
+          "ダウンロード時のRange GET",
+          "マルチパートアップロード"
+        ],
+        "correct": 3,
+        "reasons": [
+          "途中で失敗すると全体の再送が必要になります。",
+          "保存後の保管先は転送の再開方法を変えません。",
+          "指定範囲の取得用で、アップロードには使えません。",
+          "分割したパートを独立して送信し、最後に一つのオブジェクトへまとめます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html"
+      },
+      {
+        "number": 136,
+        "category": "高パフォーマンスなアーキテクチャ",
+        "prompt": "DynamoDBの全注文のうち要確認は1%です。対象だけに担当者ID属性があり、担当者ごとに要確認の注文だけを効率よく取得したい。結果整合性で十分です。どの設計が適切ですか？",
+        "choices": [
+          "担当者IDをパーティションキーにしたスパースGSIを作る",
+          "毎回テーブル全体をScanして絞る",
+          "全注文の説明文を長くする",
+          "全件を毎回S3へ出力して検索する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "キー属性が存在する項目だけがインデックスに載り、担当者別にQueryできます。",
+          "対象外の項目まで読み取ります。",
+          "項目のサイズが増えても検索経路は改善しません。",
+          "少数の対象を検索するたびに全件出力する負荷が生じます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-indexes-general-sparse-indexes.html"
       }
     ]
   }
