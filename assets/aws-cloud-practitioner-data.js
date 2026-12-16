@@ -1683,6 +1683,82 @@ window.itzukanIpaEditions = {
           "今回の転送方向はS3へのアップロードです。利用者への配信は行っていません。"
         ],
         "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html"
+      },
+      {
+        "number": 90,
+        "category": "クラウドの概念",
+        "prompt": "工場の制御システムは現地の専用機器との接続が欠かせない。今回は移さず、機器の更新時に改めて検討する。どの移行戦略か？",
+        "choices": [
+          "廃止（Retire）",
+          "現状維持（Retain）",
+          "再購入（Repurchase）",
+          "そのまま移行（Rehost）"
+        ],
+        "correct": 1,
+        "reasons": [
+          "業務で引き続き使うため、利用をやめる廃止とは異なります。",
+          "現行の環境で稼働させたまま、今回の移行対象から外します。",
+          "別の製品やサービスに切り替える計画ではありません。",
+          "構成を変えなくても、Rehostでは稼働場所を移します。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain1.html"
+      },
+      {
+        "number": 91,
+        "category": "クラウドの概念",
+        "prompt": "自社で運用してきた勤怠ソフトをやめ、別会社のクラウド勤怠サービスを契約する。過去の打刻データは移すが、旧ソフト自体は移さない。業務の移行戦略は？",
+        "choices": [
+          "基盤の変更（Replatform）",
+          "再設計（Refactor）",
+          "再購入（Repurchase）",
+          "現状維持（Retain）"
+        ],
+        "correct": 2,
+        "reasons": [
+          "同じアプリの基盤を調整するのではなく、製品自体が変わります。",
+          "既存ソフトの設計を作り直す計画ではありません。",
+          "同じ業務を別の製品に切り替える例です。データの引き継ぎは可能です。",
+          "今後は旧ソフトを利用しません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain1.html"
+      },
+      {
+        "number": 92,
+        "category": "クラウドの概念",
+        "prompt": "社内の仮想サーバーで動く会計アプリを、OSとアプリの構成を変えずに個別にAmazon EC2へ移す。どの戦略に当たる？",
+        "choices": [
+          "そのまま移行（Rehost）",
+          "現状維持（Retain）",
+          "再購入（Repurchase）",
+          "再設計（Refactor）"
+        ],
+        "correct": 0,
+        "reasons": [
+          "個々のサーバーを大きく変更せずクラウドに移す、リフトアンドシフトの例です。",
+          "元の社内環境に残すのではなく、EC2へ移しています。",
+          "別の会計製品に乗り換えていません。",
+          "アプリの構造を組み替えていません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain1.html"
+      },
+      {
+        "number": 93,
+        "category": "クラウドの概念",
+        "prompt": "予約システムをAWSへ移す際、アプリの基本設計は維持し、自己管理のデータベースだけを同じエンジンのAmazon RDSに切り替える。どの戦略が最も近い？",
+        "choices": [
+          "再設計（Refactor）",
+          "そのまま移行（Rehost）",
+          "再購入（Repurchase）",
+          "基盤の変更（Replatform）"
+        ],
+        "correct": 3,
+        "reasons": [
+          "アプリの構成を根本から見直す移行ではありません。",
+          "データベースの管理方式を変更するため、サーバーをそのまま移す作業とは異なります。",
+          "予約システム自体を別の製品に置き換えるわけではありません。",
+          "既存の設計を生かしながら、基盤の一部をマネージドサービスに変更しています。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain1.html"
       }
     ]
   }
