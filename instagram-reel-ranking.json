@@ -1,6 +1,6 @@
 {
   "account": "itzukan",
-  "generatedAt": "2026-12-16T05:51:50.909901+09:00",
+  "generatedAt": "2026-12-16T21:51:36.134856+09:00",
   "periods": {
     "week": {
       "from": "2026-12-10",
@@ -9,20 +9,20 @@
         {
           "url": "https://www.instagram.com/reel/Dg8sJlBPmK1/",
           "publishedAt": "2026-12-15T08:59:51+09:00",
-          "views": 836,
+          "views": 1025,
           "title": "自宅のPCがスリープ中。別の端末から起こせる？"
+        },
+        {
+          "url": "https://www.instagram.com/reel/Dg_RBO_PFGn/",
+          "publishedAt": "2026-12-16T09:00:37+09:00",
+          "views": 627,
+          "title": "DBのホスト名「db.internal.example」。AWSのVPCからはIPアドレスを調べられるのに、インターネット側か…"
         },
         {
           "url": "https://www.instagram.com/reel/Dg3iqg0T6Qx/",
           "publishedAt": "2026-12-13T09:00:52+09:00",
-          "views": 483,
+          "views": 486,
           "title": "会社の売上データにアクセスするためのトークンが漏れたら、別のPCでも売上を見られる？🤔"
-        },
-        {
-          "url": "https://www.instagram.com/reel/Dgv0S-cuw7u/",
-          "publishedAt": "2026-12-10T09:00:58+09:00",
-          "views": 401,
-          "title": "ネットショップのサーバーを2台にしても、片方が止まったとき、本当に注文できる？"
         }
       ]
     },
@@ -33,19 +33,19 @@
         {
           "url": "https://www.instagram.com/reel/Df5wwTwAERe/",
           "publishedAt": "2026-11-19T09:11:38+09:00",
-          "views": 15834,
+          "views": 15843,
           "title": "会社PCでWebサイトを開くとき、"
         },
         {
           "url": "https://www.instagram.com/reel/DgOWCQys-Re/",
           "publishedAt": "2026-11-27T09:01:36+09:00",
-          "views": 11734,
+          "views": 11740,
           "title": "会社のPCを自宅から操作したい。VPNにつなげば、会社の画面も表示される？💻"
         },
         {
           "url": "https://www.instagram.com/reel/DglhFmFu3WC/",
           "publishedAt": "2026-12-06T09:00:40+09:00",
-          "views": 4013,
+          "views": 4017,
           "title": "同じサーバーなのに、Webと管理用の接続はどうやって区別する？🤔"
         }
       ]
@@ -57,19 +57,19 @@
         {
           "url": "https://www.instagram.com/reel/DfinqZODh4n/",
           "publishedAt": "2026-11-10T09:29:39+09:00",
-          "views": 72010,
+          "views": 72015,
           "title": "自宅にいるのに、"
         },
         {
           "url": "https://www.instagram.com/reel/Df5wwTwAERe/",
           "publishedAt": "2026-11-19T09:11:38+09:00",
-          "views": 15834,
+          "views": 15843,
           "title": "会社PCでWebサイトを開くとき、"
         },
         {
           "url": "https://www.instagram.com/reel/DgOWCQys-Re/",
           "publishedAt": "2026-11-27T09:01:36+09:00",
-          "views": 11734,
+          "views": 11740,
           "title": "会社のPCを自宅から操作したい。VPNにつなげば、会社の画面も表示される？💻"
         }
       ]
