@@ -2139,6 +2139,386 @@ window.itzukanIpaEditions = {
           "他社の製品を再販売する役割で、自社製品の開発元を指す言葉とは違います。"
         ],
         "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html"
+      },
+      {
+        "number": 114,
+        "category": "セキュリティとコンプライアンス",
+        "prompt": "月次点検で、一つのAWSアカウント内のIAMユーザーごとに、MFAの利用状況とアクセスキーの最終使用日をまとめて確認したい。どの資料が最も直接的ですか？",
+        "choices": [
+          "AWSの請求明細",
+          "IAM認証情報レポート",
+          "AWS Artifactの監査報告書",
+          "AWS Healthのイベント一覧"
+        ],
+        "correct": 1,
+        "reasons": [
+          "利用料金の内訳が中心です。",
+          "IAMユーザーごとにMFAやアクセスキーの利用状況を一覧で確認できます。",
+          "AWS側の統制などを示す資料で、自社のユーザー別の一覧ではありません。",
+          "サービスの障害や保守などを確認する情報です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html"
+      },
+      {
+        "number": 115,
+        "category": "セキュリティとコンプライアンス",
+        "prompt": "同じAWSアカウント内で、あるIAMユーザーには資料の読み取りを許可しています。一方、その資料には同じユーザーによる同じ読み取りを明示的に拒否するリソースポリシーも適用されます。両方の条件に一致すると結果はどうなりますか？",
+        "choices": [
+          "ユーザー側の許可が優先される",
+          "後で登録された設定が優先される",
+          "読み取り操作に限って許可される",
+          "明示的な拒否が優先される"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ユーザーに付いた許可が常に最優先になるわけではありません。",
+          "設定した時刻で優先順位は決まりません。",
+          "読み取りでも対象の拒否が適用されます。",
+          "同じ要求に該当する明示的な拒否があれば、許可があっても拒否されます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+      },
+      {
+        "number": 116,
+        "category": "セキュリティとコンプライアンス",
+        "prompt": "既存のIAMユーザー12人が同じ経理業務を担当します。担当替えのたびに個別のポリシーを付け直さず、所属を変えて共通の権限を管理したい。何を使いますか？",
+        "choices": [
+          "リソースのコスト配分タグ",
+          "セキュリティグループ",
+          "IAMユーザーグループ",
+          "AWS Organizationsの組織単位（OU）"
+        ],
+        "correct": 2,
+        "reasons": [
+          "費用の分類だけでは担当者の権限は変わりません。",
+          "ネットワーク通信を制御する機能です。",
+          "グループに共通のポリシーを付け、利用者の所属で管理できます。",
+          "OUはAWSアカウントをまとめる単位です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html"
+      },
+      {
+        "number": 117,
+        "category": "セキュリティとコンプライアンス",
+        "prompt": "社内で定めた読み取り権限を複数のIAMロールに再利用します。権限の内容は自社で一元的に改訂したい。適切な種類は？",
+        "choices": [
+          "カスタマー管理ポリシー",
+          "AWS管理ポリシー",
+          "ロールごとのインラインポリシー",
+          "IAMロールの信頼ポリシー"
+        ],
+        "correct": 0,
+        "reasons": [
+          "自社で編集でき、同じポリシーを複数のロールに付けられます。",
+          "内容を更新するのはAWSです。",
+          "各ロールに埋め込むため、改訂のたびに個別変更が必要です。",
+          "誰がロールを引き受けられるかを決めます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html"
+      },
+      {
+        "number": 118,
+        "category": "セキュリティとコンプライアンス",
+        "prompt": "特定の一つのIAMロールだけに使う権限定義があります。ロールを削除したら、その定義自体も一緒に削除される形にしたい。どれを選びますか？",
+        "choices": [
+          "組織のサービスコントロールポリシー",
+          "インラインポリシー",
+          "カスタマー管理ポリシー",
+          "AWS管理ポリシー"
+        ],
+        "correct": 1,
+        "reasons": [
+          "組織側で管理する権限の上限です。",
+          "ロールに直接埋め込まれ、ロールと一緒に削除されます。",
+          "独立した定義なのでロールとは別に管理します。",
+          "AWSが管理する共有可能な定義です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html"
+      },
+      {
+        "number": 119,
+        "category": "セキュリティとコンプライアンス",
+        "prompt": "開発アカウントの担当者が、別の監査アカウントで報告書を読むロールを引き受けます。監査側で、そのロールを引き受けてよい相手を指定するのは？",
+        "choices": [
+          "ロールの権限ポリシー",
+          "IAMのパスワードポリシー",
+          "請求アラート",
+          "ロールの信頼ポリシー"
+        ],
+        "correct": 3,
+        "reasons": [
+          "引き受けた後に実行できる操作を定めます。",
+          "パスワードの要件を設定します。",
+          "費用の通知であり、信頼関係は管理しません。",
+          "信頼する相手を定義します。依頼元の権限も別途必要です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_aws-accounts.html"
+      },
+      {
+        "number": 120,
+        "category": "セキュリティとコンプライアンス",
+        "prompt": "IAMロールに許可の境界（Permissions boundary）を設定しました。境界の中で読み取りが認められていますが、ほかに許可を与えるポリシーはありません。読み取れますか？",
+        "choices": [
+          "境界だけでは読み取れない",
+          "境界に含まれる操作は全て実行できる",
+          "最初の一回だけ実行できる",
+          "境界を設定した本人だけ実行できる"
+        ],
+        "correct": 0,
+        "reasons": [
+          "境界は付与できる権限の上限です。権限を与える許可が別に必要です。",
+          "上限の設定と権限の付与は異なります。",
+          "初回だけ許可する機能ではありません。",
+          "設定者に特別な実行権限は発生しません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html"
+      },
+      {
+        "number": 121,
+        "category": "セキュリティとコンプライアンス",
+        "prompt": "権限の棚卸しで、あるIAMロールがどのAWSサービスへのアクセスを最後に試みたかを調べ、見直し候補を絞ります。まず役立つ情報は？",
+        "choices": [
+          "AWSの月別請求額",
+          "アカウントの連絡先一覧",
+          "IAMの最終アクセス情報",
+          "IAM認証情報レポート"
+        ],
+        "correct": 2,
+        "reasons": [
+          "費用だけではどのロールが使ったかは分かりません。",
+          "連絡先は利用履歴を示しません。",
+          "サービス別の利用状況を確認できます。試行には失敗も含まれるため、業務上の必要性も確認します。",
+          "ユーザーの認証情報が中心で、ロールのサービス別履歴ではありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_last-accessed.html"
+      },
+      {
+        "number": 122,
+        "category": "セキュリティとコンプライアンス",
+        "prompt": "社内の従業員がロールを引き受けて一時的な認証情報で作業しています。長期アクセスキーとの違いとして正しいものは？",
+        "choices": [
+          "使えるAWSサービスは一つだけ",
+          "一度のリクエストで必ず失効する",
+          "ロールの権限に関係なく管理者になる",
+          "有効期限があり、期限後は新しい認証情報が必要"
+        ],
+        "correct": 3,
+        "reasons": [
+          "対象サービスは権限によって変わります。",
+          "有効期間内なら複数回の操作に利用できます。",
+          "実行できる操作は与えられた権限の範囲です。",
+          "一時的な認証情報は期限付きで発行されます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_identity-management.html"
+      },
+      {
+        "number": 123,
+        "category": "セキュリティとコンプライアンス",
+        "prompt": "Amazon RDSを利用します。業務担当者にDBインスタンスの設定を変更する権限を与えるかどうかを決めるのは誰ですか？",
+        "choices": [
+          "AWSの請求処理担当者",
+          "利用企業の権限管理者",
+          "AWSの施設管理担当者",
+          "AWSの物理サーバー保守担当者"
+        ],
+        "correct": 1,
+        "reasons": [
+          "請求処理では業務権限を決定しません。",
+          "利用企業がIAMポリシーで自社のRDSリソースの管理権限を設定します。",
+          "データセンターの管理と業務上の権限付与は別です。",
+          "物理機器の保守に社内担当者の選定は含まれません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.html"
+      },
+      {
+        "number": 124,
+        "category": "セキュリティとコンプライアンス",
+        "prompt": "Amazon S3にアップロードする前に、自社アプリ内でファイルを暗号化したい。データが端末を離れる時点ですでに暗号文であることが要件です。何を選びますか？",
+        "choices": [
+          "クライアント側の暗号化",
+          "S3のサーバー側の暗号化だけ",
+          "S3バージョニングだけ",
+          "オブジェクトのタグ付けだけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "送信する前にアプリ側で内容を暗号化します。",
+          "S3がデータを受け取ってから保管時に暗号化します。",
+          "旧版を残すための機能です。",
+          "属性を追加しても内容は暗号化されません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html"
+      },
+      {
+        "number": 125,
+        "category": "セキュリティとコンプライアンス",
+        "prompt": "同じファイル名で毎週S3に在庫表を保存します。誤って上書きしても、同じバケットから前の版を取り出したい。事前に有効にする機能は？",
+        "choices": [
+          "S3のアクセスログだけ",
+          "ストレージクラスの変更",
+          "S3バージョニング",
+          "サーバー側の暗号化"
+        ],
+        "correct": 2,
+        "reasons": [
+          "アクセスの記録からファイルの中身は復元できません。",
+          "保存先の料金や取り出し特性を変えても履歴は作られません。",
+          "同じキーに複数のバージョンを残せます。旧版を削除する設定にも注意します。",
+          "暗号化だけでは前の内容は残りません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html"
+      },
+      {
+        "number": 126,
+        "category": "セキュリティとコンプライアンス",
+        "prompt": "昨日、東京リージョンで行われた管理操作を調べます。CloudTrailの証跡を独自に作成していません。標準のイベント履歴で確認できる範囲は？",
+        "choices": [
+          "証跡作成後の操作だけ",
+          "選んだリージョンの直近90日間の管理イベント",
+          "全リージョンの全操作を無期限",
+          "直近90日間のS3ファイルの中身"
+        ],
+        "correct": 1,
+        "reasons": [
+          "標準のイベント履歴には独自の証跡作成は不要です。",
+          "イベント履歴はリージョンごとに直近90日間の管理イベントを確認できます。",
+          "期間とイベントの種類に制限があります。",
+          "操作記録はファイルのバックアップとは異なります。"
+        ],
+        "reference": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html"
+      },
+      {
+        "number": 127,
+        "category": "セキュリティとコンプライアンス",
+        "prompt": "CloudTrailで、IAMロールの作成やVPCの構成変更など、AWSリソースを管理する操作をまとめて分類すると？",
+        "choices": [
+          "管理イベント",
+          "データイベント",
+          "請求明細",
+          "アプリケーションの例外ログ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "リソースを作成・設定する管理操作に該当します。",
+          "オブジェクトの読み取りなど、データに対する操作が代表例です。",
+          "請求明細は費用を示します。",
+          "アプリ内のエラーを記録するものです。"
+        ],
+        "reference": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-management-events-with-cloudtrail.html"
+      },
+      {
+        "number": 128,
+        "category": "セキュリティとコンプライアンス",
+        "prompt": "監査で、指定したS3バケット内のオブジェクトに対するGetObject操作を今後記録したい。CloudTrailで追加の記録対象にするものは？",
+        "choices": [
+          "AWS Configの構成履歴だけ",
+          "月別の利用料金だけ",
+          "S3オブジェクトのデータイベント",
+          "管理イベントだけ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "構成の変化だけでは個々の読み取りを追えません。",
+          "金額では個別の操作を特定できません。",
+          "オブジェクトの取得はデータ操作です。データイベントの記録には追加料金がかかる場合があります。",
+          "バケットの設定変更とオブジェクト取得は別の種類です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html"
+      },
+      {
+        "number": 129,
+        "category": "セキュリティとコンプライアンス",
+        "prompt": "社内で権限を持つ担当者が、AWSとの対象の契約を確認し、受諾状況を管理します。AWS Artifactのどの機能を開きますか？",
+        "choices": [
+          "Reports",
+          "AWS Configルール",
+          "IAMアクセスアドバイザー",
+          "Agreements"
+        ],
+        "correct": 3,
+        "reasons": [
+          "AWS側の監査報告書などを取得する機能です。",
+          "リソース設定が基準に合うかを評価します。",
+          "権限の利用状況を確認します。",
+          "対象の契約内容や受諾状況を管理できます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/artifact/latest/ug/managing-agreements.html"
+      },
+      {
+        "number": 130,
+        "category": "セキュリティとコンプライアンス",
+        "prompt": "同じサブネット内に、Web用と集計用のEC2インスタンスがあります。役割ごとに異なる通信許可をインスタンスのネットワークインターフェイスに関連付けたい。何を使いますか？",
+        "choices": [
+          "IAMユーザーグループ",
+          "セキュリティグループ",
+          "サブネットのネットワークACLだけ",
+          "ルートテーブルだけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "利用者のAWS操作権限をまとめる機能です。",
+          "リソースごとに異なる通信許可を割り当てられます。",
+          "同じサブネット内の対象に共通して適用されます。",
+          "通信の経路を決める設定です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
+      },
+      {
+        "number": 131,
+        "category": "セキュリティとコンプライアンス",
+        "prompt": "VPC内で、サブネット境界に共通の通信ルールを置き、許可と拒否を明示的に区別します。どの機能が該当しますか？",
+        "choices": [
+          "インターネットゲートウェイ",
+          "VPCのタグ",
+          "ネットワークACL",
+          "セキュリティグループ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "インターネットとの接続を担います。",
+          "管理用の属性で、通信を制御しません。",
+          "サブネットに関連付け、許可と拒否のルールを設定できます。",
+          "リソース側で許可する通信を指定する仕組みです。"
+        ],
+        "reference": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+      },
+      {
+        "number": 132,
+        "category": "セキュリティとコンプライアンス",
+        "prompt": "AWS KMSで、暗号鍵の利用者を自社のキーポリシーで指定し、鍵のライフサイクルも自社で管理します。適する種類は？",
+        "choices": [
+          "AWSマネージドキー",
+          "AWS所有キー",
+          "IAMアクセスキー",
+          "カスタマーマネージドキー"
+        ],
+        "correct": 3,
+        "reasons": [
+          "AWSサービスが管理し、自社ではキーポリシーを変更できません。",
+          "AWSが所有し、利用者は直接管理しません。",
+          "AWSへのリクエストに使う認証情報です。",
+          "利用企業が作成し、権限や有効状態などを管理できます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html"
+      },
+      {
+        "number": 133,
+        "category": "クラウド技術とサービス",
+        "prompt": "CloudFormationで既存の環境を更新します。実行前に、どのリソースが追加・変更・削除される予定かを一覧で確認したい。何を作成しますか？",
+        "choices": [
+          "変更セット",
+          "新しい請求予算",
+          "CloudTrailのイベント履歴",
+          "S3のライフサイクルルール"
+        ],
+        "correct": 0,
+        "reasons": [
+          "更新案と現在のスタックの差を事前に確認できます。更新の成功を保証するものではありません。",
+          "費用を監視するための設定です。",
+          "過去の操作記録で、更新案の比較ではありません。",
+          "オブジェクトの保管や削除を管理します。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html"
       }
     ]
   }
