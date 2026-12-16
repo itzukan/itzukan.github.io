@@ -380,6 +380,386 @@ window.itzukanIpaEditions = {
           "名前に記載しても通知は発生しません。"
         ],
         "reference": "https://learn.microsoft.com/en-us/fabric/data-factory/create-alerts-for-pipeline-runs"
+      },
+      {
+        "number": 21,
+        "category": "データの取り込みと変換",
+        "prompt": "FabricのSpark Structured Streamingで注文を集計しています。計画停止後、同じ処理を同じ入力元で再開します。前回までの処理位置と集計状態を引き継ぐには？",
+        "choices": [
+          "起動するたびに空の保存先を指定する",
+          "別のストリームの保存先を共有する",
+          "この処理専用の永続的なチェックポイントを引き続き使う",
+          "前回の集計結果だけを画像で保存する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "新しい保存先には前回の進捗がありません。",
+          "独立した処理ごとに保存先を分け、状態の混在を防ぎます。",
+          "同じ処理のチェックポイントから入力位置や集計に必要な状態を復元できます。",
+          "結果の画像から処理位置や集計状態を復元することはできません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-engineering/structured-streaming-best-practices"
+      },
+      {
+        "number": 22,
+        "category": "データ基盤の実装と管理",
+        "prompt": "注文ファイルが空なら担当者に知らせ、空でなければ取り込みます。件数の取得は終わっています。条件の真偽で後続処理を二つに分ける専用のアクティビティは？",
+        "choices": [
+          "If Condition",
+          "ForEach",
+          "Wait",
+          "Set Variable"
+        ],
+        "correct": 0,
+        "reasons": [
+          "件数が0かどうかで二つの処理を選べます。",
+          "一覧の各要素を繰り返し処理します。",
+          "指定時間だけ待ちます。",
+          "値を保存するだけでは処理を分けられません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-factory/if-condition-activity"
+      },
+      {
+        "number": 23,
+        "category": "データ基盤の実装と管理",
+        "prompt": "入荷データの地域コードが東、西、南ならそれぞれ別の処理へ進め、未登録なら共通の確認処理へ進めます。1つの値を複数のケースと既定の処理に振り分ける機能は？",
+        "choices": [
+          "Copy",
+          "Wait",
+          "ForEach",
+          "Switch"
+        ],
+        "correct": 3,
+        "reasons": [
+          "データの転送が役割です。",
+          "時間を置く機能です。",
+          "一覧の反復に使います。",
+          "一致したケースを実行し、一致しなければ既定の処理を使えます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-factory/switch-activity"
+      },
+      {
+        "number": 24,
+        "category": "データ基盤の実装と管理",
+        "prompt": "外部の集計が終わったかを一定間隔で確認します。終了までの回数は不明です。待機と状態確認をまとめて、完了条件を満たすまで繰り返し、上限時間も設けたい。何を使いますか？",
+        "choices": [
+          "Switch",
+          "Until",
+          "Waitだけ",
+          "Set Variableだけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "値に応じた分岐で、反復ではありません。",
+          "内部の処理を繰り返し、条件の成立やタイムアウトで終了できます。",
+          "待機しただけでは再確認しません。",
+          "値を保存しても自動で繰り返しません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-factory/until-activity"
+      },
+      {
+        "number": 25,
+        "category": "データ基盤の実装と管理",
+        "prompt": "制御テーブルに、今日取り込む店舗の一覧があります。パイプラインでこの表を読み、複数行を後続のForEachへ渡したい。最初の処理は？",
+        "choices": [
+          "Switchで既定の処理だけを選ぶ",
+          "Lookupで先頭行だけを返す",
+          "Waitで店舗数だけ待つ",
+          "Lookupで先頭行だけを返す設定をオフにする"
+        ],
+        "correct": 3,
+        "reasons": [
+          "制御テーブルの内容を読み込めません。",
+          "2店舗目以降を取得できません。",
+          "待ち時間から店舗一覧は得られません。",
+          "複数行の結果を受け取って反復処理に渡せます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-factory/lookup-activity"
+      },
+      {
+        "number": 26,
+        "category": "データ基盤の実装と管理",
+        "prompt": "パイプラインの実行中に判明した保存先フォルダーを、後続の複数の処理で使います。宣言済みの文字列変数にその値を代入するには？",
+        "choices": [
+          "Wait",
+          "起動時のパラメーターを書き換える",
+          "Set Variable",
+          "実行履歴を開く"
+        ],
+        "correct": 2,
+        "reasons": [
+          "待機だけでは値は保存されません。",
+          "実行開始時に受け取るパラメーターは実行中に変更できません。",
+          "実行中の変数に計算結果を保存できます。",
+          "実行履歴の閲覧では処理中の値を設定できません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-factory/set-variable-activity"
+      },
+      {
+        "number": 27,
+        "category": "データ基盤の実装と管理",
+        "prompt": "Fabricの容量管理者が独自のプール作成を許可しています。チーム専用のSpark環境で、ノードのサイズや自動スケールの範囲を調整したい。どこで設定しますか？",
+        "choices": [
+          "ワークスペースのカスタムSparkプール",
+          "パイプラインの表示名",
+          "レイクハウスの列の説明",
+          "イベントの出力先"
+        ],
+        "correct": 0,
+        "reasons": [
+          "処理に合わせて計算資源の構成を指定できます。",
+          "表示名では計算資源を変更できません。",
+          "列の説明はデータの意味を伝えるものです。",
+          "出力先の指定と計算環境の構成は別です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-engineering/workspace-admin-settings"
+      },
+      {
+        "number": 28,
+        "category": "データ基盤の実装と管理",
+        "prompt": "正規の監査担当者が、先週社内で行われたFabricの操作について、誰がいつ対象項目を操作したかを調べます。どの記録を確認しますか？",
+        "choices": [
+          "現在のワークスペースのメンバー数",
+          "該当期間のFabricのアクティビティログ",
+          "レポートのページ数",
+          "最新の売上集計結果"
+        ],
+        "correct": 1,
+        "reasons": [
+          "現在の人数から過去の操作は分かりません。",
+          "記録対象の操作を実行者や時刻と照らし合わせられます。",
+          "ページ数は操作履歴ではありません。",
+          "集計結果は管理操作の証跡にはなりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/admin/track-user-activities"
+      },
+      {
+        "number": 29,
+        "category": "データの取り込みと変換",
+        "prompt": "コピー元の列はCustomerID、宛先の列はCustomerKeyです。両方とも同じ顧客番号を表し、型も一致します。列名を変えずに正しく転送するには？",
+        "choices": [
+          "同じ型なら必ず結び付くと考える",
+          "コピーのマッピングで2列の対応を指定する",
+          "コピーの再試行回数を増やす",
+          "行の並び順を変える"
+        ],
+        "correct": 1,
+        "reasons": [
+          "同じ型を持つ別の列もあり、対応は決まりません。",
+          "名前が異なる列の対応関係を明示できます。",
+          "再試行では対応関係は直りません。",
+          "行を並べ替えても列の指定は変わりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-factory/copy-data-activity"
+      },
+      {
+        "number": 30,
+        "category": "データの取り込みと変換",
+        "prompt": "配送履歴に同じ荷物の状態が何行もあり、更新時刻に同点はありません。KQLで荷物ごとに最新時刻と、その行の配送状態を一緒に返したい。適した集計は？",
+        "choices": [
+          "配送状態の種類を列挙する",
+          "更新時刻の最大値だけを返す",
+          "荷物ごとに行数を数える",
+          "荷物ごとにarg_maxで更新時刻が最大の行を選ぶ"
+        ],
+        "correct": 3,
+        "reasons": [
+          "状態の一覧から最新の行は特定できません。",
+          "時刻だけではそのときの状態が分かりません。",
+          "履歴数は最新状態ではありません。",
+          "最大となった行からほかの列も返せます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/kusto/query/arg-max-aggregation-function"
+      },
+      {
+        "number": 31,
+        "category": "データの取り込みと変換",
+        "prompt": "KQLでセンサーの記録を分析します。1つの文字列列に正しいJSON形式で温度と湿度が入っています。各項目をプロパティとして参照するために使う関数は？",
+        "choices": [
+          "parse_json",
+          "bin",
+          "count",
+          "arg_max"
+        ],
+        "correct": 0,
+        "reasons": [
+          "JSON文字列を解釈して各項目を取り出せる値にします。",
+          "数値や日時を区間にまとめるための関数です。",
+          "行数を集計します。",
+          "最大値を持つ行を選びます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/kusto/query/parse-json-function"
+      },
+      {
+        "number": 32,
+        "category": "データの取り込みと変換",
+        "prompt": "Fabric Warehouseで、配達先の指定があればその値を使い、NULLなら登録住所を使います。T-SQLでCOALESCEに渡す順番は？",
+        "choices": [
+          "配達先、配達先",
+          "登録住所、配達先",
+          "配達先、登録住所",
+          "登録住所だけを常に使う"
+        ],
+        "correct": 2,
+        "reasons": [
+          "配達先がNULLのときに登録住所を参照できません。",
+          "両方あると登録住所が優先されます。",
+          "左から最初のNULLでない値が返ります。",
+          "個別に指定した配達先が反映されません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/coalesce-transact-sql"
+      },
+      {
+        "number": 33,
+        "category": "データの取り込みと変換",
+        "prompt": "Fabric Warehouseの注文表は10行です。出荷日がNULLの注文が3行あり、残りは出荷済みです。T-SQLでCOUNT(*)とCOUNT(出荷日)を求めると順にいくつですか？",
+        "choices": [
+          "10と7",
+          "7と10",
+          "10と10",
+          "7と3"
+        ],
+        "correct": 0,
+        "reasons": [
+          "全行は10件で、出荷日に値があるのは7件です。",
+          "全行と値のある行の数が逆です。",
+          "列を指定したCOUNTはNULLを数えません。",
+          "3件は出荷日が入っていない行の数です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/sql/t-sql/functions/count-transact-sql"
+      },
+      {
+        "number": 34,
+        "category": "データの取り込みと変換",
+        "prompt": "KQLで2件の注文を扱います。商品一覧の配列に1件目は3商品、2件目は2商品があります。商品一覧だけをmv-expandで展開すると何行ですか？",
+        "choices": [
+          "6行",
+          "2行",
+          "3行",
+          "5行"
+        ],
+        "correct": 3,
+        "reasons": [
+          "注文同士の組み合わせを作る処理ではありません。",
+          "元の注文数です。",
+          "1件目だけの行数です。",
+          "各配列の要素ごとに1行になり、3＋2で5行です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/kusto/query/mv-expand-operator"
+      },
+      {
+        "number": 35,
+        "category": "監視と最適化",
+        "prompt": "ForEachで30店舗の処理を並列実行します。各店舗の処理は一度に接続を1本使い、同時接続は最大4本に抑えたい。何を設定しますか？",
+        "choices": [
+          "再試行回数を4にする",
+          "店舗一覧を先頭4件に切る",
+          "並列実行でBatch countを4にする",
+          "4分後に処理を開始する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "再試行回数では同時実行数は決まりません。",
+          "残り26店舗が処理されません。",
+          "同時に処理する要素の数を制限し、30店舗を対象にできます。",
+          "開始を遅らせても並列数を制限できません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-factory/foreach-activity"
+      },
+      {
+        "number": 36,
+        "category": "監視と最適化",
+        "prompt": "Sparkの連続処理で、小さなデータが届くたびに短い間隔で書き込み、大量の小さなファイルが生まれています。数分の遅延を許容できる場合、書き込み回数を減らすためにまず検討するのは？",
+        "choices": [
+          "実行間隔をさらに短くする",
+          "マイクロバッチの実行間隔を延ばす",
+          "出力フォルダー名だけを短くする",
+          "毎回チェックポイントを初期化する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "さらに細かな書き込みになり得ます。",
+          "まとめて処理する時間幅を広げて書き込み頻度を下げられます。",
+          "名前の長さは書き込みの頻度に影響しません。",
+          "処理位置を失うおそれがあり、頻度の調整にはなりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-engineering/structured-streaming-best-practices"
+      },
+      {
+        "number": 37,
+        "category": "監視と最適化",
+        "prompt": "Deltaテーブルで既に参照されなくなった古いデータファイルが容量を使っています。必要な履歴、保持期間、実行中の処理を確認した上で、保持期間を過ぎた不要ファイルを整理する保守機能は？",
+        "choices": [
+          "VACUUM",
+          "OPTIMIZEだけ",
+          "列名の変更",
+          "レポートのフィルター"
+        ],
+        "correct": 0,
+        "reasons": [
+          "保持期間を過ぎた不要ファイルを整理します。古い版の参照に影響するため事前確認が必要です。",
+          "現行ファイルをまとめる処理が中心で、古いファイルの整理とは異なります。",
+          "名称を変えても古いファイルは残ります。",
+          "表示条件を変えても保存量は減りません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-table-maintenance"
+      },
+      {
+        "number": 38,
+        "category": "監視と最適化",
+        "prompt": "イベントストリームの入力は続いています。処理が追いつかず、まだ処理されていないイベントがたまっているかを直接確認する指標は？",
+        "choices": [
+          "Output eventsだけ",
+          "Input eventsだけ",
+          "Backlogged input events",
+          "Data conversion errors"
+        ],
+        "correct": 2,
+        "reasons": [
+          "出力件数には集計や抽出も影響します。",
+          "受け取った件数だけでは待ち件数は分かりません。",
+          "処理待ちの入力イベント数を示します。",
+          "変換に失敗した件数であり、待ち件数とは別です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/event-streams/monitor"
+      },
+      {
+        "number": 39,
+        "category": "監視と最適化",
+        "prompt": "Warehouseで二つのクエリの合計実行時間を比較します。Aは1回平均2秒で1日900回、Bは1回平均40秒で1日10回です。合計実行時間の削減余地を同じ短縮率で比べると、どちらを優先しますか？",
+        "choices": [
+          "B。1回が40秒だから",
+          "A。合計1,800秒だから",
+          "同じ。どちらも毎日実行するから",
+          "B。合計4,000秒だから"
+        ],
+        "correct": 1,
+        "reasons": [
+          "1回の時間だけでは実行頻度を考慮できません。",
+          "Aは2×900で1,800秒、Bは40×10で400秒です。",
+          "実行回数も平均時間も異なります。",
+          "40秒を10回なら400秒です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-warehouse/query-insights"
+      },
+      {
+        "number": 40,
+        "category": "監視と最適化",
+        "prompt": "Sparkの処理中に一部の実行プロセスでメモリ使用量が高くなりました。プロセスごとのメモリ使用状況や失敗タスク数を比較するには、どの情報が役立ちますか？",
+        "choices": [
+          "レイクハウスのテーブル名一覧",
+          "ワークスペースの利用者一覧",
+          "パイプラインの次回予定",
+          "Sparkアプリケーションのエグゼキューター別の詳細"
+        ],
+        "correct": 3,
+        "reasons": [
+          "表の名前は実行プロセスの状態を示しません。",
+          "誰が利用できるかを示す情報です。",
+          "予定から実行中のメモリ使用量は分かりません。",
+          "処理を担当するエグゼキューターごとに実行状況を比較できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-engineering/spark-detail-monitoring"
       }
     ]
   }
