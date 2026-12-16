@@ -760,6 +760,386 @@ window.itzukanIpaEditions = {
           "資料の閲覧から機能の継続利用は判断できません。"
         ],
         "reference": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-100"
+      },
+      {
+        "number": 41,
+        "category": "ユーザーとチームの管理",
+        "prompt": "新商品の企画メンバー一覧を、チーム本人と組織所有者だけに見せたい。ほかのチームの下に置く必要はありません。どの設定が合いますか？",
+        "choices": [
+          "公開範囲がVisibleのチーム",
+          "非公開リポジトリにVisibleのチームを割り当てる",
+          "組織の基本権限をReadにする",
+          "独立したSecretチーム"
+        ],
+        "correct": 3,
+        "reasons": [
+          "同じ組織の他のメンバーもチームを閲覧できます。",
+          "コードとチーム一覧の公開範囲は別です。",
+          "基本権限はリポジトリへのアクセスを決めます。",
+          "チームの閲覧範囲を絞れます。Secretチームは親子関係を持てず、メンションの文面にはチーム名が現れる点にも注意します。"
+        ],
+        "reference": "https://docs.github.com/en/organizations/organizing-members-into-teams/about-teams"
+      },
+      {
+        "number": 42,
+        "category": "ユーザーとチームの管理",
+        "prompt": "社員はすでに組織のメンバーです。同期を使わない翻訳チームへの社員の追加を、組織全体の管理権限を渡さずに班長へ任せます。どの役割が適切ですか？",
+        "choices": [
+          "翻訳チームのTeam maintainer",
+          "対象リポジトリのWrite",
+          "組織のOwner",
+          "組織のBilling manager"
+        ],
+        "correct": 0,
+        "reasons": [
+          "担当するチームのメンバーを管理できます。",
+          "コードの更新権限だけでは所属を変更できません。",
+          "追加できますが組織全体の管理権限まで持ちます。",
+          "請求管理用であり、チームの所属を管理する役割ではありません。"
+        ],
+        "reference": "https://docs.github.com/en/enterprise-cloud%40latest/organizations/organizing-members-into-teams/adding-organization-members-to-a-team"
+      },
+      {
+        "number": 43,
+        "category": "ユーザーとチームの管理",
+        "prompt": "GitHub Enterprise Cloudで、複数の組織に関わる研修担当者を企業側で一つのチームとして管理したい。組織ごとに名簿を作り直さずに済む仕組みは？",
+        "choices": [
+          "各組織に同名のチームを作る",
+          "一つの組織内で子チームを作る",
+          "Enterpriseチームを作り対象組織に割り当てる",
+          "各リポジトリに担当者の一覧を保存する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "同名でも組織ごとに独立した名簿になります。",
+          "組織内の階層化では複数組織を横断できません。",
+          "企業単位で所属を管理し、複数の組織で同じチームを利用できます。",
+          "一覧ファイルを更新しても所属は連動しません。"
+        ],
+        "reference": "https://docs.github.com/en/enterprise-cloud%40latest/admin/managing-accounts-and-repositories/managing-users-in-your-enterprise/create-enterprise-teams"
+      },
+      {
+        "category": "Enterprise環境の管理",
+        "prompt": "GitHub Teamを利用し、企業アカウントに属さない組織です。経理担当に支払い方法と領収書の管理を任せ、コードの管理権限は与えません。最小限の役割は？",
+        "choices": [
+          "Organization owner",
+          "Billing manager",
+          "Repository admin",
+          "Team maintainer"
+        ],
+        "correct": 1,
+        "reasons": [
+          "請求以外にも組織全体を管理でき、権限が広すぎます。",
+          "組織の請求を担当でき、リポジトリの管理権限を付けずに済みます。",
+          "リポジトリの設定を管理する役割で、組織の請求は管理できません。",
+          "チームの管理が対象で、支払い方法は変更できません。"
+        ],
+        "reference": "https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/adding-a-billing-manager-to-your-organization",
+        "number": 44
+      },
+      {
+        "number": 45,
+        "category": "Enterprise環境の管理",
+        "prompt": "GitHub Teamの組織で、経理担当はすでにBilling managerです。今月の従量課金の内訳をCSVで集計するため、さらに必要な権限は？",
+        "choices": [
+          "各開発チームのMaintainer",
+          "全リポジトリのAdmin",
+          "組織のOwnerへの昇格",
+          "追加不要。現在の役割で利用レポートを取得できる"
+        ],
+        "correct": 3,
+        "reasons": [
+          "チームの所属管理と利用明細の取得は別です。",
+          "コードやリポジトリ設定の管理は不要です。",
+          "組織全体の管理権限まで追加する必要はありません。",
+          "組織の請求管理者は従量課金の利用明細をCSVで取得できます。"
+        ],
+        "reference": "https://docs.github.com/en/billing/reference/billing-roles"
+      },
+      {
+        "number": 46,
+        "category": "Enterprise環境の管理",
+        "prompt": "企業の利用額を月に一度確認するだけの監査担当に、請求設定を変更できる権限は付与できません。社内規定で必要項目の共有は認められています。適切な運用は？",
+        "choices": [
+          "請求管理者が必要な明細を抽出し、承認済みの場所で読み取り共有",
+          "企業のBilling managerを常設",
+          "企業のOwnerを常設",
+          "開発チームのMaintainerを付与し請求画面を参照"
+        ],
+        "correct": 0,
+        "reasons": [
+          "確認に必要な情報だけを渡し、設定変更権限を付与せずに済みます。",
+          "請求管理者は閲覧専用ではなく請求設定も管理できます。",
+          "請求に加えて企業全体の管理権限まで付いてしまいます。",
+          "チーム管理の役割では企業の請求画面を参照できません。"
+        ],
+        "reference": "https://docs.github.com/en/enterprise-cloud%40latest/admin/managing-accounts-and-repositories/managing-users-in-your-enterprise/roles-in-an-enterprise"
+      },
+      {
+        "number": 47,
+        "category": "安全な開発とコンプライアンス",
+        "prompt": "同じブランチに有効なルールセットが二つあり、一方は承認1人、もう一方は承認2人を要求します。両方が適用される通常の変更に最低何人必要ですか？",
+        "choices": [
+          "3人",
+          "1人",
+          "2人",
+          "最後に作った方の人数"
+        ],
+        "correct": 2,
+        "reasons": [
+          "同じ承認が両方に数えられ、人数を足す必要はありません。",
+          "2人の条件を満たせません。",
+          "両条件を満たすには厳しい方の2人が必要です。",
+          "ルールセットは作成順で上書きされません。"
+        ],
+        "reference": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets"
+      },
+      {
+        "number": 48,
+        "category": "安全な開発とコンプライアンス",
+        "prompt": "開発履歴を一本道に保ち、マージコミットが対象ブランチに加わらないようにします。レビュー人数は変えません。どの規則を選びますか？",
+        "choices": [
+          "署名付きコミットを必須にする",
+          "線形履歴を必須にする",
+          "レビューの会話解決を必須にする",
+          "ステータスチェックを必須にする"
+        ],
+        "correct": 1,
+        "reasons": [
+          "署名の条件は履歴の分岐を制限しません。",
+          "マージコミットを含まない履歴を要求します。",
+          "指摘の処理状況と履歴の形は別です。",
+          "検査に通っても履歴が一本道とは限りません。"
+        ],
+        "reference": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets"
+      },
+      {
+        "number": 49,
+        "category": "安全な開発とコンプライアンス",
+        "prompt": "変更を既定ブランチに取り込む前に、指定した検証環境へのデプロイ成功を条件にします。必要な規則は？",
+        "choices": [
+          "指定環境へのデプロイ成功を必須にする",
+          "ブランチの削除を制限する",
+          "コミットに署名を求める",
+          "承認人数を増やす"
+        ],
+        "correct": 0,
+        "reasons": [
+          "指定した環境への配布結果を取り込み条件にできます。",
+          "削除を制限しても配布結果は確認されません。",
+          "署名は配布の成否を示しません。",
+          "レビュー人数では検証環境への配布を保証できません。"
+        ],
+        "reference": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets"
+      },
+      {
+        "number": 50,
+        "category": "安全な開発とコンプライアンス",
+        "prompt": "組織の監査ログで調査対象の期間と操作を絞り込みました。今回だけ表計算ソフトで記録を整理します。追加の常時連携を設けずに使える出力は？",
+        "choices": [
+          "ワークフローのテスト結果",
+          "請求の利用明細CSV",
+          "ソースコードのZIP",
+          "監査ログのCSVエクスポート"
+        ],
+        "correct": 3,
+        "reasons": [
+          "個別の自動テスト結果では組織全体の管理履歴を追えません。",
+          "製品利用や費用の記録で、組織の管理操作一覧ではありません。",
+          "ファイルの内容に組織の操作記録は含まれません。",
+          "絞り込んだ監査イベントを行単位で整理できます。"
+        ],
+        "reference": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization"
+      },
+      {
+        "number": 51,
+        "category": "安全な開発とコンプライアンス",
+        "prompt": "社内の連携アプリは個人として操作する必要がなく、導入した社員が退職しても組織の定期処理を続けたい。適した認可の設計は？",
+        "choices": [
+          "担当社員のOAuth認可だけで処理",
+          "組織にインストールしたGitHub Appが自身として処理",
+          "担当社員の個人用トークンだけで処理",
+          "毎回担当社員に手動実行を依頼"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ユーザーとしてのアクセスはその人の権限に依存します。",
+          "インストールに基づくアプリ自身の権限を使えるため、個人への依存を減らせます。",
+          "個人にひもづき、担当者交代の影響を受けます。",
+          "担当者が不在でも定期実行する要件に合いません。"
+        ],
+        "reference": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/differences-between-github-apps-and-oauth-apps"
+      },
+      {
+        "number": 52,
+        "category": "安全な開発とコンプライアンス",
+        "prompt": "組織で承認を必要とする細かな権限設定の個人用アクセストークンの申請が届きました。資料の参照だけが目的なのに更新も要求されています。管理者の判断は？",
+        "choices": [
+          "申請者を組織所有者に変更",
+          "短期利用なのでそのまま承認",
+          "申請を却下し、参照に必要な権限に絞って再申請を依頼",
+          "申請を保留したまま承認済みと伝える"
+        ],
+        "correct": 2,
+        "reasons": [
+          "組織全体を管理できる権限は不要です。",
+          "期間が短くても用途に不要な更新権限が残ります。",
+          "申請内容と作業に必要な範囲を合わせてから審査できます。",
+          "保留は承認完了を意味しません。"
+        ],
+        "reference": "https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/managing-requests-for-personal-access-tokens-in-your-organization"
+      },
+      {
+        "number": 53,
+        "category": "GitHub Actionsの管理",
+        "prompt": "テストのたびに同じ外部ライブラリを取得しています。依存関係の固定ファイルが変わったら別の保存内容を使い、同じなら次回も再利用する仕組みは？",
+        "choices": [
+          "実行履歴の表示順変更",
+          "毎回異なる実行番号だけをキーにした完全一致キャッシュ",
+          "テスト結果の保存期間の延長",
+          "固定ファイルの内容をキーに含めた依存関係キャッシュ"
+        ],
+        "correct": 3,
+        "reasons": [
+          "履歴の見え方を変えても実行内容は変わりません。",
+          "毎回異なるキーでは過去の完全一致が見つかりません。",
+          "結果を残してもライブラリの取得は省けません。",
+          "依存関係の変更をキーに反映し、同じ構成なら再利用できます。"
+        ],
+        "reference": "https://docs.github.com/en/actions/concepts/workflows-and-actions/dependency-caching"
+      },
+      {
+        "number": 54,
+        "category": "GitHub Actionsの管理",
+        "prompt": "同じプルリクエストに修正を重ねると旧版のテストが残ります。別のプルリクエストは止めず、同じ対象の古い実行だけを中止したい。どの設計ですか？",
+        "choices": [
+          "実行ごとに異なるグループを作る",
+          "全プルリクエストを同じグループにまとめてキャンセル",
+          "プルリクエスト別に同時実行グループを分け、進行中の旧実行をキャンセル",
+          "すべての実行時間の上限を同じにする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "旧版と新版が同じグループになりません。",
+          "別の変更まで中止されます。",
+          "対象が同じ場合だけ新しい実行が古い実行に置き換わります。",
+          "時間制限では新しい修正の有無を判定できません。"
+        ],
+        "reference": "https://docs.github.com/en/actions/concepts/workflows-and-actions/concurrency"
+      },
+      {
+        "number": 55,
+        "category": "GitHub Actionsの管理",
+        "prompt": "一つのテストマトリックスでOSを3種類、言語バージョンを2種類すべて試します。共有設備の都合で同時実行を最大2件にするには？",
+        "choices": [
+          "マトリックスのmax-parallelを2にする",
+          "OSを2種類に減らす",
+          "失敗時に残りを中止する設定だけ使う",
+          "実行時間の上限を2分にする"
+        ],
+        "correct": 0,
+        "reasons": [
+          "全6通りを残したまま並列数を制限できます。",
+          "対象が4通りに減り、同時実行数も制限できません。",
+          "失敗する前の並列数は制御できません。",
+          "時間と並列数は別の制約です。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      },
+      {
+        "number": 56,
+        "category": "GitHub Actionsの管理",
+        "prompt": "許可済みのセルフホステッドランナー群から、LinuxかつGPU搭載のマシンだけを選びたい。両方のラベルが正しく付いています。どの指定が合いますか？",
+        "choices": [
+          "Linuxだけ要求",
+          "同じジョブの実行先ラベルにLinuxとGPUの両方を要求",
+          "GPUだけ要求",
+          "Linux用とGPU用の別ジョブに分ける"
+        ],
+        "correct": 1,
+        "reasons": [
+          "GPUのないLinux機も含まれます。",
+          "指定したラベルすべてに一致するランナーが対象になります。",
+          "異なるOSも対象になります。",
+          "個々のジョブが両条件を満たすとは限りません。"
+        ],
+        "reference": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/use-in-a-workflow"
+      },
+      {
+        "number": 57,
+        "category": "GitHub Actionsの管理",
+        "prompt": "テストで生成したPDFを成果物として保存しました。読み取り権限のある担当者が、昨日の特定の実行で作ったPDFそのものを受け取ります。保存期限内です。どこを開きますか？",
+        "choices": [
+          "依存関係のキャッシュ一覧",
+          "最新コミットのソースZIP",
+          "該当するActions実行のArtifacts欄",
+          "リポジトリのIssue一覧"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ビルド用の再利用データと配布用の成果物は別です。",
+          "生成後のPDFがソースに含まれるとは限りません。",
+          "生成物を保存した実行を指定してダウンロードできます。",
+          "成果物は自動でIssueには添付されません。"
+        ],
+        "reference": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts"
+      },
+      {
+        "number": 58,
+        "category": "利用状況の監視と最適化",
+        "prompt": "GitHub Enterpriseで複数組織の利用費を事業部別に集計します。既存の組織構成を維持しながら、複数組織を一つの費用集計単位にするには？",
+        "choices": [
+          "事業部ごとのコストセンターに対象組織を割り当てる",
+          "同じチーム名を各組織で使う",
+          "全リポジトリの既定ブランチ名をそろえる",
+          "事業部名をIssueラベルにする"
+        ],
+        "correct": 0,
+        "reasons": [
+          "組織の境界を越えて費用の帰属先をまとめられます。",
+          "チーム名の一致は請求上の割り当てになりません。",
+          "ブランチ名は費用の集計単位ではありません。",
+          "作業分類のラベルは費用の帰属先を変えません。"
+        ],
+        "reference": "https://docs.github.com/en/billing/concepts/cost-centers"
+      },
+      {
+        "number": 59,
+        "category": "利用状況の監視と最適化",
+        "prompt": "月初から有効なGitHubの従量課金予算は400ドルです。標準の75％、90％、100％の通知を有効にしました。集計対象が初めて320ドルになった時点で、到達済みのしきい値は？",
+        "choices": [
+          "75％と90％",
+          "75％だけ",
+          "100％まで全部",
+          "まだ一つもない"
+        ],
+        "correct": 1,
+        "reasons": [
+          "90％は360ドルです。",
+          "320÷400は80％で、300ドルの線だけを越えています。",
+          "100％には400ドルが必要です。",
+          "75％に相当する300ドルをすでに越えています。"
+        ],
+        "reference": "https://docs.github.com/en/billing/concepts/budgets-and-alerts"
+      },
+      {
+        "number": 60,
+        "category": "利用状況の監視と最適化",
+        "prompt": "個人のGitHubアカウントの利用明細を見ても、勤務先の企業アカウントが負担する全組織の従量課金額が分かりません。最初に確認することは？",
+        "choices": [
+          "既定ブランチの保護状態",
+          "自分が参加するチーム数",
+          "ローカルに保存したリポジトリ数",
+          "請求対象が企業で、企業の利用明細を参照できる役割か"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ブランチの保護は請求の閲覧権限に影響しません。",
+          "参加チーム数で企業の請求情報は開示されません。",
+          "ローカルのコピー数は請求画面の参照範囲を決めません。",
+          "個人の利用明細と企業の集計範囲は異なり、企業全体の利用額は対応する請求権限で確認します。"
+        ],
+        "reference": "https://docs.github.com/en/billing/reference/billing-roles"
       }
     ]
   }
