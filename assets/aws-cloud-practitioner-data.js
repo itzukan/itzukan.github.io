@@ -2519,6 +2519,386 @@ window.itzukanIpaEditions = {
           "オブジェクトの保管や削除を管理します。"
         ],
         "reference": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html"
+      },
+      {
+        "number": 134,
+        "category": "クラウド技術とサービス",
+        "prompt": "全国の店舗の売上履歴を集め、数年分の明細をSQLで集計したい。分析専用のデータウェアハウスを提供するサービスはどれですか？",
+        "choices": [
+          "Amazon EBS",
+          "Amazon Redshift",
+          "Amazon QuickSight",
+          "Amazon ElastiCache"
+        ],
+        "correct": 1,
+        "reasons": [
+          "EBSは仮想サーバーに接続するブロックストレージです。",
+          "Redshiftは大量の履歴データをSQLで分析できるデータウェアハウスです。",
+          "QuickSightは集計結果の可視化やダッシュボード作成に使います。",
+          "ElastiCacheは頻繁に使うデータをメモリに置いて応答を速めます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html"
+      },
+      {
+        "number": 135,
+        "category": "クラウド技術とサービス",
+        "prompt": "配送車の位置情報を連続して取り込み、地図表示と遅延集計のアプリがそれぞれ独立して同じ記録を読み直せるようにしたい。保持期間内のストリームを再読できるサービスはどれですか？",
+        "choices": [
+          "Amazon SNS",
+          "Amazon SQS 標準キュー",
+          "Amazon EFS",
+          "Amazon Kinesis Data Streams"
+        ],
+        "correct": 3,
+        "reasons": [
+          "SNSの標準トピックは通知を配信します。各アプリが過去の位置から読み直すストリームではありません。",
+          "同じキューでは処理済みのメッセージを削除すると別のアプリは再読できません。",
+          "EFSは共有ファイルを保存します。ストリームの読み取り位置は自前で管理する必要があります。",
+          "Kinesis Data Streamsではアプリごとに読み取り位置を決め、保持期間内の記録を再処理できます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/streams/latest/dev/introduction.html"
+      },
+      {
+        "number": 136,
+        "category": "クラウド技術とサービス",
+        "prompt": "社内のKubernetes用の設定ファイルを活用してアプリを移す。クラスタの制御部分の運用をAWSに任せたい。どれを選びますか？",
+        "choices": [
+          "Amazon ECR",
+          "Amazon EC2単体",
+          "Amazon EKS",
+          "Amazon ECS"
+        ],
+        "correct": 2,
+        "reasons": [
+          "コンテナイメージの保管場所です。",
+          "仮想マシン上で制御部分を自分で管理する必要があります。",
+          "Kubernetesの制御部分をAWSが運用するので、既存の設定を活用できます。",
+          "コンテナを管理しますが、Kubernetesとは異なる仕組みです。"
+        ],
+        "reference": "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html"
+      },
+      {
+        "number": 137,
+        "category": "クラウド技術とサービス",
+        "prompt": "S3に写真が届くたびに数秒だけ縮小処理をする。サーバーを用意せず、通知から直接コードを動かせるのはどれですか？",
+        "choices": [
+          "AWS Lambda",
+          "Amazon SNS",
+          "Amazon SQS",
+          "Amazon EBS"
+        ],
+        "correct": 0,
+        "reasons": [
+          "S3のイベントで関数を起動し、画像を加工できます。",
+          "通知を配信しますが、画像加工のコードは実行しません。",
+          "処理待ちのメッセージを保持します。別に処理役が必要です。",
+          "仮想マシンに取り付ける記憶領域です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html"
+      },
+      {
+        "number": 138,
+        "category": "クラウド技術とサービス",
+        "prompt": "店舗のデータベースをAWSに移す。初回のデータコピー中にも注文が入るため、切り替え前まで更新分も複製したい。どれが適していますか？",
+        "choices": [
+          "AWS DataSync",
+          "AWS DMS",
+          "AWS Backup",
+          "Amazon EFS"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ファイルやオブジェクトを転送します。データベースの変更履歴の処理には向きません。",
+          "対応するデータベースで初回移行と変更データの継続的な複製を組み合わせられます。",
+          "復元用のコピーを管理します。移行先に更新を反映し続ける用途とは異なります。",
+          "共有ファイルを保存します。注文の更新を追跡しません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"
+      },
+      {
+        "number": 139,
+        "category": "クラウド技術とサービス",
+        "prompt": "社内のWindows共有フォルダーを移す。SMBとActive Directoryによるアクセス管理を維持し、Windowsファイルサーバーの管理はAWSに任せたい。どれを使いますか？",
+        "choices": [
+          "Amazon EFS",
+          "Amazon EBS",
+          "Amazon S3単体",
+          "Amazon FSx for Windows File Server"
+        ],
+        "correct": 3,
+        "reasons": [
+          "NFSを利用する共有ファイルシステムです。",
+          "ブロックストレージのため、共有サーバーは別途必要です。",
+          "オブジェクトを格納します。単体ではSMBの共有先になりません。",
+          "Windowsの共有機能を提供し、SMBとActive Directoryに対応します。"
+        ],
+        "reference": "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html"
+      },
+      {
+        "number": 140,
+        "category": "クラウド技術とサービス",
+        "prompt": "工場の機器はNFSでしかファイルを書き出せない。保存先をS3にして、よく読むデータを工場内にキャッシュしたい。どれが適していますか？",
+        "choices": [
+          "Amazon S3 File Gateway",
+          "AWS Direct Connect",
+          "Amazon CloudFront",
+          "Amazon EFS"
+        ],
+        "correct": 0,
+        "reasons": [
+          "工場側でNFS共有を提供し、データをS3に保存してローカルにもキャッシュできます。",
+          "専用の接続経路を提供します。ファイルをS3のオブジェクトに変換しません。",
+          "利用者の近くでコンテンツを配信します。NFSの書き込み先にはなりません。",
+          "NFSには対応しますが、保存したファイルがそのままS3のオブジェクトになるわけではありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html"
+      },
+      {
+        "number": 141,
+        "category": "クラウド技術とサービス",
+        "prompt": "各支店のCSVを毎晩集め、列の型をそろえて分析用に変換する。サーバー管理なしでデータ統合ジョブを実行し、表の定義もカタログで管理できるのはどれですか？",
+        "choices": [
+          "Amazon Kinesis Data Streams",
+          "Amazon CloudWatch",
+          "AWS Glue",
+          "Amazon Athena"
+        ],
+        "correct": 2,
+        "reasons": [
+          "連続する記録の取り込みに使います。表定義の管理は別に必要です。",
+          "メトリクスやログを使ってシステムを監視します。",
+          "データの抽出・変換・読み込みを実行でき、Data Catalogも提供します。",
+          "SQLでデータを調べるサービスです。外部のGlueカタログを利用できます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html"
+      },
+      {
+        "number": 142,
+        "category": "クラウド技術とサービス",
+        "prompt": "予約窓口で「金曜に泊まりたい」と話すと、宿泊予約の意図を判断し、不足する人数を聞き返すボットを作りたい。対話を組み立てるのはどれですか？",
+        "choices": [
+          "Amazon Transcribe",
+          "Amazon Polly",
+          "Amazon Translate",
+          "Amazon Lex"
+        ],
+        "correct": 3,
+        "reasons": [
+          "音声を文字に変換しますが、予約に必要な項目を順に聞く役割は持ちません。",
+          "文章を音声で読み上げます。",
+          "ある言語の文章を別の言語に翻訳します。",
+          "利用者の意図を特定し、必要な情報を対話で集められます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html"
+      },
+      {
+        "number": 143,
+        "category": "クラウド技術とサービス",
+        "prompt": "複数の業務アプリのイベントを共通のバスに集約し、種類に応じたルールで処理先を変えたい。どれを選びますか？",
+        "choices": [
+          "Amazon ECR",
+          "Amazon EventBridge",
+          "Amazon SQS",
+          "Amazon SES"
+        ],
+        "correct": 1,
+        "reasons": [
+          "コンテナイメージを保存します。",
+          "イベントバス上で内容に合うルールを評価し、対応する処理先に送れます。",
+          "受け取り手が処理するまでメッセージを保持するキューです。",
+          "メールの送受信に使います。"
+        ],
+        "reference": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"
+      },
+      {
+        "number": 144,
+        "category": "クラウド技術とサービス",
+        "prompt": "電話窓口をクラウド化する。音声案内のあと、問い合わせの種類に応じて空いている担当者に通話を割り当てたい。どれを使いますか？",
+        "choices": [
+          "Amazon Connect",
+          "Amazon Polly",
+          "Amazon Transcribe",
+          "Amazon SNS"
+        ],
+        "correct": 0,
+        "reasons": [
+          "コンタクトセンターで通話の流れや担当者への振り分けを管理できます。",
+          "合成音声を作れますが、通話を担当者に割り当てません。",
+          "話した内容の文字起こしに使います。",
+          "購読先への通知に使います。通話の待ち行列を管理しません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/connect/latest/adminguide/what-is-amazon-connect.html"
+      },
+      {
+        "number": 145,
+        "category": "クラウド技術とサービス",
+        "prompt": "通販サイトから注文ごとに明細を差し込んだ確認メールを送りたい。既存のメールソフトが使うSMTPで送信でき、宛先不明による不達も把握できるのはどれですか？",
+        "choices": [
+          "Amazon SQS",
+          "Amazon Route 53",
+          "Amazon SES",
+          "Amazon SNS"
+        ],
+        "correct": 2,
+        "reasons": [
+          "注文処理を順番待ちにできますが、メールは送信しません。",
+          "メールの配送先を示すDNSレコードを管理できますが、送信は行いません。",
+          "SMTPでメールを送信でき、不達や苦情の通知も受け取れます。",
+          "購読者への通知はできますが、注文メール用のSMTPサーバーを提供しません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/ses/latest/dg/Welcome.html"
+      },
+      {
+        "number": 146,
+        "category": "クラウド技術とサービス",
+        "prompt": "開発チームはソースコードをコンパイルし、自動テストを実行して配布ファイルを作りたい。ビルド用サーバーを管理せずにこの処理を実行するサービスはどれですか？",
+        "choices": [
+          "AWS CloudTrail",
+          "AWS CodeBuild",
+          "AWS CodePipeline",
+          "Amazon ECR"
+        ],
+        "correct": 1,
+        "reasons": [
+          "AWSの操作履歴を記録します。",
+          "ビルド環境を用意し、コンパイルやテストを実行して成果物を作ります。",
+          "各工程をつなぐ役割です。コンパイルはビルドサービスなどに任せます。",
+          "完成したコンテナイメージの保管に使います。"
+        ],
+        "reference": "https://docs.aws.amazon.com/codebuild/latest/userguide/welcome.html"
+      },
+      {
+        "number": 147,
+        "category": "クラウド技術とサービス",
+        "prompt": "コードの変更を受け取ったら、ビルド、検証環境への反映、人の承認、本番反映の順に進めたい。各工程をつなぎ、承認を待つ役割はどれですか？",
+        "choices": [
+          "AWS CodePipeline",
+          "AWS CodeBuild",
+          "Amazon CloudWatch",
+          "Amazon ECR"
+        ],
+        "correct": 0,
+        "reasons": [
+          "リリース工程をステージとして定義し、途中に手動承認を置けます。",
+          "コードをビルドする一工程を担います。",
+          "メトリクスやログを監視します。工程全体の進行管理は行いません。",
+          "コンテナイメージを管理します。リリースの承認を待つ機能ではありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html"
+      },
+      {
+        "number": 148,
+        "category": "クラウド技術とサービス",
+        "prompt": "注文画面が時々遅くなる。計測済みの一件のリクエストを追い、在庫照会と配送見積もりのどちらで時間がかかったかをトレースで見たい。どれを使いますか？",
+        "choices": [
+          "AWS Config",
+          "AWS Health Dashboard",
+          "AWS X-Ray",
+          "AWS CloudTrail"
+        ],
+        "correct": 2,
+        "reasons": [
+          "リソースの設定や変更履歴を調べます。",
+          "AWS側の障害やメンテナンス情報を確認します。",
+          "複数のサービスにまたがる処理を追跡し、各区間の所要時間を確認できます。",
+          "AWSの操作記録から誰が何をしたかを調べます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html"
+      },
+      {
+        "number": 149,
+        "category": "クラウド技術とサービス",
+        "prompt": "社員が出社日と在宅日で端末を変えても、自分専用の同じ仮想デスクトップに戻れるようにしたい。どれを選びますか？",
+        "choices": [
+          "Amazon WorkSpaces Secure Browser",
+          "AWS CloudShell",
+          "Amazon S3",
+          "Amazon WorkSpaces Personal"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ブラウザーでの業務向けで、個人用のデスクトップ全体は提供しません。",
+          "AWSの操作に使うブラウザー上のシェルです。",
+          "ファイルを保存できますが、デスクトップ環境は提供しません。",
+          "利用者ごとに永続的なデスクトップ環境を割り当てられます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces.html"
+      },
+      {
+        "number": 150,
+        "category": "クラウド技術とサービス",
+        "prompt": "各店舗の温度センサーがMQTTで値を配信する。機器の接続を受け付け、トピックを購読したアプリへメッセージを届けるマネージドサービスはどれですか？",
+        "choices": [
+          "AWS Glue",
+          "AWS IoT Core",
+          "Amazon S3",
+          "Amazon Route 53"
+        ],
+        "correct": 1,
+        "reasons": [
+          "収集後のデータ整形に使えますが、機器の接続を仲介しません。",
+          "メッセージブローカーがMQTTで機器とアプリの通信を仲介します。",
+          "記録の保管先にはなりますが、MQTTの購読を管理しません。",
+          "ドメイン名に対応する接続先を案内します。"
+        ],
+        "reference": "https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html"
+      },
+      {
+        "number": 151,
+        "category": "クラウド技術とサービス",
+        "prompt": "昼休みに予約が集中する。EC2の平均CPU使用率を目標に近づけるため、稼働台数を自動で増減させたい。どれが台数を調整しますか？",
+        "choices": [
+          "Amazon CloudWatchのダッシュボード",
+          "Amazon CloudFront",
+          "Amazon EC2 Auto Scaling",
+          "Elastic Load Balancing"
+        ],
+        "correct": 2,
+        "reasons": [
+          "負荷を可視化しますが、画面自体が台数を変更するわけではありません。",
+          "コンテンツ配信を効率化します。EC2の台数は管理しません。",
+          "ターゲット追跡ポリシーで指標に応じてグループの台数を増減できます。",
+          "稼働中の処理先へリクエストを分散します。"
+        ],
+        "reference": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
+      },
+      {
+        "number": 152,
+        "category": "クラウド技術とサービス",
+        "prompt": "支店のネットワークとVPCを、今あるインターネット回線で結びたい。社員ごとの接続操作を必要とせず、拠点のルーターとの間に暗号化されたトンネルを作るのはどれですか？",
+        "choices": [
+          "AWS Client VPN",
+          "AWS Direct Connect",
+          "VPCピアリング",
+          "AWS Site-to-Site VPN"
+        ],
+        "correct": 3,
+        "reasons": [
+          "個々の利用者の端末から接続する方式です。",
+          "専用のネットワーク接続を用意する方式です。",
+          "二つのVPCを接続します。支店のルーターはVPCではありません。",
+          "支店側の機器とAWSの間をIPsecで接続できます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+      },
+      {
+        "number": 153,
+        "category": "クラウド技術とサービス",
+        "prompt": "既存のPythonアプリからS3内のファイル一覧を取得し、その結果をプログラム内で使いたい。別のコマンドを起動せず、Pythonのライブラリとして直接呼び出すのはどれですか？",
+        "choices": [
+          "AWS SDK for Python（Boto3）",
+          "AWS CLI",
+          "AWSマネジメントコンソール",
+          "AWS CloudFormation"
+        ],
+        "correct": 0,
+        "reasons": [
+          "Pythonのメソッドを使ってAWSのAPIを呼び出し、戻り値を処理できます。",
+          "コマンドとしてAWSを操作するツールです。",
+          "ブラウザーで人が操作する画面です。",
+          "テンプレートを使ってリソースの構成を管理します。"
+        ],
+        "reference": "https://docs.aws.amazon.com/boto3/latest/guide/quickstart.html"
       }
     ]
   }
