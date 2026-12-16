@@ -1558,6 +1558,386 @@ window.itzukanIpaEditions = {
           "会話の配信先では表記を統一できません。"
         ],
         "reference": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-entities-slot-filling"
+      },
+      {
+        "number": 83,
+        "category": "Power Platform 環境",
+        "prompt": "Power Platformで、開発環境ではアプリを修正し、テスト環境と本番環境には配布用の成果物を入れたい。推奨されるソリューションの使い分けは？",
+        "choices": [
+          "開発はアンマネージド、配布はマネージド",
+          "開発はマネージド、配布はアンマネージド",
+          "開発から本番まで全てアンマネージド",
+          "開発から本番まで全てマネージド"
+        ],
+        "correct": 0,
+        "reasons": [
+          "開発用の構成を編集し、マネージドとしてエクスポートして配布します。",
+          "編集元と配布物の役割が逆です。",
+          "本番にも開発用の構成を持ち込むことになります。",
+          "開発環境には修正元となるアンマネージドの構成を残します。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-platform/alm/solution-concepts-alm"
+      },
+      {
+        "number": 84,
+        "category": "Power Platform 環境",
+        "prompt": "ソリューション内の複数のフローが同じコネクタを使います。本番へ取り込む際、各フローの操作を個別に書き換えずに、本番用の接続を割り当てたい。何を使いますか？",
+        "choices": [
+          "サイトURL用の環境変数",
+          "保持ラベル",
+          "接続参照",
+          "実行履歴"
+        ],
+        "correct": 2,
+        "reasons": [
+          "URLを変えることと接続を割り当てることは別です。",
+          "データの保持期間などを管理します。",
+          "各操作が共通の参照を使えば、取り込み先でその参照に接続を割り当てられます。",
+          "過去の実行記録であり、接続先の構成はできません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-apps/maker/data-platform/create-connection-reference"
+      },
+      {
+        "number": 85,
+        "category": "Power Automate",
+        "prompt": "同じソリューション内の三つのクラウドフローで、会員番号を受け取って配送先を返す処理が共通です。改修を一か所で済ませたい。どの方法が適切ですか？",
+        "choices": [
+          "各フローに処理をコピーする",
+          "共通処理を子フローにし、各親フローから呼び出す",
+          "各フローの開始時刻をそろえる",
+          "同じフロー名を使う"
+        ],
+        "correct": 1,
+        "reasons": [
+          "コピーした分だけ修正箇所が増えます。",
+          "入力を受け取り結果を返す処理を共通化でき、変更箇所がまとまります。",
+          "時刻をそろえても処理は共有されません。",
+          "表示名を合わせても中身は別々です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-automate/create-child-flows"
+      },
+      {
+        "number": 86,
+        "category": "Power Automate",
+        "prompt": "Teamsのチャネルで当番を一人募ります。最初の立候補者がカードで送信した希望時間を、同じフローの次の処理で使うには？",
+        "choices": [
+          "文章だけのメッセージを投稿する",
+          "カードを投稿して回答を待たずに進む",
+          "全員の承認を求める",
+          "アダプティブカードを投稿して応答を待つ"
+        ],
+        "correct": 3,
+        "reasons": [
+          "入力された時間を受け取る欄がありません。",
+          "応答が届く前に次の処理が動きます。",
+          "全員の賛否を集める必要はありません。",
+          "カードで入力を受け付け、送信された値を後続の処理で参照できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-automate/create-adaptive-cards"
+      },
+      {
+        "number": 87,
+        "category": "Power Automate",
+        "prompt": "Power Automate for desktopでExcelの売上表を開きました。A2からD20までを一度に取得し、後で行ごとに処理します。選ぶ操作は？",
+        "choices": [
+          "Excelワークシートから読み取り、セル範囲を指定する",
+          "アクティブなセルの位置を取得する",
+          "新しいワークシートを追加する",
+          "Excelワークシートに書き込む"
+        ],
+        "correct": 0,
+        "reasons": [
+          "範囲内のデータをまとめてデータテーブルとして取得できます。",
+          "位置だけでは各行の金額を取得できません。",
+          "空のシートを増やしても元の値は読み込めません。",
+          "値を保存する方向の操作です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-automate/desktop-flows/actions-reference/excel"
+      },
+      {
+        "number": 88,
+        "category": "ビジネス価値",
+        "prompt": "Power Pagesの取引先サイトで、会員と代理店のグループごとに閲覧できるページやデータを変えます。権限を個人ごとに定義せずに管理するには？",
+        "choices": [
+          "全員に同じページのURLをメールする",
+          "会員向けページだけ配色を変える",
+          "Webロールにページやテーブルのアクセス許可を関連付ける",
+          "メニューの表示順をグループごとに変える"
+        ],
+        "correct": 2,
+        "reasons": [
+          "URLの配布だけでは閲覧できるデータを区別できません。",
+          "見た目を変えてもアクセス範囲は変わりません。",
+          "役割ごとに許可を設定し、利用者を対応するロールに割り当てられます。",
+          "並び順は閲覧権限を制御しません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-pages/security/create-web-roles"
+      },
+      {
+        "number": 89,
+        "category": "Power Platform 環境",
+        "prompt": "Dataverseの仕入先テーブルで、注文画面の検索欄に仕入先を表す分かりやすい名前を表示したい。行を代表する表示用の列は？",
+        "choices": [
+          "行IDの列",
+          "最終更新日の列",
+          "所有者の列",
+          "プライマリ名列"
+        ],
+        "correct": 3,
+        "reasons": [
+          "行を一意に識別する値で、人が読む社名とは役割が異なります。",
+          "いつ更新されたかを示す列です。",
+          "行を所有するユーザーやチームを表します。",
+          "検索欄で関連する行を識別するための表示に使われます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-create-entity"
+      },
+      {
+        "number": 90,
+        "category": "Power Platform 環境",
+        "prompt": "同じ従業員の行を人事担当と総務担当が閲覧します。総務担当には氏名を見せ、保護に対応する給与額の列だけを読めないようにしたい。必要な設定は？",
+        "choices": [
+          "給与額の表示名だけを変更する",
+          "列レベルのセキュリティと列セキュリティプロファイル",
+          "テーブル全体の読み取り禁止",
+          "一覧から給与額の列を外すだけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "表示名の変更ではデータへの権限は変わりません。",
+          "対象列の読み取りを許可する利用者やチームを指定できます。",
+          "氏名まで読めなくなります。",
+          "その一覧以外からの読み取り権限が残ります。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-platform/admin/field-level-security"
+      },
+      {
+        "number": 91,
+        "category": "Power Platform 環境",
+        "prompt": "次のリリースを本番と分けて検証します。環境のコピーやリセットを使い、何度も試験し直したい。どの種類の環境が適切ですか？",
+        "choices": [
+          "サンドボックス環境",
+          "現在の本番環境",
+          "組織全体の既定環境",
+          "個人の開発者環境"
+        ],
+        "correct": 0,
+        "reasons": [
+          "本番以外の検証向けで、コピーやリセットに対応します。",
+          "稼働中の業務に影響が出ます。",
+          "広く共有される環境は今回の隔離要件に合いません。",
+          "個人での作成や開発が主な用途です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-platform/admin/environments-overview"
+      },
+      {
+        "number": 92,
+        "category": "Power Apps",
+        "prompt": "モデル駆動型アプリで注文を入力中です。新しい仕入先が見つからないため、注文画面を離れず最低限の情報で仕入先を新規登録したい。用意するフォームは？",
+        "choices": [
+          "簡易表示フォーム",
+          "一覧ビュー",
+          "ダッシュボード",
+          "簡易作成フォーム"
+        ],
+        "correct": 3,
+        "reasons": [
+          "既存の関連行を読み取り専用で表示します。",
+          "複数行の一覧が中心です。",
+          "複数のグラフや一覧をまとめて確認する画面です。",
+          "入力項目を絞って関連する新しい行を追加できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/create-edit-quick-create-forms"
+      },
+      {
+        "number": 93,
+        "category": "Power Apps",
+        "prompt": "モデル駆動型アプリの注文フォームに、選んだ取引先の電話番号と住所を読み取り専用で表示します。注文テーブルには値をコピーしません。何を組み込みますか？",
+        "choices": [
+          "注文の新しい入力列",
+          "売上集計グラフ",
+          "取引先の簡易表示フォーム",
+          "取引先の簡易作成フォーム"
+        ],
+        "correct": 2,
+        "reasons": [
+          "値を転記すると二重管理になります。",
+          "個別の連絡先は集計値から分かりません。",
+          "検索列で関連付けた取引先の情報を注文フォーム内に表示できます。",
+          "既存の取引先を見る用途ではなく新規登録用です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/create-edit-quick-view-forms"
+      },
+      {
+        "number": 94,
+        "category": "Power Apps",
+        "prompt": "キャンバスアプリの作成者が、同僚にもアプリの編集と共有を任せます。所有者の変更や削除までは任せません。共有時に選ぶ役割は？",
+        "choices": [
+          "環境全体の管理者",
+          "共同所有者",
+          "利用のみのユーザー",
+          "データソースの閲覧者"
+        ],
+        "correct": 1,
+        "reasons": [
+          "対象アプリだけを共同編集する目的には権限が広すぎます。",
+          "アプリを利用、編集、共有できますが、所有者の変更やアプリの削除はできません。",
+          "実行できても編集できません。",
+          "元のデータを読む権限とアプリの編集権限は別です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/share-app"
+      },
+      {
+        "number": 95,
+        "category": "Power Apps",
+        "prompt": "空のキャンバスアプリを作ります。現場のスマホと事務所の大画面で同じアプリを使い、幅に応じて部品の並びを変えたい。最初の設計方針は？",
+        "choices": [
+          "電話サイズに固定し、全端末で座標を同じにする",
+          "タブレットサイズで全要素を一律に縮小する",
+          "端末ごとに別のテーブルを作る",
+          "レスポンシブを選び、画面幅に合わせたレイアウトを組む"
+        ],
+        "correct": 3,
+        "reasons": [
+          "広い画面でも配置は変わりません。",
+          "縮小だけでは部品が並び替わらず、文字も小さくなります。",
+          "データの保存先を変えても配置は変わりません。",
+          "利用できる幅に合わせて配置を変える設計に向きます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/create-blank-app"
+      },
+      {
+        "number": 96,
+        "category": "Power Automate",
+        "prompt": "SharePointの文書ライブラリで、担当者が必要なファイルを一つ選んだときだけ処理を開始します。既定環境で作成するフローのトリガーは？",
+        "choices": [
+          "選択したファイルの場合",
+          "ファイルが作成されたとき",
+          "ファイルが変更されたとき",
+          "毎日午前9時の繰り返し"
+        ],
+        "correct": 0,
+        "reasons": [
+          "選んだファイルを対象にメニューから手動で開始できます。",
+          "追加されるたびに開始されます。",
+          "更新のたびに開始され、担当者の選択は不要です。",
+          "時刻で動くため、ファイル選択を契機にできません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/connectors/sharepointonline/"
+      },
+      {
+        "number": 97,
+        "category": "Power Automate",
+        "prompt": "Power Automate for desktopで「PDFからテーブルを抽出」を使います。通常のPDFでは表を読めますが、紙を画像としてスキャンしたPDFは文字を選択できません。まず検討することは？",
+        "choices": [
+          "対象ページの順番だけを逆にする",
+          "抽出後の表の列幅を広げる",
+          "OCRで画像中の文字を読み取る処理を用意する",
+          "ファイル名だけを短くする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "順序を変えても各ページの内容は画像のままです。",
+          "読み取れていない値は列幅を変えても現れません。",
+          "この表抽出操作自体にOCRは含まれず、画像の文字には別の認識処理が必要です。",
+          "ファイル名を変えても画像内の文字は抽出可能になりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-automate/desktop-flows/actions-reference/pdf"
+      },
+      {
+        "number": 98,
+        "category": "Copilot Studio",
+        "prompt": "Copilot Studioで、実行中の会話のIDなど、エージェントがあらかじめ用意する情報を使いたい。どの種類の変数を探しますか？",
+        "choices": [
+          "独自に定義した入力変数",
+          "システム変数",
+          "自作したトピック変数",
+          "自作したグローバル変数"
+        ],
+        "correct": 1,
+        "reasons": [
+          "呼び出し元などから受け取る値を定義します。",
+          "会話や利用者などの実行時の情報を参照できます。",
+          "そのトピックの処理で値を設定します。",
+          "範囲が広くても会話IDが自動で入るわけではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-variables-about"
+      },
+      {
+        "number": 99,
+        "category": "Copilot Studio",
+        "prompt": "季節限定キャンペーンが終わりました。来年に備えて作成済みのトピックを残しつつ、次の公開版ではそのトピックが起動しないようにしたい。どうしますか？",
+        "choices": [
+          "対象トピックをオフにして再公開する",
+          "トピックを削除して再公開する",
+          "テスト会話をリセットする",
+          "トピックの表示名だけを変える"
+        ],
+        "correct": 0,
+        "reasons": [
+          "構成を残し、公開版では無効にできます。",
+          "再利用するための構成まで消えます。",
+          "テストの履歴を初期化しても公開版は変わりません。",
+          "名前を変えても有効なままです。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-topic-management"
+      },
+      {
+        "number": 100,
+        "category": "Copilot Studio",
+        "prompt": "チャットを埋め込んだ業務アプリが、利用者の操作に応じて「予約画面を開いた」という独自イベントを送ります。文章の入力を待たず、このイベントだけで案内を始める設定は？",
+        "choices": [
+          "回答後に満足度を集計する",
+          "会話の終了時だけ起動する",
+          "カスタムクライアントイベントのトリガーでイベント名を指定する",
+          "予約という語を含む発話だけを待つ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "集計は案内の開始条件ではありません。",
+          "画面を開いた時点での案内には遅すぎます。",
+          "対象のイベントを名前で絞り、アプリからの通知に反応できます。",
+          "発話がなければ開始できません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers"
+      },
+      {
+        "number": 101,
+        "category": "Copilot Studio",
+        "prompt": "生成オーケストレーションを使うエージェントが「予約の変更」と「新規予約」のトピックを取り違えます。どちらも説明が「予約を扱う」だけです。まず何を改善しますか？",
+        "choices": [
+          "両方の説明をさらに短い同じ語にする",
+          "応答の文字色を変える",
+          "公開チャネルを追加する",
+          "各トピックの目的と使う場面の説明を具体化する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "候補を区別する情報が減ります。",
+          "見た目はトピック選択の手掛かりになりません。",
+          "利用できる場所を増やしても選択条件は変わりません。",
+          "エージェントが目的の説明を基に候補を選ぶため、適用場面の違いを伝えます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions"
+      },
+      {
+        "number": 102,
+        "category": "Copilot Studio",
+        "prompt": "Copilot Studioで利用者が「担当者と話したい」と明示したとき、有人対応への案内をまとめて管理します。確認するシステムトピックは？",
+        "choices": [
+          "フォールバック",
+          "エスカレート",
+          "会話の開始",
+          "エラー発生時"
+        ],
+        "correct": 1,
+        "reasons": [
+          "意図に合うトピックが見つからない場合の処理です。",
+          "担当者への引き継ぎ要求を扱います。実際に有人窓口へ接続するには連携設定も確認します。",
+          "新しい会話を開始するときの処理です。",
+          "実行中のエラーを扱います。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-system-topics"
       }
     ]
   }
