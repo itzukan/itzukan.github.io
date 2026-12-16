@@ -1938,6 +1938,386 @@ window.itzukanIpaEditions = {
           "実行中のエラーを扱います。"
         ],
         "reference": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-system-topics"
+      },
+      {
+        "number": 103,
+        "category": "Power Apps",
+        "prompt": "Power Appsのキャンバスアプリで、既存の備品を編集している。保存せずに入力内容をまとめて元に戻し、同じ画面で編集し直したい。取り消しボタンに使う関数は？",
+        "choices": [
+          "SubmitForm",
+          "ResetForm",
+          "NewForm",
+          "Navigate"
+        ],
+        "correct": 1,
+        "reasons": [
+          "変更をデータソースに送ります。",
+          "フォームの未保存の変更を破棄し、元の値に戻します。",
+          "既存の備品を編集する状態から新規登録に切り替わります。",
+          "画面を切り替えるだけでは未保存の変更は破棄されません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-platform/power-fx/reference/function-form"
+      },
+      {
+        "number": 104,
+        "category": "Power Apps",
+        "prompt": "キャンバスアプリの検索画面とお気に入り画面から、同じ詳細画面を開ける。どちらから来ても直前の画面に戻れるようにしたい。戻るボタンに何を設定しますか？",
+        "choices": [
+          "検索画面へのNavigate",
+          "一覧データのRefresh",
+          "Back関数",
+          "アプリのExit"
+        ],
+        "correct": 2,
+        "reasons": [
+          "お気に入りから来た人も検索画面に移ります。",
+          "データを再取得しても画面は変わりません。",
+          "アプリの画面履歴を使い、直前に表示していた画面に戻ります。",
+          "アプリを終了するため、直前の画面には戻れません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-platform/power-fx/reference/function-navigate"
+      },
+      {
+        "number": 105,
+        "category": "Power Automate",
+        "prompt": "Power Automateで取得済みの注文100件から、未発送の注文だけを残したい。各注文の項目は変えず、配列を一つの操作で絞り込むには？",
+        "choices": [
+          "アレイのフィルター処理",
+          "選択",
+          "結合",
+          "CSVテーブルの作成"
+        ],
+        "correct": 0,
+        "reasons": [
+          "発送状態が条件に合う要素だけを残し、各注文の構造は保ちます。",
+          "各要素の項目を変換しますが件数は変わりません。",
+          "値を区切り文字でつないで文字列にします。",
+          "表をCSV形式に変換する処理で、行を条件で絞りません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-automate/data-operations"
+      },
+      {
+        "number": 106,
+        "category": "Power Automate",
+        "prompt": "Power Automateの出荷リストには注文番号、商品、社内メモがある。件数を保ち、各行を注文番号と商品だけの配列に作り替える操作は？",
+        "choices": [
+          "結合",
+          "アレイのフィルター処理",
+          "HTMLテーブルの作成",
+          "選択"
+        ],
+        "correct": 3,
+        "reasons": [
+          "文字列をつなぐ操作で、行ごとの項目を指定する処理ではありません。",
+          "条件で行を減らせますが、残した行の項目は変わりません。",
+          "結果がHTML形式になり、後続の処理で使いたい配列とは異なります。",
+          "必要な二項目だけを対応付けると、元の行数のまま各行の構造を変えられます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-automate/data-operations"
+      },
+      {
+        "number": 107,
+        "category": "Power Automate",
+        "prompt": "Power Automateで添付ファイルを順番に処理する。整数変数をループ前に0で初期化した。PDFのときだけ件数を1ずつ増やすには、その分岐に何を置きますか？",
+        "choices": [
+          "変数の設定で毎回1を代入",
+          "変数の値を増やす操作で1を加算",
+          "文字列変数に1を追加",
+          "変数の初期化で0を指定"
+        ],
+        "correct": 1,
+        "reasons": [
+          "何件あっても毎回1に上書きされます。",
+          "現在値に1を足すのでPDFが3件なら3になります。",
+          "文字をつなぐ操作で、整数の加算にはなりません。",
+          "初期化はループの外で行います。件数を増やす処理ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-automate/create-variable-store-values"
+      },
+      {
+        "number": 108,
+        "category": "Power Platform 環境",
+        "prompt": "Dataverseで外部から届く会員番号「00127」を保存します。先頭の0も識別に必要で、計算には使いません。どの種類の列が適切ですか？",
+        "choices": [
+          "通貨",
+          "はい／いいえ",
+          "1行テキスト",
+          "整数"
+        ],
+        "correct": 2,
+        "reasons": [
+          "金額とその精度を扱う列です。",
+          "二つの状態しか区別できません。",
+          "文字の並びとして扱えば00127と127を区別できます。",
+          "数値にすると先頭の0の違いが失われます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-apps/maker/data-platform/create-edit-field-portal"
+      },
+      {
+        "number": 109,
+        "category": "Power Platform 環境",
+        "prompt": "Dataverseで受注金額の監査を以前から有効にしています。ある注文について先週誰が金額をいくらからいくらに変更したか調べるには？",
+        "choices": [
+          "その行の監査履歴",
+          "アプリの起動回数",
+          "現在の更新者列だけ",
+          "ソリューションのインポート履歴"
+        ],
+        "correct": 0,
+        "reasons": [
+          "対象の行と列について記録された変更者や変更前後の値を確認できます。",
+          "利用された頻度から項目の変更内容は分かりません。",
+          "最後の更新者しか分からず、変更前の金額も残りません。",
+          "アプリなどの配布記録で、個々の受注金額の変更履歴ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-platform/admin/manage-dataverse-auditing"
+      },
+      {
+        "number": 110,
+        "category": "Power Platform 環境",
+        "prompt": "Power Platformで環境作成者のロールを持つ人がアプリを作れますが、同じ環境のDataverseで顧客データを読めません。この二つが両立する理由は？",
+        "choices": [
+          "環境作成者は公開後に全データを読めるから",
+          "テーブルは作成者本人しか読めないから",
+          "環境ごとにアプリは一つしか作れないから",
+          "アプリの作成と業務データの読み取りは別の権限だから"
+        ],
+        "correct": 3,
+        "reasons": [
+          "公開によって作成者のデータ権限は増えません。",
+          "ほかの利用者も適切な権限があれば読めます。",
+          "一つの環境に複数のアプリを配置できます。",
+          "環境でリソースを作る権限だけでは顧客テーブルの読み取り権限は付きません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-platform/admin/environments-overview"
+      },
+      {
+        "number": 111,
+        "category": "Power Platform 環境",
+        "prompt": "開発環境のソリューションを毎回テスト環境、本番環境の順に展開したい。手作業のエクスポートとインポートを減らし、同じ配布経路を使うには？",
+        "choices": [
+          "クラウドフローの実行履歴",
+          "Power Platformのパイプライン",
+          "Dataverseのビュー",
+          "キャンバスアプリの画面遷移"
+        ],
+        "correct": 1,
+        "reasons": [
+          "過去の実行を調査する画面で、環境間の配布経路は定義しません。",
+          "展開先をステージとして定義し、決めた経路でソリューションを配布できます。",
+          "行の表示や絞り込みを定義します。",
+          "アプリ内の移動先を決めるだけです。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-platform/alm/pipelines"
+      },
+      {
+        "number": 112,
+        "category": "Power Platform 環境",
+        "prompt": "Dataverseで終了日が開始日より前なら保存を拒む業務ルールを作ります。特定のフォームだけでなくサーバー側でも検証するには、どの適用範囲を選びますか？",
+        "choices": [
+          "テーブル全体（エンティティ）",
+          "すべてのフォーム",
+          "メインフォーム一つ",
+          "簡易作成フォーム一つ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "テーブルを対象にするとサーバー側の処理にもルールを適用できます。",
+          "すべてのフォームを対象にしても、フォーム外からの更新をサーバーで検証する設定にはなりません。",
+          "そのメインフォームだけに限定されます。",
+          "その作成画面だけが対象になります。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-create-business-rule"
+      },
+      {
+        "number": 113,
+        "category": "Power Apps",
+        "prompt": "キャンバスアプリの従来型ボタンで、押した瞬間に受付番号を画面に通知したい。通知の式を設定するプロパティは？",
+        "choices": [
+          "Visible",
+          "Fill",
+          "OnSelect",
+          "Text"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ボタンを表示するかどうかを指定します。",
+          "背景の色を指定します。",
+          "利用者がボタンを選んだときの動作を指定します。",
+          "ボタンに表示する文字です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/controls/control-button"
+      },
+      {
+        "number": 114,
+        "category": "Power Apps",
+        "prompt": "キャンバスアプリの従来型テキスト入力欄で、空のときだけ記入例「例 受付番号123」を見せたい。例を入力値に含めないために使うプロパティは？",
+        "choices": [
+          "Default",
+          "MaxLength",
+          "DisplayMode",
+          "HintText"
+        ],
+        "correct": 3,
+        "reasons": [
+          "初期値として実際に欄に入るので、例が保存されるおそれがあります。",
+          "入力できる文字数の上限です。",
+          "入力可能か、表示専用かなどを決めます。",
+          "値が空の間だけ補助の文字を表示します。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/controls/control-text-input"
+      },
+      {
+        "number": 115,
+        "category": "Power Apps",
+        "prompt": "モデル駆動型アプリで営業担当が自分用の案件一覧を作り、あとで同僚一人にだけ一覧の設定を共有したい。全員向けの設定は変えません。どれを使いますか？",
+        "choices": [
+          "システムの既定ビューの変更",
+          "個人用ビュー",
+          "全員向けの公開ビュー",
+          "メインフォーム"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ほかの利用者の初期表示にも影響します。",
+          "自分が所有するビューを指定した相手と共有できます。データ自体の権限は別です。",
+          "アプリの利用者全体に提供する一覧に向きます。",
+          "主に一件のデータを表示・編集する画面です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/create-edit-views"
+      },
+      {
+        "number": 116,
+        "category": "Power Automate",
+        "prompt": "部署内のFormsで回答者のメールアドレスを記録しています。Power Automateで回答の詳細を取得した後、申込者本人にだけ控えを送りたい。メールの宛先に入れるのは？",
+        "choices": [
+          "回答者のメールアドレスの動的コンテンツ",
+          "フォームの所有者の固定アドレス",
+          "応答ID",
+          "フローの作成者の固定アドレス"
+        ],
+        "correct": 0,
+        "reasons": [
+          "その回に回答した人に合わせて宛先が切り替わります。",
+          "どの申込みでも管理者に届きます。",
+          "回答を特定する番号で、メールアドレスではありません。",
+          "申込者が替わっても同じ人に送られます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-automate/forms/popular-scenarios"
+      },
+      {
+        "number": 117,
+        "category": "Power Automate",
+        "prompt": "毎朝行うWindowsアプリの転記をPower Automateで自動化します。まず自分が実際にクリックや入力をした順に、デスクトップフローの操作を作りたい。どれを使いますか？",
+        "choices": [
+          "スケジュールのトリガー",
+          "画面のスクリーンショットだけ",
+          "デスクトップレコーダー",
+          "実行履歴"
+        ],
+        "correct": 2,
+        "reasons": [
+          "開始時刻を決めますが、転記の操作は作りません。",
+          "画像だけでは一連の実行可能な操作になりません。",
+          "記録中の操作からアクションを生成できます。生成後は内容を確認して試します。",
+          "既に実行した処理を調べるためのものです。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-automate/desktop-flows/recording-flow"
+      },
+      {
+        "number": 118,
+        "category": "Copilot Studio",
+        "prompt": "Copilot Studioで予約の会話を試すと、前のテストで答えた人数を引き継いでしまいます。初めて利用する人と同じく、会話の最初から試すには？",
+        "choices": [
+          "トピックの表示名を変える",
+          "テスト画面で新しいテストセッションを開始する",
+          "同じ会話に続けて「予約」と入力する",
+          "公開するチャネルを追加する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "表示名はセッションの初期化とは関係ありません。",
+          "新しい会話として開始し、前の会話の文脈を切り離します。",
+          "直前のやり取りが残った状態で続きます。",
+          "利用できる場所を増やしてもテストの文脈は消えません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-test-bot"
+      },
+      {
+        "number": 119,
+        "category": "Copilot Studio",
+        "prompt": "Copilot Studioで、公開サイトのうち製品マニュアル配下だけを知識源にします。マニュアルは shop.example/manual/、採用情報は shop.example/jobs/ にあります。公開Webサイトの登録先は？",
+        "choices": [
+          "https://shop.example/",
+          "https://shop.example/jobs/",
+          "https://shop.example/manual/model-a/",
+          "https://shop.example/manual/"
+        ],
+        "correct": 3,
+        "reasons": [
+          "サイトの最上位を指定すると採用情報も対象になり得ます。",
+          "採用情報の側を指定しています。",
+          "機種Aだけに狭めるとほかの機種が対象外になります。",
+          "マニュアルの配下を対象にし、別の階層の採用情報を含めません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-public-website"
+      },
+      {
+        "number": 120,
+        "category": "Copilot Studio",
+        "prompt": "予約と返品の二つのトピックで、同じ連絡先確認を使います。Copilot Studioで確認手順を一か所にまとめ、終了後は元の会話に戻すには？",
+        "choices": [
+          "確認後にすべてのトピックを終了する",
+          "確認の直前で会話全体を終了する",
+          "共通トピックにリダイレクトし、確認後はそのトピックだけを終了する",
+          "両トピックに同じ質問をコピーする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "呼び出し元も終了するので元の処理を続けられません。",
+          "連絡先の確認まで進めません。",
+          "共通処理が終わると呼び出し元の続きに戻れます。",
+          "直すたびに両方を更新する必要があります。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-create-edit-topics"
+      },
+      {
+        "number": 121,
+        "category": "Copilot Studio",
+        "prompt": "Copilot Studioで会話の途中離脱が増えました。閲覧権限のある担当者が、どんな言い回しの直後に利用者が諦めたか調べたい。集計値に加えて何を見ますか？",
+        "choices": [
+          "対象セッションの会話記録",
+          "公開先チャネルの一覧",
+          "エージェントのアイコン設定",
+          "利用者総数の推移"
+        ],
+        "correct": 0,
+        "reasons": [
+          "発話と応答の順序から離脱直前のやり取りを確認できます。",
+          "どこで利用できるかは分かりますが、会話の内容は分かりません。",
+          "外観の設定にやり取りは残りません。",
+          "人数の変化だけでは具体的な表現を特定できません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-sessions-transcripts"
+      },
+      {
+        "number": 122,
+        "category": "ビジネス価値",
+        "prompt": "問い合わせがTeamsに届いたら既存の業務サービスに記録したい。両方に目的を満たす既製コネクタがあります。個別にAPI呼び出しを書く場合と比べた導入上の利点は？",
+        "choices": [
+          "サービスの利用権限を自動で取得できる",
+          "異なるサービスの項目がすべて自動で対応する",
+          "元のサービスが停止していても必ずその場で登録できる",
+          "用意されたトリガーとアクションを組み合わせて実装の手間を減らせる"
+        ],
+        "correct": 3,
+        "reasons": [
+          "接続先で必要な権限は引き続き必要です。",
+          "どの値をどの項目に渡すかは業務に合わせて指定します。",
+          "登録先が停止していれば書き込みが失敗する場合があります。",
+          "接続先の操作が部品として提供されるため、通信処理を一から書く範囲を減らせます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/connectors/overview"
       }
     ]
   }
