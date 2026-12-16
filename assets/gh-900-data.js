@@ -418,6 +418,386 @@ window.itzukanIpaEditions = {
           "人をフォローするとその人の公開活動がフィードに表示されます。"
         ],
         "reference": "https://docs.github.com/en/get-started/exploring-projects-on-github/following-people"
+      },
+      {
+        "number": 23,
+        "category": "プロジェクト管理",
+        "prompt": "届いたIssueに、利用環境や発生時刻を尋ねる同じ案内を何度も書いています。毎回内容を確認し、必要な箇所だけ編集して返信したい。何を用意しますか？",
+        "choices": [
+          "保存済み返信",
+          "Issueテンプレート",
+          "ラベル",
+          "マイルストーン"
+        ],
+        "correct": 0,
+        "reasons": [
+          "返信欄で定型文を呼び出して再利用できます。",
+          "新しくIssueを作る人向けのひな形です。",
+          "課題を分類できますが返信文は作れません。",
+          "期限や進捗をまとめる機能です。"
+        ],
+        "reference": "https://docs.github.com/en/get-started/writing-on-github/working-with-saved-replies/about-saved-replies"
+      },
+      {
+        "number": 24,
+        "category": "プロジェクト管理",
+        "prompt": "GitHub Projectsで、今日の未完了件数だけでなく、過去数週間に完了した項目数がどう変化したかをグラフで振り返ります。何を使いますか？",
+        "choices": [
+          "ボードの列の並べ替え",
+          "現在の担当者別の円グラフ",
+          "Insightsの履歴グラフ",
+          "リポジトリのスター数"
+        ],
+        "correct": 2,
+        "reasons": [
+          "並べ替えても過去の状態は分かりません。",
+          "今の内訳は分かりますが時間の変化は分かりません。",
+          "プロジェクトの項目を基に時間経過に伴う変化を可視化できます。",
+          "関心の指標であり、作業の完了件数ではありません。"
+        ],
+        "reference": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/viewing-insights-from-your-project/about-insights-for-projects"
+      },
+      {
+        "number": 25,
+        "category": "GitとGitHubの基礎",
+        "prompt": "画像を追加し、説明書も編集しました。どのファイルが未追跡で、どの変更がコミットの準備済みかを一覧で確認するには？",
+        "choices": [
+          "git clone",
+          "git status",
+          "git commit",
+          "git push"
+        ],
+        "correct": 1,
+        "reasons": [
+          "リポジトリを手元に複製します。",
+          "未追跡、変更済み、ステージ済みの状態を確認できます。",
+          "準備した変更を履歴に記録します。",
+          "コミットをリモートに送ります。"
+        ],
+        "reference": "https://docs.github.com/en/get-started/using-git/about-git"
+      },
+      {
+        "number": 26,
+        "category": "GitとGitHubの基礎",
+        "prompt": "リモートのmainに同僚の修正が入りました。手元のmainはそのブランチを追跡しており、独自の変更はありません。取得から手元のmainへの反映まで一度に行うには？",
+        "choices": [
+          "git fetchだけ",
+          "git push",
+          "git add",
+          "git pull"
+        ],
+        "correct": 3,
+        "reasons": [
+          "更新は取得しますが、作業中のmainには統合しません。",
+          "手元からリモートへ送る方向です。",
+          "次に記録する変更を選ぶ操作です。",
+          "リモートの更新を取得して今のブランチに取り込みます。"
+        ],
+        "reference": "https://docs.github.com/en/get-started/using-git/about-git"
+      },
+      {
+        "number": 27,
+        "category": "GitとGitHubの基礎",
+        "prompt": "オフラインで作業中です。手元にあるブランチの一覧と、現在選んでいるブランチを確認します。引数なしで使うコマンドは？",
+        "choices": [
+          "git branch",
+          "git diff",
+          "git log",
+          "git init"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ローカルブランチが並び、通常は現在のブランチに印が付きます。",
+          "変更部分の比較に使います。",
+          "コミット履歴を表示します。",
+          "リポジトリを初期化します。"
+        ],
+        "reference": "https://docs.github.com/en/get-started/using-git/about-git"
+      },
+      {
+        "number": 28,
+        "category": "GitとGitHubの基礎",
+        "prompt": "料金表の修正と採用ページの改装を別々にレビューし、料金表だけ先に公開したい。GitHub Flowで作業を始めるときの分け方は？",
+        "choices": [
+          "同じPR内でファイル名だけ分ける",
+          "両方ともmainへ直接コミットする",
+          "最新のmainから変更ごとに別ブランチを作る",
+          "同じブランチに両方をコミットして一つのPRにまとめる"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ファイルを分けてもPRの取り込み単位は変わりません。",
+          "取り込む前にPRで審査する機会がありません。",
+          "独立したブランチなら片方ずつレビューし、取り込めます。",
+          "一つのPRに両方の変更が含まれます。"
+        ],
+        "reference": "https://docs.github.com/en/get-started/using-github/github-flow"
+      },
+      {
+        "number": 29,
+        "category": "GitとGitHubの基礎",
+        "prompt": "サークルで複数のリポジトリを共同所有します。代表者が交代しても各自のアカウントで参加し、団体として権限を管理したい。何を作りますか？",
+        "choices": [
+          "各自のプロフィール用README",
+          "Organization",
+          "代表者個人のリポジトリを一つ追加",
+          "全員共用の個人アカウント"
+        ],
+        "correct": 1,
+        "reasons": [
+          "自己紹介用で、団体の所有権は設定できません。",
+          "団体でリポジトリを所有し、個別にメンバーを管理できます。",
+          "所有者は代表者個人のままです。",
+          "共有ログインでは操作した個人を区別できません。"
+        ],
+        "reference": "https://docs.github.com/en/get-started/learning-about-github/types-of-github-accounts"
+      },
+      {
+        "number": 30,
+        "category": "GitとGitHubの基礎",
+        "prompt": "Issueで「README.md」というファイル名を文中に短いコードとして表示したい。文字列の前後に置く記号は？",
+        "choices": [
+          "アスタリスクを二つずつ",
+          "チルダを二つずつ",
+          "アスタリスクを一つずつ",
+          "バッククォートを一つずつ"
+        ],
+        "correct": 3,
+        "reasons": [
+          "太字になります。",
+          "取り消し線になります。",
+          "斜体になります。",
+          "インラインコードとして表示します。"
+        ],
+        "reference": "https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax"
+      },
+      {
+        "number": 31,
+        "category": "リポジトリの活用",
+        "prompt": "外部から修正を送る人向けに、事前テストやPRの書き方を案内します。GitHubでIssueやPRを開く際に貢献ガイドとしてリンクされるファイルは？",
+        "choices": [
+          "LICENSE",
+          "CHANGELOG.md",
+          "CONTRIBUTING.md",
+          "CODEOWNERS"
+        ],
+        "correct": 2,
+        "reasons": [
+          "利用や配布の条件を示します。",
+          "主に変更履歴をまとめます。",
+          "変更を提案するときの手順をまとめる専用ファイルです。",
+          "パスごとのレビュー担当を指定します。"
+        ],
+        "reference": "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors"
+      },
+      {
+        "number": 32,
+        "category": "リポジトリの活用",
+        "prompt": "作成済みの小さなPNGをブラウザーからリポジトリに追加します。対象ブランチには書き込み可能です。画像をファイルとして履歴に残せる操作は？",
+        "choices": [
+          "Add fileからUpload filesを選んでコミットする",
+          "Issueのコメントに画像を貼る",
+          "リリースの添付ファイルにする",
+          "画像の場所をPRの説明に書く"
+        ],
+        "correct": 0,
+        "reasons": [
+          "指定したブランチに画像ファイルが追加されます。",
+          "添付はコメントに付き、作業ツリーには入りません。",
+          "配布用の添付とソースの履歴は別です。",
+          "場所を書くだけではファイルが追加されません。"
+        ],
+        "reference": "https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository"
+      },
+      {
+        "number": 33,
+        "category": "リポジトリの活用",
+        "prompt": "公開したサンプルにどこから人が来たか、リポジトリの閲覧数やクローン数と一緒に調べます。書き込み権限がある場合、Insightsのどこを開きますか？",
+        "choices": [
+          "Forks",
+          "Traffic",
+          "Contributors",
+          "Commits"
+        ],
+        "correct": 1,
+        "reasons": [
+          "派生リポジトリと手元へのクローンは異なります。",
+          "参照元や訪問者、クローンの統計を確認できます。",
+          "コードに貢献した人の活動を見る項目です。",
+          "コミットの推移は閲覧数を示しません。"
+        ],
+        "reference": "https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/viewing-traffic-to-a-repository"
+      },
+      {
+        "number": 34,
+        "category": "GitHubでの共同作業",
+        "prompt": "同じリポジトリのIssue #28を修正しました。既定ブランチへのPRがマージされたとき、自動でこのIssueを閉じるにはPRの説明にどう書きますか？",
+        "choices": [
+          "関連項目 #28",
+          "確認待ち #28",
+          "参考 #28",
+          "Closes #28"
+        ],
+        "correct": 3,
+        "reasons": [
+          "番号への参照はできますが、終了の指定はありません。",
+          "確認待ちは自動終了のキーワードではありません。",
+          "参照として扱われ、閉じる指示にはなりません。",
+          "対応するキーワードと番号で関連付けると、既定ブランチへのマージ時に閉じます。"
+        ],
+        "reference": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue"
+      },
+      {
+        "number": 35,
+        "category": "GitHubでの共同作業",
+        "prompt": "まだ実装するか決まっていない機能について利用者にアイデアを募ります。作業として登録する前に、公開の場で意見交換するのに適した機能は？",
+        "choices": [
+          "GitHub Discussions",
+          "プルリクエストの差分レビュー",
+          "Actionsの実行履歴",
+          "リリースのタグ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "提案や質問を話し合い、具体化してから作業に移せます。",
+          "比較するコード変更がまだありません。",
+          "自動処理の結果を調べる場所です。",
+          "履歴の特定の時点を示す目印です。"
+        ],
+        "reference": "https://docs.github.com/en/discussions/collaborating-with-your-community-using-discussions/about-discussions"
+      },
+      {
+        "number": 36,
+        "category": "GitHubでの共同作業",
+        "prompt": "HTMLとCSSで作った使い方ガイドを、ソースコードの一覧ではなく通常のWebページとして配布します。サーバー側の処理は不要です。適した機能は？",
+        "choices": [
+          "GitHub Desktop",
+          "GitHub Sponsors",
+          "GitHub Pages",
+          "GitHub Projects"
+        ],
+        "correct": 2,
+        "reasons": [
+          "PC上でGitを操作するアプリです。",
+          "開発者への支援に使います。",
+          "リポジトリの静的ファイルをWebサイトとして公開できます。",
+          "課題や進捗の管理に使います。"
+        ],
+        "reference": "https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages"
+      },
+      {
+        "number": 37,
+        "category": "開発環境と自動化",
+        "prompt": "GitHub Actionsでテストが失敗しました。ログを見ると、同じジョブ内で依存関係の準備までは成功しています。次に、ジョブ内でどの単位の失敗を確認しますか？",
+        "choices": [
+          "イベント",
+          "リポジトリ",
+          "ブランチ",
+          "ステップ"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ワークフロー開始のきっかけです。",
+          "コードなどを管理する場所です。",
+          "開発履歴の分岐であり、実行手順ではありません。",
+          "コマンドやアクションを実行する個々の手順で、ジョブ内に並びます。"
+        ],
+        "reference": "https://docs.github.com/en/actions/get-started/understand-github-actions"
+      },
+      {
+        "number": 38,
+        "category": "開発環境と自動化",
+        "prompt": "新しいCodespaceを作るたびにチーム共通の開発ツールや拡張機能を用意します。環境設定をリポジトリで共有するファイルは？",
+        "choices": [
+          "CONTRIBUTING.md",
+          ".devcontainer/devcontainer.json",
+          ".gitignore",
+          "CODEOWNERS"
+        ],
+        "correct": 1,
+        "reasons": [
+          "セットアップの説明は書けても、記載だけでは自動構成されません。",
+          "開発コンテナーの構成やカスタマイズを定義できます。",
+          "Gitで追跡しない対象を決めます。",
+          "レビュー担当者を割り当てます。"
+        ],
+        "reference": "https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/introduction-to-dev-containers"
+      },
+      {
+        "number": 39,
+        "category": "プライバシー・セキュリティ・管理",
+        "prompt": "同じ組織のデザイン担当者全員に複数のリポジトリで同じアクセス権を付けます。人の異動のたびに各リポジトリを個別に編集せずに済む方法は？",
+        "choices": [
+          "チームに権限を割り当てメンバーを管理する",
+          "個人ごとに各リポジトリへ招待する",
+          "担当者をIssueに割り当てる",
+          "担当者名をREADMEに並べる"
+        ],
+        "correct": 0,
+        "reasons": [
+          "所属するチームを通して複数のリポジトリへの権限を管理できます。",
+          "異動のたびに個別設定が必要です。",
+          "作業担当の指定とリポジトリ権限は別です。",
+          "名簿を書いても権限は付与されません。"
+        ],
+        "reference": "https://docs.github.com/en/organizations/organizing-members-into-teams/about-teams"
+      },
+      {
+        "number": 40,
+        "category": "プライバシー・セキュリティ・管理",
+        "prompt": "GitHub Enterprise Cloudで、企業内の全組織のメンバーに社内ライブラリを見せたい。一般公開せず、企業メンバーには個別招待なしで読み取りを認める可視性は？",
+        "choices": [
+          "Privateで個別招待のみ",
+          "PublicでREADMEを省略",
+          "Internal",
+          "Public"
+        ],
+        "correct": 2,
+        "reasons": [
+          "招待された人に限ると企業全体に行き渡りません。",
+          "説明を消しても公開範囲は変わりません。",
+          "企業のメンバーに閲覧を広げつつ一般公開を避けられます。",
+          "企業外の人も閲覧できます。"
+        ],
+        "reference": "https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories"
+      },
+      {
+        "number": 41,
+        "category": "プライバシー・セキュリティ・管理",
+        "prompt": "入退社に合わせて社内のIDプロバイダーからGitHubの業務用アカウントを作成・管理したい。企業がアカウント自体を管理する仕組みは？",
+        "choices": [
+          "組織のプロフィール",
+          "Enterprise Managed Users",
+          "個人アカウントの相互フォロー",
+          "リポジトリのテンプレート"
+        ],
+        "correct": 1,
+        "reasons": [
+          "組織の紹介文を表示する場所です。",
+          "企業が外部のIDプロバイダーを通じて管理対象アカウントを用意できます。",
+          "フォローは公開活動を追う機能です。",
+          "ファイル構成の再利用に使います。"
+        ],
+        "reference": "https://docs.github.com/en/enterprise-cloud@latest/admin/managing-iam/understanding-iam-for-enterprises/about-enterprise-managed-users"
+      },
+      {
+        "number": 42,
+        "category": "GitHubコミュニティ",
+        "prompt": "初めて参加するオープンソースプロジェクトで、保守担当者が初心者向けと示した課題を探します。目印として使われるラベルは？",
+        "choices": [
+          "duplicate",
+          "wontfix",
+          "invalid",
+          "good first issue"
+        ],
+        "correct": 3,
+        "reasons": [
+          "既に同じ課題があることを示します。",
+          "対応しない方針を示します。",
+          "課題として成立しない場合などに使われます。",
+          "初めての貢献に取り組みやすい課題を示します。"
+        ],
+        "reference": "https://docs.github.com/en/get-started/exploring-projects-on-github/contributing-to-open-source"
       }
     ]
   }
