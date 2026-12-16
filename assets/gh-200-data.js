@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "必要なライブラリがそろわず同じ条件で動きません。"
         ],
         "reference": "https://docs.github.com/en/actions/concepts/workflows-and-actions/dependency-caching"
+      },
+      {
+        "number": 61,
+        "category": "実行とトラブルシューティング",
+        "prompt": "初回はビルド成功、テスト失敗でした。テストだけを再実行して成功しました。初回のビルドと再実行したテストの両方のログを保管するには？",
+        "choices": [
+          "再実行分だけをダウンロードする",
+          "初回分だけをダウンロードする",
+          "初回分と再実行分のログをそれぞれダウンロードする",
+          "実行結果の成功マークだけを保存する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "部分的な再実行のログには、やり直したジョブしか含まれません。",
+          "初回には成功した再テストのログがありません。",
+          "初回のビルドと再実行のテストを両方そろえられます。",
+          "結果の表示だけでは個々の処理の記録を追えません。"
+        ],
+        "reference": "https://docs.github.com/en/actions/how-tos/monitor-workflows/use-workflow-run-logs"
+      },
+      {
+        "number": 62,
+        "category": "ワークフローの作成と管理",
+        "prompt": "8通りの組み合わせをすべて検査します。テスト用サービスの都合で、同時に動かせるのは最大2ジョブです。マトリックスで何を設定しますか？",
+        "choices": [
+          "6通りを除外する",
+          "max-parallelを2にする",
+          "fail-fastを有効にする",
+          "タイムアウトを2分にする"
+        ],
+        "correct": 1,
+        "reasons": [
+          "必要な検査が6通り抜けます。",
+          "組み合わせを残したまま並列数に上限を設けられます。",
+          "失敗時にほかの実行を止める設定です。",
+          "実行時間と並列数は別です。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      },
+      {
+        "number": 63,
+        "category": "ワークフローの作成と管理",
+        "prompt": "マトリックスでバージョンを変えてテストします。ジョブ名に各組み合わせのバージョンを表示するには、どの情報を使いますか？",
+        "choices": [
+          "matrixの該当する軸の値",
+          "runner.os",
+          "github.actor",
+          "job.status"
+        ],
+        "correct": 0,
+        "reasons": [
+          "各ジョブに割り当てられた組み合わせを参照できます。",
+          "実行環境のOSを示します。",
+          "実行のきっかけを作ったアカウントです。",
+          "ジョブの状態を示します。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts"
+      },
+      {
+        "number": 64,
+        "category": "ワークフローの作成と管理",
+        "prompt": "同じジョブの後続ステップから、集計ステップのIDを指定して合計値を参照したい。集計側でステップ出力を設定するために使うのは？",
+        "choices": [
+          "GITHUB_ENV",
+          "GITHUB_PATH",
+          "GITHUB_STEP_SUMMARY",
+          "GITHUB_OUTPUT"
+        ],
+        "correct": 3,
+        "reasons": [
+          "後続の環境変数を設定する仕組みで、ステップ出力にはなりません。",
+          "実行ファイルの検索先を追加します。",
+          "人が読む実行概要に追記します。",
+          "ステップが返す値を出力として登録します。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      },
+      {
+        "number": 65,
+        "category": "ワークフローの作成と管理",
+        "prompt": "通常5分で終わるジョブが応答しなくなることがあります。このジョブを15分で打ち切る設定は？",
+        "choices": [
+          "成果物を15日保管する",
+          "ジョブのtimeout-minutesを15にする",
+          "定期実行を15分間隔にする",
+          "並列数を15にする"
+        ],
+        "correct": 1,
+        "reasons": [
+          "保存期間はジョブの停止条件ではありません。",
+          "そのジョブの実行時間に上限を設定できます。",
+          "次の開始時刻を決めても現在の処理は止まりません。",
+          "同時実行数では時間を制限できません。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      },
+      {
+        "number": 66,
+        "category": "ワークフローの作成と管理",
+        "prompt": "テストが失敗した場合だけ、同じジョブの後続ステップで診断結果を整理します。キャンセルだけでは実行しません。使う状態判定は？",
+        "choices": [
+          "cancelled()",
+          "success()",
+          "failure()",
+          "always()"
+        ],
+        "correct": 2,
+        "reasons": [
+          "キャンセル時に該当します。",
+          "成功時の判定です。",
+          "先行ステップに失敗がある場合を判定します。",
+          "成功時も対象になり、条件が広すぎます。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/expressions"
+      },
+      {
+        "number": 67,
+        "category": "ワークフローの作成と管理",
+        "prompt": "毎週の集計で、同じジョブ内の複数のrunステップに共通の作業ディレクトリを指定したい。他ジョブには影響させません。適切な場所は？",
+        "choices": [
+          "そのジョブのdefaults.run.working-directory",
+          "ワークフロー全体のdefaults.runだけ",
+          "成果物の名前",
+          "ジョブの表示名"
+        ],
+        "correct": 0,
+        "reasons": [
+          "そのジョブのrunステップに既定の作業場所を指定できます。",
+          "ほかのジョブにも既定値が及びます。",
+          "保存物の名称は処理を始める場所を決めません。",
+          "画面上の名前は作業場所を変更しません。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      },
+      {
+        "number": 68,
+        "category": "実行とトラブルシューティング",
+        "prompt": "同じ実行を2回やり直しました。最初の実行から数えて今回が何回目かを記録するには？",
+        "choices": [
+          "github.workflow",
+          "github.run_id",
+          "github.run_number",
+          "github.run_attempt"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ワークフロー名を表します。",
+          "同じ実行をやり直しても変わりません。",
+          "新しい実行の通し番号で、再試行では変わりません。",
+          "初回が1で再実行ごとに増え、今回は3です。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts"
+      },
+      {
+        "number": 69,
+        "category": "実行とトラブルシューティング",
+        "prompt": "実行記録の一覧で、手動実行と定期実行を区別する列を作ります。直接使える情報は？",
+        "choices": [
+          "github.repository",
+          "github.ref",
+          "runner.arch",
+          "github.event_name"
+        ],
+        "correct": 3,
+        "reasons": [
+          "同じリポジトリでどちらも実行できます。",
+          "同じブランチを使う場合もあります。",
+          "ランナーのCPUアーキテクチャです。",
+          "手動ならworkflow_dispatch、定期ならscheduleと判別できます。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts"
+      },
+      {
+        "number": 70,
+        "category": "アクションの作成と保守",
+        "prompt": "社内の複合アクションで、内部ステップが計算した件数を呼び出し側に返します。アクションのメタデータでは何を指定しますか？",
+        "choices": [
+          "brandingの色を指定する",
+          "inputsに件数の説明だけを書く",
+          "outputsの該当項目のvalueに内部ステップの出力を対応付ける",
+          "アクションの説明欄に結果の例を書く"
+        ],
+        "correct": 2,
+        "reasons": [
+          "掲載時の外観に関する指定です。",
+          "入力項目は呼び出す側から渡す値です。",
+          "内部で得た値を外部向けの出力に対応付けます。",
+          "例だけでは実際の計算値は渡りません。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      },
+      {
+        "number": 71,
+        "category": "アクションの作成と保守",
+        "prompt": "JavaScriptアクションの処理本体をビルドし、配布ファイルの場所を変更しました。実行時に読み込む本体の場所をどこで更新しますか？",
+        "choices": [
+          "runs.using",
+          "runs.main",
+          "runs.post",
+          "branding.icon"
+        ],
+        "correct": 1,
+        "reasons": [
+          "利用する実行環境の指定です。",
+          "実行するJavaScriptファイルを指定します。",
+          "本体の後の処理を指定します。",
+          "アイコンの指定です。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      },
+      {
+        "number": 72,
+        "category": "アクションの作成と保守",
+        "prompt": "自作のJavaScriptアクションで、一時ファイルの片付けをジョブの終了時に行いたい。後処理用のファイルを登録する項目は？",
+        "choices": [
+          "runs.post",
+          "runs.pre",
+          "inputs",
+          "outputs"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ジョブの終わりに実行する後処理を登録します。",
+          "本体より前の準備処理です。",
+          "利用者から受け取る値の定義です。",
+          "利用者に返す値の定義です。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      },
+      {
+        "number": 73,
+        "category": "アクションの作成と保守",
+        "prompt": "自作アクションが多数のファイル名をログに出します。内容は残したまま、利用者が見出し単位で開閉できるようにする機能は？",
+        "choices": [
+          "ステップ出力の設定",
+          "エラーの注釈",
+          "ログ行のグループ化",
+          "環境変数の追加"
+        ],
+        "correct": 2,
+        "reasons": [
+          "処理結果を後続に渡す機能です。",
+          "問題箇所を知らせる表示で、ログの整理とは異なります。",
+          "まとまったログを折り畳んで必要時に開けます。",
+          "後続処理の環境を設定します。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      },
+      {
+        "number": 74,
+        "category": "組織での運用管理",
+        "prompt": "社内PCは起動中ですが、セルフホステッドランナーはOfflineです。管理者がまず確認する組み合わせは？",
+        "choices": [
+          "ランナーアプリの稼働とGitHubへの通信状況",
+          "ジョブ名と表示順",
+          "成果物の名前と保存期間",
+          "テスト件数と前回の合格数"
+        ],
+        "correct": 0,
+        "reasons": [
+          "PCが起動していても、アプリの停止や通信の問題で未接続になります。",
+          "画面の表示設定では接続を確認できません。",
+          "保存設定とランナーの接続は別です。",
+          "過去の成績から現在の接続は判断できません。"
+        ],
+        "reference": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/monitor-and-troubleshoot"
+      },
+      {
+        "number": 75,
+        "category": "組織での運用管理",
+        "prompt": "セルフホステッドランナーで特定のジョブの処理を調べます。管理者がランナーの診断フォルダーで、そのジョブ専用の実行記録を探すときのファイル名の先頭は？",
+        "choices": [
+          "Runner_",
+          "Worker_",
+          "README",
+          "LICENSE"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ランナーアプリ自体の稼働記録です。",
+          "ジョブごとの処理が記録されます。",
+          "通常は使い方の案内です。",
+          "利用条件を示すファイルです。"
+        ],
+        "reference": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/monitor-and-troubleshoot"
+      },
+      {
+        "number": 76,
+        "category": "組織での運用管理",
+        "prompt": "同じ設定名に対して組織とリポジトリで異なる構成変数を登録しました。どちらも利用可能で、環境レベルの設定はありません。どちらの値が優先されますか？",
+        "choices": [
+          "両方を結合した値",
+          "組織の値",
+          "先に登録した値",
+          "リポジトリの値"
+        ],
+        "correct": 3,
+        "reasons": [
+          "同じ名前でも値は自動結合されません。",
+          "組織の値は個別設定で上書きできます。",
+          "登録順では決まりません。",
+          "より限定されたリポジトリの設定が優先されます。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/variables"
+      },
+      {
+        "number": 77,
+        "category": "組織での運用管理",
+        "prompt": "組織で使うワークフローの環境変数に共通の地域を指定しました。1つのステップだけ別の地域で確認し、次のステップでは元の値に戻したい。どこに同名の環境変数を指定しますか？",
+        "choices": [
+          "対象ステップのenv",
+          "ジョブ全体のenv",
+          "ワークフロー全体のenvを書き換える",
+          "対象ステップの表示名"
+        ],
+        "correct": 0,
+        "reasons": [
+          "対象ステップの間だけその値が優先されます。",
+          "同じジョブのほかのステップにも影響します。",
+          "他のジョブの既定値まで変わります。",
+          "表示名では環境変数の値は変わりません。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      },
+      {
+        "number": 78,
+        "category": "安全性と効率化",
+        "prompt": "依存関係のキャッシュに完全一致するキーがありません。古いキャッシュも再利用可能で、足りない分は通常のインストールで補います。近いキーを順に探すための指定は？",
+        "choices": [
+          "working-directory",
+          "retention-days",
+          "timeout-minutes",
+          "restore-keys"
+        ],
+        "correct": 3,
+        "reasons": [
+          "作業を始める場所です。",
+          "保存期間に関する設定です。",
+          "処理時間の上限です。",
+          "候補のキーを優先順に指定して復元を試せます。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching"
+      },
+      {
+        "number": 79,
+        "category": "安全性と効率化",
+        "prompt": "検査結果を読むだけのジョブと、リリースを書き込むジョブがあります。書き込みが必要なのは後者だけです。権限をどこで分けますか？",
+        "choices": [
+          "リリース用のジョブ名にだけ公開と書く",
+          "全ジョブに同じ書き込み権限を設定する",
+          "ジョブごとのpermissionsで必要な範囲を指定する",
+          "検査ジョブを先に動かすだけ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "表示上の名前では権限は変わりません。",
+          "検査側にも不要な書き込み権限が渡ります。",
+          "ジョブごとに必要な権限を限定できます。",
+          "実行順と付与される権限は別です。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      },
+      {
+        "number": 80,
+        "category": "安全性と効率化",
+        "prompt": "同じリポジトリの定期テストと手動テストで同じ検証設備を使います。2つのワークフローで同時に設備を使わず、実行中の試験は最後まで続けたい。適切な組み合わせは？",
+        "choices": [
+          "別々の同時実行グループにする",
+          "共通の同時実行グループを使い、実行中のキャンセルを無効にする",
+          "共通グループで実行中のキャンセルを有効にする",
+          "両方のタイムアウトを短くする"
+        ],
+        "correct": 1,
+        "reasons": [
+          "別グループ同士は同時に実行できます。",
+          "同じリポジトリ内で設備を共有する実行を直列化し、進行中の試験を守れます。",
+          "新しい実行で進行中の試験が止まる可能性があります。",
+          "同時に使わない保証にはなりません。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
       }
     ]
   }
