@@ -760,6 +760,386 @@ window.itzukanIpaEditions = {
           "変更対象を示せます。指定外が完全に保たれたかも確認します。"
         ],
         "reference": "https://learn.microsoft.com/ja-jp/azure/ai-services/openai/how-to/dall-e"
+      },
+      {
+        "number": 41,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "Foundry SDKのAIProjectClientを初期化します。開発用と本番用で同名のモデルを使っているとき、どちらのプロジェクトに接続するかを指定する値は？",
+        "choices": [
+          "モデルの表示名",
+          "プロジェクトのエンドポイント",
+          "入力できるトークン数",
+          "利用者の質問文"
+        ],
+        "correct": 1,
+        "reasons": [
+          "同名のモデルは別のプロジェクトにも存在できます。",
+          "接続先のリソースとプロジェクトを示すURLです。",
+          "処理できる文章量の情報です。",
+          "モデルに渡す内容であり、接続先を特定する設定ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-foundry/quickstarts/get-started-code"
+      },
+      {
+        "number": 42,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "PythonでFoundry SDKを使う例にあるDefaultAzureCredentialの役割は？",
+        "choices": [
+          "モデルの回答を自動採点する",
+          "プロジェクトを新しく作る",
+          "環境で利用できる資格情報を使って認証する",
+          "モデルを自動で選ぶ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "認証と回答の評価は別です。",
+          "接続用の資格情報を渡すだけでプロジェクトは作成されません。",
+          "Azure Identityが利用可能な認証手段を順に試します。権限の付与は別途必要です。",
+          "モデルの選択は呼び出し側の設定です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-foundry/quickstarts/get-started-code"
+      },
+      {
+        "number": 43,
+        "category": "AIの概念と機能",
+        "prompt": "問い合わせが一日中ほぼ一定量あり、処理能力をあらかじめ確保したい。Microsoft Foundryのモデル展開で、処理能力の単位を事前に割り当てる方式は？",
+        "choices": [
+          "標準の従量課金だけ",
+          "バッチ処理",
+          "モデル名の変更",
+          "プロビジョニング済みの展開"
+        ],
+        "correct": 3,
+        "reasons": [
+          "使用量に応じて支払いますが、専用の処理能力をPTUで割り当てません。",
+          "非同期にまとめて処理する方式です。",
+          "処理能力の予約にはなりません。",
+          "PTUで処理能力を確保する方式です。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/ai-services/openai/how-to/deployment-types"
+      },
+      {
+        "number": 44,
+        "category": "AIの概念と機能",
+        "prompt": "社内方針で推論処理を指定した一つのAzureリージョン内に限定します。対象モデルは各方式に対応しています。どの展開を選びますか？",
+        "choices": [
+          "リージョン指定のStandard",
+          "Global Standard",
+          "Data Zone Standard",
+          "Global Batch"
+        ],
+        "correct": 0,
+        "reasons": [
+          "選んだリージョンで推論を処理します。",
+          "複数地域の基盤で処理される場合があります。",
+          "指定ゾーン内でもリージョンが複数あり得ます。",
+          "世界規模の非同期処理で、単一リージョンに限定できません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/ai-services/openai/how-to/deployment-types"
+      },
+      {
+        "number": 45,
+        "category": "AIの概念と機能",
+        "prompt": "検索用に保存した文書ベクトルをそのまま使い、質問との類似度を比較します。質問をベクトルにする際の適切な選択は？",
+        "choices": [
+          "次元数さえ同じなら無関係なモデルを使う",
+          "質問の文字コードを数値にして並べる",
+          "文書と同じ埋め込みモデルと次元設定を使う",
+          "文書ごとに別のモデルで質問を変換する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "同じ長さでも各次元の意味が一致する保証はありません。",
+          "意味の近さを表すベクトルと比較できません。",
+          "同じ表現空間で比較できます。",
+          "既存の文書ベクトルとの対応が崩れます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/ai-services/openai/concepts/understand-embeddings"
+      },
+      {
+        "number": 46,
+        "category": "AIの概念と機能",
+        "prompt": "毎週変わる商品規程を参照し、回答の根拠も示したい。モデルの重みを更新せず、質問のたびに関連資料を探して回答に使う方法は？",
+        "choices": [
+          "追加学習だけ",
+          "検索拡張生成（RAG）",
+          "出力上限の引き上げ",
+          "画像の解像度変更"
+        ],
+        "correct": 1,
+        "reasons": [
+          "モデルの重みを調整する方式で、質問時の資料検索とは異なります。",
+          "検索した内容を生成時の文脈に加えます。",
+          "最新資料を取得する手段にはなりません。",
+          "文書検索と回答生成を連携できません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/search/retrieval-augmented-generation-overview"
+      },
+      {
+        "number": 47,
+        "category": "AIの概念と機能",
+        "prompt": "「来週の予約を取り消したい」という発言から、実行したい操作を判定します。会話言語理解で「予約取消」に相当する要素は？",
+        "choices": [
+          "発話そのもの",
+          "日時のエンティティ",
+          "感情スコア",
+          "意図（インテント）"
+        ],
+        "correct": 3,
+        "reasons": [
+          "入力された文全体を指します。",
+          "「来週」という条件を表します。",
+          "好意的かどうかで取消操作は決まりません。",
+          "利用者が達成したい目的を表します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/ai-services/language-service/conversational-language-understanding/overview"
+      },
+      {
+        "number": 48,
+        "category": "AIの概念と機能",
+        "prompt": "数千件のアンケートを文章単位で肯定・否定・中立に分け、月別に割合を比較します。最も直接使える機能は？",
+        "choices": [
+          "翻訳",
+          "固有表現認識",
+          "感情分析",
+          "要約"
+        ],
+        "correct": 2,
+        "reasons": [
+          "言語を変えても評価は分類されません。",
+          "地名や組織名などを抽出します。",
+          "文章の評価傾向を判定します。",
+          "文を短くしても評価区分が付くとは限りません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/ai-services/language-service/sentiment-opinion-mining/overview"
+      },
+      {
+        "number": 49,
+        "category": "AIの概念と機能",
+        "prompt": "海外店舗の発表を英語の音声で受け取り、日本語の字幕をほぼリアルタイムに出したい。音声入力から別言語のテキストまでを扱う機能は？",
+        "choices": [
+          "音声翻訳",
+          "同一言語での文字起こしだけ",
+          "音声合成だけ",
+          "話者の識別だけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "話された内容を認識し、目的言語のテキストを生成できます。",
+          "英語の文字列が得られても日本語にはなりません。",
+          "文章を読み上げる処理です。",
+          "話者を区別しても翻訳はできません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/ai-services/speech-service/speech-translation"
+      },
+      {
+        "number": 50,
+        "category": "AIの概念と機能",
+        "prompt": "通販の各商品写真について、視覚に頼らず内容を把握できる短い説明文の下書きを作ります。画像から直接何を生成しますか？",
+        "choices": [
+          "物体の座標だけ",
+          "画像キャプション",
+          "画像内の文字だけ",
+          "画像の縮小版"
+        ],
+        "correct": 1,
+        "reasons": [
+          "位置の数値だけでは内容を説明できません。",
+          "写真の内容を自然な文で表します。公開前に商品との一致を確認します。",
+          "印字のない写真では商品の外観が伝わりません。",
+          "画像の大きさを変えても文章にはなりません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/ai-services/computer-vision/concept-describing-images"
+      },
+      {
+        "number": 51,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "Azure Speech SDKで長時間の講演を、途中に無音の区間があっても終了操作まで書き起こします。どの方式が適切ですか？",
+        "choices": [
+          "単発認識を最初に一度だけ呼ぶ",
+          "テキストを音声に変換する",
+          "最初の認識結果だけ保存する",
+          "連続認識で確定した発話を順次受け取る"
+        ],
+        "correct": 3,
+        "reasons": [
+          "一つの発話が終わると認識が終了します。",
+          "処理の向きが逆です。",
+          "後半の発言が記録されません。",
+          "発話が複数あっても停止まで認識を続けられます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/ai-services/speech-service/how-to-recognize-speech"
+      },
+      {
+        "number": 52,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "短い音声入力の処理結果がSpeech SDKのNoMatchでした。予約アプリではどう扱いますか？",
+        "choices": [
+          "空欄を正式な予約内容として確定する",
+          "必ず認証エラーだと表示する",
+          "認識できなかったと伝え、再入力を促す",
+          "前の利用者の入力を流用する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "利用者の意図を確認できていません。",
+          "NoMatchだけで接続の資格情報が原因とは判断できません。",
+          "有効な発話の認識結果が得られていません。",
+          "今回の発言を表す情報ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/ai-services/speech-service/how-to-recognize-speech"
+      },
+      {
+        "number": 53,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "音声入力対応のモデルに利用者の質問を音声のまま渡します。Chat Completionsで、音声データとその形式を含めるコンテンツの種類は？",
+        "choices": [
+          "input_audio",
+          "image_url",
+          "textだけ",
+          "出力音声のvoiceだけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "音声データと形式を指定する入力です。",
+          "画像を参照するための入力です。",
+          "文字起こしをしていない音声を通常の文章としては渡せません。",
+          "返す声の指定だけでは質問の音声が届きません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/foundry/openai/audio-completions-quickstart"
+      },
+      {
+        "number": 54,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "長い回答が完成する前から、届いた部分を順次チャット画面に表示します。対応するChat Completionsで選ぶ方法は？",
+        "choices": [
+          "応答全体を待ってから文字を一つずつ描く",
+          "同じ質問を何度も並列送信する",
+          "会話履歴を毎回削除する",
+          "ストリーミングで差分を順に表示する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "最初の表示まで回答全体を待つことになります。",
+          "別々の回答が生成され、一つの回答の続きにはなりません。",
+          "出力を受け取る方式は変わりません。",
+          "応答を小分けに受け取れます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/ai-services/openai/how-to/chatgpt"
+      },
+      {
+        "number": 55,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "問い合わせ文を自社独自の短い分類コードで返したい。少数例プロンプティングを試すには指示に何を追加しますか？",
+        "choices": [
+          "未分類の文章だけを数件",
+          "入力文と正しい分類コードの組を数件",
+          "担当部署の人数だけ",
+          "同じ指示文を数回複製"
+        ],
+        "correct": 1,
+        "reasons": [
+          "どのコードに対応するかが分かりません。",
+          "具体的な入出力例で分類方法と書式を示せます。",
+          "分類例になりません。",
+          "指示を繰り返しても入出力の手本は増えません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/ai-services/openai/concepts/prompt-engineering"
+      },
+      {
+        "number": 56,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "画像対応モデルで、倉庫の写真全体の大まかな色合いだけを判定します。細部よりも画像処理のトークン消費を抑えたい。detailにlowとhighを指定できるときの選択は？",
+        "choices": [
+          "highを指定する",
+          "同じ画像を複数回添付する",
+          "lowを指定する",
+          "出力文字数だけを減らす"
+        ],
+        "correct": 2,
+        "reasons": [
+          "細部を追加で処理するため消費が増える場合があります。",
+          "画像の入力が重複します。",
+          "低い解像度で十分な処理に適します。",
+          "画像入力の詳細度は変わりません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/ai-services/openai/how-to/gpt-with-vision"
+      },
+      {
+        "number": 57,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "請求書の明細を取り込みます。商品名と数量が行ごとに対応するように、列の見出しと行の構造も得たい。どの解析結果を利用しますか？",
+        "choices": [
+          "表のセルと行・列の位置情報",
+          "文書全体の文字数",
+          "ページごとの画像サイズ",
+          "請求書の合計金額だけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "同じ行の項目を関連付けられます。",
+          "明細の対応が分かりません。",
+          "セルの内容は含まれません。",
+          "個々の品目と数量は復元できません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/ai-services/content-understanding/document/overview"
+      },
+      {
+        "number": 58,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "研修動画の文字起こしで見つけた一文を押すと、該当する発話の開始位置へ移動させたい。字幕データの何を利用しますか？",
+        "choices": [
+          "話者の番号だけ",
+          "動画の総再生時間だけ",
+          "字幕の文字数だけ",
+          "該当区間の開始タイムスタンプ"
+        ],
+        "correct": 3,
+        "reasons": [
+          "同じ人が何度も話す場合に時刻を特定できません。",
+          "発話ごとの位置は分かりません。",
+          "読み上げ速度や無音の長さが異なります。",
+          "動画の再生位置と字幕を対応付けられます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/ai-services/content-understanding/video/overview"
+      },
+      {
+        "number": 59,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "旅費案内のエージェントに、申請規程を調べる機能だけを持たせたい。申請の登録や取消は業務担当者が行います。どの構成が適切ですか？",
+        "choices": [
+          "登録と取消の機能も付け、使わないよう文章で頼む",
+          "規程の参照に必要な読み取り機能だけを与える",
+          "規程を参照せずモデルの推測だけで答える",
+          "担当者の全権限を共用する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "不要な操作権限が残ります。",
+          "調査に必要な機能に絞り、業務データの変更権限を持たせません。",
+          "自社規程との照合ができません。",
+          "調査に不要な操作まで可能になります。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/ai-foundry/agents/overview"
+      },
+      {
+        "number": 60,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "テスト用のエージェントをアプリから呼び出します。同じ利用者の追加質問だけに過去のやり取りを引き継ぎたい。会話IDを使う構成で適切な管理方法は？",
+        "choices": [
+          "会話ごとにIDを分け、同じ会話の続きだけで再利用する",
+          "全利用者に一つの会話IDを使う",
+          "毎回新しい会話を作って履歴を渡さない",
+          "モデル名を会話IDの代わりにする"
+        ],
+        "correct": 0,
+        "reasons": [
+          "利用者と会話を対応させ、ほかの会話の文脈と分離します。",
+          "無関係なやり取りが混ざります。",
+          "直前のやり取りを参照できません。",
+          "利用するモデルが同じでも会話は別です。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/ai-foundry/agents/quickstart"
       }
     ]
   }
