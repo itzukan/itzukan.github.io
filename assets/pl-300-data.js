@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "ワークスペース内のコンテンツを作成・編集できます。"
         ],
         "reference": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-roles-new-workspaces"
+      },
+      {
+        "number": 61,
+        "category": "データのモデル化",
+        "prompt": "商品分類と商品名を行にしたマトリックスで、商品名の階層で集計している行だけに単価を出します。分類内の商品が1つでも分類の小計は空白にしたいとき、何を判定しますか？",
+        "choices": [
+          "商品名の種類数が1か",
+          "売上額が正か",
+          "ISINSCOPEで商品名が集計の階層に含まれるか",
+          "分類名が空白か"
+        ],
+        "correct": 2,
+        "reasons": [
+          "商品が1つの分類では小計でも成立します。",
+          "金額から行の階層は判断できません。",
+          "商品名でグループ化された行と分類だけの小計を区別できます。",
+          "分類名は商品行でも小計でも同じ値を持ち得ます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/dax/isinscope-function-dax"
+      },
+      {
+        "number": 62,
+        "category": "データの準備",
+        "prompt": "社内のSQL Serverに売上明細を残し、Power BIには全件を取り込まず、グラフの操作に応じて元のDBに問い合わせます。対応する接続方式は？",
+        "choices": [
+          "インポート",
+          "DirectQuery",
+          "CSVの手動取り込み",
+          "手入力のテーブル"
+        ],
+        "correct": 1,
+        "reasons": [
+          "モデルにデータをコピーして使う方式です。",
+          "表示に必要なクエリを元のデータソースに送れます。",
+          "取り込み時点のファイルを使い、操作ごとにDBへ問い合わせません。",
+          "入力した値だけが対象です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-directquery-about"
+      },
+      {
+        "number": 63,
+        "category": "データの準備",
+        "prompt": "Power Queryで整形途中のクエリを複数の完成クエリが参照します。途中の表だけをモデルに読み込まず、完成クエリの更新には使い続けたい。何をしますか？",
+        "choices": [
+          "途中のクエリの「読み込みを有効にする」をオフにする",
+          "完成クエリの更新を止める",
+          "途中の表をレポートで非表示にする",
+          "途中のクエリを削除する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "変換の定義を残し、途中の表自体の読み込みを省けます。",
+          "完成データまで更新されなくなります。",
+          "非表示にしてもモデルには表が残ります。",
+          "参照先がなくなります。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-include-in-report-refresh"
+      },
+      {
+        "number": 64,
+        "category": "データの準備",
+        "prompt": "注文番号ごとに1行の表があり、明細列には入れ子のテーブルがあります。注文Aには2件、Bには3件あります。明細列から商品名と数量を展開すると何行ですか？",
+        "choices": [
+          "2行",
+          "10行",
+          "6行",
+          "5行"
+        ],
+        "correct": 3,
+        "reasons": [
+          "展開前の注文数です。",
+          "選んだ2列は横に増えるため、行数は倍になりません。",
+          "別々の注文の明細を掛け合わせません。",
+          "明細ごとに1行になり、2＋3行です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/powerquery-m/table-expandtablecolumn"
+      },
+      {
+        "number": 65,
+        "category": "データの準備",
+        "prompt": "店舗名の列で「本店」だけを「中央店」に直し、「本店別館」はそのままにします。Power Queryの値の置換で必要な指定は？",
+        "choices": [
+          "先頭2文字を常に置換",
+          "文字列中のすべての「本店」を置換",
+          "「本店」を含む行を除外",
+          "セルの内容全体が一致する場合だけ置換"
+        ],
+        "correct": 3,
+        "reasons": [
+          "別館の名前まで変わります。",
+          "部分一致では本店別館にも適用されます。",
+          "置換対象の行自体が消えてしまいます。",
+          "完全に一致するセルだけが対象です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-query/replace-values"
+      },
+      {
+        "number": 66,
+        "category": "データの準備",
+        "prompt": "Power Queryで並べ替えた5行に、開始値10、増分5のインデックス列を付けました。5行目の値は？",
+        "choices": [
+          "30",
+          "35",
+          "25",
+          "14"
+        ],
+        "correct": 0,
+        "reasons": [
+          "最初が10で、そこから4回だけ5を足します。",
+          "5回足すと6行目の値です。",
+          "4行目の値です。",
+          "増分が1の場合の値です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-query/add-index-column"
+      },
+      {
+        "number": 67,
+        "category": "データのモデル化",
+        "prompt": "航空券の出発空港と到着空港をそれぞれ独立したスライサーで絞り、両方の条件を同時に適用します。どのモデルが適切ですか？",
+        "choices": [
+          "出発と到着を同じ1列に上書きする",
+          "出発空港の関係だけ作る",
+          "出発用と到着用に空港表を分け、各キーにアクティブな関係を作る",
+          "空港表を1つ置き、到着側を非アクティブのままにする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "2つの役割が区別できません。",
+          "到着側の絞り込みを伝えられません。",
+          "役割ごとの表がそれぞれ別の経路で航空券を絞れます。",
+          "非アクティブの関係は通常のフィルターを自動では伝えません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/guidance/relationships-active-inactive"
+      },
+      {
+        "number": 68,
+        "category": "データのモデル化",
+        "prompt": "初めて累計売上を作ります。あらかじめ用意された計算の種類と対象列を選び、生成されたDAX式も確認したい。何を使いますか？",
+        "choices": [
+          "データソースの資格情報",
+          "クイックメジャー",
+          "Power Queryの列の分割",
+          "レポートのテーマ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "接続時の本人確認に使います。",
+          "計算のひな形からメジャーを作成し、式を確認できます。",
+          "文字列などを分ける変換です。",
+          "配色などの見た目をそろえます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-quick-measures"
+      },
+      {
+        "number": 69,
+        "category": "データのモデル化",
+        "prompt": "売上、数量、粗利など多数の明示的メジャーに、同じ前年・前年比の計算を適用します。メジャーごとに似た式を増やさずに済む仕組みは？",
+        "choices": [
+          "計算列を明細ごとに追加する",
+          "計算グループに共通の計算項目を作る",
+          "メジャーの表示フォルダーを分ける",
+          "各メジャーの名前に前年と付ける"
+        ],
+        "correct": 1,
+        "reasons": [
+          "行ごとの値を増やしても、選択されたメジャーに共通の計算は適用されません。",
+          "計算項目を複数の明示的メジャーに再利用できます。",
+          "整理するだけで計算は共通化されません。",
+          "名前を変えても集計対象の期間は変わりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/analysis-services/tabular-models/calculation-groups"
+      },
+      {
+        "number": 70,
+        "category": "データのモデル化",
+        "prompt": "配送日数が1、2、4、21日の4件です。DAXのMEDIANで中央値を求めると何日ですか？",
+        "choices": [
+          "7日",
+          "2日",
+          "3日",
+          "4日"
+        ],
+        "correct": 2,
+        "reasons": [
+          "合計28を4で割った平均です。",
+          "中央の2つの値の小さい方です。",
+          "偶数件なので中央の2と4の平均です。",
+          "中央の2つの値の大きい方です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/dax/median-function-dax"
+      },
+      {
+        "number": 71,
+        "category": "データのモデル化",
+        "prompt": "インポートモデルには毎日の取引明細が数千万行あります。分析は必ず店舗別・月別の売上合計だけで、明細の参照は不要です。行数を大幅に減らす方法は？",
+        "choices": [
+          "取り込み前に店舗と年月で売上を集計する",
+          "店舗列を非表示にする",
+          "明細を日付順に並べる",
+          "日付を月名で表示する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "必要な粒度にまとめれば、店舗と年月の組み合わせごとに1行で済みます。",
+          "列を隠しても明細は残ります。",
+          "並べ替えても件数は同じです。",
+          "表示形式だけでは行数は変わりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/guidance/import-modeling-data-reduction"
+      },
+      {
+        "number": 72,
+        "category": "データの可視化と分析",
+        "prompt": "新しいレポートに会社指定の色とフォントをまとめて適用し、新しく追加するグラフにも同じ既定のスタイルを使います。何を用意しますか？",
+        "choices": [
+          "各グラフのスクリーンショット",
+          "集計用のメジャー",
+          "列のデータ型",
+          "共通のレポートテーマ"
+        ],
+        "correct": 3,
+        "reasons": [
+          "画像は新しいグラフの書式には反映されません。",
+          "値の計算に使うものです。",
+          "数値や文字列の扱いを指定します。",
+          "レポート全体の既定の配色や書式をまとめて指定できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-report-themes"
+      },
+      {
+        "number": 73,
+        "category": "データの可視化と分析",
+        "prompt": "毎月、全取引明細をA4のPDFにします。行が増えても複数ページにわたって全行を印刷し、各ページに列見出しを繰り返すには？",
+        "choices": [
+          "ページ分割されたレポート",
+          "カード1枚",
+          "ダッシュボードのタイル",
+          "スマホ用レイアウト"
+        ],
+        "correct": 0,
+        "reasons": [
+          "用紙に合わせた改ページや見出しの繰り返しを設定できます。",
+          "単一の指標表示が中心で明細全行の印刷には向きません。",
+          "概要の監視向けです。",
+          "小画面での配置を整える機能です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/paginated-reports/paginated-reports-report-builder-power-bi"
+      },
+      {
+        "number": 74,
+        "category": "データの可視化と分析",
+        "prompt": "レポートのページ名や順序を頻繁に変更します。移動用ボタンの表示名と並びも自動で追従させたい。何を置きますか？",
+        "choices": [
+          "ページ名を手入力したテキスト",
+          "固定画像",
+          "ページナビゲーター",
+          "数値スライサー"
+        ],
+        "correct": 2,
+        "reasons": [
+          "変更時に手で書き換える必要があります。",
+          "画像内の表示は自動で更新されません。",
+          "レポートのページ構成に合わせてボタンが更新されます。",
+          "データの範囲を絞る操作です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/create-reports/button-navigators"
+      },
+      {
+        "number": 75,
+        "category": "データの可視化と分析",
+        "prompt": "8店舗の月別売上を同じ形式で比較します。8本の線を1枚に重ねず、1つのビジュアル内に店舗ごとの折れ線グラフを格子状に並べる機能は？",
+        "choices": [
+          "累計のカード",
+          "店舗スライサーだけ",
+          "折れ線の凡例",
+          "スモールマルチプル"
+        ],
+        "correct": 3,
+        "reasons": [
+          "時系列の形を比較できません。",
+          "対象を選べますが、グラフは分割されません。",
+          "通常の凡例では同じ領域に複数の線が重なります。",
+          "店舗を分割の基準にすると、同じ指標を店舗別の小さな図で比較できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-small-multiples"
+      },
+      {
+        "number": 76,
+        "category": "データの可視化と分析",
+        "prompt": "キーボードでレポートを操作すると、見出しの次に最下部の表へ移ってしまいます。見た目の位置を変えず、先に上部のスライサーに移動させるには？",
+        "choices": [
+          "グラフの軸を反転する",
+          "タブ順序を調整する",
+          "行を昇順にする",
+          "背景色を変える"
+        ],
+        "correct": 1,
+        "reasons": [
+          "軸の向きとキーボードの移動順は別です。",
+          "フォーカスが移る順序を指定できます。",
+          "表のデータ順だけが変わります。",
+          "色は移動順に影響しません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-accessibility-creating-reports"
+      },
+      {
+        "number": 77,
+        "category": "データの可視化と分析",
+        "prompt": "商品ごとの売上合計を表に並べ、右隣のセルで過去12か月の推移を小さな折れ線として見せます。何を追加しますか？",
+        "choices": [
+          "スパークライン",
+          "合計行",
+          "商品名の並べ替え",
+          "単一の背景色"
+        ],
+        "correct": 0,
+        "reasons": [
+          "表やマトリックスの中で行別の推移を描けます。",
+          "全体の合計だけでは月ごとの動きが分かりません。",
+          "商品の順序を変えるだけです。",
+          "一色では12か月の増減の順序を表せません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-sparklines-tables"
+      },
+      {
+        "number": 78,
+        "category": "Power BIの管理と保護",
+        "prompt": "社内レポートに組織の「機密」区分を付け、対応する形式でエクスポートしたファイルにもその分類を引き継ぎたい。管理者が用意した何を使いますか？",
+        "choices": [
+          "レポートの背景画像",
+          "お気に入り登録",
+          "秘密度ラベル",
+          "タイトルの文字色"
+        ],
+        "correct": 2,
+        "reasons": [
+          "画像は情報保護の分類として認識されません。",
+          "個人の一覧から探しやすくする機能です。",
+          "対応するエクスポート先にも情報の分類を引き継げます。",
+          "色だけでは組織の分類は付きません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/enterprise/service-security-apply-data-sensitivity-labels"
+      },
+      {
+        "number": 79,
+        "category": "Power BIの管理と保護",
+        "prompt": "1つのPower BIアプリを営業部と経営企画部に配ります。アプリ内で案内するレポートの組み合わせを部署別に変えるには？",
+        "choices": [
+          "全ページの色を部署別にする",
+          "アプリに部署別の対象ユーザーを設定し、表示する項目を選ぶ",
+          "レポート名を短くする",
+          "部署ごとに更新時刻を変える"
+        ],
+        "correct": 1,
+        "reasons": [
+          "色は表示項目の指定になりません。",
+          "対象ユーザーごとにアプリの内容を構成できます。別途付与した直接アクセス権は個別に管理します。",
+          "名前を変えても全員に同じ一覧が表示されます。",
+          "更新時刻は配布内容を決めません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-create-distribute-apps"
+      },
+      {
+        "number": 80,
+        "category": "Power BIの管理と保護",
+        "prompt": "毎日午前6時に元データの更新が完了します。インポートしたモデルに毎朝7時ごろ新しいデータを取り込みたい。接続と資格情報は設定済みです。何を設定しますか？",
+        "choices": [
+          "レポートのメール配信を7時にする",
+          "日付の既定値を今日にする",
+          "利用者に画面を拡大してもらう",
+          "セマンティックモデルのスケジュール更新を毎日7時にする"
+        ],
+        "correct": 3,
+        "reasons": [
+          "メール配信だけでは元データを取り込み直しません。",
+          "絞り込み条件を変えても未取得の行は増えません。",
+          "表示倍率はデータの鮮度に影響しません。",
+          "指定した時間帯に定期的な取り込みを実行できます。開始時刻は前後することがあります。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-scheduled-refresh"
       }
     ]
   }
