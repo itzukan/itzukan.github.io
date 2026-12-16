@@ -1178,6 +1178,386 @@ window.itzukanIpaEditions = {
           "利用量から回答の意味は判定できません。"
         ],
         "reference": "https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/analytics-agent-evaluation-overview"
+      },
+      {
+        "number": 63,
+        "category": "Power Automate",
+        "prompt": "新店舗の準備で、設備部と広報部に同時に確認を依頼します。各部署の回答が届き次第、それぞれ別の台帳を更新します。どの構成が適切ですか？",
+        "choices": [
+          "設備部の回答を待ってから広報部に依頼する",
+          "部署ごとに並列分岐を作り、各分岐に承認と台帳更新を置く",
+          "全員の承認を待つ一つの処理の後で両台帳を更新する",
+          "最初の回答だけを両方の台帳に記録する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "広報部への依頼が遅れます。",
+          "各部署の回答に合わせて独立して台帳を更新できます。",
+          "片方が先に承認しても他方の回答を待つことになります。",
+          "後から回答した部署の判断が記録されません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-automate/parallel-modern-approvals"
+      },
+      {
+        "number": 64,
+        "category": "Power Automate",
+        "prompt": "出張申請では、直属の上司が承認した案件だけを役員に回します。上司が却下した案件の通知は役員に送りません。フローをどう組みますか？",
+        "choices": [
+          "上司と役員に同時に承認を依頼する",
+          "役員の承認後に上司へ回す",
+          "上司の回答後、結果にかかわらず役員へ回す",
+          "上司の承認結果で分岐し、承認時だけ役員に依頼する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "却下される案件も役員に届きます。",
+          "審査順が逆です。",
+          "順番を守るだけでは却下案件も進みます。",
+          "先に上司の判断を待ち、承認された案件だけを次の審査へ進めます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-automate/sequential-modern-approvals"
+      },
+      {
+        "number": 65,
+        "category": "ビジネス価値",
+        "prompt": "備品貸出アプリの試作を急いでいます。Power AppsのCopilotに「誰が何をいつ借りたかを管理したい」と伝えると、どんな作業の短縮を期待できますか？",
+        "choices": [
+          "社内規程への適合を保証する",
+          "全社員への公開承認を代行する",
+          "アプリとデータ構造のたたき台を作る",
+          "実在する貸出履歴を復元する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "提案が規程に合うかは確認が必要です。",
+          "試作と社内の公開判断は別です。",
+          "業務を文章で伝え、提案された画面やデータ構造を基に検討できます。",
+          "要望だけから実績は復元できません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/ai-overview"
+      },
+      {
+        "number": 66,
+        "category": "ビジネス価値",
+        "prompt": "自社の在庫照会用REST APIには既製のコネクタがありません。Power AppsとPower Automateの両方から同じ操作を再利用するには？",
+        "choices": [
+          "カスタムコネクタを作る",
+          "アプリの画面をコピーする",
+          "毎朝在庫表を印刷する",
+          "フローの実行履歴を共有する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "APIの操作を定義し、複数のアプリやフローで利用できます。",
+          "画面のコピーではフローから呼べません。",
+          "印刷後の在庫変動を反映できません。",
+          "履歴は過去の実行記録です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/connectors/custom-connectors/"
+      },
+      {
+        "number": 67,
+        "category": "Power Platform 環境",
+        "prompt": "取引先システムはDataverseの行IDを持ちませんが、全商品に重複しない商品コードがあります。連携時にこのコードで既存の行を特定する設定は？",
+        "choices": [
+          "商品コードをフォームの先頭に置く",
+          "商品コードを代替キーにする",
+          "商品コード順にビューを並べる",
+          "商品コードの表示名を変える"
+        ],
+        "correct": 1,
+        "reasons": [
+          "入力画面の配置は連携の照合条件になりません。",
+          "一意な業務上の値で行を参照できます。",
+          "並び順では一意性を保証できません。",
+          "列の見出しが変わるだけです。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-apps/maker/data-platform/define-alternate-keys-reference-records"
+      },
+      {
+        "number": 68,
+        "category": "Power Platform 環境",
+        "prompt": "顧客ごとに関連する複数の注文行の金額を合計し、顧客行に表示します。定期的な再計算で十分です。Dataverseで適切な列は？",
+        "choices": [
+          "自動番号列",
+          "複数行テキスト列",
+          "選択肢列",
+          "ロールアップ列"
+        ],
+        "correct": 3,
+        "reasons": [
+          "識別用の番号を発行します。",
+          "文章の保存用で、関連行を合計しません。",
+          "決められた候補から値を選びます。",
+          "関連行の数値を集計できます。反映には時間差があります。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-apps/maker/data-platform/define-rollup-fields"
+      },
+      {
+        "number": 69,
+        "category": "Power Platform 環境",
+        "prompt": "顧客の住所が誤って更新されました。Dataverseで誰がいつどの値から変更したかを後から調べたい。事前に必要な設定は？",
+        "choices": [
+          "住所を一覧の先頭にする",
+          "担当者名でビューを絞る",
+          "環境と対象テーブル、住所列の監査を有効にする",
+          "住所を必須入力にする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "表示位置は履歴の記録に関係しません。",
+          "担当者と変更者が同じとは限りません。",
+          "対象の変更を監査履歴に残せます。設定前の履歴は復元できません。",
+          "空欄は防げても変更前の値は残りません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-platform/admin/manage-dataverse-auditing"
+      },
+      {
+        "number": 70,
+        "category": "Power Platform 環境",
+        "prompt": "修理の受付行を追加するたびに「REP-」に続く番号を自動で発行したい。欠番は許容します。Dataverseのどの列を使いますか？",
+        "choices": [
+          "自動番号列",
+          "通貨列",
+          "日付列",
+          "検索列"
+        ],
+        "correct": 0,
+        "reasons": [
+          "接頭辞と連番を組み合わせた書式を設定できます。",
+          "金額の保存用です。",
+          "同じ日に複数の受付が発生します。",
+          "別の行を参照するための列です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-apps/maker/data-platform/autonumber-fields"
+      },
+      {
+        "number": 71,
+        "category": "Power Apps",
+        "prompt": "現行の紙の申請書と業務の説明があります。Power Appsで、画面を作り込む前に利用者の役割や必要なデータ、アプリとフローの構成案をまとめたい。何から始めますか？",
+        "choices": [
+          "完成アプリの共有先を選ぶ",
+          "ギャラリーの行の高さを調整する",
+          "実行履歴で失敗を探す",
+          "プランに業務の説明と申請書の画像を渡す"
+        ],
+        "correct": 3,
+        "reasons": [
+          "まだ配布するアプリがありません。",
+          "一覧の見た目だけを調整する作業です。",
+          "設計前には実行結果がありません。",
+          "プランでは業務の説明や画像から複数の要素を含む解決案を検討できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-apps/maker/plan-designer/plan-designer"
+      },
+      {
+        "number": 72,
+        "category": "Power Apps",
+        "prompt": "点検記録を選ぶと詳細が開きます。この画面では値を閲覧するだけで、入力欄や保存操作は不要です。キャンバスアプリでこの用途専用のコントロールは？",
+        "choices": [
+          "ボタン",
+          "表示フォーム",
+          "テキスト入力",
+          "カメラ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "押したときに処理を実行する部品です。",
+          "選んだ1件の各項目を読み取り専用で表示できます。",
+          "文字を入力するための部品です。",
+          "画像を撮影します。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/controls/control-form-detail"
+      },
+      {
+        "number": 73,
+        "category": "Power Apps",
+        "prompt": "モデル駆動型アプリで、責任者が未対応案件の一覧と担当別の件数グラフを同じ画面で見たい。何を構成しますか？",
+        "choices": [
+          "ダッシュボード",
+          "単一の選択肢列",
+          "簡易作成フォーム",
+          "主キー"
+        ],
+        "correct": 0,
+        "reasons": [
+          "一覧やグラフを組み合わせて配置できます。",
+          "1項目の値を選ぶ設定です。",
+          "新しい行の入力が目的です。",
+          "行の識別に使います。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/create-edit-dashboards"
+      },
+      {
+        "number": 74,
+        "category": "Power Apps",
+        "prompt": "倉庫でスマホ版Power Appsを使い、箱のQRコードから商品コードを読み取ります。写真を保存せず、コードの値を直接得たい。使う部品は？",
+        "choices": [
+          "ペン入力",
+          "スライダー",
+          "バーコードリーダー",
+          "画像表示"
+        ],
+        "correct": 2,
+        "reasons": [
+          "手書きの線を受け取ります。",
+          "範囲内の数値を選ぶ部品です。",
+          "対応端末でQRコードを読み、値を取得できます。",
+          "画像を見せる部品で、コードは解析しません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/controls/control-barcodereader"
+      },
+      {
+        "number": 75,
+        "category": "Power Apps",
+        "prompt": "スマホから故障報告を作ります。その場で撮影する場合と、昨日撮った写真を端末から選ぶ場合の両方に対応するキャンバスアプリの部品は？",
+        "choices": [
+          "PDFビューアー",
+          "画像の追加",
+          "カメラだけ",
+          "ラベル"
+        ],
+        "correct": 1,
+        "reasons": [
+          "PDFを閲覧するための部品です。",
+          "端末で新しく撮影するか、保存済み画像を選べます。",
+          "新規撮影だけでは昨日の写真を選べません。",
+          "文字を表示します。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/controls/control-add-picture"
+      },
+      {
+        "number": 76,
+        "category": "Power Automate",
+        "prompt": "毎朝の集計フローが昨日だけ失敗しました。どの処理で止まり、何が返されたかを最初に調べる場所は？",
+        "choices": [
+          "今日の集計ファイルの表紙",
+          "フローの所有者一覧",
+          "次回の実行予定",
+          "実行履歴で昨日の失敗回を開く"
+        ],
+        "correct": 3,
+        "reasons": [
+          "今日の出力から昨日のエラーは特定できません。",
+          "管理者は分かっても失敗箇所は分かりません。",
+          "予定は過去の実行結果を示しません。",
+          "失敗したアクションとエラーの内容を確認できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-automate/fix-flow-failures"
+      },
+      {
+        "number": 77,
+        "category": "Power Automate",
+        "prompt": "Power Automate for desktopのCopilotが利用できる環境です。既存フローに「集計後にファイル名へ日付を付ける」処理を追加したい。自然言語で作成を支援してもらう方法は？",
+        "choices": [
+          "追加したい処理を説明し、提案された手順を確認する",
+          "フロー名に要望を書く",
+          "実行履歴の表示期間を変更する",
+          "フローを共有する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "既存のデスクトップフローへの手順追加を支援できます。実行前に内容を確認します。",
+          "名称の変更では処理は増えません。",
+          "過去の表示範囲しか変わりません。",
+          "共有しても処理内容は変わりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-automate/desktop-flows/copilot-in-power-automate-for-desktop"
+      },
+      {
+        "number": 78,
+        "category": "Copilot Studio",
+        "prompt": "Copilot Studioで希望の受取日を尋ね、後で確認文に同じ日付を差し込みたい。回答を受け取る構成は？",
+        "choices": [
+          "条件ノードで未入力の値を比較する",
+          "トピックを終了する",
+          "質問ノードで日付を受け取り変数に保存する",
+          "メッセージノードで質問文を表示するだけ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "比較前に値の取得が必要です。",
+          "日付を受け取る前に処理が終わります。",
+          "利用者の応答を後から参照できます。",
+          "表示だけでは回答を変数に保存できません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-ask-a-question"
+      },
+      {
+        "number": 79,
+        "category": "Copilot Studio",
+        "prompt": "受取方法は変数に保存済みです。店頭なら店舗名、配送なら住所を聞くように同じトピック内で進み方を変えます。何を使いますか？",
+        "choices": [
+          "公開チャネル",
+          "分析画面",
+          "ナレッジソース",
+          "条件ノード"
+        ],
+        "correct": 3,
+        "reasons": [
+          "利用者が会話する場所の設定です。",
+          "利用状況を見る画面です。",
+          "回答の根拠となる情報を供給します。",
+          "変数の値を比較して会話を分岐できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-using-conditions"
+      },
+      {
+        "number": 80,
+        "category": "Copilot Studio",
+        "prompt": "受付番号を取得済みです。利用者に番号を伝え、返答を求めずに次の案内へ進むには？",
+        "choices": [
+          "別の公開チャネルを追加する",
+          "メッセージノードに番号の変数を挿入する",
+          "質問ノードで番号を入力してもらう",
+          "変数の値を消去する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "案内の内容は変わりません。",
+          "保存済みの番号を文章に含めて送れます。",
+          "取得済みの値を利用者が再入力することになります。",
+          "表示に使う値が失われます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-send-message"
+      },
+      {
+        "number": 81,
+        "category": "Copilot Studio",
+        "prompt": "トピックの編集後、公開前に設定漏れなどのエラーがあるノードを探したい。会話を一つずつ試す前に使える機能は？",
+        "choices": [
+          "公開チャネル一覧",
+          "会話の履歴を削除する操作",
+          "トピックチェッカー",
+          "利用者の満足度集計"
+        ],
+        "correct": 2,
+        "reasons": [
+          "配信先の確認用です。",
+          "履歴を消しても設定の検査はできません。",
+          "トピックの構成上のエラーを検出します。応答品質は別途テストします。",
+          "過去の評価から設定漏れの場所は特定できません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-topic-management"
+      },
+      {
+        "number": 82,
+        "category": "Copilot Studio",
+        "prompt": "店舗選択で「駅前店」「えきまえてん」「駅前」を同じ店舗として受け取りたい。候補店は固定です。Copilot Studioで何を設定しますか？",
+        "choices": [
+          "閉じたリストのエンティティで駅前店に同義語を登録する",
+          "各表記を別々の店舗として登録する",
+          "応答の日付形式を変える",
+          "店舗ごとに公開チャネルを増やす"
+        ],
+        "correct": 0,
+        "reasons": [
+          "異なる表記を一つの候補に対応付けられます。",
+          "同じ店舗が別の値として扱われます。",
+          "店舗名の表記ゆれには作用しません。",
+          "会話の配信先では表記を統一できません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-entities-slot-filling"
       }
     ]
   }
