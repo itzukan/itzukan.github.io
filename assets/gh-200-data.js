@@ -380,6 +380,386 @@ window.itzukanIpaEditions = {
           "ログを保持しても依存ファイルは復元されません。"
         ],
         "reference": "https://docs.github.com/en/actions/concepts/workflows-and-actions/dependency-caching"
+      },
+      {
+        "number": 21,
+        "category": "ワークフローの作成と管理",
+        "prompt": "複数OSのテストで一つが失敗しても、残りを中止せず全組み合わせの結果を集めたい。失敗自体は失敗として扱う。調整するのは？",
+        "choices": [
+          "同時実行数を1にする",
+          "マトリックスのfail-fastを無効にする",
+          "失敗したOSを対象外にする",
+          "すべての失敗を許容する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "同時実行数を減らしても失敗時の中止条件は変わりません。",
+          "ほかの組み合わせの中止を防ぎつつ、失敗したジョブの結果は残ります。",
+          "そのOSの結果が集まりません。",
+          "失敗を全体の判定に反映したい条件に合いません。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      },
+      {
+        "number": 22,
+        "category": "実行とトラブルシューティング",
+        "prompt": "ワークフロー内で失敗するステップは特定できたが、通常ログでは処理の詳細が不足している。次回、そのステップの出力を詳しくするための機能は？",
+        "choices": [
+          "成果物の保持期間延長",
+          "ジョブの表示名変更",
+          "ステップのデバッグログ",
+          "ランナーグループの追加"
+        ],
+        "correct": 2,
+        "reasons": [
+          "保存期間を延ばしても出力内容は増えません。",
+          "表示を変えても診断情報は増えません。",
+          "ステップの実行に関する詳しい記録を得るための機能です。",
+          "実行環境の管理単位を増やしてもログの詳しさは変わりません。"
+        ],
+        "reference": "https://docs.github.com/en/actions/how-tos/monitor-workflows/enable-debug-logging"
+      },
+      {
+        "number": 23,
+        "category": "ワークフローの作成と管理",
+        "prompt": "mainへのプッシュのうち、説明書フォルダー内に変更がある場合だけ文書検査を始めたい。起動条件はどう組み合わせますか？",
+        "choices": [
+          "プッシュに対しブランチと変更パスの両方を絞る",
+          "ブランチだけをmainに絞る",
+          "変更パスだけを説明書フォルダーに絞る",
+          "毎晩同じ時刻に実行する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "両方のフィルターを指定すると、両条件を満たす変更が対象です。",
+          "説明書に変更がないときも起動します。",
+          "別ブランチで説明書を変更した場合も対象です。",
+          "変更がない日も起動し、変更の直後には限りません。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      },
+      {
+        "number": 24,
+        "category": "ワークフローの作成と管理",
+        "prompt": "ビルドで決まる短い版番号を、後続の別ジョブで配布ファイルの表示名に使いたい。ファイルを作らず値を直接渡すには？",
+        "choices": [
+          "ビルドのステップ内だけで変数にする",
+          "ビルドのログに表示するだけ",
+          "後続ジョブの表示名を固定する",
+          "ビルドのジョブ出力として公開し、依存するジョブから参照する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "そのステップを離れた別ジョブには引き継がれません。",
+          "人は読めますが後続ジョブの入力には自動で入りません。",
+          "実行ごとに決まる版番号を反映できません。",
+          "先行ジョブが出力した値を依存先から読み取れます。"
+        ],
+        "reference": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/pass-job-outputs"
+      },
+      {
+        "number": 25,
+        "category": "ワークフローの作成と管理",
+        "prompt": "テスト後、合格数と所要時間の表を実行の概要画面に表示したい。利用者にファイルをダウンロードさせず、Markdownで載せる機能は？",
+        "choices": [
+          "リポジトリのトピック",
+          "ジョブサマリー",
+          "依存関係のキャッシュ",
+          "ジョブ出力"
+        ],
+        "correct": 1,
+        "reasons": [
+          "リポジトリの分類用で、実行ごとの集計欄ではありません。",
+          "実行の概要にステップから追加した表をまとめて表示できます。",
+          "次の実行でファイルを再利用する仕組みです。",
+          "後続ジョブに値を渡せますが、概要に表は作られません。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      },
+      {
+        "number": 26,
+        "category": "ワークフローの作成と管理",
+        "prompt": "Linux上の結合テストで、毎回空のデータベースを用意し、ジョブが終われば破棄したい。テスト本体から接続する一時的な依存先を用意する機能は？",
+        "choices": [
+          "実行ログ",
+          "環境の承認者",
+          "マトリックスの除外設定",
+          "サービスコンテナ"
+        ],
+        "correct": 3,
+        "reasons": [
+          "実行内容の記録で、接続先は用意しません。",
+          "処理を開始してよいか判断する役割です。",
+          "特定の組み合わせを実行対象から外す設定です。",
+          "ジョブごとに依存サービスを起動し、終了時にコンテナを片付けられます。"
+        ],
+        "reference": "https://docs.github.com/en/actions/concepts/use-cases/about-service-containers"
+      },
+      {
+        "number": 27,
+        "category": "実行とトラブルシューティング",
+        "prompt": "保守期間だけ定期レポートのワークフローを止めたい。定義ファイルを編集せず、ほかの検査は継続するには？",
+        "choices": [
+          "リポジトリ全体のActionsを無効化する",
+          "定義ファイルを削除する",
+          "対象ワークフローだけを無効化し、保守後に再度有効化する",
+          "直近の実行だけをキャンセルする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ほかの検査にも影響します。",
+          "定義を残す要件を満たしません。",
+          "定義を残したまま対象の起動を止め、後から再開できます。",
+          "次の予定時刻にはまた起動します。"
+        ],
+        "reference": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows"
+      },
+      {
+        "number": 28,
+        "category": "実行とトラブルシューティング",
+        "prompt": "新しいプロジェクトが標準の検査手順から出発し、導入後は各チームが独立して定義を編集したい。元の更新を自動で受け取る必要はない。何を配りますか？",
+        "choices": [
+          "ワークフローテンプレート",
+          "中央で管理する再利用可能なワークフローの呼び出しだけ",
+          "以前の実行ログ",
+          "実行状況バッジ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "作成時にひな形をコピーした後、各チームが自分の定義を変更できます。",
+          "共通処理の本体は呼び出し先にあり、各チームの手元に複製されません。",
+          "実行結果の記録であり、開始用の定義ではありません。",
+          "検査の状態を知らせる表示です。"
+        ],
+        "reference": "https://docs.github.com/en/actions/concepts/workflows-and-actions/reusing-workflow-configurations"
+      },
+      {
+        "number": 29,
+        "category": "実行とトラブルシューティング",
+        "prompt": "リポジトリのREADMEに、現在のリリース用ブランチでのテスト成否を自動で表示したい。既定ブランチは別にあります。何を載せますか？",
+        "choices": [
+          "先週の成功画面の画像",
+          "特定の実行番号のログへのリンク",
+          "対象ブランチを指定したワークフローのステータスバッジ",
+          "ブランチ指定のない既定のバッジ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "撮影後に結果が変わっても画像は変わりません。",
+          "一回の記録だけを指すため最新の成否は表示できません。",
+          "ワークフローの対象をリリース用ブランチに絞った状態表示になります。",
+          "通常は既定ブランチの状態が表示されます。"
+        ],
+        "reference": "https://docs.github.com/en/actions/how-tos/monitor-workflows/add-a-status-badge"
+      },
+      {
+        "number": 30,
+        "category": "アクションの作成と保守",
+        "prompt": "自作アクションの任意入力「言語」は、利用者が省略した場合だけ日本語にしたい。入力の仕様として定義するものは？",
+        "choices": [
+          "出力の項目名",
+          "その入力の既定値",
+          "アクションのアイコン",
+          "入力欄の説明文だけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "処理後に返す項目で、入力の補完には使いません。",
+          "入力を省略したときに使う値を指定できます。",
+          "見た目の指定で値には影響しません。",
+          "読み手には伝わりますが値は設定されません。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      },
+      {
+        "number": 31,
+        "category": "アクションの作成と保守",
+        "prompt": "独自の検査アクションを試すと、ログには「不合格」と表示されてもステップは成功扱いです。失敗を許容する設定はありません。通常の終了コードで失敗を伝えるには？",
+        "choices": [
+          "不合格のときにも0で終了する",
+          "ログの文字を大きくする",
+          "実行時間を短くする",
+          "検査不合格のときに0以外の終了コードを返す"
+        ],
+        "correct": 3,
+        "reasons": [
+          "0は通常、処理の成功を表します。",
+          "メッセージの見た目では終了状態は変わりません。",
+          "短時間で終わることと合否は別の情報です。",
+          "GitHub Actionsは0以外を失敗として扱います。"
+        ],
+        "reference": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/set-exit-codes"
+      },
+      {
+        "number": 32,
+        "category": "アクションの作成と保守",
+        "prompt": "Linuxランナーで使う社内アクションが特定のOSライブラリに依存する。処理と一緒に実行環境もイメージとして配布したい。どの形式が合いますか？",
+        "choices": [
+          "Dockerコンテナアクション",
+          "JavaScriptアクション単体",
+          "複合アクションのステップ一覧だけ",
+          "ワークフローの状態バッジ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "必要なライブラリを含むイメージでアクションの動作環境を定義できます。",
+          "ランナー上で直接実行され、OS環境をイメージで配布する形式ではありません。",
+          "処理をまとめるだけではOSライブラリまで同梱できません。",
+          "結果の表示であり、処理を配布しません。"
+        ],
+        "reference": "https://docs.github.com/en/actions/concepts/workflows-and-actions/custom-actions"
+      },
+      {
+        "number": 33,
+        "category": "アクションの作成と保守",
+        "prompt": "公開用の自作アクションをGitHub Marketplaceに掲載したい。ほかの条件を満たしているとして、リポジトリの公開範囲に関する要件は？",
+        "choices": [
+          "利用例を別の公開リポジトリに置けば本体は非公開でよい",
+          "掲載するアクションのリポジトリが公開されている",
+          "組織内限定ならそのまま掲載できる",
+          "非公開でも説明文だけを公開すればよい"
+        ],
+        "correct": 1,
+        "reasons": [
+          "利用例の置き場所は本体の公開範囲を変えません。",
+          "掲載する本体の公開リポジトリが必要です。",
+          "組織内での共有と一般向けの掲載には異なる条件があります。",
+          "説明文の公開だけでは本体の公開要件を満たしません。"
+        ],
+        "reference": "https://docs.github.com/en/actions/how-tos/create-and-publish-actions/publish-in-github-marketplace"
+      },
+      {
+        "number": 34,
+        "category": "組織での運用管理",
+        "prompt": "セルフホストランナーの一覧で、ある1台の状態はIdleです。この表示から分かることは？",
+        "choices": [
+          "GitHubに接続済みで、ジョブを受け付けられる状態",
+          "現在ジョブを実行している",
+          "GitHubとの接続が切れている",
+          "待機中の全ジョブがこの1台で実行可能"
+        ],
+        "correct": 0,
+        "reasons": [
+          "待機状態を表します。実際の割り当てにはラベルなどの条件も関係します。",
+          "実行中はActiveと表示されます。",
+          "接続していない状態はOfflineです。",
+          "待機中でも、ジョブの指定に合わなければ割り当てられません。"
+        ],
+        "reference": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/monitor-and-troubleshoot"
+      },
+      {
+        "number": 35,
+        "category": "組織での運用管理",
+        "prompt": "GitHubホステッドランナーの更新前後でビルド結果が変わった。昨日の実行で実際に使われたイメージに入っていたツールの版を確認したい。どこを見ますか？",
+        "choices": [
+          "今日の最新イメージの一覧だけを見る",
+          "開発者のPCのツール一覧を確認する",
+          "ジョブの所要時間を比べる",
+          "昨日の実行ログのSet up jobから、そのイメージのソフトウェア一覧を開く"
+        ],
+        "correct": 3,
+        "reasons": [
+          "昨日と今日のイメージは異なる可能性があります。",
+          "手元の構成はホステッドランナーと一致するとは限りません。",
+          "時間だけではツールの版を特定できません。",
+          "実行時のイメージに対応する情報をたどれます。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners"
+      },
+      {
+        "number": 36,
+        "category": "組織での運用管理",
+        "prompt": "ステージングと本番で接続用の秘密情報を別々に管理し、各配布ジョブには対象環境の値だけを提供したい。保管単位はどれですか？",
+        "choices": [
+          "README内の一覧",
+          "ジョブの表示名",
+          "各環境のシークレット",
+          "全組織共通の構成変数"
+        ],
+        "correct": 2,
+        "reasons": [
+          "リポジトリを読める人に値が見えてしまいます。",
+          "実行画面に表示する文字列は秘密の保管場所ではありません。",
+          "環境ごとに別の値を保存し、その環境を参照するジョブに提供できます。",
+          "構成変数は機密情報を保管する用途に適しません。"
+        ],
+        "reference": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets"
+      },
+      {
+        "number": 37,
+        "category": "組織での運用管理",
+        "prompt": "組織で利用する外部アクションを審査済みのものに統一したい。企業側から設定が許可されているとき、どこで利用可能なアクションを制限しますか？",
+        "choices": [
+          "リポジトリの説明文",
+          "実行ログの保存期間",
+          "組織のActionsポリシー",
+          "ランナーの画面表示用の名前"
+        ],
+        "correct": 2,
+        "reasons": [
+          "方針を文章で伝えても利用制限としては適用されません。",
+          "記録の保管期間と実行できる処理の範囲は別です。",
+          "組織で許可するアクションや再利用可能なワークフローの範囲を設定できます。",
+          "識別用の名前では利用する部品を制限できません。"
+        ],
+        "reference": "https://docs.github.com/en/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization"
+      },
+      {
+        "number": 38,
+        "category": "安全性と効率化",
+        "prompt": "外部アクションをレビューした。次回もレビュー時と同じコミットを参照するため、参照先としてどれを記録しますか？",
+        "choices": [
+          "確認済みコミットの完全なSHA",
+          "既定ブランチの名前",
+          "メジャー版のタグだけ",
+          "リリースの表示タイトル"
+        ],
+        "correct": 0,
+        "reasons": [
+          "完全なSHAはレビューしたコミットそのものを識別します。",
+          "ブランチの先頭は更新されます。",
+          "タグは別のコミットに移されることがあります。",
+          "表示用のタイトルはコミットを固定する指定ではありません。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/security/secure-use"
+      },
+      {
+        "number": 39,
+        "category": "安全性と効率化",
+        "prompt": "クラウドへの配布で長期のアクセスキーを保存せず、信頼されたワークフローだけに短時間の権限を与えたい。GitHub Actionsとクラウドの間で使う仕組みは？",
+        "choices": [
+          "成果物の保持期限",
+          "依存ライブラリの固定",
+          "ジョブの最大実行時間",
+          "OpenID Connectによる信頼連携"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ファイルが残る期間で、権限の発行方法ではありません。",
+          "ライブラリの版をそろえる仕組みです。",
+          "ジョブを短くしても保存した長期キーの有効期間は変わりません。",
+          "クラウド側がワークフローの身元と信頼条件を確認し、短期の認証情報を発行できます。"
+        ],
+        "reference": "https://docs.github.com/en/actions/concepts/security/openid-connect"
+      },
+      {
+        "number": 40,
+        "category": "安全性と効率化",
+        "prompt": "同じワークフローで検査と配布が別ジョブとして動きます。GitHubが自動発行するGITHUB_TOKENの扱いとして正しいものは？",
+        "choices": [
+          "リポジトリを削除するまで有効な共通の鍵になる",
+          "ジョブごとに発行され、ジョブの終了時にはそのトークンも失効する",
+          "最初の発行後はすべての実行で同じ値を使い続ける",
+          "開発者個人が作ったトークンを自動でコピーする"
+        ],
+        "correct": 1,
+        "reasons": [
+          "リポジトリが存在していてもジョブが終わると失効します。",
+          "有効期間が限られたジョブ単位のトークンです。",
+          "実行をまたいで同じ値を使う固定の認証情報ではありません。",
+          "個人のアクセストークンとは別にGitHubが発行します。"
+        ],
+        "reference": "https://docs.github.com/en/actions/concepts/security/github_token"
       }
     ]
   }
