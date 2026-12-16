@@ -380,6 +380,386 @@ window.itzukanIpaEditions = {
         "correct": 3,
         "reference": "https://learn.microsoft.com/ja-jp/purview/dlp-learn-about-dlp",
         "category": "コンプライアンス"
+      },
+      {
+        "number": 21,
+        "category": "セキュリティ対策",
+        "prompt": "社員に貸し出したノートPCで発生した警告について、端末ごとの活動履歴を追って調査したい。EDRを提供する製品は？",
+        "choices": [
+          "Microsoft Defender for Endpoint",
+          "Microsoft Defender for Cloud",
+          "Microsoft Defender for Office 365",
+          "Microsoft Defender for Cloud Apps"
+        ],
+        "correct": 0,
+        "reasons": [
+          "端末の検出と対応（EDR）で、PC上の活動を時系列に調べられます。",
+          "クラウド上のリソースの設定評価やワークロード保護が中心です。",
+          "メールや共同作業を保護し、添付ファイルの安全性を確認します。",
+          "クラウドアプリの利用状況を可視化し、未把握のサービスを発見できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint"
+      },
+      {
+        "number": 22,
+        "category": "セキュリティ対策",
+        "prompt": "取引先から届くメールの添付ファイルに「安全な添付ファイル」機能を適用したい。どの製品に含まれますか？",
+        "choices": [
+          "Microsoft Defender for Endpoint",
+          "Microsoft Defender for Cloud",
+          "Microsoft Defender for Office 365",
+          "Microsoft Defender for Cloud Apps"
+        ],
+        "correct": 2,
+        "reasons": [
+          "端末の検出と対応（EDR）で、PC上の活動を時系列に調べられます。",
+          "クラウド上のリソースの設定評価やワークロード保護が中心です。",
+          "メールや共同作業を保護し、添付ファイルの安全性を確認します。",
+          "クラウドアプリの利用状況を可視化し、未把握のサービスを発見できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/defender-office-365/mdo-about"
+      },
+      {
+        "number": 23,
+        "category": "セキュリティ対策",
+        "prompt": "社員が業務で利用している未申請のクラウドサービスを把握したい。Cloud Discoveryを使える製品は？",
+        "choices": [
+          "Microsoft Defender for Endpoint",
+          "Microsoft Defender for Cloud",
+          "Microsoft Defender for Office 365",
+          "Microsoft Defender for Cloud Apps"
+        ],
+        "correct": 3,
+        "reasons": [
+          "端末の検出と対応（EDR）で、PC上の活動を時系列に調べられます。",
+          "クラウド上のリソースの設定評価やワークロード保護が中心です。",
+          "メールや共同作業を保護し、添付ファイルの安全性を確認します。",
+          "クラウドアプリの利用状況を可視化し、未把握のサービスを発見できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/defender-cloud-apps/what-is-defender-for-cloud-apps"
+      },
+      {
+        "number": 24,
+        "category": "Microsoft Entra",
+        "prompt": "社内のActive Directoryで管理する社員が、同じIDでクラウドの業務アプリも使えるようにします。この構成を何と呼びますか？",
+        "choices": [
+          "ゲスト招待",
+          "ハイブリッドID",
+          "デバイス登録",
+          "匿名アクセス"
+        ],
+        "correct": 1,
+        "reasons": [
+          "外部の利用者を迎える仕組みです。",
+          "社内とクラウドをまたいで一つのIDを利用します。",
+          "端末を組織に関連付けます。",
+          "社員のIDを使わない方式です。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/entra/identity/hybrid/whatis-hybrid-identity"
+      },
+      {
+        "number": 25,
+        "category": "Microsoft Entra",
+        "prompt": "普段と異なるサインインをリスク別に並べ、どの利用者を優先して確認するか決めたい。どの機能がリスクを検出しますか？",
+        "choices": [
+          "アクセスレビュー",
+          "条件付きアクセス",
+          "PIM",
+          "Microsoft Entra ID Protection"
+        ],
+        "correct": 3,
+        "reasons": [
+          "参加や権限の継続が必要かを見直します。",
+          "検出済みのリスクを条件にアクセスを制御します。",
+          "特権ロールの有効化を管理します。",
+          "ユーザーやサインインのリスクを検出し、調査に役立てます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/entra/id-protection/overview-identity-protection"
+      },
+      {
+        "number": 26,
+        "category": "Microsoft Entra",
+        "prompt": "担当者にMicrosoft Entraのグループ管理を任せたい。職務に必要な操作をまとめて割り当てる単位は？",
+        "choices": [
+          "Microsoft Entra ロール",
+          "Azureの仮想マシン共同作成者ロール",
+          "秘密度ラベル",
+          "認証方法"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ディレクトリで実行できる操作をまとめて付与します。",
+          "仮想マシンの管理に使います。",
+          "文書などの機密性を示します。",
+          "利用者本人であることを確認する手段です。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/custom-overview"
+      },
+      {
+        "number": 27,
+        "category": "Microsoft Entra",
+        "prompt": "社員が会社のブランド名を含む単純なパスワードを選ぶのを減らしたい。自社特有の単語をどこに登録しますか？",
+        "choices": [
+          "信頼済みの場所",
+          "アプリの公開元ドメイン",
+          "カスタム禁止パスワードリスト",
+          "アクセスレビューの対象グループ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "接続元の場所をアクセス判断に使います。",
+          "アプリの提供元に関する情報です。",
+          "組織固有の用語をパスワード評価に加えます。",
+          "メンバーの継続可否を審査する範囲です。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-password-ban-bad"
+      },
+      {
+        "number": 28,
+        "category": "Microsoft Entra",
+        "prompt": "複数企業が使うアプリを自社テナントでも利用します。自社内でそのアプリを表し、権限を付与する対象となるのは？",
+        "choices": [
+          "アプリケーション オブジェクト",
+          "サービス プリンシパル",
+          "ゲスト ユーザー",
+          "デバイス オブジェクト"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ホームテナントにあるアプリの定義です。",
+          "各テナント内でアプリを表すIDです。",
+          "外部の人を表します。",
+          "登録された端末を表します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/entra/identity-platform/app-objects-and-service-principals"
+      },
+      {
+        "number": 29,
+        "category": "Microsoft Entra",
+        "prompt": "出勤時に一度本人確認を済ませると、連携した勤怠と経費のアプリにパスワードを再入力せず入れます。この利便性を提供する仕組みは？",
+        "choices": [
+          "シングルサインオン",
+          "多要素認証",
+          "パスワードのリセット",
+          "ロールの割り当て"
+        ],
+        "correct": 0,
+        "reasons": [
+          "認証済みの状態を複数のアプリで利用します。",
+          "異なる種類の要素で本人確認を強化します。",
+          "使えなくなったパスワードを設定し直します。",
+          "担当業務に応じて許可する操作を決めます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/entra/identity/enterprise-apps/what-is-single-sign-on"
+      },
+      {
+        "number": 30,
+        "category": "コンプライアンス",
+        "prompt": "部署のSharePointサイト内にある既存の文書も今後作る文書も、一律に作成日から5年保存します。場所全体を対象にできる設定は？",
+        "choices": [
+          "秘密度ラベル",
+          "DLPポリシー",
+          "監査ログの検索",
+          "保持ポリシー"
+        ],
+        "correct": 3,
+        "reasons": [
+          "機密性に応じた扱いを指定します。",
+          "機密情報の共有などを制御します。",
+          "過去の活動を調べる操作です。",
+          "サイトを対象に共通の保持条件を適用できます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/purview/retention"
+      },
+      {
+        "number": 31,
+        "category": "コンプライアンス",
+        "prompt": "同じフォルダー内でも契約書は7年、打合せメモは1年という社内ルールです。各ファイルに保存期間を指定するには何を付けますか？",
+        "choices": [
+          "秘密度ラベル",
+          "保持ラベル",
+          "閲覧権限",
+          "ファイルの拡張子"
+        ],
+        "correct": 1,
+        "reasons": [
+          "分類や暗号化などの保護に使います。",
+          "個々の文書に異なる保存期間を設定できます。",
+          "読める人を決めます。",
+          "ファイル形式を示す情報です。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/purview/retention"
+      },
+      {
+        "number": 32,
+        "category": "コンプライアンス",
+        "prompt": "顧客番号を含むと分類されたファイルが、現在どのサイトに何件あるかを知りたい。分類済みの項目をたどれる画面は？",
+        "choices": [
+          "アクティビティ エクスプローラー",
+          "コンプライアンス マネージャー",
+          "コンテンツ エクスプローラー",
+          "サービス正常性"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ラベル変更などの活動を時系列で確認します。",
+          "対策の進み具合を管理します。",
+          "分類された項目の現在の分布を場所別に確認できます。",
+          "サービス障害などを調べます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/purview/data-classification-content-explorer"
+      },
+      {
+        "number": 33,
+        "category": "コンプライアンス",
+        "prompt": "新しい秘密度ラベルを導入しました。先週ラベルを付けた操作と外した操作を、活動の種類で絞って比較する専用画面は？",
+        "choices": [
+          "アクティビティ エクスプローラー",
+          "コンテンツ エクスプローラー",
+          "アクセスレビュー",
+          "Service Trust Portal"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ラベルの適用や削除などの活動を絞り込めます。",
+          "現在の分類状況だけでは外した操作を数えられません。",
+          "グループ参加などの継続可否を審査します。",
+          "Microsoftの監査資料を入手します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/purview/data-classification-activity-explorer"
+      },
+      {
+        "number": 34,
+        "category": "コンプライアンス",
+        "prompt": "法務部が特定の案件に関係するメールと文書を集め、案件単位で保全・レビューしたい。どの機能を使いますか？",
+        "choices": [
+          "監査",
+          "秘密度ラベル",
+          "eDiscovery",
+          "コンプライアンス スコア"
+        ],
+        "correct": 2,
+        "reasons": [
+          "主に誰が何をしたかの記録を検索します。",
+          "機密性に応じて資料を分類します。",
+          "案件を作成し、関連資料を保全して検索・確認できます。",
+          "改善アクションの進捗を表します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/purview/ediscovery"
+      },
+      {
+        "number": 35,
+        "category": "コンプライアンス",
+        "prompt": "共有ファイルが削除されました。記録が保存されている期間内に、誰がいつ削除したかを調べるには？",
+        "choices": [
+          "Microsoft Entra サインインログ",
+          "保持ラベル",
+          "アクセスレビュー",
+          "Microsoft Purview 監査"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ログイン履歴だけではファイルの削除を特定できません。",
+          "保存期間を指定する設定です。",
+          "権限の必要性を確認する仕組みです。",
+          "対象期間と操作で監査ログを検索し、実行者を確認できます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/purview/audit-solutions-overview"
+      },
+      {
+        "number": 36,
+        "category": "コンプライアンス",
+        "prompt": "組織のルールに沿って複数の社内活動の兆候を組み合わせ、個人のプライバシーに配慮しながら内部リスクを調査したい。適した機能は？",
+        "choices": [
+          "Service Trust Portal",
+          "インサイダー リスク管理",
+          "コンプライアンス マネージャー",
+          "保持ポリシー"
+        ],
+        "correct": 1,
+        "reasons": [
+          "提供者の監査資料を参照します。",
+          "複数の兆候を関連付けて確認できます。通知だけで故意とは判断できません。",
+          "組織の改善アクションを管理します。",
+          "データを残す期間などを制御します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/purview/insider-risk-management"
+      },
+      {
+        "number": 37,
+        "category": "セキュリティ対策",
+        "prompt": "メールと端末に別々の警告が出ています。Microsoft Defender製品間で関連する警告を一つのインシデントとして把握する統合機能は？",
+        "choices": [
+          "Microsoft Defender XDR",
+          "Azure DNS",
+          "Microsoft Purview 監査",
+          "Azure Bastion"
+        ],
+        "correct": 0,
+        "reasons": [
+          "複数のDefender製品の信号を関連付けます。",
+          "ドメイン名のレコードを管理します。",
+          "利用者などの操作記録を検索します。",
+          "仮想マシンへの管理接続を提供します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/defender-xdr/microsoft-365-defender"
+      },
+      {
+        "number": 38,
+        "category": "セキュリティ対策",
+        "prompt": "複数の仮想ネットワークから外部への通信を中央で管理します。接続状態を追跡し、宛先の完全修飾ドメイン名でWeb通信を制御できるAzureのマネージドサービスは？",
+        "choices": [
+          "ネットワーク セキュリティ グループ",
+          "Azure DNS",
+          "Azure Load Balancer",
+          "Azure Firewall"
+        ],
+        "correct": 3,
+        "reasons": [
+          "IPやポートで制御し、宛先のドメイン名は直接指定できません。",
+          "ドメイン名をIPアドレスに対応付けます。",
+          "通信を複数の接続先に分散します。",
+          "アプリケーション規則でWeb通信の宛先を指定できます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/firewall/overview"
+      },
+      {
+        "number": 39,
+        "category": "セキュリティ対策",
+        "prompt": "公開サービスの回線やネットワーク資源に大量の通信が集中する事態に備えます。Azureの対象パブリックIPでネットワーク層のDDoS対策を強化するサービスは？",
+        "choices": [
+          "Azure Web Application Firewall",
+          "Azure Key Vault",
+          "Azure DDoS Protection",
+          "Azure Backup"
+        ],
+        "correct": 2,
+        "reasons": [
+          "HTTPなどアプリケーション層の検査が中心です。",
+          "シークレットや鍵を管理します。",
+          "大量のネットワーク通信によるサービスへの影響を軽減します。",
+          "保存したデータの復旧に備えます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/ddos-protection/ddos-protection-overview"
+      },
+      {
+        "number": 40,
+        "category": "セキュリティ対策",
+        "prompt": "社内のActive Directoryドメインコントローラーから得られる情報に基づき、オンプレミスのIDに関する異常な活動を監視したい。専用の製品は？",
+        "choices": [
+          "Microsoft Defender for Office 365",
+          "Microsoft Defender for Identity",
+          "Microsoft Purview DLP",
+          "Azure Firewall"
+        ],
+        "correct": 1,
+        "reasons": [
+          "メールなどの共同作業環境を保護します。",
+          "オンプレミスのディレクトリに関する活動を分析します。",
+          "機密情報の不適切な共有を制限します。",
+          "ネットワークの通信規則を管理します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/defender-for-identity/what-is"
       }
     ]
   }
