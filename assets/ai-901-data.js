@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "利用するモデルが同じでも会話は別です。"
         ],
         "reference": "https://learn.microsoft.com/ja-jp/azure/ai-foundry/agents/quickstart"
+      },
+      {
+        "number": 61,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "講演の字幕で「本日」「本日は」「本日は晴れです」と同じ発話が何度も残ります。Speech SDKで途中経過を見せながら、認識に成功した発話を一度だけ残すには？",
+        "choices": [
+          "Recognizingのたびに追記する",
+          "Recognizingで仮表示を更新し、Recognizedで確定する",
+          "Recognizedの結果だけを表示する",
+          "SessionStartedの時点で字幕を確定する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "途中の候補に同じ語が含まれ、重複します。",
+          "発話中は同じ行を書き換え、認識が完了したら確定した文を残せます。",
+          "確定文だけでは発話中の候補が見えません。",
+          "セッション開始時には発話内容がまだ分かりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/get-speech-recognition-results"
+      },
+      {
+        "number": 62,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "Azure Speechで店員と客の会話教材を読み上げます。1つのSSML文書で、役ごとに別の合成音声を指定するには？",
+        "choices": [
+          "breakで間を変える",
+          "prosodyで速さを変える",
+          "各せりふをvoiceで囲み、別々の音声を指定する",
+          "emphasisで単語を強調する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "間を空けても同じ声で続きます。",
+          "読み上げ速度を調整しても音声の種類は切り替わりません。",
+          "voice要素のname属性で、その部分を読む音声を指定できます。",
+          "強調したい箇所を指定する機能です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-synthesis-markup-voice"
+      },
+      {
+        "number": 63,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "展示会の音声受付で、新製品の固有名詞だけが一般の単語に聞き違えられます。モデルを再学習せず、会場ごとに数個の製品名を認識しやすくするには？",
+        "choices": [
+          "認識前に製品名のフレーズリストを渡す",
+          "認識後に重要な語句を抽出する",
+          "発話を話者ごとに分ける",
+          "製品名の読み上げ速度を下げる"
+        ],
+        "correct": 0,
+        "reasons": [
+          "候補語の重みを高めることで、認識されやすくできます。正確さの保証はありません。",
+          "誤認識済みの文章から語句を抽出しても認識時の候補は変わりません。",
+          "誰が話したかを区別する処理です。",
+          "音声合成の設定で、マイク入力の認識には影響しません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/improve-accuracy-phrase-list"
+      },
+      {
+        "number": 64,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "絵本の読み上げアプリで、合成音声の再生位置に合わせ、読んでいる単語だけに下線を引きます。Speech SDKで単語の開始時刻と本文中の位置を得るイベントは？",
+        "choices": [
+          "SynthesisStarted",
+          "SynthesisCompleted",
+          "VisemeReceived",
+          "WordBoundary"
+        ],
+        "correct": 3,
+        "reasons": [
+          "合成処理の開始だけでは各単語の時刻が分かりません。",
+          "合成全体の完了を知らせます。",
+          "発音に伴う口の形を示します。",
+          "単語境界の音声オフセットとテキスト位置を取得し、再生時刻に合わせて下線を移せます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-speech-synthesis"
+      },
+      {
+        "number": 65,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "案内キャラクターの口を、合成音声の発音に合わせて動かします。対応する音声で、口の形とそのタイミングを得るには？",
+        "choices": [
+          "音声の音量と長さ",
+          "文の開始位置と文字数",
+          "VisemeReceivedの口形IDと音声オフセット",
+          "読み上げの声の種類と速さ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "同じ音量でも母音によって口の形は違います。",
+          "文の位置だけでは発音ごとの形が分かりません。",
+          "ビジームは発音に対応する口の形です。音声内の時刻に合わせて切り替えられます。",
+          "声と速さを指定しても口の動きの時系列は得られません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-speech-synthesis"
+      },
+      {
+        "number": 66,
+        "category": "AIの概念と機能",
+        "prompt": "長い面談記録から、複数の発言をまとめて新しい短い文に書き直します。原文にない言い回しも使える要約方式は？",
+        "choices": [
+          "抽出型要約",
+          "固有表現認識",
+          "キーフレーズ抽出",
+          "抽象型要約"
+        ],
+        "correct": 3,
+        "reasons": [
+          "元の文を選んで並べる方式です。",
+          "人名や場所などの種類を識別します。",
+          "重要な語句が得られますが、文にはまとめません。",
+          "要点を組み合わせて簡潔な文章を生成できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/summarization/overview"
+      },
+      {
+        "number": 67,
+        "category": "AIの概念と機能",
+        "prompt": "記事中の「ジャガー」が動物を指すのか、自動車ブランドを指すのかを文脈から判断し、対応する百科事典の項目を示したい。どの処理が適切ですか？",
+        "choices": [
+          "エンティティリンク",
+          "言語検出",
+          "文字認識",
+          "感情分析"
+        ],
+        "correct": 0,
+        "reasons": [
+          "同じ表記でも文脈に合う知識ベースの項目に結び付けます。",
+          "文章の言語が分かっても語の意味は決まりません。",
+          "画像から文字を読み取る処理です。",
+          "文章の肯定・否定などを推定します。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/entity-linking/overview"
+      },
+      {
+        "number": 68,
+        "category": "AIの概念と機能",
+        "prompt": "「配送が遅れ、請求額も違う」というメールを、配送担当と請求担当の両方の一覧に載せます。1通のまま複数の分類を付けるには？",
+        "choices": [
+          "要約",
+          "言語検出",
+          "マルチラベル分類",
+          "単一ラベル分類"
+        ],
+        "correct": 2,
+        "reasons": [
+          "内容を短くしても担当別のラベルは付きません。",
+          "メールの言語と担当部署は別の情報です。",
+          "1件に配送と請求の両方を付与できます。",
+          "最も当てはまる1種類に絞られます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/custom-text-classification/overview"
+      },
+      {
+        "number": 69,
+        "category": "AIの概念と機能",
+        "prompt": "架空の記録「発熱はない。せきがある」から、発熱という語を拾ったうえで、記述が否定されていることも区別したい。必要な分析は？",
+        "choices": [
+          "原文の言語判定",
+          "言及された症状の肯定・否定の検出",
+          "症状名の出現回数の集計",
+          "文章全体の感情分析"
+        ],
+        "correct": 1,
+        "reasons": [
+          "日本語だと分かっても否定の対象は分かりません。",
+          "記述がその症状の存在を否定していると判断できます。",
+          "どちらの語も1回ずつで、否定の有無が失われます。",
+          "書き手の感情と症状の有無は異なります。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/text-analytics-for-health/overview"
+      },
+      {
+        "number": 70,
+        "category": "AIの概念と機能",
+        "prompt": "記録に薬剤Aと薬剤B、二つの用量が書かれています。名称と数値は抽出済みです。どの用量がどの薬剤に対応するかを取り出す処理は？",
+        "choices": [
+          "文字起こし",
+          "匿名化",
+          "文書の分類",
+          "関係抽出"
+        ],
+        "correct": 3,
+        "reasons": [
+          "音声を文字に変える段階の処理です。",
+          "個人を特定できる情報を伏せる処理です。",
+          "文書に分類を付けても項目間の対応は得られません。",
+          "薬剤と用量のような項目同士の対応を抽出します。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/text-analytics-for-health/overview"
+      },
+      {
+        "number": 71,
+        "category": "AIの概念と機能",
+        "prompt": "EUのデータゾーン内で複数リージョンを使って推論を振り分けたい。対話型で従量課金を希望し、対象モデルは各方式に対応しています。選ぶ展開方式は？",
+        "choices": [
+          "Data Zone Batch",
+          "EUのData Zone Standard",
+          "Global Standard",
+          "単一リージョンのStandard"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ゾーンは指定できますが、非同期の一括処理用です。",
+          "指定ゾーン内で動的に処理先を選べる従量課金方式です。",
+          "推論先がEUに限定されません。",
+          "一つのリージョンに固定されます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/deployment-types"
+      },
+      {
+        "number": 72,
+        "category": "AIの概念と機能",
+        "prompt": "レビュー「昨日届いた。箱は白い。」には評価がなく、別のレビュー「操作は簡単。音はうるさい。」には肯定と否定が混在します。前者の各文が中立、後者が肯定文と否定文に判定された場合、Azure Languageの文書ラベルは順にどれですか？",
+        "choices": [
+          "中立、混合",
+          "混合、中立",
+          "中立、中立",
+          "肯定、否定"
+        ],
+        "correct": 0,
+        "reasons": [
+          "全て中立なら中立、肯定文と否定文があれば混合です。",
+          "評価がない場合と両方ある場合が逆です。",
+          "肯定と否定は相殺して中立にはなりません。",
+          "前者に肯定文はなく、後者の最後の文だけでも決まりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/sentiment-opinion-mining/how-to/call-api"
+      },
+      {
+        "number": 73,
+        "category": "AIの概念と機能",
+        "prompt": "入力と出力の合計上限が8,192トークンのモデルで、指示と会話履歴を含めて入力に6,000トークン使いました。ほかに消費はなく、出力単独の上限は4,096です。出力に使える最大量は？",
+        "choices": [
+          "6,000",
+          "8,192",
+          "2,192",
+          "4,096"
+        ],
+        "correct": 2,
+        "reasons": [
+          "これは使用済みの入力分です。",
+          "これは入出力を合わせた枠です。",
+          "合計上限から入力分を引くと2,192で、出力単独の上限内です。",
+          "入力と合わせると10,096で合計上限を超えます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/chatgpt"
+      },
+      {
+        "number": 74,
+        "category": "AIの概念と機能",
+        "prompt": "チラシ用に、手書きの下絵の構図を参考にして新しいカラーイラストを作ります。下絵と文章を直接渡したいとき、モデル選定で必須の組み合わせは？",
+        "choices": [
+          "文章入力のみで画像を出力できる",
+          "画像を入力して文章のみ出力できる",
+          "文章を入力して音声を出力できる",
+          "画像と文章を入力でき、画像を出力できる"
+        ],
+        "correct": 3,
+        "reasons": [
+          "下絵を直接渡せません。",
+          "下絵を説明できても完成画像を返せません。",
+          "必要な出力はイラストです。",
+          "下絵と指示を両方受け取り、新しい絵を返せます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/dall-e"
+      },
+      {
+        "number": 75,
+        "category": "AIの概念と機能",
+        "prompt": "観光案内AIに宿泊予約の確定機能はありません。「予約しました」と誤案内しないよう、対応範囲外の依頼に対する方針として最も具体的なのは？",
+        "choices": [
+          "予約は確定できないと伝え、公式の予約窓口を案内する",
+          "親しみやすい言葉で答える",
+          "回答を必ず二文に収める",
+          "観光地に詳しい案内役として振る舞う"
+        ],
+        "correct": 0,
+        "reasons": [
+          "できない操作と、その場合に案内する先が明確です。公開前には応答も検証します。",
+          "口調を指定しても予約の扱いが決まりません。",
+          "長さの指定では確定したと誤って答える可能性が残ります。",
+          "役割だけでは範囲外の依頼への対応が決まりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/advanced-prompt-engineering"
+      },
+      {
+        "number": 76,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "Chat Completionsで回答の一部が返らず、finish_reason が content_filter でした。画面に示す説明として適切なのは？",
+        "choices": [
+          "回答は最後まで正常に生成されました",
+          "フィルターにより内容が省かれました",
+          "出力文字数の上限に達しました",
+          "利用者が通信を切断しました"
+        ],
+        "correct": 1,
+        "reasons": [
+          "完全な回答として表示すると誤解を招きます。",
+          "フィルターによる省略を表す終了理由です。",
+          "長さによる打ち切りはlengthです。",
+          "利用者による切断を示す値ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/chatgpt"
+      },
+      {
+        "number": 77,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "チャットの料金分析で、直前のリクエストの入力分だけを集計します。Chat Completionsのusageで読む値は？",
+        "choices": [
+          "total_tokens",
+          "finish_reason",
+          "prompt_tokens",
+          "completion_tokens"
+        ],
+        "correct": 2,
+        "reasons": [
+          "入力と出力の合計です。",
+          "応答が終了した理由で、数量ではありません。",
+          "履歴や指示を含め、入力側のトークン数を表します。",
+          "生成された出力側の数です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/chatgpt"
+      },
+      {
+        "number": 78,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "Chat Completionsの会話履歴を自分で組み立てます。利用者が「2番を詳しく」と尋ねたので、直前にモデルが返した候補一覧も履歴に入れます。その一覧に付けるroleは？",
+        "choices": [
+          "assistant",
+          "user",
+          "system",
+          "tool"
+        ],
+        "correct": 0,
+        "reasons": [
+          "モデルの前回の発言として履歴に戻します。",
+          "利用者の発言に使います。",
+          "アプリの指示に使います。",
+          "外部ツールが返した結果に使います。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/prompt-engineering"
+      },
+      {
+        "number": 79,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "画像生成で、正方形の試作品を横長のバナーに作り直します。使用モデルが各寸法に対応するとき、縦横比を直接指定できる設定は？",
+        "choices": [
+          "qualityをhighにする",
+          "出力形式をPNGにする",
+          "生成枚数を1枚にする",
+          "sizeを1536x1024にする"
+        ],
+        "correct": 3,
+        "reasons": [
+          "画質の設定で縦横比は指定できません。",
+          "保存形式を変えても横長にはなりません。",
+          "枚数と寸法は独立です。",
+          "幅が高さより大きい寸法を指定しています。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/dall-e"
+      },
+      {
+        "number": 80,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "画像生成APIがb64_jsonに画像データを返しました。画像ファイルとして保存するための処理は？",
+        "choices": [
+          "値をもう一度Base64に変換する",
+          "Base64をデコードしてバイト列を書き込む",
+          "値をURLとしてダウンロードする",
+          "値をそのままテキストファイルに保存し拡張子を変える"
+        ],
+        "correct": 1,
+        "reasons": [
+          "二重に符号化しても画像には戻りません。",
+          "符号化された画像を元のバイト列に戻して保存します。",
+          "この値は画像の所在を示すURLではありません。",
+          "拡張子だけ変えても中身は文字列のままです。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/dall-e"
       }
     ]
   }
