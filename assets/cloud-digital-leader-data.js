@@ -380,6 +380,386 @@ window.itzukanIpaEditions = {
           "クラウド利用に関連する推定排出量をサービスなどの単位で確認できます。"
         ],
         "reference": "https://cloud.google.com/carbon-footprint/docs/view-carbon-data"
+      },
+      {
+        "number": 21,
+        "category": "クラウドによるデジタル変革",
+        "prompt": "支店から小さな在庫照会を送ると、返事が届くまで毎回時間がかかります。回線が混んでいないとき、通信の往復に何ミリ秒かかるかを調べる指標は？",
+        "choices": [
+          "帯域幅",
+          "往復遅延時間",
+          "保管容量",
+          "月間の通信量"
+        ],
+        "correct": 1,
+        "reasons": [
+          "単位時間に運べるデータ量の目安です。",
+          "送信から応答が戻るまでの通信時間を表します。",
+          "保存できる量の指標です。",
+          "ひと月の合計から個々の応答時間は分かりません。"
+        ],
+        "reference": "https://cloud.google.com/learn/certification/guides/cloud-digital-leader"
+      },
+      {
+        "number": 22,
+        "category": "Google Cloudでのデータ変革",
+        "prompt": "通販の注文確定を倉庫とポイント管理の両方へ知らせます。各システムが別々の速度で受信できるよう、共通のトピックに通知し、それぞれ専用のサブスクリプションで受け取るサービスは？",
+        "choices": [
+          "Cloud SQL",
+          "Cloud Storage",
+          "Dataflow",
+          "Pub/Sub"
+        ],
+        "correct": 3,
+        "reasons": [
+          "注文を表に保存できますがメッセージ配信が主目的ではありません。",
+          "ファイルの保管に使います。",
+          "データを加工する処理基盤で、通知の配信を担うサービスとは役割が違います。",
+          "トピックへのメッセージを複数のサブスクリプションに配信でき、受信側ごとに処理できます。"
+        ],
+        "reference": "https://cloud.google.com/pubsub/docs/overview"
+      },
+      {
+        "number": 23,
+        "category": "AIの活用",
+        "prompt": "日本語の観光案内文を英語とフランス語の文章に変換します。入力は既にテキストで、音声の生成は不要です。どのAPIを使いますか？",
+        "choices": [
+          "Cloud Translation",
+          "Speech-to-Text",
+          "Vision API",
+          "Text-to-Speech"
+        ],
+        "correct": 0,
+        "reasons": [
+          "文章を指定した別の言語に翻訳できます。",
+          "録音を文字に起こす機能です。",
+          "写真の文字を読むことはできますが、今回は画像を扱いません。",
+          "文章を音声に変換する機能です。"
+        ],
+        "reference": "https://cloud.google.com/translate/docs/overview"
+      },
+      {
+        "number": 24,
+        "category": "クラウドによるデジタル変革",
+        "prompt": "印刷会社が、新しいサーバーの一括購入から、使った計算資源の料金を毎月支払う方式に変えます。費用の考え方はどう変わりますか？",
+        "choices": [
+          "利用量によらず毎月同額になる",
+          "運用費がなくなる",
+          "設備への先行投資から利用に応じた運用費へ比重が移る",
+          "年間の総費用が必ず半分になる"
+        ],
+        "correct": 2,
+        "reasons": [
+          "従量課金では使った量で費用が変わります。",
+          "利用料など継続的な費用が発生します。",
+          "最初に設備を買う負担を抑え、利用に応じて支払います。",
+          "総額は使い方や運用方法によります。"
+        ],
+        "reference": "https://cloud.google.com/learn/certification/guides/cloud-digital-leader"
+      },
+      {
+        "number": 25,
+        "category": "クラウドによるデジタル変革",
+        "prompt": "予約システムの処理用VMを2台にします。同じリージョンに置く条件で、1つのゾーン全体が停止してももう1台が残る配置は？",
+        "choices": [
+          "異なるゾーンに1台ずつ配置する",
+          "同じゾーンに2台置く",
+          "同じゾーンでOSだけ変える",
+          "同じゾーンでVMのサイズだけ変える"
+        ],
+        "correct": 0,
+        "reasons": [
+          "障害の影響範囲を分けられます。サービス継続には切り替えなどの設計も必要です。",
+          "ゾーン全体が停止すると両方が影響を受けます。",
+          "OSが異なっても配置先は共通です。",
+          "処理能力を変えても障害の範囲は分かれません。"
+        ],
+        "reference": "https://cloud.google.com/compute/docs/regions-zones"
+      },
+      {
+        "number": 26,
+        "category": "クラウドによるデジタル変革",
+        "prompt": "自社で管理するCompute Engineの仮想マシンに業務ソフトを導入しました。責任共有の考え方で、Google側が担当するものは？",
+        "choices": [
+          "業務ソフトのユーザー登録",
+          "自社データの保存期間の決定",
+          "自社が選んだゲストOSの更新管理",
+          "データセンターの物理機器の保守"
+        ],
+        "correct": 3,
+        "reasons": [
+          "自社の業務に必要な利用者は自社で決めます。",
+          "保存方針を決めるのは自社です。",
+          "自主管理のVM内のOS更新は利用者側の担当です。",
+          "物理サーバーなど基盤の保守はGoogleが担います。"
+        ],
+        "reference": "https://cloud.google.com/architecture/framework/security/shared-responsibility-shared-fate"
+      },
+      {
+        "number": 27,
+        "category": "Google Cloudでのデータ変革",
+        "prompt": "配送車の位置情報がPub/Subに届いています。走行中のイベントを1分単位で集計し、同じ処理基盤で過去の記録も一括集計したい。どれを選びますか？",
+        "choices": [
+          "Cloud Storage",
+          "Dataflow",
+          "Cloud DNS",
+          "Cloud Billing"
+        ],
+        "correct": 1,
+        "reasons": [
+          "データを保存できますが時間枠ごとの集計処理は別に必要です。",
+          "ストリーム処理とバッチ処理に対応するマネージドサービスです。",
+          "ドメイン名に対応するレコードを扱います。",
+          "クラウド利用料金を管理します。"
+        ],
+        "reference": "https://cloud.google.com/dataflow/docs/overview"
+      },
+      {
+        "number": 28,
+        "category": "Google Cloudでのデータ変革",
+        "prompt": "スマホの買い物メモを、利用者ごとにドキュメントとして保存します。項目がメモによって異なり、更新をアプリへリアルタイムで反映したい。どのデータベースが適していますか？",
+        "choices": [
+          "BigQuery",
+          "Cloud Storage",
+          "Firestore",
+          "Cloud SQLのバックアップ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "大量のデータの分析向けです。",
+          "ファイルの保管に適していますが、ドキュメント型DBの変更通知は提供しません。",
+          "柔軟なドキュメント構造を持ち、変更をリアルタイムで受け取れます。",
+          "復元用のデータでありアプリの更新先には使いません。"
+        ],
+        "reference": "https://cloud.google.com/firestore/docs/overview"
+      },
+      {
+        "number": 29,
+        "category": "AIの活用",
+        "prompt": "カフェに届いた英語の自由記述アンケートから、肯定的な感想と否定的な感想の傾向を調べます。学習用の正解データを用意せずに試せる機能は？",
+        "choices": [
+          "Natural Language APIの感情分析",
+          "Vision APIの文字認識",
+          "Speech-to-Text",
+          "Cloud Translationの言語検出"
+        ],
+        "correct": 0,
+        "reasons": [
+          "文章の感情の向きや強さを数値で把握できます。",
+          "入力は既にテキストです。",
+          "音声の文字起こしは不要です。",
+          "言語を特定しても評価の傾向は分かりません。"
+        ],
+        "reference": "https://cloud.google.com/natural-language/docs/basics"
+      },
+      {
+        "number": 30,
+        "category": "AIの活用",
+        "prompt": "パン店の需要予測が祝日だけ大きく外れます。学習用データを調べると、祝日の売上はすべて取り込み対象外でした。まず試す改善は？",
+        "choices": [
+          "平日の行だけを複製する",
+          "グラフの目盛りを変更する",
+          "平日の精度だけで合格とする",
+          "正しい祝日の実績を加えて学習し、別の祝日の実績で評価する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "不足している祝日の傾向は増えません。",
+          "表示を変えても予測値は変わりません。",
+          "課題のある場面を評価できません。",
+          "実際の利用場面を学習に含め、未使用の祝日で改善を確かめられます。"
+        ],
+        "reference": "https://cloud.google.com/learn/certification/guides/cloud-digital-leader"
+      },
+      {
+        "number": 31,
+        "category": "インフラとアプリのモダナイゼーション",
+        "prompt": "自社のデータセンターを退去する期限が迫っています。専用アプリを作り替えず、現在のサーバー構成をほぼそのままクラウドのVMへ移す方針は？",
+        "choices": [
+          "廃止（Retire）",
+          "リホスト（Lift and Shift）",
+          "現状維持（Retain）",
+          "全面的な再設計"
+        ],
+        "correct": 1,
+        "reasons": [
+          "アプリの利用をやめる方針です。",
+          "大幅な変更を加えずに稼働場所を移します。",
+          "現在の場所に残すため退去の条件に合いません。",
+          "作り替えを伴うので今回の方針とは異なります。"
+        ],
+        "reference": "https://cloud.google.com/learn/certification/guides/cloud-digital-leader"
+      },
+      {
+        "number": 32,
+        "category": "インフラとアプリのモダナイゼーション",
+        "prompt": "開発用と本番用でライブラリの版が違い、同じアプリが動きません。コンテナにまとめることで差を減らせる理由は？",
+        "choices": [
+          "物理サーバーを同じ場所に置けるから",
+          "利用者のデータが自動で同期されるから",
+          "アプリと依存ライブラリを同じイメージに含められるから",
+          "外部サービスの設定がすべて不要になるから"
+        ],
+        "correct": 2,
+        "reasons": [
+          "配置場所をそろえてもライブラリはそろいません。",
+          "データ同期は別途設計します。",
+          "同じイメージを使えば実行に必要な依存関係をそろえられます。",
+          "接続先など環境ごとの設定は引き続き必要です。"
+        ],
+        "reference": "https://cloud.google.com/learn/what-are-containers"
+      },
+      {
+        "number": 33,
+        "category": "インフラとアプリのモダナイゼーション",
+        "prompt": "通販サイトの検索機能だけを頻繁に更新し、決済機能のリリース日と切り離したい。マイクロサービスの特徴を活かす設計は？",
+        "choices": [
+          "検索と決済を必ず同時に配布する",
+          "検索専用の画面色を決める",
+          "全機能を1つの実行ファイルにまとめる",
+          "検索を独立して配布できるサービスに分け、APIで連携する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "更新の予定を分けられません。",
+          "見た目を分けても配布単位は変わりません。",
+          "機能ごとの独立した更新が難しくなります。",
+          "連携仕様を維持すれば検索サービスだけを更新できます。"
+        ],
+        "reference": "https://cloud.google.com/learn/what-is-microservices-architecture"
+      },
+      {
+        "number": 34,
+        "category": "信頼とセキュリティ",
+        "prompt": "配送先の住所が、受注から発送までの間に意図せず書き換わっていないことを確かめます。重視している情報セキュリティの性質は？",
+        "choices": [
+          "完全性",
+          "可用性",
+          "機密性",
+          "伸縮性"
+        ],
+        "correct": 0,
+        "reasons": [
+          "データが意図せず変更されず、正確に保たれていることを指します。",
+          "必要なときに使える性質です。",
+          "許可した相手だけが見られる性質です。",
+          "需要に合わせて規模を変える能力です。"
+        ],
+        "reference": "https://cloud.google.com/learn/certification/guides/cloud-digital-leader"
+      },
+      {
+        "number": 35,
+        "category": "信頼とセキュリティ",
+        "prompt": "営業所からクラウドへ顧客資料を送ります。通信区間で資料の内容を第三者に読まれにくくするために確認するのは？",
+        "choices": [
+          "保管済み資料の保存期間",
+          "通信中の暗号化",
+          "ファイルの更新日",
+          "バックアップの世代数"
+        ],
+        "correct": 1,
+        "reasons": [
+          "保存期間だけでは転送中の内容は保護できません。",
+          "送信元と受信先の間でやり取りする内容を暗号化します。",
+          "更新日は通信の保護を示しません。",
+          "復旧できる時点の数と転送中の保護は別です。"
+        ],
+        "reference": "https://cloud.google.com/docs/security/encryption-in-transit"
+      },
+      {
+        "number": 36,
+        "category": "信頼とセキュリティ",
+        "prompt": "取引先への説明用に、Google Cloudに対する第三者監査の報告書を入手したい。閲覧条件を満たす担当者がまず確認する場所は？",
+        "choices": [
+          "料金計算ツール",
+          "Cloud Monitoring",
+          "Compliance Reports Manager",
+          "Cloud Translation"
+        ],
+        "correct": 2,
+        "reasons": [
+          "利用費用の見積もりに使います。",
+          "自社システムの稼働指標を確認します。",
+          "対象の監査報告書や証明書を探せます。自社側の運用評価は別に必要です。",
+          "文書の翻訳が目的です。"
+        ],
+        "reference": "https://cloud.google.com/security/compliance/compliance-reports-manager"
+      },
+      {
+        "number": 37,
+        "category": "信頼とセキュリティ",
+        "prompt": "社内ポータルへのログイン時に、パスワードに加えて本人のスマホで確認する運用を導入します。目的に最も近いものは？",
+        "choices": [
+          "保存データの圧縮",
+          "パスワード以外の要素も使って本人を確認する",
+          "クラウド利用料の制限",
+          "閲覧できる部署の自動決定"
+        ],
+        "correct": 1,
+        "reasons": [
+          "認証は保存容量を減らす仕組みではありません。",
+          "知っている情報と所持している端末を組み合わせて本人確認を強化します。",
+          "費用管理には予算などを使います。",
+          "認証後に何を閲覧できるかは権限の設定で決まります。"
+        ],
+        "reference": "https://cloud.google.com/learn/certification/guides/cloud-digital-leader"
+      },
+      {
+        "number": 38,
+        "category": "クラウド運用と拡大",
+        "prompt": "組織内で部門ごとに複数のGoogle Cloudプロジェクトを作ります。部門単位でプロジェクトをまとめ、共通のアクセス方針を親から継承させる階層は？",
+        "choices": [
+          "ゾーン",
+          "請求書",
+          "バケット",
+          "フォルダ"
+        ],
+        "correct": 3,
+        "reasons": [
+          "リソースを配置する場所です。",
+          "費用の記録でありプロジェクトを束ねる階層ではありません。",
+          "オブジェクトを保存する入れ物です。",
+          "組織とプロジェクトの間に置き、配下に共通の方針を適用できます。"
+        ],
+        "reference": "https://cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy"
+      },
+      {
+        "number": 39,
+        "category": "クラウド運用と拡大",
+        "prompt": "予約サービスで「月間の成功率を99.9%以上にする」と決め、実際の成功率を測っています。目標値を含むこの取り決めを、社内の信頼性管理では何と呼びますか？",
+        "choices": [
+          "SLO",
+          "SLI",
+          "実際の成功件数",
+          "月間の処理費用"
+        ],
+        "correct": 0,
+        "reasons": [
+          "サービスレベル目標として指標に求める水準を定めます。",
+          "SLIは成功率など測定する指標そのものです。",
+          "件数だけでは成功率の目標になりません。",
+          "費用はこの信頼性目標とは異なります。"
+        ],
+        "reference": "https://cloud.google.com/monitoring/service-monitoring/concepts"
+      },
+      {
+        "number": 40,
+        "category": "クラウド運用と拡大",
+        "prompt": "障害時に「失ってよい注文データは直近15分分まで」「業務の再開は2時間以内」と決めています。目標復旧時点（RPO）はどれですか？",
+        "choices": [
+          "2時間",
+          "2時間15分",
+          "15分",
+          "1時間45分"
+        ],
+        "correct": 2,
+        "reasons": [
+          "2時間は再開までの目標時間です。",
+          "別々の目標を足す必要はありません。",
+          "どこまで過去のデータに戻ることを許容するかを表すのが15分です。",
+          "復旧時間から差し引く値ではありません。"
+        ],
+        "reference": "https://cloud.google.com/architecture/dr-scenarios-planning-guide"
       }
     ]
   }
