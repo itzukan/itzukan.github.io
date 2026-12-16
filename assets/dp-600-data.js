@@ -760,6 +760,386 @@ window.itzukanIpaEditions = {
           "通常の操作で選択が明細に伝わりません。"
         ],
         "reference": "https://learn.microsoft.com/en-us/power-bi/guidance/relationships-bidirectional-filtering"
+      },
+      {
+        "number": 41,
+        "category": "セマンティックモデルの実装と管理",
+        "prompt": "店舗別の売上は東京10万円、大阪20万円、福岡40万円です。店舗列のスライサーで東京と大阪を選びました。売上合計を求めるCALCULATEで、同じ列の「大阪または福岡」という条件をKEEPFILTERSで追加すると、いくらになりますか？",
+        "choices": [
+          "30万円",
+          "60万円",
+          "20万円",
+          "70万円"
+        ],
+        "correct": 2,
+        "reasons": [
+          "30万円はスライサーだけを適用した合計です。追加条件で東京が外れます。",
+          "60万円は大阪と福岡の合計です。既存の条件を置き換えた場合の値です。",
+          "両方の条件を満たす店舗は大阪だけなので20万円です。",
+          "70万円は全店舗の合計です。KEEPFILTERSは2つの条件の共通部分に絞ります。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/dax/keepfilters-function-dax"
+      },
+      {
+        "number": 42,
+        "category": "データの準備",
+        "prompt": "東京店の売上表は「日付、金額」、大阪店は「金額、日付、担当」の順です。Power Queryでクエリを追加すると東京店の行はどうなりますか？",
+        "choices": [
+          "列名でそろい、担当はnullになる",
+          "日付と金額が入れ替わる",
+          "担当がない行は除かれる",
+          "担当列が全体から消える"
+        ],
+        "correct": 0,
+        "reasons": [
+          "列名が一致する値が同じ列に入り、ない列はnullになります。",
+          "追加では列の順番で対応付けません。",
+          "列の不足だけで行は除外されません。",
+          "片方だけにある列も残ります。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-query/append-queries"
+      },
+      {
+        "number": 43,
+        "category": "データの準備",
+        "prompt": "店舗ごとに1行あり、1月から12月までが別々の列です。Power Queryで「店舗、月、売上」の3列にするには？",
+        "choices": [
+          "店舗列を分割する",
+          "月別の12列を結合して文字列にする",
+          "行と列を転置する",
+          "店舗列を選び、その他の列のピボットを解除する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "店舗名を分けても月は列のままです。",
+          "文字列にまとめると月ごとの数値を集計できません。",
+          "転置では各店舗が列になります。",
+          "月の列見出しと値がそれぞれ行の属性と数値になります。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-query/unpivot-column"
+      },
+      {
+        "number": 44,
+        "category": "データの準備",
+        "prompt": "「店、区分、個数」の表で同じ店の店頭販売が2個と3個の2行あります。区分を列にピボットし、店ごとに店頭販売の総数を出す集計は？",
+        "choices": [
+          "行数",
+          "合計",
+          "最大",
+          "集計しない"
+        ],
+        "correct": 1,
+        "reasons": [
+          "記録の数なので2になります。",
+          "2個と3個を足して5個になります。",
+          "大きい方の3個だけになります。",
+          "同じセルに複数の値が対応してエラーになります。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-query/pivot-columns"
+      },
+      {
+        "number": 45,
+        "category": "データの準備",
+        "prompt": "出荷表の便名が上から順に「午前、null、午後、null」です。各便の先頭行だけに便名があるとき、Power Queryで下方向にフィルするとどうなりますか？",
+        "choices": [
+          "午前、午後、午後、null",
+          "午前、午前、午前、午前",
+          "午前、午前、午後、午後",
+          "午前、null、午後、午後"
+        ],
+        "correct": 2,
+        "reasons": [
+          "これは下の値を上へ埋めた結果です。",
+          "入力済みの午後は書き換わりません。",
+          "直前の値が次の入力済みの行まで引き継がれます。",
+          "2行目も直前の午前で埋まります。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-query/fill-values-column"
+      },
+      {
+        "number": 46,
+        "category": "データの準備",
+        "prompt": "Power Queryで店舗ごとの明細を1行にまとめ、あとで各店舗の元の行を表として展開したい。店舗でグループ化したときの操作は？",
+        "choices": [
+          "すべての行",
+          "行数のカウント",
+          "売上の平均",
+          "販売日の最大値"
+        ],
+        "correct": 0,
+        "reasons": [
+          "各グループの明細を入れ子のテーブルとして保持します。",
+          "件数だけが残ります。",
+          "平均値から個々の売上は復元できません。",
+          "最新の日付しか残りません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-query/group-by"
+      },
+      {
+        "number": 47,
+        "category": "データの準備",
+        "prompt": "Power Queryで先頭1,000行には欠損がありません。5万行の後半も含めて列の品質を調べるには？",
+        "choices": [
+          "プレビューを先頭100行に絞る",
+          "列の並びを変える",
+          "空の行を先に削除する",
+          "列のプロファイルをデータセット全体に切り替える"
+        ],
+        "correct": 3,
+        "reasons": [
+          "確認対象がさらに狭くなります。",
+          "列順は検査する行数に影響しません。",
+          "元の欠損状況を調べる前にデータが変わります。",
+          "既定の先頭1,000行から全行へ集計範囲を広げられます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-query/data-profiling-tools"
+      },
+      {
+        "number": 48,
+        "category": "データの準備",
+        "prompt": "Eventhouseで各冷蔵庫の最新の測定時刻と、その時の温度を同じ行から取り出します。各庫内で時刻は一意です。庫別のKQL集計は？",
+        "choices": [
+          "温度の最大値",
+          "測定時刻を基準にarg_maxで温度も返す",
+          "時刻の最大値と温度の最大値を別々に取る",
+          "温度の平均値"
+        ],
+        "correct": 1,
+        "reasons": [
+          "最も暑かった時刻が最新とは限りません。",
+          "時刻が最大の行を選び、その行の温度を返せます。",
+          "異なる測定の値が組み合わさることがあります。",
+          "平均から直近の温度は分かりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/kusto/query/arg-max-aggregation-function"
+      },
+      {
+        "number": 49,
+        "category": "データの準備",
+        "prompt": "KQLで来店時刻をbinで15分刻みにまとめます。10時29分の記録につく区間の開始時刻は？",
+        "choices": [
+          "10時30分",
+          "10時00分",
+          "10時15分",
+          "10時29分"
+        ],
+        "correct": 2,
+        "reasons": [
+          "最も近い境界への四捨五入ではありません。",
+          "1時間刻みならこの値です。",
+          "15分単位で切り下げ、10時15分以上30分未満に入ります。",
+          "区間の開始時刻にそろえるので分は変わります。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/kusto/query/bin-function"
+      },
+      {
+        "number": 50,
+        "category": "データの準備",
+        "prompt": "店舗別の売上集計が済んでおり同額の店はありません。KQLで売上の高い3店舗だけを取り出すには？",
+        "choices": [
+          "順序を指定せずtakeで3件",
+          "売上の昇順でtopを3件",
+          "売上の降順に並べるだけ",
+          "売上の降順でtopを3件"
+        ],
+        "correct": 3,
+        "reasons": [
+          "売上上位という保証がありません。",
+          "売上が低い順に3店舗になります。",
+          "並べ替えだけでは全店舗が残ります。",
+          "売上の大きい順に件数も3件に絞れます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/kusto/query/top-operator"
+      },
+      {
+        "number": 51,
+        "category": "データの準備",
+        "prompt": "Fabric Warehouseで新しい倉庫マスターの空テーブルを用意します。列は倉庫コードと所在地で、データは翌日に届きます。最初の操作は？",
+        "choices": [
+          "CREATE TABLEで列と型を定義する",
+          "INSERTで行だけ追加する",
+          "SELECTで既存行を読み取る",
+          "UPDATEで所在地を更新する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "データ到着前に表の構造を決められます。",
+          "追加先の表がまだありません。",
+          "通常の読み取りだけでは保存先は作られません。",
+          "既存の表にある行の変更に使います。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-warehouse/tutorial-create-tables"
+      },
+      {
+        "number": 52,
+        "category": "分析ソリューションの保守",
+        "prompt": "同じPower BIレポートで東支店の閲覧者には東の売上行だけ、西支店には西の行だけを表示します。列は共通です。どの仕組みを使いますか？",
+        "choices": [
+          "列を非表示にする",
+          "行レベルセキュリティを設定する",
+          "支店別に背景色を変える",
+          "初期表示のスライサーだけ設定する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "項目の表示を変えても行の制限にはなりません。",
+          "ロールに応じてモデルから参照できる行を絞れます。",
+          "色はデータへのアクセスを制限しません。",
+          "初期表示の条件は利用者が変更できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/enterprise/service-admin-rls"
+      },
+      {
+        "number": 53,
+        "category": "分析ソリューションの保守",
+        "prompt": "別部署の分析者は共有セマンティックモデルを読み取れます。このモデルを変更せず、自分のワークスペースで新しいレポートを作るために追加する最小の権限は？",
+        "choices": [
+          "再共有",
+          "元のワークスペースの管理者",
+          "モデルのビルド権限",
+          "モデルの書き込み権限"
+        ],
+        "correct": 2,
+        "reasons": [
+          "他者への共有に使う権限です。",
+          "元の環境の管理まで許可する必要はありません。",
+          "既存モデルを使って新しいレポートを作成できます。",
+          "モデルそのものの変更は不要です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/connect-data/service-datasets-build-permissions"
+      },
+      {
+        "number": 54,
+        "category": "分析ソリューションの保守",
+        "prompt": "Fabricの開発ワークスペースで、担当者は項目を作成・編集・削除します。メンバー管理やアプリの公開は不要です。標準ロールで最小のものは？",
+        "choices": [
+          "共同作成者",
+          "閲覧者",
+          "メンバー",
+          "管理者"
+        ],
+        "correct": 0,
+        "reasons": [
+          "項目の作成と編集、削除に対応します。",
+          "閲覧者には編集権限がありません。",
+          "アプリの公開など余分な権限も含みます。",
+          "ワークスペース自体の管理まで許可します。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces"
+      },
+      {
+        "number": 55,
+        "category": "分析ソリューションの保守",
+        "prompt": "配置パイプラインで検証用と本番用のSQL Serverを切り替えます。データソースルールに対応するモデルで、本番への配置ごとに接続先を自動で差し替えるには？",
+        "choices": [
+          "モデルの表示名を変更する",
+          "配置後に毎回手作業で変更する",
+          "本番の更新頻度を変更する",
+          "本番ステージにデータソースルールを設定する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "表示名と接続先は別です。",
+          "配置のたびに作業が残ります。",
+          "更新の時刻を変えても参照先は変わりません。",
+          "ステージに応じた接続先を配置時に適用できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/create-rules"
+      },
+      {
+        "number": 56,
+        "category": "セマンティックモデルの実装と管理",
+        "prompt": "店舗別の返品率をDAXで求めます。返品数も販売数も0の場合は未算出として空白にします。どの式が適切ですか？",
+        "choices": [
+          "DIVIDE([返品数],[販売数],0)",
+          "DIVIDE([返品数],[販売数])",
+          "DIVIDE([販売数],[返品数])",
+          "DIVIDE([返品数],[販売数],1)"
+        ],
+        "correct": 1,
+        "reasons": [
+          "販売数が0のとき数値の0を返してしまいます。",
+          "代替値を省略すると分母が0のときBLANKになります。",
+          "通常の販売時に分子と分母が逆です。",
+          "未算出が100%と表示されます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/dax/divide-function-dax"
+      },
+      {
+        "number": 57,
+        "category": "セマンティックモデルの実装と管理",
+        "prompt": "顧客コード列にA、A、B、BLANKの4行があります。DAXのDISTINCTCOUNTでこの列を集計すると？",
+        "choices": [
+          "4",
+          "2",
+          "3",
+          "1"
+        ],
+        "correct": 2,
+        "reasons": [
+          "Aの重複を含む行数です。",
+          "空白を除外するDISTINCTCOUNTNOBLANKなら2です。",
+          "AとBに加え、空白も1種類に数えます。",
+          "重複するコードだけを数える関数ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/dax/distinctcount-function-dax"
+      },
+      {
+        "number": 58,
+        "category": "セマンティックモデルの実装と管理",
+        "prompt": "DAXでSELECTEDVALUEの第1引数に地域列、第2引数に「単一地域なし」を指定します。現在の集計対象には東京と大阪があります。表示は？",
+        "choices": [
+          "東京",
+          "大阪",
+          "東京、大阪",
+          "単一地域なし"
+        ],
+        "correct": 3,
+        "reasons": [
+          "先頭の値を取り出す関数ではありません。",
+          "最後の値を返す関数ではありません。",
+          "複数の値を連結しません。",
+          "異なる値が1つに絞れないので第2引数を返します。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/dax/selectedvalue-function-dax"
+      },
+      {
+        "number": 59,
+        "category": "セマンティックモデルの実装と管理",
+        "prompt": "単価100円で2個、単価300円で1個の明細があります。DAXでSUMXを使い各行の単価と数量を掛けてから合計すると？",
+        "choices": [
+          "1,200円",
+          "500円",
+          "400円",
+          "600円"
+        ],
+        "correct": 1,
+        "reasons": [
+          "単価の合計と数量の合計を掛けてしまっています。",
+          "100×2と300×1を足すので500円です。",
+          "単価だけを足した値です。",
+          "単価の単純平均に総数量を掛けた値です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/dax/sumx-function-dax"
+      },
+      {
+        "number": 60,
+        "category": "セマンティックモデルの実装と管理",
+        "prompt": "商品表の分類列と日付表の年で絞った売上があります。年の選択は残し、分類の絞り込みだけを解除した合計をCALCULATEで求めます。REMOVEFILTERSの対象は？",
+        "choices": [
+          "商品表の分類列",
+          "日付表の年列",
+          "引数なしで全体",
+          "売上金額列"
+        ],
+        "correct": 0,
+        "reasons": [
+          "分類にかかったフィルターだけを解除できます。",
+          "年の指定が消え、分類が残ります。",
+          "年のフィルターも消えます。",
+          "分類列の絞り込みが残ります。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/dax/removefilters-function-dax"
       }
     ]
   }
