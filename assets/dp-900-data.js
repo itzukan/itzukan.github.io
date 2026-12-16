@@ -1156,6 +1156,462 @@ window.itzukanIpaEditions = {
           "元の月が分からなくなり、月別の集計ができません。"
         ],
         "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
+      },
+      {
+        "number": 69,
+        "category": "非リレーショナルデータ",
+        "prompt": "宅配アプリのAzure Cosmos DBで、配送状況を「準備中」「配達中」「完了」の3種類に分けた。大半が完了で、配送状況だけをパーティションキーにすると何が心配か？",
+        "choices": [
+          "伝票ごとに論理パーティションが増える",
+          "完了のデータが一つの論理パーティションに集中する",
+          "完了した伝票が自動で消える",
+          "同じ状況の伝票を1件しか保存できない"
+        ],
+        "correct": 1,
+        "reasons": [
+          "伝票番号ではなく状況で分けているので、同じ状況ならまとまります。",
+          "同じキー値は同じ論理パーティションに入るため、件数に大きな偏りが出ます。",
+          "状況をキーにしても保存期限は設定されません。",
+          "同じキー値でも項目のIDが異なれば複数保存できます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/partitioning-overview"
+      },
+      {
+        "number": 70,
+        "category": "非リレーショナルデータ",
+        "prompt": "通販サイトでは通常、会員1人の注文履歴をまとめて読む。会員は数十万人で、注文量はほぼ均等。Azure Cosmos DBで、この読み方に合い、負荷も分けやすいキーは？",
+        "choices": [
+          "注文ごとに異なる注文ID",
+          "全注文共通の店舗コード",
+          "注文した月",
+          "会員ID"
+        ],
+        "correct": 3,
+        "reasons": [
+          "分散はできますが、会員の履歴を集めるには複数のキーを調べます。",
+          "同じ値に集中してしまい、分散できません。",
+          "会員の過去の履歴が複数の月に分かれ、新規注文も当月に集中します。",
+          "会員単位で履歴がまとまり、会員間にもデータを分散できます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/partitioning-overview"
+      },
+      {
+        "number": 71,
+        "category": "非リレーショナルデータ",
+        "prompt": "Azure Cosmos DBで同じ回数だけ呼び出す二つの検索方法を比べる。処理に必要なCPUやメモリ、入出力をまとめた負荷の目安はどれか？",
+        "choices": [
+          "保存容量（GB）",
+          "応答時間（ミリ秒）",
+          "要求ユニット（RU）",
+          "返された行数"
+        ],
+        "correct": 2,
+        "reasons": [
+          "保存しているデータ量で、各検索の処理量は示しません。",
+          "待ち時間には通信なども含まれ、消費したリソースの合計とは異なります。",
+          "読み書きや検索に必要なリソースを共通の単位で表します。",
+          "同じ行数を返す検索でも、処理の複雑さは異なります。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/request-units"
+      },
+      {
+        "number": 72,
+        "category": "非リレーショナルデータ",
+        "prompt": "買い物かごへの追加直後、同じセッションでは自分の変更が読めればよい。他の利用者に常に最新の状態を見せる必要はない。Azure Cosmos DBでこの要件を満たす最も緩い選択肢は？",
+        "choices": [
+          "セッション整合性",
+          "強固な整合性",
+          "結果整合性",
+          "一貫性のあるプレフィックス"
+        ],
+        "correct": 0,
+        "reasons": [
+          "同じセッションで自分の書き込みを読み取れる保証があります。",
+          "要件を満たしますが、他の読み取りにもより強い保証を提供します。",
+          "最終的にはそろいますが、追加直後に自分の変更が読める保証はありません。",
+          "書き込み順の一貫性は保ちますが、直前の書き込みまで見えるとは限りません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/consistency-levels"
+      },
+      {
+        "number": 73,
+        "category": "非リレーショナルデータ",
+        "prompt": "Azure Cosmos DBの一時メモに、有効期限（TTL）を1時間と設定した。10時に作成し、10時40分に本文を更新した。以後更新しない場合、検索結果から外れる目安は？",
+        "choices": [
+          "11時",
+          "10時40分",
+          "11時40分",
+          "12時40分"
+        ],
+        "correct": 2,
+        "reasons": [
+          "作成時から数えた時刻です。途中で更新されています。",
+          "更新すると期限の起点が変わり、その場で期限切れにはなりません。",
+          "TTLは最後の更新から数えるので、10時40分から1時間後です。",
+          "更新時に残り時間と新しい1時間を重ねて加算する仕組みではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/time-to-live"
+      },
+      {
+        "number": 74,
+        "category": "非リレーショナルデータ",
+        "prompt": "商品の説明を変更したら検索用の索引にも反映したい。Azure Cosmos DBで、毎回全商品を読み直さずに追加や更新を順次受け取る機能は？",
+        "choices": [
+          "有効期限（TTL）",
+          "変更フィード",
+          "リージョン間の複製",
+          "要求ユニット（RU）"
+        ],
+        "correct": 1,
+        "reasons": [
+          "古い項目を期限切れにする設定で、更新内容の受け渡しには使いません。",
+          "追加や更新の記録を継続的に読み取って別の処理に渡せます。",
+          "別地域にもデータを保持しますが、索引作成側へ変更を渡す窓口ではありません。",
+          "処理で消費するリソースを示す単位です。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/change-feed"
+      },
+      {
+        "number": 75,
+        "category": "非リレーショナルデータ",
+        "prompt": "アーカイブ層の過去映像を明日の会議で再生したい。今のうちに始めておく作業は？",
+        "choices": [
+          "オンライン層へ戻す処理を依頼する",
+          "読み取り許可だけを再発行する",
+          "映像のファイル名を一覧で確認する",
+          "保存先の複製数だけを増やす"
+        ],
+        "correct": 0,
+        "reasons": [
+          "アーカイブからの復元には時間がかかります。完了後に映像を読み出せます。",
+          "許可があってもオフラインの映像は直接再生できません。",
+          "一覧に見えることと、本体を読めることは別です。",
+          "冗長性を高めてもオンライン層への復元にはなりません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/access-tiers-overview"
+      },
+      {
+        "number": 76,
+        "category": "非リレーショナルデータ",
+        "prompt": "日付別フォルダーに数万ファイルを置き、処理後にフォルダー単位でまとめて名前を変える。Azure Data Lake Storageで階層型名前空間を使う利点は？",
+        "choices": [
+          "各ファイルが自動的に表形式になる",
+          "日付ごとの合計額が自動で求まる",
+          "古いフォルダーが自動で削除される",
+          "ディレクトリ単位で名前の変更を一つの操作として扱える"
+        ],
+        "correct": 3,
+        "reasons": [
+          "名前空間の設定はファイルの中身を変換しません。",
+          "フォルダーの構造だけでは集計は実行されません。",
+          "保存期間のルールは別に設定する必要があります。",
+          "ディレクトリを独立して管理するため、配下のファイルを一つずつ移し替えずに済みます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/data-lake-storage-namespace"
+      },
+      {
+        "number": 77,
+        "category": "非リレーショナルデータ",
+        "prompt": "地域外への複製は認められないが、一つの可用性ゾーンが停止してもデータを利用したい。対応リージョンで選ぶAzure Storageの冗長化方式は？",
+        "choices": [
+          "ローカル冗長ストレージ（LRS）",
+          "地理冗長ストレージ（GRS）",
+          "地理ゾーン冗長ストレージ（GZRS）",
+          "ゾーン冗長ストレージ（ZRS）"
+        ],
+        "correct": 3,
+        "reasons": [
+          "一つの物理拠点内の複製で、ゾーン全体の障害には備えられません。",
+          "別のリージョンにも複製するため、地域外に出せない条件に合いません。",
+          "ゾーン間に加え、別のリージョンにも複製します。",
+          "同じリージョンの複数の可用性ゾーンに同期して複製します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/storage/common/storage-redundancy"
+      },
+      {
+        "number": 78,
+        "category": "非リレーショナルデータ",
+        "prompt": "画像を別リージョンにも複製し、フェールオーバー前から副リージョンのコピーを読みたい。次のうち、読み取り専用の副エンドポイントを使えるのは？",
+        "choices": [
+          "RA-GRS",
+          "GRS",
+          "ZRS",
+          "LRS"
+        ],
+        "correct": 0,
+        "reasons": [
+          "地理冗長に加えて副リージョンへの読み取りアクセスがあります。非同期複製なので反映が遅れる場合があります。",
+          "副リージョンに複製しますが、通常時の直接読み取りは提供しません。",
+          "同じリージョン内の複数ゾーンに複製します。",
+          "一つの拠点内で複製するため、副リージョンがありません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/storage/common/storage-redundancy"
+      },
+      {
+        "number": 79,
+        "category": "非リレーショナルデータ",
+        "prompt": "Azure Table Storageで支店をPartitionKey、伝票番号をRowKeyにした。ある支店の伝票番号順で連続する区間を読みたい。効率の良い検索条件は？",
+        "choices": [
+          "伝票番号の範囲だけを全支店に指定する",
+          "支店を一つ指定し、伝票番号の下限と上限を指定する",
+          "支店だけ指定し全件を端末側で絞る",
+          "伝票の備考欄だけで支店と番号を探す"
+        ],
+        "correct": 1,
+        "reasons": [
+          "支店を限定しないと複数のパーティションを調べます。",
+          "同じパーティション内で並んでいる行キーの範囲を検索できます。",
+          "対象外の伝票まで転送する必要があります。",
+          "キー以外の欄に頼ると、キーの並びを利用できません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/storage/tables/table-storage-design-for-query"
+      },
+      {
+        "number": 80,
+        "category": "非リレーショナルデータ",
+        "prompt": "部品どうしの依存関係をグラフで管理する。AがBに依存することと、BがAに依存することを区別する表し方は？",
+        "choices": [
+          "部品を頂点にし、向きのない線だけで結ぶ",
+          "部品ごとに依存先の件数だけを持つ",
+          "部品を頂点にし、依存元から依存先へ向きのある辺を張る",
+          "部品を登録時刻の順に並べる"
+        ],
+        "correct": 2,
+        "reasons": [
+          "つながりは示せても、依存する側が分かりません。",
+          "件数だけでは、具体的な相手を特定できません。",
+          "辺の向きで、どの部品がどの部品を必要とするか表せます。",
+          "登録順と依存の向きは一致するとは限りません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/gremlin/overview"
+      },
+      {
+        "number": 81,
+        "category": "非リレーショナルデータ",
+        "prompt": "既存の配送アプリはApache CassandraのドライバーとCQLを使う。Azure Cosmos DBへの移行で、既存の問い合わせ方式を生かすため最初に互換性を調べるAPIは？",
+        "choices": [
+          "Apache Cassandra用API",
+          "Apache Gremlin用API",
+          "MongoDB用API",
+          "Table用API"
+        ],
+        "correct": 0,
+        "reasons": [
+          "CQLや対応ドライバーを利用できるため、既存の操作がサポートされるかを確認します。",
+          "グラフの頂点や辺をたどる問い合わせに向きます。",
+          "MongoDBのドライバーを使うアプリ向けです。",
+          "パーティションキーと行キーでエンティティを扱う方式です。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/cosmos-db/cassandra/introduction"
+      },
+      {
+        "number": 82,
+        "category": "非リレーショナルデータ",
+        "prompt": "Azure Blob Storageで同じストレージアカウントの下に、商品写真と説明書の格納先を分けたい。BLOBを直接まとめる入れ物は？",
+        "choices": [
+          "リソースグループ",
+          "アクセス層",
+          "コンテナー",
+          "ブロック"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ストレージアカウントなどのAzureリソースをまとめる単位です。",
+          "利用頻度に合わせて保存や読み出しの料金特性を選ぶ設定です。",
+          "アカウントの下に複数作成し、それぞれにBLOBを保存できます。",
+          "ブロックBLOBを構成する部分で、複数のBLOBをまとめる単位ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/storage-blobs-introduction"
+      },
+      {
+        "number": 83,
+        "category": "リレーショナルデータ",
+        "prompt": "社員表の主キーは社員IDのままにする。全員に必ず発行される入館証番号も、異なる社員で重複しないようにしたい。入力必須の列に追加する制約は？",
+        "choices": [
+          "NOT NULL制約",
+          "番号が正の数であることを調べるCHECK制約",
+          "社員IDと入館証番号を組み合わせた一意制約",
+          "UNIQUE制約"
+        ],
+        "correct": 3,
+        "reasons": [
+          "未入力は防げますが、同じ番号の再利用は防げません。",
+          "正の数なら、同じ番号でも条件を満たします。",
+          "社員IDが異なれば組み合わせは別になり、同じ入館証番号を使えてしまいます。",
+          "主キーを変えず、別の列でも同じ値の登録を防げます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/sql/relational-databases/tables/unique-constraints-and-check-constraints"
+      },
+      {
+        "number": 84,
+        "category": "リレーショナルデータ",
+        "prompt": "配送表で、配達日時が未記録のときはNULLを保存する。未記録の行だけを探すSQLの条件は？",
+        "choices": [
+          "配達日時 = NULL",
+          "配達日時 IS NULL",
+          "配達日時 IS NOT NULL",
+          "配達日時が今日より前"
+        ],
+        "correct": 1,
+        "reasons": [
+          "通常の等値比較では結果が不明となり、該当行を取り出せません。",
+          "値が未記録であることを直接判定します。",
+          "既に日時が記録された行が対象です。",
+          "日付の大小で未記録を判定することはできません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/sql/t-sql/language-elements/null-and-unknown-transact-sql"
+      },
+      {
+        "number": 85,
+        "category": "リレーショナルデータ",
+        "prompt": "二つの支店が、それぞれ来店した会員IDだけを出力した。東は1、2、3、西は2、3、4。二つの結果をUNIONでまとめると何行か？",
+        "choices": [
+          "6行",
+          "2行",
+          "4行",
+          "3行"
+        ],
+        "correct": 2,
+        "reasons": [
+          "両方の重複を残して足し合わせた場合の行数です。",
+          "両店に共通するIDだけを数えた結果です。",
+          "重複する2と3は各1回だけ残り、1から4までの4行です。",
+          "一方の支店の行数です。もう一方にしかいない会員も含めます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/sql/t-sql/language-elements/set-operators-union-transact-sql"
+      },
+      {
+        "number": 86,
+        "category": "リレーショナルデータ",
+        "prompt": "券売機ごとに販売した券種だけを1枚1行で記録している。複数の券売機の結果を縦につなぎ、同じ券種が何度出ても販売枚数を失わない演算は？",
+        "choices": [
+          "UNION ALL",
+          "UNION",
+          "INNER JOIN",
+          "DISTINCT"
+        ],
+        "correct": 0,
+        "reasons": [
+          "同じ内容の行もすべて残して結果を縦にまとめます。",
+          "重複する行をまとめるため、同じ券種の販売枚数が失われます。",
+          "条件に合う行どうしを横に結び付ける演算です。",
+          "同じ値を一つにまとめるため、販売回数を残せません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/sql/t-sql/language-elements/set-operators-union-transact-sql"
+      },
+      {
+        "number": 87,
+        "category": "リレーショナルデータ",
+        "prompt": "アンケート表は5行。点数は順に5、NULL、3、NULL、3だった。COUNT(*)とCOUNT(点数)の結果をこの順に並べると？",
+        "choices": [
+          "5と2",
+          "5と3",
+          "3と5",
+          "3と2"
+        ],
+        "correct": 1,
+        "reasons": [
+          "2は異なる点数の種類数です。通常のCOUNTは重複を除きません。",
+          "前者は全行、後者は点数がNULLでない行を数えます。同じ3点も別々に数えます。",
+          "全行を数えるのはCOUNT(*)の方です。",
+          "全行数から未記入を除く必要はなく、記入済みの重複も残します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/sql/t-sql/functions/count-transact-sql"
+      },
+      {
+        "number": 88,
+        "category": "リレーショナルデータ",
+        "prompt": "集計用ビューを新しい担当者が読めるようにしたい。SQLで権限を与える操作に分類される文は？",
+        "choices": [
+          "SELECT",
+          "CREATE VIEW",
+          "REVOKE",
+          "GRANT"
+        ],
+        "correct": 3,
+        "reasons": [
+          "許可されたデータを取得する文です。権限の付与は行いません。",
+          "ビューを定義します。担当者に閲覧権限を与える操作とは別です。",
+          "以前に与えた権限などを取り消す文です。",
+          "対象のビューに対して読み取りなどの権限を付与します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/sql/t-sql/statements/grant-transact-sql"
+      },
+      {
+        "number": 89,
+        "category": "リレーショナルデータ",
+        "prompt": "申込一覧を新しい日時から表示し、同じ日時なら一意な申込番号が小さい順に表示したい。並べ替えの優先順は？",
+        "choices": [
+          "申込日時を昇順、次に申込番号を昇順",
+          "申込日時を降順、次に申込番号を昇順",
+          "申込番号を昇順、次に申込日時を降順",
+          "申込日時を降順、次に申込番号を降順"
+        ],
+        "correct": 1,
+        "reasons": [
+          "古い日時が先に並びます。",
+          "最初に新しい日時を優先し、同じ日時の中だけで番号を小さい順にします。",
+          "一意な番号が優先されると、日時で並べる機会がありません。",
+          "同じ日時で大きな番号が先になり、二つ目の条件が逆です。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/sql/t-sql/queries/select-order-by-clause-transact-sql"
+      },
+      {
+        "number": 90,
+        "category": "リレーショナルデータ",
+        "prompt": "既存のSQL ServerをAzureに移す。データベースと同じOSに自社専用の常駐ソフトを入れ、OSの設定も自社で管理する必要がある。どれを選ぶ？",
+        "choices": [
+          "Azure SQL Database",
+          "Azure SQL Managed Instance",
+          "Azure Database for PostgreSQL",
+          "Azure仮想マシン上のSQL Server"
+        ],
+        "correct": 3,
+        "reasons": [
+          "OSはサービス側が管理し、自社の常駐ソフトを同じOSに導入できません。",
+          "インスタンス単位の機能はありますが、基盤OSを直接管理できません。",
+          "データベースエンジンが異なり、OSもサービス側が管理します。",
+          "仮想マシンのゲストOSを自社で管理し、必要なソフトを導入できます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/azure-sql/azure-sql-iaas-vs-paas-what-is-overview"
+      },
+      {
+        "number": 91,
+        "category": "リレーショナルデータ",
+        "prompt": "新規アプリで単一のSQL Server系リレーショナルデータベースを使う。他のデータベースと性能枠を共有せず、データベース単位で性能を選びたい。適した構成は？",
+        "choices": [
+          "Azure SQL Databaseの単一データベース",
+          "Azure SQL Managed Instance",
+          "Azure仮想マシン上のSQL Server",
+          "Azure SQL Databaseのエラスティックプール"
+        ],
+        "correct": 0,
+        "reasons": [
+          "一つのデータベースに対して性能を選択でき、OS管理もサービスに任せられます。",
+          "インスタンス全体にリソースを割り当てる方式です。",
+          "仮想マシンのサイズやOSも管理対象になります。",
+          "複数のデータベースでプールのリソースを共有するための構成です。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/azure-sql/azure-sql-iaas-vs-paas-what-is-overview"
+      },
+      {
+        "number": 92,
+        "category": "リレーショナルデータ",
+        "prompt": "SQL Serverの注文表では注文番号にクラスター化インデックスがある。同じ日に複数の注文がある。既存の索引を保ち、別に配送日から検索するための索引も作りたい。適したものは？",
+        "choices": [
+          "配送日に二つ目のクラスター化インデックス",
+          "配送日を一意にする制約",
+          "配送日の非クラスター化インデックス",
+          "配送日の既定値"
+        ],
+        "correct": 2,
+        "reasons": [
+          "一つの表にクラスター化インデックスは一つしか作れません。",
+          "同じ日の配送が複数あると登録できなくなり、要件にない制限が加わります。",
+          "元のデータ行とは別の索引に配送日のキーと行への参照を保持できます。",
+          "省略時に使う値を決めるだけで、検索用の索引は作られません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/sql/relational-databases/indexes/clustered-and-nonclustered-indexes-described"
       }
     ]
   }
