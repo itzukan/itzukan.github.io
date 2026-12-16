@@ -760,6 +760,386 @@ window.itzukanIpaEditions = {
           "過去に戻れる範囲を広げてもVMは起動しません。"
         ],
         "reference": "https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-test-failover-to-azure"
+      },
+      {
+        "number": 41,
+        "category": "仮想ネットワーク",
+        "prompt": "Azure DNSの公開ゾーンで、WebサイトのAレコードをAzureのパブリックIPv4アドレスリソースに関連付けます。数値を手で転記せず、同じリソースのアドレス変更にも追従させるには？",
+        "choices": [
+          "通常のAレコードに短いTTLを指定",
+          "TXTレコードにリソースIDを記載",
+          "パブリックIPを参照するエイリアスAレコード",
+          "NSレコードにIPv4アドレスを記載"
+        ],
+        "correct": 2,
+        "reasons": [
+          "TTLはキャッシュの期間で、登録値を更新しません。",
+          "文字列を保存してもIPv4アドレスの応答にはなりません。",
+          "対応するAzureリソースを直接参照し、IPアドレスの変更を反映できます。",
+          "NSはゾーンの権威DNSサーバーを指定するレコードです。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/dns/dns-alias"
+      },
+      {
+        "category": "AzureのIDとガバナンスの管理",
+        "prompt": "セルフサービスのパスワードリセットを、本社の研修グループだけで試します。必要なライセンスはあります。Microsoft Entraで機能の有効範囲をどう設定しますか？",
+        "choices": [
+          "「すべて」で有効にし研修参加者だけに案内",
+          "「選択済み」で研修グループを指定",
+          "「なし」で研修グループに手順書を共有",
+          "全社員に有効化し登録画面の色を変更"
+        ],
+        "reasons": [
+          "案内先を絞っても有効範囲は全員です。",
+          "選んだグループに限定して試行できます。",
+          "手順書を共有しても機能は有効になりません。",
+          "画面の外観では利用者を限定できません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/entra/identity/authentication/tutorial-enable-sspr",
+        "correct": 1,
+        "number": 42
+      },
+      {
+        "category": "AzureのIDとガバナンスの管理",
+        "prompt": "昨日、社内のクラウド専用ユーザーを誤って削除しました。削除済みユーザーの一覧に残っています。以前のアカウントをそのまま戻す方法は？",
+        "choices": [
+          "以前の所属グループだけを再作成",
+          "同じ表示名で別のユーザーを新規作成",
+          "同じメールアドレスのゲストを招待",
+          "削除済みユーザーから復元する"
+        ],
+        "reasons": [
+          "所属先を用意しても本人のアカウントは戻りません。",
+          "表示名が同じでも別のオブジェクトになります。",
+          "外部ユーザーの招待は元の社内アカウントの復元になりません。",
+          "完全削除前の保持期間中は元のユーザーを復元できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/entra/fundamentals/users-restore",
+        "correct": 3,
+        "number": 43
+      },
+      {
+        "category": "AzureのIDとガバナンスの管理",
+        "prompt": "ある担当者がVMの設定を変更できる理由を調べます。本人への直接割り当てと、グループや上位スコープから得たAzureロールを一緒に確認するには？",
+        "choices": [
+          "VMのアクセス制御（IAM）で本人のアクセスを確認",
+          "VMのメトリックを確認",
+          "本人のサインイン時刻だけを確認",
+          "VMのタグを確認"
+        ],
+        "reasons": [
+          "対象のVMで有効なロールと割り当て元を調べられます。",
+          "負荷状況から付与された権限は分かりません。",
+          "認証した時刻と操作できる範囲は別です。",
+          "分類情報はロールの割り当てを示しません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/role-based-access-control/check-access",
+        "correct": 0,
+        "number": 44
+      },
+      {
+        "category": "AzureのIDとガバナンスの管理",
+        "prompt": "新しく作るリソースに部門タグがなければ自動で補います。対応するタグに値を設定するAzure Policyの効果は？",
+        "choices": [
+          "Audit",
+          "Modify",
+          "Deny",
+          "Disabled"
+        ],
+        "reasons": [
+          "不適合を記録しますがタグは補いません。",
+          "条件に合う作成要求でタグを追加・変更できます。",
+          "作成を拒否するため値を補って作成する要件とは違います。",
+          "規則が評価されません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-modify",
+        "correct": 1,
+        "number": 45
+      },
+      {
+        "category": "AzureのIDとガバナンスの管理",
+        "prompt": "グループ内の一つのVMに削除防止ロックがあります。ほかの資源にはロックがありません。グループ全体を一括削除する要求の結果は？",
+        "choices": [
+          "グループ全体の削除が失敗する",
+          "VMだけが残り他の資源は削除される",
+          "VMが別のグループに自動移動する",
+          "グループ単位なら全資源が削除される"
+        ],
+        "reasons": [
+          "配下の一つでも削除がロックされているとグループ削除は失敗し、他の資源も残ります。",
+          "一括削除はロック対象だけを飛ばして進みません。",
+          "ロックに移動先を決める機能はありません。",
+          "親を削除する場合も子のロックが効きます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources",
+        "correct": 0,
+        "number": 46
+      },
+      {
+        "category": "ストレージ",
+        "prompt": "既存システムがストレージのアクセスキーを使っています。管理者が定期更新するとき、二つのキーが用意されている利点は？",
+        "choices": [
+          "二つが別々のリージョンを担当する",
+          "片方だけが読み取り専用になる",
+          "片方を利用中でも、もう片方を更新して順次切り替えられる",
+          "二つのキーを連結して初めて利用できる"
+        ],
+        "reasons": [
+          "リージョンごとにキーが分かれているわけではありません。",
+          "二つのキーに読み書きの役割分担はありません。",
+          "利用先を確認し、一方を有効に保って段階的に更新できます。",
+          "個々のキーが独立して使えます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/storage/common/storage-account-keys-manage",
+        "correct": 2,
+        "number": 47
+      },
+      {
+        "category": "ストレージ",
+        "prompt": "バージョン管理を使っていないストレージで、コンテナーを残したまま写真Blobを一つ削除しました。Blobの論理削除は有効で保持期間内です。何を復元しますか？",
+        "choices": [
+          "ストレージのネットワーク規則",
+          "削除済みコンテナー",
+          "アカウントの以前のアクセスキー",
+          "論理削除された対象Blob"
+        ],
+        "reasons": [
+          "通信の許可範囲は保存されたデータの状態とは別です。",
+          "コンテナー自体は削除されていません。",
+          "認証情報を戻しても削除された内容は復元されません。",
+          "Blob単位で削除を取り消せる条件がそろっています。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/storage/blobs/soft-delete-blob-overview",
+        "correct": 3,
+        "number": 48
+      },
+      {
+        "category": "ストレージ",
+        "prompt": "作業フォルダーの更新分をAzCopyでBlobへ同期します。コピー元にない過去の資料もコピー先に残す場合、削除の方針は？",
+        "choices": [
+          "コピー先だけにあるファイルの削除を無効にする",
+          "コピー先だけにあるファイルを常に削除する",
+          "同期の向きを逆にする",
+          "最初にコピー先を空にする"
+        ],
+        "reasons": [
+          "更新を反映しながらコピー先独自の資料を維持できます。",
+          "過去の資料も削除対象になります。",
+          "作業フォルダーからクラウドへ更新を送れません。",
+          "コピー元にない資料を失います。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/storage/common/storage-use-azcopy-blobs-synchronize",
+        "correct": 0,
+        "number": 49
+      },
+      {
+        "category": "コンピューティング",
+        "prompt": "Bicepで部門の配列を受け取り、各部門に同じ構成のストレージアカウントを一つずつ作ります。部門が増えても宣言を複製せずに済む方法は？",
+        "choices": [
+          "既存リソースを一つ参照する",
+          "配列を出力するだけにする",
+          "配列を反復するfor式でリソースを宣言",
+          "デプロイ対象のスコープだけを変える"
+        ],
+        "reasons": [
+          "参照だけでは新しい部門に対応できません。",
+          "出力だけではリソースが作られません。",
+          "要素ごとに異なる一意のアカウント名を組み立てて作成できます。",
+          "配置先を変えても個数は増えません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/loops",
+        "correct": 2,
+        "number": 50
+      },
+      {
+        "category": "コンピューティング",
+        "prompt": "App Serviceにwww.shop.exampleを割り当てます。所有権の確認は別途行い、既定のホスト名を参照して公開IPの変更に追従したい。wwwに作るDNSレコードは？",
+        "choices": [
+          "現在のIPv4アドレスを直接書いたA",
+          "既定のホスト名を指すCNAME",
+          "確認用の値を入れたTXTだけ",
+          "メール配送用のMX"
+        ],
+        "reasons": [
+          "直接書いた値は古いまま残ります。",
+          "別のホスト名を参照するため、その接続先IPが変わっても追従できます。",
+          "所有権の確認とWebアクセスの転送先指定は別です。",
+          "メールサーバーを指定するレコードです。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/app-service/app-service-web-tutorial-custom-domain",
+        "correct": 1,
+        "number": 51
+      },
+      {
+        "category": "コンピューティング",
+        "prompt": "Container Registryの同じタグが次のリリースで更新される予定です。検証時と同一のイメージを後から厳密に指定するには、何を記録しますか？",
+        "choices": [
+          "リポジトリの作成日",
+          "レジストリのホスト名だけ",
+          "更新されるタグだけ",
+          "リポジトリとマニフェストのダイジェスト"
+        ],
+        "reasons": [
+          "作成日は個別の版を識別しません。",
+          "同じレジストリに複数のイメージが存在します。",
+          "タグが移ると別の版を指すことがあります。",
+          "内容に対応するダイジェストで保存済みの特定版を参照できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/container-registry/container-registry-concepts",
+        "correct": 3,
+        "number": 52
+      },
+      {
+        "category": "コンピューティング",
+        "prompt": "Windows VMのデータディスクを128 GiBから256 GiBに拡張しました。Windowsのディスク管理では既存ボリューム直後に128 GiBが未割り当てです。既存ドライブで使える容量を増やすには？",
+        "choices": [
+          "既存ドライブの文字を変更する",
+          "未割り当て領域に別のドライブを作る",
+          "既存ボリュームを未割り当て領域まで拡張する",
+          "仮想マシンのメモリを増やす"
+        ],
+        "reasons": [
+          "識別用の文字を変えても容量は増えません。",
+          "別の領域として利用できても既存ドライブの容量は変わりません。",
+          "仮想ディスクの拡張後にゲストOS側でも領域を取り込みます。",
+          "RAMはファイル用のディスク容量とは別です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/virtual-machines/windows/expand-os-disk",
+        "correct": 2,
+        "number": 53
+      },
+      {
+        "category": "仮想ネットワーク",
+        "prompt": "Azure DNSでwww.exampleの同じホスト名にIPv4アドレスを二つ登録します。同じDNSゾーン内での管理単位は？",
+        "choices": [
+          "CNAMEにIPv4アドレスを二つ",
+          "同じ名前のAレコードセットを二つ",
+          "AレコードとAAAAレコードに一つずつ",
+          "一つのAレコードセットに二つの値"
+        ],
+        "reasons": [
+          "CNAMEの参照先はホスト名です。",
+          "同じ名前と種類では別セットに分けません。",
+          "AAAAはIPv6用です。",
+          "同じドメイン名と種類の値は一つのセットで管理します。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/dns/dns-zones-records",
+        "correct": 3,
+        "number": 54
+      },
+      {
+        "category": "仮想ネットワーク",
+        "prompt": "Azure Load Balancerで同じ送信元IPから同じ宛先IPへの接続を、送信元ポートやプロトコルが変わっても同じ正常なバックエンドに寄せたい。構成は固定です。選ぶ分散方式は？",
+        "choices": [
+          "プロトコルを含む3タプル",
+          "送信元IPと宛先IPの2タプル",
+          "ポートを含む既定の5タプル",
+          "正常性プローブの間隔を短縮"
+        ],
+        "reasons": [
+          "プロトコルが変わると判定材料も変わります。",
+          "二つのIPだけで振り分けるためポートとプロトコルの変更に左右されません。",
+          "新しい接続のポート番号も判定に使われます。",
+          "正常性の確認頻度と接続の振り分け方法は別です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-distribution-mode",
+        "correct": 1,
+        "number": 55
+      },
+      {
+        "category": "仮想ネットワーク",
+        "prompt": "既存のAzure Storageの公開エンドポイントを使い続け、許可する仮想ネットワークのサブネットをストレージ側で指定します。専用のプライベートIPは追加しません。組み合わせは？",
+        "choices": [
+          "ストレージのサービスエンドポイントと仮想ネットワーク規則",
+          "プライベートエンドポイントだけ",
+          "プライベートDNSゾーンだけ",
+          "サブネットのアドレス範囲を拡大するだけ"
+        ],
+        "reasons": [
+          "サブネットの識別情報を使ってサービス側で許可範囲を指定できます。",
+          "専用のプライベートIPを使う構成になります。",
+          "名前解決の設定だけでは対象サブネットを許可できません。",
+          "利用可能なIPが増えてもストレージ側の規則は変わりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-configure",
+        "correct": 0,
+        "number": 56
+      },
+      {
+        "category": "監視と保守",
+        "prompt": "Azure Monitorで記録済みの1分ごとのCPU使用率が順に10、10、95、10、10％でした。5分を一つの点で表し、短い急上昇が95％まで達したことを残す集計は？",
+        "choices": [
+          "サンプル数",
+          "平均値",
+          "最小値",
+          "最大値"
+        ],
+        "reasons": [
+          "記録数の5を表し、負荷の大きさは分かりません。",
+          "5点の平均は27％で、ピークが見えにくくなります。",
+          "最も低い10％になります。",
+          "区間内で最も高い95％を表示します。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/metrics-aggregation-explained",
+        "correct": 3,
+        "number": 57
+      },
+      {
+        "category": "監視と保守",
+        "prompt": "Azure Monitor Logsで昨日の処理記録を集計します。成功が80行、失敗が20行あり、1行が1回の処理です。失敗回数をサーバー別に求める順序は？",
+        "choices": [
+          "全行をサーバー別に数えるだけ",
+          "失敗行に絞り、サーバー別に行数を集計",
+          "失敗行に絞り、全体の行数だけ集計",
+          "失敗行を時刻順に並べ先頭の1行だけ取得"
+        ],
+        "reasons": [
+          "成功も含む100件の内訳になります。",
+          "対象を絞ってからサーバー単位で数えると合計20件の内訳が分かります。",
+          "20件という総数しか分かりません。",
+          "先頭の記録だけでは回数を求められません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/get-started-queries",
+        "correct": 1,
+        "number": 58
+      },
+      {
+        "category": "監視と保守",
+        "prompt": "バックアップ済みの対応Windows VMで、昨日の報告書だけを取り出したい。今朝のほかのファイルは維持し、新しいVMも作りません。Azure Backupで選ぶ操作は？",
+        "choices": [
+          "復元ポイントからのファイル回復",
+          "既存VMのディスク置換",
+          "復元ポイントから別VMを新規作成",
+          "バックアップポリシーの変更"
+        ],
+        "reasons": [
+          "復元ポイント内のファイルを参照し、必要なものだけコピーできます。",
+          "ほかのファイルも昨日の状態に戻り得ます。",
+          "ファイルは取得できても新規VMを作らない条件に反します。",
+          "将来の取得条件を変えても目的のファイルは戻りません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/backup/backup-azure-restore-files-from-vm",
+        "correct": 0,
+        "number": 59
+      },
+      {
+        "category": "監視と保守",
+        "prompt": "昨夜のAzure VMバックアップが予定どおり実行されたか、開始時刻と最終状態を確認します。どの記録を最初に見ますか？",
+        "choices": [
+          "VMのCPU使用率",
+          "バックアップポリシーの予定時刻",
+          "対象期間のバックアップジョブ",
+          "コンテナーの冗長化設定"
+        ],
+        "reasons": [
+          "負荷の変動だけではバックアップ結果を判定できません。",
+          "予定があっても完了した証拠にはなりません。",
+          "実行ごとの開始時刻や成功・失敗などの状態を確認できます。",
+          "保存データの複製方式と個々の処理結果は別です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/backup/backup-azure-monitoring-built-in-monitor",
+        "correct": 2,
+        "number": 60
       }
     ]
   }
