@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "分類列の絞り込みが残ります。"
         ],
         "reference": "https://learn.microsoft.com/en-us/dax/removefilters-function-dax"
+      },
+      {
+        "number": 61,
+        "category": "分析ソリューションの保守",
+        "prompt": "Fabricの配置パイプラインで、開発と検証のレポートは既にペアになっています。開発側でレポートを「月次」から「集計」フォルダーに移しました。検証側に「集計」はまだありません。このレポートを検証へ配置するとどうなりますか？",
+        "choices": [
+          "検証側でも集計フォルダーが作られ、対応するレポートが移る",
+          "検証側には必ず旧版と新版の2件が残る",
+          "検証側のフォルダーは常に変わらない",
+          "配置前に検証側で手動作成しないと必ず失敗する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "配置時にペアの項目のパスも更新され、必要なフォルダーが作られます。",
+          "ペアの項目を移動するため、移動だけで重複は生じません。",
+          "開発側の移動だけでは変わりませんが、配置時に反映されます。",
+          "存在しない移動先のフォルダーは配置時に作成されます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/understand-the-deployment-process"
+      },
+      {
+        "number": 62,
+        "category": "分析ソリューションの保守",
+        "prompt": "Warehouseの従業員表で、分析担当者には全社員の部署と勤続年数だけを許可し、給与列の読み取り権限は与えません。元の表に対してどの単位でアクセスを管理しますか？",
+        "choices": [
+          "行単位で部署を絞る",
+          "表全体の読み取りを許可する",
+          "列単位で必要な項目を許可する",
+          "レポートの列幅を狭くする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "対象社員を減らしても給与列の権限は分かれません。",
+          "給与まで対象になります。",
+          "同じ表の中で参照を許す列を限定できます。",
+          "表示を変えるだけで権限は変わりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-warehouse/column-level-security"
+      },
+      {
+        "number": 63,
+        "category": "分析ソリューションの保守",
+        "prompt": "Fabricで売上データに「認定済み」と表示されています。新しい担当者はまだ読み取り権限を持っていません。認定から判断できるのは？",
+        "choices": [
+          "全社員が利用できる",
+          "組織の基準を満たすと認められている",
+          "更新が毎分行われている",
+          "内容はすべて公開情報である"
+        ],
+        "correct": 1,
+        "reasons": [
+          "認定とアクセス許可は別です。",
+          "品質などの組織基準を満たすという目印で、利用には別途権限が必要です。",
+          "更新間隔は認定表示だけでは分かりません。",
+          "機密性の区分を示す表示ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/governance/endorsement-overview"
+      },
+      {
+        "number": 64,
+        "category": "分析ソリューションの保守",
+        "prompt": "Git連携済みのFabricワークスペースで、接続中のブランチにレビュー済みの変更が入りました。ワークスペース側に未保存の変更はありません。変更を取り込む操作は？",
+        "choices": [
+          "現在の定義をGitにコミットする",
+          "データの更新を実行する",
+          "新規ブランチだけ作る",
+          "ソース管理でGitから更新する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "コミットはワークスペース側からGitへ反映する方向です。",
+          "データを読み直しても項目の定義は同期されません。",
+          "分岐を作るだけでは定義を取り込めません。",
+          "接続先にある新しい定義をワークスペースへ反映します。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/cicd/git-integration/git-integration-process"
+      },
+      {
+        "number": 65,
+        "category": "分析ソリューションの保守",
+        "prompt": "Power BI DesktopプロジェクトをGitで管理します。開発者ごとのローカル設定やキャッシュを共有対象から外すため、既定の除外パターンを確認するファイルは？",
+        "choices": [
+          ".gitignore",
+          "レポートの画像ファイル",
+          "データソース接続ファイルだけ",
+          "売上のCSV"
+        ],
+        "correct": 0,
+        "reasons": [
+          "プロジェクトのローカル設定やキャッシュを追跡対象から除くパターンが記載されます。",
+          "画像は表示用の素材です。",
+          "接続先の定義はGitの除外規則ではありません。",
+          "分析対象のデータに追跡ルールは保存しません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview"
+      },
+      {
+        "number": 66,
+        "category": "分析ソリューションの保守",
+        "prompt": "複数部署が別々のワークスペースでレポートを作成します。粗利率の定義を一度直せば各部署のレポートに反映させたい。作成者には必要な権限があります。どう設計しますか？",
+        "choices": [
+          "部署ごとに式をコピーする",
+          "月末に集計結果を画像で配る",
+          "共通のセマンティックモデルに粗利率を定義し各レポートから参照する",
+          "各部署で独立したモデルを作り同じ名前にする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "修正のたびに個別対応が必要です。",
+          "配った画像の値は更新されません。",
+          "同じメジャーを参照するため計算の変更を一元管理できます。",
+          "同名でも独立した式は同期されません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/connect-data/service-datasets-across-workspaces"
+      },
+      {
+        "number": 67,
+        "category": "分析ソリューションの保守",
+        "prompt": "複数の分析ツールが同じFabric WarehouseにSQLで直接接続します。接続した各担当者の所属地区に応じて、返す行をWarehouse側で制限したい。どこに設定しますか？",
+        "choices": [
+          "各グラフの初期フィルター",
+          "列の並び順",
+          "レポートのページ表示",
+          "Warehouseの行レベルセキュリティ"
+        ],
+        "correct": 3,
+        "reasons": [
+          "個別のグラフにしか作用しません。",
+          "並べ替えは対象行を制限しません。",
+          "レポート外からのSQL参照には適用されません。",
+          "データベース側のポリシーで利用者に応じた行を返せます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-warehouse/row-level-security"
+      },
+      {
+        "number": 68,
+        "category": "データの準備",
+        "prompt": "文字列の数量「12」「未定」「7」を整数へ変換します。SQLで各値にTRY_CONVERTを使うと「未定」はどうなりますか？",
+        "choices": [
+          "0",
+          "NULL",
+          "12",
+          "文字列のまま整数列に残る"
+        ],
+        "correct": 1,
+        "reasons": [
+          "変換できない値を数値の0にはしません。",
+          "文字列から整数への変換は許されますが、この値は変換に失敗するためNULLです。",
+          "前の行から補完しません。",
+          "変換結果は整数型なので文字列は残りません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/sql/t-sql/functions/try-convert-transact-sql"
+      },
+      {
+        "number": 69,
+        "category": "データの準備",
+        "prompt": "店舗別の売上をSQLで集計します。各明細が少額でも、合計が10万円を超える店舗を残すには？",
+        "choices": [
+          "GROUP BYの後でHAVINGに合計の条件を置く",
+          "WHEREで10万円を超える明細だけ残す",
+          "合計の降順に並べるだけ",
+          "店舗名の重複だけ除く"
+        ],
+        "correct": 0,
+        "reasons": [
+          "グループごとに計算した合計に条件を適用します。",
+          "少額の明細を足して基準を超える店舗が落ちます。",
+          "基準以下の店舗も残ります。",
+          "金額の判定がありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/sql/t-sql/queries/select-having-transact-sql"
+      },
+      {
+        "number": 70,
+        "category": "データの準備",
+        "prompt": "同じ会員に複数の住所変更記録があります。SQLで会員ごとに最新1件を取り出し、更新日時が同じなら一意の受付番号が大きい方を採用します。ROW_NUMBERの指定は？",
+        "choices": [
+          "全体を日時降順だけで採番",
+          "会員ごとに日時昇順で採番",
+          "会員ごとに日時降順だけで採番",
+          "会員ごとに日時降順、次に受付番号降順で採番"
+        ],
+        "correct": 3,
+        "reasons": [
+          "全体の1位しか選べません。",
+          "古い記録が先になります。",
+          "同時刻の順番が確定しません。",
+          "会員ごとに順番が決まり、各1位を選べば要件を満たします。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/sql/t-sql/functions/row-number-transact-sql"
+      },
+      {
+        "number": 71,
+        "category": "データの準備",
+        "prompt": "未測定を表す値だけが−1で、0は正しい測定値です。SQLのNULLIFで測定値と−1を比較したとき、−1、0、8の順にどうなりますか？",
+        "choices": [
+          "0、0、8",
+          "NULL、0、8",
+          "NULL、NULL、8",
+          "−1、0、NULL"
+        ],
+        "correct": 1,
+        "reasons": [
+          "一致時は0ではなくNULLです。",
+          "−1に一致するとNULL、それ以外は元の値です。",
+          "0は−1と異なるので残ります。",
+          "一致しない8は置き換えません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/nullif-transact-sql"
+      },
+      {
+        "number": 72,
+        "category": "データの準備",
+        "prompt": "配送時間が12分、15分、16分、20分です。KQLでcountifを使い15分を超えた配送を数えると？",
+        "choices": [
+          "4件",
+          "3件",
+          "2件",
+          "1件"
+        ],
+        "correct": 2,
+        "reasons": [
+          "全件ではありません。",
+          "15分ちょうどは含みません。",
+          "16分と20分が対象です。",
+          "20分だけでなく16分も対象です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/kusto/query/countif-aggregation-function"
+      },
+      {
+        "number": 73,
+        "category": "データの準備",
+        "prompt": "KQLで店舗と商品だけを指定してdistinctを使います。記録は東店の桃が2件、西店の桃が1件、西店の梨が1件です。結果は何行？",
+        "choices": [
+          "3行",
+          "2行",
+          "1行",
+          "4行"
+        ],
+        "correct": 0,
+        "reasons": [
+          "東店の桃、西店の桃、西店の梨が残ります。",
+          "店舗だけ、または商品だけの種類数です。",
+          "重複していた組だけを返す処理ではありません。",
+          "東店の桃は1行にまとまります。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/kusto/query/distinct-operator"
+      },
+      {
+        "number": 74,
+        "category": "データの準備",
+        "prompt": "日ごとに別の集計を作ります。KQLのwhereで、ちょうど翌日0時の注文が両日に重複せず、翌日分に入る条件は？",
+        "choices": [
+          "当日0時より後、翌日0時以前",
+          "当日0時以上、翌日0時以下",
+          "当日0時より後、翌日0時未満",
+          "当日0時以上、翌日0時未満"
+        ],
+        "correct": 3,
+        "reasons": [
+          "翌日0時が当日分に入ります。",
+          "日付の境界を両方に含めてしまいます。",
+          "ちょうど0時がどちらにも入りません。",
+          "開始を含め終了を除くと次の日の開始時刻と重なりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/kusto/query/where-operator"
+      },
+      {
+        "number": 75,
+        "category": "データの準備",
+        "prompt": "DAXで売上表を地域と年度でSUMMARIZEします。東は2024年と2025年、西は2025年だけに明細があります。小計を加えない結果は？",
+        "choices": [
+          "4行",
+          "3行",
+          "2行",
+          "1行"
+        ],
+        "correct": 1,
+        "reasons": [
+          "西の2024年の明細はなく、その組は生成されません。",
+          "存在する地域と年度の組ごとに1行です。",
+          "地域だけでまとめると2行です。",
+          "全体の総計だけを求める式ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/dax/summarize-function-dax"
+      },
+      {
+        "number": 76,
+        "category": "セマンティックモデルの実装と管理",
+        "prompt": "店舗の得点は100、90、90、70です。DAXのRANKXを降順で使い、同点後の順位をDenseにすると70点は何位ですか？",
+        "choices": [
+          "4位",
+          "2位",
+          "3位",
+          "1位"
+        ],
+        "correct": 2,
+        "reasons": [
+          "同点分の順位を飛ばすSkipなら4位です。",
+          "2位は90点の店舗です。",
+          "100点が1位、90点がどちらも2位で、次は3位です。",
+          "最高点が1位です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/dax/rankx-function-dax"
+      },
+      {
+        "number": 77,
+        "category": "セマンティックモデルの実装と管理",
+        "prompt": "同じ支店の売上明細が5行あります。現在のフィルターで見える支店コードはすべてAです。支店コード列に対するHASONEVALUEの結果は？",
+        "choices": [
+          "5",
+          "A",
+          "FALSE",
+          "TRUE"
+        ],
+        "correct": 3,
+        "reasons": [
+          "行数を返す関数ではありません。",
+          "コードそのものは返しません。",
+          "複数行でも異なるコードが1つなら条件を満たします。",
+          "現在のコンテキストで異なる値はAだけです。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/dax/hasonevalue-function-dax"
+      },
+      {
+        "number": 78,
+        "category": "セマンティックモデルの実装と管理",
+        "prompt": "注文Aは単価200円で3個、注文Bは単価400円で1個です。各注文1行の表でAVERAGEXを使い、行ごとの単価×数量を平均すると？",
+        "choices": [
+          "500円",
+          "300円",
+          "250円",
+          "1,000円"
+        ],
+        "correct": 0,
+        "reasons": [
+          "600円と400円を足し、注文数2で割ります。",
+          "単価だけの単純平均です。",
+          "総額を総個数で割った1個当たりの金額です。",
+          "注文金額の合計であり平均ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/dax/averagex-function-dax"
+      },
+      {
+        "number": 79,
+        "category": "セマンティックモデルの実装と管理",
+        "prompt": "Power BIの増分更新で隣接するパーティションの境界にある明細が二重に入っています。RangeStartとRangeEndを使う条件の直し方は？",
+        "choices": [
+          "両端を含める",
+          "開始以上、終了未満にする",
+          "両端を除外する",
+          "日付条件を外す"
+        ],
+        "correct": 1,
+        "reasons": [
+          "境界が重なったままです。",
+          "等号を片側だけに付ければ境界の明細は一方にだけ入ります。",
+          "境界の明細が欠けます。",
+          "各期間への切り分けができません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-configure"
+      },
+      {
+        "number": 80,
+        "category": "セマンティックモデルの実装と管理",
+        "prompt": "Direct Lake on OneLakeで、非マテリアライズドSQLビューをそのままDirect Lakeテーブルにしたいと相談されました。Direct Lakeのまま分析するには何を用意しますか？",
+        "choices": [
+          "ビュー名にDeltaと付ける",
+          "ビューに説明を付ける",
+          "変換結果を物理的なDeltaテーブルとして保存する",
+          "表示する列数だけ減らす"
+        ],
+        "correct": 2,
+        "reasons": [
+          "名称を変えてもファイルはできません。",
+          "説明文は保存形式に影響しません。",
+          "通常のSQLビューには結果の実体がないので、結果をDeltaテーブルとして用意します。",
+          "列数を減らしても非マテリアライズドビューのままです。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview"
       }
     ]
   }
