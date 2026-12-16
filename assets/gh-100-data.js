@@ -380,6 +380,386 @@ window.itzukanIpaEditions = {
           "登録数は待ち時間や処理時間を直接示しません。"
         ],
         "reference": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-100"
+      },
+      {
+        "number": 21,
+        "category": "ユーザーとチームの管理",
+        "prompt": "Enterprise Managed Usersを利用する会社で、退職者のSCIMによる利用停止処理が完了しました。管理対象のGitHubアカウントはどうなりますか？",
+        "choices": [
+          "通知だけが止まる",
+          "利用停止状態になり、その企業の環境にアクセスできなくなる",
+          "個人用のアカウントに変わる",
+          "過去のコミットがすべて消える"
+        ],
+        "correct": 1,
+        "reasons": [
+          "メール通知の設定変更にとどまりません。",
+          "管理対象アカウントが停止され、企業の環境を利用できなくなります。",
+          "企業が管理するアカウントが自動で個人用になるわけではありません。",
+          "アカウントの利用停止は、過去の変更履歴を一括削除する処理ではありません。"
+        ],
+        "reference": "https://docs.github.com/en/enterprise-cloud%40latest/admin/managing-iam/provisioning-user-accounts-with-scim/deprovisioning-and-reinstating-users"
+      },
+      {
+        "number": 22,
+        "category": "ユーザーとチームの管理",
+        "prompt": "開発部チームの下に、子チームとして東京班を置きました。親チームだけに新しい資料リポジトリの読み取り権限を付けると、東京班のメンバーはどうなりますか？",
+        "choices": [
+          "親チームの管理者になる",
+          "個別に招待されるまで読めない",
+          "書き込み権限に変わる",
+          "親から読み取り権限を引き継ぐ"
+        ],
+        "correct": 3,
+        "reasons": [
+          "リポジトリの権限とチームの管理役は別です。",
+          "親から継承できるため個別の招待は不要です。",
+          "継承で権限が強まるわけではありません。",
+          "子チームは親に付与されたリポジトリアクセスを継承します。"
+        ],
+        "reference": "https://docs.github.com/en/organizations/organizing-members-into-teams/about-teams"
+      },
+      {
+        "number": 23,
+        "category": "ユーザーとチームの管理",
+        "prompt": "組織の基本権限はReadです。担当チームからWriteを付与されたメンバーが、対象リポジトリで持つ権限は？ ほかの付与はありません。",
+        "choices": [
+          "Write",
+          "Read",
+          "権限なし",
+          "Admin"
+        ],
+        "correct": 0,
+        "reasons": [
+          "基本権限より強いチーム経由の権限が有効です。",
+          "基本権限は上限ではありません。",
+          "どちらの付与も有効です。",
+          "管理権限までは付与されていません。"
+        ],
+        "reference": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/setting-base-permissions-for-an-organization"
+      },
+      {
+        "number": 24,
+        "category": "ユーザーとチームの管理",
+        "prompt": "個人アカウントを使う組織で、取引先の担当者に1件だけ共同編集を依頼します。組織のメンバーにせず、規程で許された範囲に限定するには？",
+        "choices": [
+          "組織のオーナーにする",
+          "全社員のチームに加える",
+          "対象リポジトリに外部コラボレーターとして招待する",
+          "組織の基本権限を上げる"
+        ],
+        "correct": 2,
+        "reasons": [
+          "組織全体の管理は不要です。",
+          "ほかの資料へのアクセスまで広がり得ます。",
+          "指定したリポジトリに必要なロールを付与できます。",
+          "組織全体のメンバーに影響し、外部の人を招待する手段にもなりません。"
+        ],
+        "reference": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-outside-collaborators/adding-outside-collaborators-to-repositories-in-your-organization"
+      },
+      {
+        "number": 25,
+        "category": "Enterprise環境の管理",
+        "prompt": "社内にGitHubのサーバーを設置せず、複数組織を企業アカウントでまとめて管理したい。選ぶ提供形態は？",
+        "choices": [
+          "個人用のGitHub Pro",
+          "GitHub Enterprise Server",
+          "組織ごとに独立したGitHub Free",
+          "GitHub Enterprise Cloud"
+        ],
+        "correct": 3,
+        "reasons": [
+          "個人向けのプランです。",
+          "サーバーの運用を自社側で担います。",
+          "独立した組織のままでは企業単位の管理になりません。",
+          "GitHubがホストし、企業単位で複数組織を管理できます。"
+        ],
+        "reference": "https://docs.github.com/en/get-started/learning-about-github/githubs-plans"
+      },
+      {
+        "number": 26,
+        "category": "Enterprise環境の管理",
+        "prompt": "新設チームごとにリリース方法が違い、承認担当者が毎回迷います。企業管理者が開発の標準として最初に合意すべきものは？",
+        "choices": [
+          "全員のエディターの色",
+          "変更を取り込む条件とリリースの責任者・手順",
+          "ファイルの並び順",
+          "各チームの会議時間だけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "見た目を統一しても承認基準は決まりません。",
+          "レビューからリリースまでの判断基準と役割がそろいます。",
+          "ファイルの表示順では担当者が分かりません。",
+          "日時だけでは承認条件が分かりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-100"
+      },
+      {
+        "number": 27,
+        "category": "安全な開発とコンプライアンス",
+        "prompt": "翻訳ファイルが変わる通常のプルリクエストで、翻訳チームに自動でレビューを依頼したい。チームは表示可能で書き込み権限があります。何を用意しますか？",
+        "choices": [
+          "CODEOWNERSで翻訳対象のパスとチームを対応付ける",
+          "リリースノートに担当者を書く",
+          "チーム名をフォルダー名にする",
+          "翻訳ファイルに担当者の署名を入れる"
+        ],
+        "correct": 0,
+        "reasons": [
+          "対象ファイルの変更に応じてレビューが依頼されます。",
+          "公開時の記録では自動依頼されません。",
+          "同じ名前だけでは関連付けられません。",
+          "ファイル本文はレビュー依頼の設定ではありません。"
+        ],
+        "reference": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners"
+      },
+      {
+        "number": 28,
+        "category": "安全な開発とコンプライアンス",
+        "prompt": "レビューの指摘に返信しないまま変更が取り込まれました。未解決の会話を残したままマージできないようにしたい。適切な条件は？",
+        "choices": [
+          "すべての会話の解決を必須にする",
+          "承認者を2人にするだけ",
+          "コミットの署名を必須にする",
+          "ブランチの削除を制限する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "未解決の会話を取り込み前に確認できます。",
+          "承認数を満たしても未解決の会話は残り得ます。",
+          "署名は指摘への対応状況を示しません。",
+          "削除の制限ではレビューの会話を確認できません。"
+        ],
+        "reference": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets"
+      },
+      {
+        "number": 29,
+        "category": "安全な開発とコンプライアンス",
+        "prompt": "GitHub Enterprise Cloudの監査イベントを、会社が承認した外部の保管先に継続的に集めたい。どれが適していますか？",
+        "choices": [
+          "月次の請求書の保存",
+          "管理画面の一度限りのエクスポート",
+          "監査ログのストリーミング",
+          "各リポジトリのソースの複製"
+        ],
+        "correct": 2,
+        "reasons": [
+          "料金の明細は操作履歴の代わりになりません。",
+          "書き出した後の操作は含まれません。",
+          "対応する保管先にイベントを継続して転送できます。",
+          "ソースだけでは企業設定の操作を追えません。"
+        ],
+        "reference": "https://docs.github.com/en/enterprise-cloud%40latest/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/streaming-the-audit-log-for-your-enterprise"
+      },
+      {
+        "number": 30,
+        "category": "安全な開発とコンプライアンス",
+        "prompt": "利用中のGitHub Appが更新され、追加の権限を求めています。新しい機能を使うか未定です。管理者が承認前にすべきことは？",
+        "choices": [
+          "以前の版を承認済みなので今回も無条件で承認する",
+          "追加権限の内容と業務で必要な機能を照合する",
+          "導入数だけを基準にする",
+          "アプリ名が変わっていないことだけを見る"
+        ],
+        "correct": 1,
+        "reasons": [
+          "以前の承認は追加権限の妥当性を保証しません。",
+          "追加で許可する範囲が用途に見合うか判断できます。",
+          "人気だけでは自社の必要性が分かりません。",
+          "同じ名称でも要求権限は変わります。"
+        ],
+        "reference": "https://docs.github.com/en/apps/using-github-apps/reviewing-and-modifying-installed-github-apps"
+      },
+      {
+        "number": 31,
+        "category": "安全な開発とコンプライアンス",
+        "prompt": "管理対象のブランチで、変更を加えた最後の担当者以外にも、その変更を確認してほしい。直接対応するルールは？",
+        "choices": [
+          "コミット数を減らす",
+          "同じ担当者に変更概要を書いてもらう",
+          "自動テストだけを必須にする",
+          "直近のレビュー対象のプッシュを別の人が承認するよう求める"
+        ],
+        "correct": 3,
+        "reasons": [
+          "変更数と承認者の独立性は別です。",
+          "本人の説明だけでは別の人の確認になりません。",
+          "テストは人による承認ではありません。",
+          "最後にプッシュした人とは別の人による確認を求められます。"
+        ],
+        "reference": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets"
+      },
+      {
+        "number": 32,
+        "category": "安全な開発とコンプライアンス",
+        "prompt": "監査ログに多数の記録があります。特定の管理者が先月行った操作だけを調べるとき、最初に組み合わせる検索条件は？",
+        "choices": [
+          "変更対象のアカウントだけ",
+          "リポジトリ名と使用言語",
+          "操作したアカウントと操作日",
+          "今のチーム名とメンバー数"
+        ],
+        "correct": 2,
+        "reasons": [
+          "操作を受けた人と操作した人は異なる場合があります。",
+          "実行者と日付が指定されていません。",
+          "実行者と対象期間を直接絞れます。",
+          "現在の構成から過去の操作は特定できません。"
+        ],
+        "reference": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization"
+      },
+      {
+        "number": 33,
+        "category": "GitHub Actionsの管理",
+        "prompt": "標準的なLinux環境で毎回新しい仮想マシンを使い、実行基盤の保守はGitHubに任せたい。何を選びますか？",
+        "choices": [
+          "再利用可能なワークフローだけ",
+          "社内で運用する固定PC",
+          "社内管理の常設仮想マシン",
+          "標準のGitHubホステッドUbuntuランナー"
+        ],
+        "correct": 3,
+        "reasons": [
+          "処理の共通化だけでは実行基盤は決まりません。",
+          "固定PCの保守は自社に残ります。",
+          "自社でOSを管理する必要があります。",
+          "標準のUbuntuジョブにはGitHub管理の新しい仮想マシンが用意されます。"
+        ],
+        "reference": "https://docs.github.com/en/actions/concepts/runners/github-hosted-runners"
+      },
+      {
+        "number": 34,
+        "category": "GitHub Actionsの管理",
+        "prompt": "自社のセルフホステッドランナーでランナーアプリの自動更新が有効です。OSと社内ツールの更新担当は？",
+        "choices": [
+          "実行環境を運用する自社",
+          "GitHubがOSまで一括で担当",
+          "ワークフローの閲覧者",
+          "リポジトリをスターした人"
+        ],
+        "correct": 0,
+        "reasons": [
+          "自社が用意した環境のOSや導入ソフトは自社で保守します。",
+          "ランナーアプリの更新とOSの保守は別です。",
+          "閲覧権限は保守の担当を意味しません。",
+          "スターは関心を示す機能です。"
+        ],
+        "reference": "https://docs.github.com/en/actions/concepts/runners/self-hosted-runners"
+      },
+      {
+        "number": 35,
+        "category": "GitHub Actionsの管理",
+        "prompt": "検証環境への配布は自動のまま、本番への配布だけ担当者の承認を待ちたい。必要な環境保護機能が使える場合、どこに設定しますか？",
+        "choices": [
+          "検証用の環境だけに必須レビュアーを設定する",
+          "本番用の環境に必須レビュアーを設定し、本番ジョブから参照する",
+          "テストジョブの名前を変える",
+          "配布後に完了メールを送る"
+        ],
+        "correct": 1,
+        "reasons": [
+          "止めたい配布先が逆です。",
+          "本番用の環境を使うジョブが承認を待ちます。",
+          "ジョブ名は承認条件ではありません。",
+          "完了後の連絡では配布前の確認になりません。"
+        ],
+        "reference": "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments"
+      },
+      {
+        "number": 36,
+        "category": "GitHub Actionsの管理",
+        "prompt": "共通ワークフローを複数製品から呼び出します。呼び出し側で製品ごとに異なるビルド対象を文字列として渡すには？",
+        "choices": [
+          "実行履歴の保存日数に製品番号を使う",
+          "毎回共通ファイルを直接編集する",
+          "呼び出される側で文字列の入力項目を定義し、呼び出し側から値を渡す",
+          "すべての製品で同じ値を固定する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "保存期間は処理への入力ではありません。",
+          "ほかの製品にも変更が及ぶおそれがあります。",
+          "共通処理を変更せず呼び出しごとに値を指定できます。",
+          "製品ごとの違いを表せません。"
+        ],
+        "reference": "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows"
+      },
+      {
+        "number": 37,
+        "category": "GitHub Actionsの管理",
+        "prompt": "検証用と本番用で配布先が違います。各環境のシークレットを、その環境を使うジョブだけに提供したい。どこに登録しますか？",
+        "choices": [
+          "組織全体で共用する1つのシークレット",
+          "それぞれの環境のシークレット",
+          "リポジトリ共通のシークレットだけ",
+          "ランナーグループの説明欄"
+        ],
+        "correct": 1,
+        "reasons": [
+          "環境ごとの利用範囲になりません。",
+          "参照する環境に応じて使う値を分けられます。",
+          "環境単位での制限になりません。",
+          "説明欄は機密値の保管場所ではありません。"
+        ],
+        "reference": "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments"
+      },
+      {
+        "number": 38,
+        "category": "利用状況の監視と最適化",
+        "prompt": "承認済みの集計アプリでGitHub REST APIの基本レート制限の残り回数を監視したい。通常の応答で確認する項目は？",
+        "choices": [
+          "x-ratelimit-remaining",
+          "x-ratelimit-limit",
+          "x-ratelimit-reset",
+          "Content-Type"
+        ],
+        "correct": 0,
+        "reasons": [
+          "現在の枠で残っているリクエスト数です。",
+          "枠の上限で、残り回数とは異なります。",
+          "枠が更新される時刻を示します。",
+          "応答データの種類を示します。"
+        ],
+        "reference": "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api"
+      },
+      {
+        "number": 39,
+        "category": "利用状況の監視と最適化",
+        "prompt": "請求総額は変わっていませんが、どのリポジトリで従量制サービスの利用量が増えたかを知りたい。対象製品にリポジトリ別の明細があります。何を比べますか？",
+        "choices": [
+          "登録された支払い方法",
+          "企業全体の支払総額だけ",
+          "全社のライセンス数だけ",
+          "詳細な使用量レポートのリポジトリ別数量を同じ単位で比較する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "支払い手段から利用元は分かりません。",
+          "全体の合計では内訳が見えません。",
+          "利用資格の数は実際の消費量ではありません。",
+          "利用元を区別し、同じ単位で増減を確認できます。"
+        ],
+        "reference": "https://docs.github.com/en/billing/reference/billing-reports"
+      },
+      {
+        "number": 40,
+        "category": "利用状況の監視と最適化",
+        "prompt": "先月の研修後に新機能を一度は使った人が増えました。継続して利用されているか確かめるには？",
+        "choices": [
+          "利用可能なアカウントの総数を見る",
+          "研修当日の出席者だけを数える",
+          "初回利用者のうち翌月も利用した人の割合を見る",
+          "研修資料の閲覧数だけを見る"
+        ],
+        "correct": 2,
+        "reasons": [
+          "利用できることと使い続けることは別です。",
+          "出席しただけでは利用したか分かりません。",
+          "同じ利用者が後の期間も使ったかを確認できます。",
+          "資料の閲覧から機能の継続利用は判断できません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-100"
       }
     ]
   }
