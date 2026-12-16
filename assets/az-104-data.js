@@ -380,6 +380,386 @@ window.itzukanIpaEditions = {
           "CPU使用率の平均、集計期間、しきい値を指定できます。"
         ],
         "reference": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-types"
+      },
+      {
+        "number": 21,
+        "category": "AzureのIDとガバナンスの管理",
+        "prompt": "営業部グループに製品ライセンスを割り当てました。社員はその配下の東支店グループだけに所属しています。ライセンスを継承しない理由は？",
+        "choices": [
+          "支店名を親と同じにする必要がある",
+          "所有者だけが対象になる",
+          "直接のメンバーだけが対象になる",
+          "支店を管理グループに移す必要がある"
+        ],
+        "correct": 2,
+        "reasons": [
+          "所属関係は表示名では決まりません。",
+          "所有者という役割だけでは付与されません。",
+          "入れ子のグループを通じた割り当てには対応していません。",
+          "Azureの管理グループはサブスクリプションを整理する仕組みです。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/entra/identity/users/licensing-admin-center"
+      },
+      {
+        "number": 22,
+        "category": "AzureのIDとガバナンスの管理",
+        "prompt": "稼働中のリソースを同一サブスクリプションの別リソースグループへ移動しました。自動集計が古いリソースIDを参照しています。必要な対応は？",
+        "choices": [
+          "以前のIDをそのまま使う",
+          "参照先を移動後のIDに更新する",
+          "ID内のリージョンだけ変更する",
+          "テナントIDを取り替える"
+        ],
+        "correct": 1,
+        "reasons": [
+          "グループ名の部分が古いままです。",
+          "リソースIDには所属グループ名が含まれます。",
+          "グループを移しても物理的な地域は変わりません。",
+          "同じサブスクリプション内でテナントは変わりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/move-resource-group-and-subscription"
+      },
+      {
+        "number": 23,
+        "category": "AzureのIDとガバナンスの管理",
+        "prompt": "経理と開発の管理グループの両方に、同じサブスクリプションを直接ぶら下げたいとの相談です。Azureの階層で可能な構成は？",
+        "choices": [
+          "リソースグループごとに直属の管理グループを選ぶ",
+          "両方を直接の親にする",
+          "利用額の比率で親を二つ設定する",
+          "親を一つに決め、必要な権限は別途割り当てる"
+        ],
+        "correct": 3,
+        "reasons": [
+          "管理グループとリソースグループの間にはサブスクリプションがあります。",
+          "同時に二つの親は持てません。",
+          "費用の配分は階層の親子関係を決めません。",
+          "サブスクリプションの直接の親は一つです。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/governance/management-groups/overview"
+      },
+      {
+        "number": 24,
+        "category": "AzureのIDとガバナンスの管理",
+        "prompt": "月額予算10万円で実績80％と予測100％の通知を設定しました。評価時の実績は7万円、月末予測は11万円です。条件を満たすのは？",
+        "choices": [
+          "予測だけ",
+          "実績だけ",
+          "両方",
+          "どちらも満たさない"
+        ],
+        "correct": 0,
+        "reasons": [
+          "11万円は予算を超え、7万円は8万円未満です。",
+          "実績は70％で未達です。",
+          "予測を実績に足して判定しません。",
+          "実績が低くても予測条件は独立して判定されます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets"
+      },
+      {
+        "number": 25,
+        "category": "ストレージ",
+        "prompt": "二つの対応ストレージアカウント間でブロックBlobのオブジェクトレプリケーションを設定します。バージョン管理と変更フィードの必須範囲は？",
+        "choices": [
+          "コピー先だけで両方",
+          "双方でバージョン管理、コピー元で変更フィード",
+          "コピー元だけで両方",
+          "双方で変更フィードだけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "コピー元の変更を検出する設定が不足します。",
+          "元の変更を追跡し、両側で版を管理する必要があります。",
+          "コピー先にもバージョン管理が必要です。",
+          "変更履歴だけでは版の管理を代替できません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/storage/blobs/object-replication-overview"
+      },
+      {
+        "number": 26,
+        "category": "ストレージ",
+        "prompt": "コンテナーの論理削除が有効です。保持期間7日で削除した翌日、設定を30日に延ばしました。削除済みのコンテナーの保持期間は？",
+        "choices": [
+          "削除時から7日",
+          "削除時から30日",
+          "設定変更時から30日",
+          "7日と30日の合計37日"
+        ],
+        "correct": 0,
+        "reasons": [
+          "削除時点の期間が適用されます。",
+          "新しい期間は過去の削除に遡りません。",
+          "変更しても削除時刻はリセットされません。",
+          "期間を足し合わせる機能ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/storage/blobs/soft-delete-container-overview"
+      },
+      {
+        "number": 27,
+        "category": "ストレージ",
+        "prompt": "東西の地域に複製し、主地域では複数ゾーンに同期保存します。切り替え前から副地域のコピーも読みたい場合の冗長化方式は？",
+        "choices": [
+          "RA-GRS",
+          "GZRS",
+          "RA-GZRS",
+          "ZRS"
+        ],
+        "correct": 2,
+        "reasons": [
+          "主地域のコピーはローカル冗長です。",
+          "副地域の通常時の読み取りが付きません。",
+          "主地域のゾーン冗長と副地域の読み取りを両立します。",
+          "副地域への複製がありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy"
+      },
+      {
+        "number": 28,
+        "category": "ストレージ",
+        "prompt": "コンテナーに保存したアクセスポリシーで、発行済みの共有アクセス署名の期限をまとめて管理したい。対応する種類は？",
+        "choices": [
+          "ポリシーを指定しないサービスSAS",
+          "アカウントSAS",
+          "ユーザー委任SAS",
+          "ポリシーに関連付けたサービスSAS"
+        ],
+        "correct": 3,
+        "reasons": [
+          "個別に指定した期限にはポリシーの変更が反映されません。",
+          "アカウントSASは保存されたポリシーに対応しません。",
+          "ユーザー委任SASでは保存されたポリシーを利用できません。",
+          "関連付けたポリシーで有効期限を管理できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview"
+      },
+      {
+        "number": 29,
+        "category": "コンピューティング",
+        "prompt": "Bicepで作成済みストレージのエンドポイントを参照し、ストレージ自体は再デプロイしないようにします。リソース宣言に付けるのは？",
+        "choices": [
+          "existing",
+          "dependsOn",
+          "output",
+          "targetScope"
+        ],
+        "correct": 0,
+        "reasons": [
+          "既存のリソースとして参照し、プロパティを読み取れます。",
+          "依存関係を指定しても作成対象からは外れません。",
+          "値の出力に使い、既存リソースを識別しません。",
+          "デプロイ全体の対象範囲を決めます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/existing-resource"
+      },
+      {
+        "number": 30,
+        "category": "コンピューティング",
+        "prompt": "単独VMを大きくしたいのに、現在のハードウェアクラスターで希望サイズが選べません。地域・割り当て制限は確認済みです。保守時間に検討する操作は？",
+        "choices": [
+          "データディスクを増設",
+          "ゲストOSだけ再起動",
+          "割り当て解除後にサイズ候補を再確認",
+          "VMの表示用タグを変更"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ディスク追加ではCPUやメモリのサイズ候補は変わりません。",
+          "ホストの割り当ては解放されません。",
+          "別のクラスターも割り当て候補にできる場合があります。",
+          "タグはハードウェア配置を変更しません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/resize-vm"
+      },
+      {
+        "number": 31,
+        "category": "コンピューティング",
+        "prompt": "Azure Container Appsの新旧リビジョンを同時に有効にし、新版に10％のHTTP通信だけを送ります。必要な構成は？",
+        "choices": [
+          "単一リビジョンモードと最小レプリカ数10",
+          "複数リビジョンモードとトラフィックの重み",
+          "旧版を無効にして新版だけ公開",
+          "新版のCPUを旧版の10％に設定"
+        ],
+        "correct": 1,
+        "reasons": [
+          "レプリカ数では版ごとの比率を制御できません。",
+          "有効な二つの版に90対10の比率を指定できます。",
+          "残り90％を処理する旧版が必要です。",
+          "計算資源の大きさは通信比率を指定しません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/container-apps/revisions"
+      },
+      {
+        "number": 32,
+        "category": "コンピューティング",
+        "prompt": "専用のApp Serviceプランで二つのアプリを運用中です。月末の集計アプリだけがCPUを使い切り、予約アプリにも遅延が出ます。計算資源を分離する方法は？",
+        "choices": [
+          "予約アプリに独自ドメインを設定",
+          "同じプラン内でアプリ名を変更",
+          "集計用のデプロイスロットを追加",
+          "集計アプリを別の専用プランに移す"
+        ],
+        "correct": 3,
+        "reasons": [
+          "接続先の表記を変えてもCPUは共有されます。",
+          "名前を変えても同じインスタンスを共有します。",
+          "スロットも同じプランの計算資源を消費します。",
+          "専用プランを分けると実行する計算資源も分かれます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/app-service/overview-hosting-plans"
+      },
+      {
+        "number": 33,
+        "category": "コンピューティング",
+        "prompt": "VMスケールセットが手動アップグレードです。モデルのイメージを更新したのに、以前から動いているVMは旧版のままです。次の作業は？",
+        "choices": [
+          "新しいVMを1台追加するだけ",
+          "自動更新が始まるまで待つ",
+          "対象インスタンスに最新モデルを適用する",
+          "スケールインのしきい値を変更する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "新規VMが新版になっても既存VMは残ります。",
+          "モデル変更だけで既存VMは更新されません。",
+          "手動モードでは既存VMへの更新を明示します。",
+          "台数を減らす条件はモデル適用を指示しません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-upgrade-policy"
+      },
+      {
+        "number": 34,
+        "category": "仮想ネットワーク",
+        "prompt": "サブネットは10.2.0.0/24です。Azureの予約分を除き、ほかに使用中のIPアドレスがない場合、最初に割り当てられるプライベートIPアドレスは？",
+        "choices": [
+          "10.2.0.0",
+          "10.2.0.1",
+          "10.2.0.3",
+          "10.2.0.4"
+        ],
+        "correct": 3,
+        "reasons": [
+          ".0はネットワークアドレスです。",
+          ".1は既定のゲートウェイ用です。",
+          ".3も先頭の予約範囲に含まれます。",
+          "先頭の四つと末尾の一つが予約されるため、.4から使えます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/private-ip-addresses"
+      },
+      {
+        "number": 35,
+        "category": "仮想ネットワーク",
+        "prompt": "取得済みドメインの公開ゾーンをAzure DNSに作り、レコードを移しました。インターネットからの問い合わせを新しい権威DNSへ委任するには？",
+        "choices": [
+          "Azure側でTTLを短縮",
+          "登録事業者側で指定のネームサーバーに変更",
+          "Web用Aレコードを追加",
+          "プライベートDNSを仮想ネットワークにリンク"
+        ],
+        "correct": 1,
+        "reasons": [
+          "キャッシュ期間を短くしても委任先は変わりません。",
+          "親側からAzure DNSのネームサーバーを参照させます。",
+          "ホストのIPアドレスを登録しても委任されません。",
+          "仮想ネットワーク内の解決用で、公開委任には作用しません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/dns/dns-delegate-domain-azure-dns"
+      },
+      {
+        "number": 36,
+        "category": "仮想ネットワーク",
+        "prompt": "社内アプリを複数VMに分散します。利用者は仮想ネットワーク内にいて、負荷分散の入口にもプライベートIPを使います。必要な構成は？",
+        "choices": [
+          "内部ロードバランサーのプライベートフロントエンド",
+          "パブリックロードバランサーの公開フロントエンド",
+          "バックエンドプールだけを作成",
+          "正常性プローブだけを作成"
+        ],
+        "correct": 0,
+        "reasons": [
+          "内部向けの共通IPアドレスで受け付けられます。",
+          "利用者が接続する入口が公開IPになります。",
+          "配信先の集合だけでは受け付ける共通IPがありません。",
+          "稼働判定だけでは通信を受け付けられません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/load-balancer/components"
+      },
+      {
+        "number": 37,
+        "category": "仮想ネットワーク",
+        "prompt": "同じ仮想ネットワーク内でWeb担当と業務担当のVMが混在します。NSGの規則で、個別IPを列挙せず役割ごとのNICの集合を参照するには？",
+        "choices": [
+          "管理グループ",
+          "リソースグループ",
+          "可用性セット",
+          "アプリケーションセキュリティグループ"
+        ],
+        "correct": 3,
+        "reasons": [
+          "サブスクリプションを階層化する単位です。",
+          "管理上の分類をNSGの宛先には指定できません。",
+          "障害の影響を分散する単位です。",
+          "NICを役割別にまとめて規則の送信元や宛先に指定できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/virtual-network/application-security-groups"
+      },
+      {
+        "number": 38,
+        "category": "監視と保守",
+        "prompt": "複数のAzure Monitorアラートで、同じ当番へのメール通知を使います。異動時に通知先を一か所で変更できる構成は？",
+        "choices": [
+          "個別のアクショングループに同じ宛先を入力",
+          "共通のアクショングループを各規則から参照",
+          "メトリックの集計間隔を統一",
+          "すべての規則を同じダッシュボードに表示"
+        ],
+        "correct": 1,
+        "reasons": [
+          "異動のたびに複数の設定を直す必要があります。",
+          "通知先を共有でき、変更が参照元すべてに反映されます。",
+          "評価の時間単位と通知先は別です。",
+          "表示の集約ではメール設定は共有されません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/action-groups"
+      },
+      {
+        "number": 39,
+        "category": "監視と保守",
+        "prompt": "廃止するVMの新しいバックアップは停止し、過去の復元ポイントは後日利用できるよう残します。Azure Backupで選ぶ処理は？",
+        "choices": [
+          "保護を停止してバックアップデータを保持",
+          "保護を停止してバックアップデータを削除",
+          "次回のジョブだけ取り消す",
+          "バックアップ頻度を週次に変更"
+        ],
+        "correct": 0,
+        "reasons": [
+          "将来の定期ジョブを止め、保存済みデータは維持できます。",
+          "保存しておきたい復元ポイントも削除対象になります。",
+          "継続的な保護停止にはなりません。",
+          "頻度を下げても取得は続きます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/backup/backup-azure-manage-vms"
+      },
+      {
+        "number": 40,
+        "category": "監視と保守",
+        "prompt": "本番VMを動かしたまま、Azure Site Recoveryで複製先のVMが起動するか訓練したい。業務ネットワークに混ぜずに確認する方法は？",
+        "choices": [
+          "レプリケーションの状態を読むだけ",
+          "本番を復旧先に切り替えるフェールオーバー",
+          "隔離ネットワークでテストフェールオーバー",
+          "復旧ポイントの保持期間を延長"
+        ],
+        "correct": 2,
+        "reasons": [
+          "複製状態だけでは起動結果を確認できません。",
+          "本番の切り替えは訓練の条件に合いません。",
+          "本番の稼働を続けたままテスト用VMで復旧を試せます。",
+          "過去に戻れる範囲を広げてもVMは起動しません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-test-failover-to-azure"
       }
     ]
   }
