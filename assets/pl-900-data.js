@@ -418,6 +418,386 @@ window.itzukanIpaEditions = {
           "回答の参考にする資料を管理します。"
         ],
         "reference": "https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/authoring-create-edit-topics"
+      },
+      {
+        "number": 23,
+        "category": "Power Apps",
+        "prompt": "備品と貸出履歴を管理するアプリを作ります。CopilotがDataverseのテーブルを提案した段階で、同じ備品の貸出を何度も記録できるか判断するには？",
+        "choices": [
+          "配色とアイコン",
+          "備品と履歴のテーブル間の関係",
+          "通知の宛先",
+          "アプリの公開日"
+        ],
+        "correct": 1,
+        "reasons": [
+          "見た目では記録できる件数は決まりません。",
+          "備品1件に履歴を複数関連付けられる設計か確認します。",
+          "通知先はデータ構造に影響しません。",
+          "公開日は記録の関係を表しません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/ai-conversations-create-app"
+      },
+      {
+        "number": 24,
+        "category": "Copilot Studio",
+        "prompt": "商品コードだけを返すエージェントを評価します。期待値の前後に説明文が付いた場合も不合格にしたい。適した判定方法は？",
+        "choices": [
+          "コードを含めば合格",
+          "意味が近ければ合格",
+          "期待値と完全一致で合格",
+          "利用回数で判定"
+        ],
+        "correct": 2,
+        "reasons": [
+          "余計な説明文も許してしまいます。",
+          "意味が同じでも指定の形式とは限りません。",
+          "コード以外の文字を含む回答を区別できます。",
+          "利用回数では個々の回答の形式を判定できません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-agent-evaluation-overview"
+      },
+      {
+        "number": 25,
+        "category": "Power Automate",
+        "prompt": "5万円以上の申請だけ部長へ回すフローです。金額は円単位の整数です。49,999円は対象外、50,000円は対象にする条件は？",
+        "choices": [
+          "金額が50,000より大きい",
+          "金額が50,000に等しい",
+          "金額が50,000以下",
+          "金額が50,000以上"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ちょうど5万円が対象から漏れます。",
+          "5万円を超えた申請が漏れます。",
+          "49,999円も対象になり、5万円を超えると対象外になります。",
+          "境界の5万円と、それを超える金額の両方が対象です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-automate/add-condition"
+      },
+      {
+        "number": 26,
+        "category": "Power Platform 環境",
+        "prompt": "Dataverseのモデル駆動型アプリで、配送方法が「宅配」のときだけ住所欄を必須にします。フォームで条件に応じて必須レベルを変更する機能は？",
+        "choices": [
+          "ビジネス ルール",
+          "ビューのフィルター",
+          "セキュリティ ロール",
+          "列の表示名"
+        ],
+        "correct": 0,
+        "reasons": [
+          "配送方法を条件に、住所欄の必須レベルを切り替えられます。",
+          "一覧に出す行を絞る設定です。",
+          "利用者に許可する操作を管理します。",
+          "見出しを変えても入力は必須になりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-create-business-rule"
+      },
+      {
+        "number": 27,
+        "category": "Power Automate",
+        "prompt": "「共有メールボックスにメールが届いたら、添付を保存し、Teamsに通知する」というフローで、トリガーに当たるのはどれですか？",
+        "choices": [
+          "添付ファイルの保存",
+          "Teamsへの通知",
+          "共有メールボックスでの受信",
+          "通知先のチーム名"
+        ],
+        "correct": 2,
+        "reasons": [
+          "開始後に実行するアクションです。",
+          "保存後に実行するアクションです。",
+          "新着メールの受信が一連の処理を開始する出来事です。",
+          "通知の宛先を指定する値です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-automate/triggers-introduction"
+      },
+      {
+        "number": 28,
+        "category": "ビジネス価値",
+        "prompt": "総務と経理が別のアプリで同じ備品を管理し、毎週台帳の差分を直しています。二重入力の原因を減らす設計は？",
+        "choices": [
+          "別々の台帳を毎朝メールで配る",
+          "画面の配色を統一する",
+          "毎月末に一覧を印刷する",
+          "両アプリで同じDataverseの備品テーブルを参照する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "配布後の更新が片方にしか反映されません。",
+          "見た目を合わせても記録は別々です。",
+          "不一致の確認には使えても入力は二重のままです。",
+          "一つの記録を共有すれば、更新先を一本化できます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/power-apps/maker/data-platform/data-platform-intro"
+      },
+      {
+        "number": 29,
+        "category": "ビジネス価値",
+        "prompt": "問い合わせの多い総務部で、社員の自由な質問に対し不足情報を聞き返し、会話を続けながら案内したい。中心となる製品は？",
+        "choices": [
+          "Copilot Studio",
+          "Dataverse単体",
+          "Power Automateの定期実行だけ",
+          "Power BIの固定レポート"
+        ],
+        "correct": 0,
+        "reasons": [
+          "質問に応じて対話を進めるエージェントを作れます。",
+          "情報の保存先だけでは会話を進められません。",
+          "決まった時刻の処理では利用者と対話できません。",
+          "集計の閲覧が中心で、聞き返す会話は設計できません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/fundamentals-what-is-copilot-studio"
+      },
+      {
+        "number": 30,
+        "category": "Power Platform 環境",
+        "prompt": "社内用コネクタと個人向けサービスのコネクタを同じフローで併用させたくありません。管理者が利用の組み合わせを制御するには？",
+        "choices": [
+          "フローの表示名に部署を入れる",
+          "アプリのテーマを変更する",
+          "データ ポリシーで別のデータグループに分類する",
+          "一覧の表示列を減らす"
+        ],
+        "correct": 2,
+        "reasons": [
+          "表示名では接続を制御できません。",
+          "画面の色に関する設定です。",
+          "ビジネス用と非ビジネス用に分けると同じフローでの併用を制限できます。",
+          "見える項目を変えてもコネクタの利用条件は変わりません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/power-platform/admin/wp-data-loss-prevention"
+      },
+      {
+        "number": 31,
+        "category": "Power Platform 環境",
+        "prompt": "申請の状態を「受付」「審査中」「完了」のどれか一つにそろえ、自由入力による表記の揺れを防ぎます。Dataverseの列の種類は？",
+        "choices": [
+          "テキスト",
+          "選択肢（単一選択）",
+          "はい／いいえ",
+          "複数選択の選択肢"
+        ],
+        "correct": 1,
+        "reasons": [
+          "手入力を許すと表記が揺れます。",
+          "決められた候補から一つだけ保存できます。",
+          "二つの状態までしか区別できません。",
+          "複数の状態を同時に選べてしまいます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/power-apps/maker/data-platform/types-of-fields"
+      },
+      {
+        "number": 32,
+        "category": "Power Platform 環境",
+        "prompt": "アプリ、フロー、Dataverseのテーブル定義を一まとまりにして別環境へ運びます。展開する部品をまとめる入れ物は？",
+        "choices": [
+          "接続",
+          "ビュー",
+          "セキュリティ ロール",
+          "ソリューション"
+        ],
+        "correct": 3,
+        "reasons": [
+          "サービスを利用するための認証情報などを扱います。",
+          "テーブルの一部を一覧にします。",
+          "利用者の権限を定義します。",
+          "関連する構成要素を一つの単位として移せます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/power-platform/alm/solution-concepts-alm"
+      },
+      {
+        "number": 33,
+        "category": "Power Platform 環境",
+        "prompt": "管理者が環境内のPower Appsについて、利用状況を調べて使われていないアプリを見直します。まず何を確認しますか？",
+        "choices": [
+          "アプリの最終編集日",
+          "作成者の人数",
+          "Power Platform管理センターのPower Apps使用状況レポート",
+          "アプリが持つ画面の数"
+        ],
+        "correct": 2,
+        "reasons": [
+          "編集がなくても毎日使われている可能性があります。",
+          "作る人の数と利用頻度は別です。",
+          "対象期間の起動や利用者の傾向を確認できます。",
+          "画面数から利用実績は分かりません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/power-platform/admin/analytics-powerapps"
+      },
+      {
+        "number": 34,
+        "category": "Power Apps",
+        "prompt": "部内にキャンバスアプリを共有しました。利用者自身の接続で参照するSharePointリストが、作成者には見えても新しい利用者には見えません。まず何を確かめますか？",
+        "choices": [
+          "利用者にリストの読み取り権限があるか",
+          "アプリの背景色",
+          "端末の画面サイズ",
+          "作成者の表示名"
+        ],
+        "correct": 0,
+        "reasons": [
+          "アプリの共有とデータソースの利用権限は別に確認します。",
+          "色を変えてもリストへのアクセス権は得られません。",
+          "表示領域は変わりますがデータへの権限は変わりません。",
+          "所有者の表示名は利用者の閲覧権限を決めません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/power-apps/maker/canvas-apps/share-app"
+      },
+      {
+        "number": 35,
+        "category": "Power Apps",
+        "prompt": "モデル駆動型アプリで、顧客1件を開いたときの連絡先と請求先を別のタブにまとめたい。何を編集しますか？",
+        "choices": [
+          "一覧の並び順",
+          "テーブルの複数形の表示名",
+          "クラウド フローの開始条件",
+          "メイン フォーム"
+        ],
+        "correct": 3,
+        "reasons": [
+          "複数の顧客が並ぶ順序を変えます。",
+          "一覧の呼び方を変える設定です。",
+          "自動処理をいつ始めるかを決めます。",
+          "個別の記録を表示するタブやセクションを配置できます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/power-apps/maker/model-driven-apps/create-and-edit-forms"
+      },
+      {
+        "number": 36,
+        "category": "Power Apps",
+        "prompt": "キャンバスアプリの虫眼鏡アイコンだけのボタンを、スクリーンリーダーでも「商品を検索」と理解できるようにします。何を設定しますか？",
+        "choices": [
+          "アイコンを青にする",
+          "AccessibleLabelに操作の説明を入れる",
+          "アイコンを拡大する",
+          "画面の下に移動する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "色だけでは読み上げる説明が増えません。",
+          "読み上げ用にボタンの目的を伝えられます。",
+          "見やすくなっても操作の説明は付きません。",
+          "位置の変更だけでは目的が伝わりません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/power-apps/maker/canvas-apps/accessible-apps"
+      },
+      {
+        "number": 37,
+        "category": "Power Automate",
+        "prompt": "期限が近い貸出品を一覧で取得しました。行ごとに異なる借り手へ個別に通知するには、メール送信をどこに置きますか？",
+        "choices": [
+          "一覧を取得する前",
+          "一覧の先頭行だけを扱う処理の中",
+          "各行を処理する「それぞれに適用する」の中",
+          "全員の共有アドレス宛ての一斉送信にまとめる"
+        ],
+        "correct": 2,
+        "reasons": [
+          "まだ借り手を特定できません。",
+          "2件目以降が通知されません。",
+          "現在の行の借り手を宛先にして順番に処理できます。",
+          "個別の借り手にだけ通知する条件を満たしません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/power-automate/apply-to-each"
+      },
+      {
+        "number": 38,
+        "category": "Power Automate",
+        "prompt": "備品購入には部長と経理の両方の承認が必要です。どちらかが却下した時点で承認不成立にできる承認タイプは？",
+        "choices": [
+          "承認／拒否で全員の承認が必要",
+          "承認／拒否で最初の応答を採用",
+          "経理だけに承認を依頼",
+          "部長に承認を依頼し経理には結果を通知"
+        ],
+        "correct": 0,
+        "reasons": [
+          "両者が承認した場合だけ成立し、一人の拒否で不成立になります。",
+          "最初の人の承認だけで決まり得ます。",
+          "部長の判断が抜けます。",
+          "経理からの承認を求めていません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/power-automate/modern-approvals"
+      },
+      {
+        "number": 39,
+        "category": "Copilot Studio",
+        "prompt": "会話の冒頭で聞いた注文番号を、別のトピックに移ってからも同じ会話内で参照したい。引数として毎回渡さずに使える保存先は？",
+        "choices": [
+          "そのトピック内だけのローカル変数",
+          "グローバル変数",
+          "エージェントの説明文",
+          "公開先チャネルの表示名"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ほかのトピックから直接は参照できません。",
+          "同じ会話の複数のトピックから参照できます。",
+          "利用者ごとに変わる回答の保存先ではありません。",
+          "利用場所の名称を示します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/authoring-variables"
+      },
+      {
+        "number": 40,
+        "category": "Copilot Studio",
+        "prompt": "配送先変更の会話を修正しました。一般利用者に出す前に、入力に応じて想定した分岐に進むか実際に試すには？",
+        "choices": [
+          "公開先の数を確認する",
+          "先月の利用件数を確認する",
+          "アイコンを変更する",
+          "テスト画面で会話し、トピックの進行を追う"
+        ],
+        "correct": 3,
+        "reasons": [
+          "配布先から分岐の正しさは分かりません。",
+          "修正後の動作を確かめられません。",
+          "会話の流れは変わりません。",
+          "応答を確認しながらどのノードを通るか調べられます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/authoring-test-bot"
+      },
+      {
+        "number": 41,
+        "category": "Copilot Studio",
+        "prompt": "公開中のエージェントの案内文を直し、保存後のテストでは新しい文面になりました。既存のチャネルで新しい会話にも修正を反映するために必要な作業は？",
+        "choices": [
+          "最新版を再公開する",
+          "下書きをもう一度保存する",
+          "分析画面の期間を変更する",
+          "テスト会話を最初からやり直す"
+        ],
+        "correct": 0,
+        "reasons": [
+          "編集した内容を利用者向けの公開版に反映します。",
+          "保存だけでは公開版は更新されません。",
+          "集計の範囲を変えるだけです。",
+          "テストの状態だけが変わります。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/publication-fundamentals-publish-channels"
+      },
+      {
+        "number": 42,
+        "category": "Copilot Studio",
+        "prompt": "問い合わせの意図に合うトピックがなく、ほかの回答手段も使えない場合だけ、聞き直しの案内を出したい。どのシステムトピックを調整しますか？",
+        "choices": [
+          "会話の開始",
+          "フォールバック",
+          "エラー発生時",
+          "会話の終了"
+        ],
+        "correct": 1,
+        "reasons": [
+          "会話を始めたときの案内です。",
+          "意図を認識できなかったときの応答を定めます。",
+          "処理のエラーと質問の意図が分からない場合は別です。",
+          "やり取りを締めくくる処理です。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/authoring-system-topics"
       }
     ]
   }
