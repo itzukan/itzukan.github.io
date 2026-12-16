@@ -380,6 +380,386 @@ window.itzukanIpaEditions = {
           "関数の実行結果を渡すと実際の在庫を基に回答できます。"
         ],
         "reference": "https://learn.microsoft.com/ja-jp/azure/ai-foundry/agents/how-to/tools/function-calling"
+      },
+      {
+        "number": 21,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "研修動画の目次に、各場面の内容を表す小さな画像を並べます。Azure Content Understandingの動画解析で使う出力は？",
+        "choices": [
+          "発話の文字列だけ",
+          "キーフレーム",
+          "話者の識別子",
+          "音声の言語コード"
+        ],
+        "correct": 1,
+        "reasons": [
+          "発言は読めますが画像は得られません。",
+          "場面を代表する静止画をサムネイルとして利用できます。",
+          "声の区別に使う情報です。",
+          "使用言語を示す値です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/video/overview"
+      },
+      {
+        "number": 22,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "窓口の録音で、話者1・話者2まで区別できています。担当者と顧客のどちらかを文脈から推定したい。音声解析に追加する機能は？",
+        "choices": [
+          "発話の時刻表示",
+          "言語の判定",
+          "話者の役割検出",
+          "文章の読み上げ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "いつ話したかを示します。",
+          "何語を話したかを示します。",
+          "会話中の役割を話者に対応付けます。氏名の特定とは別です。",
+          "テキストを音声に変換します。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/audio/overview"
+      },
+      {
+        "number": 23,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "Azure Content Understandingで請求書の金額を抽出しました。読み取りが不確かな金額を優先して人が確認するには？",
+        "choices": [
+          "抽出した金額の信頼度を使って振り分ける",
+          "ファイル名順に並べる",
+          "金額の大きい順だけで決める",
+          "ページ数の多い文書だけ調べる"
+        ],
+        "correct": 0,
+        "reasons": [
+          "低い信頼度を確認対象にできます。高い値でも正しさの保証はありません。",
+          "ファイル名は読み取りの確かさを示しません。",
+          "金額の大きさと抽出の確かさは別です。",
+          "1ページの書類でも読み取りミスは起こります。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/document/overview"
+      },
+      {
+        "number": 24,
+        "category": "AIの概念と機能",
+        "prompt": "配送先を自動で振り分けるAIが、住所の一部を読み取れない場合に処理を止め、目視確認へ回す設計です。誤配送を防ぐために最も直接重視した原則は？",
+        "choices": [
+          "公平性",
+          "透明性",
+          "包括性",
+          "信頼性と安全性"
+        ],
+        "correct": 3,
+        "reasons": [
+          "集団による不利益の差を扱います。",
+          "仕組みや限界を説明する観点です。",
+          "多様な利用者に配慮する観点です。",
+          "想定外の入力でも無理に判断せず、安全な処理に切り替えます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/ai-services/responsible-use-of-ai-overview"
+      },
+      {
+        "number": 25,
+        "category": "AIの概念と機能",
+        "prompt": "予約の傾向を分析するAIに、分析には不要な氏名や電話番号を渡さない方針です。どの原則に最も直接関係しますか？",
+        "choices": [
+          "透明性",
+          "プライバシーとセキュリティ",
+          "包括性",
+          "公平性"
+        ],
+        "correct": 1,
+        "reasons": [
+          "利用者に仕組みや制約を伝える観点です。",
+          "目的に必要な情報に絞り、個人情報の取り扱いを減らします。",
+          "異なる状況の人も使えるようにします。",
+          "属性によって扱いに偏りがないかを考えます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/ai-services/responsible-use-of-ai-overview"
+      },
+      {
+        "number": 26,
+        "category": "AIの概念と機能",
+        "prompt": "AIによる申請の審査結果に異議があった場合、誰が再審査し、最終判断を引き受けるかを組織で定めます。中心となる原則は？",
+        "choices": [
+          "説明責任",
+          "透明性",
+          "包括性",
+          "プライバシーとセキュリティ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "AIの判断に対して人や組織が責任を負う体制を決めます。",
+          "判断の根拠を示すだけでは再審査の責任者は決まりません。",
+          "多様な人の参加を支える考え方です。",
+          "データの保護が中心です。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/ai-services/responsible-use-of-ai-overview"
+      },
+      {
+        "number": 27,
+        "category": "AIの概念と機能",
+        "prompt": "会議室の予約で、利用者の希望を聞き、不足情報を質問し、空き状況を照会して確認後に予約まで進めます。最も合うAIの使い方は？",
+        "choices": [
+          "文書の要約だけ",
+          "画像の分類だけ",
+          "ツールを使うAIエージェント",
+          "文章の埋め込みだけ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "希望を短くしても空室を照会できません。",
+          "画像の種類を当てても予約はできません。",
+          "状況に応じて必要な情報を集め、外部の処理を呼び出せます。",
+          "類似検索に役立ちますが予約処理は行いません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/ai-foundry/agents/overview"
+      },
+      {
+        "number": 28,
+        "category": "AIの概念と機能",
+        "prompt": "月末の夜間に数万件の自由記述をまとめて要約します。対話的な応答は不要で、まとめて依頼し後から結果を取得したい。向いている処理方式は？",
+        "choices": [
+          "一人ずつ対話画面で依頼",
+          "音声のリアルタイム配信",
+          "文書の画像化だけ",
+          "非同期のバッチ処理"
+        ],
+        "correct": 3,
+        "reasons": [
+          "大量の処理をまとめて送る要件に合いません。",
+          "音声の即時処理を必要としていません。",
+          "形式を変えても要約は得られません。",
+          "複数の依頼をまとめて送って、完了後に結果を回収できます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/ai-services/openai/how-to/deployment-types"
+      },
+      {
+        "number": 29,
+        "category": "AIの概念と機能",
+        "prompt": "同じ製品説明から多様な広告案を出します。temperatureを調整できるモデルで、次の語の選び方に幅を持たせたい。ほかの設定を固定したときの変更は？",
+        "choices": [
+          "temperatureを下げる",
+          "最大出力トークン数だけ増やす",
+          "temperatureを上げる",
+          "モデルの表示名を変える"
+        ],
+        "correct": 2,
+        "reasons": [
+          "確率の高い候補に集中しやすくなります。",
+          "出力の長さの上限を変える操作です。",
+          "出力のばらつきが増える傾向があります。品質の向上を保証するものではありません。",
+          "候補の選び方は変わりません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/ai-services/openai/how-to/chatgpt"
+      },
+      {
+        "number": 30,
+        "category": "AIの概念と機能",
+        "prompt": "駐車場の写真で、複数の車を一台ずつ四角で囲み、画像上の位置を返したい。必要な処理は？",
+        "choices": [
+          "物体検出",
+          "画像全体の分類",
+          "画像生成",
+          "文字認識"
+        ],
+        "correct": 0,
+        "reasons": [
+          "対象ごとに種類と位置を得られます。",
+          "駐車場という分類だけでは一台ずつの位置は得られません。",
+          "新しい画像を作る処理です。",
+          "文字の領域と車体の領域は異なります。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/ai-services/computer-vision/concept-object-detection"
+      },
+      {
+        "number": 31,
+        "category": "AIの概念と機能",
+        "prompt": "会議録から重要な文を原文のまま抜き出して短くします。言い換えずに元の文を使う方式は？",
+        "choices": [
+          "抽象型要約",
+          "キーフレーズ抽出",
+          "感情分析",
+          "抽出型要約"
+        ],
+        "correct": 3,
+        "reasons": [
+          "新たな表現で要点をまとめることがあります。",
+          "重要な語句が中心で、文の選択とは異なります。",
+          "発言が肯定的か否定的かを調べます。",
+          "入力から代表的な文を選びます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/ai-services/language-service/summarization/overview"
+      },
+      {
+        "number": 32,
+        "category": "AIの概念と機能",
+        "prompt": "文章生成モデルが「本日の営業は」に続く案内文を書くとき、文章を組み立てる基本的な仕組みは？",
+        "choices": [
+          "学習資料から必ず同じ一文を探してコピーする",
+          "文脈から次のトークンの確率を求め、選択を繰り返す",
+          "必ず店舗の最新情報を検索する",
+          "単語をすべて同じ確率で選ぶ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "既存の一文の検索だけでなく新しい文を作れます。",
+          "入力と生成済みの部分を手がかりに続きを作ります。",
+          "検索機能との連携がなければ最新情報を確認できません。",
+          "文脈に応じて候補の確率は異なります。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/agent-framework/journey/llm-fundamentals"
+      },
+      {
+        "number": 33,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "チャットの応答で、文の途中で切れた理由を調べています。Chat Completionsのfinish_reasonがlengthでした。何を優先して確認しますか？",
+        "choices": [
+          "生成上限と残りのコンテキスト容量",
+          "認証用の資格情報だけ",
+          "音声の再生速度",
+          "デプロイの表示色"
+        ],
+        "correct": 0,
+        "reasons": [
+          "トークンの上限に達した可能性があります。",
+          "認証エラーなら通常は応答の生成自体が始まりません。",
+          "文字の生成が終わった理由とは関係ありません。",
+          "表示上の設定は生成の上限に影響しません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/ai-services/openai/how-to/chatgpt"
+      },
+      {
+        "number": 34,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "履歴を自動保存しないChat Completionsで、利用者が「さっきの案を短くして」と入力しました。前の案を特定できるようにする方法は？",
+        "choices": [
+          "同じモデル名だけを指定する",
+          "関連する直前の依頼と回答を今回のメッセージに含める",
+          "出力上限を大きくするだけ",
+          "画面上の過去の吹き出しだけ残す"
+        ],
+        "correct": 1,
+        "reasons": [
+          "モデル名に会話の内容は含まれません。",
+          "参照対象を文脈としてモデルに渡せます。",
+          "前回の案を復元する仕組みではありません。",
+          "画面に表示されてもリクエストに含まれなければ参照できません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/ai-services/openai/how-to/chatgpt"
+      },
+      {
+        "number": 35,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "抽出した「商品名」と「個数」を後続アプリへ渡します。対応モデルで、必須項目と値の型を指定したJSONスキーマに沿わせたい。何を使いますか？",
+        "choices": [
+          "JSONモードだけ",
+          "ストリーミングだけ",
+          "構造化出力",
+          "最大トークン数だけ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "有効なJSONでも必要なキーや型がそろうとは限りません。",
+          "応答の受け取り方を変える機能です。",
+          "指定したスキーマに合わせられます。値が原文と合うかは別途確認します。",
+          "長さの制限では項目を指定できません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/ai-services/openai/how-to/structured-outputs"
+      },
+      {
+        "number": 36,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "Azure Languageで複数の文章をまとめて言語判定します。入力と応答を確実に対応付けるため、各文書に異なる値を設定する項目は？",
+        "choices": [
+          "検出された言語名",
+          "信頼度スコア",
+          "共通のエンドポイント",
+          "文書のid"
+        ],
+        "correct": 3,
+        "reasons": [
+          "同じ言語の文書が複数あります。",
+          "同じ値になることがあり、事前にも決まりません。",
+          "送信先は同じでも文書は異なります。",
+          "結果に含まれるIDで元の文書を特定できます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/ai-services/language-service/language-detection/how-to/call-api"
+      },
+      {
+        "number": 37,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "Azure Speechで店内放送を作ります。商品名と価格の間だけ短い間を入れたい。SSMLで何を使いますか？",
+        "choices": [
+          "voice要素",
+          "break要素",
+          "lang要素",
+          "本文全体の音量変更"
+        ],
+        "correct": 1,
+        "reasons": [
+          "読み上げる音声を選びます。",
+          "指定した場所に休止を挿入できます。",
+          "読み上げる言語を指定します。",
+          "音の大きさを変えても指定箇所に間は入りません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/ai-services/speech-service/speech-synthesis-markup-structure"
+      },
+      {
+        "number": 38,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "外国語の研修で、画面に出した例文を受講者が読み上げます。Azure Speechで、例文と比べた発音の正確さや流暢さを評価する機能は？",
+        "choices": [
+          "話者の区別",
+          "テキスト読み上げ",
+          "発音評価",
+          "言語識別"
+        ],
+        "correct": 2,
+        "reasons": [
+          "発言者ごとに音声を分けます。",
+          "お手本の音声を作れますが、受講者の発音を採点しません。",
+          "お手本のテキストを指定して読み上げの評価を取得できます。",
+          "何語かを判別しても発音の正確さは測れません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/ai-services/speech-service/how-to-pronunciation-assessment"
+      },
+      {
+        "number": 39,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "社内規程のPDFを検索し、関係する箇所を参照して答えるエージェントを作ります。Foundryで登録したファイルを対象にするツールは？",
+        "choices": [
+          "ファイル検索",
+          "公開Web検索だけ",
+          "画像生成",
+          "音声合成"
+        ],
+        "correct": 0,
+        "reasons": [
+          "登録文書から質問に関連する記述を取り出せます。",
+          "一般公開していない規程にはアクセスできません。",
+          "文書の内容を検索する機能ではありません。",
+          "回答を読み上げる機能で、規程を調べることはできません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/ai-foundry/agents/how-to/tools/file-search"
+      },
+      {
+        "number": 40,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "商品イメージを生成する際、同じ構図のまま背景だけを変えたい。マスク編集対応モデルに元画像と指示を渡すとき、変更したい範囲を伝える入力は？",
+        "choices": [
+          "出力ファイル形式",
+          "出力する画像の枚数",
+          "画像の縦横サイズだけ",
+          "編集範囲を表すマスク画像"
+        ],
+        "correct": 3,
+        "reasons": [
+          "保存方法を指定しても編集場所は伝わりません。",
+          "候補数を変えても対象範囲は決まりません。",
+          "全体の寸法だけでは背景を区別できません。",
+          "変更対象を示せます。指定外が完全に保たれたかも確認します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/ai-services/openai/how-to/dall-e"
       }
     ]
   }
