@@ -760,6 +760,386 @@ window.itzukanIpaEditions = {
           "ネットワークの通信規則を管理します。"
         ],
         "reference": "https://learn.microsoft.com/ja-jp/defender-for-identity/what-is"
+      },
+      {
+        "number": 41,
+        "category": "セキュリティとIDの基礎",
+        "prompt": "本社から受け取った大きな資料が配送中に変わっていないか調べます。本社が別の信頼できる経路で知らせた値と、手元で計算した値を比較します。適した値は？",
+        "choices": [
+          "ハッシュ値",
+          "ファイル名",
+          "ページ数",
+          "ファイルのバイト数"
+        ],
+        "correct": 0,
+        "reasons": [
+          "内容の変化を検出するための要約値です。",
+          "同じファイル名でも中身が違うことがあります。",
+          "文章が変わってもページ数が同じことがあります。",
+          "文字を同じ長さの別の文字に置き換えると、容量が同じでも内容は変わります。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/dotnet/standard/security/ensuring-data-integrity-with-hash-codes"
+      },
+      {
+        "number": 42,
+        "category": "セキュリティとIDの基礎",
+        "prompt": "大学のアカウントで提携図書館のサービスに入れます。図書館は大学が行った本人確認の結果を、両組織の信頼関係に基づいて受け入れます。この連携は？",
+        "choices": [
+          "端末の登録",
+          "フェデレーション",
+          "役割の棚卸し",
+          "端末の暗号化"
+        ],
+        "correct": 1,
+        "reasons": [
+          "端末を組織に関連付けます。",
+          "信頼関係に基づいて別組織の認証結果を利用します。",
+          "現時点の権限が必要かを見直します。",
+          "端末に保存された情報を守る方法で、組織間の認証を連携するものではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/whatis-fed"
+      },
+      {
+        "number": 43,
+        "category": "セキュリティとIDの基礎",
+        "prompt": "保存した資料を第三者に読まれないようにし、後日、担当者が暗号化時と同じ鍵を使って元の内容を読みたい。適した方式は？",
+        "choices": [
+          "ハッシュ化",
+          "デジタル署名だけを付ける",
+          "共通鍵暗号",
+          "アクセス履歴の記録"
+        ],
+        "correct": 2,
+        "reasons": [
+          "要約値から文書を復元する方式ではありません。",
+          "署名だけでは内容を隠せません。",
+          "同じ鍵で暗号化と復号を行えます。",
+          "誰が資料を開いたかを確認するための記録で、資料そのものは読めるままです。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/dotnet/standard/security/cryptographic-services"
+      },
+      {
+        "number": 44,
+        "category": "セキュリティとIDの基礎",
+        "prompt": "本社の会議室から給与システムを開く場合も、社内にいるという理由だけでは許可せず、利用者と端末の状態を確かめます。どの原則を最も直接表していますか？",
+        "choices": [
+          "最小権限を適用する",
+          "侵害を想定する",
+          "責任を共有する",
+          "明示的に検証する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "与える権限の範囲や期間を絞る原則です。",
+          "問題が起きた場合の影響を限定する考え方です。",
+          "利用企業とサービス提供者の役割分担です。",
+          "接続場所だけに頼らず、複数の情報を基に判断します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/security/zero-trust/zero-trust-overview"
+      },
+      {
+        "number": 45,
+        "category": "セキュリティとIDの基礎",
+        "prompt": "社内アプリはパスワードを自分で照合せず、外部のサービスに本人確認を任せています。認証結果をアプリに伝える側の役割は？",
+        "choices": [
+          "認証を依頼するアプリ",
+          "IDプロバイダー",
+          "データの保管先",
+          "監査ログの閲覧者"
+        ],
+        "correct": 1,
+        "reasons": [
+          "結果を受け取って利用する側です。",
+          "利用者を認証し、その結果をアプリに伝えます。",
+          "ファイルを保存するだけでは本人確認の結果を発行しません。",
+          "記録された操作を調べる人です。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/entra/fundamentals/whatis"
+      },
+      {
+        "number": 46,
+        "category": "セキュリティとIDの基礎",
+        "prompt": "学校のサーバーで、生徒のアカウント、教室のPC、所属グループを一元管理します。これらの情報を整理し、検索できるようにする基盤は？",
+        "choices": [
+          "ディレクトリ サービス",
+          "DNS",
+          "ファイル共有",
+          "暗号化サービス"
+        ],
+        "correct": 0,
+        "reasons": [
+          "利用者や端末などをオブジェクトとして管理します。",
+          "ドメイン名に対応するレコードを検索します。",
+          "文書などを共同利用する仕組みです。",
+          "データの内容を保護する仕組みです。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview"
+      },
+      {
+        "number": 47,
+        "category": "Microsoft Entra",
+        "prompt": "取引先の担当者が、勤務先のアカウントを使い続けながら自社の共同作業サイトに参加します。外部ユーザーとして招待する機能は？",
+        "choices": [
+          "マネージドID",
+          "パスワード保護",
+          "Microsoft Entra B2B コラボレーション",
+          "デバイス登録"
+        ],
+        "correct": 2,
+        "reasons": [
+          "人ではなくアプリなどの認証に使います。",
+          "推測しやすいパスワードの使用を抑えます。",
+          "外部の利用者を招き、既存のIDで共同作業できます。",
+          "端末を組織に関連付けます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/entra/external-id/what-is-b2b"
+      },
+      {
+        "number": 48,
+        "category": "Microsoft Entra",
+        "prompt": "社員の部署属性が営業部に変わると、自動で営業部グループに入り、異動後は外れるようにします。何を設定しますか？",
+        "choices": [
+          "手動で割り当てるメンバーシップ",
+          "アクセスレビュー",
+          "条件付きアクセス",
+          "動的メンバーシップ規則"
+        ],
+        "correct": 3,
+        "reasons": [
+          "異動に合わせた手作業が残ります。",
+          "既存メンバーの必要性を審査します。",
+          "サインイン時などのアクセス条件を指定します。",
+          "属性に合う利用者をグループに自動で反映します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/entra/identity/users/groups-dynamic-membership"
+      },
+      {
+        "number": 49,
+        "category": "Microsoft Entra",
+        "prompt": "社員がUSB接続の専用キーを持ち歩き、キーのPINとタッチでパスワードを入力せずにサインインします。この方法は？",
+        "choices": [
+          "FIDO2 セキュリティ キー",
+          "SMSの確認コード",
+          "一時アクセス パス",
+          "音声通話による確認"
+        ],
+        "correct": 0,
+        "reasons": [
+          "物理キーに保存された資格情報で本人確認できます。",
+          "携帯電話で受信するコードを使います。",
+          "有効期間が限られたコードを使います。",
+          "登録した電話番号への着信に応答します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/entra/identity/authentication/howto-authentication-passwordless-security-key"
+      },
+      {
+        "number": 50,
+        "category": "Microsoft Entra",
+        "prompt": "新規プロジェクトで必要なグループ、アプリ、SharePointサイトをまとめ、参加者が一度の申請で利用できるようにします。何を作りますか？",
+        "choices": [
+          "認証方法ポリシー",
+          "アクセス パッケージ",
+          "アクセスレビュー",
+          "サービス プリンシパル"
+        ],
+        "correct": 1,
+        "reasons": [
+          "使える本人確認手段を決めます。",
+          "複数のリソースの利用権と申請ルールをまとめます。",
+          "すでにある権限を見直します。",
+          "テナント内のアプリなどを表します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/entra/id-governance/entitlement-management-overview"
+      },
+      {
+        "number": 51,
+        "category": "セキュリティ対策",
+        "prompt": "同じ仮想ネットワークでWebサーバーとデータベースに別々のIPアドレス範囲を割り当て、通信規則を分ける準備をします。何を二つ作りますか？",
+        "choices": [
+          "リソース グループ",
+          "可用性ゾーン",
+          "タグ",
+          "サブネット"
+        ],
+        "correct": 3,
+        "reasons": [
+          "管理上の分類だけではアドレス範囲を分割できません。",
+          "設備障害に備えるための配置単位です。",
+          "管理用の情報で、通信範囲は決まりません。",
+          "仮想ネットワークのアドレス範囲を分割できます。通信制限は別途設定します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-networks-overview"
+      },
+      {
+        "number": 52,
+        "category": "セキュリティ対策",
+        "prompt": "アプリがデータに電子署名します。秘密鍵をアプリに渡さず、Key Vault内で署名処理を行うために使うオブジェクトは？",
+        "choices": [
+          "シークレットとして保存した文字列",
+          "アクセス許可の一覧",
+          "暗号化キー",
+          "署名済みデータのバックアップ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "値の保存と取得が目的で、文字列自体に署名処理を依頼できません。",
+          "誰に操作を許すかを決める情報です。",
+          "対応する鍵を使って署名などの暗号操作を依頼できます。",
+          "過去の署名を保存しても新しい署名は作れません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/key-vault/keys/about-keys"
+      },
+      {
+        "number": 53,
+        "category": "セキュリティ対策",
+        "prompt": "Microsoft Sentinelを初めて使います。まず既存のサービスから監査ログを取り込むために構成するものは？",
+        "choices": [
+          "データ コネクタ",
+          "ブック",
+          "プレイブック",
+          "ウォッチリスト"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ログの提供元とSentinelを接続します。",
+          "取り込んだ情報を図表で表示します。",
+          "通知などの対応作業を自動化します。",
+          "ログと照合する参照情報を保持します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/sentinel/connect-data-sources"
+      },
+      {
+        "number": 54,
+        "category": "セキュリティ対策",
+        "prompt": "朝会で、Microsoft Sentinelに取り込んだ情報を拠点別のグラフと日別の推移で見たい。表示期間を切り替えられるレポートを作る機能は？",
+        "choices": [
+          "インシデントの担当者設定",
+          "データ コネクタ",
+          "オートメーション ルール",
+          "ブック"
+        ],
+        "correct": 3,
+        "reasons": [
+          "誰が対応するかを指定します。",
+          "情報を取り込む接続を設定します。",
+          "条件に応じて作業を自動化します。",
+          "クエリの結果を対話的な図表にまとめられます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/sentinel/monitor-your-data"
+      },
+      {
+        "number": 55,
+        "category": "セキュリティ対策",
+        "prompt": "Microsoft Sentinelでログを調べる際、社内で管理する重要端末の一覧と照合したい。CSVの内容を繰り返し参照する機能は？",
+        "choices": [
+          "プレイブック",
+          "インシデントのコメント",
+          "ウォッチリスト",
+          "秘密度ラベル"
+        ],
+        "correct": 2,
+        "reasons": [
+          "複数の対応作業を実行します。",
+          "担当者が個別の対応記録を残します。",
+          "CSVなどから取り込んだ参照データをログと比較できます。",
+          "文書の機密性を分類します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/sentinel/watchlists"
+      },
+      {
+        "number": 56,
+        "category": "セキュリティ対策",
+        "prompt": "Microsoft Defender for Cloudで、推奨事項への対応が進むにつれてクラウド環境のセキュリティ態勢がどう変化したかを数値で追います。どの指標を見ますか？",
+        "choices": [
+          "Purviewのコンプライアンス スコア",
+          "セキュア スコア",
+          "サービスの稼働率",
+          "月間利用料金"
+        ],
+        "correct": 1,
+        "reasons": [
+          "コンプライアンス評価に関する改善作業を示します。",
+          "セキュリティ制御の実施状況を数値化します。満点でも安全の保証ではありません。",
+          "サービスが利用できた時間の割合です。",
+          "利用量などに基づく費用です。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/defender-for-cloud/secure-score-security-controls"
+      },
+      {
+        "number": 57,
+        "category": "セキュリティ対策",
+        "prompt": "クラウド上の資産を継続的に評価し、設定の不備を優先順位付きで改善します。この取り組みを表す略称は？",
+        "choices": [
+          "SSO",
+          "DLP",
+          "CSPM",
+          "MFA"
+        ],
+        "correct": 2,
+        "reasons": [
+          "一度の認証で複数のアプリに入る仕組みです。",
+          "機密情報の流出を防ぐ仕組みです。",
+          "クラウドの構成やリスクを継続的に評価し、改善につなげます。",
+          "異なる要素で本人確認を強化します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/defender-for-cloud/concept-cloud-security-posture-management"
+      },
+      {
+        "number": 58,
+        "category": "セキュリティ対策",
+        "prompt": "セキュリティ担当者が、Microsoft Defender製品のインシデントや端末の情報をブラウザー上でまとめて確認します。どの管理画面を開きますか？",
+        "choices": [
+          "Microsoft Purview ポータル",
+          "Microsoft Defender ポータル",
+          "Service Trust Portal",
+          "Microsoft Entra 管理センター"
+        ],
+        "correct": 1,
+        "reasons": [
+          "データ保護やコンプライアンスの管理が中心です。",
+          "複数のセキュリティ製品の調査や対応を一か所で行えます。",
+          "Microsoftの監査報告書などを参照します。",
+          "IDやアクセスの管理が中心です。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/defender-xdr/microsoft-365-defender-portal"
+      },
+      {
+        "number": 59,
+        "category": "コンプライアンス",
+        "prompt": "秘密度ラベル「社内限定」を作成しました。最初は総務部の社員だけがOfficeで選べるようにするには、何を使ってラベルを公開しますか？",
+        "choices": [
+          "秘密度ラベル ポリシー",
+          "保持ポリシー",
+          "アクセスレビュー",
+          "監査ログ検索"
+        ],
+        "correct": 0,
+        "reasons": [
+          "作成したラベルをどの利用者やグループに公開するかを指定できます。",
+          "保存や削除の条件を決めます。",
+          "グループへの参加継続などを確認します。",
+          "実施済みの操作を調べます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/purview/create-sensitivity-labels"
+      },
+      {
+        "number": 60,
+        "category": "コンプライアンス",
+        "prompt": "申請書の中に特定形式の会員番号があるか、数字の並びと周囲の「会員番号」という語を組み合わせて識別したい。何を定義しますか？",
+        "choices": [
+          "保持ラベル",
+          "コンプライアンス評価",
+          "秘密度ラベルの表示色",
+          "カスタムの機密情報の種類"
+        ],
+        "correct": 3,
+        "reasons": [
+          "項目の保存や削除の扱いを指定します。",
+          "組織の対策の進み具合を調べます。",
+          "文書の分類を見分けやすくします。",
+          "パターンと補助的なキーワードを使って情報を検出できます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/purview/sit-sensitive-information-type-learn-about"
       }
     ]
   }
