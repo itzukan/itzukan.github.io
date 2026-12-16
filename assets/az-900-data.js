@@ -1614,6 +1614,346 @@
           "通常時の処理能力や応答の改善が中心です。今回の目的は障害時の継続です。"
         ],
         "reference": "https://learn.microsoft.com/ja-jp/azure/advisor/advisor-overview"
+      },
+      {
+        "number": 101,
+        "category": "クラウドの概念",
+        "prompt": "来月から支店が増えます。現在の利用実績と支店ごとの利用見込みを基に、月額を事前に試算しました。活用した利点は？",
+        "choices": [
+          "コストの予測可能性",
+          "高可用性",
+          "性能の予測可能性"
+        ],
+        "reasons": [
+          "支出の見通しを立てられます。請求額が固定されるわけではありません。",
+          "サービスが利用できる時間に関する利点です。",
+          "処理速度などの見通しを指します。"
+        ],
+        "correct": 0,
+        "reference": "https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/3-reliability-predictability-cloud"
+      },
+      {
+        "number": 102,
+        "category": "クラウドの概念",
+        "prompt": "全支店のクラウド資源を定期的に調べ、社内基準から外れた設定を一覧にします。主な目的は？",
+        "choices": [
+          "処理能力の増強",
+          "ガバナンスの徹底",
+          "障害時の自動復旧"
+        ],
+        "reasons": [
+          "監査だけでは処理能力は増えません。",
+          "組織が定めたルールへの適合を継続して確認できます。",
+          "設定の点検と障害からの復旧は別の作業です。"
+        ],
+        "correct": 1,
+        "reference": "https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/4-security-governance-cloud"
+      },
+      {
+        "number": 103,
+        "category": "クラウドの概念",
+        "prompt": "担当者は普段はブラウザーから操作し、月末の定型処理はコマンドで自動化します。管理手段を選べることはどの利点ですか？",
+        "choices": [
+          "弾力性",
+          "信頼性",
+          "管理性"
+        ],
+        "reasons": [
+          "需要に応じて資源を増減できる性質です。",
+          "障害が起きてもサービスを継続・復旧できる性質です。",
+          "作業に合った方法でクラウド資源を管理できます。"
+        ],
+        "correct": 2,
+        "reference": "https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/5-manageability-cloud"
+      },
+      {
+        "number": 104,
+        "category": "クラウドの概念",
+        "prompt": "仮想マシンで自社アプリを運用します。物理サーバーの保守をMicrosoftに任せた後も、自社が更新の責任を持つものは？",
+        "choices": [
+          "物理ホストのOS",
+          "仮想マシン内のOS",
+          "データセンターの電源設備"
+        ],
+        "correct": 1,
+        "reasons": [
+          "仮想マシンを動かす基盤はMicrosoftが管理します。",
+          "IaaSでは利用者がゲストOSを管理します。",
+          "設備の保守はクラウド事業者の担当です。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/security/fundamentals/shared-responsibility"
+      },
+      {
+        "number": 105,
+        "category": "クラウドの概念",
+        "prompt": "自社開発サイトをIaaSからPaaSへ移しました。OSの保守を任せた後も、開発チームが担う作業は？",
+        "choices": [
+          "自作の予約処理の不具合を直す",
+          "基盤OSの更新を適用する",
+          "故障した物理ディスクを交換する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "業務アプリのコードは引き続き自社で管理します。",
+          "PaaSでは提供者が基盤OSを更新します。",
+          "物理機器はIaaSの時点から提供者の担当です。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/security/fundamentals/shared-responsibility"
+      },
+      {
+        "number": 106,
+        "category": "クラウドの概念",
+        "prompt": "研修用のAzure仮想マシンを割り当て解除し、管理ディスクは翌月まで残します。従量課金での費用はどうなりますか？",
+        "choices": [
+          "すべての課金が止まる",
+          "計算資源だけ課金が続く",
+          "計算資源の課金は止まり、ディスク料金は残る"
+        ],
+        "correct": 2,
+        "reasons": [
+          "保存したディスクは課金対象です。",
+          "割り当て解除によって解放するのは計算資源です。",
+          "割り当て解除後もストレージは利用中です。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/states-billing"
+      },
+      {
+        "number": 107,
+        "category": "クラウドの概念",
+        "prompt": "今後1年間、同じ構成の仮想マシンを常時使います。利用を確約して対象の計算料金を抑える方法は？",
+        "choices": [
+          "従量課金のまま毎月の予算を下げる",
+          "対象の仮想マシンを1年予約する",
+          "請求先を部署別に分ける"
+        ],
+        "correct": 1,
+        "reasons": [
+          "予算を変えても利用単価は変わりません。",
+          "対象の利用に予約割引が適用されます。",
+          "費用の負担先を分けるだけでは割引されません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/cost-management-billing/reservations/save-compute-costs-reservations"
+      },
+      {
+        "number": 108,
+        "category": "クラウドの概念",
+        "prompt": "夜間の画像変換は途中で止まっても再実行できます。完了期限に余裕があり、余剰容量を安く使いたい。適した選択は？",
+        "choices": [
+          "通常料金の仮想マシンを常時稼働",
+          "専用ホストを確保",
+          "スポット仮想マシン"
+        ],
+        "correct": 2,
+        "reasons": [
+          "中断に強い処理の特性を割引に生かせません。",
+          "専有するための選択で、余剰容量を安く使う方式ではありません。",
+          "必要に応じて回収される代わりに低価格で利用できます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/spot-vms"
+      },
+      {
+        "number": 109,
+        "category": "クラウドの概念",
+        "prompt": "写真がストレージに届いた瞬間にだけ縮小処理を始めたい。サーバーレスの処理を起動するきっかけは？",
+        "choices": [
+          "ファイルが追加されたイベント",
+          "毎日正午のタイマー",
+          "利用者による手動の実行"
+        ],
+        "correct": 0,
+        "reasons": [
+          "新しいファイルの到着をトリガーにできます。",
+          "到着時刻に関係なく起動します。",
+          "到着時に自動で処理する条件を満たしません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-triggers-bindings"
+      },
+      {
+        "number": 110,
+        "category": "クラウドの概念",
+        "prompt": "計算料金が1台1時間あたり30円の仮想マシンを3台、同時に4時間稼働させ、すぐ割り当て解除しました。割引やディスク料金を除いた計算料金は？",
+        "choices": [
+          "120円",
+          "210円",
+          "360円"
+        ],
+        "correct": 2,
+        "reasons": [
+          "1台を4時間使った料金です。今回は3台あります。",
+          "台数と時間を足すのではなく、掛けて合計の利用時間を求めます。",
+          "3台×4時間で延べ12時間です。30円×12で360円になります。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/states-billing"
+      },
+      {
+        "number": 111,
+        "category": "クラウドの概念",
+        "prompt": "予約サービスを選定中です。自社でアプリを開発せず、設定だけで既製サービスを使う場合、最も直接減らせる作業は？",
+        "choices": [
+          "予約アプリ本体のバージョン更新",
+          "予約を閲覧できる社員の決定",
+          "営業時間の変更判断"
+        ],
+        "correct": 0,
+        "reasons": [
+          "SaaSでは提供者がアプリ本体を保守します。",
+          "社内の担当範囲は利用企業が決めます。",
+          "業務のルールは店舗側で決めます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/security/fundamentals/shared-responsibility"
+      },
+      {
+        "number": 112,
+        "category": "クラウドの概念",
+        "prompt": "受付システムの目標は、利用者が増えたときの処理速度より、設備障害時にも受付を続けることです。目標に直接合う対策は？",
+        "choices": [
+          "1台のCPUを増強する",
+          "異なる可用性ゾーンに冗長配置し切り替える",
+          "同じ1台のディスク容量を増やす"
+        ],
+        "correct": 1,
+        "reasons": [
+          "処理能力は上がりますが、その1台が止まると受付できません。",
+          "一つのゾーンで障害が起きても別のゾーンで受付を続けられます。",
+          "保存領域を増やしても代替の実行環境はできません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/reliability/availability-zones-overview"
+      },
+      {
+        "number": 113,
+        "category": "Azure のアーキテクチャとサービス",
+        "prompt": "長期保存する映像は年に一度も見ません。取り出しに数時間かかってもよく、オフラインで保管できるBlobの層は？",
+        "choices": [
+          "アーカイブ",
+          "クール",
+          "コールド"
+        ],
+        "correct": 0,
+        "reasons": [
+          "読み出す前にオンライン層へ戻す必要があります。",
+          "低頻度向けですがオンラインの層です。",
+          "使用頻度が低くても直接読み出せるオンライン層です。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/storage/blobs/access-tiers-overview"
+      },
+      {
+        "number": 114,
+        "category": "Azure のアーキテクチャとサービス",
+        "prompt": "コピーを一つの物理データセンター内だけに置く、基本的なAzure Storageの冗長化方式は？",
+        "choices": [
+          "ZRS",
+          "GRS",
+          "LRS"
+        ],
+        "correct": 2,
+        "reasons": [
+          "複数の可用性ゾーンに分散します。",
+          "別のリージョンにもコピーします。",
+          "同じ物理的な場所で複数のコピーを保持します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/storage/common/storage-redundancy"
+      },
+      {
+        "number": 115,
+        "category": "Azure のアーキテクチャとサービス",
+        "prompt": "別リージョンへ複製し、切り替え前からセカンダリで読み取りたい。プライマリ側はローカル冗長で十分です。どれを選びますか？",
+        "choices": [
+          "GRS",
+          "RA-GRS",
+          "LRS"
+        ],
+        "correct": 1,
+        "reasons": [
+          "通常は切り替え前にセカンダリから読み取れません。",
+          "地理冗長にセカンダリの読み取りアクセスが付きます。",
+          "別リージョンに複製しません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/storage/common/storage-redundancy"
+      },
+      {
+        "number": 116,
+        "category": "Azure のアーキテクチャとサービス",
+        "prompt": "同じ可用性セットの仮想マシンを、電源やネットワークスイッチを共有する機器の障害から守るために分散する単位は？",
+        "choices": [
+          "障害ドメイン",
+          "更新ドメイン",
+          "リソース グループ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "共通の電源やスイッチに依存する範囲を分けます。",
+          "計画保守の際に同時に再起動し得る範囲です。",
+          "管理上のまとまりで、物理配置は保証しません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/virtual-machines/availability-set-overview"
+      },
+      {
+        "number": 117,
+        "category": "Azure のアーキテクチャとサービス",
+        "prompt": "自社開発のWebアプリをコードから公開したい。OSの保守を任せ、Webホスティング向けのマネージド環境を使うには？",
+        "choices": [
+          "Azure Virtual Machines",
+          "Azure App Service",
+          "Azure Files"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ゲストOSの保守が必要です。",
+          "Webアプリをホストし、基盤の管理を任せられます。",
+          "共有ファイルを保管するサービスです。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/app-service/overview"
+      },
+      {
+        "number": 118,
+        "category": "Azure のアーキテクチャとサービス",
+        "prompt": "店舗別の端末情報を保存します。端末ごとに持つ属性が異なり、店舗と端末の2つのキーで検索する構造化NoSQLストレージは？",
+        "choices": [
+          "Azure Queue Storage",
+          "Azure Files",
+          "Azure Table Storage"
+        ],
+        "correct": 2,
+        "reasons": [
+          "処理待ちメッセージを受け渡す用途です。",
+          "ファイル共有を提供します。",
+          "パーティションキーと行キーでエンティティを識別します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/storage/tables/table-storage-overview"
+      },
+      {
+        "number": 119,
+        "category": "Azure のアーキテクチャとサービス",
+        "prompt": "社員がWindows端末でパスワードを入力せず、端末に登録した顔と暗号鍵で会社アカウントにサインインします。該当する機能は？",
+        "choices": [
+          "Azure RBAC",
+          "Windows Hello for Business",
+          "Microsoft Entra B2B"
+        ],
+        "correct": 1,
+        "reasons": [
+          "リソースに対する操作権限を決めます。",
+          "端末に結び付いた鍵を生体認証などで利用します。",
+          "外部組織のユーザーとの共同作業に使います。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/windows/security/identity-protection/hello-for-business/"
+      },
+      {
+        "number": 120,
+        "category": "Azure のアーキテクチャとサービス",
+        "prompt": "開発チームにリソースの作成・変更・削除を任せます。ほかの人へのAzureロールの割り当ては許可しません。適した組み込みロールは？",
+        "choices": [
+          "共同作成者",
+          "所有者",
+          "閲覧者"
+        ],
+        "correct": 0,
+        "reasons": [
+          "リソースを管理できますが、Azure RBACのロール割り当てはできません。",
+          "ロールを割り当てる権限も含まれます。",
+          "作成や変更はできません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/role-based-access-control/built-in-roles/privileged"
       }
     ] }
   };
