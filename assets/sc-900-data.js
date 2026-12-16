@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "パターンと補助的なキーワードを使って情報を検出できます。"
         ],
         "reference": "https://learn.microsoft.com/ja-jp/purview/sit-sensitive-information-type-learn-about"
+      },
+      {
+        "number": 61,
+        "category": "Microsoft Entra",
+        "prompt": "人事が登録した入社日や退職日を基準に、グループへの追加やアカウント無効化などの作業をまとめて自動化します。Microsoft Entraのどの機能が適していますか？",
+        "choices": [
+          "アクセスレビュー",
+          "ライフサイクル ワークフロー",
+          "条件付きアクセス",
+          "パスワード保護"
+        ],
+        "correct": 1,
+        "reasons": [
+          "付与済みの権限を見直す仕組みです。",
+          "入社・異動・退職に合わせて複数の作業を実行できます。",
+          "アクセス時に条件を評価します。",
+          "推測されやすいパスワードの利用を制限します。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/entra/id-governance/what-are-lifecycle-workflows"
+      },
+      {
+        "number": 62,
+        "category": "Microsoft Entra",
+        "prompt": "本人確認を終えた新入社員が初めてパスワードレス認証を登録します。管理者が登録用に発行でき、有効期間を短く制限できるコードは？",
+        "choices": [
+          "グループID",
+          "アプリケーションID",
+          "一時アクセス パス（TAP）",
+          "テナントID"
+        ],
+        "correct": 2,
+        "reasons": [
+          "グループの識別子であり本人確認用ではありません。",
+          "アプリを識別する値です。",
+          "時間を制限したコードで初期登録を支援できます。",
+          "組織のディレクトリを識別する値です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/entra/identity/authentication/howto-authentication-temporary-access-pass"
+      },
+      {
+        "number": 63,
+        "category": "Microsoft Entra",
+        "prompt": "毎月作り直す集計用仮想マシンで、同じIDと読み取り権限を引き継ぎたい。仮想マシンを削除しても残せるIDは？",
+        "choices": [
+          "システム割り当てマネージドID",
+          "担当者の個人ID",
+          "仮想マシンのリソースID",
+          "ユーザー割り当てマネージドID"
+        ],
+        "correct": 3,
+        "reasons": [
+          "対象リソースと一緒に削除されます。",
+          "人のアカウントを処理用に共用する必要はありません。",
+          "リソースを識別する値で、認証する主体ではありません。",
+          "独立したリソースとして管理し、新しい仮想マシンに割り当てられます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/overview"
+      },
+      {
+        "number": 64,
+        "category": "Microsoft Entra",
+        "prompt": "各支店の担当者に、自分の支店の社員だけを対象としたユーザー管理を任せます。Microsoft Entraの管理ロールを適用する範囲に何を使いますか？",
+        "choices": [
+          "管理単位",
+          "Azureリソース グループ",
+          "サブネット",
+          "アクセス パッケージ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "対象のユーザーをまとめ、その範囲に対応するロールを割り当てます。",
+          "仮想マシンなどのAzureリソースを管理する単位です。",
+          "ネットワークを分割する単位です。",
+          "申請できるリソースをまとめる機能です。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/entra/identity/role-based-access-control/administrative-units"
+      },
+      {
+        "number": 65,
+        "category": "Microsoft Entra",
+        "prompt": "新しい条件付きアクセスのルールがどのサインインに影響するか、本適用の前に実際のログで評価したい。どのモードを使いますか？",
+        "choices": [
+          "オン",
+          "オフ",
+          "レポート専用",
+          "ユーザーのアクセスレビュー"
+        ],
+        "correct": 2,
+        "reasons": [
+          "該当するアクセスにルールが適用されます。",
+          "無効のままではそのルールを評価できません。",
+          "新しいルールの判定結果を記録し、アクセスには強制しません。",
+          "すでに付与した権限を見直す仕組みです。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-conditional-access-report-only"
+      },
+      {
+        "number": 66,
+        "category": "Microsoft Entra",
+        "prompt": "Microsoft Entra ID Protectionで、アカウント全体の状態と、今行われた一回の認証要求を区別します。今回の要求が本人によるものではない可能性を示す指標は？",
+        "choices": [
+          "ユーザー リスク",
+          "サインイン リスク",
+          "セキュア スコア",
+          "コンプライアンス スコア"
+        ],
+        "correct": 1,
+        "reasons": [
+          "アカウント自体が侵害された可能性を評価します。",
+          "個々の認証要求を評価します。",
+          "組織のセキュリティ対策の進み具合を表します。",
+          "組織の改善作業を評価します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/entra/id-protection/concept-identity-protection-risks"
+      },
+      {
+        "number": 67,
+        "category": "Microsoft Entra",
+        "prompt": "PIMで、必要なときに有効化を申請できるものの、今は管理操作を行えない担当者です。この割り当ての状態は？",
+        "choices": [
+          "有効（Active）",
+          "期限切れ",
+          "未割り当て",
+          "有効化する資格がある（Eligible）"
+        ],
+        "correct": 3,
+        "reasons": [
+          "すでにそのロールを使える状態です。",
+          "終了した割り当てでは新たに有効化できません。",
+          "ロールを有効化する資格自体がありません。",
+          "条件を満たして有効化するとロールを使えます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/entra/id-governance/privileged-identity-management/pim-configure"
+      },
+      {
+        "number": 68,
+        "category": "セキュリティとIDの基礎",
+        "prompt": "社内で一つのシステムに問題が起きても、ほかの部署への影響を小さくするためにネットワークを分割します。ゼロトラストのどの原則がこの判断の出発点ですか？",
+        "choices": [
+          "明示的に検証する",
+          "シングルサインオン",
+          "侵害を想定する",
+          "責任共有"
+        ],
+        "correct": 2,
+        "reasons": [
+          "アクセス要求の本人や端末の状態を確かめる原則です。",
+          "認証済みの状態を複数アプリで利用します。",
+          "問題が起こることを前提に影響範囲を絞ります。",
+          "利用者と提供者の責任の分担です。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/security/zero-trust/zero-trust-overview"
+      },
+      {
+        "number": 69,
+        "category": "セキュリティとIDの基礎",
+        "prompt": "社員の認証、端末の保護、ネットワークの制御、文書の暗号化を組み合わせ、一つの対策だけに頼らない設計を何と呼びますか？",
+        "choices": [
+          "多層防御",
+          "多要素認証",
+          "冗長化",
+          "フェデレーション"
+        ],
+        "correct": 0,
+        "reasons": [
+          "異なる層で対策を重ね、ほかの層でも情報を守ります。",
+          "本人確認の段階で複数種類の要素を使います。",
+          "機器などの故障に備えて代替を用意します。",
+          "組織間などの信頼関係を基に認証を連携します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/security/fundamentals/overview"
+      },
+      {
+        "number": 70,
+        "category": "セキュリティ対策",
+        "prompt": "社内端末のソフトウェアの更新を計画しています。単純に台数の多い順でなく、リスクに応じた修正の優先順位を確認する専用製品は？",
+        "choices": [
+          "Microsoft Purview 監査",
+          "Microsoft Defender Vulnerability Management",
+          "Azure Bastion",
+          "Microsoft Entra PIM"
+        ],
+        "correct": 1,
+        "reasons": [
+          "過去の操作を検索します。",
+          "組織のリスクを踏まえて修正作業の優先順位を示します。",
+          "仮想マシンへの管理接続に使います。",
+          "特権を利用する期間や承認を管理します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/defender-vulnerability-management/defender-vulnerability-management"
+      },
+      {
+        "number": 71,
+        "category": "セキュリティ対策",
+        "prompt": "Sentinelで新しいインシデントが作られた時点で、重要度に応じて担当者を自動で割り当てます。外部サービスの呼び出しは不要です。どこに条件と割り当てを定義しますか？",
+        "choices": [
+          "ブック",
+          "データ コネクタ",
+          "ウォッチリスト",
+          "オートメーション ルール"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ログを図表で表示します。",
+          "ログを収集します。",
+          "照合する参照情報を保存します。",
+          "作成時の条件に応じ、担当者の設定などを実行できます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/sentinel/automate-incident-handling-with-automation-rules"
+      },
+      {
+        "number": 72,
+        "category": "セキュリティ対策",
+        "prompt": "取り込み済みのログを一定間隔で集計し、社内で決めた条件を満たしたらアラートを作成します。Sentinelのどの機能に判定を任せますか？",
+        "choices": [
+          "データ コネクタ",
+          "インシデントのコメント",
+          "スケジュールされた分析ルール",
+          "プレイブックによる通知だけ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ログを取り込むための接続です。",
+          "調査内容を記録します。",
+          "ログに対して定期的にクエリを実行し、結果を判定できます。",
+          "すでに起きた事象への対応で、ログの定期判定ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/sentinel/detect-threats-built-in"
+      },
+      {
+        "number": 73,
+        "category": "セキュリティ対策",
+        "prompt": "Azureの構成を複数のセキュリティ標準に照らし、自動評価できた項目と改善が必要な項目を標準ごとに確認します。Defender for Cloudで開く画面は？",
+        "choices": [
+          "規制コンプライアンス ダッシュボード",
+          "請求のコスト分析",
+          "Service Trust Portal",
+          "Entraのサインインログ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "標準別の評価結果を確認できます。法令順守の証明そのものではありません。",
+          "利用料金を分析します。",
+          "Microsoft側の監査資料を参照します。",
+          "個々の認証要求を確認します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/defender-for-cloud/concept-regulatory-compliance"
+      },
+      {
+        "number": 74,
+        "category": "セキュリティ対策",
+        "prompt": "Key Vaultで論理的な削除を有効にしています。誤って削除したシークレットを保持期間中に復旧できる理由は？",
+        "choices": [
+          "値が自動的に別の利用者へメールされる",
+          "削除操作が一切できなくなる",
+          "同じ名前を付ければ以前の値が生成される",
+          "削除後も一定期間は回復可能な状態で保持される"
+        ],
+        "correct": 3,
+        "reasons": [
+          "シークレットを配布する仕組みではありません。",
+          "削除された後の回復を可能にする機能です。",
+          "名前から元の値を再現することはできません。",
+          "完全に消去される前なら必要な権限で回復できます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/key-vault/general/soft-delete-overview"
+      },
+      {
+        "number": 75,
+        "category": "セキュリティ対策",
+        "prompt": "複数のリージョンでAzure Firewallを運用しています。各拠点で共通の通信ポリシーをまとめて管理したい。専用の管理サービスは？",
+        "choices": [
+          "Azure DNS",
+          "Azure Firewall Manager",
+          "Azure Bastion",
+          "Azure Key Vault"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ドメイン名に対応する情報を管理します。",
+          "複数のファイアウォールのポリシーを一元管理できます。",
+          "管理者の接続を提供します。",
+          "鍵や証明書を管理します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/firewall-manager/overview"
+      },
+      {
+        "number": 76,
+        "category": "セキュリティ対策",
+        "prompt": "メールが届いてから時間がたっても、利用者がメール内のリンクを開く時点でURLの安全性を再確認したい。Defender for Office 365のどの機能ですか？",
+        "choices": [
+          "安全な添付ファイル",
+          "秘密度ラベル",
+          "安全なリンク（Safe Links）",
+          "保持ポリシー"
+        ],
+        "correct": 2,
+        "reasons": [
+          "添付されたファイルを検査します。",
+          "文書やメールの機密性を分類します。",
+          "リンクをクリックした時点での確認に対応します。",
+          "情報を保存する期間を決めます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/defender-office-365/safe-links-about"
+      },
+      {
+        "number": 77,
+        "category": "コンプライアンス",
+        "prompt": "社内規程で、契約の終了日から7年間、契約書を残します。締結日と終了日が異なる場合、期間の起点をどう設計しますか？",
+        "choices": [
+          "契約終了をイベントにして保持を開始する",
+          "文書の作成日から数える",
+          "最後の編集日から数える",
+          "担当者が初めて開いた日から数える"
+        ],
+        "correct": 0,
+        "reasons": [
+          "業務上の出来事に合わせて保存期間を数えられます。",
+          "契約を作成した日は終了日とは異なります。",
+          "編集が終わった日と契約終了日が一致するとは限りません。",
+          "契約の終了とは関係ありません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/purview/retention-settings"
+      },
+      {
+        "number": 78,
+        "category": "コンプライアンス",
+        "prompt": "保存期間を満了した記録について、すぐには削除せず、担当者が削除してよいか確認します。Purviewの保持ラベルで設定する処理は？",
+        "choices": [
+          "満了時に自動削除する",
+          "保持期間を無期限にする",
+          "秘密度ラベルの色を変更する",
+          "廃棄レビューを開始する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "判断を挟む機会がありません。",
+          "満了によるレビューが始まりません。",
+          "保存期間後の判断とは関係ありません。",
+          "指定した確認者が記録の取り扱いを判断できます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/purview/disposition"
+      },
+      {
+        "number": 79,
+        "category": "コンプライアンス",
+        "prompt": "Excelで開いた顧客資料の秘密度を下げる場合、利用者に理由を記入してもらいたい。秘密度ラベルのポリシーで何を求めますか？",
+        "choices": [
+          "既定ラベルの指定だけ",
+          "ラベルの格下げ時の理由の入力",
+          "必須ラベルの設定だけ",
+          "文書の保持期間の延長"
+        ],
+        "correct": 1,
+        "reasons": [
+          "最初に付ける分類を設定しても、変更理由は求められません。",
+          "保護を弱める変更の理由を記録できます。",
+          "分類を必須にすることと理由の記録は別です。",
+          "分類変更の経緯を記録する機能ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/purview/sensitivity-labels-office-apps"
+      },
+      {
+        "number": 80,
+        "category": "コンプライアンス",
+        "prompt": "新しいDLPポリシーで業務メールがどの程度対象になるか、利用者の送信をブロックする前に把握したい。どの方法を使いますか？",
+        "choices": [
+          "シミュレーション モードで一致を確認する",
+          "最初から送信ブロックを強制する",
+          "ポリシーを無効にしたまま待つ",
+          "保持ラベルを全員に公開する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "制限を本適用する前に対象となる活動を確認できます。",
+          "評価中に通常の業務を止めるおそれがあります。",
+          "新しいルールに一致する活動を評価できません。",
+          "データの保存と送信制御は別の機能です。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/purview/dlp-policy-reference"
       }
     ]
   }
