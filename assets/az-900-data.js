@@ -1155,6 +1155,57 @@
           "予算機能は、通知だけで稼働中の構成を変更しません。"
         ],
         "reference": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
+      },
+      {
+        "number": 74,
+        "category": "クラウドの概念",
+        "prompt": "通販のセール終了後、仮想マシンを同じサイズのまま8台から3台に減らした。この変更は？",
+        "choices": [
+          "スケールダウン",
+          "スケールイン",
+          "スケールアウト"
+        ],
+        "correct": 1,
+        "reasons": [
+          "1台当たりのメモリなどを小さくする操作です。",
+          "各マシンの大きさを変えず、台数を減らす水平スケーリングです。",
+          "台数を増やす操作です。今回は減らしています。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/training/modules/describe-benefits-use-cloud-services/2-high-availability-scalability-cloud"
+      },
+      {
+        "number": 75,
+        "category": "クラウドの概念",
+        "prompt": "検証環境の費用を下げるため、2台の仮想マシンをどちらも16GBから8GBのメモリ構成に変更した。どの操作か？",
+        "choices": [
+          "スケールイン",
+          "スケールアップ",
+          "スケールダウン"
+        ],
+        "correct": 2,
+        "reasons": [
+          "台数を減らす操作です。今回は2台のままです。",
+          "1台当たりの能力を引き上げる操作です。",
+          "台数を維持して1台当たりの能力を下げる垂直スケーリングです。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/training/modules/describe-benefits-use-cloud-services/2-high-availability-scalability-cloud"
+      },
+      {
+        "number": 76,
+        "category": "クラウドの概念",
+        "prompt": "全店舗に同じ検証環境を用意したい。担当者による設定のばらつきを減らし、繰り返し作成できる管理方法は？",
+        "choices": [
+          "同じ構成テンプレートを使って各環境を作る",
+          "全店舗の稼働状況を一つの画面に表示する",
+          "各環境の負荷に応じて自動で台数を増減する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "構成を一度定義して再利用すると手入力による違いを抑えられます。",
+          "監視をまとめても、環境を作るときの設定は統一されません。",
+          "負荷に合わせる方法で、初期構成を再現する仕組みではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/training/modules/describe-benefits-use-cloud-services/5-manageability-cloud"
       }
     ] }
   };
