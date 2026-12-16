@@ -380,6 +380,386 @@ window.itzukanIpaEditions = {
           "データ更新の時刻と配布先は別です。"
         ],
         "reference": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-create-distribute-apps"
+      },
+      {
+        "number": 21,
+        "category": "データのモデル化",
+        "prompt": "1月始まりの暦年で、1月売上10万円、2月20万円、3月15万円です。日付テーブルと売上表は正しく関連付けられています。3月末時点でTOTALYTDを使った年初来の売上合計はいくらですか？",
+        "choices": [
+          "15万円",
+          "35万円",
+          "45万円",
+          "20万円"
+        ],
+        "correct": 2,
+        "reasons": [
+          "3月単月の売上です。",
+          "2月と3月だけの合計です。",
+          "年初から3月末までの10＋20＋15＝45万円です。",
+          "2月単月の売上です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/dax/totalytd-function-dax"
+      },
+      {
+        "number": 22,
+        "category": "データのモデル化",
+        "prompt": "2026年5月全体を選択しています。前年同月の売上を計算するため、日付列にSAMEPERIODLASTYEARを使うと、どの期間の日付が返りますか？",
+        "choices": [
+          "2025年5月",
+          "2026年4月",
+          "2025年1月から5月",
+          "2025年の1年間"
+        ],
+        "correct": 0,
+        "reasons": [
+          "選択中の期間を1年前に移します。",
+          "これは前月です。",
+          "年初からの累計期間ではありません。",
+          "選択期間が1か月なので前年全体には広がりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/dax/sameperiodlastyear-function-dax"
+      },
+      {
+        "number": 23,
+        "category": "データの準備",
+        "prompt": "毎月同じ列構成の売上CSVを専用フォルダーに追加します。翌月のファイルも更新時に自動で集計対象にするには？",
+        "choices": [
+          "今月のクエリ名を「全月」にする",
+          "今月のCSVだけを指定して読み込む",
+          "当月分を手入力で表にする",
+          "フォルダーに接続してファイルを結合する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "名前を変えても接続先は変わりません。",
+          "個別ファイルの指定では新しいファイルは増えません。",
+          "手入力の表はファイルの追加と連動しません。",
+          "同じ構成のファイルを共通の変換で取り込めます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-query/connectors/folder"
+      },
+      {
+        "number": 24,
+        "category": "データの準備",
+        "prompt": "店舗ごとの先頭行にだけ店舗名があり、次の店舗名が現れるまで下の行はnullです。現在の行順で各明細に正しい店舗名を入れる操作は？",
+        "choices": [
+          "店舗名列を上方向にフィルする",
+          "店舗名列を下方向にフィルする",
+          "nullの行をすべて削除する",
+          "すべてのnullを最初の店舗名で置換する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "次の店舗の名前が前の明細に入ってしまいます。",
+          "直前の店舗名が次の値の手前まで入ります。",
+          "必要な明細も消えてしまいます。",
+          "2店舗目以降の明細にも最初の店舗名が入ります。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-query/fill-values-column"
+      },
+      {
+        "number": 25,
+        "category": "データの準備",
+        "prompt": "商品コード「関東-東京-012」を「関東」と「東京-012」の2列に分けます。地域名の長さは一定ではありません。どの位置で分割しますか？",
+        "choices": [
+          "一番左のハイフンだけ",
+          "一番右のハイフンだけ",
+          "すべてのハイフン",
+          "常に先頭2文字の直後"
+        ],
+        "correct": 0,
+        "reasons": [
+          "最初の区切りで分けるので残りのハイフンは保たれます。",
+          "「関東-東京」と「012」になります。",
+          "この例では3列になります。",
+          "地域名が3文字以上の場合に対応できません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-query/split-columns-delimiter"
+      },
+      {
+        "number": 26,
+        "category": "データの準備",
+        "prompt": "複数のPower Queryクエリで集計開始日をまとめて変更したい。各クエリの条件を毎月個別に直さずに済む設計は？",
+        "choices": [
+          "クエリの説明文に日付を書く",
+          "各クエリに同じ日付を直接入力する",
+          "日付型の共通パラメーターを作って各条件から参照する",
+          "日付列の表示形式を変える"
+        ],
+        "correct": 2,
+        "reasons": [
+          "説明文は抽出条件になりません。",
+          "変更が必要な箇所は複数残ります。",
+          "参照先の値を一度変えれば各クエリに反映できます。",
+          "見え方だけでは対象期間は変わりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-query/power-query-query-parameters"
+      },
+      {
+        "number": 27,
+        "category": "データの準備",
+        "prompt": "数量列を整数に変換すると一部の行がエラーになります。調査用に複製したクエリで、変換に失敗した行だけを一覧にする操作は？",
+        "choices": [
+          "数量列でエラーを削除する",
+          "数量列でエラーの保持を選ぶ",
+          "エラーを0に置き換える",
+          "空白行を削除する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "見たい行を取り除いてしまいます。",
+          "エラーを含む行だけを残して他の列の情報も調査できます。",
+          "エラーと本来の0が区別できなくなります。",
+          "型変換の失敗は空白行とは限りません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-query/dealing-with-errors"
+      },
+      {
+        "number": 28,
+        "category": "データのモデル化",
+        "prompt": "受注明細の顧客IDが順にA、A、B、C、Bです。空白はありません。DAXで顧客ID列にDISTINCTCOUNTを使った結果は？",
+        "choices": [
+          "1",
+          "5",
+          "2",
+          "3"
+        ],
+        "correct": 3,
+        "reasons": [
+          "1は一度だけ登場したIDの種類数です。",
+          "これは明細の行数です。",
+          "2は複数回登場したIDの種類数です。",
+          "異なるIDはA、B、Cの3種類です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/dax/distinctcount-function-dax"
+      },
+      {
+        "number": 29,
+        "category": "データのモデル化",
+        "prompt": "売上表に単価100円で2個、単価300円で1個の2行があります。SUMXで各行の単価と数量を掛けてから合計すると？",
+        "choices": [
+          "400円",
+          "1,200円",
+          "500円",
+          "300円"
+        ],
+        "correct": 2,
+        "reasons": [
+          "単価だけを足した値です。",
+          "単価合計と数量合計を掛けると別の行の組み合わせも含みます。",
+          "100×2＋300×1で500円です。",
+          "2行目だけの売上です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/dax/sumx-function-dax"
+      },
+      {
+        "number": 30,
+        "category": "データの可視化と分析",
+        "prompt": "横軸の月名が「1月、10月、11月…」と文字順に並びます。月名の表示を保ち、1月から12月の順にするには？",
+        "choices": [
+          "月名列の並べ替え基準に対応する月番号列を指定する",
+          "月名を文字の降順にする",
+          "月別売上の多い順にする",
+          "月名を非表示にする"
+        ],
+        "correct": 0,
+        "reasons": [
+          "各月名に対応する1〜12の数値で順序を指定できます。",
+          "文字順を逆にしても暦順にはなりません。",
+          "売上が変わると月の順序も変わります。",
+          "月名を表示する要件を満たせません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-sort-by-column"
+      },
+      {
+        "number": 31,
+        "category": "データの可視化と分析",
+        "prompt": "50店舗について、広告費が高いほど来店者数も多い傾向があるか、店舗ごとのばらつきと一緒に見たい。適切な図は？",
+        "choices": [
+          "店舗名だけを並べた一覧",
+          "広告費合計のカード",
+          "来店者数の構成比だけを示す円グラフ",
+          "横軸を広告費、縦軸を来店者数にして各店舗を点で表す散布図"
+        ],
+        "correct": 3,
+        "reasons": [
+          "数値の情報がありません。",
+          "総額だけでは店舗間の違いが分かりません。",
+          "広告費との関係を比較できません。",
+          "2つの数値の関係と傾向から外れた店舗を確認できます。因果関係までは断定できません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-scatter"
+      },
+      {
+        "number": 32,
+        "category": "データの可視化と分析",
+        "prompt": "期首残高から入金と出金を順に加減して期末残高に至る過程を、途中の累計が分かる形で示したい。どの図が向いていますか？",
+        "choices": [
+          "期末残高のカード",
+          "ウォーターフォール図",
+          "入金元別の円グラフ",
+          "取引件数の地図"
+        ],
+        "correct": 1,
+        "reasons": [
+          "最終値だけで途中の増減が分かりません。",
+          "各項目が残高を増減させる様子を累計で追えます。",
+          "入金の内訳だけでは出金が見えません。",
+          "場所や件数から残高の変化は分かりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-waterfall-charts"
+      },
+      {
+        "number": 33,
+        "category": "データの可視化と分析",
+        "prompt": "スクリーンリーダーを使う人がグラフの要点を把握できるようにしたい。グラフに設定する内容として最も適切なのは？",
+        "choices": [
+          "指標と重要な傾向を簡潔に説明する代替テキスト",
+          "棒の色を濃くするだけ",
+          "グラフの枠を太くするだけ",
+          "データ点の記号を大きくするだけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "画面を読み上げる際にグラフの意味を伝えられます。",
+          "配色だけでは内容の読み上げを補えません。",
+          "枠線では数値の傾向が伝わりません。",
+          "記号のサイズだけでは何を示す図か説明できません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-accessibility-creating-reports"
+      },
+      {
+        "number": 34,
+        "category": "データの可視化と分析",
+        "prompt": "フィルターを変えるとレポートの表示が遅くなります。どのグラフのクエリや描画に時間がかかるか、まず何で計測しますか？",
+        "choices": [
+          "選択ウィンドウ",
+          "パフォーマンスアナライザー",
+          "ブックマーク一覧",
+          "モバイルレイアウト"
+        ],
+        "correct": 1,
+        "reasons": [
+          "要素の表示や重なり順を管理します。",
+          "操作を記録して視覚化ごとの処理時間を比較できます。",
+          "保存した表示状態の一覧です。",
+          "スマホ向けの配置を調整する機能です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/create-reports/performance-analyzer"
+      },
+      {
+        "number": 35,
+        "category": "データの可視化と分析",
+        "prompt": "売上を地域別に分けた後、ある地域は商品別、別の地域は販売経路別に掘り下げたい。枝ごとに別の分析軸を選べる図は？",
+        "choices": [
+          "固定の目標線",
+          "単一のKPIカード",
+          "分解ツリー",
+          "期間選択のスライサー"
+        ],
+        "correct": 2,
+        "reasons": [
+          "比較の基準で、内訳の探索はできません。",
+          "1つの指標の表示だけでは枝分かれしません。",
+          "売上を複数の切り口で分け、枝ごとに別の軸を選べます。",
+          "期間を絞るだけで内訳を階層化しません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-decomposition-tree"
+      },
+      {
+        "number": 36,
+        "category": "Power BIの管理と保護",
+        "prompt": "取り込みモードのセマンティックモデルに毎朝のデータ更新を設定しました。昨日の更新が失敗した理由と時刻を確認するには？",
+        "choices": [
+          "ダッシュボードの名前を確認する",
+          "次回の予定時刻だけを見る",
+          "レポートのページ数を数える",
+          "対象モデルの更新履歴を開き、失敗した回の詳細を見る"
+        ],
+        "correct": 3,
+        "reasons": [
+          "名前から失敗の理由は判断できません。",
+          "予定だけでは前回の実行結果は分かりません。",
+          "ページ数は更新の記録ではありません。",
+          "更新ごとの状態や時刻、エラーの詳細を確認できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-scheduled-refresh"
+      },
+      {
+        "number": 37,
+        "category": "Power BIの管理と保護",
+        "prompt": "共有セマンティックモデルを読む権限がある担当者が、そのモデルを基に新しいレポートを作ります。元のモデルの編集は不要です。追加する権限は？",
+        "choices": [
+          "ビルド（Build）",
+          "モデルへの書き込み（Write）",
+          "ワークスペース管理者",
+          "閲覧のままで追加なし"
+        ],
+        "correct": 0,
+        "reasons": [
+          "既存モデルを利用して新しいレポートを作成できます。",
+          "元のモデルを変更する権限まで与える必要はありません。",
+          "ワークスペース全体の管理は過剰です。",
+          "既存レポートの閲覧だけでは新規作成に必要な権限を満たしません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/connect-data/service-datasets-build-permissions"
+      },
+      {
+        "number": 38,
+        "category": "Power BIの管理と保護",
+        "prompt": "同じワークスペース内で、データソースからセマンティックモデルを経てレポートにつながる依存関係を図で確認したい。どこを開きますか？",
+        "choices": [
+          "メンバーの一覧",
+          "更新スケジュール",
+          "データリネージ（Lineage view）",
+          "レポートのテーマ一覧"
+        ],
+        "correct": 2,
+        "reasons": [
+          "利用者の情報で、データの依存関係は示しません。",
+          "いつ更新するかを管理する画面です。",
+          "項目間の上流と下流のつながりを視覚的に確認できます。",
+          "配色や書式を管理する一覧です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-data-lineage"
+      },
+      {
+        "number": 39,
+        "category": "データのモデル化",
+        "prompt": "売上表の複数の明細から、商品台帳の1商品へ有効な多対一の関係があります。売上表の計算列で、各行に対応する台帳の商品名を取得するDAX関数は？",
+        "choices": [
+          "COUNTROWS",
+          "RELATED",
+          "SUMX",
+          "DISTINCTCOUNT"
+        ],
+        "correct": 1,
+        "reasons": [
+          "表の行数を返します。",
+          "現在の明細から関係をたどって、対応する1件の値を取得します。",
+          "各行の計算結果を合計します。",
+          "異なる値の個数を数えます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/dax/related-function-dax"
+      },
+      {
+        "number": 40,
+        "category": "データの可視化と分析",
+        "prompt": "PCでは横に並べたグラフを、スマホの縦画面では重要な順に上から並べたい。PC用の配置を保って同じレポートで対応するには？",
+        "choices": [
+          "データの更新頻度を上げる",
+          "元の表を並べ替える",
+          "PC用ページの全グラフを縮小する",
+          "モバイルレイアウトで配置する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "データの鮮度を変えても配置は変わりません。",
+          "データの並びとグラフの配置は別です。",
+          "PC用の表示も変わり、スマホでの順序も指定できません。",
+          "同じページの視覚化をスマホ向けに並べ直せます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-create-mobile-optimized-report-mobile-layout-view"
       }
     ]
   }
