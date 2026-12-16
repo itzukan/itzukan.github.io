@@ -380,6 +380,386 @@ window.itzukanIpaEditions = {
           "ファイル名を変えてもエージェントの利用自体は止まりません。"
         ],
         "reference": "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-copilot-agents-integrated-apps?view=o365-worldwide"
+      },
+      {
+        "number": 21,
+        "category": "データ保護とガバナンス",
+        "prompt": "承認済みの社内調査で、対象のメールボックスとSharePointサイトから、指定期間に案件番号を含むメールや文書そのものを探します。使う機能は？",
+        "choices": [
+          "Microsoft Purview監査",
+          "Microsoft Purview eDiscoveryのケース内検索",
+          "コンプライアンスマネージャーの改善アクション",
+          "SharePointの共有状況レポート"
+        ],
+        "correct": 1,
+        "reasons": [
+          "操作の履歴を調べる機能で、メール本文と文書を横断検索する目的には合いません。",
+          "調査対象を限定し、キーワードや日付で関連コンテンツを検索できます。",
+          "対策の実施状況を管理する機能です。",
+          "共有範囲の調査に向き、メールの内容は検索しません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/purview/edisc-search-query"
+      },
+      {
+        "number": 22,
+        "category": "Microsoft 365サービスの基本機能と管理対象",
+        "prompt": "社員が会社のアカウントで一度認証した後、連携済みの複数の業務アプリに毎回パスワードを入れずに移りたい。各アプリの利用権限はそのままです。使う仕組みは？",
+        "choices": [
+          "特権ロールの一時的な有効化",
+          "パスワードのセルフサービスリセット",
+          "グループへのライセンス割り当て",
+          "シングルサインオン"
+        ],
+        "correct": 3,
+        "reasons": [
+          "管理権限の利用時間を限定する目的です。",
+          "忘れたパスワードを再設定する機能です。",
+          "機能の利用資格を与えても認証状態は共有されません。",
+          "認証済みの状態を連携先で利用できます。必要に応じた再認証はあり得ます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/what-is-single-sign-on"
+      },
+      {
+        "number": 23,
+        "category": "Microsoft 365サービスの基本機能と管理対象",
+        "prompt": "社内規程で、特定の業務アプリには組織の基準を満たす端末からの利用だけを認めます。サインイン時に端末の準拠状態を条件として判断するのは？",
+        "choices": [
+          "Microsoft Entraの条件付きアクセス",
+          "SharePointのサイト所有者設定",
+          "Exchangeのメール転送規則",
+          "Microsoft Purviewの保持ポリシー"
+        ],
+        "correct": 0,
+        "reasons": [
+          "対象アプリと端末の状態を組み合わせてアクセス条件を適用できます。",
+          "サイトの管理者を指定してもサインイン時の端末条件にはなりません。",
+          "メール配送の処理で、端末の利用条件は判定しません。",
+          "データをいつまで保存するかを定めます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview"
+      },
+      {
+        "number": 24,
+        "category": "Microsoft 365サービスの基本機能と管理対象",
+        "prompt": "ID管理の改善会議で、推奨される対策のうち実施済みのものと改善の余地を確認します。Microsoft EntraのIdentity Secure Scoreはどう読みますか？",
+        "choices": [
+          "今後1年に事故が起きない確率",
+          "先月のサインイン成功率",
+          "ID保護に関する推奨対策の実施状況を示す指標",
+          "社員の研修受講率"
+        ],
+        "correct": 2,
+        "reasons": [
+          "将来の事故の有無を確率で保証する値ではありません。",
+          "認証の成功件数を試行回数で割った値ではありません。",
+          "対応状況と推奨事項を照らして次の改善に役立てます。",
+          "研修の受講記録を直接集計する指標ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-identity-secure-score"
+      },
+      {
+        "number": 25,
+        "category": "Microsoft 365サービスの基本機能と管理対象",
+        "prompt": "月次点検の担当者は、点検中だけ管理者の役割を使います。承認を受けて必要な時間だけ有効にし、常時の付与を避ける機能は？",
+        "choices": [
+          "シングルサインオン",
+          "Microsoft Entra Privileged Identity Management",
+          "グループベースのライセンス管理",
+          "監査ログの検索"
+        ],
+        "correct": 1,
+        "reasons": [
+          "認証の手間を減らしても管理権限の期限は決まりません。",
+          "管理ロールを必要なときだけ有効化し、承認や時間制限を設けられます。",
+          "製品ライセンスの配布と管理ロールの有効化は別です。",
+          "利用履歴を確認できますが権限の有効時間は制御しません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure"
+      },
+      {
+        "number": 26,
+        "category": "Microsoft 365サービスの基本機能と管理対象",
+        "prompt": "社員が予定表から貸出用プロジェクターを予約し、重複する予約は自動で断りたい。Exchangeで機器用に用意するものは？",
+        "choices": [
+          "重複予約を認めない備品用メールボックス",
+          "全員宛ての配布グループ",
+          "問い合わせ対応用の共有メールボックス",
+          "社外取引先のメール連絡先"
+        ],
+        "correct": 0,
+        "reasons": [
+          "備品を予約対象として扱い、空き状況に応じて応答できます。",
+          "メールの配布先であり備品の空き状況は管理しません。",
+          "共同でメールを読む用途で、機器の予約には専用の種類があります。",
+          "連絡先は外部の宛先を表すもので予約枠を持ちません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/exchange/recipients-in-exchange-online/manage-resource-mailboxes"
+      },
+      {
+        "number": 27,
+        "category": "Microsoft 365サービスの基本機能と管理対象",
+        "prompt": "複数のチームに所属する社員について、Teamsでプライベートチャネルを作成できる人の範囲を組織側で管理します。確認するポリシーは？",
+        "choices": [
+          "通話ポリシー",
+          "会議ポリシー",
+          "チャネルポリシー",
+          "アプリのセットアップポリシー"
+        ],
+        "correct": 2,
+        "reasons": [
+          "電話や通話の機能を管理します。",
+          "会議中の機能や開催条件を扱います。",
+          "プライベートチャネルの作成可否を設定できます。チーム内の設定も関係します。",
+          "アプリの配置やピン留めなどを管理します。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/microsoftteams/teams-policies"
+      },
+      {
+        "number": 28,
+        "category": "Microsoft 365サービスの基本機能と管理対象",
+        "prompt": "メールと端末に関する複数のセキュリティ通知が届きました。関係する通知を一つのインシデントとしてまとめ、担当者が全体を確認したい。どれを使いますか？",
+        "choices": [
+          "Teamsの通話品質ダッシュボード",
+          "Microsoft 365のサービス正常性",
+          "Microsoft Purviewの保持ラベル",
+          "Microsoft Defender XDR"
+        ],
+        "correct": 3,
+        "reasons": [
+          "通話の音声品質や接続品質を確認します。",
+          "Microsoft側のサービス障害などを確認する場所です。",
+          "個々の記録の保存期間などを指定します。",
+          "複数の製品から関連するアラートをまとめて調査できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/defender-xdr/microsoft-365-defender"
+      },
+      {
+        "number": 29,
+        "category": "データ保護とガバナンス",
+        "prompt": "対象サイトの文書をすべて3年間保持し、期間後の自動削除は求めません。社員が1年後に作業中の文書を削除した場合にも備える設計は？",
+        "choices": [
+          "サイトに保持のみの保持ポリシーを設定",
+          "3年後の削除だけを指定する",
+          "サイト名に保存期限を加える",
+          "文書に社外秘の表示だけを付ける"
+        ],
+        "correct": 0,
+        "reasons": [
+          "利用者が削除しても、保持対象のコピーは残りの期間中保護されます。",
+          "削除のみの指定では期間中の保存を保証できません。",
+          "名称を変えてもデータの保持は適用されません。",
+          "機密性の表示から保持期間は決まりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/purview/retention"
+      },
+      {
+        "number": 30,
+        "category": "データ保護とガバナンス",
+        "prompt": "秘密度ラベルの導入後、どの文書でラベルの適用や変更が発生したかを、Microsoft Purviewで活動別に絞り込んで確認します。適した画面は？",
+        "choices": [
+          "コンプライアンスマネージャーの改善項目",
+          "保持ポリシーの作成画面",
+          "アクティビティエクスプローラー",
+          "Microsoft 365のライセンス一覧"
+        ],
+        "correct": 2,
+        "reasons": [
+          "対策の進み具合を管理する場所です。",
+          "保存のルールを定義する場所です。",
+          "ラベルに関する活動を期間や種類で絞り込めます。",
+          "製品の利用資格から文書の変更履歴は分かりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/purview/data-classification-activity-explorer"
+      },
+      {
+        "number": 31,
+        "category": "データ保護とガバナンス",
+        "prompt": "社内規程に沿って、組織内のデータの扱いに関する複数のリスク指標を組み合わせ、担当チームが確認する案件を整理します。行為の意図を自動で断定せず、ケースとして審査する機能は？",
+        "choices": [
+          "ライセンスの自動割り当て",
+          "インサイダーリスク管理",
+          "データライフサイクル管理",
+          "サービス正常性の通知"
+        ],
+        "correct": 1,
+        "reasons": [
+          "機能を利用できる社員を管理する仕組みです。",
+          "関連する指標から要確認の活動を見つけ、担当者による調査につなげます。",
+          "データの保持や削除を管理します。",
+          "サービス提供状況の通知で、社内の活動の審査には使いません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/purview/insider-risk-management"
+      },
+      {
+        "number": 32,
+        "category": "データ保護とガバナンス",
+        "prompt": "AIの利用が広がり、機密性の高い情報がAIとのやり取りに含まれる傾向と、保護すべき箇所を組織全体で把握したい。Microsoft Purviewで最も目的に合うのは？",
+        "choices": [
+          "組織のID保護スコア",
+          "Copilotライセンスの残数",
+          "Exchangeのメールボックス使用量",
+          "データセキュリティ態勢管理（DSPM）のAI関連の分析"
+        ],
+        "correct": 3,
+        "reasons": [
+          "IDの保護状況とAIで扱うデータの機密性は別です。",
+          "割り当て可能数から扱われた情報の種類は分かりません。",
+          "保存容量だけではAIとのやり取りを評価できません。",
+          "AIの利用に伴うデータのリスクを可視化し、対策を検討できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/purview/dspm-task-mapping"
+      },
+      {
+        "number": 33,
+        "category": "データ保護とガバナンス",
+        "prompt": "SharePointの制限付きサイトアクセスが有効です。新任者は許可グループに入りましたが、対象文書の閲覧権限はまだありません。文書を読めますか？",
+        "choices": [
+          "読める。文書のURLを知っていれば十分",
+          "読める。許可グループに入ると全ファイルの権限が付く",
+          "読めない。通常の閲覧権限も必要",
+          "読めない。サイト所有者になる必要がある"
+        ],
+        "correct": 2,
+        "reasons": [
+          "URLが分かることと閲覧できることは別です。",
+          "アクセス制限の対象グループだけでは権限が付与されません。",
+          "グループの条件と、対象コンテンツに対する権限の両方が必要です。",
+          "必要なのは対象の閲覧権限で、管理権限までは不要です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/sharepoint/restricted-access-control"
+      },
+      {
+        "number": 34,
+        "category": "データ保護とガバナンス",
+        "prompt": "DLPの通知が届きました。許可された担当者が、どの規則に該当し、どの処理が実行されたかを確認してから対応を決めます。まず開くのは？",
+        "choices": [
+          "コンプライアンス評価の総合点",
+          "保持ラベルの一覧",
+          "メールの配布グループ一覧",
+          "DLPアラートの詳細"
+        ],
+        "correct": 3,
+        "reasons": [
+          "組織全体の評価では個別のイベントを確認できません。",
+          "保存期間の設定から今回の規則は分かりません。",
+          "メンバーの一覧だけでは通知の原因は分かりません。",
+          "該当するポリシーやイベントの詳細を調べ、対応の要否を判断できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/purview/dlp-alerts-dashboard-learn"
+      },
+      {
+        "number": 35,
+        "category": "Copilotとエージェントの管理",
+        "prompt": "出張旅費の質問が毎週届きます。承認済みの規程集を参照し、毎回同じ案内方針で回答する専用の相談先を用意したい。適した方法は？",
+        "choices": [
+          "利用人数だけを定期集計する",
+          "Agent Builderで指示と参照資料を指定したエージェントを作る",
+          "毎回新しいチャットで社員に規程を探してもらう",
+          "全員に同じ予定表を共有する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "利用状況の集計は案内の内容を決めません。",
+          "業務に合わせた指示と参照する知識をまとめて再利用できます。",
+          "資料選びや回答の指示が利用者ごとに変わります。",
+          "旅費の規程を参照して回答する仕組みにはなりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agent-builder"
+      },
+      {
+        "number": 36,
+        "category": "Copilotとエージェントの管理",
+        "prompt": "会社が認めた従量課金対象のSharePointエージェントを試します。月額ライセンスの購入数と区別して、従量利用分の費用の帰属先を設計する仕組みは？",
+        "choices": [
+          "対象サービスとAzureサブスクリプションを結ぶ課金ポリシー",
+          "SharePointの共有リンクの期限",
+          "サイトのストレージ上限",
+          "利用者のTeams会議ポリシー"
+        ],
+        "correct": 0,
+        "reasons": [
+          "対象サービスの従量利用をどの課金先に結び付けるか管理します。",
+          "共有の有効期間は課金先を指定しません。",
+          "保存容量の制限はエージェントの利用費の帰属先を決めません。",
+          "会議での利用条件と従量課金の管理は別です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/copilot/microsoft-365/pay-as-you-go/overview"
+      },
+      {
+        "number": 37,
+        "category": "Copilotとエージェントの管理",
+        "prompt": "部門が作成したエージェントを社内カタログに載せる申請が届きました。公開前の承認を求める社内規程に合う進め方は？",
+        "choices": [
+          "申請名を部門名に合わせれば審査を終える",
+          "作成者のテスト完了だけで承認済みと扱う",
+          "利用者数が増えた時点で初めて審査する",
+          "管理センターの保留中の申請で用途と権限を審査し、承認可否を決める"
+        ],
+        "correct": 3,
+        "reasons": [
+          "表示名だけでは参照する情報や必要な権限は分かりません。",
+          "機能テストだけでは利用範囲の審査にはなりません。",
+          "利用開始後の確認では公開前の条件を満たしません。",
+          "申請と審査を分け、提供前に組織の条件を確認できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/agent-365-overview?view=o365-worldwide"
+      },
+      {
+        "number": 38,
+        "category": "Copilotとエージェントの管理",
+        "prompt": "試験導入の終了時に、組織で管理しているエージェントの一覧から廃止候補を見つけたい。管理者が所有者や提供状況を照合する起点は？",
+        "choices": [
+          "ユーザーごとの予定表",
+          "Microsoft 365管理センターのエージェントのインベントリ",
+          "SharePointのファイル版履歴",
+          "Teamsの会議出席レポート"
+        ],
+        "correct": 1,
+        "reasons": [
+          "個人の予定は組織が管理するエージェントの台帳ではありません。",
+          "管理対象のエージェントを一覧にして個別の管理情報を確認できます。",
+          "文書の過去の版から提供状況は特定できません。",
+          "参加者の記録であり、エージェントの管理情報は含まれません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/agent-365-overview?view=o365-worldwide"
+      },
+      {
+        "number": 39,
+        "category": "Copilotとエージェントの管理",
+        "prompt": "毎週月曜の朝に、直近の会議から自分の対応事項をまとめたい。利用可能なCopilotの機能で、同じ依頼を決まった周期で実行する方法は？",
+        "choices": [
+          "プロンプトをスケジュールする",
+          "プロンプトを保存するだけ",
+          "チャットを固定するだけ",
+          "プロンプトを同僚に共有するだけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "実行する時刻と繰り返しを指定できます。内容は本人が確認します。",
+          "依頼文を再利用できますが、自動で実行する時刻は決まりません。",
+          "見つけやすくなるだけで定期実行はされません。",
+          "依頼文の共有だけでは実行予定は設定されません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/copilot/microsoft-365/scheduled-prompts"
+      },
+      {
+        "number": 40,
+        "category": "Copilotとエージェントの管理",
+        "prompt": "Copilot利用状況の報告で、ある週の月曜に12人、火曜に9人が利用しました。両日使った人は5人です。この2日間で一度以上使った実人数は？",
+        "choices": [
+          "5人",
+          "21人",
+          "16人",
+          "11人"
+        ],
+        "correct": 2,
+        "reasons": [
+          "両日使った人だけの人数です。",
+          "両日使った人を重複して数えています。",
+          "12人と9人を足し、二重に数えた5人を一度引きます。",
+          "片方の日だけ利用した人の合計で、両日利用した人が抜けています。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage?view=o365-worldwide"
       }
     ]
   }
