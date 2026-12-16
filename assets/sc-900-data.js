@@ -1520,6 +1520,386 @@ window.itzukanIpaEditions = {
           "データの保存と送信制御は別の機能です。"
         ],
         "reference": "https://learn.microsoft.com/ja-jp/purview/dlp-policy-reference"
+      },
+      {
+        "number": 81,
+        "category": "コンプライアンス",
+        "prompt": "Microsoft Purviewのコンプライアンススコアが上がりました。部門会議でこの数値の意味をどう報告しますか？",
+        "choices": [
+          "推奨される改善アクションの進捗を示す指標",
+          "すべての規制に適合している確率",
+          "外部監査に合格した事業所の割合",
+          "漏えいが発生しない確率"
+        ],
+        "correct": 0,
+        "reasons": [
+          "推奨対策の実施状況を把握できます。実際の有効性は別途確認が必要です。",
+          "適合の確率や保証ではありません。",
+          "外部監査の合格数を集計した値ではありません。",
+          "将来の事故を予測する数値ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/purview/compliance-manager-scoring"
+      },
+      {
+        "number": 82,
+        "category": "コンプライアンス",
+        "prompt": "Compliance Managerで、特定の業界基準について複数の対象サービスをまとめて点検したい。対象の基準とサービスを指定して作るものは？",
+        "choices": [
+          "監査ログの検索",
+          "秘密度ラベル",
+          "評価（アセスメント）",
+          "保持ラベル"
+        ],
+        "correct": 2,
+        "reasons": [
+          "過去の操作記録を探す機能です。",
+          "情報の機密性を分類して保護するための機能です。",
+          "目的の規制や基準に対して、対象サービスをまとめて評価できます。",
+          "情報を保持する期間や処分を管理します。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/purview/compliance-manager-assessments"
+      },
+      {
+        "number": 83,
+        "category": "セキュリティとIDの基礎",
+        "prompt": "自社がAzure仮想マシンに業務システムを入れて運用します。更新管理を外部委託していない場合、自社が更新に責任を持つのは？",
+        "choices": [
+          "仮想化基盤そのもの",
+          "仮想マシン内のゲストOS",
+          "物理ホストのファームウェア",
+          "データセンターの入退室設備"
+        ],
+        "correct": 1,
+        "reasons": [
+          "仮想マシンを動かす基盤は事業者が管理します。",
+          "IaaSでは利用者がゲストOSの更新を管理します。",
+          "物理機器の管理はクラウド事業者が担います。",
+          "施設の管理は事業者の範囲です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility"
+      },
+      {
+        "number": 84,
+        "category": "セキュリティとIDの基礎",
+        "prompt": "クラウドに保存した請求書について、ディスクに書き込まれたデータ自体を暗号化する対策はどれですか？",
+        "choices": [
+          "通信時の暗号化",
+          "多要素認証",
+          "変更履歴の記録",
+          "保存時の暗号化"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ネットワーク上を移動するデータを守ります。",
+          "利用者の本人確認を強化します。",
+          "後から変更を追えますが、内容の暗号化とは別です。",
+          "保管されているデータを暗号化します。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/security/fundamentals/encryption-overview"
+      },
+      {
+        "number": 85,
+        "category": "Microsoft Entra",
+        "prompt": "経理用アプリで多要素認証を求めるだけでなく、認める認証方法の組み合わせを限定します。Entraの条件付きアクセスで何を指定しますか？",
+        "choices": [
+          "対象ユーザーのグループ",
+          "対象のクラウドアプリ",
+          "認証強度",
+          "サインインの頻度"
+        ],
+        "correct": 2,
+        "reasons": [
+          "誰に適用するかを決めます。",
+          "どのサービスを保護するかを決めます。",
+          "要件を満たす認証方法の組み合わせを定義できます。",
+          "再認証を求める間隔の設定です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-strengths"
+      },
+      {
+        "number": 86,
+        "category": "Microsoft Entra",
+        "prompt": "Microsoft Entra ID Protectionで、ある1回のログインよりも、利用者のアカウント自体が第三者に使われている可能性を評価したい。どの指標を見ますか？",
+        "choices": [
+          "ユーザーリスク",
+          "サインインリスク",
+          "デバイスの準拠状態",
+          "パスワードの最終変更日"
+        ],
+        "correct": 0,
+        "reasons": [
+          "アカウント単位で侵害の可能性を評価します。",
+          "個別のサインイン要求についての評価です。",
+          "端末が管理基準を満たすかを示します。",
+          "変更日だけではアカウントの状態を評価できません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/entra/id-protection/concept-identity-protection-risks"
+      },
+      {
+        "number": 87,
+        "category": "Microsoft Entra",
+        "prompt": "特権管理の担当者が、全体管理者の人数が多すぎるというPIMの警告を受けました。最初に見直すべき対象は？",
+        "choices": [
+          "メールの保存年数",
+          "一般利用者の表示言語",
+          "仮想ネットワークのアドレス範囲",
+          "各担当者が全体管理者の権限を必要とする理由"
+        ],
+        "correct": 3,
+        "reasons": [
+          "保存期間を短くしても権限の集中は解消しません。",
+          "表示言語は割り当てた権限に影響しません。",
+          "ネットワークの構成と管理ロールの数は別です。",
+          "業務上必要な範囲に絞り、より限定的なロールで足りるか検討します。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-configure-security-alerts"
+      },
+      {
+        "number": 88,
+        "category": "Microsoft Entra",
+        "prompt": "担当者に特定のAzureリソースグループ内だけで仮想マシンを管理する権限を与えたい。どこで管理しますか？",
+        "choices": [
+          "Microsoft 365のメール管理者にする",
+          "Azure RBACで対象リソースグループをスコープにする",
+          "Microsoft Entraのユーザー管理者ロールを付ける",
+          "Entraの管理単位に利用者をまとめる"
+        ],
+        "correct": 1,
+        "reasons": [
+          "メール環境の管理権限では仮想マシンは管理できません。",
+          "Azureリソースへの操作権限はAzure RBACで範囲を限定できます。",
+          "ディレクトリのユーザー管理用です。",
+          "管理単位はディレクトリ管理を分ける仕組みです。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/custom-overview"
+      },
+      {
+        "number": 89,
+        "category": "セキュリティ対策",
+        "prompt": "Defender for Cloudに接続した複数のサブスクリプションから、特定の種類のリソースを一覧にして保護状況を確認します。どの画面が適切ですか？",
+        "choices": [
+          "資産インベントリ",
+          "コンプライアンススコア",
+          "個別メールの追跡",
+          "サインイン履歴"
+        ],
+        "correct": 0,
+        "reasons": [
+          "接続されたリソースの種類やセキュリティ状態をまとめて確認できます。",
+          "規制対応の改善状況を表す指標です。",
+          "メールの配信状況を調べる用途です。",
+          "利用者の認証記録で、資産の一覧ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/asset-inventory"
+      },
+      {
+        "number": 90,
+        "category": "セキュリティ対策",
+        "prompt": "Defender for Cloudで構成の評価に加え、Azureと接続済みの他社クラウドのサーバーにワークロード保護を提供したい。対象に合うプランは？",
+        "choices": [
+          "Defender for SQL",
+          "Defender for Containers",
+          "Defender for Servers",
+          "Defender for Storage"
+        ],
+        "correct": 2,
+        "reasons": [
+          "SQLデータベースの保護が目的です。",
+          "コンテナー環境の保護が目的です。",
+          "仮想マシンなどサーバーの保護に対応します。",
+          "ストレージが主な対象です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-servers-introduction"
+      },
+      {
+        "number": 91,
+        "category": "セキュリティ対策",
+        "prompt": "当番交代の際、Microsoft Sentinelで現在のインシデントの状況や取り込んだデータの概要を、独自のレポートを作らず確認したい。最初に見る場所は？",
+        "choices": [
+          "ウォッチリストの作成画面",
+          "Sentinelの概要ダッシュボード",
+          "データコネクタの追加画面",
+          "プレイブックの編集画面"
+        ],
+        "correct": 1,
+        "reasons": [
+          "照合用リストを登録する場所です。",
+          "運用状況を標準の集計表示で把握できます。",
+          "新しいデータ取得元を設定する場所です。",
+          "自動処理の内容を変更する場所です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/sentinel/get-visibility"
+      },
+      {
+        "number": 92,
+        "category": "セキュリティ対策",
+        "prompt": "メール内のリンクではなく、添付ファイルを仮想環境で検査するMicrosoft Defender for Office 365の機能は？",
+        "choices": [
+          "安全なリンク",
+          "メールの保持ラベル",
+          "メールの転送ルール",
+          "安全な添付ファイル"
+        ],
+        "correct": 3,
+        "reasons": [
+          "メールなどのURLを保護します。",
+          "保持や廃棄を管理します。",
+          "配信先の変更でありファイルの検査ではありません。",
+          "添付ファイルの動作を隔離された環境で検査します。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/defender-office-365/safe-attachments-about"
+      },
+      {
+        "number": 93,
+        "category": "セキュリティ対策",
+        "prompt": "Defender for Cloudで、組織の求めるセキュリティ要件を関連する評価項目のまとまりとして適用します。この要件の集合に当たるのは？",
+        "choices": [
+          "セキュリティ標準",
+          "一件のアラート",
+          "個別の修正推奨事項",
+          "リソースの所有者"
+        ],
+        "correct": 0,
+        "reasons": [
+          "関連する要件をまとめてリソースを評価する基準にできます。",
+          "個別に検出された事象の通知です。",
+          "評価結果に応じた改善の提案です。",
+          "対応する人と評価基準は異なります。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/security-policy-concept"
+      },
+      {
+        "number": 94,
+        "category": "セキュリティ対策",
+        "prompt": "Webサービスの証明書の有効期限が近づいたら担当者に知らせたい。Azure Key Vaultで連絡先と組み合わせる対象は？",
+        "choices": [
+          "証明書を置くリージョン",
+          "証明書のライフサイクルに関する通知",
+          "暗号化キーの種類",
+          "シークレットの表示名"
+        ],
+        "correct": 1,
+        "reasons": [
+          "保存地域の指定は通知条件ではありません。",
+          "証明書の期限や更新に関するイベントを担当者に通知できます。",
+          "鍵の形式だけでは期限通知は設定されません。",
+          "保存項目の識別用です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/key-vault/certificates/about-certificates"
+      },
+      {
+        "number": 95,
+        "category": "セキュリティ対策",
+        "prompt": "Microsoft Defenderで、最近の脅威に関する専門家の分析と、自社の影響範囲や推奨対策をまとめて読みたい。どの機能を使いますか？",
+        "choices": [
+          "アクセスレビュー",
+          "データ保持設定",
+          "脅威分析（Threat analytics）",
+          "メッセージ追跡"
+        ],
+        "correct": 2,
+        "reasons": [
+          "利用者が権限を引き続き必要とするか確認します。",
+          "データを残す期間を管理します。",
+          "専門家のレポートと組織の状況を関連付けて確認できます。",
+          "メールの配信状況を追います。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/defender-xdr/threat-analytics"
+      },
+      {
+        "number": 96,
+        "category": "コンプライアンス",
+        "prompt": "社内の企画提案書は書式も表現もさまざまで、決まった番号や単語がありません。対象文書と対象外の文書の例からPurviewで分類するには？",
+        "choices": [
+          "特定の語句だけの検索",
+          "ファイル名の完全一致",
+          "保存日による抽出",
+          "トレーニング可能な分類子"
+        ],
+        "correct": 3,
+        "reasons": [
+          "表現が異なると拾いにくくなります。",
+          "異なるファイル名の提案書を区別できません。",
+          "日付だけでは文書の種類は分かりません。",
+          "文書例から内容の特徴を学んで分類できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/purview/trainable-classifiers-learn-about"
+      },
+      {
+        "number": 97,
+        "category": "コンプライアンス",
+        "prompt": "SharePointにある手順書を、改訂するたびにその時点から3年間保持します。保持期間の開始基準に選ぶものは？",
+        "choices": [
+          "作成者の入社日",
+          "最終更新日",
+          "最初の作成日",
+          "保持ラベルを最初に適用した日"
+        ],
+        "correct": 1,
+        "reasons": [
+          "手順書の改訂とは関係がありません。",
+          "文書を更新するとその日を基準に期間が計算されます。",
+          "後から改訂しても最初の日付は変わりません。",
+          "改訂ごとにラベルを付け直す前提ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/purview/retention-settings"
+      },
+      {
+        "number": 98,
+        "category": "コンプライアンス",
+        "prompt": "確定した議事録を公式の記録として管理し、ロック中は本文の変更を制限したい。Purviewの保持ラベルで使う機能は？",
+        "choices": [
+          "アイテムをレコードとして宣言する",
+          "ラベル名に「確定」と書くだけ",
+          "保持期間の説明だけを追記する",
+          "ラベルに色を付けるだけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "レコードに指定するとロック状態などに応じて編集や削除が制限されます。",
+          "表示名だけでは編集は制限されません。",
+          "説明文を変えても操作制限は変わりません。",
+          "見た目を変えても保護は有効になりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/purview/records-management"
+      },
+      {
+        "number": 99,
+        "category": "コンプライアンス",
+        "prompt": "社内調査の対象メールを検索しました。調査中に元のメールが削除されても対象を保全するため、Purviewのケース内で行うことは？",
+        "choices": [
+          "検索条件を保存するだけ",
+          "件数レポートを作成するだけ",
+          "ケース名を変更する",
+          "電子情報開示の保留を設定する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "再検索はできますが元のデータは保全されません。",
+          "集計結果は本文の保全になりません。",
+          "名称の変更ではデータは保持されません。",
+          "保留の対象になったコンテンツを調査のために保持できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/purview/ediscovery-create-holds"
+      },
+      {
+        "number": 100,
+        "category": "コンプライアンス",
+        "prompt": "管理対象PCで、機密文書のUSBメモリへのコピーを監査対象にします。端末でのファイル操作に適用するPurviewの機能は？",
+        "choices": [
+          "保持期間の自動設定",
+          "電子情報開示の保留",
+          "エンドポイントDLP",
+          "メールだけを対象にしたDLP"
+        ],
+        "correct": 2,
+        "reasons": [
+          "保存期間を決めてもコピー操作の監査にはなりません。",
+          "調査用の保全が目的です。",
+          "対応する管理対象端末でリムーバブルメディアへのコピーなどを監査できます。",
+          "メール以外の端末操作は対象外です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about"
       }
     ]
   }
