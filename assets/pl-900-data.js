@@ -798,6 +798,386 @@ window.itzukanIpaEditions = {
           "やり取りを締めくくる処理です。"
         ],
         "reference": "https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/authoring-system-topics"
+      },
+      {
+        "number": 43,
+        "category": "Copilot Studio",
+        "prompt": "社内で承認されたサーバーが複数の業務ツールを共通規格で公開しています。Copilot Studioのエージェントから、そのサーバーが提供するツールをまとめて利用するには？",
+        "choices": [
+          "MCPサーバーをツールとして接続する",
+          "Teamsで公開する",
+          "使い方のPDFだけを登録する",
+          "会話のテスト結果を保存する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "MCPを介してサーバーのツールを利用できます。接続先と許可する操作も確認します。",
+          "公開先を指定しても業務ツールは増えません。",
+          "説明を参照できますが、ツールを実行できるようにはなりません。",
+          "テストの記録は接続設定ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp"
+      },
+      {
+        "number": 44,
+        "category": "Power Apps",
+        "prompt": "開発チームがReactとTypeScriptで画面を実装し、Power Apps上でアプリを実行したい。使い慣れた開発環境でWebアプリ全体を作る方式は？",
+        "choices": [
+          "モデル駆動型アプリの標準ビュー",
+          "Power Appsのコード アプリ",
+          "Dataverseのビジネス ルール",
+          "キャンバスのギャラリー"
+        ],
+        "correct": 1,
+        "reasons": [
+          "既存の表を一覧表示するための構成です。",
+          "Web開発のツールとフレームワークを使ってアプリを開発できます。",
+          "条件によって入力を制御する機能です。",
+          "一覧を表示する部品で、Webアプリ全体の開発方式ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-apps/developer/code-apps/overview"
+      },
+      {
+        "number": 45,
+        "category": "ビジネス価値",
+        "prompt": "現場担当者が破損品の写真と数量を登録し、その後は人が画面を閉じても承認依頼を進めたい。役割分担は？",
+        "choices": [
+          "Power Appsの画面に承認依頼の文を出すだけ",
+          "Dataverseに写真だけ保存する",
+          "上司が毎日台帳を開いて未処理を探す",
+          "Power Appsで入力し、Power Automateで承認を進める"
+        ],
+        "correct": 3,
+        "reasons": [
+          "画面を閉じた後に上司へ依頼が届きません。",
+          "数量も承認依頼も不足します。",
+          "登録をきっかけにした依頼を自動化できません。",
+          "対話が必要な入力と、登録後に続く処理を分担できます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/power-automate/getting-started"
+      },
+      {
+        "number": 46,
+        "category": "ビジネス価値",
+        "prompt": "転記の自動化で月末の残業を減らしたい。導入前後で件数が違うとき、処理そのものの省力化を比べやすい指標は？",
+        "choices": [
+          "月の申請総数",
+          "作成したフローの数",
+          "同じ種類の申請1件に人が費やす平均作業時間",
+          "利用可能なコネクタ数"
+        ],
+        "correct": 2,
+        "reasons": [
+          "依頼の多さを示すだけです。",
+          "仕組みの数から削減時間は分かりません。",
+          "処理件数の違いをならし、手作業の短縮を測れます。",
+          "選択肢の多さと実作業の短縮は別です。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/power-platform/guidance/adoption/business-value"
+      },
+      {
+        "number": 47,
+        "category": "Power Platform 環境",
+        "prompt": "社員は複数の研修を受け、研修にも複数の社員が参加します。出席日のような追加情報は不要です。二つのテーブルを直接結ぶ関係は？",
+        "choices": [
+          "社員1対研修多",
+          "多対多",
+          "社員多対研修1",
+          "1対1"
+        ],
+        "correct": 1,
+        "reasons": [
+          "一つの研修を一人の社員に限定してしまいます。",
+          "どちら側からも複数の相手に関連付けられます。",
+          "一人が複数研修に参加できません。",
+          "両側とも一つに限られます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/power-apps/maker/data-platform/create-edit-nn-relationships"
+      },
+      {
+        "number": 48,
+        "category": "Power Platform 環境",
+        "prompt": "備品の単価と数量はDataverseにあります。複数アプリで共通の計算結果を扱うため、テーブル側で単価×数量をPower Fxで定義したい。使う列は？",
+        "choices": [
+          "数式列",
+          "自動採番列",
+          "選択肢列",
+          "手入力の通貨列"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ほかの列を参照して計算する式を定義できます。",
+          "識別用の番号を生成します。",
+          "決められた候補の値を格納します。",
+          "金額を保存できても掛け算は自動化されません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/power-apps/maker/data-platform/formula-columns"
+      },
+      {
+        "number": 49,
+        "category": "Power Platform 環境",
+        "prompt": "開発用と本番用で参照するSharePointサイトのURLだけが違います。フローの各所を毎回書き直さずに展開する設計は？",
+        "choices": [
+          "各処理に開発用URLを直接書く",
+          "環境の表示名だけ変更する",
+          "開発用サイトのタイトルを変更する",
+          "環境変数でサイトのURLを切り替える"
+        ],
+        "correct": 3,
+        "reasons": [
+          "展開のたびに修正箇所が増えます。",
+          "処理に書いたURLは変わりません。",
+          "本番用の参照先には切り替わりません。",
+          "参照先の設定値を環境ごとに管理できます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/power-apps/maker/data-platform/environmentvariables"
+      },
+      {
+        "number": 50,
+        "category": "Power Platform 環境",
+        "prompt": "Dataverseの担当者が二つのセキュリティ ロールを持ちます。一方は対象行の読み取りだけ、もう一方は同じ行の読み取りと更新を許可します。追加の制限がない場合、何ができますか？",
+        "choices": [
+          "共通する読み取りだけ",
+          "削除まで可能",
+          "読み取りと更新",
+          "どちらも不可"
+        ],
+        "correct": 2,
+        "reasons": [
+          "権限は共通部分だけに絞られません。",
+          "どちらも削除を許していません。",
+          "複数ロールで許可された権限は合算されます。",
+          "複数ロールがあるだけで操作が禁止されることはありません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/power-platform/admin/database-security"
+      },
+      {
+        "number": 51,
+        "category": "Power Apps",
+        "prompt": "数万件の注文を検索すると、新しい注文だけが見つからないことがあります。数式に委任の警告が出ています。全件を対象にするため優先する変更は？",
+        "choices": [
+          "データソースに委任できる絞り込み式にする",
+          "取得上限を2000件にするだけ",
+          "検索ボタンの表示名を変える",
+          "取得済みの行だけを並べ替える"
+        ],
+        "correct": 0,
+        "reasons": [
+          "サーバー側で対象全体を検索できます。",
+          "数万件のすべてを扱えません。",
+          "検索処理は変わりません。",
+          "未取得の行は対象外のままです。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/power-apps/maker/canvas-apps/delegation-overview"
+      },
+      {
+        "number": 52,
+        "category": "Power Apps",
+        "prompt": "キャンバスアプリで保存に失敗しても完了画面へ進んでしまいます。編集フォームで保存成功後に限って画面遷移を実行するプロパティは？",
+        "choices": [
+          "OnFailure",
+          "OnSuccess",
+          "DefaultMode",
+          "DataSource"
+        ],
+        "correct": 1,
+        "reasons": [
+          "失敗時の案内などに使います。",
+          "送信が成功してから実行されます。",
+          "フォームの初期モードを指定します。",
+          "接続するデータを指定します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/power-apps/maker/canvas-apps/functions/function-form"
+      },
+      {
+        "number": 53,
+        "category": "Power Apps",
+        "prompt": "社内アプリの複数画面で同じ案内バーを使います。外観の変更を一か所で済ませ、画面ごとに見出しだけ変えたい。どの設計が合いますか？",
+        "choices": [
+          "各画面に部品をコピーして個別に編集する",
+          "全画面に同じ固定見出しを設定する",
+          "見出しをスクリーンショットにする",
+          "入力プロパティを持つコンポーネントにする"
+        ],
+        "correct": 3,
+        "reasons": [
+          "外観変更のたびに各画面の修正が必要です。",
+          "画面ごとに見出しを変えられません。",
+          "文字変更のたびに画像の作り直しが必要です。",
+          "共通の外観と画面別の値を分けられます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/power-apps/maker/canvas-apps/create-component"
+      },
+      {
+        "number": 54,
+        "category": "Power Apps",
+        "prompt": "共有済みキャンバスアプリの修正版を保存しました。作成者は編集画面で確認済みですが、社員には旧版が開きます。修正版を通常の利用者に届ける操作は？",
+        "choices": [
+          "もう一度保存だけする",
+          "編集画面でプレビューする",
+          "確認したバージョンを公開する",
+          "既存利用者全員を共同所有者にする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "編集用の保存と公開は別です。",
+          "作成者が動作を試すだけです。",
+          "共有先が使う公開版を更新します。",
+          "編集権限の拡大は更新に不要です。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/power-apps/maker/canvas-apps/save-publish-app"
+      },
+      {
+        "number": 55,
+        "category": "Power Automate",
+        "prompt": "担当者の休暇中も別の社員がフローの手順を編集し、実行履歴を調査できるようにします。必要な共有方法は？",
+        "choices": [
+          "対象フローの共同所有者に加える",
+          "実行専用ユーザーにする",
+          "通知の宛先に加える",
+          "実行結果の画像を渡す"
+        ],
+        "correct": 0,
+        "reasons": [
+          "共同で編集し実行履歴を確認できます。接続の権限は別に管理します。",
+          "起動はできても手順を編集できません。",
+          "メールを受け取るだけでは管理できません。",
+          "画像からは次の実行の調査や編集ができません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/power-automate/create-team-flows"
+      },
+      {
+        "number": 56,
+        "category": "Power Automate",
+        "prompt": "担当者が現場で確認した時点でだけ、ボタンを押して完了報告を送りたい。どの開始方法が向いていますか？",
+        "choices": [
+          "毎日18時の繰り返し",
+          "案件作成時に自動開始",
+          "メール受信時に開始",
+          "インスタント クラウド フローの手動トリガー"
+        ],
+        "correct": 3,
+        "reasons": [
+          "確認が済んでいなくても時刻が来ます。",
+          "登録時には現場確認が終わっていません。",
+          "ボタン操作を開始条件にできていません。",
+          "担当者が必要なときに起動できます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/power-automate/overview-cloud"
+      },
+      {
+        "number": 57,
+        "category": "Power Automate",
+        "prompt": "出張申請を総務と財務が互いの回答を待たずに別々の観点で確認します。両方の確認を同時に始め、両方が終わってから集約する構成は？",
+        "choices": [
+          "総務の回答後に財務へ送る",
+          "並列分岐で個別に承認を待ち、合流後に結果を集約する",
+          "どちらか一人の回答で確定する",
+          "二部署へ通知して即時に集約する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "財務は総務の終了まで待つことになります。",
+          "各部署が独立して進められ、合流後に両結果を使えます。",
+          "一方の判断しか得られない場合があります。",
+          "回答が届くまで待っていません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/power-automate/parallel-modern-approvals"
+      },
+      {
+        "number": 58,
+        "category": "Power Automate",
+        "prompt": "フローで台帳更新が失敗したときだけ、担当者に連絡したい。直前の処理の状態に応じて通知を動かす設定は？",
+        "choices": [
+          "成功時だけ実行する",
+          "更新前に毎回通知する",
+          "通知の実行条件で失敗時だけを指定する",
+          "通知の前に待ち時間だけを入れる"
+        ],
+        "correct": 2,
+        "reasons": [
+          "失敗したときに通知されません。",
+          "まだ成功か失敗か分かりません。",
+          "直前のアクションが失敗した経路で通知できます。",
+          "時間を置いても失敗したかどうかは判定できません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/power-automate/guidance/coding-guidelines/error-handling"
+      },
+      {
+        "number": 59,
+        "category": "Power Automate",
+        "prompt": "SharePointで項目が変更されても、状態が「提出済み」の場合だけフローの実行履歴を作りたい。下書き更新時の不要な起動を避けるには？",
+        "choices": [
+          "起動後の最初の分岐で終了する",
+          "トリガー条件で状態を判定する",
+          "最後の通知だけ省略する",
+          "実行中に待機する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "すでにフローが起動した後です。",
+          "条件を満たさないときはフローを起動しません。",
+          "途中までの実行は発生します。",
+          "開始済みの実行を遅らせるだけです。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/power-automate/triggers-introduction"
+      },
+      {
+        "number": 60,
+        "category": "Copilot Studio",
+        "prompt": "部署別のSharePointをエージェントの知識源にします。利用者本人が読める資料だけを回答に使うには、何を前提に設計しますか？",
+        "choices": [
+          "全資料を公開サイトに複製する",
+          "部署名を質問文に書いてもらうだけ",
+          "資料名を隠して回答するだけ",
+          "利用者の認証と既存のSharePoint閲覧権限"
+        ],
+        "correct": 3,
+        "reasons": [
+          "元の閲覧制限を保てません。",
+          "自己申告は閲覧権限の確認になりません。",
+          "本文を見せてよいかの判断にはなりません。",
+          "本人のアクセス権に基づく検索を利用します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/knowledge-add-sharepoint"
+      },
+      {
+        "number": 61,
+        "category": "Copilot Studio",
+        "prompt": "問い合わせ番号を必要なトピックにだけ渡します。呼び出し先が処理した結果も呼び出し元で使いたい場合、受け渡しを明示する仕組みは？",
+        "choices": [
+          "トピックの入力変数と出力変数",
+          "呼び出し元だけのローカル変数を置く",
+          "エージェントの表示名を変える",
+          "同じ内容を毎回利用者に再入力させる"
+        ],
+        "correct": 0,
+        "reasons": [
+          "引数として番号を渡し、処理結果を受け取れます。",
+          "別のトピックには自動で渡りません。",
+          "会話中の値の受け渡しとは無関係です。",
+          "呼び出し先の結果を元の処理へ返せません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/authoring-variables"
+      },
+      {
+        "number": 62,
+        "category": "Copilot Studio",
+        "prompt": "FAQの回答を評価します。模範解答と語順が異なっても、伝える意味が合っていれば正解としたい。何を比べる方法が適切ですか？",
+        "choices": [
+          "文字列の完全一致だけ",
+          "回答に含まれる文字の数だけ",
+          "期待する回答と実際の回答の意味",
+          "会話の開始件数だけ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "正しい言い換えも不合格になります。",
+          "長さが同じでも内容が違うことがあります。",
+          "言い換えを含めて意図が一致するかを評価できます。",
+          "利用量から回答の意味は判定できません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/analytics-agent-evaluation-overview"
       }
     ]
   }
