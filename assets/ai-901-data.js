@@ -1520,6 +1520,386 @@ window.itzukanIpaEditions = {
           "拡張子だけ変えても中身は文字列のままです。"
         ],
         "reference": "https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/dall-e"
+      },
+      {
+        "number": 81,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "紙の申込書を取り込みました。参加希望日の候補は全て印刷されています。Azure AI Content Understandingで、どの日にチェックが付いているかを判別するために使う情報は？",
+        "choices": [
+          "候補の印刷文字だけ",
+          "選択マークの状態",
+          "ページの向き",
+          "段落の数"
+        ],
+        "correct": 1,
+        "reasons": [
+          "全候補の文字が読めても選ばれた日は区別できません。",
+          "チェック欄の選択状態を対応する日付と組み合わせて判断できます。",
+          "回転の補正には役立ちますがチェックの有無は分かりません。",
+          "文章の構成と選択内容は別です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/document/overview"
+      },
+      {
+        "number": 82,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "配送伝票の追跡番号は文字では印刷されておらず、バーコードにだけ格納されています。Azure AI Content Understandingで、番号の値を取り出す機能は？",
+        "choices": [
+          "段落抽出",
+          "選択マークの検出",
+          "バーコードの検出とデコード",
+          "図の位置の取得だけ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "本文の抽出では符号化された番号は得られません。",
+          "チェック欄の選択状態を扱う機能です。",
+          "対応形式のバーコードを読み取り、格納された値に戻します。",
+          "画像の場所が分かっても番号の読み取りは別に必要です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/document/overview"
+      },
+      {
+        "number": 83,
+        "category": "AIの概念と機能",
+        "prompt": "写真一覧の背景色を、写真の中で大きな面積を占める色に合わせたい。画像解析で利用する情報は？",
+        "choices": [
+          "主要な色",
+          "物体の数",
+          "画像の説明文の長さ",
+          "文字の位置"
+        ],
+        "correct": 0,
+        "reasons": [
+          "画像内で目立つ色を配色の参考にできます。",
+          "個数と色の面積は別の情報です。",
+          "文章の長さから色は判断できません。",
+          "文字の位置だけでは背景の配色は分かりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/concept-detecting-color-schemes"
+      },
+      {
+        "number": 84,
+        "category": "AIの概念と機能",
+        "prompt": "旅行写真に「海」「空」「船」など複数の検索用キーワードを付けます。説明文も対象の位置も不要です。最も直接的な処理は？",
+        "choices": [
+          "画像キャプションの生成",
+          "文字認識",
+          "画像の切り抜き",
+          "画像のタグ付け"
+        ],
+        "correct": 3,
+        "reasons": [
+          "文章を作るため、検索語に分ける処理が別に必要です。",
+          "写真に印刷された文字が対象です。",
+          "画像の範囲を変えても検索語は得られません。",
+          "写っている物や場面を複数の語で表せます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/concept-tagging-images"
+      },
+      {
+        "number": 85,
+        "category": "AIの概念と機能",
+        "prompt": "横長の写真を正方形のサムネイルにします。端にいる主役が切れないよう、写真ごとに注目領域を推定して切り抜く方法は？",
+        "choices": [
+          "横幅だけ縮める",
+          "画像の圧縮率を上げる",
+          "スマートクロップ",
+          "中央を固定して切り抜く"
+        ],
+        "correct": 2,
+        "reasons": [
+          "縦横の比率が崩れてしまいます。",
+          "ファイル容量を減らしても構図は変わりません。",
+          "被写体の位置を考慮して切り抜く範囲を選びます。",
+          "主役が端にいると外れることがあります。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/concept-generating-thumbnails"
+      },
+      {
+        "number": 86,
+        "category": "AIの概念と機能",
+        "prompt": "検索語と記事を同じモデルでベクトル化しました。コサイン類似度が記事Aは0.82、Bは0.34、Cは0.61です。類似度だけで上位2件を返す順番は？",
+        "choices": [
+          "A、B",
+          "A、C",
+          "B、C",
+          "C、A"
+        ],
+        "correct": 1,
+        "reasons": [
+          "Bの値はCより低く、3番目です。",
+          "類似度が高い順に0.82、0.61です。",
+          "距離と違い、この類似度では小さいほど近いわけではありません。",
+          "上位の2件ですが順序が逆です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/understand-embeddings"
+      },
+      {
+        "number": 87,
+        "category": "AIの概念と機能",
+        "prompt": "毎回の指示だけでは自社独自の文章の調子が安定しません。品質を確認した入力と理想の回答の組が多数あり、対応モデル自体を追加学習させたい。どの方法ですか？",
+        "choices": [
+          "検索で最新資料を渡す",
+          "出力の上限を増やす",
+          "指示に例を1件添える",
+          "教師ありファインチューニング"
+        ],
+        "correct": 3,
+        "reasons": [
+          "情報を補えますが、モデルを追加学習する処理ではありません。",
+          "長さの制約を変えても文体は学習しません。",
+          "その場で例を提示する方法で、学習済みの重みは変えません。",
+          "入力と望ましい出力の組から応答の傾向を学習させます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/fine-tuning"
+      },
+      {
+        "number": 88,
+        "category": "AIの概念と機能",
+        "prompt": "「次のレビューを肯定か否定に分類してください」とだけ指示し、分類対象を渡しました。正解例は一つも示していません。どの方式ですか？",
+        "choices": [
+          "ゼロショット",
+          "ワンショット",
+          "フューショット",
+          "追加学習"
+        ],
+        "correct": 0,
+        "reasons": [
+          "解き方の例を示さず、指示と対象だけを渡しています。",
+          "分類対象そのものは正解付きの見本ではありません。",
+          "入力と正解の例を複数示す方法です。",
+          "モデルを訓練する作業は行っていません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/prompt-engineering"
+      },
+      {
+        "number": 89,
+        "category": "AIの概念と機能",
+        "prompt": "サポートの対話記録を引き継ぎます。「顧客が困っていたこと」と「担当者がどう解決したか」を分けて短く残すには？",
+        "choices": [
+          "キーフレーズ抽出",
+          "会話の問題点と解決策の要約",
+          "顧客の感情分析",
+          "発言者の区別"
+        ],
+        "correct": 1,
+        "reasons": [
+          "重要語の一覧では問題と対応の関係が抜けやすくなります。",
+          "相談内容と対応結果を別の要点としてまとめます。",
+          "満足・不満の傾向だけでは対応内容が分かりません。",
+          "誰が話したかを分けても内容は短くなりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/summarization/overview"
+      },
+      {
+        "number": 90,
+        "category": "AIの概念と機能",
+        "prompt": "請求書から読み取った金額をクリックすると、元のPDFで該当箇所を囲む仕組みを作ります。抽出値と一緒に保存すべき情報は？",
+        "choices": [
+          "文書全体の文字数",
+          "抽出時刻",
+          "出典のページ番号と領域の座標",
+          "信頼度だけ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "文字数だけでは同額の複数の記載を区別できません。",
+          "処理した時刻と紙面上の位置は無関係です。",
+          "どのページのどこを囲むか特定できます。",
+          "値の確からしさは位置を示しません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/analyzer-reference"
+      },
+      {
+        "number": 91,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "Azure Content Understandingで、報告書のグラフとその下の説明を一組として抜き出します。優先して利用する文書解析結果は？",
+        "choices": [
+          "図と関連するキャプション",
+          "文字列だけを並べた全文",
+          "チェック欄の選択状態",
+          "バーコードの値"
+        ],
+        "correct": 0,
+        "reasons": [
+          "図の領域と対応する説明を一緒に扱えます。",
+          "文字だけではどのグラフに対応するかが失われます。",
+          "選択の有無を扱う情報です。",
+          "符号化された値が対象です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/document/overview"
+      },
+      {
+        "number": 92,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "注文書の「発注番号」に印刷された文字列をそのまま返したい。Content Understandingのフィールドで指定する方法は？",
+        "choices": [
+          "classify",
+          "generate",
+          "フィールドを定義せず要約だけ作る",
+          "extract"
+        ],
+        "correct": 3,
+        "reasons": [
+          "事前に定めた候補から分類を選ぶ方法です。",
+          "内容から新しい記述を生成する用途です。",
+          "要約に必ず番号が残るとは限りません。",
+          "文書に明記された値を抽出します。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/overview"
+      },
+      {
+        "number": 93,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "録音された問い合わせを「配送」「請求」「その他」のいずれかに振り分けます。担当部署の名称は録音内に出てきません。Content Understandingで候補を限定する方法は？",
+        "choices": [
+          "話者の区別だけ",
+          "classify",
+          "extract",
+          "自由文のgenerate"
+        ],
+        "correct": 1,
+        "reasons": [
+          "発言者を分けても問い合わせの種類は決まりません。",
+          "用意した分類候補から内容に合うものを選びます。",
+          "文書に書かれた値を抜き出すための方式です。",
+          "自由回答では候補以外の表現が混ざり得ます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/overview"
+      },
+      {
+        "number": 94,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "研修動画の各場面に、映像の内容を短く説明する新しい文章を付けます。用意された見出しも分類候補もありません。Content Understandingで適する方法は？",
+        "choices": [
+          "extract",
+          "音声の文字起こしだけ",
+          "generate",
+          "classify"
+        ],
+        "correct": 2,
+        "reasons": [
+          "文書内の記載を直接取り出す方式です。",
+          "無言の実演は音声だけでは説明できません。",
+          "入力内容に基づき新たな説明文を生成できます。",
+          "候補から選択する方式で、自由な場面説明には向きません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/overview"
+      },
+      {
+        "number": 95,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "作業動画で「箱を開けてから商品を並べる」という一連の動きを判定します。Content Understandingで最も役立つ分析は？",
+        "choices": [
+          "冒頭の1枚だけを分析する",
+          "動画の長さだけを見る",
+          "字幕の文字数を数える",
+          "区間内の複数フレームをまとめて分析する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "1枚だけでは動作の順番が分かりません。",
+          "同じ長さでも作業内容は変わります。",
+          "映像中の動作と字幕の量は一致しません。",
+          "時間に沿った変化から動作の流れを捉えられます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/video/overview"
+      },
+      {
+        "number": 96,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "日本語か英語のどちらかで録音された音声が混在し、ファイルごとの言語は不明です。Content Understandingで文字起こしを行うときの入力設定は？",
+        "choices": [
+          "候補ロケールに日本語と英語を指定する",
+          "日本語だけに固定する",
+          "話者の人数を2人に固定する",
+          "すべて英語の翻訳文として扱う"
+        ],
+        "correct": 0,
+        "reasons": [
+          "候補の中から音声に合う言語を検出できます。",
+          "英語の録音まで日本語として処理することになります。",
+          "話者の人数と使用言語の数は別です。",
+          "目的は元の発話を文字にすることで、翻訳先の指定ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/audio/overview"
+      },
+      {
+        "number": 97,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "Azure Languageで一語だけの投稿の言語を判定します。複数の言語で使う語で、投稿元の国は分かっています。判定の参考に渡せる項目は？",
+        "choices": [
+          "文字列の長さ",
+          "応答の信頼度",
+          "countryHint",
+          "id"
+        ],
+        "correct": 2,
+        "reasons": [
+          "どの国から来た語かは表せません。",
+          "判定後に返される情報です。",
+          "国の情報を補助的な手掛かりとして渡せます。言語を確定する指定ではありません。",
+          "入力と結果を対応付ける識別子です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/language-detection/how-to/call-api"
+      },
+      {
+        "number": 98,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "Chat Completionsで「東京と大阪の現在の在庫」を尋ねられました。店舗ごとの照会は互いの結果を必要とせず、モデルは並列関数呼び出しに対応しています。待ち時間を短くする構成は？",
+        "choices": [
+          "モデルに両店舗の数を推測させる",
+          "両店舗の照会を並行して実行する",
+          "東京の結果を受け取ってから大阪を照会する",
+          "東京の結果を両店舗に使う"
+        ],
+        "correct": 1,
+        "reasons": [
+          "最新の在庫を確認したことになりません。",
+          "独立した照会なので一方の完了を待たずに処理できます。",
+          "依存関係がない処理でも待ち時間が積み重なります。",
+          "店舗が異なれば在庫も異なります。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/function-calling"
+      },
+      {
+        "number": 99,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "Chat Completionsで同じ在庫照会関数が2回呼ばれ、後から依頼された店舗の結果が先に届きました。各結果を元の呼び出しと対応付けて返す項目は？",
+        "choices": [
+          "tool_call_id",
+          "関数名だけ",
+          "結果の到着順",
+          "モデルのデプロイ名"
+        ],
+        "correct": 0,
+        "reasons": [
+          "各呼び出しに割り当てられたIDを対応する結果に付けます。",
+          "同じ関数を複数回使うため名前だけでは区別できません。",
+          "完了順は依頼順と異なることがあります。",
+          "同じモデルからの複数の依頼を区別できません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/function-calling"
+      },
+      {
+        "number": 100,
+        "category": "Microsoft FoundryでのAI実装",
+        "prompt": "画像対応のChat Completionsで、モデルから参照可能な写真のURLを渡します。質問文と一緒に送る画像部分のコンテンツ種別は？",
+        "choices": [
+          "text",
+          "input_audio",
+          "tool",
+          "image_url"
+        ],
+        "correct": 3,
+        "reasons": [
+          "文字列としてURLを書くだけでは画像入力になりません。",
+          "音声データ向けの種別です。",
+          "関数の実行結果を返すメッセージの役割です。",
+          "画像として扱うURLをこの種別の項目に入れます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/gpt-with-vision"
       }
     ]
   }
