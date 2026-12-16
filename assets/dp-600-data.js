@@ -380,6 +380,386 @@ window.itzukanIpaEditions = {
           "配色は計算ロジックに影響しません。"
         ],
         "reference": "https://learn.microsoft.com/en-us/power-bi/transform-model/calculation-groups"
+      },
+      {
+        "number": 21,
+        "category": "データの準備",
+        "prompt": "配送表の出発時刻と到着時刻から、所要時間を新しい列として計算します。元の列をすべて残すKQL演算子は？",
+        "choices": [
+          "extend",
+          "where",
+          "sort",
+          "count"
+        ],
+        "correct": 0,
+        "reasons": [
+          "既存の列を残し、別の名前で計算列を追加できます。",
+          "条件に一致する行を選びます。",
+          "行の順番を変えます。",
+          "行数を集計します。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/kusto/query/extend-operator"
+      },
+      {
+        "number": 22,
+        "category": "データの準備",
+        "prompt": "20列の注文表から、注文番号と配送日だけをこの順に表示します。重複する行も残したい。KQLで2列を指定して使う演算子は？",
+        "choices": [
+          "distinct",
+          "take",
+          "project",
+          "summarize"
+        ],
+        "correct": 2,
+        "reasons": [
+          "同じ組み合わせが1行にまとまります。",
+          "取得する行数を制限します。",
+          "指定した順に列を選び、行数を変えずに表示できます。",
+          "集計すると個々の明細を維持できません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/kusto/query/project-operator"
+      },
+      {
+        "number": 23,
+        "category": "データの準備",
+        "prompt": "配送記録の「店舗・便」の組が、東店・朝、東店・朝、東店・夜、西店・朝の4行あります。KQLで店舗と便の2列にdistinctを使うと何行になりますか？",
+        "choices": [
+          "1行",
+          "2行",
+          "4行",
+          "3行"
+        ],
+        "correct": 3,
+        "reasons": [
+          "全行が同じ組ではありません。",
+          "店舗だけで区別した場合の数です。",
+          "東店・朝が重複しています。",
+          "東店・朝が1行にまとまり、東店・夜と西店・朝を加えて3行です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/kusto/query/distinct-operator"
+      },
+      {
+        "number": 24,
+        "category": "分析ソリューションの保守",
+        "prompt": "Fabricのワークスペース内で、対応する項目の定義を複数人で変更します。変更履歴をリポジトリに残し、ブランチごとに作業を分けたい。何を利用しますか？",
+        "choices": [
+          "レポートのブックマーク",
+          "ワークスペースのGit統合",
+          "セマンティックモデルの更新履歴",
+          "データの並べ替え"
+        ],
+        "correct": 1,
+        "reasons": [
+          "レポートの表示状態を保存します。",
+          "対応する項目をGitでバージョン管理できます。",
+          "データ更新の成否と定義の変更履歴は別です。",
+          "表示する行の順番が変わるだけです。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/cicd/git-integration/intro-to-git-integration"
+      },
+      {
+        "number": 25,
+        "category": "分析ソリューションの保守",
+        "prompt": "他支店にも同じレイアウト、クエリ、モデル定義を配りたい。取り込み済みの売上データを含めず、支店側でデータを読み込むPower BIのひな形は？",
+        "choices": [
+          "PBIDSファイル",
+          "PBITファイル",
+          "PDFファイル",
+          "CSVファイル"
+        ],
+        "correct": 1,
+        "reasons": [
+          "接続先を案内するファイルで、レポートの配置は含みません。",
+          "データを含めずにレポートやモデルの定義を再利用できます。",
+          "印刷向けの出力で、クエリを再利用できません。",
+          "表の値を渡す形式で、画面やモデルの定義は含みません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-templates"
+      },
+      {
+        "number": 26,
+        "category": "分析ソリューションの保守",
+        "prompt": "新人がPower BI Desktopで新しいレポートを作ります。接続先は指定済みの1つのデータソースで、本人が認証してテーブルを選びます。接続情報だけをファイルで配るには？",
+        "choices": [
+          "データの抽出結果を保存したCSV",
+          "PBITファイル",
+          "レポートの画像",
+          "PBIDSファイル"
+        ],
+        "correct": 3,
+        "reasons": [
+          "抽出した値であり、元の接続先の定義ではありません。",
+          "レポートやモデルを含むひな形の配布に適した形式です。",
+          "画像からデータ取得を開始できません。",
+          "指定の接続先からデータ取得を始められます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-data-sources"
+      },
+      {
+        "number": 27,
+        "category": "分析ソリューションの保守",
+        "prompt": "対応する容量のPower BIセマンティックモデルを、権限のある担当者がSQL Server Management Studioから参照します。モデルに接続するために使うのは？",
+        "choices": [
+          "ワークスペースのXMLAエンドポイント",
+          "レポートの共有リンク",
+          "OneLakeのフォルダー名",
+          "デプロイ先のステージ名"
+        ],
+        "correct": 0,
+        "reasons": [
+          "対応する外部ツールからモデルに接続する窓口です。",
+          "レポートを開くためのURLです。",
+          "ファイルの場所とモデルの接続先は別です。",
+          "配置の段階を表す名前で、接続先ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/enterprise/service-premium-connect-tools"
+      },
+      {
+        "number": 28,
+        "category": "分析ソリューションの保守",
+        "prompt": "同じワークスペースに経理と総務のレポートがあります。総務の担当者1人に、必要なライセンスがある状態で特定の総務レポートだけを閲覧してもらいます。最小限の共有方法は？",
+        "choices": [
+          "ワークスペースの共同作成者にする",
+          "ワークスペース全体の閲覧者にする",
+          "対象レポートを本人に直接共有し、再共有やビルドを許可しない",
+          "全員が所属するグループに共有する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "編集権限まで付与することになります。",
+          "ほかのレポートまで閲覧対象になります。",
+          "項目単位で共有相手を限定し、余分な権限を付けずに済みます。",
+          "閲覧できる人の範囲が広すぎます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/fundamentals/share-items"
+      },
+      {
+        "number": 29,
+        "category": "分析ソリューションの保守",
+        "prompt": "人事モデルの閲覧者に、社員一覧の行はすべて見せますが、給与列の値と列名は参照できないようにします。モデルのロールで何を設定しますか？",
+        "choices": [
+          "行レベルセキュリティ（RLS）だけ",
+          "オブジェクトレベルセキュリティ（OLS）",
+          "レポート上で列幅を狭める",
+          "社員番号で並べ替える"
+        ],
+        "correct": 1,
+        "reasons": [
+          "取得できる行を絞る仕組みで、列の制御にはなりません。",
+          "列などのオブジェクトとそのメタデータへのアクセスを制限できます。",
+          "表示幅はモデルの権限を変更しません。",
+          "行の順序を変えても列は保護されません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/enterprise/service-admin-ols"
+      },
+      {
+        "number": 30,
+        "category": "データの準備",
+        "prompt": "社内の複数のワークスペースに、利用できる既存のデータがあるか探しています。新しく取り込む前に、Fabricでデータ項目を横断検索できる場所は？",
+        "choices": [
+          "OneLakeカタログ",
+          "1件のレポートのフィルターペイン",
+          "更新の失敗履歴",
+          "個別のグラフの書式設定"
+        ],
+        "correct": 0,
+        "reasons": [
+          "利用可能なデータ項目を検索して内容を確認できます。",
+          "そのレポートの表示条件を設定する場所です。",
+          "失敗記録だけでは既存データ全体を探せません。",
+          "グラフの見た目を変更する場所です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-overview"
+      },
+      {
+        "number": 31,
+        "category": "データの準備",
+        "prompt": "多数の機器から毎秒届く時刻付きイベントを継続的に保存し、KQLで直近の傾向を分析します。Fabricでこの用途向けのKQLデータベースをまとめる項目は？",
+        "choices": [
+          "計算グループ",
+          "レポートのテンプレート",
+          "デプロイパイプライン",
+          "Eventhouse"
+        ],
+        "correct": 3,
+        "reasons": [
+          "共通の計算をモデル内で再利用するものです。",
+          "レポートの定義を再利用するものです。",
+          "項目を環境間で配置する仕組みです。",
+          "大量のイベントを取り込み、KQLデータベースで分析する用途に適しています。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/eventhouse"
+      },
+      {
+        "number": 32,
+        "category": "データの準備",
+        "prompt": "店舗Aの取扱商品は「あ・い」、店舗Bは「い・う」です。各店内で商品コードは一意です。Power Queryの結合で、両店の品ぞろえを片方だけの商品も含めて横に並べるには？",
+        "choices": [
+          "内部結合",
+          "完全外部結合",
+          "Aを左とする左外部結合",
+          "Aを左とする右外部結合"
+        ],
+        "correct": 1,
+        "reasons": [
+          "共通する「い」だけが残ります。",
+          "両方にある「い」を対応付け、「あ」と「う」も残します。",
+          "Bだけの「う」が抜けます。",
+          "Aだけの「あ」が抜けます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-query/merge-queries-full-outer"
+      },
+      {
+        "number": 33,
+        "category": "データの準備",
+        "prompt": "Power Queryで、受注明細表の注文番号は101、101、102、103です。入金表の注文番号は101、103で各1行です。注文番号で内部結合して一致行を展開すると何行ですか？",
+        "choices": [
+          "4行",
+          "2行",
+          "3行",
+          "1行"
+        ],
+        "correct": 2,
+        "reasons": [
+          "入金表にない102は除かれます。",
+          "一致した番号は2種類ですが、101の明細は2行あります。",
+          "101の明細2行と103の明細1行が残ります。",
+          "103にも一致する入金があり、101も1行に集約されません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-query/merge-queries-inner"
+      },
+      {
+        "number": 34,
+        "category": "データの準備",
+        "prompt": "同じ店舗で同じ日に複数回の販売があります。店舗コードと営業日の組み合わせを1行ずつ持つ一覧をPower Queryで作ります。不要な列を除いた後、どの列を選んで重複を削除しますか？",
+        "choices": [
+          "売上額だけを残して売上額を選ぶ",
+          "店舗コードだけ",
+          "営業日だけ",
+          "店舗コードと営業日の両方"
+        ],
+        "correct": 3,
+        "reasons": [
+          "金額が同じでも店舗や日は異なり得ます。",
+          "同じ店舗の別の日までまとめてしまいます。",
+          "別の店舗で同じ日の販売がまとめられます。",
+          "2列がともに一致した行を1件にできます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-query/working-with-duplicates"
+      },
+      {
+        "number": 35,
+        "category": "データの準備",
+        "prompt": "英国式の日付「03/04/2026」は4月3日です。米国式の設定では3月4日と解釈されます。Power Queryで元の文字列を正しく日付に変換するには？",
+        "choices": [
+          "ロケールを指定して型を変更し、英語（英国）で日付にする",
+          "米国式で変換後に表示だけ年月日順にする",
+          "文字列を昇順に並べる",
+          "区切りのスラッシュを消すだけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "日・月・年の順で元の値を解釈できます。",
+          "誤って解釈した月と日は表示順を変えても直りません。",
+          "並べ替えても型変換の規則は変わりません。",
+          "数字だけにしても月と日の順序を指定できません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-query/data-types"
+      },
+      {
+        "number": 36,
+        "category": "セマンティックモデルの実装と管理",
+        "prompt": "前年比のDAX式で、同じ計算条件の前年売上を分子と分母の両方で使います。計算の意味を分かりやすくし、同じ式を繰り返し書かない方法は？",
+        "choices": [
+          "売上を文字列にして連結する",
+          "前年売上の式を2回書いて文字の色だけ変える",
+          "VARで前年売上を定義し、RETURNの式で参照する",
+          "前年売上を固定の数値で書く"
+        ],
+        "correct": 2,
+        "reasons": [
+          "文字列の連結では比率を計算できません。",
+          "式の重複が残ります。",
+          "変数に意味のある名前を付けて同じ値を再利用できます。",
+          "月や商品の選択に応じた前年売上になりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/dax/best-practices/dax-variables"
+      },
+      {
+        "number": 37,
+        "category": "セマンティックモデルの実装と管理",
+        "prompt": "小さな商品表は取り込み、大きな販売表はDirectQueryで参照します。これらを1つのPower BIモデルで関連付ける設計は？",
+        "choices": [
+          "複合モデル",
+          "全テーブルのインポート",
+          "全テーブルのDirectQuery",
+          "モデルを持たない静的な表"
+        ],
+        "correct": 0,
+        "reasons": [
+          "異なるストレージモードの表を同じモデルに組み合わせられます。",
+          "販売表も取り込むことになり要件に合いません。",
+          "商品表を取り込む要件を満たしません。",
+          "モデル内で表の関係を定義できません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-composite-models"
+      },
+      {
+        "number": 38,
+        "category": "セマンティックモデルの実装と管理",
+        "prompt": "対応する容量で、取り込みモデルが更新を重ねて標準のストレージ形式の上限を超える見込みです。容量自体の上限内でモデルを大きくするために検討する設定は？",
+        "choices": [
+          "レポートのページサイズ",
+          "大規模なセマンティックモデルのストレージ形式",
+          "数値の表示単位を万に変更",
+          "グラフの最大表示件数"
+        ],
+        "correct": 1,
+        "reasons": [
+          "画面の大きさとモデルの格納上限は別です。",
+          "対応容量の制約内で大きなモデルを格納するための設定です。",
+          "表示だけを変えても格納形式は変わりません。",
+          "描画する件数を制限してもモデルの上限は変わりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/enterprise/service-premium-large-models"
+      },
+      {
+        "number": 39,
+        "category": "セマンティックモデルの実装と管理",
+        "prompt": "日付表から受注日への関係は有効で、出荷日への関係は非アクティブです。通常は受注日で集計し、出荷額メジャーだけ出荷日の関係を使うには？",
+        "choices": [
+          "受注日列を出荷日という名前に変更する",
+          "受注日との関係をモデルから削除する",
+          "日付の表示形式を変える",
+          "CALCULATE内でUSERELATIONSHIPを使って出荷日の関係を指定する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "列名を変えても記録された日付は受注日のままです。",
+          "通常の受注日集計に影響します。",
+          "見た目を変えても関係は切り替わりません。",
+          "その計算中に既存の出荷日との関係を利用できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/dax/userelationship-function-dax"
+      },
+      {
+        "number": 40,
+        "category": "セマンティックモデルの実装と管理",
+        "prompt": "商品表と店舗表から売上明細を絞り込めれば十分です。不要なフィルターの伝播や性能への影響を抑えるため、通常はどの関係を基本にしますか？",
+        "choices": [
+          "明細から各ディメンションへの単方向だけ",
+          "すべての関係を双方向",
+          "各ディメンションから明細への単方向",
+          "すべての関係を非アクティブにする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "求める絞り込みと方向が逆です。",
+          "逆方向にも伝播し、不要な処理や分かりにくい挙動を生む場合があります。",
+          "商品や店舗を選ぶと対応する明細に絞り込めます。",
+          "通常の操作で選択が明細に伝わりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/guidance/relationships-bidirectional-filtering"
       }
     ]
   }
