@@ -760,6 +760,386 @@ window.itzukanIpaEditions = {
           "空きアドレスを増やしても接続先は作成されません。"
         ],
         "reference": "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview"
+      },
+      {
+        "number": 41,
+        "category": "データストレージの設計",
+        "prompt": "Azure SQL DatabaseのBusiness Criticalで読み取りスケールアウトを利用できます。即時反映が必須の注文確認と、多少の反映遅延を許せる集計を分離し、プライマリの負荷を下げる設計は？",
+        "choices": [
+          "注文確認も集計もプライマリに集約",
+          "注文確認だけを読み取り専用レプリカへ移す",
+          "両方を読み取り専用レプリカへ移す",
+          "集計だけを読み取り専用レプリカへ移す"
+        ],
+        "correct": 3,
+        "reasons": [
+          "集計の負荷を分散できません。",
+          "注文直後の更新がまだ見えない可能性があります。",
+          "注文確認にも反映の遅れが影響します。",
+          "集計処理を分散し、直前の書き込みを確認する処理はプライマリに残せます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/azure-sql/database/read-scale-out?view=azuresql"
+      },
+      {
+        "number": 42,
+        "category": "データストレージの設計",
+        "prompt": "取引履歴が増え、Azure SQL Databaseの単一データベースが20 TBになる見込みです。アプリ側で分割せず、データ量に合わせてストレージを拡張できるサービス層は？",
+        "choices": [
+          "General Purpose",
+          "Hyperscale",
+          "Business Critical",
+          "Basic"
+        ],
+        "correct": 1,
+        "reasons": [
+          "単一データベースの容量上限が20 TBに届きません。",
+          "大規模な単一データベースに対応し、計算とストレージを分離して拡張できます。",
+          "高速な処理向けですが20 TBの単一DBには対応しません。",
+          "小規模向けで、予定容量を収容できません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/azure-sql/database/service-tier-hyperscale?view=azuresql"
+      },
+      {
+        "number": 43,
+        "category": "データストレージの設計",
+        "prompt": "年に一度しか取り出さない撮影素材を数年保存します。取り出しに数時間かかってもよく、取り出し料金より保管単価を最優先します。対応するブロックBlobの層は？",
+        "choices": [
+          "クール",
+          "コールド",
+          "アーカイブ",
+          "ホット"
+        ],
+        "correct": 2,
+        "reasons": [
+          "オンラインでの低頻度利用向けで、保管単価は最小ではありません。",
+          "すぐ読めますが保管単価はアーカイブより高くなります。",
+          "オフライン保管で容量単価を最も抑えられます。利用前にオンライン層へ戻す時間が必要です。",
+          "頻繁に読み書きする場合に向きます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview"
+      },
+      {
+        "number": 44,
+        "category": "データストレージの設計",
+        "prompt": "Data LakeのParquetファイルを月数回、SQLで直接集計します。専用の計算リソースは常設せず、読み取ったデータ量に応じた課金を希望します。適した方式は？",
+        "choices": [
+          "Azure SynapseのサーバーレスSQLプール",
+          "専用SQLプールを常時稼働",
+          "固定サイズのSQL Server仮想マシン",
+          "Azure Filesの共有を作るだけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "データを事前に表へ取り込まずに照会でき、処理したデータ量が課金の基準です。",
+          "常時起動では未使用時も計算リソースの費用が発生します。",
+          "VMの稼働時間に対する費用が発生します。",
+          "ファイル共有自体はSQLの実行基盤ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/on-demand-workspace-overview"
+      },
+      {
+        "number": 45,
+        "category": "データストレージの設計",
+        "prompt": "Azure SQL Databaseで、アプリのSQLを変更せずに、保存中のデータファイル、トランザクションログ、バックアップを暗号化します。どの機能を確認しますか？",
+        "choices": [
+          "接続時のTLSだけ",
+          "透過的データ暗号化（TDE）",
+          "動的データマスクだけ",
+          "行レベルセキュリティだけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "通信中の保護であり、保存ファイルの暗号化とは別です。",
+          "データベースの入出力時に暗号化と復号を行い、保存データを保護します。",
+          "問い合わせ結果の表示を制限しても保存ファイルは暗号化されません。",
+          "参照できる行の制御と保存時暗号化は異なります。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/azure-sql/database/transparent-data-encryption-tde-overview?view=azuresql"
+      },
+      {
+        "number": 46,
+        "category": "ID・ガバナンス・監視の設計",
+        "prompt": "短期プロジェクトごとに一つのWebアプリを作ります。アプリごとに異なるIDが必要で、アプリを廃止するとIDも一緒に削除したい。適した方式は？",
+        "choices": [
+          "アプリごとのシステム割り当てマネージドID",
+          "一つのユーザー割り当てマネージドIDを全アプリで共有",
+          "独立したユーザー割り当てIDをアプリごとに作成",
+          "プロジェクト責任者の社員ID"
+        ],
+        "correct": 0,
+        "reasons": [
+          "IDの生存期間が対象リソースに結び付いています。",
+          "アプリをIDで区別できません。",
+          "アプリごとの識別はできますが、IDは独立して残ります。",
+          "社員の在籍期間とアプリの利用期間は異なります。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview"
+      },
+      {
+        "number": 47,
+        "category": "ID・ガバナンス・監視の設計",
+        "prompt": "監視担当にはVMの状態確認と再起動だけを任せます。必要な操作だけを含む組み込みロールはなく、対象は検証用リソースグループに限ります。最小権限に合う設計は？",
+        "choices": [
+          "対象グループに閲覧者だけを割り当てる",
+          "対象グループに所有者を割り当てる",
+          "同じカスタムロールを全サブスクリプションに割り当てる",
+          "必要な操作に絞ったカスタムロールを対象グループに割り当てる"
+        ],
+        "correct": 3,
+        "reasons": [
+          "閲覧だけでは再起動できません。",
+          "権限管理など担当外の操作も可能になります。",
+          "検証対象以外のVMにも権限が及びます。",
+          "許可する操作と適用範囲の両方を限定できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/role-based-access-control/custom-roles"
+      },
+      {
+        "number": 48,
+        "category": "ID・ガバナンス・監視の設計",
+        "prompt": "利用地域、部門タグ、バックアップの社内基準を、複数の管理グループへ同じ組み合わせで適用します。一組の基準として準拠状況も把握したい。何を定義しますか？",
+        "choices": [
+          "一つのカスタムロール",
+          "単一のリソースロック",
+          "Azure Policyのイニシアティブ",
+          "予算アラート"
+        ],
+        "correct": 2,
+        "reasons": [
+          "利用者の操作権限を管理する仕組みです。",
+          "削除や更新の制限だけでは複数基準を評価できません。",
+          "複数のポリシー定義をまとめて割り当て、全体の準拠状況を追えます。",
+          "金額のしきい値では構成の適合性を評価できません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/initiative-definition-structure"
+      },
+      {
+        "number": 49,
+        "category": "ID・ガバナンス・監視の設計",
+        "prompt": "アクセス数は平日昼に多く、休日夜は少ないサイトです。十分な履歴がある対応メトリックで、時間帯ごとの通常の傾向から外れた増加を通知したい。適した設計は？",
+        "choices": [
+          "動的しきい値のメトリックアラート",
+          "全時間帯に同じ固定しきい値",
+          "休日の通知をすべて停止",
+          "月間の合計だけを評価"
+        ],
+        "correct": 0,
+        "reasons": [
+          "過去のパターンから期待範囲を学習し、通常と異なる動きを検出できます。",
+          "昼に合わせると夜の異常を見落とす可能性があります。",
+          "休日の異常も通知されません。",
+          "短時間の変化が月間合計に埋もれます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-dynamic-thresholds"
+      },
+      {
+        "number": 50,
+        "category": "ID・ガバナンス・監視の設計",
+        "prompt": "Log Analyticsの一つのAnalyticsテーブルだけ、直近30日はすぐ検索し、それより古い記録は必要時に検索ジョブで取り出せれば十分です。全体で1年分残すには？",
+        "choices": [
+          "対話型保持365日、合計保持395日",
+          "対話型保持30日、合計保持30日",
+          "対話型保持30日、合計保持365日",
+          "全テーブルの対話型保持を365日に変更"
+        ],
+        "correct": 2,
+        "reasons": [
+          "合計期間に30日を加算する必要はなく、対話型の期間も長すぎます。",
+          "31日目以降が残りません。",
+          "合計期間は直近30日も含み、残りを長期保持にできます。",
+          "ほかのテーブルまで変更され、長期保持を使い分けられません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/data-retention-configure"
+      },
+      {
+        "number": 51,
+        "category": "事業継続の設計",
+        "prompt": "災害復旧先では、DB用VMを起動して担当者が接続を確認し、その後で業務用VM群を一斉に起動します。Azure Site Recoveryでこの手順を繰り返し使うには？",
+        "choices": [
+          "すべてのVMを同じ起動グループに入れる",
+          "復旧計画でグループを分け、間に手動確認を入れる",
+          "復旧ポイントの保持期間を延ばす",
+          "VMを同じリソースグループに配置するだけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "同じグループのVMは並行して起動し、確認の順番を保証できません。",
+          "起動の順番を定め、次のグループに進む前に担当者の確認を挟めます。",
+          "選べる過去時点は増えても起動順は変わりません。",
+          "管理上の区分だけでは復旧時の実行順は決まりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/site-recovery/recovery-plan-overview"
+      },
+      {
+        "number": 52,
+        "category": "事業継続の設計",
+        "prompt": "ブロックBlobのバックアップを元のストレージアカウントから独立して保管し、元のアカウントが使えなくなっても別のアカウントに復旧したい。対応する構成は？",
+        "choices": [
+          "コンテナーの論理削除だけ",
+          "元アカウント内のBlobバージョン管理だけ",
+          "同じアカウントの別コンテナーへコピー",
+          "Azure Backupのコンテナー化されたバックアップ（Vaulted backup）"
+        ],
+        "correct": 3,
+        "reasons": [
+          "コンテナーの削除への備えで、独立した保管先は作られません。",
+          "過去の版も元のアカウントに依存します。",
+          "同じアカウントが利用できない場合には参照できません。",
+          "バックアップを元のアカウントから分離し、別アカウントへの復旧に備えられます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/backup/blob-backup-configure-quick"
+      },
+      {
+        "number": 53,
+        "category": "事業継続の設計",
+        "prompt": "Azure SQL Databaseで、直近の誤更新には通常の時点復元を使います。それに加えて年ごとのバックアップを7年分残したい。追加する設定は？",
+        "choices": [
+          "読み取り専用レプリカを増やす",
+          "短期保持を7日間に設定",
+          "長期保有（LTR）で年次バックアップを7年保持",
+          "ゾーン冗長を有効にする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "最新の状態を複製しても年ごとの履歴にはなりません。",
+          "数年前のデータは保持できません。",
+          "年単位で選んだバックアップを通常の時点復元期間を超えて保存できます。",
+          "障害に備える仕組みで、過去の保存期間は延びません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/azure-sql/database/long-term-retention-overview?view=azuresql"
+      },
+      {
+        "number": 54,
+        "category": "事業継続の設計",
+        "prompt": "対応するマネージドサービスで、一つのゾーンが停止しても同じ地域でサービスを継続したい。複製と切り替えをサービス側に任せる構成は？",
+        "choices": [
+          "同じゾーン内での容量増加",
+          "単一ゾーンを指定した構成",
+          "ゾーン冗長の保証がない地域内配置",
+          "ゾーン冗長の構成"
+        ],
+        "correct": 3,
+        "reasons": [
+          "処理能力が増えても障害の影響範囲は変わりません。",
+          "指定したゾーンの停止が影響します。",
+          "地域だけの指定では要求した冗長性を確認できません。",
+          "サービスが複数ゾーンへの分散とゾーン障害時の対応を担います。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview"
+      },
+      {
+        "number": 55,
+        "category": "インフラストラクチャの設計",
+        "prompt": "データセンターの契約終了まで2か月です。既存システムはVMで動き、アプリの変更は次年度に回します。まず同様のVM構成でAzureへ移す戦略は？",
+        "choices": [
+          "リファクタリング",
+          "リホスト",
+          "再構築",
+          "廃止"
+        ],
+        "correct": 1,
+        "reasons": [
+          "コードの改修が必要になります。",
+          "現在の構成を大きく変えずに移し、改善を後の工程に分けられます。",
+          "作り直すため今回の期限と方針に合いません。",
+          "業務の継続が必要なため停止するだけでは不十分です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/plan/select-cloud-migration-strategy"
+      },
+      {
+        "number": 56,
+        "category": "インフラストラクチャの設計",
+        "prompt": "拠点にある数十TBの映像を一度だけAzureへ移します。現在の回線では期限に間に合わず、回線増強もできません。機器の配送が可能な地域です。適切な方法は？",
+        "choices": [
+          "Azure Data Boxでオフライン転送",
+          "同じ回線で並列転送数だけ増やす",
+          "同じ回線にVPNを追加",
+          "転送先のBlobの層だけ変更"
+        ],
+        "correct": 0,
+        "reasons": [
+          "機器にデータをコピーして配送するため、拠点の回線帯域への依存を減らせます。",
+          "回線の総帯域を超える転送はできません。",
+          "経路を変えても物理回線の帯域は増えません。",
+          "保存方法では拠点からの転送時間を解決できません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/databox/data-box-overview"
+      },
+      {
+        "number": 57,
+        "category": "インフラストラクチャの設計",
+        "prompt": "社内限定のWebシステムで、一つの地域内のプライベートな入口から、注文と在庫をURLのパスで別のサーバー群に振り分けます。適したサービスは？",
+        "choices": [
+          "Azure Traffic Managerだけ",
+          "内部Azure Load Balancerだけ",
+          "AzureプライベートDNSだけ",
+          "内部向けAzure Application Gateway"
+        ],
+        "correct": 3,
+        "reasons": [
+          "DNSに基づく振り分けでパス単位の判定はできません。",
+          "IPやポートで分散し、URLのパスは判定しません。",
+          "ドメイン名からIPを返しますがパスは扱いません。",
+          "プライベートなフロントエンドとHTTPのパス別ルーティングを組み合わせられます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/application-gateway/overview"
+      },
+      {
+        "number": 58,
+        "category": "インフラストラクチャの設計",
+        "prompt": "注文ごとに受付、梱包、発送の順でメッセージが届きます。同じ注文は順番に処理し、別の注文は並行処理したい。Service Busでどう分けますか？",
+        "choices": [
+          "メッセージごとに異なるセッションIDを発行",
+          "注文IDをセッションIDにし、各セッション内は順次処理",
+          "全注文を一つのセッションにまとめ順次処理",
+          "セッションなしで複数の受信者が並行処理"
+        ],
+        "correct": 1,
+        "reasons": [
+          "同じ注文の処理順を一つのセッションで管理できません。",
+          "関連するメッセージをまとめ、注文間の並行性を保てます。",
+          "順序は守れても別注文まで待たされます。",
+          "並行処理の終了順が入れ替わり得ます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/message-sessions"
+      },
+      {
+        "number": 59,
+        "category": "インフラストラクチャの設計",
+        "prompt": "申請フォームを受け取ると、承認結果を待ち、結果に応じてメールと業務システムを更新します。既存コネクタと視覚的なデザイナーでAzure上に構築したい。選ぶサービスは？",
+        "choices": [
+          "Azure Logic Apps",
+          "Azure Functionsだけで個別に実装",
+          "Azure Event Hubsだけを用意",
+          "Azure Container Registry"
+        ],
+        "correct": 0,
+        "reasons": [
+          "コネクタを組み合わせ、条件分岐や待機を含む処理を視覚的に定義できます。",
+          "コードでの個別実装は今回の構築方針に合いません。",
+          "イベントの受け取りだけでは承認後の処理を定義できません。",
+          "コンテナーイメージの保管が目的です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview"
+      },
+      {
+        "number": 60,
+        "category": "インフラストラクチャの設計",
+        "prompt": "既存のKubernetesマニフェストを活用し、チームがKubernetes APIでデプロイを管理します。コントロールプレーンの保守はAzureに任せたい。選ぶ基盤は？",
+        "choices": [
+          "Azure Container Instances単独",
+          "VMに自己管理のKubernetesを構築",
+          "Azure Kubernetes Service",
+          "Azure Container Registry単独"
+        ],
+        "correct": 2,
+        "reasons": [
+          "コンテナーを起動できますが管理用のKubernetesクラスターは提供しません。",
+          "コントロールプレーンの維持が自社に残ります。",
+          "マネージドのコントロールプレーンを使い、Kubernetesの仕組みで運用できます。",
+          "イメージの保存先で、アプリの実行基盤ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/aks/what-is-aks"
       }
     ]
   }
