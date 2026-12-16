@@ -1612,6 +1612,462 @@ window.itzukanIpaEditions = {
           "省略時に使う値を決めるだけで、検索用の索引は作られません。"
         ],
         "reference": "https://learn.microsoft.com/ja-jp/sql/relational-databases/indexes/clustered-and-nonclustered-indexes-described"
+      },
+      {
+        "number": 93,
+        "category": "データの基本概念",
+        "prompt": "毎日届く売上一覧の先頭行は「商品,数量,金額」で、2行目から取引が並ぶ。先頭行を取引として数えず列名に使う設定は？",
+        "choices": [
+          "列の区切りをタブにする",
+          "末尾の行を除外する",
+          "全列を文字列にする",
+          "先頭行をヘッダーとして扱う"
+        ],
+        "correct": 3,
+        "reasons": [
+          "実際の区切りはコンマで、先頭行の役割も指定できません。",
+          "最終取引が欠け、先頭行は残ります。",
+          "型を変えても見出しが取引に混ざります。",
+          "先頭行を列名として読み、次の行からデータを取り込みます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/data-factory/format-delimited-text"
+      },
+      {
+        "number": 94,
+        "category": "データの基本概念",
+        "prompt": "仕入先のファイルを開くと「品番;単価;数量」が一つの列に入り、各データ行も同様だった。改行は正常。どの設定を見直す？",
+        "choices": [
+          "列の区切り文字",
+          "行の区切り文字",
+          "先頭行を列名にする設定だけ",
+          "日付の表示形式"
+        ],
+        "correct": 0,
+        "reasons": [
+          "項目の間のセミコロンを列の境界に指定します。",
+          "行には既に正しく分かれています。",
+          "列の境界が違うと見出しも一列のままです。",
+          "日付の見せ方では列を分けられません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/data-factory/format-delimited-text"
+      },
+      {
+        "number": 95,
+        "category": "データの基本概念",
+        "prompt": "会員番号「0012」と「12」は別の会員を指す。区切りテキストの取り込みで元の表記を保つには？",
+        "choices": [
+          "整数として読み込む",
+          "会員番号列を文字列として読み込む",
+          "数値に変換して全件を4桁で表示する",
+          "小数として読み込む"
+        ],
+        "correct": 1,
+        "reasons": [
+          "どちらも数値の12になります。",
+          "番号は計算用の数値ではなく、先頭のゼロを含む識別子です。",
+          "両方が0012と表示され、元の区別が失われます。",
+          "小数点以下の精度を上げても先頭のゼロは残りません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/data-factory/format-delimited-text"
+      },
+      {
+        "number": 96,
+        "category": "データの基本概念",
+        "prompt": "注文をJSONで受け取った。明細は角括弧の中に、商品ごとのオブジェクトが順番に並んでいる。このまとまりは？",
+        "choices": [
+          "真偽値",
+          "一つの文字列",
+          "null",
+          "配列"
+        ],
+        "correct": 3,
+        "reasons": [
+          "真か偽かを表す値です。",
+          "明細ごとに構造を持ち、単なる文章ではありません。",
+          "値がないことを表し、複数の商品は保持しません。",
+          "複数の要素を順序付きで保持します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/data-factory/format-json"
+      },
+      {
+        "number": 97,
+        "category": "データの基本概念",
+        "prompt": "配送通知を1行に1件の独立したJSONオブジェクトとして受け取る。ファイル全体を囲む角括弧も、行末のコンマもない。適した読み方は？",
+        "choices": [
+          "全体を一つのJSON配列とみなす",
+          "すべてのコンマで列を分ける",
+          "各行を独立したJSONとして読む",
+          "最初のオブジェクトを列名として捨てる"
+        ],
+        "correct": 2,
+        "reasons": [
+          "配列全体の角括弧や要素間の区切りがありません。",
+          "オブジェクト内部の区切りまで列の境界になります。",
+          "改行で区切られたオブジェクトを一件ずつ処理できます。",
+          "最初の行も配送データなので一件失います。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/data-factory/format-json"
+      },
+      {
+        "number": 98,
+        "category": "データの基本概念",
+        "prompt": "商品レビューの文章と星の数を商品ごとにまとめて取得する。項目の組を入れ子にして一まとまりで読みたい。最も自然なデータモデルは？",
+        "choices": [
+          "辺の探索を中心とするグラフ型",
+          "時刻順の計測に特化した時系列型",
+          "ドキュメント型",
+          "各セルを固定した平坦な一行の表"
+        ],
+        "correct": 2,
+        "reasons": [
+          "関係を何段もたどる要求はありません。",
+          "観測値の時間変化より商品単位の構造が中心です。",
+          "一つの商品に複数のレビューを入れ子で保持できます。",
+          "件数の変わるレビューをそのまま入れ子にできません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/architecture/data-guide/big-data/non-relational-data"
+      },
+      {
+        "number": 99,
+        "category": "データの基本概念",
+        "prompt": "発電機が毎分記録する電圧を、機器ごとに時刻順に並べ、直近1時間の波形を調べる。この用途に特化したデータの種類は？",
+        "choices": [
+          "グラフ構造の関係データ",
+          "時系列データ",
+          "静止画像データ",
+          "自由記述の文書データ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "機器間の関係をたどる問題ではありません。",
+          "時刻と測定値の組を連続して扱います。",
+          "波形を描く前の記録は時刻と数値です。",
+          "測定値の列を文章として解析する必要はありません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/architecture/data-guide/big-data/non-relational-data"
+      },
+      {
+        "number": 100,
+        "category": "データの基本概念",
+        "prompt": "会計処理の前後で「在庫数は負にならない」という定義済みの制約を守る。ACIDのどの性質に着目している？",
+        "choices": [
+          "一貫性",
+          "原子性",
+          "分離性",
+          "永続性"
+        ],
+        "correct": 0,
+        "reasons": [
+          "処理前後で定義されたルールを満たす状態を保ちます。",
+          "一連の変更をすべて実施するか取り消すかという性質です。",
+          "同時実行される取引間の干渉に関する性質です。",
+          "確定済みの変更を障害後も保持する性質です。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/architecture/data-guide/relational-data/online-transaction-processing"
+      },
+      {
+        "number": 101,
+        "category": "データの基本概念",
+        "prompt": "予約枠の確保と予約記録の作成を一つのトランザクションにした。確定前に後半が失敗し、枠の確保も取り消して処理前に戻した。この操作は？",
+        "choices": [
+          "コミット",
+          "バックアップ",
+          "ロールバック",
+          "レプリケーション"
+        ],
+        "correct": 2,
+        "reasons": [
+          "取引を確定させる操作で、取り消しとは逆です。",
+          "復旧に備えたコピーの作成です。",
+          "取引内の未確定の変更をまとめて取り消します。",
+          "データを他の場所にも複製する処理です。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/architecture/data-guide/relational-data/online-transaction-processing"
+      },
+      {
+        "number": 102,
+        "category": "データの基本概念",
+        "prompt": "経営会議で「先月の地域別売上はいくらだったか」を集計する。原因の調査や予測はしない。分析の種類は？",
+        "choices": [
+          "記述的分析",
+          "診断的分析",
+          "予測的分析",
+          "処方的分析"
+        ],
+        "correct": 0,
+        "reasons": [
+          "既に起きたことを数値でまとめます。",
+          "なぜそうなったかを探ります。",
+          "これから起きることを見積もります。",
+          "目標に向けて取るべき行動を提案します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/architecture/data-guide/relational-data/online-analytical-processing"
+      },
+      {
+        "number": 103,
+        "category": "データの基本概念",
+        "prompt": "経営企画部は数年分の売上を読み、地域や商品を切り替えながら集計する。更新は夜間にまとめて行う。中心となる負荷は？",
+        "choices": [
+          "取引処理（OLTP）",
+          "ストリームの逐次処理",
+          "単一キーによる値の取得",
+          "分析処理（OLAP）"
+        ],
+        "correct": 3,
+        "reasons": [
+          "個々の売買など短い更新を頻繁に行う処理に向きます。",
+          "到着直後に連続評価する要件はありません。",
+          "一件の参照では多くの取引を横断した集計になりません。",
+          "長い期間のデータをさまざまな切り口で集計します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/architecture/data-guide/relational-data/online-analytical-processing"
+      },
+      {
+        "number": 104,
+        "category": "データの基本概念",
+        "prompt": "売上を年月・店舗・商品別に分析する。「合計する対象」と「切り口」の組み合わせで、金額の集計に適したものは？",
+        "choices": [
+          "対象は店舗番号、切り口は商品",
+          "対象は売上金額、切り口は店舗",
+          "対象は商品名、切り口は年月",
+          "対象は年月、切り口は売上金額"
+        ],
+        "correct": 1,
+        "reasons": [
+          "識別番号の合計に売上の意味はありません。",
+          "売上金額を店舗別に合計すれば、店ごとの規模を比較できます。",
+          "商品名は金額として加算できません。",
+          "年月は期間を区切る属性です。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/architecture/data-guide/relational-data/online-analytical-processing"
+      },
+      {
+        "number": 105,
+        "category": "分析ワークロード",
+        "prompt": "店舗ごとの異なる通貨を共通通貨に換算し、換算済みの明細だけを分析用の倉庫に入れる。抽出後、格納前に変換する方式は？",
+        "choices": [
+          "ETL",
+          "ELT",
+          "変換を伴わない複製",
+          "可視化時だけの換算"
+        ],
+        "correct": 0,
+        "reasons": [
+          "抽出、変換、格納の順に進め、倉庫には変換後のデータが入ります。",
+          "先に格納し、格納先で変換します。",
+          "元データのコピーだけでは通貨を統一できません。",
+          "保存される明細は元の通貨のままです。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/architecture/data-guide/relational-data/etl"
+      },
+      {
+        "number": 106,
+        "category": "分析ワークロード",
+        "prompt": "毎晩、複数の店舗からファイルをコピーし、全店分がそろった後に集計する。Azure Data Factoryでこの一連の処理をまとめる単位は？",
+        "choices": [
+          "リンクサービス",
+          "パイプライン",
+          "データセット",
+          "単独のコピーアクティビティ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "データストアなどへの接続情報を定義します。",
+          "複数のアクティビティと実行の順序をまとめます。",
+          "処理対象となるデータを表します。",
+          "データ移動の一工程で、後続の集計を含む全体ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/data-factory/concepts-pipelines-activities"
+      },
+      {
+        "number": 107,
+        "category": "分析ワークロード",
+        "prompt": "集計処理が失敗した日はレポートの配布を行わない。Azure Data Factoryで配布を集計の成功時だけ実行するには？",
+        "choices": [
+          "集計と配布を同時刻に開始する",
+          "集計終了から一定時間だけ待つ",
+          "集計から配布へ成功時の依存条件を設定する",
+          "集計の完了時に成功・失敗を問わず実行する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "集計結果が出る前に配布が始まる可能性があります。",
+          "時間の経過だけでは成功と失敗を区別できません。",
+          "前の処理の成功を待つため、失敗した日は配布に進みません。",
+          "失敗した日にも配布が始まります。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/data-factory/concepts-pipelines-activities"
+      },
+      {
+        "number": 108,
+        "category": "分析ワークロード",
+        "prompt": "直近10分のアクセス数を1分おきに集計したい。同じアクセスが連続する複数の集計に入ってよい。適した時間枠は？",
+        "choices": [
+          "長さ10分、移動幅1分のホッピングウィンドウ",
+          "10分のタンブリングウィンドウ",
+          "1分のタンブリングウィンドウ",
+          "長さ1分、移動幅10分のホッピングウィンドウ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "集計範囲が9分ずつ重なり、毎分新しい結果を出せます。",
+          "重なりがなく10分ごとの結果になります。",
+          "毎分出ますが、対象は1分間だけです。",
+          "対象が短く、集計されない時間が発生します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/stream-analytics/stream-analytics-window-functions"
+      },
+      {
+        "number": 109,
+        "category": "分析ワークロード",
+        "prompt": "利用者ごとに、操作が一定時間途切れたら一連の訪問を区切りたい。訪問時間は毎回異なる。Azure Stream Analyticsで無操作時間を基準にまとめる機能は？",
+        "choices": [
+          "タンブリングウィンドウ",
+          "ホッピングウィンドウ",
+          "スナップショットウィンドウ",
+          "セッションウィンドウ"
+        ],
+        "correct": 3,
+        "reasons": [
+          "一定長で区切るので、操作が続いていても境界をまたぎます。",
+          "固定した長さと移動幅で集計します。",
+          "同じタイムスタンプのイベントをまとめる方式です。",
+          "利用者ごとにイベント間の空白時間を使って区切れます。最大期間も設定します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/azure/stream-analytics/stream-analytics-window-functions"
+      },
+      {
+        "number": 110,
+        "category": "分析ワークロード",
+        "prompt": "閉店時点の在庫数は月曜10個、火曜8個、水曜7個だった。水曜閉店時点の在庫として報告する値は？",
+        "choices": [
+          "25個",
+          "3個",
+          "7個",
+          "10個"
+        ],
+        "correct": 2,
+        "reasons": [
+          "日をまたいで加算すると同じ在庫を繰り返し数えます。",
+          "月曜から水曜への減少数です。",
+          "在庫は各時点の残高です。対象日の値を読みます。",
+          "期間中の最大値で、水曜の残高ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/fabric/data-warehouse/dimensional-modeling-fact-tables"
+      },
+      {
+        "number": 111,
+        "category": "分析ワークロード",
+        "prompt": "倉庫で商品を出すたびに1行を残す表とは別に、出庫のなかった日も含め、毎日閉店時点の在庫を1行ずつ保存する。後者の表は？",
+        "choices": [
+          "取引型のファクト表",
+          "累積スナップショット型のファクト表",
+          "商品ディメンション表",
+          "定期スナップショット型のファクト表"
+        ],
+        "correct": 3,
+        "reasons": [
+          "出庫など個々の取引が起きるたびに行を追加します。",
+          "注文から出荷までのような工程の進捗を同じ行に更新していきます。",
+          "商品名や分類など、集計の切り口となる属性を管理します。",
+          "取引の有無に関係なく一定間隔で状態を記録します。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/fabric/data-warehouse/dimensional-modeling-fact-tables"
+      },
+      {
+        "number": 112,
+        "category": "分析ワークロード",
+        "prompt": "顧客が転居しても、昨年の売上は購入当時の地域で集計したい。顧客ディメンションの地域変更をどう記録する？",
+        "choices": [
+          "地域を常に最新の住所で上書きする",
+          "変更のたびに別の版の行を作り、売上を当時の版に結び付ける",
+          "最初の地域だけを保存し続ける",
+          "地域の履歴を作り、全売上を最新の版に付け替える"
+        ],
+        "correct": 1,
+        "reasons": [
+          "過去の売上も最新地域に集計されます。",
+          "履歴を残す方式なら転居前と転居後を分けられます。",
+          "転居後の売上まで古い地域に入ります。",
+          "履歴があっても過去の売上との対応が失われます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/power-bi/guidance/star-schema"
+      },
+      {
+        "number": 113,
+        "category": "分析ワークロード",
+        "prompt": "同じ注文表に注文日と出荷日がある。Power BIで注文月と出荷月を別々の条件として同時に絞りたい。両方を通常の有効なリレーションシップで扱う設計は？",
+        "choices": [
+          "注文日だけに日付表を結ぶ",
+          "注文日用と出荷日用に日付表を分け、それぞれを対応する列に結ぶ",
+          "出荷日だけに日付表を結ぶ",
+          "一つの日付表から片方だけを有効にして使う"
+        ],
+        "correct": 1,
+        "reasons": [
+          "出荷日を絞るための関係がありません。",
+          "日付表に別々の役割を持たせ、二つの条件を独立して使えます。",
+          "注文日を独立して指定するための関係がありません。",
+          "通常のフィルターでは無効な側に条件が伝わりません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/power-bi/guidance/star-schema"
+      },
+      {
+        "number": 114,
+        "category": "分析ワークロード",
+        "prompt": "月初の残高から、入金で増えた分と支払いで減った分を順に示し、月末残高に至る理由を見せたい。Power BIのどの図が適している？",
+        "choices": [
+          "円グラフ",
+          "散布図",
+          "ウォーターフォール図",
+          "カード"
+        ],
+        "correct": 2,
+        "reasons": [
+          "全体に対する割合が中心で、増減を順に追えません。",
+          "二つの数値の関係を調べる図です。",
+          "各増減が累計をどう変え、最終値に至るかを示します。",
+          "一つの残高を強調できますが、途中の増減はたどれません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/power-bi/visuals/power-bi-visualization-types-for-reports-and-q-and-a"
+      },
+      {
+        "number": 115,
+        "category": "分析ワークロード",
+        "prompt": "応募、書類通過、面接、採用と進むにつれて人数がどの段階で大きく減るか、幅が変わる一つの図で示したい。適したものは？",
+        "choices": [
+          "ファネルグラフ",
+          "地図",
+          "ゲージ",
+          "円グラフ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "段階ごとの人数を幅で比較し、離脱の大きい箇所を探せます。",
+          "所在地の違いを示す図で、選考の段階は表しません。",
+          "一つの実績を目標に対して示す用途に向きます。",
+          "同じ人が複数段階に含まれるため、互いに重ならない内訳として扱えません。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/power-bi/visuals/power-bi-visualization-types-for-reports-and-q-and-a"
+      },
+      {
+        "number": 116,
+        "category": "分析ワークロード",
+        "prompt": "Power BIで対応するデータベースに接続する。明細をモデルに取り込んで定期更新する方式ではなく、ビジュアルの操作に応じて元のデータベースに問い合わせたい。どの接続方式か？",
+        "choices": [
+          "インポート",
+          "CSVへの定期出力",
+          "手動でのデータ入力",
+          "DirectQuery"
+        ],
+        "correct": 3,
+        "reasons": [
+          "取り込んだデータを使い、更新時に元のデータを読み直します。",
+          "出力時点のファイルに依存し、画面操作と連動しません。",
+          "元のデータベースへの問い合わせは発生しません。",
+          "必要に応じて接続先でクエリを実行します。応答速度は接続先の性能にも左右されます。"
+        ],
+        "reference": "https://learn.microsoft.com/ja-jp/power-bi/connect-data/desktop-directquery-about"
       }
     ]
   }
