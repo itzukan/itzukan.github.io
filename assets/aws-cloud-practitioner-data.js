@@ -1759,6 +1759,386 @@ window.itzukanIpaEditions = {
           "既存の設計を生かしながら、基盤の一部をマネージドサービスに変更しています。"
         ],
         "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain1.html"
+      },
+      {
+        "number": 94,
+        "category": "請求・料金・サポート",
+        "prompt": "月末の予算には余裕があるが、週末だけ画像処理の費用が普段の数倍に増えた。固定の予算額とは別に、過去の支出パターンから異常な増加を検出して通知したい。何を使う？",
+        "choices": [
+          "AWS Budgetsの実績通知",
+          "AWS Pricing Calculator",
+          "AWS Cost Anomaly Detection",
+          "AWSの一括請求"
+        ],
+        "correct": 2,
+        "reasons": [
+          "決めた予算のしきい値と比べます。普段の変動から異常を学習する仕組みではありません。",
+          "想定した構成の料金を見積もるためのツールです。",
+          "機械学習で通常の支出パターンからのずれを検出します。請求データの処理後に評価するため、即時通知とは限りません。",
+          "複数アカウントの請求をまとめる機能です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html"
+      },
+      {
+        "number": 95,
+        "category": "請求・料金・サポート",
+        "prompt": "店舗別に運用するAWSアカウントがある。複数店舗を「東日本」「西日本」という社内区分にまとめ、同じ区分を費用分析で繰り返し使いたい。アカウントを移動せず、所属先をルールで定義できる機能は？",
+        "choices": [
+          "AWS Cost Categories",
+          "AWS Budgets",
+          "AWS Cost Anomaly Detection",
+          "AWS Pricing Calculator"
+        ],
+        "correct": 0,
+        "reasons": [
+          "アカウントなどを条件に、会社独自の分類を費用データに適用できます。",
+          "予算に対して支出を追跡します。店舗を分類する共通ルールを定義する機能ではありません。",
+          "普段と異なる支出を検出する機能で、社内区分の作成は担いません。",
+          "将来の構成案を見積もる機能で、実際の費用を再分類しません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/create-cost-categories.html"
+      },
+      {
+        "number": 96,
+        "category": "請求・料金・サポート",
+        "prompt": "月間予算は1,000ドル。現時点の実績は650ドルだが、月末の予測は1,100ドルになった。実績の額にかかわらず、月末の見込みが予算を超えた段階で知らせるAWS Budgetsの通知条件は？",
+        "choices": [
+          "実績が予算の100%を超える",
+          "実績が予算の60%を超える",
+          "予測が予算の120%を超える",
+          "予測が予算の100%を超える"
+        ],
+        "correct": 3,
+        "reasons": [
+          "実績は65%なので、まだ通知の条件を満たしません。",
+          "今は該当しますが、月末予測が予算内でも実績が600ドルを超えれば通知されます。",
+          "予測は110%です。120%では予算を超える見込みでも通知が遅れます。",
+          "予測額を予算と比較します。実績が650ドルでも、予測が1,000ドルを超えれば通知の対象です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+      },
+      {
+        "number": 97,
+        "category": "請求・料金・サポート",
+        "prompt": "EC2のリザーブドインスタンス（RI）を購入する。割引に加えて、指定した一つのアベイラビリティーゾーンで対象の実行容量も確保したい。選ぶ範囲は？",
+        "choices": [
+          "リージョン指定のRI",
+          "ゾーン指定のRI",
+          "Compute Savings Plans",
+          "EC2スポットインスタンス"
+        ],
+        "correct": 1,
+        "reasons": [
+          "同じリージョン内で割引を適用できますが、容量の予約は含みません。",
+          "指定したゾーンで条件に合う容量を予約でき、割引も受けられます。",
+          "利用額の約束による割引で、特定ゾーンの容量は確保しません。",
+          "余剰能力を利用するため、中断される場合があります。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-scope.html"
+      },
+      {
+        "number": 98,
+        "category": "請求・料金・サポート",
+        "prompt": "リージョン指定のEC2 RIを持つ。対象のVMを同じリージョンの別のアベイラビリティーゾーンへ移した。他の適用条件は変わらない。割引はどうなる？",
+        "choices": [
+          "元のゾーンでしか適用されない",
+          "移動先で別のRIを買うまで割引が止まる",
+          "移動した時点で契約が解約される",
+          "移動先でも適用される"
+        ],
+        "correct": 3,
+        "reasons": [
+          "特定ゾーンに限定されるのはゾーン指定のRIです。",
+          "同一リージョン内のゾーン変更だけで買い直す必要はありません。",
+          "実行場所の変更は購入した契約の解約ではありません。",
+          "リージョン指定なら、同じリージョンのどのゾーンで使っても条件に合えば対象です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-scope.html"
+      },
+      {
+        "number": 99,
+        "category": "請求・料金・サポート",
+        "prompt": "今はEC2を使うが、来年は処理の一部をLambdaとFargateに移す。対象となる計算処理の支出は安定している。これらにまたがって適用できる割引契約は？",
+        "choices": [
+          "Compute Savings Plans",
+          "EC2 Instance Savings Plans",
+          "EC2のリージョン指定RI",
+          "EC2のゾーン指定RI"
+        ],
+        "correct": 0,
+        "reasons": [
+          "対象のEC2、Fargate、Lambdaの利用を横断して適用できます。",
+          "特定リージョンのEC2インスタンスファミリーが対象です。",
+          "EC2向けのため、LambdaやFargateの料金には適用されません。",
+          "特定ゾーンのEC2向けです。サービスをまたぐ割引にはなりません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html"
+      },
+      {
+        "number": 100,
+        "category": "請求・料金・サポート",
+        "prompt": "複数の可用性ゾーンに保存したい1GBの写真を、年に数回だけ読み出す。読み出しにはミリ秒単位のアクセスが必要。どのストレージクラスが合う？",
+        "choices": [
+          "S3 One Zone-IA",
+          "S3 Glacier Flexible Retrieval",
+          "S3 Standard-IA",
+          "S3 Glacier Deep Archive"
+        ],
+        "correct": 2,
+        "reasons": [
+          "低頻度向けですが、保存先は一つのゾーンです。",
+          "取り出し処理が必要で、即時の読み取りに向きません。",
+          "低頻度の読み取りに対応し、複数のゾーンに保存します。",
+          "長期保管向けで、読み出すまでに時間がかかります。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+      },
+      {
+        "number": 101,
+        "category": "請求・料金・サポート",
+        "prompt": "公開から何日後に人気が落ちるか分からず、過去の大きな動画が再び頻繁に見られることもある。S3でアクセス状況に応じて階層を自動で行き来させたい。どれを選ぶ？",
+        "choices": [
+          "S3 Standardに固定する",
+          "S3 Intelligent-Tiering",
+          "作成後30日で一律にStandard-IAへ移す",
+          "S3 One Zone-IAに固定する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "頻繁に読めますが、利用が減っても自動で低頻度の階層に変わりません。",
+          "アクセスの変化を監視して、自動で適した階層へ移します。",
+          "経過日数で決まるため、再び人気になった動画を自動で戻す条件にはなりません。",
+          "低頻度向けの保存先に固定され、頻度の変化で階層を行き来しません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html"
+      },
+      {
+        "number": 102,
+        "category": "請求・料金・サポート",
+        "prompt": "取り出し料金のあるS3 Standard-IAへ移す案を検討中。保存量とリクエスト数を一定にしたとき、月々の取り出し料金を見積もるため追加で必要な情報は？",
+        "choices": [
+          "毎月読み出すデータの合計容量",
+          "保存しているファイルの総数",
+          "毎月新しく書き込む容量",
+          "一番古いファイルの保存日数"
+        ],
+        "correct": 0,
+        "reasons": [
+          "取り出し料金は読み出したデータ量に応じます。同じ回数でもファイルの大きさで変わります。",
+          "同じ数を保存していても、どれを何回取得するかで読み出し容量が変わります。",
+          "書き込み量と読み出し量は別です。過去のファイルも読み出せます。",
+          "保管期間と毎月の取り出し量は別です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+      },
+      {
+        "number": 103,
+        "category": "請求・料金・サポート",
+        "prompt": "Savings Plansを契約した。約束した支出額に対し、実際に使えた分が何%かを確認し、余らせていないかを調べたい。どのレポートを見る？",
+        "choices": [
+          "Savings Plansのカバレッジレポート",
+          "RIの使用率レポート",
+          "Savings Plansの使用率レポート",
+          "料金計算ツールの見積書"
+        ],
+        "correct": 2,
+        "reasons": [
+          "対象利用のうちどれだけを契約でカバーできたかを見ます。分母が異なります。",
+          "リザーブドインスタンスの利用が対象で、Savings Plansの契約は対象外です。",
+          "購入したコミットメントをどの程度使い切ったかを確認できます。",
+          "構成案からの予想で、過去の契約消化実績は分かりません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/savingsplans/latest/userguide/ce-sp-usingPR.html"
+      },
+      {
+        "number": 104,
+        "category": "請求・料金・サポート",
+        "prompt": "先月のSavings Plans使用率は100%だった。さらに、対象利用額のうち契約でカバーされずに残った割合を知りたい。何を確認する？",
+        "choices": [
+          "使用率が100%なので未適用は0%とする",
+          "契約の残り月数を12で割る",
+          "予算に対する実績の割合を見る",
+          "カバレッジを確認し、100%から引く"
+        ],
+        "correct": 3,
+        "reasons": [
+          "契約を使い切っても、契約額を超える利用があり得ます。",
+          "契約期間の残りから先月の利用の内訳は分かりません。",
+          "社内予算の消化率と割引が適用された範囲は別です。",
+          "対象利用額のうち適用された割合の残りが、カバーされなかった割合です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/savingsplans/latest/userguide/ce-sp-usingCR.html"
+      },
+      {
+        "number": 105,
+        "category": "請求・料金・サポート",
+        "prompt": "1年分のRI料金を前払いした。支払月だけ費用が膨らむ表示を避け、契約期間に配分して月ごとのコストを比較したい。Cost Explorerで選ぶ表示は？",
+        "choices": [
+          "非ブレンドコストで支払月の請求額をそのまま表示",
+          "償却コスト",
+          "利用量を時間単位で表示",
+          "翌月以降の予測コスト"
+        ],
+        "correct": 1,
+        "reasons": [
+          "前払い分が購入時に計上され、月をまたいだ配分になりません。",
+          "前払いを対象期間に配分するため、利用月ごとの費用を比較しやすくなります。",
+          "稼働時間は分かっても、前払いを配分した金額は出ません。",
+          "今後の見込みを示す機能で、過去の前払いの見せ方とは別です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-advanced.html"
+      },
+      {
+        "number": 106,
+        "category": "請求・料金・サポート",
+        "prompt": "あるアカウントのEC2の費用だけを調べたい。複数リージョンの金額を同じグラフで比較するには、Cost Explorerでどう設定する？",
+        "choices": [
+          "リージョンを一つに絞り、サービス別に分ける",
+          "全アカウントのままEC2で絞り、月別合計だけを見る",
+          "アカウントとEC2で絞り、リージョン別にグループ化する",
+          "対象アカウントだけに絞り、全サービスを地域別に合算する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "他のリージョンが除かれ、地域間で比較できません。",
+          "他のアカウントが含まれ、地域の内訳も分かりません。",
+          "対象を限定する条件と、比較する切り口を分けて設定します。",
+          "EC2以外の費用が混ざります。"
+        ],
+        "reference": "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-filtering.html"
+      },
+      {
+        "number": 107,
+        "category": "請求・料金・サポート",
+        "prompt": "月間予算を超えたら、管理者が内容を確認して承認した場合だけ、準備済みの予算アクションを実行したい。AWS Budgetsの設定は？",
+        "choices": [
+          "予算アクションを手動承認にする",
+          "予算アクションを自動実行にする",
+          "予算の通知だけを作り、アクションを定義しない",
+          "Cost Explorerのレポートを保存する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "条件に達した後、実行するかを担当者が判断できます。",
+          "条件を満たすと承認を待たずに実行されます。",
+          "知らせることはできますが、承認して実行する対象がありません。",
+          "分析条件の保存は予算アクションの承認設定ではありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-controls.html"
+      },
+      {
+        "number": 108,
+        "category": "請求・料金・サポート",
+        "prompt": "数年稼働しているサイトで、構成案を入力せず、過去の利用傾向から来月の費用の見込みと予測区間を見たい。何を使う？",
+        "choices": [
+          "AWS Pricing Calculatorの新規見積もり",
+          "当月の確定済み請求書",
+          "AWS Cost Anomaly Detectionの異常通知",
+          "AWS Cost Explorerの予測"
+        ],
+        "correct": 3,
+        "reasons": [
+          "想定する構成や使用量を入力して試算する用途です。",
+          "請求済みの内訳を示し、将来の予測区間はありません。",
+          "普段と異なる支出を検出する機能で、来月の見積もりが目的ではありません。",
+          "過去の実績から将来の費用を予測します。予測区間は確定した請求額ではありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-forecast.html"
+      },
+      {
+        "number": 109,
+        "category": "請求・料金・サポート",
+        "prompt": "社内の運用画面から、AWSの障害イベントと影響を受ける自社リソースの一覧をプログラムで取得したい。対応するサポート契約はある。どのAPIを使う？",
+        "choices": [
+          "AWS Support APIの問い合わせ履歴取得",
+          "AWS Health API",
+          "Cost Explorer API",
+          "Service Quotas API"
+        ],
+        "correct": 1,
+        "reasons": [
+          "サポートケースの履歴と、AWS側の障害イベントは別の情報です。",
+          "イベントや影響を受けたリソースの情報を自社の仕組みに取り込めます。",
+          "利用料金や使用量の分析が中心で、影響を受けたリソース一覧は取得できません。",
+          "サービスの利用上限を確認するためのAPIです。"
+        ],
+        "reference": "https://docs.aws.amazon.com/health/latest/ug/health-api.html"
+      },
+      {
+        "number": 110,
+        "category": "請求・料金・サポート",
+        "prompt": "AWS Marketplaceの販売者と自社専用の料金と使用許諾条件を交渉した。公開価格のまま購入せず、合意した条件を対象アカウントで確認する仕組みは？",
+        "choices": [
+          "公開製品ページにある標準オファー",
+          "AWS Organizationsの一括請求",
+          "コスト配分タグ",
+          "プライベートオファー"
+        ],
+        "correct": 3,
+        "reasons": [
+          "一般向けの条件なので、個別交渉の結果とは限りません。",
+          "請求をまとめる機能で、販売者と合意した使用許諾を提示する仕組みではありません。",
+          "支出の分類に使う情報で、商品の購入条件は変更しません。",
+          "販売者が対象の購入者に、一般公開されていない価格や契約条件を提示できます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/marketplace/latest/buyerguide/buyer-private-offers.html"
+      },
+      {
+        "number": 111,
+        "category": "請求・料金・サポート",
+        "prompt": "複数部門にまたがる移行プロジェクトで、AWS自身の専門チームと計画を立て、実装や人材育成も一緒に進めたい。相談先として最も合うのは？",
+        "choices": [
+          "AWS Professional Services",
+          "AWS Trusted Advisor",
+          "AWS re:Post",
+          "AWS Prescriptive Guidance"
+        ],
+        "correct": 0,
+        "reasons": [
+          "顧客と連携してクラウド導入や移行を実行する専門サービスです。",
+          "環境をチェックして推奨事項を示しますが、移行を一緒に実行するチームではありません。",
+          "技術的な知識の共有に向きます。プロジェクトの実行を依頼する窓口とは異なります。",
+          "移行の進め方を学べる資料です。自社の移行を担当する人員は含まれません。"
+        ],
+        "reference": "https://aws.amazon.com/professional-services/"
+      },
+      {
+        "number": 112,
+        "category": "請求・料金・サポート",
+        "prompt": "AWSの基本サポートだけを使っている。深夜の本番トラブルでAWSの技術担当者に電話で相談できる体制を整えたい。計画時に確認すべきことは？",
+        "choices": [
+          "基本サポートの請求窓口が24時間使えることだけ",
+          "AWS Healthの通知先の登録だけ",
+          "24時間の技術サポートと電話対応を含むプランへの加入",
+          "AWS re:Postの利用登録だけ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "請求の問い合わせが可能でも、技術相談の電話対応は保証されません。",
+          "イベントの通知を受け取れても、技術サポートの契約内容は変わりません。",
+          "アカウントや請求の相談と、技術担当者への問い合わせは別です。必要な方法と時間帯を満たすプランを確認します。",
+          "コミュニティへの質問は、技術担当者との電話対応の契約にはなりません。"
+        ],
+        "reference": "https://aws.amazon.com/premiumsupport/plans/"
+      },
+      {
+        "number": 113,
+        "category": "請求・料金・サポート",
+        "prompt": "自社製の会計ソフトを開発し、複数の顧客へライセンスを販売するAWSパートナーを探している。この役割に最も合う呼び方は？",
+        "choices": [
+          "システムインテグレーター（SI）",
+          "独立系ソフトウェアベンダー（ISV）",
+          "マネージドサービスプロバイダー（MSP）",
+          "販売代理店としてのリセラー"
+        ],
+        "correct": 1,
+        "reasons": [
+          "顧客に合わせて複数のシステムを組み合わせる役割です。ここでは製品を開発・販売する側を問うています。",
+          "自社でソフトウェア製品を開発し、顧客に提供する役割を指します。",
+          "継続的な運用管理を引き受ける役割が中心です。",
+          "他社の製品を再販売する役割で、自社製品の開発元を指す言葉とは違います。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html"
       }
     ]
   }
