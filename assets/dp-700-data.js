@@ -760,6 +760,386 @@ window.itzukanIpaEditions = {
           "処理を担当するエグゼキューターごとに実行状況を比較できます。"
         ],
         "reference": "https://learn.microsoft.com/en-us/fabric/data-engineering/spark-detail-monitoring"
+      },
+      {
+        "number": 41,
+        "category": "データ基盤の実装と管理",
+        "prompt": "Fabricパイプラインに5店舗の情報が配列で届き、営業中は3店舗だけです。後続の複数の処理で使うため、営業中の要素だけを残した配列を一度の操作で作ります。どのアクティビティを使いますか？",
+        "choices": [
+          "ForEach",
+          "Filter",
+          "Switch",
+          "Until"
+        ],
+        "correct": 1,
+        "reasons": [
+          "要素ごとに処理を繰り返します。条件に合う要素だけの配列を作るには別の処理が必要です。",
+          "各要素の営業状態を判定し、条件に合う3店舗を出力配列に残せます。",
+          "式の値に応じて処理を分岐する機能です。",
+          "終了条件を満たすまで処理を繰り返す機能です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-factory/filter-activity"
+      },
+      {
+        "number": 42,
+        "category": "データ基盤の実装と管理",
+        "prompt": "外部の集計依頼を出した後、結果を確認するまで必ず90秒空けます。状態の繰り返し確認は不要です。パイプラインに何を挟みますか？",
+        "choices": [
+          "Until",
+          "Lookup",
+          "Wait",
+          "ForEach"
+        ],
+        "correct": 2,
+        "reasons": [
+          "条件を満たすまで処理を繰り返すときに使います。",
+          "データの読み取りに使います。",
+          "秒数を指定して次の処理を待たせられます。",
+          "配列の各要素を処理するときに使います。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-factory/wait-activity"
+      },
+      {
+        "number": 43,
+        "category": "データ基盤の実装と管理",
+        "prompt": "日次締めで売上件数が負なら異常です。条件分岐の異常側で、専用のエラーコードと説明を付けて明示的に失敗させるには？",
+        "choices": [
+          "Fail",
+          "Wait",
+          "Set Variable",
+          "Filter"
+        ],
+        "correct": 0,
+        "reasons": [
+          "失敗の理由とコードを指定して異常を記録できます。",
+          "待っても異常終了にはなりません。",
+          "値の保存だけでは失敗を通知できません。",
+          "配列の絞り込み用です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-factory/fail-activity"
+      },
+      {
+        "number": 44,
+        "category": "データ基盤の実装と管理",
+        "prompt": "指定したファイルが届いたかを、内容をコピーせずに調べます。未着も通常の分岐として扱うため、存在の有無を真偽値で受け取るには？",
+        "choices": [
+          "Copyで全行を転送する",
+          "Lookupで先頭行を読む",
+          "Waitで5分待つ",
+          "Get Metadataでexistsを指定する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ファイルがない場合の判定に転送は不要です。",
+          "空のファイルと未着を先頭行だけで判断する方法は不適切です。",
+          "待ち時間が過ぎても到着したとは限りません。",
+          "存在しない場合もfalseとして後続の分岐に渡せます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-factory/get-metadata-activity"
+      },
+      {
+        "number": 45,
+        "category": "データ基盤の実装と管理",
+        "prompt": "FabricでGit連携に対応した項目の定義をチームで変更します。先週の版と差分を比較できるようにするには？",
+        "choices": [
+          "毎回データを再読み込みする",
+          "ワークスペースをGitに接続して変更をコミットする",
+          "項目に機密度ラベルを付ける",
+          "実行履歴の件数を数える"
+        ],
+        "correct": 1,
+        "reasons": [
+          "データ更新と定義の履歴管理は別です。",
+          "定義の変更を版として残し、比較できます。",
+          "ラベルは情報の取り扱い区分を示します。",
+          "回数だけでは変更内容を追えません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/cicd/git-integration/intro-to-git-integration"
+      },
+      {
+        "number": 46,
+        "category": "データ基盤の実装と管理",
+        "prompt": "担当者が再利用に適したFabric項目を他部署に推薦します。組織による正式な認定はまだ受けていません。適切な推奨表示は？",
+        "choices": [
+          "認定済み",
+          "機密",
+          "昇格済み（Promoted）",
+          "読み取り専用"
+        ],
+        "correct": 2,
+        "reasons": [
+          "正式な審査を受けたという誤解を招きます。",
+          "情報の取り扱い区分を示す表示です。",
+          "利用価値があると作成者側から推薦でき、正式な認定と区別できます。",
+          "編集可否は推薦の有無を示しません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/governance/endorsement-overview"
+      },
+      {
+        "number": 47,
+        "category": "データ基盤の実装と管理",
+        "prompt": "店舗を順番に処理し、検査済みの店舗コードを空の配列変数に1件ずつ蓄積します。既存の要素を残したまま末尾に追加する操作は？",
+        "choices": [
+          "Append Variable",
+          "変数を毎回空配列に設定",
+          "Filter",
+          "配列全体を直近の1件で置換"
+        ],
+        "correct": 0,
+        "reasons": [
+          "現在の配列に新しい要素を加えます。",
+          "それまでの記録が消えます。",
+          "既存要素から条件に合うものを選びます。",
+          "最後の店舗しか残りません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-factory/append-variable-activity"
+      },
+      {
+        "number": 48,
+        "category": "データの取り込みと変換",
+        "prompt": "別部署のOneLakeフォルダーを指すショートカットを自部署で削除します。ショートカット自体だけを削除した場合、元のデータはどうなりますか？",
+        "choices": [
+          "元のファイルも削除される",
+          "自部署の複製だけが残る",
+          "元のファイルが自部署に移る",
+          "元の保管場所に残る"
+        ],
+        "correct": 3,
+        "reasons": [
+          "参照の削除は参照先のファイル削除とは異なります。",
+          "作成時にデータ全体を複製していません。",
+          "参照の削除でデータは移動しません。",
+          "取り除いたのはリンクで、元のファイルは保持されます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcuts"
+      },
+      {
+        "number": 49,
+        "category": "データの取り込みと変換",
+        "prompt": "顧客が4月に転居しました。3月分は旧地域、4月以降は新地域として注文を集計します。顧客ディメンションの更新方法は？",
+        "choices": [
+          "地域を常に最新版で上書きする",
+          "旧行の有効期間を閉じ、新しい代理キーで新行を加える",
+          "旧行を削除してから新行を作る",
+          "地域の変更を無視する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "古い注文まで新地域に集計されます。",
+          "タイプ2の履歴管理で、注文時点の行にひも付けられます。",
+          "旧地域を参照できなくなります。",
+          "新しい注文にも旧地域が使われます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-load-tables"
+      },
+      {
+        "number": 50,
+        "category": "データの取り込みと変換",
+        "prompt": "売上記録は店頭500円、通販800円、店頭200円の3行です。KQLのsumifで、区分が店頭の行だけ金額を足すと？",
+        "choices": [
+          "700円",
+          "1,500円",
+          "800円",
+          "2円"
+        ],
+        "correct": 0,
+        "reasons": [
+          "500円と200円の合計です。",
+          "通販まで含めた合計です。",
+          "通販だけを対象にした値です。",
+          "2は店頭の行数です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/kusto/query/sumif-aggregation-function"
+      },
+      {
+        "number": 51,
+        "category": "データの取り込みと変換",
+        "prompt": "KQLで左の店舗表にはA、B、Cが各1行、右の配送表にはAが2行、Cが1行あります。店舗コードでleftouter結合すると何行ですか？",
+        "choices": [
+          "2行",
+          "3行",
+          "4行",
+          "6行"
+        ],
+        "correct": 2,
+        "reasons": [
+          "一致する店舗の種類数であり、行数ではありません。",
+          "配送のないBも残ります。",
+          "Aが2行、Bが1行、Cが1行です。",
+          "全店舗に配送が2件ずつあるわけではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/kusto/query/join-leftouter"
+      },
+      {
+        "number": 52,
+        "category": "データの取り込みと変換",
+        "prompt": "午前の受付表は4行、午後は3行です。両方に同じ内容の行が1件あります。KQLでunionした直後、重複を取り除く操作をしない場合は？",
+        "choices": [
+          "1行",
+          "4行",
+          "6行",
+          "7行"
+        ],
+        "correct": 3,
+        "reasons": [
+          "共通の行だけを抜き出す処理ではありません。",
+          "片方の表だけが残るわけではありません。",
+          "重複した1行を除くと6行ですが、その操作はしていません。",
+          "両方の入力行がそのまま並び、4＋3行です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/kusto/query/union-operator"
+      },
+      {
+        "number": 53,
+        "category": "データの取り込みと変換",
+        "prompt": "1台の電力計の累積値が時刻順に100、106、115です。KQLでこの順に並べ、現在値からprevで取得した直前の値を引くと、最後の行は？",
+        "choices": [
+          "15",
+          "9",
+          "6",
+          "106"
+        ],
+        "correct": 1,
+        "reasons": [
+          "最初の行と最後の行の差です。",
+          "115から直前の106を引きます。",
+          "2行目と1行目の差です。",
+          "直前の値そのもので、まだ引いていません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/kusto/query/prev-function"
+      },
+      {
+        "number": 54,
+        "category": "監視と最適化",
+        "prompt": "読み取りが多いDeltaテーブルで、書き込み時間が少し延びても圧縮と読み取り効率を改善したい。レイクハウスの保守でファイルを最適化する際、追加で比較する設定は？",
+        "choices": [
+          "V-Orderの適用",
+          "保持期間の短縮だけ",
+          "列名の変更",
+          "更新時刻の変更だけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "Parquetの内部配置を調整するため、書き込み負荷と読み取り性能を比較できます。",
+          "古いファイルを残す期間を変えても内部配置は最適化されません。",
+          "列名は圧縮や読み取り方式を指定しません。",
+          "実行時刻だけではデータの配置は変わりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-table-maintenance"
+      },
+      {
+        "number": 55,
+        "category": "監視と最適化",
+        "prompt": "Fabricでパイプラインから起動したSparkジョブがキューに入りました。キューは有効で、容量全体のスロットリングはなく、空きコアが不足しています。通常の動きは？",
+        "choices": [
+          "入力データが削除される",
+          "処理が成功扱いになる",
+          "空きを待ち、自動で再試行される",
+          "必ず手動で再投入する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "待機によって入力は削除されません。",
+          "待機中はまだ処理が完了していません。",
+          "対象ジョブはリソースが利用可能になるまでキューで待機し、再試行されます。",
+          "キューに入っただけなら手動での再投入は不要です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-engineering/spark-job-concurrency-and-queueing"
+      },
+      {
+        "number": 56,
+        "category": "監視と最適化",
+        "prompt": "Warehouseで大量の売上を追加した後、地域別の件数に大きな偏りが生じました。クエリの最適化で、条件に一致する行数の見積もりに役立つ情報は？",
+        "choices": [
+          "列の表示順",
+          "レポートの閲覧回数",
+          "ワークスペース名",
+          "地域列の値の分布を表す統計情報"
+        ],
+        "correct": 3,
+        "reasons": [
+          "列の順番から各地域の件数は分かりません。",
+          "閲覧人気とデータの分布は別です。",
+          "名前は一致する行の割合を示しません。",
+          "オプティマイザーは統計情報を使って対象行数を見積もります。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-warehouse/statistics"
+      },
+      {
+        "number": 57,
+        "category": "監視と最適化",
+        "prompt": "Warehouseで自分が実行中の要求ごとに状態を調べます。現在の要求を直接一覧にする動的管理ビューは？",
+        "choices": [
+          "接続単位のsys.dm_exec_connections",
+          "要求単位のsys.dm_exec_requests",
+          "セッション単位のsys.dm_exec_sessions",
+          "過去の実行だけをまとめた月報"
+        ],
+        "correct": 1,
+        "reasons": [
+          "接続と実行中の要求は別の単位です。",
+          "現在アクティブな要求ごとの情報を取得できます。",
+          "セッションの情報だけでは各要求を個別に追えません。",
+          "今の状態は過去の月報には反映されません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-warehouse/monitor-using-dmv"
+      },
+      {
+        "number": 58,
+        "category": "監視と最適化",
+        "prompt": "従来の監視ハブで特定のパイプライン実行を開いています。各アクティビティの実行記録を表計算ソフトで並べ替えたい。どの操作を選びますか？",
+        "choices": [
+          "アクティビティの実行一覧をCSVにエクスポートする",
+          "パイプラインを複製する",
+          "スケジュールを保存する",
+          "コピー元の売上表を出力する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "対象の実行記録を表形式で取得できます。",
+          "複製するのは処理の定義です。",
+          "予定は実際の処理記録とは異なります。",
+          "売上データには各処理の実行記録が含まれません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-factory/monitoring-hub-pipeline-runs"
+      },
+      {
+        "number": 59,
+        "category": "監視と最適化",
+        "prompt": "データフロー Gen2の更新が失敗しました。対象の更新は特定済みで、Power Queryのエンジンが出した診断情報が必要です。詳細ログを利用できる場合に選ぶものは？",
+        "choices": [
+          "次回の更新予定",
+          "更新一覧の件数",
+          "接続先の表示名",
+          "該当する更新の詳細ログ"
+        ],
+        "correct": 3,
+        "reasons": [
+          "次回の予定には失敗の原因が含まれません。",
+          "件数だけでは内部のエラーを特定できません。",
+          "表示名から処理中の診断内容は分かりません。",
+          "対象の実行に関するMashupエンジンの診断情報を確認できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-factory/dataflows-gen2-monitor"
+      },
+      {
+        "number": 60,
+        "category": "監視と最適化",
+        "prompt": "Sparkのドライバーが出力したメッセージを、完了済みの特定の実行でキーワード検索します。ログが利用可能なとき、どこを開きますか？",
+        "choices": [
+          "パイプラインの予定表",
+          "テーブルの列定義",
+          "Sparkアプリケーション詳細のログでDriverを選択",
+          "ステージ別のタスク数だけを表示"
+        ],
+        "correct": 2,
+        "reasons": [
+          "起動予定と処理時の出力は別です。",
+          "列定義には実行時のメッセージは保存されません。",
+          "プロセスごとにログを選び、該当する語句を検索できます。",
+          "件数だけではメッセージ本文を探せません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-engineering/spark-detail-monitoring"
       }
     ]
   }
