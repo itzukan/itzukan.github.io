@@ -1520,6 +1520,386 @@ window.itzukanIpaEditions = {
           "同時に使わない保証にはなりません。"
         ],
         "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      },
+      {
+        "number": 81,
+        "category": "実行とトラブルシューティング",
+        "prompt": "同じジョブで単体テストと結合テストがそれぞれステップのサマリーに結果を書いた。正常終了後の表示は？",
+        "choices": [
+          "最後の結果だけ残る",
+          "同じジョブの欄にまとまる",
+          "別ジョブとして並ぶ",
+          "ログだけに残る"
+        ],
+        "correct": 1,
+        "reasons": [
+          "書き込み先はステップごとに独立しています。",
+          "各ステップの内容はジョブ単位で集約されます。",
+          "ステップの追加でジョブは増えません。",
+          "サマリーは実行の概要にも表示されます。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands"
+      },
+      {
+        "number": 82,
+        "category": "ワークフローの作成と管理",
+        "prompt": "リリース一覧の実行履歴に、毎回手動で選んだ製品名を表示したい。入力値を使う設定は？",
+        "choices": [
+          "最上位のname",
+          "ジョブのname",
+          "ステップのname",
+          "run-name"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ワークフロー自体の名称です。",
+          "個別のジョブを識別します。",
+          "処理の見出しに使います。",
+          "実行ごとの表示名に入力値を含められます。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      },
+      {
+        "number": 83,
+        "category": "ワークフローの作成と管理",
+        "prompt": "PR作成時は検査せず、レビュー可能になったイベントだけで検査したい。pull_requestで指定する項目は？",
+        "choices": [
+          "types",
+          "branches",
+          "paths",
+          "permissions"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ready_for_reviewという活動の種類を指定できます。",
+          "対象ブランチを絞ります。",
+          "変更ファイルで絞ります。",
+          "トークンの権限を決めます。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      },
+      {
+        "number": 84,
+        "category": "ワークフローの作成と管理",
+        "prompt": "配布用にvで始まるタグをプッシュしたときだけ起動したい。pushのどの条件を単独で使う？",
+        "choices": [
+          "branches",
+          "paths",
+          "tags",
+          "branches-ignore"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ブランチを対象にします。",
+          "タグのプッシュではパス条件は評価されません。",
+          "タグのパターンだけを指定するとブランチへのプッシュは対象外です。",
+          "ブランチの除外では対象タグを指定できません。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      },
+      {
+        "number": 85,
+        "category": "ワークフローの作成と管理",
+        "prompt": "既存のOSとバージョンの組に加え、特定の組だけ追加の検査フラグを渡したい。マトリックスのどの項目を使う？",
+        "choices": [
+          "exclude",
+          "max-parallel",
+          "include",
+          "fail-fast"
+        ],
+        "correct": 2,
+        "reasons": [
+          "組を取り除きます。",
+          "同時実行数を制限します。",
+          "一致する組に追加の値を持たせられます。",
+          "失敗時の他の処理の扱いを決めます。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      },
+      {
+        "number": 86,
+        "category": "実行とトラブルシューティング",
+        "prompt": "テストは通常30分かかるが、事前の接続確認だけは2分で打ち切りたい。制限をどこに置く？",
+        "choices": [
+          "確認ステップのtimeout-minutes",
+          "ジョブのtimeout-minutes",
+          "環境の待機タイマー",
+          "マトリックスの並列数"
+        ],
+        "correct": 0,
+        "reasons": [
+          "その処理だけに上限を設定できます。",
+          "後続テストを含む総時間に適用されます。",
+          "開始前に待つ時間です。",
+          "個々の処理時間は制限しません。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      },
+      {
+        "number": 87,
+        "category": "実行とトラブルシューティング",
+        "prompt": "失敗しても後続を許すステップで、許容処理を適用する前の成否を集計したい。steps内の対象ステップのどの値を見る？",
+        "choices": [
+          "conclusion",
+          "outcome",
+          "outputs",
+          "job.status"
+        ],
+        "correct": 1,
+        "reasons": [
+          "許容処理を適用した後の結果です。",
+          "失敗を許容する前の結果を保持します。",
+          "ステップが公開した値で、自動の成否判定ではありません。",
+          "ジョブ全体の状態です。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts"
+      },
+      {
+        "number": 88,
+        "category": "実行とトラブルシューティング",
+        "prompt": "同じ実行を再試行しても変わらず、別のワークフローの実行ともリポジトリ内で区別できる管理番号は？",
+        "choices": [
+          "github.run_number",
+          "github.run_attempt",
+          "github.sha",
+          "github.run_id"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ワークフローごとの連番で別の定義と重なり得ます。",
+          "再試行すると増えます。",
+          "同じコミットで複数の実行が可能です。",
+          "リポジトリ内で実行を一意に識別し、再試行でも維持されます。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts"
+      },
+      {
+        "number": 89,
+        "category": "実行とトラブルシューティング",
+        "prompt": "PRで変更を取り込む側のブランチ名を報告したい。どれを使う？",
+        "choices": [
+          "github.base_ref",
+          "github.head_ref",
+          "github.ref",
+          "github.repository"
+        ],
+        "correct": 0,
+        "reasons": [
+          "取り込み先のブランチ名です。",
+          "変更を出した側です。",
+          "通常の未マージPRではマージ用の参照です。",
+          "所有者とリポジトリ名です。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts"
+      },
+      {
+        "number": 90,
+        "category": "実行とトラブルシューティング",
+        "prompt": "テスト結果の分類に、実際に動いたランナーのCPUアーキテクチャを記録したい。どれが適切？",
+        "choices": [
+          "runner.os",
+          "runner.arch",
+          "runner.name",
+          "runner.temp"
+        ],
+        "correct": 1,
+        "reasons": [
+          "OSの種類です。",
+          "X64やARM64などを示します。",
+          "機器の識別名でCPUの表記は保証されません。",
+          "一時ディレクトリの場所です。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts"
+      },
+      {
+        "number": 91,
+        "category": "アクションの作成と保守",
+        "prompt": "JavaScriptアクションの本処理の前に初期化ファイルを実行したい。公開アクションのメタデータで使う項目は？",
+        "choices": [
+          "runs.pre-if",
+          "runs.main",
+          "runs.post",
+          "runs.pre"
+        ],
+        "correct": 3,
+        "reasons": [
+          "初期化を行う条件です。",
+          "本処理のファイルです。",
+          "終了時の処理です。",
+          "本処理より前に実行するファイルを指定します。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      },
+      {
+        "number": 92,
+        "category": "アクションの作成と保守",
+        "prompt": "公開アクションの古い入力欄を残しながら、使用した人に代替項目を警告で案内したい。入力定義のどの項目を使う？",
+        "choices": [
+          "description",
+          "default",
+          "deprecationMessage",
+          "required"
+        ],
+        "correct": 2,
+        "reasons": [
+          "用途を文書化する欄です。",
+          "省略時の値です。",
+          "その入力の利用時に移行案内を警告として表示できます。",
+          "入力が必須かどうかを示します。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      },
+      {
+        "number": 93,
+        "category": "アクションの作成と保守",
+        "prompt": "コンテナアクションで使う既存の公開コンテナイメージを指定する項目は？",
+        "choices": [
+          "runs.args",
+          "runs.entrypoint",
+          "branding.icon",
+          "runs.image"
+        ],
+        "correct": 3,
+        "reasons": [
+          "実行時に渡す引数です。",
+          "起動するプログラムを指定します。",
+          "一覧で使う図柄です。",
+          "実行に使うイメージを指定します。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      },
+      {
+        "number": 94,
+        "category": "アクションの作成と保守",
+        "prompt": "自作の複合アクションで、複数の処理を実行順に並べるメタデータの項目は？",
+        "choices": [
+          "inputs",
+          "outputs",
+          "runs.steps",
+          "branding"
+        ],
+        "correct": 2,
+        "reasons": [
+          "呼び出し側から受け取る値です。",
+          "呼び出し側へ返す値です。",
+          "複合アクションの各処理を順番に定義します。",
+          "表示用のアイコンや色です。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"
+      },
+      {
+        "number": 95,
+        "category": "アクションの作成と保守",
+        "prompt": "複合アクションに同梱した定型文を読みたい。呼び出し元の作業場所とは別に、アクション自身の保存場所を示す値は？",
+        "choices": [
+          "github.workspace",
+          "github.action_path",
+          "runner.temp",
+          "github.action_repository"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ジョブの既定の作業場所です。",
+          "複合アクション自身のディレクトリを示します。",
+          "一時ファイルの場所です。",
+          "所有者とリポジトリ名でありローカルパスではありません。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts"
+      },
+      {
+        "number": 96,
+        "category": "ワークフローの作成と管理",
+        "prompt": "集計ジョブが直前の検査ジョブに直接依存している。検査がスキップされたかを判別するために見る値は？",
+        "choices": [
+          "needs内の検査ジョブのresult",
+          "検査ジョブのoutputsの件数",
+          "github.event_name",
+          "runner.os"
+        ],
+        "correct": 0,
+        "reasons": [
+          "skippedを含む依存先の結果が分かります。",
+          "出力がない正常処理もあります。",
+          "起動のきっかけです。",
+          "処理環境の種類です。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts"
+      },
+      {
+        "number": 97,
+        "category": "ワークフローの作成と管理",
+        "prompt": "再利用するワークフローの呼び出し側から真偽値を受けたい。workflow_callの入力で宣言する型は？",
+        "choices": [
+          "string",
+          "number",
+          "boolean",
+          "choice"
+        ],
+        "correct": 2,
+        "reasons": [
+          "文字列として扱います。",
+          "数量を渡す型です。",
+          "真と偽を区別する型です。",
+          "手動実行向けの選択形式です。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      },
+      {
+        "number": 98,
+        "category": "ワークフローの作成と管理",
+        "prompt": "呼び出し先のジョブが作った版番号を、再利用可能なワークフローの外にも返したい。どこにジョブ出力との対応を定義する？",
+        "choices": [
+          "on.workflow_call.inputs",
+          "on.workflow_call.outputs",
+          "defaults.run",
+          "concurrency"
+        ],
+        "correct": 1,
+        "reasons": [
+          "外から受け取る値です。",
+          "呼び出し側に公開する出力を定義します。",
+          "実行シェルなどの既定値です。",
+          "同時実行を制御します。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+      },
+      {
+        "number": 99,
+        "category": "実行とトラブルシューティング",
+        "prompt": "ログに残す識別子として、マトリックス全体のジョブ数を直接取得する値は？",
+        "choices": [
+          "strategy.job-total",
+          "strategy.job-index",
+          "strategy.max-parallel",
+          "github.run_number"
+        ],
+        "correct": 0,
+        "reasons": [
+          "マトリックスで生成されるジョブの総数です。",
+          "現在の組の通し番号です。",
+          "同時に実行できる上限です。",
+          "ワークフロー実行の連番です。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts"
+      },
+      {
+        "number": 100,
+        "category": "ワークフローの作成と管理",
+        "prompt": "検査用コンテナをサービスとして起動し、VM上のテストから接続したい。サービスのポートをホストに公開する設定は？",
+        "choices": [
+          "サービスのenv",
+          "サービスのvolumes",
+          "ジョブのruns-on",
+          "サービスのports"
+        ],
+        "correct": 3,
+        "reasons": [
+          "環境変数を渡す欄です。",
+          "ファイルの保存場所をマウントします。",
+          "処理を担当するランナーを指定します。",
+          "コンテナのポートとホスト側を対応付けます。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
       }
     ]
   }
