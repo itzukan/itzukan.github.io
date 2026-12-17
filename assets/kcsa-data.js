@@ -760,6 +760,386 @@ window.itzukanIpaEditions = {
           "定義された順序が重要だ。"
         ],
         "reference": "https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/"
+      },
+      {
+        "number": 41,
+        "category": "クラウドネイティブセキュリティの概要",
+        "prompt": "設計中の予約サービスで、個人情報を扱う処理が増えた。保護要件を設計に反映する適切な時期はいつか。",
+        "choices": [
+          "公開後の最初の障害時だけ",
+          "機器の廃棄時だけ",
+          "利用者が一定数を超えた時だけ",
+          "設計時から検討し変更時にも見直す"
+        ],
+        "correct": 3,
+        "reasons": [
+          "公開まで要件が未確認になる。",
+          "利用中の保護を設計できない。",
+          "少人数でも保護が必要だ。",
+          "扱うデータに応じて設計段階から対策を選べる。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/security/cloud-native-security/"
+      },
+      {
+        "number": 42,
+        "category": "クラウドネイティブセキュリティの概要",
+        "prompt": "アプリの配布元を確認した。クラスタを構成するソフトウェアの調達でも同じ確認が必要な理由はどれか。",
+        "choices": [
+          "実行基盤の部品も信頼の前提になる",
+          "基盤とアプリは必ず同じ会社が作る",
+          "基盤の確認でアプリの審査が不要になる",
+          "配布元で稼働台数が決まる"
+        ],
+        "correct": 0,
+        "reasons": [
+          "配布経路の管理はアプリと基盤の両方に必要だ。",
+          "提供元は異なる場合がある。",
+          "各部品の確認は別に必要だ。",
+          "台数は運用設計で決める。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/security/cloud-native-security/"
+      },
+      {
+        "number": 43,
+        "category": "クラスタ構成要素の保護",
+        "prompt": "APIに届いた社員の要求について、どの利用者からの要求かを確かめる段階はどれか。",
+        "choices": [
+          "認可",
+          "配置",
+          "認証",
+          "監査"
+        ],
+        "correct": 2,
+        "reasons": [
+          "その主体に操作を許すか判断する。",
+          "稼働ノードを決める。",
+          "提示された情報から主体を確認する。",
+          "操作の記録を残す。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/security/controlling-access/"
+      },
+      {
+        "number": 44,
+        "category": "クラスタ構成要素の保護",
+        "prompt": "本人確認には成功したが、営業担当に経理の更新権限がないため要求が拒否された。どの判断が働いたか。",
+        "choices": [
+          "認証",
+          "認可",
+          "名前解決",
+          "暗号化"
+        ],
+        "correct": 1,
+        "reasons": [
+          "本人確認は済んでいる。",
+          "主体と対象と操作の組み合わせを評価する。",
+          "名前をアドレスに対応させる。",
+          "情報の機密性を守る。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/security/controlling-access/"
+      },
+      {
+        "number": 45,
+        "category": "クラスタ構成要素の保護",
+        "prompt": "権限のある担当者がPodを申請した。保存前に構成が組織の基準に適合するかを判定する仕組みはどれか。",
+        "choices": [
+          "利用者認証",
+          "Admission Control",
+          "ログのローテーション",
+          "ノードの配置判定"
+        ],
+        "correct": 1,
+        "reasons": [
+          "誰からの要求かを確認する。",
+          "認可後に要求の内容を審査できる。",
+          "ログの世代を管理する。",
+          "稼働先の選択が目的だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/security/controlling-access/"
+      },
+      {
+        "number": 46,
+        "category": "クラスタ構成要素の保護",
+        "prompt": "監査ログをローカルファイルに記録している。1ファイルが大きくなりすぎないよう、世代交代の基準にしたい設定はどれか。",
+        "choices": [
+          "旧ファイルの保持日数",
+          "旧ファイルの保持数",
+          "ファイルの最大サイズ",
+          "要求の記録レベル"
+        ],
+        "correct": 2,
+        "reasons": [
+          "何日残すかの設定だ。",
+          "残す世代数の設定だ。",
+          "大きさを基準に切り替えられる。",
+          "何を記録するかの設定だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/"
+      },
+      {
+        "number": 47,
+        "category": "Kubernetesセキュリティの基礎",
+        "prompt": "Linux用の業務コンテナにRestrictedを適用する。実行ユーザーについて設計時に要求すべき条件はどれか。",
+        "choices": [
+          "非rootで動作できること",
+          "ユーザー名が短いこと",
+          "全員が同じ表示名を使うこと",
+          "担当者と同じ氏名を使うこと"
+        ],
+        "correct": 0,
+        "reasons": [
+          "管理者権限を前提としない実行が必要だ。",
+          "名前の長さは権限を示さない。",
+          "表示名の統一では実行権限を制限できない。",
+          "社員名との一致は要件ではない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/security/pod-security-standards/"
+      },
+      {
+        "number": 48,
+        "category": "Kubernetesセキュリティの基礎",
+        "prompt": "チームにPodの新基準を周知する。違反時は申請者にその場で警告を表示し、この基準だけでは拒否しない。どのモードか。",
+        "choices": [
+          "audit",
+          "enforce",
+          "Baseline",
+          "warn"
+        ],
+        "correct": 3,
+        "reasons": [
+          "監査イベントに注釈を付ける。",
+          "違反したPodを拒否する。",
+          "適用モードではなく基準の水準だ。",
+          "利用者に警告を返す。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/security/pod-security-admission/"
+      },
+      {
+        "number": 49,
+        "category": "Kubernetesセキュリティの基礎",
+        "prompt": "利用者への警告とは別に、Podの基準違反を監査イベントの注釈で集計したい。どのモードを設定するか。",
+        "choices": [
+          "warn",
+          "Restricted",
+          "audit",
+          "Privileged"
+        ],
+        "correct": 2,
+        "reasons": [
+          "申請者への警告が目的だ。",
+          "制約の水準を指定する。",
+          "違反情報を監査イベントに付ける。",
+          "制限の少ない水準を表す。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/security/pod-security-admission/"
+      },
+      {
+        "number": 50,
+        "category": "Kubernetesセキュリティの基礎",
+        "prompt": "Podの安全基準の改訂を検証してから採用したい。クラスタ更新で追従する基準が意図せず変わらないための指定はどれか。",
+        "choices": [
+          "モードごとに基準の版を固定する",
+          "常にlatestを指定する",
+          "名前空間の説明文に版を書く",
+          "Podの複製数を固定する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "適用するバージョンを明示できる。",
+          "最新の基準に追従する。",
+          "説明文は適用設定ではない。",
+          "基準の版は変わらない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/security/pod-security-admission/"
+      },
+      {
+        "number": 51,
+        "category": "Kubernetesの脅威モデル",
+        "prompt": "秘密情報を扱うアプリの障害通知を設計する。値そのものを残さず、処理を追跡しやすくするにはどうするか。",
+        "choices": [
+          "エラー件数だけを残す",
+          "画面の色だけを記録する",
+          "月単位の稼働率だけを残す",
+          "処理IDと失敗した段階を記録する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "個別の処理を追えない。",
+          "処理の特定に使えない。",
+          "個別の失敗箇所が分からない。",
+          "秘密値を含めず関連する処理を探せる。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/security/secrets-good-practices/"
+      },
+      {
+        "number": 52,
+        "category": "Kubernetesの脅威モデル",
+        "prompt": "普段と異なるSecretの参照が通知された。定期作業だった可能性もある。初動で優先する照合はどれか。",
+        "choices": [
+          "件数だけで不正と断定する",
+          "参照主体と時刻を承認済みの作業予定と比べる",
+          "予定があるだけで正常と確定する",
+          "月末の費用だけを調べる"
+        ],
+        "correct": 1,
+        "reasons": [
+          "正規の一括処理もあり得る。",
+          "予定との一致や追加調査の要否を判断できる。",
+          "実際の主体や対象の確認が必要だ。",
+          "参照の正当性は判断できない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/security/secrets-good-practices/"
+      },
+      {
+        "number": 53,
+        "category": "Kubernetesの脅威モデル",
+        "prompt": "操作の監査記録にRequestReceivedだけが残っている。調査報告でこの記録だけから断定できるのはどれか。",
+        "choices": [
+          "要求が監査処理に届いた",
+          "要求が承認された",
+          "変更が保存された",
+          "利用者に応答が届いた"
+        ],
+        "correct": 0,
+        "reasons": [
+          "受け付けた段階の記録だ。",
+          "認可結果までは分からない。",
+          "受信だけでは保存完了を示さない。",
+          "応答の送信より前の段階だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/"
+      },
+      {
+        "number": 54,
+        "category": "Kubernetesの脅威モデル",
+        "prompt": "二つの業務が同じ実行主体を共有しており、必要な権限が大きく異なる。片方の変更が他方の権限に及ぶ範囲を狭める方法はどれか。",
+        "choices": [
+          "共通主体の表示名を変える",
+          "両方に同じ広い権限を与える",
+          "実行時刻だけを分ける",
+          "業務別の主体に分け必要な権限だけ付与する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "権限の共有は続く。",
+          "不要な権限が残る。",
+          "時間をずらしても付与範囲は変わらない。",
+          "業務単位で権限を見直せる。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/"
+      },
+      {
+        "number": 55,
+        "category": "プラットフォームの保護",
+        "prompt": "同じPodへの受信を選択する標準NetworkPolicyが二つある。一方は受付から、他方は集計からの通信を許可する。他の制限がない場合、受信側の許可範囲はどれか。",
+        "choices": [
+          "先に作った方だけ",
+          "受付と集計の両方",
+          "後に作った方だけ",
+          "共通部分だけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "作成順で優先されない。",
+          "許可された通信の集合を合わせる。",
+          "後からの追加で前の許可は消えない。",
+          "積集合ではない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/network-policies/"
+      },
+      {
+        "number": 56,
+        "category": "プラットフォームの保護",
+        "prompt": "送信元の送信と宛先の受信がそれぞれNetworkPolicyで制限されている。新規通信に必要な許可はどれか。",
+        "choices": [
+          "送信元の送信だけ",
+          "宛先の受信だけ",
+          "送信元の送信と宛先の受信の両方",
+          "送信元の受信と宛先の送信"
+        ],
+        "correct": 2,
+        "reasons": [
+          "宛先の受信条件もある。",
+          "送信元の送信条件もある。",
+          "双方の条件を満たす必要がある。",
+          "新規通信の向きが逆だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/network-policies/"
+      },
+      {
+        "number": 57,
+        "category": "プラットフォームの保護",
+        "prompt": "複数部署の共用クラスタで、部署ごとの名前空間に作成できるPodの総数に上限を設けたい。何を使うか。",
+        "choices": [
+          "NetworkPolicy",
+          "ServiceAccount",
+          "ResourceQuota",
+          "Secret"
+        ],
+        "correct": 2,
+        "reasons": [
+          "通信の制御に使う。",
+          "実行主体を表す。",
+          "名前空間内の資源の総量を制限できる。",
+          "機密情報を保持する。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/policy/resource-quotas/"
+      },
+      {
+        "number": 58,
+        "category": "プラットフォームの保護",
+        "prompt": "稼働中のPodが12個ある名前空間で、Pod数の上限を10個に変更した。既存Podへの影響をどう説明するか。",
+        "choices": [
+          "古い順に2個消える",
+          "新しい順に2個消える",
+          "全件が再作成される",
+          "上限変更だけでは既存Podは削除されない"
+        ],
+        "correct": 3,
+        "reasons": [
+          "作成順で削除する仕組みではない。",
+          "自動削除は行われない。",
+          "上限変更は再配備の指示ではない。",
+          "新しい要求への制約と既存資源の整理は別だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/policy/resource-quotas/"
+      },
+      {
+        "number": 59,
+        "category": "コンプライアンスとセキュリティフレームワーク",
+        "prompt": "監査記録を30日分残す規程がある。保持日数を30日に設定したが、容量や世代数にも制限がある。監査で優先する確認はどれか。",
+        "choices": [
+          "実際に30日前までの必要な記録を参照できるか",
+          "日数の設定画面だけで合格とする",
+          "当日分の件数だけを数える",
+          "ログ名の長さを比較する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "別の制限で保持期間が短くなる可能性がある。",
+          "実際の保持状況が未確認だ。",
+          "過去の記録の有無は分からない。",
+          "保持期間の証拠にはならない。"
+        ],
+        "reference": "https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/"
+      },
+      {
+        "number": 60,
+        "category": "コンプライアンスとセキュリティフレームワーク",
+        "prompt": "組織基準では本番の不適合Podを拒否する必要がある。監査で実際の強制適用を確認する証跡はどれか。",
+        "choices": [
+          "警告画面だけ",
+          "適用水準とenforce設定、検証環境での拒否結果",
+          "監査注釈だけ",
+          "運用手順書の表紙だけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "警告と拒否は異なる。",
+          "要求した基準と動作の両方を確認できる。",
+          "記録されても拒否されたとは限らない。",
+          "実際の設定や動作が分からない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/security/pod-security-admission/"
       }
     ]
   }
