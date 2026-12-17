@@ -760,6 +760,386 @@ window.itzukanIpaEditions = {
           "全体の正解率では特定の誤りの割合を区別できません。"
         ],
         "reference": "https://developers.google.com/machine-learning/crash-course/fairness/evaluating-for-bias"
+      },
+      {
+        "number": 41,
+        "category": "データとモデルの共同管理",
+        "prompt": "商品ごとの累計閲覧数はすべて正で、10回、100回、1000回のように桁が大きく異なります。同じ10倍の変化を変換後に同じ差として表すには？",
+        "choices": [
+          "閲覧数から平均を引く",
+          "閲覧数の対数をとる",
+          "閲覧数を最大値で割る",
+          "閲覧数を二乗する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "同じ値を引いても差は90と900のままです。",
+          "常用対数なら1、2、3となり、10倍ごとに1増えます。",
+          "一定値で割っても二つの差の比は変わりません。",
+          "大きい値の差がさらに広がります。"
+        ],
+        "reference": "https://developers.google.com/machine-learning/crash-course/numerical-data/normalization"
+      },
+      {
+        "number": 42,
+        "category": "ローコードAIソリューションの設計",
+        "prompt": "工場のセンサー100項目には互いに強い相関があります。正解ラベルを使わず、ばらつきをなるべく残して少数の直交する軸にまとめるBigQuery MLのモデルは？",
+        "choices": [
+          "ロジスティック回帰",
+          "ARIMA_PLUS",
+          "主成分分析（PCA）",
+          "K-means"
+        ],
+        "correct": 2,
+        "reasons": [
+          "分類ラベルを予測する手法です。",
+          "時系列の将来値を予測するモデルです。",
+          "分散の大きい方向から主成分を選び、低次元で表現できます。",
+          "似た行をグループ化する手法で、分散を残す直交軸を求めません。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-pca"
+      },
+      {
+        "number": 43,
+        "category": "ローコードAIソリューションの設計",
+        "prompt": "問い合わせと意味の近いFAQを検索します。BigQueryに登録した対応するテキスト埋め込みモデルで、各文章を比較用の数値ベクトルに変換する関数は？",
+        "choices": [
+          "ML.GENERATE_EMBEDDING",
+          "ML.EVALUATE",
+          "ML.FORECAST",
+          "ML.GLOBAL_EXPLAIN"
+        ],
+        "correct": 0,
+        "reasons": [
+          "入力の意味を数値ベクトルとして表現できます。",
+          "評価指標を求める関数です。",
+          "時系列の将来値を予測します。",
+          "モデル全体での特徴量の重要度を調べます。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-generate-embedding"
+      },
+      {
+        "number": 44,
+        "category": "ローコードAIソリューションの設計",
+        "prompt": "日次販売数を学習したARIMA_PLUSモデルで、最後の観測日の翌日から14日分の予測値を取り出します。ML.FORECASTで指定する予測ステップ数は？",
+        "choices": [
+          "2",
+          "13",
+          "336",
+          "14"
+        ],
+        "correct": 3,
+        "reasons": [
+          "2週間ですが、データの間隔は週単位ではありません。",
+          "最終観測日は予測対象に含めないため、1日不足します。",
+          "14日を時間に換算した値で、日次モデルでは長すぎます。",
+          "1ステップが1日なので14日分は14ステップです。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-forecast"
+      },
+      {
+        "number": 45,
+        "category": "データとモデルの共同管理",
+        "prompt": "商品の購入点数はごく一部だけ極端に大きくなります。分析方針として100点以下はそのまま使い、100点を超える値は100として、行を残します。どの変換ですか？",
+        "choices": [
+          "すべての値を順位に変換",
+          "上限100でクリッピング",
+          "100点を超える行を削除",
+          "全行の点数を100で割る"
+        ],
+        "correct": 1,
+        "reasons": [
+          "元の点数が残りません。",
+          "上限より大きい値だけを境界値に置き換えます。",
+          "大口注文の行も残す条件に反します。",
+          "100点以下の値まで変わります。"
+        ],
+        "reference": "https://developers.google.com/machine-learning/crash-course/numerical-data/normalization"
+      },
+      {
+        "number": 46,
+        "category": "データとモデルの共同管理",
+        "prompt": "平日は駅前店、休日は郊外店で需要が特に高くなります。線形モデルで、曜日区分によって立地の効果が変わることを直接表すには？",
+        "choices": [
+          "曜日区分と立地を組み合わせた交差特徴量を作る",
+          "曜日区分と立地を別々の加算項だけで表す",
+          "曜日区分だけを残す",
+          "全店舗に共通の定数を足す"
+        ],
+        "correct": 0,
+        "reasons": [
+          "平日と駅前などの組み合わせごとに重みを持てます。",
+          "立地の効果が曜日で逆転する関係を表せません。",
+          "店舗の立地の違いが消えます。",
+          "全件が同じだけ変わり、組み合わせの差は表せません。"
+        ],
+        "reference": "https://developers.google.com/machine-learning/crash-course/categorical-data/feature-crosses"
+      },
+      {
+        "number": 47,
+        "category": "データとモデルの共同管理",
+        "prompt": "在庫日数は0以上の整数という入力仕様なのに、一部の記録でマイナス1が見つかりました。欠損を示す値かどうかは未確認です。最初に何をしますか？",
+        "choices": [
+          "全件に1を足す",
+          "実際の在庫日数としてそのまま使う",
+          "該当行を分けて発生元と値の意味を確認する",
+          "すべて絶対値に変える"
+        ],
+        "correct": 2,
+        "reasons": [
+          "正しい記録まで変えてしまいます。",
+          "定義に合わない値を学習に混ぜてしまいます。",
+          "欠損記号と入力ミスでは適切な処理が異なります。",
+          "根拠なく在庫1日という意味に変えます。"
+        ],
+        "reference": "https://developers.google.com/machine-learning/crash-course/numerical-data/scrubbing"
+      },
+      {
+        "number": 48,
+        "category": "モデルの開発と学習",
+        "prompt": "解約予測モデルのROC曲線を見ます。判定のしきい値を変えたとき、横軸と縦軸で何を比較しますか？",
+        "choices": [
+          "横軸は再現率、縦軸は適合率",
+          "横軸は学習回数、縦軸は損失",
+          "横軸は予測値、縦軸は実測値",
+          "横軸は偽陽性率、縦軸は真陽性率"
+        ],
+        "correct": 3,
+        "reasons": [
+          "これはPR曲線です。",
+          "学習過程の変化を示すグラフです。",
+          "個別の値の対応であり、しきい値ごとの率ではありません。",
+          "誤って解約とした割合と実際の解約を拾えた割合を比較します。"
+        ],
+        "reference": "https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc"
+      },
+      {
+        "number": 49,
+        "category": "モデルの開発と学習",
+        "prompt": "学習データが1200件、ミニバッチは30件です。全件を重複なく3エポック学習し、各バッチで1回更新すると、更新は合計何回ですか？",
+        "choices": [
+          "40回",
+          "90回",
+          "3600回",
+          "120回"
+        ],
+        "correct": 3,
+        "reasons": [
+          "1エポック分しか数えていません。",
+          "バッチ内の件数に周回数を掛けています。",
+          "延べ処理件数であり、更新回数ではありません。",
+          "1周は1200÷30で40回、3周で120回です。"
+        ],
+        "reference": "https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters"
+      },
+      {
+        "number": 50,
+        "category": "モデルの開発と学習",
+        "prompt": "数値を入力するニューラルネットワークで、隠れ層を何層重ねても、各層が重み付き和とバイアスだけです。曲がった境界を表現するために追加するものは？",
+        "choices": [
+          "隠れ層にReLUなどの非線形な活性化関数",
+          "同じ形式の線形層を追加",
+          "バイアスだけを大きくする",
+          "各層の出力を定数倍する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "非線形な変換を組み合わせて複雑な境界を表現できます。",
+          "線形変換と平行移動の合成は一つの同形式の変換にまとめられます。",
+          "境界の位置は変わっても非線形にはなりません。",
+          "定数倍も線形な操作です。"
+        ],
+        "reference": "https://developers.google.com/machine-learning/crash-course/neural-networks/activation-functions"
+      },
+      {
+        "number": 51,
+        "category": "モデルの開発と学習",
+        "prompt": "花の写真が少数しかありません。学習済み画像モデルの特徴抽出部分を最初は変えずに、新しい花の分類だけを学ばせるには？",
+        "choices": [
+          "最初から全層の重みを更新する",
+          "特徴抽出部分を凍結し、新しい分類層を学習する",
+          "全層をランダムに初期化する",
+          "新しい分類層も含め全層を凍結する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "特徴抽出部分を固定する条件に合いません。",
+          "既存の視覚特徴を保ったまま目的に合う出力を学べます。",
+          "既存の特徴を失います。",
+          "新しい分類を学べません。"
+        ],
+        "reference": "https://www.tensorflow.org/tutorials/images/transfer_learning"
+      },
+      {
+        "number": 52,
+        "category": "推論の提供とスケーリング",
+        "prompt": "同じエンドポイントでモデルAが70%、Bが30%を担当しています。対応環境でAだけをA2へローリング更新し、ほかの変更はしません。完了時に以前のAの配分を引き継ぐとどうなりますか？",
+        "choices": [
+          "A2とBが50%ずつ",
+          "Aが35%、A2が35%、Bが30%",
+          "A2が70%、Bが30%",
+          "A2が100%、Bが0%"
+        ],
+        "correct": 2,
+        "reasons": [
+          "モデル数で均等に再配分されるわけではありません。",
+          "置き換え完了後に旧版を半分残す設定ではありません。",
+          "置き換え対象の持ち分だけが新版に移ります。",
+          "Bの分まで移す更新ではありません。"
+        ],
+        "reference": "https://docs.cloud.google.com/vertex-ai/docs/predictions/rolling-deployment"
+      },
+      {
+        "number": 53,
+        "category": "推論の提供とスケーリング",
+        "prompt": "カスタム推論コンテナは正常に起動しますが、サーバーが待ち受けるポートと配信基盤が接続するポートが違います。最初にそろえる設定は？",
+        "choices": [
+          "HTTPサーバーの待受ポートと指定したコンテナポート",
+          "学習時のバッチサイズと推論件数",
+          "モデルの表示名とデータセット名",
+          "推論の最小台数と最大台数"
+        ],
+        "correct": 0,
+        "reasons": [
+          "配信基盤が実際のサーバーへ接続できる必要があります。",
+          "通信先の不一致は解消しません。",
+          "表示用の名前は接続先を決めません。",
+          "台数を固定しても各台で同じ接続問題が残ります。"
+        ],
+        "reference": "https://docs.cloud.google.com/vertex-ai/docs/predictions/custom-container-requirements"
+      },
+      {
+        "number": 54,
+        "category": "推論の提供とスケーリング",
+        "prompt": "CPU使用率だけを基準に推論を自動拡張しています。8コアの各レプリカでワーカーが一つのコアしか使わず、待ち行列が伸びても平均使用率は低いままです。独立した要求を並行処理できる場合の改善案は？",
+        "choices": [
+          "最大台数だけを増やす",
+          "ワーカー数を増やし、コアの利用状況と応答時間を再測定する",
+          "ワーカー数を変えずにコア数だけ倍にする",
+          "拡張を始めるCPUの目標値を上げる"
+        ],
+        "correct": 1,
+        "reasons": [
+          "現状は上限に届く前の判断が問題です。",
+          "各レプリカで複数コアを使えるか検証できます。",
+          "使われないコアが増え、平均使用率はさらに低くなり得ます。",
+          "今より高い負荷まで拡張しにくくなります。"
+        ],
+        "reference": "https://docs.cloud.google.com/vertex-ai/docs/predictions/autoscaling"
+      },
+      {
+        "number": 55,
+        "category": "推論の提供とスケーリング",
+        "prompt": "BigQueryを入力元とする対応バッチ推論で、商品カテゴリのコードを一つの列に繰り返し型で保存しています。この列はJSONへどのように変換されますか？",
+        "choices": [
+          "先頭の値だけ",
+          "カンマ区切りの文字列",
+          "要素数を表す整数",
+          "配列"
+        ],
+        "correct": 3,
+        "reasons": [
+          "複数の値が保持されます。",
+          "値を一つの文字列には連結しません。",
+          "件数ではなく各値を渡します。",
+          "繰り返し型の複数の値は配列として表現されます。"
+        ],
+        "reference": "https://docs.cloud.google.com/vertex-ai/docs/predictions/get-batch-predictions"
+      },
+      {
+        "number": 56,
+        "category": "MLパイプラインの自動化",
+        "prompt": "学習パイプラインで一つのタスクが失敗したら、これ以上新しいタスクを起動せず、すでに動いているタスクは完了させたい。どの失敗ポリシーが合いますか？",
+        "choices": [
+          "全タスクを即座に強制終了",
+          "キャッシュの無効化",
+          "Fail fast",
+          "実行可能なタスクを継続する方式"
+        ],
+        "correct": 2,
+        "reasons": [
+          "実行中の処理を完了させる条件に反します。",
+          "再利用の設定は失敗後の起動方針を決めません。",
+          "失敗後に新たなタスクをスケジュールせず、実行中のものは完了を待ちます。",
+          "独立した後続タスクが新たに始まる可能性があります。"
+        ],
+        "reference": "https://docs.cloud.google.com/vertex-ai/docs/pipelines/configure-failure-policy"
+      },
+      {
+        "number": 57,
+        "category": "MLパイプラインの自動化",
+        "prompt": "朝の学習パイプラインで、成功時にも途中失敗時にも結果を担当者へメールで知らせたい。通知タスクはどこに置きますか？",
+        "choices": [
+          "翌日の学習が始まったときだけ実行",
+          "処理全体を囲む終了ハンドラに設定",
+          "最後の学習タスクが成功したときだけ実行",
+          "学習前の入力確認より先に実行"
+        ],
+        "correct": 1,
+        "reasons": [
+          "当日の終了時に結果が届きません。",
+          "正常終了だけでなく失敗時にも通知処理を実行できます。",
+          "そこに到達しなかった失敗を通知できません。",
+          "その時点では実行結果が分かりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/vertex-ai/docs/pipelines/email-notifications"
+      },
+      {
+        "number": 58,
+        "category": "MLパイプラインの自動化",
+        "prompt": "月次の予測で使うモデルの版を、処理側では毎回同じ名前で参照したい。承認が済んだ後にだけ、その名前が指す版を切り替えるには？",
+        "choices": [
+          "処理側に古い版の番号を固定する",
+          "作成日時が最新の版を無条件で使う",
+          "評価結果のファイル名だけを変更する",
+          "Model Registryのバージョンエイリアスを承認済みの版へ付け替える"
+        ],
+        "correct": 3,
+        "reasons": [
+          "別の版を参照するには処理側の修正が必要です。",
+          "未承認の候補も選ばれます。",
+          "モデルの参照先は変わりません。",
+          "固定の別名を通して選ぶ版を変更できます。"
+        ],
+        "reference": "https://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring"
+      },
+      {
+        "number": 59,
+        "category": "AIの運用監視",
+        "prompt": "元の時刻データは正しいのに、前処理の変更後、午前0時の時間帯コードが想定と異なります。前処理だけを切り分けて再発を検知するには？",
+        "choices": [
+          "午前0時など境界の入力例と期待する変換結果で単体テストを作る",
+          "元の時刻の形式だけを検査する",
+          "処理前後の行数だけを比較する",
+          "最終的な予測の平均だけを見る"
+        ],
+        "correct": 0,
+        "reasons": [
+          "変換の仕様を固定した例で前処理の出力を直接確認できます。",
+          "入力が正しくても変換時に誤ることがあります。",
+          "行数は変わらずにコードだけが変わる場合があります。",
+          "最終結果だけではどの処理が原因か判別できません。"
+        ],
+        "reference": "https://docs.cloud.google.com/vertex-ai/docs/model-registry/model-alias"
+      },
+      {
+        "number": 60,
+        "category": "AIの運用監視",
+        "prompt": "対応する説明可能なモデルで、入力値の分布は安定していますが、予測への寄与が特定の特徴量に偏り始めた疑いがあります。直接確認すべき変化は？",
+        "choices": [
+          "推論サーバーの台数だけの変化",
+          "予測結果全体の平均値だけの変化",
+          "基準期間と比べた特徴量の寄与度の変化",
+          "入力の件数だけの変化"
+        ],
+        "correct": 2,
+        "reasons": [
+          "計算資源の量は各特徴の影響を示しません。",
+          "平均値だけでは予測に使われた要因を区別できません。",
+          "どの特徴量が予測に強く影響するようになったかを調べられます。",
+          "件数が同じでも寄与度は変わり得ます。"
+        ],
+        "reference": "https://docs.cloud.google.com/vertex-ai/docs/model-monitoring/overview"
       }
     ]
   }
