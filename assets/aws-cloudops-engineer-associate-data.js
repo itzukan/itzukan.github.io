@@ -1520,6 +1520,386 @@ window.itzukanIpaEditions = {
           "ステータスコード別にエラーを保持する時間を調整できる。"
         ],
         "reference": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/custom-error-pages-expiration.html"
+      },
+      {
+        "number": 81,
+        "category": "信頼性と事業継続",
+        "prompt": "検証用の S3 バケットでバージョニングを有効にした。既存の版は残したまま、今後の書き込みで新しい固有のバージョンIDが増え続けるのを止めたい。可能な操作はどれか。",
+        "choices": [
+          "同じバケットを一度も有効化していない状態に戻す",
+          "バケットのバージョニングを一時停止する",
+          "非現行バージョンをすべて期限切れにする",
+          "オブジェクトの保存クラスを変える"
+        ],
+        "correct": 1,
+        "reasons": [
+          "一度有効化したバケットは未設定の状態には戻せない。",
+          "一時停止すると既存の固有ID付きの版は残り、以後の通常の書き込みには null のバージョンIDが使われる。",
+          "過去の版が失われ、新しい版の生成も止まらない。",
+          "保存クラスの指定はバケットのバージョニング状態を変更しない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html"
+      },
+      {
+        "number": 82,
+        "category": "監視・ログ・分析・修復・性能最適化",
+        "prompt": "2店舗が同じリージョンとアカウントで、同じ名前空間と名前のカスタムメトリクスを送っている。店舗ごとの系列を識別するには、発行時に何を変えるか。",
+        "choices": [
+          "グラフの色",
+          "アラーム名",
+          "ディメンション StoreId の値",
+          "グラフの集計期間"
+        ],
+        "correct": 2,
+        "reasons": [
+          "表示色は発行された値の識別情報にならない。",
+          "監視設定の名前を変えても元の系列は分かれない。",
+          "ディメンションの組み合わせが異なれば店舗ごとに別系列になる。",
+          "時間方向のまとめ方を変えても店舗は識別できない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.html"
+      },
+      {
+        "number": 83,
+        "category": "監視・ログ・分析・修復・性能最適化",
+        "prompt": "CloudWatch Logs Insights で昨日の返品ログを抽出した。店舗コード別に件数を集計するため、次に使うコマンドはどれか。",
+        "choices": [
+          "sort",
+          "limit",
+          "fields",
+          "stats"
+        ],
+        "correct": 3,
+        "reasons": [
+          "行の順序を変えるが件数は計算しない。",
+          "取得する行数を制限するだけで店舗別には集約しない。",
+          "表示項目を選ぶだけでは件数を集計できない。",
+          "集計関数とグループ化を使って店舗ごとの件数を計算できる。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax.html"
+      },
+      {
+        "number": 84,
+        "category": "監視・ログ・分析・修復・性能最適化",
+        "prompt": "RDS for MySQL で CPU 使用率が高い。DB インスタンス内の OS エージェントが取得するプロセス別の情報を調べたい。何を有効にするか。",
+        "choices": [
+          "RDS 拡張モニタリング",
+          "EC2 の詳細モニタリング",
+          "RDS 自動バックアップ",
+          "VPC フローログ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "OS 側で取得したプロセスやメモリの詳細を確認できる。",
+          "利用者の EC2 の標準メトリクスを細かくしても RDS 内部のプロセスは見えない。",
+          "復旧用のデータを保存する機能でプロセスを監視しない。",
+          "通信の記録に OS のプロセス別 CPU 使用率は含まれない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Monitoring.OS.html"
+      },
+      {
+        "number": 85,
+        "category": "監視・ログ・分析・修復・性能最適化",
+        "prompt": "EC2 の標準 CPUUtilization を5分単位から1分単位で取得したい。独自の監視エージェントは導入しない。どれを選ぶか。",
+        "choices": [
+          "グラフの期間だけを1分にする",
+          "CPU アラームを5個用意する",
+          "アラームの欠損値を正常扱いにする",
+          "EC2 詳細モニタリングを有効にする"
+        ],
+        "correct": 3,
+        "reasons": [
+          "元データの送信間隔は変わらない。",
+          "同じ系列の監視を増やしても測定点は増えない。",
+          "欠損時の判定が変わるだけで実測値は追加されない。",
+          "EC2 が CPU 使用率を1分間隔で CloudWatch に送信する。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-cloudwatch.html"
+      },
+      {
+        "number": 86,
+        "category": "信頼性と事業継続",
+        "prompt": "DynamoDB の商品表で誤更新が発覚した。継続的バックアップは有効で、誤更新直前は復元可能な時刻に含まれる。現在の表も比較用に残すにはどうするか。",
+        "choices": [
+          "現在の表を同じ名前のまま直接巻き戻す",
+          "指定時点のデータを別名の新しいテーブルへ復元する",
+          "今から取得するバックアップだけを戻す",
+          "読み込み容量を増やす"
+        ],
+        "correct": 1,
+        "reasons": [
+          "既存テーブルを上書きする復元方式ではない。",
+          "ポイントインタイムリカバリは新規テーブルを作るため、現在の表と比較できる。",
+          "取得時点ですでに誤更新が含まれている。",
+          "処理能力を増やしても過去の値は戻らない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_RestoreTableToPointInTime.html"
+      },
+      {
+        "number": 87,
+        "category": "信頼性と事業継続",
+        "prompt": "RDS for MySQL の移行で、書き込み停止と同期確認を終えた。移行先のリードレプリカを、元の DB と独立して書き込める DB に変えたい。どの操作を行うか。",
+        "choices": [
+          "元の DB を再起動する",
+          "レプリカの容量を拡張する",
+          "リードレプリカを昇格する",
+          "アプリの接続先名だけを変更する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "再起動だけではレプリカは独立しない。",
+          "保存可能な量は増えるが複製関係は維持される。",
+          "元とのレプリケーション関係を切り、独立した DB インスタンスにできる。",
+          "接続先を変えてもレプリカの役割は変わらない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.Promote.html"
+      },
+      {
+        "number": 88,
+        "category": "信頼性と事業継続",
+        "prompt": "ECS のローリング更新で新しいタスクが正常にならない。直前に完了したデプロイがあり、失敗判定時にはその版へ自動で戻したい。どの設定が適切か。",
+        "choices": [
+          "デプロイサーキットブレーカーとロールバックを有効にする",
+          "サーキットブレーカーだけを有効にしロールバックは無効にする",
+          "ログ保存期間を長くする",
+          "新しい版の希望タスク数だけ増やす"
+        ],
+        "correct": 0,
+        "reasons": [
+          "安定状態に到達できない更新を失敗と判定し、直近の完了版へ戻せる。",
+          "失敗を検出しても以前の版への自動復帰を指定していない。",
+          "調査には役立つがタスクの版は戻らない。",
+          "同じ版のタスクを増やしても完了版への切り替えにはならない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-circuit-breaker.html"
+      },
+      {
+        "number": 89,
+        "category": "信頼性と事業継続",
+        "prompt": "SQS の注文キューで一部のメッセージだけ処理に繰り返し失敗する。受信回数の上限を超えたものを、後で調査する別キューへ移すにはどうするか。",
+        "choices": [
+          "デッドレターキューと maxReceiveCount を設定する",
+          "可視性タイムアウトだけを延ばす",
+          "保持期間を短くする",
+          "ロングポーリングを有効にする"
+        ],
+        "correct": 0,
+        "reasons": [
+          "受信しても削除されないメッセージを指定回数に基づいて隔離できる。",
+          "再受信までの時間は延びるが別キューへ移動しない。",
+          "期限が来ると削除され、別キューには残らない。",
+          "受信時の待ち方を変えるだけで失敗回数は判定しない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"
+      },
+      {
+        "number": 90,
+        "category": "デプロイ・プロビジョニング・自動化",
+        "prompt": "提出された CloudFormation テンプレートを、スタックを作らずに検証し、必要な能力宣言の情報を確認したい。どの API を使うか。",
+        "choices": [
+          "DescribeStackEvents",
+          "ListStacks",
+          "GetTemplate",
+          "ValidateTemplate"
+        ],
+        "correct": 3,
+        "reasons": [
+          "既存スタックの処理履歴を取得する。",
+          "スタックの一覧を返し、提出されたテンプレートは検証しない。",
+          "既存スタックなどのテンプレート取得が目的である。",
+          "テンプレートを検証し、必要な Capabilities を返す。実際の作成成功までは保証しない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ValidateTemplate.html"
+      },
+      {
+        "number": 91,
+        "category": "デプロイ・プロビジョニング・自動化",
+        "prompt": "管理対象の EC2 数十台に対し、承認済みの診断用ドキュメントを一度だけ実行し結果を集める。各端末への対話ログインを省くには何を使うか。",
+        "choices": [
+          "Parameter Store",
+          "Systems Manager Run Command",
+          "CloudTrail イベント履歴",
+          "EC2 のステータスチェック"
+        ],
+        "correct": 1,
+        "reasons": [
+          "設定値を保存するだけで診断処理は実行しない。",
+          "複数の管理対象ノードにコマンド用ドキュメントを送って実行結果を確認できる。",
+          "過去の操作を調べる機能で新たな診断を実行しない。",
+          "標準の状態確認であり任意の診断用ドキュメントは指定できない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/systems-manager/latest/userguide/run-command.html"
+      },
+      {
+        "number": 92,
+        "category": "デプロイ・プロビジョニング・自動化",
+        "prompt": "Auto Scaling の新規 EC2 で、初期データの読み込みが終わった合図を受けてから InService に進めたい。起動時に待機状態を設ける機能はどれか。",
+        "choices": [
+          "ヘルスチェック猶予期間",
+          "スケールイン保護",
+          "起動時のライフサイクルフック",
+          "終了時のライフサイクルフック"
+        ],
+        "correct": 2,
+        "reasons": [
+          "正常性判定の猶予であり InService への移行は保留しない。",
+          "縮小時の終了対象を制御する設定である。",
+          "起動処理を一時停止し、完了通知またはタイムアウトまで待機できる。",
+          "終了処理で待つため起動時の準備には使えない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/lifecycle-hooks.html"
+      },
+      {
+        "number": 93,
+        "category": "デプロイ・プロビジョニング・自動化",
+        "prompt": "親と子で構成された CloudFormation スタック全体を誤削除から守りたい。通常の更新は続ける。終了保護はどこに設定するか。",
+        "choices": [
+          "子スタックだけに直接設定する",
+          "ルートスタックに設定する",
+          "テンプレートの説明欄に削除禁止と書く",
+          "更新時のロールバックを無効にする"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ネストされたスタックの終了保護はルートから管理する。",
+          "親の終了保護がネストされたスタックにも適用される。",
+          "記載だけでは削除操作を制限できない。",
+          "更新の失敗時の挙動を変えてもスタック削除は防げない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-protect-stacks.html"
+      },
+      {
+        "number": 94,
+        "category": "セキュリティとコンプライアンス",
+        "prompt": "アカウント内の IAM ユーザーについて、MFA の有効状況とアクセスキーの最終ローテーション日時をまとめて棚卸ししたい。どのレポートが適切か。",
+        "choices": [
+          "IAM 認証情報レポート",
+          "Cost Explorer の利用額レポート",
+          "S3 Inventory",
+          "IAM ポリシーの JSON"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ユーザーごとの MFA 状態やアクセスキーの更新日時を一覧で確認できる。",
+          "費用の集計から個々の認証情報の状態は分からない。",
+          "オブジェクトの一覧であり IAM ユーザーの一覧ではない。",
+          "許可する操作の定義であり各ユーザーの MFA 状態は記載されない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html"
+      },
+      {
+        "number": 95,
+        "category": "セキュリティとコンプライアンス",
+        "prompt": "AWS Organizations の全アカウントに共通の CloudTrail 証跡を作る。必要な連携と管理権限は整っている。適用対象を組織全体にする指定はどれか。",
+        "choices": [
+          "IsMultiRegionTrail だけを有効にする",
+          "ログファイルの検証だけを有効にする",
+          "証跡の名前に組織名を入れる",
+          "IsOrganizationTrail を有効にする"
+        ],
+        "correct": 3,
+        "reasons": [
+          "リージョンの範囲は広がるがアカウントの範囲は広がらない。",
+          "整合性を検証する設定で適用範囲は変わらない。",
+          "名前だけで組織への適用は指定できない。",
+          "組織のアカウントを対象にする証跡を作成できる。"
+        ],
+        "reference": "https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_CreateTrail.html"
+      },
+      {
+        "number": 96,
+        "category": "セキュリティとコンプライアンス",
+        "prompt": "S3 の汎用バケットに大量の小さなファイルを保存する。SSE-KMS を維持しながら新規オブジェクトの暗号化に伴う KMS へのリクエストを減らしたい。",
+        "choices": [
+          "SSE-S3 に切り替える",
+          "KMS キーの説明を短くする",
+          "S3 バケットキーを有効にする",
+          "S3 のアクセスログを有効にする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "指定された SSE-KMS を維持できない。",
+          "説明の文字数は暗号化要求の回数に影響しない。",
+          "バケットレベルのキーを利用して KMS への呼び出し頻度を下げられる。",
+          "アクセスの記録だけでは暗号化処理は変わらない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html"
+      },
+      {
+        "number": 97,
+        "category": "ネットワークとコンテンツ配信",
+        "prompt": "東京とシンガポールで同じサービスを提供している。Route 53 が利用者との通信遅延をもとに、より低遅延と見込むリージョンを返す方式はどれか。",
+        "choices": [
+          "加重ルーティング",
+          "フェイルオーバー",
+          "位置情報ルーティング",
+          "レイテンシーベース"
+        ],
+        "correct": 3,
+        "reasons": [
+          "設定した重みで配分し、遅延によって選ばない。",
+          "プライマリの正常性に応じた切り替えが目的である。",
+          "地域と応答先の対応で決めるため最小遅延の選択とは異なる。",
+          "リージョン別の遅延データに基づいて応答先を選ぶ。"
+        ],
+        "reference": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-latency.html"
+      },
+      {
+        "number": 98,
+        "category": "ネットワークとコンテンツ配信",
+        "prompt": "CloudFront の商品ページで、クエリ文字列の lang だけが本文の言語を変える。広告用の campaign が違っても同じ言語のキャッシュを共有したい。キャッシュポリシーはどうするか。",
+        "choices": [
+          "クエリ文字列のうち lang だけをキーに含める",
+          "すべてのクエリ文字列を含める",
+          "クエリ文字列を一切含めない",
+          "campaign だけを含める"
+        ],
+        "correct": 0,
+        "reasons": [
+          "言語別にキャッシュを分離し、広告の違いでは分けずに済む。",
+          "campaign ごとに別のキャッシュができる。",
+          "言語が違っても同じキャッシュが使われ得る。",
+          "広告で分かれる一方、言語の違いが反映されない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html"
+      },
+      {
+        "number": 99,
+        "category": "ネットワークとコンテンツ配信",
+        "prompt": "ALB の同じリスナーで、優先度20の /shop/* と優先度5の /shop/sale/* が別々のターゲットグループを指す。/shop/sale/today はどこへ送られるか。",
+        "choices": [
+          "優先度20の転送先",
+          "優先度5の転送先",
+          "両方に同じ要求を送る",
+          "デフォルトの転送先"
+        ],
+        "correct": 1,
+        "reasons": [
+          "数値の大きいルールが先に評価されるわけではない。",
+          "小さい番号から評価し、最初に条件が一致したルールで処理する。",
+          "複数の条件に一致してもルールごとに複製されない。",
+          "既に一致するルールがあるためデフォルトには進まない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/listener-rules.html"
+      },
+      {
+        "number": 100,
+        "category": "ネットワークとコンテンツ配信",
+        "prompt": "サブネットの経路表に 0.0.0.0/0 宛ての NAT ゲートウェイと、社内の 10.20.0.0/16 宛ての仮想プライベートゲートウェイがある。ほかに一致する経路がないとき 10.20.5.8 宛てに使うのはどれか。",
+        "choices": [
+          "NAT ゲートウェイ",
+          "登録日時が古い方",
+          "仮想プライベートゲートウェイ",
+          "2経路に交互に送る"
+        ],
+        "correct": 2,
+        "reasons": [
+          "デフォルト経路より具体的な一致がある。",
+          "作成順で経路を決める仕組みではない。",
+          "両方に一致するが、より長いプレフィックスの /16 が優先される。",
+          "プレフィックス長が違うため同じ優先度で分散されない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/vpc/latest/userguide/subnet-route-tables.html"
       }
     ]
   }
