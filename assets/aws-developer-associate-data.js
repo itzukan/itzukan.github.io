@@ -380,6 +380,386 @@ window.itzukanIpaEditions = {
           "並行実行の枠と個々の実行環境の計算能力は別です。"
         ],
         "reference": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"
+      },
+      {
+        "number": 21,
+        "category": "AWS サービスによる開発",
+        "prompt": "同一アカウント・同一リージョンの DynamoDB で、座席の空き確認を条件に座席項目を更新し、別項目に予約を登録します。どちらか一方だけが保存されるのを防ぐには？",
+        "choices": [
+          "座席の更新後に予約を別の要求で保存する",
+          "BatchWriteItem に2件の書き込みをまとめる",
+          "TransactWriteItems に条件付き更新と予約の登録をまとめる",
+          "TransactGetItems で両方を読み、個別に書き込む"
+        ],
+        "correct": 2,
+        "reasons": [
+          "予約の登録だけが失敗すると座席の更新が残ります。",
+          "一括書き込みは全件の成功または全件の取り消しを保証しません。",
+          "異なる項目への更新と登録を一つのトランザクションにし、条件不成立時は両方とも反映されません。",
+          "読み取りのトランザクションには後続の書き込みが含まれません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html"
+      },
+      {
+        "number": 22,
+        "category": "セキュリティ",
+        "prompt": "注文受付の Lambda 関数で、接続先のデータベースのパスワードだけを関数の再配布なしに定期更新したいです。どこで管理しますか？",
+        "choices": [
+          "関数のZIP内の設定ファイル",
+          "Secrets Manager に保存し、実行時に許可された関数が取得",
+          "ログのメッセージ",
+          "関数の環境変数に値を直接固定"
+        ],
+        "correct": 1,
+        "reasons": [
+          "値を変えるたびに配布物の更新が必要です。",
+          "認証情報の更新を関数の配布から分離でき、ローテーションを設定できます。",
+          "ログは秘密情報の保管先ではありません。",
+          "保存時に暗号化されてもパスワードの変更には自動追随しません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars-encryption.html"
+      },
+      {
+        "number": 23,
+        "category": "デプロイ",
+        "prompt": "CodeBuild の build フェーズでテストが失敗しても、そのフェーズの最後に診断用の情報を整理したいです。buildspec のどこへ整理処理を書きますか？",
+        "choices": [
+          "build の finally",
+          "build の commands の最後",
+          "artifacts の files",
+          "pre_build の commands"
+        ],
+        "correct": 0,
+        "reasons": [
+          "同じフェーズのコマンドが失敗した場合も実行されます。",
+          "先のコマンドが失敗すると後続の処理が実行されない場合があります。",
+          "出力するファイルの指定で、整理処理を実行する場所ではありません。",
+          "テストより前に実行され、失敗後の情報を扱えません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html"
+      },
+      {
+        "number": 24,
+        "category": "AWS サービスによる開発",
+        "prompt": "公開済みの Lambda バージョン7を利用する帳票処理があります。既存利用者には影響を与えず、メモリを増やした構成だけを別の番号で試すには？",
+        "choices": [
+          "バージョン7のメモリを直接変更",
+          "バージョン7の説明だけを変更",
+          "バージョン7に別名を付けてメモリを指定",
+          "未公開の $LATEST でメモリを変更し、新しいバージョンを発行"
+        ],
+        "correct": 3,
+        "reasons": [
+          "公開済みのメモリ設定は直接変更できません。",
+          "説明は割り当てメモリに影響しません。",
+          "エイリアスは参照先を指定するもので、メモリを上書きしません。",
+          "新しい番号に変更後の構成が保存され、7を指定する既存処理は従来の構成を使えます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-versions.html"
+      },
+      {
+        "number": 25,
+        "category": "AWS サービスによる開発",
+        "prompt": "会員情報を更新するたびに、DynamoDB の登録日時が未設定の場合だけ現在時刻を入れます。既存の登録日時を保ち、ほかの項目は同時に更新するには？",
+        "choices": [
+          "登録日時を毎回現在時刻で SET する",
+          "登録日時が存在しないことを更新全体の条件にする",
+          "SET 句内で登録日時に if_not_exists を使う",
+          "登録日時を REMOVE する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "既存の日時も変わります。",
+          "日時がある会員はほかの項目も更新できません。",
+          "属性があれば元の値を、なければ指定した初期値を使えます。",
+          "保存済みの日時を失います。"
+        ],
+        "reference": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.UpdateExpressions.html"
+      },
+      {
+        "number": 26,
+        "category": "AWS サービスによる開発",
+        "prompt": "非同期で呼ばれる Lambda 関数の処理が最終的に失敗したとき、元の入力と関数の応答情報を含む実行記録を調査用キューに送るには？",
+        "choices": [
+          "失敗時の送信先に SQS を指定する",
+          "デッドレターキューだけを指定する",
+          "成功時の送信先だけを設定する",
+          "関数のメモリを増やす"
+        ],
+        "correct": 0,
+        "reasons": [
+          "非同期呼び出しの送信先には要求と応答などを含む実行記録が渡ります。",
+          "元のイベントとエラー属性が中心で、同じ構造の実行記録ではありません。",
+          "失敗した呼び出しは対象になりません。",
+          "調査用キューへの送信は設定されません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html"
+      },
+      {
+        "number": 27,
+        "category": "AWS サービスによる開発",
+        "prompt": "SQS のメッセージを一度受信しましたが、処理中に可視性タイムアウトが切れ、同じメッセージを再受信しました。処理完了後の DeleteMessage に使う識別子は？",
+        "choices": [
+          "初回の ReceiptHandle",
+          "MessageId",
+          "本文の MD5 値",
+          "直近の受信で返された ReceiptHandle"
+        ],
+        "correct": 3,
+        "reasons": [
+          "古いハンドルでは成功応答でも削除されないことがあります。",
+          "メッセージ自体の識別子で、受信を表すハンドルではありません。",
+          "内容の確認用で、削除要求の識別子ではありません。",
+          "受信ごとにハンドルが変わるため、最新のものを使います。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_DeleteMessage.html"
+      },
+      {
+        "number": 28,
+        "category": "AWS サービスによる開発",
+        "prompt": "API Gateway の REST API で、必須クエリパラメータの基本検証だけを有効にしました。ページ番号を1以上の整数に限定する場合、追加で何が必要ですか？",
+        "choices": [
+          "必須にすれば整数の範囲まで保証される",
+          "バックエンドなどで整数かどうかと範囲を検査する",
+          "レスポンスの形式をJSONにする",
+          "ステージ名に数値の範囲を書く"
+        ],
+        "correct": 1,
+        "reasons": [
+          "空でない文字列でも数値とは限りません。",
+          "基本検証では必須パラメータの存在と空でないことを確認します。",
+          "応答形式は入力値の検査ではありません。",
+          "ステージ名は値を制約しません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-method-request-validation.html"
+      },
+      {
+        "number": 29,
+        "category": "AWS サービスによる開発",
+        "prompt": "Step Functions の Choice で注文金額ごとに配送処理を分けています。どの条件にも当てはまらない注文を確認待ちの状態に進めるには？",
+        "choices": [
+          "最後の条件が自動で選ばれると考える",
+          "Choice の直後に確認用の状態を記述するだけ",
+          "各条件の Next をすべて確認待ちにする",
+          "Default に確認待ちの状態を指定する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "最後の条件も一致しなければ選ばれません。",
+          "定義の記述順だけでは遷移しません。",
+          "一致した通常の注文まで確認待ちになります。",
+          "一致する条件がない場合の遷移先を指定できます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/step-functions/latest/dg/state-choice.html"
+      },
+      {
+        "number": 30,
+        "category": "セキュリティ",
+        "prompt": "アプリが AWS KMS の GenerateDataKey で受け取った平文と暗号化済みのデータキーを使って大きな文書を暗号化します。処理後に文書の暗号文と一緒に残すものは？",
+        "choices": [
+          "平文データキー",
+          "暗号化済みデータキー",
+          "データキーのハッシュだけ",
+          "KMS キーの別名だけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "文書の暗号文と同時に読まれると保護になりません。",
+          "復号時にKMSでデータキーを復元できます。使い終えた平文キーは破棄します。",
+          "ハッシュから元のデータキーを復元できません。",
+          "別名から文書固有のデータキーは再生成できません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/kms/latest/developerguide/data-keys.html"
+      },
+      {
+        "number": 31,
+        "category": "セキュリティ",
+        "prompt": "会員アプリは Cognito ユーザープールでサインイン済みです。会員に許可した範囲でアプリから直接 AWS サービスを利用するため、一時的な AWS 認証情報を取得するには？",
+        "choices": [
+          "ユーザープールを認証元にした ID プールを使う",
+          "IDトークンをそのままアクセスキーIDとして使う",
+          "アプリクライアントIDを秘密鍵として共用する",
+          "パスワードポリシーだけを変更する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "サインイン結果に応じてIAMロールに基づく一時認証情報を取得できます。",
+          "トークンとAWSの署名に使う認証情報は別です。",
+          "クライアントの識別子は署名用の秘密鍵ではありません。",
+          "パスワードの条件を変えても一時認証情報は発行されません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-identity-pools.html"
+      },
+      {
+        "number": 32,
+        "category": "セキュリティ",
+        "prompt": "Parameter Store の SecureString をカスタマー管理の KMS キーで保護しています。パラメータの読み取りは許可済みです。アプリが復号を指定して平文を得るため、鍵側で確認する権限は？",
+        "choices": [
+          "kms:Encrypt だけ",
+          "kms:DescribeKey だけ",
+          "対象キーの kms:Decrypt",
+          "kms:ScheduleKeyDeletion"
+        ],
+        "correct": 2,
+        "reasons": [
+          "暗号化と復号は別の権限です。",
+          "鍵の情報を取得しても平文は得られません。",
+          "読み取った暗号化済みの値を復号する許可が必要です。",
+          "鍵の削除予約であり、読み取りに不要です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/systems-manager/latest/userguide/secure-string-parameter-kms-encryption.html"
+      },
+      {
+        "number": 33,
+        "category": "セキュリティ",
+        "prompt": "指定した S3 バケットからのイベントで Lambda を呼び出します。イベント通知の設定とは別に、関数側で呼び出し元をそのバケットと所有アカウントに限定するには？",
+        "choices": [
+          "関数の実行ロールに S3 の読み取りだけを追加する",
+          "関数の説明にバケット名を記載する",
+          "関数のリソースベースポリシーで S3 に呼び出しを許可し、送信元ARNとアカウントを条件にする",
+          "S3 全体に無条件で呼び出しを許可する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "実行中の処理の権限で、関数を呼び出す許可とは別です。",
+          "説明文は認可条件になりません。",
+          "呼び出すサービスと通知元を両方絞れます。",
+          "指定した通知元だけに限定できません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html"
+      },
+      {
+        "number": 34,
+        "category": "デプロイ",
+        "prompt": "同じアカウント・リージョンで、ネットワーク用 CloudFormation スタックがサブネットIDをエクスポートしています。アプリ側スタックでこの値を参照するには？",
+        "choices": [
+          "Fn::ImportValue にエクスポート名を指定",
+          "別スタックの論理IDをそのまま Ref で指定",
+          "アプリ側で同名の値を再エクスポート",
+          "出力の説明文に名前を書くだけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "公開された出力値を別スタックから参照できます。",
+          "他の独立したスタックの論理IDは直接参照できません。",
+          "同一リージョンの同一アカウントでエクスポート名が衝突します。",
+          "説明文は値を取り込みません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/intrinsic-function-reference-importvalue.html"
+      },
+      {
+        "number": 35,
+        "category": "デプロイ",
+        "prompt": "AWS SAM で多数の関数の Timeout を共通で10秒にし、集計関数だけ30秒にします。同じ値の繰り返しを減らす記述は？",
+        "choices": [
+          "Globals に10秒と30秒の配列を指定",
+          "テンプレートの Outputs に10秒を記載するだけ",
+          "全関数の Timeout を30秒にする",
+          "Globals の Function で10秒、集計関数のプロパティで30秒"
+        ],
+        "correct": 3,
+        "reasons": [
+          "Timeout は関数ごとに数値を指定します。",
+          "出力の宣言は関数に適用されません。",
+          "集計以外の10秒という要件を満たしません。",
+          "数値のような単純な値は個別リソースの値で上書きできます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-template-anatomy-globals.html"
+      },
+      {
+        "number": 36,
+        "category": "デプロイ",
+        "prompt": "CodeDeploy で EC2 にアプリを配布します。ファイルの配置場所と、配布の各段階で実行する検証処理をリビジョンに含めるファイルは？",
+        "choices": [
+          "buildspec.yml",
+          "appspec.yml",
+          "package.json",
+          "README.md"
+        ],
+        "correct": 1,
+        "reasons": [
+          "CodeBuild のビルド工程を定義します。",
+          "files と hooks で配置やライフサイクルごとの処理を定義できます。",
+          "主にNode.jsの依存関係などの定義で、CodeDeployの配布仕様ではありません。",
+          "利用者向けの説明で配布処理を制御しません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file.html"
+      },
+      {
+        "number": 37,
+        "category": "デプロイ",
+        "prompt": "CodeBuild で依存ライブラリの再取得に時間がかかります。毎回異なるビルドホストでも共有できるキャッシュを使うには？",
+        "choices": [
+          "ローカルキャッシュだけに頼る",
+          "ビルドのタイムアウトを延ばすだけ",
+          "ログの保持期間を延ばすだけ",
+          "S3 キャッシュを設定し、依存ファイルのパスを指定する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "別ホストで以前のローカル内容を使える保証はありません。",
+          "待てる時間は増えても再取得は減りません。",
+          "依存ライブラリの保存にはなりません。",
+          "キャッシュをホストの外に保存して再利用できます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/codebuild/latest/userguide/build-caching.html"
+      },
+      {
+        "number": 38,
+        "category": "トラブルシューティングと最適化",
+        "prompt": "Lambda の実行ログで、ハンドラーの外にあるライブラリ読み込みなどの初期化に要した時間を調べます。初期化が記録された REPORT 行のどこを見ますか？",
+        "choices": [
+          "Init Duration",
+          "Max Memory Used",
+          "Memory Size",
+          "RequestId"
+        ],
+        "correct": 0,
+        "reasons": [
+          "実行環境の初期化処理にかかった時間を示します。",
+          "メモリの使用量で時間ではありません。",
+          "割り当てたメモリ容量です。",
+          "呼び出しを区別する識別子です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs-view.html"
+      },
+      {
+        "number": 39,
+        "category": "トラブルシューティングと最適化",
+        "prompt": "DynamoDB の Query に FilterExpression を付けて結果を大幅に減らしましたが、同じ範囲を読むと消費する読み取り容量がほぼ変わりません。理由は？",
+        "choices": [
+          "容量は返した行数だけで決まるため",
+          "フィルターが自動で新しい索引を作るため",
+          "条件による絞り込みが対象データを読み取った後に行われるため",
+          "Query は常にテーブル全体を読むため"
+        ],
+        "correct": 2,
+        "reasons": [
+          "返却前に読み取ったデータ量を無視しています。",
+          "式を指定しても索引は作られません。",
+          "読み取る範囲自体を減らすにはキー条件やインデックス設計を見直します。",
+          "キー条件によって読み取る範囲を絞れます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.FilterExpression.html"
+      },
+      {
+        "number": 40,
+        "category": "トラブルシューティングと最適化",
+        "prompt": "CloudWatch Logs Insights で、処理時間の数値フィールドから5分ごとの95パーセンタイルを調べます。時間帯ごとの遅い応答を見つける集計は？",
+        "choices": [
+          "全期間の平均だけを計算する",
+          "stats の pct で95を指定し、bin で5分ごとにまとめる",
+          "5分ごとの件数だけを集計する",
+          "処理時間順に並べて先頭の95件を取る"
+        ],
+        "correct": 1,
+        "reasons": [
+          "時間帯の違いと分布の上側が分かりません。",
+          "各時間帯で指定したパーセンタイルを求められます。",
+          "件数から処理時間の分布は求められません。",
+          "固定件数の抽出は各区間の95パーセンタイルではありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax-Stats.html"
       }
     ]
   }
