@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "利用者単位の日次処理量を制限できます。"
         ],
         "reference": "https://docs.cloud.google.com/bigquery/docs/custom-quotas"
+      },
+      {
+        "number": 61,
+        "category": "データの保存",
+        "prompt": "BigQuery に同じ構造の売上表が日ごとに数千個あります。毎日増える表のメタデータや権限確認の負荷を抑え、売上日の範囲で読み取り対象も絞れる保存設計に変えたい。どれを選びますか？",
+        "choices": [
+          "店舗ごとにさらに表を分ける",
+          "全表を参照する論理ビューだけを作る",
+          "売上日でパーティション分割した一つの表に移行する",
+          "日別の表名を短くする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "表の数がさらに増えます。",
+          "参照方法はまとめられますが、元表ごとの管理負荷が残ります。",
+          "表の管理をまとめ、売上日の条件で必要な区画だけを読み取れます。",
+          "名前を短くしても管理する表の個数は減りません。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/best-practices-performance-compute"
+      },
+      {
+        "number": 62,
+        "category": "データ処理システムの設計",
+        "prompt": "BigQuery の売上明細と Cloud SQL の最新の支店区分を月に一度だけ照合します。区分表は小さく、対応する接続と権限は設定済みです。区分表の常設コピーを作らずに照合するには？",
+        "choices": [
+          "区分表を毎朝全件転送する",
+          "先月の区分を固定値にする",
+          "売上明細の保存期間を延ばす",
+          "EXTERNAL_QUERY で区分を取得し売上と結合"
+        ],
+        "correct": 3,
+        "reasons": [
+          "区分の常設コピーが残ります。",
+          "最新の区分を反映できません。",
+          "別のデータベースの情報は取得できません。",
+          "連携クエリで外部データベースの結果を参照できます。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/federated-queries-intro"
+      },
+      {
+        "number": 63,
+        "category": "データ処理システムの設計",
+        "prompt": "対応リージョンの Amazon S3 に大規模な履歴があります。元ファイルを Google Cloud に全件移動せず、BigQuery の SQL で保存先のクラウド内で処理して小さな集計結果を得たい。選ぶ機能は？",
+        "choices": [
+          "BigQuery Omni",
+          "全ファイルを Cloud Storage に転送",
+          "Cloud SQL の読み取りレプリカ",
+          "BigQuery のローカル表だけを参照"
+        ],
+        "correct": 0,
+        "reasons": [
+          "データのあるクラウド側で対応するクエリを実行できます。",
+          "先に全量を移動する必要があります。",
+          "S3 のファイルを直接分析する機能ではありません。",
+          "S3 にある未移行の履歴が対象外です。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/omni-introduction"
+      },
+      {
+        "number": 64,
+        "category": "データ処理システムの設計",
+        "prompt": "社内のファイルサーバーに保存した数百万の画像を、ディレクトリ構成を保ちながら Cloud Storage へ定期転送したい。社内にエージェントを配置でき、個別のコピー処理の開発を避けたい。何を使いますか？",
+        "choices": [
+          "Datastream の変更データキャプチャ",
+          "Storage Transfer Service のエージェント方式",
+          "BigQuery の連携クエリ",
+          "Cloud Scheduler だけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "データベースの変更を扱う仕組みです。",
+          "ファイルシステムからの転送をスケジュールして管理できます。",
+          "画像ファイルの定期コピーは行いません。",
+          "起動のタイミングは指定できますが転送処理は別途必要です。"
+        ],
+        "reference": "https://docs.cloud.google.com/storage-transfer/docs/overview"
+      },
+      {
+        "number": 65,
+        "category": "データ処理システムの設計",
+        "prompt": "センサーのイベントは既に BigQuery の表と互換性のある形式です。複雑な変換は不要で、Pub/Sub から自前の受信プログラムを常時動かさずに表へ書き込みたい。どの購読方式が適切ですか？",
+        "choices": [
+          "通常のプル購読だけ",
+          "Cloud Storage サブスクリプションだけ",
+          "BigQuery サブスクリプション",
+          "HTTP プッシュ購読だけ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "取得して書き込む処理が必要です。",
+          "書き込み先はバケットです。",
+          "指定した表にサービスが直接書き込みます。",
+          "リクエストを受けて表に書く処理が必要です。"
+        ],
+        "reference": "https://docs.cloud.google.com/pubsub/docs/bigquery"
+      },
+      {
+        "number": 66,
+        "category": "データ処理システムの設計",
+        "prompt": "広告部門が Google 広告のレポートを毎日 BigQuery に取り込み、過去の対象日も再取得したい。独自の API 連携を保守せずに済む機能は？",
+        "choices": [
+          "BigQuery Data Transfer Service の Google 広告転送",
+          "既存表に対する SQL の定期集計だけ",
+          "Cloud Billing のエクスポート",
+          "手作業での CSV 保存"
+        ],
+        "correct": 0,
+        "reasons": [
+          "対応するレポートの定期取り込みと過去分の転送を管理できます。",
+          "元の広告レポートを取得できません。",
+          "クラウド利用料金と広告の成果指標は別です。",
+          "日次の自動取り込みになりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/dts-introduction"
+      },
+      {
+        "number": 67,
+        "category": "データの取り込みと処理",
+        "prompt": "注文イベントの JSON 本文にだけ地域コードがあります。Pub/Sub の購読フィルタで配信前に地域別に分けたい。発行側で行う変更は？",
+        "choices": [
+          "本文の先頭に地域コードを移す",
+          "地域コードをメッセージ属性にも設定する",
+          "地域コードを順序キーだけに使う",
+          "本文の文字コードを変更する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "先頭でも本文はフィルタの対象外です。",
+          "購読フィルタは属性を条件にできます。",
+          "配信順を決めてもフィルタ用の属性にはなりません。",
+          "属性がなければ地域で判定できません。"
+        ],
+        "reference": "https://docs.cloud.google.com/pubsub/docs/subscription-message-filter"
+      },
+      {
+        "number": 68,
+        "category": "データの取り込みと処理",
+        "prompt": "同じリージョンで受信する Pub/Sub の購読で、確認応答が成功した後に同じメッセージ ID が再配信されない保証を使いたい。どの設計が合いますか？",
+        "choices": [
+          "プッシュ購読に切り替えるだけ",
+          "保持期間を短くする",
+          "発行時に順序キーを指定する",
+          "プル購読で exactly-once delivery を有効にする"
+        ],
+        "correct": 3,
+        "reasons": [
+          "この保証を利用できるのはプル方式です。",
+          "確認応答の成功に基づく配信保証にはなりません。",
+          "順序の制御と再配信防止は別です。",
+          "同一リージョンで確認応答に成功したメッセージの再配信を防ぎます。"
+        ],
+        "reference": "https://docs.cloud.google.com/pubsub/docs/exactly-once-delivery"
+      },
+      {
+        "number": 69,
+        "category": "データの取り込みと処理",
+        "prompt": "複数チームが同じ Dataflow 処理を異なる入出力先で実行します。パイプラインと依存ライブラリをコンテナにまとめ、実行時パラメータで起動したい。何を配布しますか？",
+        "choices": [
+          "Flex テンプレートの仕様と対応するコンテナイメージ",
+          "処理結果の CSV だけ",
+          "ジョブの監視画面の URL",
+          "入力スキーマだけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "実行環境をイメージ化し、起動時に設定値を渡せます。",
+          "プログラムが含まれません。",
+          "実行環境は再構築されません。",
+          "処理ロジックとライブラリを渡せません。"
+        ],
+        "reference": "https://docs.cloud.google.com/dataflow/docs/guides/templates/using-flex-templates"
+      },
+      {
+        "number": 70,
+        "category": "データの取り込みと処理",
+        "prompt": "Cloud Storage の注文データを BigQuery の改行区切り JSON として一括ロードします。各注文は明細配列を持ちます。どのファイル構造が合いますか？",
+        "choices": [
+          "全注文を一つの巨大な配列で囲む",
+          "1行に1注文の JSON オブジェクトを置き、明細はその中の配列にする",
+          "注文を字下げして複数行に分ける",
+          "先頭に CSV の見出し行を置く"
+        ],
+        "correct": 1,
+        "reasons": [
+          "行ごとの注文オブジェクトになりません。",
+          "注文単位の行境界と明細の階層を保てます。",
+          "1行1オブジェクトの要件を満たしません。",
+          "先頭行が JSON オブジェクトになりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-json"
+      },
+      {
+        "number": 71,
+        "category": "データの取り込みと処理",
+        "prompt": "毎日届く CSV で、商品コードの先頭のゼロが自動判定後に消えました。将来は英字も入ります。数値だけの日にも値を保つ方法は？",
+        "choices": [
+          "整数として保存し後で文字列に戻す",
+          "自動判定を毎日やり直す",
+          "小数型に変える",
+          "スキーマで商品コードを STRING に固定する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "失われたゼロの個数は復元できません。",
+          "数字だけの日には再び数値と判定され得ます。",
+          "英字を含むコードに対応できません。",
+          "数値への変換を避け、先頭のゼロや英字を保持できます。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/schema-detect"
+      },
+      {
+        "number": 72,
+        "category": "データの保存",
+        "prompt": "研究データの配布元は Cloud Storage の保存料を負担します。ダウンロードに伴うリクエスト料とデータ転送料は各利用機関が指定する課金プロジェクトに請求したい。必要な権限がある場合の設定は？",
+        "choices": [
+          "ファイルごとに研究機関のラベルを付与",
+          "全機関に閲覧権限だけ付与",
+          "Requester Pays を有効化",
+          "保持ポリシーを設定"
+        ],
+        "correct": 2,
+        "reasons": [
+          "分類だけでは請求先は変わりません。",
+          "閲覧できても料金負担は切り替わりません。",
+          "リクエストに利用機関の課金プロジェクトを指定できます。",
+          "削除の制限と請求先の指定は別です。"
+        ],
+        "reference": "https://docs.cloud.google.com/storage/docs/requester-pays"
+      },
+      {
+        "number": 73,
+        "category": "データの保存",
+        "prompt": "Bigtable でセルの旧版を片付けます。30日を過ぎ、かつ最新3版にも含まれない場合だけ削除対象にしたい。期間と版数のガベージコレクション規則をどう組み合わせますか？",
+        "choices": [
+          "和集合で結ぶ",
+          "期間の規則だけ使う",
+          "版数の規則だけ使う",
+          "積集合で結ぶ"
+        ],
+        "correct": 3,
+        "reasons": [
+          "片方だけに当てはまる版も対象になります。",
+          "更新の少ないセルで最新3版まで対象になり得ます。",
+          "新しい4版目も対象になります。",
+          "二つの削除条件を両方満たす版だけが対象です。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigtable/docs/garbage-collection"
+      },
+      {
+        "number": 74,
+        "category": "データの保存",
+        "prompt": "分析途中の BigQuery 表を1週間後の指定時刻に自動削除します。同じデータセットのほかの表は残します。最小の設定は？",
+        "choices": [
+          "データセットの既定の有効期限を今から変更",
+          "ビューから対象表を外す",
+          "対象テーブルの有効期限を指定",
+          "表の説明欄に削除予定日を書く"
+        ],
+        "correct": 2,
+        "reasons": [
+          "作成済みの対象表には反映されません。",
+          "表は保存されたままです。",
+          "この表だけに削除予定時刻を設定できます。",
+          "自動削除は実行されません。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/managing-tables"
+      },
+      {
+        "number": 75,
+        "category": "分析用データの準備",
+        "prompt": "支店ごとに最高売上の担当者を同率なら全員残します。BigQuery で支店別に売上降順の RANK を計算済みです。同じ SELECT 内で使う条件は？",
+        "choices": [
+          "WHERE で計算後の順位を指定",
+          "QUALIFY で順位が1の行を残す",
+          "全体に LIMIT 1 を指定",
+          "ROW_NUMBER を使い1番だけを残す"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ウィンドウ関数より先に評価されます。",
+          "ウィンドウ関数の計算後に各支店の同率首位も抽出できます。",
+          "支店ごとに全員は残りません。",
+          "同率でも1人だけに絞られます。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax"
+      },
+      {
+        "number": 76,
+        "category": "分析用データの準備",
+        "prompt": "毎日1行ある売上表で、各日の直近7日間の平均を表示します。当日を含み、少なくとも7日分あるときの AVG の窓は？",
+        "choices": [
+          "日付昇順で6行前から現在行まで",
+          "日付昇順で7行前から現在行まで",
+          "日付昇順で7行前から1行前まで",
+          "先頭行から現在行まで"
+        ],
+        "correct": 0,
+        "reasons": [
+          "過去6日と当日の計7日です。",
+          "当日を含めると8日です。",
+          "当日が含まれません。",
+          "日数が増えると累積平均になります。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls"
+      },
+      {
+        "number": 77,
+        "category": "分析用データの準備",
+        "prompt": "日ごとの訪問者データから任意の期間のユニーク人数を概算します。同じ人が別の日にも訪れます。元の ID 一覧を毎回読み直さず、重複も考慮できる保存方法は？",
+        "choices": [
+          "日別の人数を単純合計",
+          "日別人数の最大値を取る",
+          "日ごとに HLL++ スケッチを作り期間分を統合",
+          "日別の概算人数だけを足す"
+        ],
+        "correct": 2,
+        "reasons": [
+          "複数日来た人を重複して数えます。",
+          "ほかの日だけ訪れた人を反映できません。",
+          "集合を要約した情報をマージして異なる ID の数を推定できます。",
+          "概算値だけでは日をまたぐ重複を扱えません。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/hll_functions"
+      },
+      {
+        "number": 78,
+        "category": "運用と自動化",
+        "prompt": "同じ BigQuery クエリの再実行だけが非常に速くなりました。結果キャッシュの利用有無をジョブ履歴から直接判定する列は？",
+        "choices": [
+          "creation_time",
+          "cache_hit",
+          "user_email",
+          "statement_type"
+        ],
+        "correct": 1,
+        "reasons": [
+          "開始前の作成日時です。",
+          "保存済みの結果が使われたかを示します。",
+          "実行した主体を示します。",
+          "SQL 文の種類を表します。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/information-schema-jobs"
+      },
+      {
+        "number": 79,
+        "category": "運用と自動化",
+        "prompt": "BigQuery のオンデマンド分析で、大きな結合を実行する前に SQL の妥当性と推定処理バイト数を調べたい。結果データは不要です。使う方法は？",
+        "choices": [
+          "ドライラン",
+          "通常の実行後に履歴を調べる",
+          "出力行数を10行に制限して実行",
+          "バッチ優先度で投入"
+        ],
+        "correct": 0,
+        "reasons": [
+          "本処理を実行せずに検証と処理量の見積もりができます。",
+          "処理が既に実行されます。",
+          "実際の読み取りを伴い得ます。",
+          "実行の優先度を変えても見積もり専用にはなりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/running-queries"
+      },
+      {
+        "number": 80,
+        "category": "運用と自動化",
+        "prompt": "Dataflow の店舗別加算で全取引の8割が1店舗に集中しています。特定キーの処理が遅く、ワーカーを追加しても改善しません。加算は順序に依存しません。何を変えますか？",
+        "choices": [
+          "ワーカーの上限だけ増やし続ける",
+          "最大店舗の取引を間引く",
+          "店舗ごとの合計を平均に変える",
+          "集中するキーを複数に分けて部分集計し、最後に店舗単位で合算"
+        ],
+        "correct": 3,
+        "reasons": [
+          "単一キーへの集中は解消されません。",
+          "集計対象が減り正しい合計になりません。",
+          "必要な指標が変わります。",
+          "同じ店舗の処理を並列化しつつ合計を保てます。"
+        ],
+        "reference": "https://docs.cloud.google.com/dataflow/docs/guides/troubleshoot-bottlenecks"
       }
     ]
   }
