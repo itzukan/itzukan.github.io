@@ -760,6 +760,386 @@ window.itzukanIpaEditions = {
           "事後の点検では適用前の防止になりません。"
         ],
         "reference": "https://developer.hashicorp.com/terraform/cloud-docs/policy-enforcement"
+      },
+      {
+        "number": 41,
+        "category": "構成の記述",
+        "prompt": "ローカルでTerraformの計画を確認します。ルートモジュールで定義した店舗数に、毎回ファイル名を指定せず値を渡したい。作業ディレクトリで標準のCLIが自動で読み込む変数定義ファイルは？",
+        "choices": [
+          "shops.tfvars",
+          "shops.auto.tfvars",
+          "shops.txt",
+          "shops.json"
+        ],
+        "correct": 1,
+        "reasons": [
+          "任意の名前に.tfvarsを付けただけではファイルの指定が必要です。",
+          ".auto.tfvarsで終わる変数定義ファイルは自動で読み込まれます。",
+          "通常のテキストファイルは自動読込の対象外です。",
+          "JSON形式なら自動読込の命名規則に合う.auto.tfvars.jsonなどを使います。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/language/values/variables"
+      },
+      {
+        "number": 42,
+        "category": "IaCとTerraform",
+        "prompt": "同じディレクトリにあるmain.tfから、通信設定だけをnetwork.tfへ移しました。通常の.tfファイルでブロックの中身は同じです。Terraformでの扱いは？",
+        "choices": [
+          "main.tfだけを読む",
+          "networkという子モジュールができる",
+          "両方を一つのモジュールとして読む",
+          "ファイルごとにstateを分ける"
+        ],
+        "correct": 2,
+        "reasons": [
+          "main.tfという名前に特別な読込指定はありません。",
+          "ファイルを分けるだけでは子モジュールにはなりません。",
+          "同一ディレクトリの構成ファイルはまとめて評価されます。",
+          "ファイルの境界で状態の保存先は分かれません。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/language/files"
+      },
+      {
+        "number": 43,
+        "category": "構成の記述",
+        "prompt": "店舗コードを重複なく持ちたい。順番は不要で、各要素は文字列です。型自体が重複を取り除くものは？",
+        "choices": [
+          "set(string)",
+          "list(string)",
+          "map(string)",
+          "string"
+        ],
+        "correct": 0,
+        "reasons": [
+          "集合では同じ値が一つにまとまります。",
+          "順序を持ち、重複も許します。",
+          "キーは一意でも異なるキーの値は重複できます。",
+          "文字列一つを表す型です。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/language/expressions/types"
+      },
+      {
+        "number": 44,
+        "category": "構成の記述",
+        "prompt": "支店オブジェクトのリストから、営業中の支店だけを選び、支店名のリストを作りたい。リソースは増やしません。適する式は？",
+        "choices": [
+          "リスト全体のlength",
+          "リソースのcount",
+          "全支店を名前順に並べるだけの式",
+          "ifで要素を絞るfor式"
+        ],
+        "correct": 3,
+        "reasons": [
+          "要素数しか返しません。",
+          "リソースの個数を指定する引数です。",
+          "休業中の支店も残ります。",
+          "条件を満たす要素を選び、名前に変換できます。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/language/expressions/for"
+      },
+      {
+        "number": 45,
+        "category": "構成の記述",
+        "prompt": "共通タグの部署は営業、案件タグの部署は開発です。mergeに共通タグ、案件タグの順で渡すと、同じキーの部署はどうなりますか？",
+        "choices": [
+          "営業になる",
+          "開発になる",
+          "営業と開発の配列になる",
+          "必ず重複エラーになる"
+        ],
+        "correct": 1,
+        "reasons": [
+          "先頭の値を優先する規則ではありません。",
+          "同じキーには後から渡した値が優先されます。",
+          "値は自動で配列にまとめられません。",
+          "キーの重複には上書き規則があります。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/language/functions/merge"
+      },
+      {
+        "number": 46,
+        "category": "構成の記述",
+        "prompt": "同じ仕様の端末をcountで3台定義します。表示用の番号を1、2、3としたい場合に使う式は？",
+        "choices": [
+          "count.index",
+          "count.index + 3",
+          "各端末で固定値3を使う",
+          "count.index + 1"
+        ],
+        "correct": 3,
+        "reasons": [
+          "0、1、2になります。",
+          "3、4、5になります。",
+          "全台が同じ番号になります。",
+          "インデックスは0から始まるので1を加えます。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/language/meta-arguments/count"
+      },
+      {
+        "number": 47,
+        "category": "構成の記述",
+        "prompt": "構成に入力変数regionとローカル値regionがあります。入力値を加工して作ったローカル値を別の式から参照するには？",
+        "choices": [
+          "var.region",
+          "locals.region",
+          "local.region",
+          "module.region"
+        ],
+        "correct": 2,
+        "reasons": [
+          "加工前の入力変数を指します。",
+          "ブロック名をそのまま参照には使えません。",
+          "定義はlocalsブロックでも参照の接頭辞は単数形です。",
+          "子モジュールの参照に使う形式です。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/language/expressions/references"
+      },
+      {
+        "number": 48,
+        "category": "モジュール",
+        "prompt": "親の構成ファイルと同じディレクトリ内にmodules/storeというサブディレクトリがあります。このローカルモジュールを相対パスで指定するsourceの値は？",
+        "choices": [
+          "../modules/store",
+          "./modules/store",
+          "/modules/store",
+          "./modules/store/main.tf"
+        ],
+        "correct": 1,
+        "reasons": [
+          "一つ上の階層を起点にします。",
+          "先頭の./で現在のモジュールからの相対パスを表します。",
+          "ルートを起点にした絶対パスです。",
+          "モジュールは個別ファイルではなくディレクトリを指定します。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/language/modules/sources"
+      },
+      {
+        "number": 49,
+        "category": "モジュール",
+        "prompt": "社内モジュールの使い方を、利用者が独立した構成として試せる形で同梱します。標準的な配置場所は？",
+        "choices": [
+          "examples/の下に用途別のディレクトリを置く",
+          "モジュール本体のmain.tfに利用例のリソースを追加する",
+          ".terraform/にだけ保存する",
+          "変数の説明欄だけに書く"
+        ],
+        "correct": 0,
+        "reasons": [
+          "利用例を本体と分け、入力と呼び出し方を示せます。",
+          "本体を使うたびに例のリソースも構成に入ります。",
+          "初期化で管理されるローカル作業用の領域です。",
+          "説明は読めますが、独立した構成として試せません。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/language/modules/develop/structure"
+      },
+      {
+        "number": 50,
+        "category": "Terraformの基礎",
+        "prompt": "複数の親から利用される子モジュールが、プロバイダーの2.4.0から使える機能を必要とします。互換性のある上位版も許し、上限の管理を親に任せる制約は？",
+        "choices": [
+          "= 2.4.0",
+          ">= 2.4.0",
+          "< 2.4.0",
+          "~> 2.4.0"
+        ],
+        "correct": 1,
+        "reasons": [
+          "この版以外を許しません。",
+          "必要な最低版だけを指定します。",
+          "必要な機能がない版だけになります。",
+          "2.5.0以降も除外する上限が入ります。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/language/providers/requirements"
+      },
+      {
+        "number": 51,
+        "category": "Terraformの基礎",
+        "prompt": "terraformブロック内でCLI本体のバージョン制約を入力変数から切り替えようとしています。構成を読み込む段階で必要なこの値をどう記述しますか？",
+        "choices": [
+          "ローカル値から取得する",
+          "子モジュールの出力を使う",
+          "データソースから取得する",
+          "制約をリテラルの文字列で書く"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ローカル値も評価が必要です。",
+          "子の評価結果を初期設定には使えません。",
+          "プロバイダー経由の取得より前に設定が必要です。",
+          "terraformブロックでは入力変数などへの参照は使えません。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/language/terraform"
+      },
+      {
+        "number": 52,
+        "category": "インフラの保守",
+        "prompt": "承認担当者が、保存済みの実行計画ファイルを人が読める形式で確認します。新しい計画を作らずに使うコマンドは？",
+        "choices": [
+          "terraform showにそのファイルを指定する",
+          "terraform planで計画を作り直す",
+          "terraform output",
+          "terraform validate"
+        ],
+        "correct": 0,
+        "reasons": [
+          "保存した計画の差分を表示できます。",
+          "別の時点の計画となる可能性があります。",
+          "状態にある出力値を表示します。",
+          "構成の整合性を検査する機能です。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/cli/commands/show"
+      },
+      {
+        "number": 53,
+        "category": "インフラの保守",
+        "prompt": "ルートモジュールが公開する文字列の出力値store_codeだけを、引用符を付けずに社内ツールで受け取りたい。機密値は含みません。適するコマンドは？",
+        "choices": [
+          "terraform output -json store_code",
+          "terraform output",
+          "terraform output -raw store_code",
+          "terraform state list"
+        ],
+        "correct": 2,
+        "reasons": [
+          "文字列はJSON形式で引用符が付きます。",
+          "全出力が名前付きで表示されます。",
+          "指定した単純な値を生の文字列として表示します。",
+          "管理対象のアドレスが並びます。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/cli/commands/output"
+      },
+      {
+        "number": 54,
+        "category": "インフラの保守",
+        "prompt": "親と子でプロバイダーのバージョン制約が合いません。構成内のどのモジュールがどのプロバイダーを必要としているか、ツリーで確認するには？",
+        "choices": [
+          "terraform providers",
+          "terraform version",
+          "terraform fmt",
+          "terraform output"
+        ],
+        "correct": 0,
+        "reasons": [
+          "モジュールごとのプロバイダー要件を調べられます。",
+          "バージョン情報だけでは要求元の階層が分かりません。",
+          "設定ファイルの書式を整えます。",
+          "ルートの出力値が対象です。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/cli/commands/providers"
+      },
+      {
+        "number": 55,
+        "category": "stateの管理",
+        "prompt": "チームがリモートバックエンドを使っています。通常の保存時に通信障害が発生し、Terraformが新しいstateをローカルに退避したと報告しました。まず守るべき情報は？",
+        "choices": [
+          "共有側のstateだけを最新版とみなす",
+          "構成ファイルの書式だけを記録する",
+          "退避されたstateを制限された場所で保全し、共有側との整合を確認する",
+          "ロックファイルだけを保存する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "失敗した更新が反映されていない可能性があります。",
+          "実際のリソースと構成の対応を保持できません。",
+          "書き込み失敗時に最新の状態がローカルだけに残る場合があります。",
+          "依存関係の版とstateの内容は異なります。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/language/state/backends"
+      },
+      {
+        "number": 56,
+        "category": "stateの管理",
+        "prompt": "同じバックエンドのTerraform CLIワークスペースを部署ごとに分ける案があります。部署ごとに異なる認証情報と独立したアクセス制御が必須です。設計レビューでの判断は？",
+        "choices": [
+          "ワークスペース名を部署名にすれば十分",
+          "別のバックエンド構成など、権限を独立管理できる単位に分ける",
+          "変数の初期値を部署ごとに変えれば十分",
+          "構成ファイルを部署名で分ければ十分"
+        ],
+        "correct": 1,
+        "reasons": [
+          "命名だけではアクセスは制限されません。",
+          "同じバックエンドのCLIワークスペースだけでは必要な権限境界を作れません。",
+          "入力の違いは認可の仕組みではありません。",
+          "ファイル名から権限境界は生まれません。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/language/state/workspaces"
+      },
+      {
+        "number": 57,
+        "category": "HCP Terraform",
+        "prompt": "HCP Terraformで共通基盤の変更が正常に適用された後にだけ、関連するアプリ用ワークスペースの実行をキューに入れたい。どの機能を使いますか？",
+        "choices": [
+          "両方の変数セットを共通化する",
+          "両方の計画を同時刻に予約する",
+          "下流から上流へ逆向きにトリガーを設定する",
+          "アプリ側の実行トリガーに共通基盤を上流として登録する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "設定値の共有で実行順は決まりません。",
+          "上流の成功を条件にできません。",
+          "起点と実行先が逆になります。",
+          "上流の適用成功を契機に下流の実行を開始できます。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/settings/run-triggers"
+      },
+      {
+        "number": 58,
+        "category": "HCP Terraform",
+        "prompt": "HCP Terraformで担当者が画面を開き続けずに、対象ワークスペースの実行エラーを知りたい。実行ルールは変えません。適する設定は？",
+        "choices": [
+          "正常終了だけを通知する",
+          "実行履歴を手動で確認する",
+          "通知で実行エラーのイベントを選ぶ",
+          "変数セットに担当部署を追加する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "エラー発生時には通知対象になりません。",
+          "担当者が見に行く必要があります。",
+          "対象の状態変化を指定した通知先に知らせられます。",
+          "値を登録しても通知は設定されません。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/settings/notifications"
+      },
+      {
+        "number": 59,
+        "category": "HCP Terraform",
+        "prompt": "承認した社内ネットワークモジュールを一般公開せず、複数チームが版を選んで再利用できるカタログをHCP Terraformで提供したい。何を使いますか？",
+        "choices": [
+          "公開レジストリへの一般公開",
+          "ワークスペースの実行履歴",
+          "共通変数セット",
+          "プライベートレジストリ"
+        ],
+        "correct": 3,
+        "reasons": [
+          "社内限定という要件を満たしません。",
+          "実行記録はモジュール配布用のカタログではありません。",
+          "共有できるのは設定値で、モジュール本体ではありません。",
+          "組織内でモジュールを共有し、版を管理できます。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/cloud-docs/registry"
+      },
+      {
+        "number": 60,
+        "category": "HCP Terraform",
+        "prompt": "一つのGitリポジトリの直下に複数部門の構成があり、販売部のルートモジュールはsales/prodにあります。HCP Terraformでその場所を実行の起点にする設定は？",
+        "choices": [
+          "作業ディレクトリをsales/prodにする",
+          "ワークスペースの表示名をsalesにする",
+          "通知の対象を販売部にする",
+          "ブランチ名だけをprodにする"
+        ],
+        "correct": 0,
+        "reasons": [
+          "指定したサブディレクトリでTerraformが実行されます。",
+          "表示名は実行場所を指定しません。",
+          "連絡先だけが変わります。",
+          "ブランチの指定だけではその中のディレクトリは選べません。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/settings/vcs"
       }
     ]
   }
