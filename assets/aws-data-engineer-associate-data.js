@@ -1520,6 +1520,386 @@ window.itzukanIpaEditions = {
           "テーブル定義の更新を扱い、ジョブの暗号化は指定しない。"
         ],
         "reference": "https://docs.aws.amazon.com/glue/latest/dg/encryption-security-configuration.html"
+      },
+      {
+        "number": 81,
+        "category": "データの取り込みと変換",
+        "prompt": "DynamoDB の注文表でポイントインタイムリカバリが有効になっている。復元可能期間に含まれる昨日の正午時点の全件を、元の表の読み取り容量を消費せずに S3 へ出力したい。どれを使うか。",
+        "choices": [
+          "DynamoDB の S3 へのフルエクスポートで時点を指定する",
+          "現在の表を並列 Scan する",
+          "今日から DynamoDB Streams を有効にする",
+          "昨日の正午以降の増分だけをエクスポートする"
+        ],
+        "correct": 0,
+        "reasons": [
+          "復元可能期間内の指定時点の全件を、テーブルの読み取り容量を消費せずに書き出せる。",
+          "現在の表を読み取るため容量を消費し、昨日の状態にも戻らない。",
+          "有効化前の全件の状態は得られない。",
+          "変更のなかった項目が含まれず、指定時点の全件にはならない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataExport.HowItWorks.html"
+      },
+      {
+        "number": 82,
+        "category": "データの取り込みと変換",
+        "prompt": "海外の撮影拠点から遠方の単一リージョンにある S3 汎用バケットへ大容量の動画を送る。既存の保存先は変えず、近くのエッジ拠点から AWS のネットワークを利用する方式を試したい。",
+        "choices": [
+          "S3 クロスリージョンレプリケーション",
+          "S3 Transfer Acceleration",
+          "S3 Intelligent-Tiering",
+          "S3 バージョニング"
+        ],
+        "correct": 1,
+        "reasons": [
+          "格納済みのデータを別リージョンに複製するための機能である。",
+          "専用の転送先を使い、最寄りのエッジロケーションを経由してバケットに転送できる。",
+          "格納後のアクセス頻度に応じた階層管理で、アップロード経路は変わらない。",
+          "過去の版を保持する機能であり転送経路は変更しない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html"
+      },
+      {
+        "number": 83,
+        "category": "データの取り込みと変換",
+        "prompt": "社内の NFS ファイルサーバーから S3 に毎晩データを取り込みたい。エージェントを設置でき、転送のスケジュールと整合性検証をマネージドサービスに任せたい。",
+        "choices": [
+          "AWS DMS の変更データキャプチャ",
+          "S3 Inventory",
+          "AWS Glue クローラー",
+          "AWS DataSync"
+        ],
+        "correct": 3,
+        "reasons": [
+          "データベース変更の取得を目的とし、一般の NFS ファイル同期とは異なる。",
+          "既にバケットにあるオブジェクトの一覧を生成する。",
+          "スキーマの調査が目的で、ファイルの定期コピーを管理しない。",
+          "NFS と S3 の間の転送タスクを設定し、定期実行やデータの検証を行える。"
+        ],
+        "reference": "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+      },
+      {
+        "number": 84,
+        "category": "データの取り込みと変換",
+        "prompt": "Glue Data Catalog に日付別のパーティションが登録済みである。Glue の Spark ジョブで前日分だけを読みたい。S3 の不要なファイルを読み込む前に対象を限定するにはどうするか。",
+        "choices": [
+          "全件をメモリに読み込んでから前日分を抽出する",
+          "出力ファイルを日付別にする",
+          "カタログから読む際に push_down_predicate で日付の条件を指定する",
+          "変換後のデータを日付で並べ替える"
+        ],
+        "correct": 2,
+        "reasons": [
+          "不要なファイルの読み取りが先に発生する。",
+          "保存先を分けても入力時の走査量は減らない。",
+          "登録済みのパーティション情報を使って読み込み対象を絞れる。",
+          "処理順は変わるが入力時の対象は変わらない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-pushdown.html"
+      },
+      {
+        "number": 85,
+        "category": "データの取り込みと変換",
+        "prompt": "Redshift から UNLOAD で集計結果を S3 に分割出力する。後続の処理に、今回書き出したファイルの URL 一覧を出力時に渡したい。どのオプションを使うか。",
+        "choices": [
+          "MANIFEST",
+          "HEADER",
+          "DELIMITER",
+          "GZIP"
+        ],
+        "correct": 0,
+        "reasons": [
+          "出力されたファイルを列挙したマニフェストを生成できる。",
+          "各ファイルに列名の行を追加する設定である。",
+          "出力する項目の区切り文字を指定する。",
+          "出力データを圧縮するがファイルの一覧を生成しない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/redshift/latest/dg/r_UNLOAD.html"
+      },
+      {
+        "number": 86,
+        "category": "データの取り込みと変換",
+        "prompt": "Kinesis Data Streams の注文イベントを Redshift に低遅延で取り込みたい。S3 への中間ファイル出力を省き、Redshift 側でストリームを直接取り込む方法はどれか。",
+        "choices": [
+          "S3 の日次ファイルに対する COPY を予約する",
+          "UNLOAD でイベントを書き出す",
+          "ストリーミング取り込み用のマテリアライズドビューを作成する",
+          "既存の売上表をデータ共有する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "中間保存と日次処理が必要になる。",
+          "Redshift から外部へ出力する方向の処理である。",
+          "外部スキーマでストリームを参照し、ビューの更新によりイベントを取り込める。",
+          "保存済みの表は共有できるが新しいイベントをストリームから取得しない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/redshift/latest/dg/materialized-view-streaming-ingestion.html"
+      },
+      {
+        "number": 87,
+        "category": "データの取り込みと変換",
+        "prompt": "Step Functions の JSONPath を使う処理で、タスクの応答から必要な集計件数だけを抜き出し、ResultPath で元の入力に結合する前に結果を整形したい。",
+        "choices": [
+          "InputPath",
+          "ResultSelector",
+          "Parameters",
+          "OutputPath"
+        ],
+        "correct": 1,
+        "reasons": [
+          "タスク実行前の入力に作用するため、まだ応答は存在しない。",
+          "タスク結果を選択・整形してから ResultPath の処理に渡せる。",
+          "タスクへ渡す引数を組み立てるための指定である。",
+          "結果と入力を結合した後に出力範囲を絞るため、指定した順序にならない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/step-functions/latest/dg/input-output-inputpath-params.html"
+      },
+      {
+        "number": 88,
+        "category": "データストア管理",
+        "prompt": "Athena の通常の Hive 外部表に INSERT INTO で毎分数行ずつ追記したところ、S3 に小さなファイルが急増した。原因と改善策の組み合わせはどれか。",
+        "choices": [
+          "既存ファイルの末尾に追記されるので、実行回数を増やす",
+          "検索結果のキャッシュが原因なので再利用を無効にする",
+          "テーブル名が短いため名前を長くする",
+          "実行ごとに新しいファイルが作られるので、複数回分をまとめて追記する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "新規ファイルの生成が増え、目的に反する。",
+          "参照結果の再利用は対象表の追記ファイルをまとめない。",
+          "テーブル名の長さと書き込みファイル数は関係しない。",
+          "既存ファイルに直接書き足す方式ではないため、書き込み回数の削減が有効である。"
+        ],
+        "reference": "https://docs.aws.amazon.com/athena/latest/ug/insert-into.html"
+      },
+      {
+        "number": 89,
+        "category": "データストア管理",
+        "prompt": "稼働中の DynamoDB テーブルにグローバルセカンダリインデックスを追加した。既存データの取り込み中で状態は CREATING である。新しいインデックスを使う検索への切り替え時点はいつか。",
+        "choices": [
+          "インデックスの状態が ACTIVE になった後",
+          "作成要求が受理された直後",
+          "既存データの取り込みが始まった直後",
+          "元テーブルの状態だけが ACTIVE になったとき"
+        ],
+        "correct": 0,
+        "reasons": [
+          "構築が完了し ACTIVE になればインデックスを検索できる。",
+          "作成処理の受付は構築完了を意味しない。",
+          "バックフィル中はまだインデックスに対して Query を実行できない。",
+          "元テーブルとは別にインデックスの状態を確認する必要がある。"
+        ],
+        "reference": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.OnlineOps.html"
+      },
+      {
+        "number": 90,
+        "category": "データストア管理",
+        "prompt": "同じリージョンの別アカウントの S3 バケットに、今後届く請求データを非同期で自動複製したい。両バケットのバージョニングと必要な権限は設定済みである。",
+        "choices": [
+          "クロスリージョンレプリケーション（CRR）",
+          "S3 アクセスポイント",
+          "ライフサイクルの移行ルール",
+          "同一リージョンレプリケーション（SRR）"
+        ],
+        "correct": 3,
+        "reasons": [
+          "異なるリージョン間の複製に使う。",
+          "同じデータへの入口を作るが別バケットにコピーは残らない。",
+          "保存クラスを変更する設定で、別アカウントのバケットに複製しない。",
+          "同じリージョン内の別バケットへ新規オブジェクトを複製できる。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html"
+      },
+      {
+        "number": 91,
+        "category": "データストア管理",
+        "prompt": "同じリージョンの二つの Redshift クラスターで、集計チームが管理する最新の表を別の分析チームから参照したい。チームごとに計算資源を分け、定期コピーも省くにはどうするか。",
+        "choices": [
+          "毎晩スナップショットを復元する",
+          "S3 に書き出して別クラスターへ再ロードする",
+          "Redshift データ共有を使う",
+          "全員が同じクラスターへ接続する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "復元時点のコピーになるため以降の更新は反映されない。",
+          "コピー処理とその実行管理が必要になる。",
+          "データを複製せずに別のクラスターの計算資源から共有データを参照できる。",
+          "データは共通になるが計算資源を分ける条件を満たさない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/redshift/latest/dg/datashare-overview.html"
+      },
+      {
+        "number": 92,
+        "category": "データストア管理",
+        "prompt": "Glue Data Catalog に膨大な数の区画がある。GetPartitions に地域と日付の条件を指定しても、区画メタデータの取得に時間がかかる。条件に合う区画の探索を速める仕組みはどれか。",
+        "choices": [
+          "よく使う条件に合わせたパーティションインデックス",
+          "ファイル本文の圧縮率を上げる",
+          "クローラーの実行を増やす",
+          "出力先のバケットを変更する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "索引を使って検索候補を絞り、全区画を取得してから選別する負担を減らせる。",
+          "データファイルのサイズを変えてもカタログの区画探索は改善しない。",
+          "登録頻度が上がっても検索用の索引は作られない。",
+          "処理後の保存先は入力のメタデータ探索に影響しない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/glue/latest/dg/partition-indexes.html"
+      },
+      {
+        "number": 93,
+        "category": "データ運用とサポート",
+        "prompt": "Athena に同じ集計を誤って二重に送信した。後から送信した実行の ID は分かっており、まだ実行中である。先の集計を残し、後の実行だけを中止する API はどれか。",
+        "choices": [
+          "GetQueryExecution",
+          "StopQueryExecution",
+          "GetQueryResults",
+          "ListQueryExecutions"
+        ],
+        "correct": 1,
+        "reasons": [
+          "実行の状態や統計を取得するだけで停止はしない。",
+          "対象の QueryExecutionId を指定してその実行の停止を要求できる。",
+          "結果を取得する操作で、実行の制御は行わない。",
+          "実行IDの一覧を返す操作である。"
+        ],
+        "reference": "https://docs.aws.amazon.com/athena/latest/APIReference/API_StopQueryExecution.html"
+      },
+      {
+        "number": 94,
+        "category": "データ運用とサポート",
+        "prompt": "Redshift のプロビジョニング済みメインクラスターで、現在実行中のクエリを調べたい。リーダーノードだけで完結する処理は対象外とする。どの表を見るか。",
+        "choices": [
+          "STL_LOAD_ERRORS",
+          "STL_CONNECTION_LOG",
+          "STL_VACUUM",
+          "STV_INFLIGHT"
+        ],
+        "correct": 3,
+        "reasons": [
+          "過去のロードエラーの記録が対象である。",
+          "接続の履歴であり、接続中でもクエリ実行中とは限らない。",
+          "テーブル整理の記録で通常の実行中クエリの一覧ではない。",
+          "クラスターで実行中のクエリを確認できる。リーダーノードだけの処理は含まない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/redshift/latest/dg/r_STV_INFLIGHT.html"
+      },
+      {
+        "number": 95,
+        "category": "データ運用とサポート",
+        "prompt": "AWS Organizations の複数アカウントにまたがり、S3 の保存容量やオブジェクト数の推移をバケット別に比較したい。独自の集計基盤を作らずに使えるダッシュボードはどれか。",
+        "choices": [
+          "S3 Inventory の単一レポート",
+          "S3 Storage Lens",
+          "CloudTrail イベント履歴",
+          "Glue ジョブ実行モニター"
+        ],
+        "correct": 1,
+        "reasons": [
+          "個別のオブジェクト一覧であり、組織全体の時系列ダッシュボードではない。",
+          "組織を対象にストレージの利用状況を集計し、バケットなどの単位で分析できる。",
+          "管理操作の記録が中心で、保管中の全データ量の推移は示さない。",
+          "変換ジョブの実行状況が対象で、組織内の保管量は集計しない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens.html"
+      },
+      {
+        "number": 96,
+        "category": "データ運用とサポート",
+        "prompt": "対応する Glue ジョブで、一時的な同時実行枠の不足時にすぐ失敗させず、空きが出るまでサービス側で待機させたい。どの設定を有効にするか。",
+        "choices": [
+          "ジョブブックマーク",
+          "スクリプトのログ出力",
+          "JobRunQueuingEnabled",
+          "出力ファイルの圧縮"
+        ],
+        "correct": 2,
+        "reasons": [
+          "過去の入力処理の進捗を管理し、実行枠の待機は制御しない。",
+          "診断情報は増えるが実行枠の割り当ては変わらない。",
+          "ジョブ実行のキューイングを有効にする。待機には上限があり、必ず開始できる保証ではない。",
+          "ジョブ開始後の書き込み方法で、開始待ちの設定ではない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-jobs-runs.html"
+      },
+      {
+        "number": 97,
+        "category": "データセキュリティとガバナンス",
+        "prompt": "Athena の一時的な分析用ワークグループで、利用者がクエリ結果用の S3 バケットを管理せず、結果へのアクセスをワークグループ単位の IAM 権限で管理したい。",
+        "choices": [
+          "Athena のマネージドクエリ結果を利用する",
+          "利用者ごとに結果用バケットを作成する",
+          "入力データの列だけを制限する",
+          "クエリ結果の再利用だけを有効にする"
+        ],
+        "correct": 0,
+        "reasons": [
+          "結果の保管を Athena に任せ、結果取得権限をワークグループ単位で制御できる。",
+          "各バケットのアクセス管理と保管管理が必要になる。",
+          "入力の参照範囲を変えても結果の保存方法は指定されない。",
+          "以前の結果を再利用する機能で、保管をサービス管理に変更するものではない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/athena/latest/ug/managed-results.html"
+      },
+      {
+        "number": 98,
+        "category": "データセキュリティとガバナンス",
+        "prompt": "別アカウントの取引先が S3 汎用バケットに納品する。バケット所有者がすべてのオブジェクトを所有し、ACL を無効にしてポリシーで管理するにはどれを選ぶか。",
+        "choices": [
+          "バケット所有者優先（Bucket owner preferred）",
+          "オブジェクトライター（Object writer）",
+          "バケット所有者の強制（Bucket owner enforced）",
+          "バケットのバージョニングだけを有効にする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ACL が有効で、書き込み時の指定によって所有者が変わる。",
+          "書き込んだアカウントがオブジェクトを所有する。",
+          "ACL が無効になり、他アカウントが書き込んだオブジェクトもバケット所有者が所有する。",
+          "履歴を残す設定で所有権の方式は変更しない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html"
+      },
+      {
+        "number": 99,
+        "category": "データセキュリティとガバナンス",
+        "prompt": "Redshift のデータベース監査で、接続の記録だけでなく利用者が実行しようとした SQL を実行前に記録したい。必要なパラメータも有効にする前提で、どのログを使うか。",
+        "choices": [
+          "接続ログ",
+          "ユーザーログ",
+          "VPC フローログ",
+          "ユーザーアクティビティログ"
+        ],
+        "correct": 3,
+        "reasons": [
+          "接続や切断の記録で、各 SQL の本文は対象ではない。",
+          "データベースユーザー定義の変更を記録する。",
+          "通信のメタデータで、データベースの SQL は記録しない。",
+          "各クエリを実行する前に記録する。ログには SQL が含まれるため閲覧先も制限する。"
+        ],
+        "reference": "https://docs.aws.amazon.com/redshift/latest/mgmt/db-auditing.html"
+      },
+      {
+        "number": 100,
+        "category": "データセキュリティとガバナンス",
+        "prompt": "S3 のデータを指定 VPC のエンドポイント経由でのみ参照する方針がある。経路と読み取り権限は整備済みで、Glue クローラーにも同じ通信経路を使わせたい。",
+        "choices": [
+          "クローラーの実行時刻を変更する",
+          "対象のサブネットとセキュリティグループを指定した Network 接続をクローラーに関連付ける",
+          "カタログのデータベース名を変更する",
+          "クローラーに追加の分類器を登録する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "開始時刻ではネットワーク経路を選べない。",
+          "指定した VPC 内のネットワーク設定で S3 にアクセスする構成にできる。",
+          "メタデータの保存先名で通信経路は決まらない。",
+          "ファイル形式の判定方法を変えても VPC の選択にはならない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/glue/latest/dg/connection-S3-VPC.html"
       }
     ]
   }
