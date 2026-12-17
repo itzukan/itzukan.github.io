@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "表記がそろわずラベル集計に使えません。"
         ],
         "reference": "https://docs.cloud.google.com/resource-manager/docs/creating-managing-labels"
+      },
+      {
+        "number": 61,
+        "category": "可観測性と障害調査",
+        "prompt": "障害が起きると失敗応答だけが数ミリ秒で返り、正常な応答は遅くなります。全体の平均応答時間が短くなった理由を調べるには？",
+        "choices": [
+          "応答時間を成功と失敗に分けて比較する",
+          "成功と失敗をまとめた平均だけを毎月計算する",
+          "最も速かった応答だけを抽出する",
+          "要求の総数だけを見る"
+        ],
+        "correct": 0,
+        "reasons": [
+          "速い失敗が全体平均を下げていても正常応答の遅延を把握できます。",
+          "集計期間を変えても速い失敗と正常応答が混ざります。",
+          "最小値では正常な処理の遅さを把握できません。",
+          "件数だけでは応答時間の違いが分かりません。"
+        ],
+        "reference": "https://sre.google/sre-book/monitoring-distributed-systems/"
+      },
+      {
+        "number": 62,
+        "category": "基盤とガバナンス",
+        "prompt": "GKEで毎週の更新時間帯は設定済みです。年末商戦の数日間だけ、対象となる自動アップグレードを避けるには？",
+        "choices": [
+          "ノードの上限数を増やす",
+          "通知先に販売担当を追加",
+          "商戦期間にメンテナンス除外を設定",
+          "毎週の時間帯を1時間ずらす"
+        ],
+        "correct": 2,
+        "reasons": [
+          "更新時期は指定できません。",
+          "通知だけでは更新時期は変わりません。",
+          "特定期間を通常の更新予定から除外できます。",
+          "商戦期間にも更新枠が残ります。"
+        ],
+        "reference": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/maintenance-windows-and-exclusions"
+      },
+      {
+        "number": 63,
+        "category": "基盤とガバナンス",
+        "prompt": "小規模チームがKubernetesで業務アプリを運用します。Podの要件は指定し、基盤ノードの準備や管理をできるだけGoogleに任せたい。最も適した方式は？",
+        "choices": [
+          "個別VMに直接アプリを配置",
+          "GKE Autopilot",
+          "自社管理VMにクラスタを構築",
+          "GKE Standardでノードプールを手動管理"
+        ],
+        "correct": 1,
+        "reasons": [
+          "Kubernetesで運用する要件から外れます。",
+          "ワークロードに合わせたノード管理をGoogleに任せられます。",
+          "基盤の準備や保守も自社が担当します。",
+          "ノードの構成管理が残ります。"
+        ],
+        "reference": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/autopilot-overview"
+      },
+      {
+        "number": 64,
+        "category": "基盤とガバナンス",
+        "prompt": "Terraformの共通モジュールを複数環境で使います。環境ごとに異なるプロジェクトIDを指定し忘れたとき、誤った既定先が選ばれない設計は？",
+        "choices": [
+          "本番IDを既定値にする",
+          "開発IDを既定値にする",
+          "説明文にだけ対象IDを書く",
+          "必須の入力変数にして既定値を設けない"
+        ],
+        "correct": 3,
+        "reasons": [
+          "省略時に本番が選ばれます。",
+          "検証環境で省略しても開発が選ばれます。",
+          "実際の入力を必須にできません。",
+          "呼び出し側に対象の明示を求められます。"
+        ],
+        "reference": "https://docs.cloud.google.com/docs/terraform/best-practices/general-style-structure"
+      },
+      {
+        "number": 65,
+        "category": "CI/CD",
+        "prompt": "保守担当が必要なときだけ指定ブランチのビルドを起動します。コミットがなくても実行でき、起動設定は保存したい。どれを選びますか？",
+        "choices": [
+          "毎朝定刻だけに起動する設定",
+          "Cloud Buildの手動トリガー",
+          "プッシュ時だけ起動するトリガー",
+          "タグ作成時だけ起動するトリガー"
+        ],
+        "correct": 1,
+        "reasons": [
+          "任意の時刻に実行する要件を満たしません。",
+          "保存した構成を担当者の判断で実行できます。",
+          "変更を送らないと起動しません。",
+          "毎回タグの作成が必要です。"
+        ],
+        "reference": "https://docs.cloud.google.com/build/docs/automating-builds/schedule-builds"
+      },
+      {
+        "number": 66,
+        "category": "CI/CD",
+        "prompt": "別の処理基盤がデータ作成完了をPub/Subに通知します。ソースの変更がなくても通知を受けてCloud Buildを直接起動するには？",
+        "choices": [
+          "ビルド結果を送る通知先を増やす",
+          "ビルド時に読み込む変数を追加",
+          "完了通知のトピックを指定したPub/Subトリガー",
+          "ソースの変更パスを絞る"
+        ],
+        "correct": 2,
+        "reasons": [
+          "終了後の通知であり開始条件ではありません。",
+          "値を定義してもイベントは購読されません。",
+          "トピックへのメッセージを起動条件にできます。",
+          "ファイルの変更は発生していません。"
+        ],
+        "reference": "https://docs.cloud.google.com/build/docs/automating-builds/create-pubsub-triggers"
+      },
+      {
+        "number": 67,
+        "category": "CI/CD",
+        "prompt": "Cloud Buildで並列コンパイル中は全CPUが埋まり、ストレージと通信には余裕があります。さらに並列化できる場合、ビルド短縮のため最初に比較する構成は？",
+        "choices": [
+          "vCPU数が多いビルドマシン",
+          "ディスク容量だけを拡大",
+          "タイムアウトだけを短縮",
+          "ログの保持期間を延長"
+        ],
+        "correct": 0,
+        "reasons": [
+          "並列処理の余力が増えます。起動待ちを含む総時間で比較します。",
+          "CPUの並列処理能力は増えません。",
+          "完了前に打ち切る可能性があります。",
+          "計算に使える資源は変わりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/build/docs/optimize-builds/increase-vcpu-for-builds"
+      },
+      {
+        "number": 68,
+        "category": "CI/CD",
+        "prompt": "Cloud Deployで同じ段階にある東西二つの環境へ、一回の配布操作で同時に展開したい。どの構成を使いますか？",
+        "choices": [
+          "東の次に西を置く直列パイプライン",
+          "東側だけでカナリアの比率を増やす",
+          "一つのターゲットに承認者を二人置く",
+          "東西を子ターゲットに持つマルチターゲット"
+        ],
+        "correct": 3,
+        "reasons": [
+          "二つが別々の段階になります。",
+          "西側の配布は始まりません。",
+          "承認者の数は配布先の数を変えません。",
+          "一つの段階から複数先へ並行して配布できます。"
+        ],
+        "reference": "https://docs.cloud.google.com/deploy/docs/parallel"
+      },
+      {
+        "number": 69,
+        "category": "CI/CD",
+        "prompt": "需要予測の再学習で、入力の数量列が数値から文字列に変わりました。学習資源を消費する前に異常を検知する工程は？",
+        "choices": [
+          "学習後に予測誤差を計算",
+          "推論APIの稼働率を確認",
+          "学習用コンテナの起動だけを確認",
+          "取り込み直後に期待するスキーマと照合"
+        ],
+        "correct": 3,
+        "reasons": [
+          "学習前に止めるには遅すぎます。",
+          "入力列の型を検査できません。",
+          "起動できてもデータの形式は保証されません。",
+          "列名や型の不一致を学習前に判定できます。"
+        ],
+        "reference": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
+      },
+      {
+        "number": 70,
+        "category": "CI/CD",
+        "prompt": "配送予測モデルを再学習しました。入力形式もテストも正常ですが、本番モデルより予測誤差が増えた候補は配布したくありません。どの判定を追加しますか？",
+        "choices": [
+          "同じ未学習の評価データで現行版と候補の誤差を比較",
+          "学習時間の短い候補を採用",
+          "モデルファイルが新しければ採用",
+          "学習データの行数だけを比較"
+        ],
+        "correct": 0,
+        "reasons": [
+          "同じ条件で予測品質の低下を判定できます。",
+          "処理時間は予測の正確さを示しません。",
+          "更新日時から品質は判断できません。",
+          "データ量だけでは未知の事例への誤差は分かりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
+      },
+      {
+        "number": 71,
+        "category": "サイト信頼性エンジニアリング",
+        "prompt": "午前は100件中90件、午後は900件中900件が成功しました。リクエストを同じ重みで数える一日の成功率は？",
+        "choices": [
+          "100%",
+          "99%",
+          "95%",
+          "90%"
+        ],
+        "correct": 1,
+        "reasons": [
+          "午後の結果だけを使っています。",
+          "成功990件を合計1000件で割ります。",
+          "午前と午後の率を同じ重みで平均した値です。",
+          "午前の結果だけを使っています。"
+        ],
+        "reference": "https://sre.google/workbook/implementing-slos/"
+      },
+      {
+        "number": 72,
+        "category": "サイト信頼性エンジニアリング",
+        "prompt": "障害対応中、複数の担当者が別々の復旧変更を同時に始めようとしています。変更の衝突を防ぎ、どの操作が効いたかを追える体制は？",
+        "choices": [
+          "連絡担当が報告の合間に別の変更を試す",
+          "復旧後に最終状態だけ保存",
+          "実際の変更を運用担当班に集約し操作を記録する",
+          "全員が独自に変更して最後に報告"
+        ],
+        "correct": 2,
+        "reasons": [
+          "運用担当の把握しない変更が増えます。",
+          "途中の判断と結果の対応が残りません。",
+          "変更の順序と結果を一か所で管理できます。",
+          "同時変更の影響を切り分けにくくなります。"
+        ],
+        "reference": "https://sre.google/sre-book/managing-incidents/"
+      },
+      {
+        "number": 73,
+        "category": "サイト信頼性エンジニアリング",
+        "prompt": "夜間の一次当番が応答できない場合に備えます。誰がいつ引き受けるかを明確にするには？",
+        "choices": [
+          "二次当番と応答期限を定め、未応答時の引き継ぎを取り決める",
+          "一次当番だけに繰り返し通知",
+          "全員に通知し担当は決めない",
+          "勤務表だけを翌朝見直す"
+        ],
+        "correct": 0,
+        "reasons": [
+          "一次担当が不在でも次の担当が判断できます。",
+          "応答できない状況が続くと対応が止まります。",
+          "誰が引き受けるか曖昧です。",
+          "その夜の未応答に対処できません。"
+        ],
+        "reference": "https://sre.google/sre-book/being-on-call/"
+      },
+      {
+        "number": 74,
+        "category": "可観測性と障害調査",
+        "prompt": "画像処理のログに処理時間が数値で記録されています。今後の処理時間のばらつきや遅い側の傾向をログから把握したい。何を作りますか？",
+        "choices": [
+          "全処理のログ件数だけを数える指標",
+          "最新の処理時間だけを表示する欄",
+          "エラー率だけを示すグラフ",
+          "処理時間を抽出する分布型のログベース指標"
+        ],
+        "correct": 3,
+        "reasons": [
+          "処理時間の大小が失われます。",
+          "一件だけでは分布は分かりません。",
+          "正常終了した処理の遅さを捉えられません。",
+          "値を範囲ごとに集計し分布を確認できます。"
+        ],
+        "reference": "https://docs.cloud.google.com/logging/docs/logs-based-metrics/distribution-metrics"
+      },
+      {
+        "number": 75,
+        "category": "可観測性と障害調査",
+        "prompt": "Metrics ExplorerでVMごとのリクエスト数を見ています。各ゾーンの合計を一つの線ずつ表示するには？",
+        "choices": [
+          "VM名ごとに線を分ける",
+          "同じ時間幅にそろえ、ゾーンでグループ化して合計する",
+          "全VMを一つに合計する",
+          "ゾーンで分けて平均をとる"
+        ],
+        "correct": 1,
+        "reasons": [
+          "同じゾーンのVMがまとまりません。",
+          "ゾーン内のVMをまとめ、ゾーン間の違いを残せます。",
+          "ゾーン別の内訳が消えます。",
+          "VMあたりの平均になり合計と異なります。"
+        ],
+        "reference": "https://docs.cloud.google.com/monitoring/charts/metrics-selector"
+      },
+      {
+        "number": 76,
+        "category": "可観測性と障害調査",
+        "prompt": "稼働確認の指標を毎分送る装置があります。数値がゼロでも受信していれば正常で、10分間届かない場合だけ通知したい。どの条件が適切ですか？",
+        "choices": [
+          "値が前回と同じなら通知",
+          "値が上限を超えたら通知",
+          "10分間の指標の欠如を検知する",
+          "値がゼロなら通知"
+        ],
+        "correct": 2,
+        "reasons": [
+          "同じ値の連続は欠測ではありません。",
+          "データが届かない状態を直接検知できません。",
+          "測定値が届かない状態を判定できます。",
+          "正常に届いたゼロも異常になります。"
+        ],
+        "reference": "https://docs.cloud.google.com/monitoring/alerts/metric-absence"
+      },
+      {
+        "number": 77,
+        "category": "可観測性と障害調査",
+        "prompt": "本番アプリで同種の例外が大量に記録されます。似た例外をまとめ、発生件数の多いものから修正したい。どの画面が適切ですか？",
+        "choices": [
+          "VMの台数グラフ",
+          "Error Reportingのエラーグループ",
+          "Cloud Traceの単一リクエスト詳細",
+          "請求明細のサービス別集計"
+        ],
+        "correct": 1,
+        "reasons": [
+          "例外の内容や件数が分かりません。",
+          "関連する例外をまとめて発生状況を確認できます。",
+          "一回の呼び出しだけでは全体の頻度は分かりません。",
+          "例外の種類を区別できません。"
+        ],
+        "reference": "https://docs.cloud.google.com/error-reporting/docs/grouping-errors"
+      },
+      {
+        "number": 78,
+        "category": "性能と費用の最適化",
+        "prompt": "本番サービスのCPU負荷が上昇しました。どの関数がCPU時間を多く使っているかを継続的なサンプリングで把握したい。どれを使いますか？",
+        "choices": [
+          "Cloud Profiler",
+          "稼働時間チェック",
+          "インスタンス別の費用一覧",
+          "ビルド履歴"
+        ],
+        "correct": 0,
+        "reasons": [
+          "実行中のコードの資源消費を関数単位で調べられます。",
+          "外からの応答確認だけでは関数を特定できません。",
+          "処理内部のCPU時間を示しません。",
+          "本番で実行中の関数の負荷は分かりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/profiler/docs/about-profiler"
+      },
+      {
+        "number": 79,
+        "category": "性能と費用の最適化",
+        "prompt": "GKEでPodのCPUとメモリの要求量を見直します。まず実績に基づく推奨値だけを取得し、自動変更はしません。どの設定が合いますか？",
+        "choices": [
+          "ノード数の下限だけを変更する",
+          "要求量を固定で半分にする",
+          "Vertical Pod Autoscalerの更新モードをOffにする",
+          "Horizontal Pod Autoscalerでレプリカ数を増やす"
+        ],
+        "correct": 2,
+        "reasons": [
+          "個々のPodの必要量は評価できません。",
+          "利用実績を確認する前に変更してしまいます。",
+          "推奨値を生成しながら自動適用を止められます。",
+          "Pod一つあたりの要求量の推奨ではありません。"
+        ],
+        "reference": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/verticalpodautoscaler"
+      },
+      {
+        "number": 80,
+        "category": "性能と費用の最適化",
+        "prompt": "経理から先月の請求書と突き合わせるため、調整額や税を含めた費用の明細を取得するよう依頼されました。どのレポートが適切ですか？",
+        "choices": [
+          "今月の予算超過予測",
+          "VMのサイズ変更推奨",
+          "サービスの稼働率レポート",
+          "請求書の月を指定した費用テーブル"
+        ],
+        "correct": 3,
+        "reasons": [
+          "先月確定した金額の照合には使えません。",
+          "節約の候補であり請求明細ではありません。",
+          "稼働状況から税や調整額は確認できません。",
+          "請求書に対応する費用の内訳を確認できます。"
+        ],
+        "reference": "https://docs.cloud.google.com/billing/docs/how-to/cost-table"
       }
     ]
   }
