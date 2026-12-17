@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "対象ログをシンクで振り分け、バケット単位で保持期間を管理できます。"
         ],
         "reference": "https://docs.cloud.google.com/logging/docs/buckets"
+      },
+      {
+        "number": 61,
+        "category": "実装管理",
+        "prompt": "単一ゾーンで10台の正常な VM を稼働するマネージド インスタンス グループをローリング更新します。更新中も利用可能な台数を10台に保ち、追加 VM は最大1台とします。置き換え方式は代替 VM を先に作れる設定です。どの組み合わせが適切ですか？",
+        "choices": [
+          "maxSurge 0、maxUnavailable 1",
+          "maxSurge 1、maxUnavailable 0",
+          "maxSurge 2、maxUnavailable 0",
+          "maxSurge 1、maxUnavailable 1"
+        ],
+        "correct": 1,
+        "reasons": [
+          "先に1台を停止できるため、利用可能な台数が9台になり得ます。",
+          "1台だけ追加でき、新しい VM が利用可能になるまで既存の10台を維持する設定です。",
+          "追加を2台まで許し、容量の条件を超えます。",
+          "1台の利用不可を許すので、10台を保つ条件を満たしません。"
+        ],
+        "reference": "https://docs.cloud.google.com/compute/docs/instance-groups/rolling-out-updates-to-managed-instance-groups"
+      },
+      {
+        "number": 62,
+        "category": "クラウド構成の設計",
+        "prompt": "外回りの担当者がタブレットで訪問記録を編集します。通信が切れても入力を続け、復帰後に同期し、ほかの端末にも変更を通知したい。対応するモバイル SDK を備えたドキュメントデータベースは？",
+        "choices": [
+          "BigQuery",
+          "Cloud Storage",
+          "Pub/Sub",
+          "Firestore"
+        ],
+        "correct": 3,
+        "reasons": [
+          "分析用のデータ基盤で、端末内の編集同期機能ではありません。",
+          "オブジェクトの保存だけでは編集の同期を管理できません。",
+          "通知の配送だけでは記録本体を管理できません。",
+          "オフライン永続化とリアルタイムのリスナーを利用できます。"
+        ],
+        "reference": "https://docs.cloud.google.com/firestore/docs/overview"
+      },
+      {
+        "number": 63,
+        "category": "クラウド構成の設計",
+        "prompt": "既存の Kubernetes マニフェストを活用して新しいアプリを稼働させます。特権アクセスは不要で、ノードの構成や管理の負担をできるだけ減らしたい。どれを選びますか？",
+        "choices": [
+          "GKE Autopilot",
+          "自前の VM で Kubernetes を構築",
+          "手動管理の GKE Standard ノードプール",
+          "Artifact Registry のみ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ノードの構成や管理を Google に任せて Kubernetes を利用できます。",
+          "基盤管理の範囲が広がります。",
+          "ノードの選定や管理が残ります。",
+          "イメージは保存できますが実行環境がありません。"
+        ],
+        "reference": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/autopilot-overview"
+      },
+      {
+        "number": 64,
+        "category": "クラウド構成の設計",
+        "prompt": "画像が Cloud Storage に保存されるたびに既存の Cloud Run サービスへイベントを届けます。バケットを定期巡回せず、オブジェクトの作成完了を直接条件にする仕組みは？",
+        "choices": [
+          "Cloud Scheduler の定期起動",
+          "Cloud CDN のキャッシュ",
+          "Eventarc のトリガー",
+          "バケットの保持ポリシー"
+        ],
+        "correct": 2,
+        "reasons": [
+          "作成の有無と無関係に起動します。",
+          "配信を速めても作成イベントは届けません。",
+          "対象バケットと確定イベントを指定して配信できます。",
+          "削除や置換を制限する設定です。"
+        ],
+        "reference": "https://docs.cloud.google.com/eventarc/docs/overview"
+      },
+      {
+        "number": 65,
+        "category": "クラウド構成の設計",
+        "prompt": "宿泊の申し込みで、空室照会の結果に応じて予約か代替案の検索に進み、最後にメール API を呼びます。専用サーバーなしで呼び出し順、条件分岐、再試行を一つの定義にまとめるには？",
+        "choices": [
+          "Cloud DNS",
+          "単一の Pub/Sub トピックだけ",
+          "Workflows",
+          "Cloud Scheduler だけ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ドメイン名の解決を担います。",
+          "各 API の応答に応じた呼び分けは別途必要です。",
+          "サービス間の処理順序や分岐、エラー処理を定義できます。",
+          "開始時刻は設定できますが複数の処理の進行は管理しません。"
+        ],
+        "reference": "https://docs.cloud.google.com/workflows/docs/overview"
+      },
+      {
+        "number": 66,
+        "category": "クラウド構成の設計",
+        "prompt": "自社拠点には Google の接続施設まで回線を引く余裕がありません。対応する通信事業者の設備を通じ、一般のインターネットを経由せずに VPC へ接続したい。候補は？",
+        "choices": [
+          "Partner Interconnect",
+          "Dedicated Interconnect の直接接続",
+          "インターネット経由の VPN",
+          "共有 VPC"
+        ],
+        "correct": 0,
+        "reasons": [
+          "対応パートナーの回線を使って接続できます。",
+          "自社側と Google の接続拠点を結ぶ必要があります。",
+          "通信経路に関する要件を満たしません。",
+          "プロジェクト間でネットワークを共有する機能です。"
+        ],
+        "reference": "https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/partner-overview"
+      },
+      {
+        "number": 67,
+        "category": "インフラの構築と管理",
+        "prompt": "単一 VM の業務アプリでリージョン永続ディスクを使います。主ゾーンが停止した場合でも業務を再開するため、ディスク以外に必要な準備は？",
+        "choices": [
+          "ディスクだけで VM の移動も完了するとみなす",
+          "もう一方の複製先ゾーンで代替 VM を使う切り替え手順を検証する",
+          "主ゾーン内だけに予備 VM を置く",
+          "ディスク容量だけ増やす"
+        ],
+        "correct": 1,
+        "reasons": [
+          "計算環境の復旧は別に必要です。",
+          "ディスクは複製されても実行中の VM まで自動的に移りません。",
+          "同じゾーンの停止に巻き込まれます。",
+          "別ゾーンでアプリを起動する準備にはなりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/compute/docs/disks/regional-persistent-disk"
+      },
+      {
+        "number": 68,
+        "category": "インフラの構築と管理",
+        "prompt": "1枚の仮想 NIC を持つ Compute Engine VM が複数のコンテナを動かします。NIC を増やさず、同じサブネットの追加の内部 IP 範囲を VM に持たせたい。何を設定しますか？",
+        "choices": [
+          "外部静的 IP",
+          "Cloud NAT",
+          "DNS の別名だけ",
+          "エイリアス IP 範囲"
+        ],
+        "correct": 3,
+        "reasons": [
+          "内部アドレスの範囲にはなりません。",
+          "送信時にアドレスを変換する仕組みです。",
+          "VM に IP アドレスを追加しません。",
+          "1枚の NIC に追加の内部 IP 範囲を割り当てられます。"
+        ],
+        "reference": "https://docs.cloud.google.com/vpc/docs/configure-alias-ip-ranges"
+      },
+      {
+        "number": 69,
+        "category": "インフラの構築と管理",
+        "prompt": "GKE Standard で Pod のレプリカ数は需要に応じて増えますが、CPU 要求量を満たすノードが不足して配置待ちになります。上限と割り当てに余裕がある場合、何を有効にしますか？",
+        "choices": [
+          "クラスタ オートスケーラー",
+          "Pod 数の下限だけ引き上げる",
+          "Service の外部 IP を固定する",
+          "コンテナのログを長期保存する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "配置できない Pod の要求に応じてノードを追加できます。",
+          "待機する Pod が増えてもノードは増えません。",
+          "計算容量は変わりません。",
+          "配置できる領域を増やす設定ではありません。"
+        ],
+        "reference": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/cluster-autoscaler"
+      },
+      {
+        "number": 70,
+        "category": "インフラの構築と管理",
+        "prompt": "開店直後の注文急増に対し、VM の起動に5分かかります。毎日9時の開店に間に合うように、8時50分から最低12台を確保し、混雑が過ぎたら通常の負荷連動に戻すには？",
+        "choices": [
+          "CPU が上昇してからだけ増やす",
+          "MIG のオートスケーラーに時間帯を指定したスケジュールを加える",
+          "常時の最低台数を12台に固定",
+          "最大台数を12台にするだけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "起動待ちが開店後に発生します。",
+          "予定時刻の前に必要な最低台数を引き上げられます。",
+          "閑散時も12台未満に戻せません。",
+          "開店前の起動は保証されません。"
+        ],
+        "reference": "https://docs.cloud.google.com/compute/docs/autoscaler/scaling-schedules"
+      },
+      {
+        "number": 71,
+        "category": "セキュリティとコンプライアンス",
+        "prompt": "組織から継承したロールがある状態で、特定のプロジェクトでは担当グループによる一部の操作を明示的に禁止します。対象権限が対応しており、上位ロールは変更できません。何を使いますか？",
+        "choices": [
+          "プロジェクト側で同じ権限を付与しないだけ",
+          "閲覧用ロールも追加する",
+          "予算アラートを追加する",
+          "プロジェクトに IAM 拒否ポリシーを設定"
+        ],
+        "correct": 3,
+        "reasons": [
+          "上位からの許可は残ります。",
+          "ほかのロールによる権限は減りません。",
+          "操作を制限できません。",
+          "該当する禁止は許可より優先されます。"
+        ],
+        "reference": "https://docs.cloud.google.com/iam/docs/deny-overview"
+      },
+      {
+        "number": 72,
+        "category": "セキュリティとコンプライアンス",
+        "prompt": "部署フォルダで社員に閲覧ロールを付与し、配下の一つのプロジェクトで追加の編集ロールを付与しました。両ロールがそのプロジェクトに適用され、拒否や条件はありません。有効な許可は？",
+        "choices": [
+          "直接付与した許可だけ",
+          "二つに共通する許可だけ",
+          "継承した許可と直接付与した許可の和集合",
+          "最後に付けたロールだけ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "上位の許可も継承されます。",
+          "共通部分に限る仕組みではありません。",
+          "下位の付与は上位の許可を置き換えません。",
+          "付与時刻で一つに決まりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/iam/docs/overview"
+      },
+      {
+        "number": 73,
+        "category": "セキュリティとコンプライアンス",
+        "prompt": "Cloud Storage でオブジェクト単位の ACL を廃止し、バケットの IAM で一貫して権限を管理します。必要な権限の移行は済んでいます。どの設定を使いますか？",
+        "choices": [
+          "公開アクセスの防止だけ",
+          "バケットの保持ポリシー",
+          "オブジェクトの世代管理",
+          "均一なバケットレベルのアクセス"
+        ],
+        "correct": 3,
+        "reasons": [
+          "一般公開は制限しますが個別 ACL の廃止とは異なります。",
+          "保存期間を管理します。",
+          "旧版を保持する機能です。",
+          "オブジェクトごとの ACL を無効にし、IAM で管理できます。"
+        ],
+        "reference": "https://docs.cloud.google.com/storage/docs/uniform-bucket-level-access"
+      },
+      {
+        "number": 74,
+        "category": "技術と業務の最適化",
+        "prompt": "検証用 VM 10台を毎日24時間から8時間の運転に変えます。実行時間だけに比例する計算料金は1台1時間30円です。30日間で減る計算料金はいくらですか？",
+        "choices": [
+          "72,000円",
+          "216,000円",
+          "144,000円",
+          "4,800円"
+        ],
+        "correct": 2,
+        "reasons": [
+          "変更後に支払う8時間分の金額です。",
+          "変更前の全額です。",
+          "1日16時間の削減に10台、30円、30日を掛けます。",
+          "1日分だけの削減額です。"
+        ],
+        "reference": "https://docs.cloud.google.com/architecture/framework/cost-optimization/optimize-resource-usage"
+      },
+      {
+        "number": 75,
+        "category": "技術と業務の最適化",
+        "prompt": "一つのプロジェクトを複数部門が共有しています。ラベルに対応する VM の今後の費用を部門別に集計するため、リソース側に何を追加しますか？",
+        "choices": [
+          "全 VM に同じ値のラベル",
+          "共通のキーと部門コードの値を持つラベル",
+          "担当者の予定表に部門名を記載",
+          "プロジェクトに単一の部門名を付ける"
+        ],
+        "correct": 1,
+        "reasons": [
+          "部門の違いが分かりません。",
+          "請求情報で部門を区別するための分類に使えます。",
+          "請求情報には連携されません。",
+          "同じプロジェクト内の VM を区別できません。"
+        ],
+        "reference": "https://docs.cloud.google.com/resource-manager/docs/labels-overview"
+      },
+      {
+        "number": 76,
+        "category": "技術と業務の最適化",
+        "prompt": "移行期限まで1か月でアプリの改修はできません。既存の OS とアプリ構成をほぼそのまま対応するクラウド VM に移し、最適化は後から進めます。移行戦略は？",
+        "choices": [
+          "リホスト",
+          "全面的な再設計",
+          "SaaS への置き換え",
+          "現状維持"
+        ],
+        "correct": 0,
+        "reasons": [
+          "変更を最小限にして実行場所を移します。",
+          "アプリ改修が必要になります。",
+          "既存のアプリをそのまま使う条件から外れます。",
+          "移行期限を満たしません。"
+        ],
+        "reference": "https://docs.cloud.google.com/architecture/migration-to-gcp-getting-started"
+      },
+      {
+        "number": 77,
+        "category": "実装管理",
+        "prompt": "Artifact Registry で古いテストイメージを自動整理します。リリース用の版は残したいので、まず削除候補を確かめたい。最初の進め方は？",
+        "choices": [
+          "全ての古い版を即時削除する",
+          "タグ名を一覧にするだけ",
+          "削除条件と保持条件を定義してドライランで確認",
+          "リポジトリを削除して作り直す"
+        ],
+        "correct": 2,
+        "reasons": [
+          "必要な版も失う可能性があります。",
+          "設定した条件がどの版に適用されるかは検証できません。",
+          "削除対象の見込みを実際に消す前に調べられます。",
+          "残すべき版まで失われます。"
+        ],
+        "reference": "https://docs.cloud.google.com/artifact-registry/docs/repositories/cleanup-policy"
+      },
+      {
+        "number": 78,
+        "category": "運用の改善",
+        "prompt": "毎分1件送られる監視指標が、送信処理の停止時にはゼロではなく途絶えます。10分間データが届かなければ担当者に知らせたい。適した条件は？",
+        "choices": [
+          "値がゼロと等しい場合だけ通知",
+          "指標の欠如が10分間続いたときに通知する",
+          "値が増えた場合だけ通知",
+          "1日分の合計だけを翌朝に確認"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ゼロという測定値は届きません。",
+          "値そのものが届かない状態を検知できます。",
+          "送信停止時には増加しません。",
+          "10分で検知できません。"
+        ],
+        "reference": "https://docs.cloud.google.com/monitoring/alerts/metric-absence"
+      },
+      {
+        "number": 79,
+        "category": "運用の改善",
+        "prompt": "Web アプリの例外が大量に記録されます。同じ原因と考えられるスタックトレースをまとめ、発生頻度の高いものから調査したい。どのサービスを使いますか？",
+        "choices": [
+          "Error Reporting",
+          "Cloud Billing",
+          "Cloud DNS",
+          "Cloud Scheduler"
+        ],
+        "correct": 0,
+        "reasons": [
+          "類似したエラーをグループ化して発生回数を表示します。",
+          "料金と使用量の集計です。",
+          "ドメイン名の解決に使います。",
+          "処理を定期実行する機能です。"
+        ],
+        "reference": "https://docs.cloud.google.com/error-reporting/docs"
+      },
+      {
+        "number": 80,
+        "category": "運用の改善",
+        "prompt": "Cloud SQL for MySQL で14時に誤更新が起きました。ポイントインタイム リカバリを事前に有効化し、必要なログも残っています。現在のインスタンスを調査用に残して更新直前の状態を確認するには？",
+        "choices": [
+          "現在の読み取りレプリカを見るだけ",
+          "現在の状態から新しいバックアップを作るだけ",
+          "待機系へ自動切り替えする",
+          "14時直前を指定し、新しいインスタンスに復元する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "誤更新も複製されている可能性があります。",
+          "更新前の状態には戻りません。",
+          "可用性のための切り替えで時点を戻す機能ではありません。",
+          "指定時点の内容と現在の内容を別々に確認できます。"
+        ],
+        "reference": "https://docs.cloud.google.com/sql/docs/mysql/backup-recovery/pitr"
       }
     ]
   }
