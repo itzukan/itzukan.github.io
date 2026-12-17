@@ -380,6 +380,386 @@ window.itzukanIpaEditions = {
           "制限は既存資産を自動で移動しないため、対象サービスも確認します。"
         ],
         "reference": "https://docs.cloud.google.com/organization-policy/restrict-locations"
+      },
+      {
+        "number": 21,
+        "category": "コンプライアンス",
+        "prompt": "サポート対応の後、対象サービスで Google 担当者が顧客データにアクセスした記録と理由を確認したいです。契約と設定が対応している場合、どれを調べますか？",
+        "choices": [
+          "Access Approval の承認依頼",
+          "VPC フローログ",
+          "Access Transparency ログ",
+          "Cloud Billing の費用明細"
+        ],
+        "correct": 2,
+        "reasons": [
+          "承認依頼は事前の判断用で、アクセスが実際に行われた記録とは異なります。",
+          "通信の記録から担当者のアクセス理由は分かりません。",
+          "対象となる Google 担当者のアクセスとその理由を事後に確認できます。",
+          "料金の内訳からデータへのアクセス理由は分かりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/assured-workloads/access-transparency/docs/overview"
+      },
+      {
+        "number": 22,
+        "category": "アクセス管理",
+        "prompt": "協力会社の担当者が、自社の外部IDプロバイダで認証して Google Cloud コンソールを使います。担当者ごとの Google アカウントを新設せず、人のIDを連携する仕組みは？",
+        "choices": [
+          "Workload Identity Federation",
+          "Workforce Identity Federation",
+          "サービスアカウントの共有",
+          "Cloud Directory Sync"
+        ],
+        "correct": 1,
+        "reasons": [
+          "主な対象はアプリやジョブなどのワークロードです。",
+          "従業員や協力会社の人のIDを外部の認証基盤と連携できます。",
+          "個人ごとの外部IDを使う要件を満たしません。",
+          "ディレクトリを同期してアカウントを管理する方式で、今回の連携方式とは異なります。"
+        ],
+        "reference": "https://docs.cloud.google.com/iam/docs/workforce-identity-federation"
+      },
+      {
+        "number": 23,
+        "category": "アクセス管理",
+        "prompt": "保守担当者は必要なときだけ理由を添えて管理権限を申請し、承認後の2時間だけ使います。この申請と失効を一元管理する機能は？",
+        "choices": [
+          "IAM Recommender",
+          "Access Approval",
+          "Policy Troubleshooter",
+          "Privileged Access Manager"
+        ],
+        "correct": 3,
+        "reasons": [
+          "権限の見直しを提案しますが、都度の申請は処理しません。",
+          "Google 担当者による対象データへのアクセスを審査する仕組みです。",
+          "権限判定の理由を調査する機能で、一時付与は行いません。",
+          "対象ロール、承認者、付与期間を定義し、一時的な権限を管理できます。"
+        ],
+        "reference": "https://docs.cloud.google.com/iam/docs/pam-overview"
+      },
+      {
+        "number": 24,
+        "category": "アクセス管理",
+        "prompt": "専用の Compute Engine VM で毎晩、集計プログラムが動きます。利用者のログインや長期鍵ファイルに依存せず、必要な読み取りだけを許す設計は？",
+        "choices": [
+          "専用サービスアカウントをVMに関連付け、必要な閲覧権限を付与",
+          "担当者の個人認証情報をVMに保存",
+          "専用の秘密鍵ファイルをVMイメージに組み込む",
+          "プロジェクトの編集者権限を持つIDを関連付ける"
+        ],
+        "correct": 0,
+        "reasons": [
+          "アプリはVMに関連付けたIDで短期の認証情報を利用できます。",
+          "担当者のアカウントに処理が依存します。",
+          "長期鍵をイメージごとに管理する必要が生じます。",
+          "認証はできますが、読み取り以外の変更権限も持ってしまいます。"
+        ],
+        "reference": "https://docs.cloud.google.com/compute/docs/access/service-accounts"
+      },
+      {
+        "number": 25,
+        "category": "アクセス管理",
+        "prompt": "業務に必要な権限はすべてカスタムロールに対応しています。事前定義ロールの組合せでは必ず不要な更新権限が残ります。どう設計しますか？",
+        "choices": [
+          "事前定義ロールの定義を直接編集する",
+          "余分な権限を含むロールに閲覧ロールを追加する",
+          "必要な権限だけでカスタムロールを作り、定期的に見直す",
+          "同じロールをグループ経由で付与する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "事前定義ロールの内容は Google が管理します。",
+          "許可を追加しても更新権限は消えません。",
+          "権限を個別に選べます。将来の業務変更に合わせた管理も必要です。",
+          "対象者の管理は容易になりますが、ロールの権限は変わりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/iam/docs/roles-overview"
+      },
+      {
+        "number": 26,
+        "category": "アクセス管理",
+        "prompt": "異動後の社員が特定リソースを閲覧できる理由を調べます。対象者、リソース、権限を指定し、今のポリシーでの判定を変更なしで確認するには？",
+        "choices": [
+          "Policy Troubleshooter",
+          "Policy Simulator",
+          "Cloud Billing レポート",
+          "監査ログで過去の閲覧だけを探す"
+        ],
+        "correct": 0,
+        "reasons": [
+          "指定した組合せにどのポリシーが影響するか調査できます。",
+          "変更案の影響を事前評価する用途で、今回は変更案がありません。",
+          "費用の内訳から許可の理由は分かりません。",
+          "過去の実績だけでは現在の権限判定を説明できません。"
+        ],
+        "reference": "https://docs.cloud.google.com/policy-intelligence/docs/troubleshoot-access"
+      },
+      {
+        "number": 27,
+        "category": "通信と境界保護",
+        "prompt": "移行前にVM同士の通信傾向を把握します。通信本文は不要で、送信元・宛先や通信量の傾向をサンプルから調べるには？",
+        "choices": [
+          "Cloud DNS のクエリログ",
+          "管理アクティビティ監査ログ",
+          "VMのCPU使用率",
+          "VPC フローログ"
+        ],
+        "correct": 3,
+        "reasons": [
+          "名前解決の記録で、接続時の転送量は示しません。",
+          "構成の変更が中心で、VM間の通信量は記録しません。",
+          "処理負荷は示しますが、通信相手を区別できません。",
+          "サンプリングした通信を集約し、接続先やバイト数などを確認できます。"
+        ],
+        "reference": "https://docs.cloud.google.com/vpc/docs/flow-logs"
+      },
+      {
+        "number": 28,
+        "category": "通信と境界保護",
+        "prompt": "複数の事業部に共通する通信制限を組織で定義し、部門ごとのVPCに同じルールを手で複製する作業をなくしたいです。何を使いますか？",
+        "choices": [
+          "各VPCに個別のファイアウォール ルール",
+          "組織に関連付けた階層型ファイアウォール ポリシー",
+          "組織の請求先アカウント",
+          "各VMのログ収集設定"
+        ],
+        "correct": 1,
+        "reasons": [
+          "個別の設定と更新が残ります。",
+          "リソース階層を使い、配下のネットワークに共通ルールを適用できます。",
+          "請求をまとめても通信ルールは継承されません。",
+          "通信の観測と制限の適用は別の役割です。"
+        ],
+        "reference": "https://docs.cloud.google.com/firewall/docs/firewall-policies-overview"
+      },
+      {
+        "number": 29,
+        "category": "通信と境界保護",
+        "prompt": "社内の勤怠Webアプリだけに、利用者のIDとIAMの許可を確認したうえでアクセスさせたいです。社内ネットワーク全体への接続を前提としない仕組みは？",
+        "choices": [
+          "Cloud VPN の拠点間接続だけ",
+          "Cloud CDN",
+          "Identity-Aware Proxy",
+          "Cloud NAT"
+        ],
+        "correct": 2,
+        "reasons": [
+          "拠点を結んでも個々の利用者のアプリ権限は判定しません。",
+          "配信の高速化が目的で、社員のIAM判定を代行しません。",
+          "アプリの手前で利用者を認証し、許可を確認します。",
+          "アドレス変換だけではアプリの利用者を認可できません。"
+        ],
+        "reference": "https://docs.cloud.google.com/iap/docs/concepts-overview"
+      },
+      {
+        "number": 30,
+        "category": "通信と境界保護",
+        "prompt": "提供元が公開したサービス アタッチメントに、利用側VPCの内部IPで接続します。両社のVPC全体を接続せず、対象サービスだけを利用するには？",
+        "choices": [
+          "VPC ネットワーク ピアリング",
+          "Private Service Connect エンドポイント",
+          "外部IP付きの公開URL",
+          "Cloud Router 単体"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ネットワーク間の接続で、サービス アタッチメント用の接続先ではありません。",
+          "利用側に内部IPの接続先を用意し、公開されたサービスに接続できます。",
+          "利用側の内部IPで接続する要件と合いません。",
+          "経路の交換だけではサービスの接続先を作れません。"
+        ],
+        "reference": "https://docs.cloud.google.com/vpc/docs/private-service-connect"
+      },
+      {
+        "number": 31,
+        "category": "データ保護",
+        "prompt": "社内基準で、暗号処理を Google が管理するハードウェア セキュリティ モジュール内で実施する必要があります。Cloud KMS で選ぶ保護レベルは？",
+        "choices": [
+          "HSM",
+          "SOFTWARE",
+          "EXTERNAL",
+          "EXTERNAL_VPC"
+        ],
+        "correct": 0,
+        "reasons": [
+          "Google が管理するハードウェア内で鍵の保護と暗号処理を行います。",
+          "ソフトウェアによる保護で、専用ハードウェアの要件を満たしません。",
+          "外部の鍵管理システムを使う方式です。",
+          "VPC経由で外部の鍵管理システムを利用する方式です。"
+        ],
+        "reference": "https://docs.cloud.google.com/kms/docs/protection-levels"
+      },
+      {
+        "number": 32,
+        "category": "データ保護",
+        "prompt": "鍵管理チームは鍵の作成や更新を担当し、帳票アプリだけが暗号化・復号を行います。他の権限付与はありません。職務を分離する割り当ては？",
+        "choices": [
+          "両者に管理と暗号化・復号の両方",
+          "アプリに鍵管理ロールだけ",
+          "管理チームだけに暗号化・復号ロール",
+          "管理チームに鍵管理、アプリに対象鍵の暗号化・復号ロール"
+        ],
+        "correct": 3,
+        "reasons": [
+          "どちらも両方の役割を担えてしまいます。",
+          "鍵の管理権限だけでは帳票を暗号化・復号できません。",
+          "アプリが処理できず、管理チームの鍵管理権限も不足します。",
+          "鍵のライフサイクル管理と暗号処理を別の主体に分けられます。"
+        ],
+        "reference": "https://docs.cloud.google.com/kms/docs/separation-of-duties"
+      },
+      {
+        "number": 33,
+        "category": "データ保護",
+        "prompt": "移行先の Cloud Storage ではオブジェクトごとのACLを使わず、IAMだけでアクセスを一元管理したいです。バケットの設定は？",
+        "choices": [
+          "公開アクセスの防止だけ",
+          "オブジェクトのバージョニング",
+          "デフォルトのストレージクラス変更",
+          "均一なバケットレベルのアクセス"
+        ],
+        "correct": 3,
+        "reasons": [
+          "一般公開を防ぐ設定で、個別ACLの仕組みは残ります。",
+          "世代を管理する機能で、アクセス制御方式は変えません。",
+          "保存コストや利用特性を選ぶ設定です。",
+          "バケットとオブジェクトのACLを無効にし、IAMで管理します。"
+        ],
+        "reference": "https://docs.cloud.google.com/storage/docs/uniform-bucket-level-access"
+      },
+      {
+        "number": 34,
+        "category": "データ保護",
+        "prompt": "Secret Manager でローテーション予定と通知先を設定しました。期限が来たときに外部サービスの認証情報も更新するには、何を追加しますか？",
+        "choices": [
+          "次の通知を待つだけ",
+          "通知を受けて外部の値を更新し、新しい版を登録する処理",
+          "シークレットの表示名の変更",
+          "監査ログの保存先の変更"
+        ],
+        "correct": 1,
+        "reasons": [
+          "通知自体は外部の認証情報を書き換えません。",
+          "スケジュールは通知の契機です。実際の更新処理は利用側が用意します。",
+          "名前を変えても認証情報の値は更新されません。",
+          "記録の管理と値の更新は別です。"
+        ],
+        "reference": "https://docs.cloud.google.com/secret-manager/docs/rotation-recommendations"
+      },
+      {
+        "number": 35,
+        "category": "データ保護",
+        "prompt": "問い合わせ文を加工する前に、メールアドレスが含まれる箇所を Sensitive Data Protection で検出します。検査対象として指定する組み込み情報タイプは？",
+        "choices": [
+          "EMAIL_ADDRESS",
+          "IP_ADDRESS",
+          "PERSON_NAME",
+          "PHONE_NUMBER"
+        ],
+        "correct": 0,
+        "reasons": [
+          "メールアドレスの形式を検出する情報タイプです。",
+          "ネットワーク上のIPアドレスを検出します。",
+          "人名を対象にし、メールアドレスの形式は対象にしません。",
+          "電話番号の検出に使います。"
+        ],
+        "reference": "https://docs.cloud.google.com/sensitive-data-protection/docs/infotypes-reference"
+      },
+      {
+        "number": 36,
+        "category": "セキュリティ運用",
+        "prompt": "Cloud Storage のオブジェクト本文を誰が読み取ったか、今後の監査に必要です。該当のデータアクセス監査ログが無効なら、どの種類を有効にしますか？",
+        "choices": [
+          "ADMIN_READ",
+          "DATA_WRITE",
+          "DATA_READ",
+          "管理アクティビティだけ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "構成やメタデータなど管理情報の参照が対象です。",
+          "保存データの書き込みが対象です。",
+          "利用者が保存データを読み取る操作の記録に使います。",
+          "管理上の変更記録だけでは本文の閲覧を追えません。"
+        ],
+        "reference": "https://docs.cloud.google.com/logging/docs/audit/configure-data-access"
+      },
+      {
+        "number": 37,
+        "category": "セキュリティ運用",
+        "prompt": "中央ログバケットには複数部門のログがあります。保存先を分けずに、運用担当者には担当プロジェクトのログだけを見せたいです。他の閲覧権限はありません。どうしますか？",
+        "choices": [
+          "対象を絞ったログビューを作り、そのビューにだけ閲覧権限を付ける",
+          "バケット全体を閲覧可能にして保存済みクエリを渡す",
+          "ログの保持期間を短くする",
+          "中央への転送を担当部門だけにする"
+        ],
+        "correct": 0,
+        "reasons": [
+          "保存済みログのうち条件に合う範囲を共有できます。",
+          "検索条件を外せば他部門も閲覧できてしまいます。",
+          "閲覧できる部門の範囲は変わりません。",
+          "他部門のログを中央で保存できなくなります。"
+        ],
+        "reference": "https://docs.cloud.google.com/logging/docs/logs-views"
+      },
+      {
+        "number": 38,
+        "category": "セキュリティ運用",
+        "prompt": "Security Command Center で、審査済みの例外に該当する今後の検出結果だけを通常の確認対象から外したいです。他の検出は継続します。何を設定しますか？",
+        "choices": [
+          "検出サービス全体の停止",
+          "今ある1件だけを手動でミュート",
+          "通知先をすべて削除",
+          "例外条件に絞ったミュートルール"
+        ],
+        "correct": 3,
+        "reasons": [
+          "例外以外の問題も検出できなくなります。",
+          "将来の別の検出結果には適用されません。",
+          "他の重要な通知まで届かなくなります。",
+          "一致する検出結果をミュートし、無関係な結果は引き続き確認できます。"
+        ],
+        "reference": "https://docs.cloud.google.com/security-command-center/docs/how-to-mute-findings"
+      },
+      {
+        "number": 39,
+        "category": "セキュリティ運用",
+        "prompt": "資産台帳を更新するため、対象のクラウド資産の構成変更を Pub/Sub で継続的に受け取りたいです。どの機能を使いますか？",
+        "choices": [
+          "資産一覧の単発エクスポート",
+          "Cloud Asset Inventory のフィード",
+          "費用の予算通知",
+          "稼働時間チェック"
+        ],
+        "correct": 1,
+        "reasons": [
+          "その時点の一覧なので以後の変更は届きません。",
+          "対象資産の変更を指定トピックへ継続的に通知できます。",
+          "費用のしきい値が契機で、資産変更ごとの通知ではありません。",
+          "到達性を調べる機能で、資産設定の差分は配信しません。"
+        ],
+        "reference": "https://docs.cloud.google.com/asset-inventory/docs/monitoring-asset-changes"
+      },
+      {
+        "number": 40,
+        "category": "コンプライアンス",
+        "prompt": "対象サービスのサポートで、Google 担当者による顧客データへのアクセス依頼を社内担当者が事前に審査します。対象となる依頼に使う仕組みは？",
+        "choices": [
+          "Access Transparency",
+          "Privileged Access Manager",
+          "Access Approval",
+          "Cloud Billing の予算通知"
+        ],
+        "correct": 2,
+        "reasons": [
+          "アクセス記録の事後確認に使い、承認判断はしません。",
+          "自組織の利用者などに一時的なIAM権限を付与する用途です。",
+          "対象のアクセス依頼について承認または拒否を判断できます。",
+          "費用に関する通知で、アクセスの審査機能はありません。"
+        ],
+        "reference": "https://docs.cloud.google.com/assured-workloads/access-approval/docs/overview"
       }
     ]
   }
