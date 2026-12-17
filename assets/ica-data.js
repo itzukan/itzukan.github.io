@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "観測画面の設定はプロキシ構成を決めない。"
         ],
         "reference": "https://istio.io/latest/docs/reference/config/networking/sidecar/"
+      },
+      {
+        "number": 61,
+        "category": "Istio の基礎",
+        "prompt": "サイドカー環境で、サービスのポートにプロトコルを明示していない。自動判定で HTTP とも HTTP/2 とも識別できない独自の TCP 通信はどう扱われるか。",
+        "choices": [
+          "すべて HTTP/2 として解釈する",
+          "通常の TCP 通信として扱う",
+          "すべて HTTP/1.1 として解釈する",
+          "自動的に gRPC メッセージへ変換する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "HTTP/2 と判別できる情報が必要だ。",
+          "プロトコルを自動で判定できない場合は TCP として処理する。",
+          "HTTP と判定できない通信を一律に HTTP/1.1 としては扱わない。",
+          "自動判定はアプリのデータを別形式に変換する仕組みではない。"
+        ],
+        "reference": "https://istio.io/latest/docs/ops/configuration/traffic-management/protocol-selection/"
+      },
+      {
+        "number": 62,
+        "category": "Istio の基礎",
+        "prompt": "名前空間に istio-injection と istio.io/rev が両方残っている。自動注入の設定を整理する際、名前空間のラベルで優先されるのはどれか。",
+        "choices": [
+          "istio.io/rev",
+          "最後に追加した方",
+          "辞書順で先の方",
+          "istio-injection"
+        ],
+        "correct": 3,
+        "reasons": [
+          "リビジョン指定が常に優先されるわけではない。",
+          "更新順では決まらない。",
+          "ラベルの並びは判定条件ではない。",
+          "両方ある場合はこちらが優先される。"
+        ],
+        "reference": "https://istio.io/latest/docs/setup/additional-setup/sidecar-injection/"
+      },
+      {
+        "number": 63,
+        "category": "Istio の基礎",
+        "prompt": "サイドカーの同期一覧にある STALE を運用日誌に説明したい。どの状態か。",
+        "choices": [
+          "Istiod が更新を送ったが確認応答を受け取っていない",
+          "送る設定がなく未送信",
+          "最新設定の受領確認まで完了",
+          "業務データの保存期限切れ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "送信と受領確認の間で止まっている。",
+          "NOT SENT に相当する。",
+          "SYNCED に相当する。",
+          "ここで扱うのはプロキシ設定の同期だ。"
+        ],
+        "reference": "https://istio.io/latest/docs/ops/diagnostic-tools/proxy-cmd/"
+      },
+      {
+        "number": 64,
+        "category": "Istio の基礎",
+        "prompt": "Pod にサイドカーを自動追加する仕組みについて、Kubernetes が作成要求を処理する段階で Pod の定義を書き換えるものはどれか。",
+        "choices": [
+          "Service のセレクター",
+          "DNS リゾルバー",
+          "変更用のアドミッション Webhook",
+          "ロードバランサー"
+        ],
+        "correct": 2,
+        "reasons": [
+          "通信先の Pod を選ぶ。",
+          "名前から接続先を調べる。",
+          "Pod の作成時にプロキシなどを定義へ追加する。",
+          "要求を接続先に振り分ける。"
+        ],
+        "reference": "https://istio.io/latest/docs/setup/additional-setup/sidecar-injection/"
+      },
+      {
+        "number": 65,
+        "category": "Istio の基礎",
+        "prompt": "HTTP/2 の要求を受けた Istio Gateway からバックエンドへ転送する。上流の HTTP バージョン指定も useClientProtocol もない標準動作はどれか。",
+        "choices": [
+          "必ず HTTP/2 を維持する",
+          "HTTP/3 に変換する",
+          "HTTP/1.1 で転送する",
+          "必ず転送を中止する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "受信側の版を使うには別の指定が要る。",
+          "既定の上流プロトコルではない。",
+          "ゲートウェイは既定で上流向けに HTTP/1.1 を使う。",
+          "上流の版を省略しても既定の動作がある。"
+        ],
+        "reference": "https://istio.io/latest/docs/ops/configuration/traffic-management/protocol-selection/"
+      },
+      {
+        "number": 66,
+        "category": "トラフィック管理",
+        "prompt": "参照用 API の再試行で、初回も含む一回ごとの待ち時間を制限したい。経路全体の制限とは別に使う項目はどれか。",
+        "choices": [
+          "perTryTimeout",
+          "attempts",
+          "retryOn",
+          "backoff"
+        ],
+        "correct": 0,
+        "reasons": [
+          "初回と再試行の各試行に適用する。",
+          "再試行の回数を制限する。",
+          "再試行する条件を選ぶ。",
+          "次の試行までの待ち時間を調整する。"
+        ],
+        "reference": "https://istio.io/latest/docs/reference/config/networking/virtual-service/"
+      },
+      {
+        "number": 67,
+        "category": "トラフィック管理",
+        "prompt": "社内の読み取り要求で、経路全体の制限は3秒、各試行の上限は2秒、再試行は最大3回とした。全回数を使い切る前に終了し得る理由はどれか。",
+        "choices": [
+          "再試行のたびに全体の制限がリセットされる",
+          "各試行は必ず2秒を使う",
+          "3回分の時間が自動的に加算される",
+          "経路全体の制限が再試行中にも適用される"
+        ],
+        "correct": 3,
+        "reasons": [
+          "最初の要求からの時間制限は引き継がれる。",
+          "各試行は早く終了する場合もある。",
+          "回数指定で全体の制限は延長されない。",
+          "再試行の回数は上限であり、残り時間によって実行可能な回数は減る。"
+        ],
+        "reference": "https://istio.io/latest/docs/reference/config/networking/virtual-service/"
+      },
+      {
+        "number": 68,
+        "category": "トラフィック管理",
+        "prompt": "二つの拠点でゾーン名が同じでもリージョンが異なる。Istio の階層的なローカリティ判定で、この二つは同じ場所になるか。",
+        "choices": [
+          "ゾーン名だけが一致すれば同じになる",
+          "リージョンが違うため別の場所になる",
+          "Service 名が同じなら同じになる",
+          "ポート番号が一致すれば同じになる"
+        ],
+        "correct": 1,
+        "reasons": [
+          "上位階層の違いを無視できない。",
+          "上位のリージョンを含む階層で比較される。",
+          "論理的な宛先名は配置場所を表さない。",
+          "接続ポートは配置階層に含まれない。"
+        ],
+        "reference": "https://istio.io/latest/docs/tasks/traffic-management/locality-load-balancing/"
+      },
+      {
+        "number": 69,
+        "category": "トラフィック管理",
+        "prompt": "社内の旧式サーバーを保護するため、あるプロキシから宛先ホストへの同時 TCP 接続数を抑えたい。DestinationRule の接続プールで何を指定するか。",
+        "choices": [
+          "connectTimeout",
+          "maxConnections",
+          "maxRequestsPerConnection",
+          "idleTimeout"
+        ],
+        "correct": 1,
+        "reasons": [
+          "接続確立を待つ時間を制限する。",
+          "宛先ホストへの接続数の上限を設定する。",
+          "一つの接続で処理する要求数を制限する。",
+          "使われていない接続を維持する時間を調整する。"
+        ],
+        "reference": "https://istio.io/latest/docs/reference/config/networking/destination-rule/"
+      },
+      {
+        "number": 70,
+        "category": "セキュリティ",
+        "prompt": "相互 TLS が有効なサービス間通信で、認可条件に送信元の個別のワークロード ID を使いたい。名前空間だけでなく認証済みの主体を表すキーはどれか。",
+        "choices": [
+          "source.namespace",
+          "request.auth.principal",
+          "destination.ip",
+          "source.principal"
+        ],
+        "correct": 3,
+        "reasons": [
+          "所属する名前空間までしか区別できない。",
+          "JWT で認証した要求の主体を表す。",
+          "受信側のアドレスだ。",
+          "接続元ワークロードの認証済みの身元を表す。"
+        ],
+        "reference": "https://istio.io/latest/docs/reference/config/security/conditions/"
+      },
+      {
+        "number": 71,
+        "category": "セキュリティ",
+        "prompt": "TLS を使う社内サービスで、クライアントが TLS 接続時に示したサーバー名を認可条件の一つとして参照したい。身元の認証は別に行う。どのキーが該当するか。",
+        "choices": [
+          "connection.sni",
+          "source.ip",
+          "destination.port",
+          "request.auth.audiences"
+        ],
+        "correct": 0,
+        "reasons": [
+          "TLS の Server Name Indication を表す。",
+          "接続元の IP アドレスだ。",
+          "受信側のポート番号だ。",
+          "認証済み JWT の受け手を表す。"
+        ],
+        "reference": "https://istio.io/latest/docs/reference/config/security/conditions/"
+      },
+      {
+        "number": 72,
+        "category": "セキュリティ",
+        "prompt": "HTTP と独自の TCP プロトコルを使う二つのサービスに、共通の認可条件を設計している。アプリケーション層の HTTP 情報がなくても両方で使える条件はどれか。",
+        "choices": [
+          "request.headers[User-Agent]",
+          "request.auth.claims[team]",
+          "destination.ip",
+          "request.auth.audiences"
+        ],
+        "correct": 2,
+        "reasons": [
+          "HTTP ヘッダーを前提とする。",
+          "HTTP 要求の JWT 検証が前提だ。",
+          "宛先 IP は両方の通信で参照できる。",
+          "HTTP で認証したトークンの情報が必要だ。"
+        ],
+        "reference": "https://istio.io/latest/docs/reference/config/security/conditions/"
+      },
+      {
+        "number": 73,
+        "category": "セキュリティ",
+        "prompt": "アンビエント環境で、waypoint が扱う同じ名前空間の特定の Kubernetes Service に AuthorizationPolicy を直接関連付けたい。適切な指定はどれか。",
+        "choices": [
+          "targetRefs に対象の Service を指定する",
+          "selector と targetRefs の両方を指定する",
+          "metadata.name を Service と同じにするだけ",
+          "監査ログに Service 名を含める"
+        ],
+        "correct": 0,
+        "reasons": [
+          "waypoint 用のポリシーを対象 Service に関連付けられる。",
+          "この二つは併用できない。",
+          "名前の一致だけでは対象への参照にならない。",
+          "出力項目はポリシーの適用先を決めない。"
+        ],
+        "reference": "https://istio.io/latest/docs/reference/config/security/authorization-policy/"
+      },
+      {
+        "number": 74,
+        "category": "可観測性",
+        "prompt": "gRPC の処理結果を HTTP ステータスとは別に集計したい。Istio の標準メトリクスで、gRPC 固有の応答ステータスを表すラベルはどれか。",
+        "choices": [
+          "response_code",
+          "request_protocol",
+          "reporter",
+          "grpc_response_status"
+        ],
+        "correct": 3,
+        "reasons": [
+          "HTTP 応答コードを表す。",
+          "通信プロトコルの種類を表す。",
+          "記録したプロキシの側を示す。",
+          "gRPC メトリクスに付く処理結果のラベルだ。"
+        ],
+        "reference": "https://istio.io/latest/docs/reference/config/metrics/"
+      },
+      {
+        "number": 75,
+        "category": "可観測性",
+        "prompt": "同じサービスで同じ HTTP 応答コードが多発した。プロキシが付けた応答や接続についての補足情報でさらに集計したい。どのラベルが役立つか。",
+        "choices": [
+          "destination_port",
+          "source_workload",
+          "response_flags",
+          "destination_service_name"
+        ],
+        "correct": 2,
+        "reasons": [
+          "通信先のポート番号を示す。",
+          "呼び出したワークロードを示す。",
+          "プロキシが記録した応答や接続の追加情報を示す。",
+          "宛先のサービス名を示す。"
+        ],
+        "reference": "https://istio.io/latest/docs/reference/config/metrics/"
+      },
+      {
+        "number": 76,
+        "category": "可観測性",
+        "prompt": "一つの Service の背後に別名の二つの Deployment がある。観測した要求を実際の処理先ワークロード名ごとに比較したい。どのラベルを使うか。",
+        "choices": [
+          "destination_service_name",
+          "destination_workload",
+          "source_workload",
+          "destination_service_namespace"
+        ],
+        "correct": 1,
+        "reasons": [
+          "同じ Service のため区別できない。",
+          "処理先のワークロード名を識別できる。",
+          "呼び出した側を識別する。",
+          "同じ Service の所属は共通だ。"
+        ],
+        "reference": "https://istio.io/latest/docs/reference/config/metrics/"
+      },
+      {
+        "number": 77,
+        "category": "可観測性",
+        "prompt": "特定の標準メトリクスだけで、出力するタグの追加や削除を行いたい。Telemetry のメトリクス上書き設定で使うものはどれか。",
+        "choices": [
+          "tagOverrides",
+          "randomSamplingPercentage",
+          "accessLogging",
+          "workloadSelector だけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "対象の指標についてタグごとの操作を指定できる。",
+          "トレースの抽出率を調整する。",
+          "アクセスログの出力を扱う。",
+          "対象を絞るだけではタグの操作は決まらない。"
+        ],
+        "reference": "https://istio.io/latest/docs/reference/config/telemetry/"
+      },
+      {
+        "number": 78,
+        "category": "Istio の応用",
+        "prompt": "サイドカーの ProxyConfig でワーカースレッド数を変更した。稼働中のアプリへの反映計画で考慮すべき点はどれか。",
+        "choices": [
+          "経路の同期を待つだけでよい",
+          "監視データを再集計する",
+          "Service の DNS 名を更新する",
+          "対象ワークロードを順次再起動する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "経路の動的配布と起動時の設定は異なる。",
+          "集計処理ではプロキシの起動設定は変わらない。",
+          "名前解決はワーカー数の反映に関係しない。",
+          "ProxyConfig の設定は動的に反映されない。"
+        ],
+        "reference": "https://istio.io/latest/docs/reference/config/networking/proxy-config/"
+      },
+      {
+        "number": 79,
+        "category": "Istio の応用",
+        "prompt": "アンビエント環境で、Service の仮想 IP 経由ではなく、直接 Pod IP や仮想マシンの IP に向けた通信だけを扱う waypoint を計画する。waypoint-for の値はどれか。",
+        "choices": [
+          "service",
+          "workload",
+          "all",
+          "none"
+        ],
+        "correct": 1,
+        "reasons": [
+          "元の宛先が Service の通信を扱う。",
+          "ワークロードの IP を直接宛先とする通信を扱う。",
+          "Service 宛ても含むため範囲が広い。",
+          "対象の通信を受け持たない。"
+        ],
+        "reference": "https://istio.io/latest/docs/ambient/usage/waypoint/"
+      },
+      {
+        "number": 80,
+        "category": "Istio の応用",
+        "prompt": "上流の HTTP/1.1 と HTTP/2 の両方に対応するバックエンドがある。ゲートウェイからの転送で、受け取った HTTP の版を要求ごとにそのまま使いたい。どの方針が合うか。",
+        "choices": [
+          "上流を HTTP/2 に固定する",
+          "上流を HTTP/1.1 に固定する",
+          "useClientProtocol を有効にする",
+          "負荷分散をランダムにする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "HTTP/1.1 の要求も同じ版に固定される。",
+          "HTTP/2 をそのまま転送できない。",
+          "受信した要求のプロトコルを上流にも使う。",
+          "接続先の選び方とプロトコルの選択は異なる。"
+        ],
+        "reference": "https://istio.io/latest/docs/ops/configuration/traffic-management/protocol-selection/"
       }
     ]
   }
