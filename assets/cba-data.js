@@ -1520,6 +1520,386 @@ window.itzukanIpaEditions = {
           "利用者が変更した値を検査できない。"
         ],
         "reference": "https://backstage.io/docs/features/software-templates/writing-custom-field-extensions/"
+      },
+      {
+        "number": 81,
+        "category": "Customizing Backstage",
+        "prompt": "テンプレートのタスク復旧時に、完了記録が残っている処理の再実行を避けたい。独自アクションで成功済みの処理を識別し、その結果を再利用する仕組みはどれか。",
+        "choices": [
+          "ctx.logger",
+          "ctx.checkpoint",
+          "ctx.input",
+          "ctx.workspacePath"
+        ],
+        "correct": 1,
+        "reasons": [
+          "実行経過の記録だけでは処理を省略できない。",
+          "同じキーで成功が記録された処理を省き、その結果を再利用できる。",
+          "実行に渡された入力値だ。",
+          "作業場所を示し、処理の成否は管理しない。"
+        ],
+        "reference": "https://backstage.io/docs/features/software-templates/writing-custom-actions/"
+      },
+      {
+        "number": 82,
+        "category": "Backstage Development Workflow",
+        "prompt": "更新計画を立てる前に、リポジトリ内で非推奨になった項目を一覧にしたい。変更を加えず調査するCLI機能はどれか。",
+        "choices": [
+          "repo fix",
+          "versions:bump",
+          "repo list-deprecations",
+          "repo start"
+        ],
+        "correct": 2,
+        "reasons": [
+          "自動修正を行うため調査だけに向かない。",
+          "依存パッケージの版を更新する。",
+          "非推奨項目を列挙して移行の見積もりに使える。",
+          "開発用にパッケージを起動する。"
+        ],
+        "reference": "https://backstage.io/docs/tooling/cli/commands/"
+      },
+      {
+        "number": 83,
+        "category": "Backstage Development Workflow",
+        "prompt": "開発環境によって挙動が異なる。保守担当に不具合を報告するため、診断に役立つ環境情報をまとめて確認するCLI機能はどれか。",
+        "choices": [
+          "new",
+          "config:docs",
+          "repo build",
+          "info"
+        ],
+        "correct": 3,
+        "reasons": [
+          "新規作成の案内を開く。",
+          "設定のリファレンスを参照する。",
+          "プロジェクトの成果物を生成する。",
+          "デバッグや不具合報告に使う情報を表示する。"
+        ],
+        "reference": "https://backstage.io/docs/tooling/cli/commands/"
+      },
+      {
+        "number": 84,
+        "category": "Backstage Development Workflow",
+        "prompt": "配布パッケージの作成が終わった。prepackが行った一時的な変更を元に戻す対の処理はどれか。",
+        "choices": [
+          "package postpack",
+          "package prepack",
+          "package lint",
+          "repo test"
+        ],
+        "correct": 0,
+        "reasons": [
+          "パッケージ化のための準備で生じた変更を戻す。",
+          "配布前の準備をもう一度行う。",
+          "コードの規則違反を確認する。",
+          "テストを実行する。"
+        ],
+        "reference": "https://backstage.io/docs/tooling/cli/commands/"
+      },
+      {
+        "number": 85,
+        "category": "Backstage Development Workflow",
+        "prompt": "既存の各パッケージに役割は設定済みだ。役割に合った標準スクリプトへそろえる移行処理はどれか。",
+        "choices": [
+          "migrate package-roles",
+          "migrate package-exports",
+          "migrate package-scripts",
+          "versions:migrate"
+        ],
+        "correct": 2,
+        "reasons": [
+          "役割の項目自体を追加する。",
+          "公開するサブパスの定義を同期する。",
+          "役割に応じてスクリプトを設定する。",
+          "プラグインのパッケージ名の移行に使う。"
+        ],
+        "reference": "https://backstage.io/docs/tooling/cli/commands/"
+      },
+      {
+        "number": 86,
+        "category": "Backstage Development Workflow",
+        "prompt": "一つのプラグインだけを配布できる形にビルドしたい。全体ビルドや開発サーバーの起動を避けるにはどれを選ぶか。",
+        "choices": [
+          "package build",
+          "repo build",
+          "package start",
+          "repo start"
+        ],
+        "correct": 0,
+        "reasons": [
+          "対象パッケージを配布や本番利用向けに構築する。",
+          "プロジェクト内のパッケージ全体が対象だ。",
+          "一つのパッケージを開発用に起動する。",
+          "プロジェクトの開発環境を起動する。"
+        ],
+        "reference": "https://backstage.io/docs/tooling/cli/commands/"
+      },
+      {
+        "number": 87,
+        "category": "Backstage Infrastructure",
+        "prompt": "頻繁に参照する集計結果を短時間だけキーで引けるようにしたい。消えても元データから作り直せる。専用の標準サービスはどれか。",
+        "choices": [
+          "Discovery",
+          "Logger",
+          "Lifecycle",
+          "Cache"
+        ],
+        "correct": 3,
+        "reasons": [
+          "他のプラグインの接続先を探す。",
+          "実行記録を残す。",
+          "起動や終了に合わせて処理する。",
+          "再利用する値をキーと組にして一時保存できる。"
+        ],
+        "reference": "https://backstage.io/docs/backend-system/core-services/index/"
+      },
+      {
+        "number": 88,
+        "category": "Backstage Infrastructure",
+        "prompt": "バックエンドのプラグインで、部署ごとの申請履歴を表に保存し、後から条件を指定して集計する。Knexを通して利用するサービスはどれか。",
+        "choices": [
+          "Cache",
+          "Database",
+          "Scheduler",
+          "Plugin Metadata"
+        ],
+        "correct": 1,
+        "reasons": [
+          "一時的な値の再利用向けで履歴の正本には向かない。",
+          "データベース接続を管理し、表の操作や集計を支える。",
+          "集計を行う時期は決められるが表を管理しない。",
+          "プラグイン自体の情報を提供する。"
+        ],
+        "reference": "https://backstage.io/docs/backend-system/core-services/index/"
+      },
+      {
+        "number": 89,
+        "category": "Backstage Infrastructure",
+        "prompt": "新しいプラグインで、受け付けた集計要求を処理するHTTP経路を登録したい。どのサービスが担当するか。",
+        "choices": [
+          "Http Auth",
+          "Http Router",
+          "Discovery",
+          "Permissions"
+        ],
+        "correct": 1,
+        "reasons": [
+          "届いたHTTP要求の認証を担当する。",
+          "プラグインが要求を受ける経路を登録する。",
+          "別のプラグインへの通信先を解決する。",
+          "操作の許可を判断する仕組みと連携する。"
+        ],
+        "reference": "https://backstage.io/docs/backend-system/core-services/index/"
+      },
+      {
+        "number": 90,
+        "category": "Backstage Infrastructure",
+        "prompt": "申請内容の閲覧を求めた社員の本人確認は終わっている。その社員に対象の申請を読む権限があるか、ポリシーに基づく判断を求めたい。どれを使うか。",
+        "choices": [
+          "Permissions",
+          "Http Auth",
+          "Http Router",
+          "Logger"
+        ],
+        "correct": 0,
+        "reasons": [
+          "認可の判断を権限の仕組みに問い合わせる。",
+          "要求元の本人確認を担当する。",
+          "要求の受付先を登録する。",
+          "判断の記録はできるが許否は決めない。"
+        ],
+        "reference": "https://backstage.io/docs/backend-system/core-services/index/"
+      },
+      {
+        "number": 91,
+        "category": "Backstage Software Catalog",
+        "prompt": "社内の資産台帳をカタログの新しい情報源にする。取得の時期や方法を独自に制御し、エンティティを直接供給する役割はどれか。",
+        "choices": [
+          "検索のDecorator",
+          "TechDocs Reader",
+          "OwnerPicker",
+          "Entity Provider"
+        ],
+        "correct": 3,
+        "reasons": [
+          "検索用の文書を加工する。",
+          "生成済みの文書を表示する。",
+          "担当者を選ぶフォーム部品だ。",
+          "外部の情報源からエンティティを供給する入口になる。"
+        ],
+        "reference": "https://backstage.io/docs/features/software-catalog/external-integrations/"
+      },
+      {
+        "number": 92,
+        "category": "Backstage Software Catalog",
+        "prompt": "数百万件のデータをページ単位で返す資産管理システムを接続する。全件をメモリに載せず分割して取り込むための専用方式はどれか。",
+        "choices": [
+          "検索結果のページ分割",
+          "カタログ一覧の絞り込み",
+          "Incremental Entity Provider",
+          "テンプレートの入力検査"
+        ],
+        "correct": 2,
+        "reasons": [
+          "閲覧時の表示件数しか変わらない。",
+          "取込処理のメモリ量を制御しない。",
+          "ページ分割された大規模な情報源を段階的に扱える。",
+          "新規作成時の値を検査する仕組みだ。"
+        ],
+        "reference": "https://backstage.io/docs/features/software-catalog/external-integrations/"
+      },
+      {
+        "number": 93,
+        "category": "Backstage Software Catalog",
+        "prompt": "カタログで参照元を失ったエンティティを確認する。カタログ自身が孤立を示すために付ける注釈はどれか。",
+        "choices": [
+          "backstage.io/edit-url",
+          "backstage.io/techdocs-ref",
+          "backstage.io/source-template",
+          "backstage.io/orphan"
+        ],
+        "correct": 3,
+        "reasons": [
+          "編集画面へのリンクを示す。",
+          "文書の参照先を示す。",
+          "作成に使ったテンプレートを示す。",
+          "孤立した項目に自動で付く印で、手入力する必要はない。"
+        ],
+        "reference": "https://backstage.io/docs/features/software-catalog/well-known-annotations/"
+      },
+      {
+        "number": 94,
+        "category": "Backstage Software Catalog",
+        "prompt": "サービスの作成に使ったひな型を後からたどれるようにしたい。生成元のテンプレートを記録する注釈はどれか。",
+        "choices": [
+          "backstage.io/source-template",
+          "backstage.io/source-location",
+          "backstage.io/view-url",
+          "backstage.io/orphan"
+        ],
+        "correct": 0,
+        "reasons": [
+          "作成元のテンプレートを参照できる。",
+          "ソースコードの場所を示す。",
+          "閲覧用のリンクを示す。",
+          "カタログ上で孤立したことを示す。"
+        ],
+        "reference": "https://backstage.io/docs/features/software-catalog/well-known-annotations/"
+      },
+      {
+        "number": 95,
+        "category": "Customizing Backstage",
+        "prompt": "作成フォームから受け取ったリポジトリURLを、所有者とリポジトリ名などに分けて使いたい。どのフィルターを先に適用するか。",
+        "choices": [
+          "parseEntityRef",
+          "pick",
+          "parseRepoUrl",
+          "projectSlug"
+        ],
+        "correct": 2,
+        "reasons": [
+          "カタログのエンティティ参照を分解する。",
+          "すでに存在するプロパティを選ぶ。",
+          "URLを分解して各要素を取り出せるようにする。",
+          "プロジェクトを表す短い文字列を作る。"
+        ],
+        "reference": "https://backstage.io/docs/features/software-templates/templating-extensions/"
+      },
+      {
+        "number": 96,
+        "category": "Customizing Backstage",
+        "prompt": "担当者の入力値が group:east/shop という文字列で渡された。名前空間を独立した項目として扱うため、最初に使うフィルターはどれか。",
+        "choices": [
+          "parseRepoUrl",
+          "parseEntityRef",
+          "projectSlug",
+          "pick"
+        ],
+        "correct": 1,
+        "reasons": [
+          "リポジトリのURLが対象だ。",
+          "種類、名前空間、名前に分解できる。",
+          "リポジトリを表す短い文字列を作る。",
+          "分解前の文字列には名前空間のプロパティがない。"
+        ],
+        "reference": "https://backstage.io/docs/features/software-templates/templating-extensions/"
+      },
+      {
+        "number": 97,
+        "category": "Customizing Backstage",
+        "prompt": "前の処理から種類・名前・名前空間を持つオブジェクトを受け取った。後続処理には名前の値だけを渡したい。どのフィルターを使うか。",
+        "choices": [
+          "pick",
+          "parseEntityRef",
+          "parseRepoUrl",
+          "projectSlug"
+        ],
+        "correct": 0,
+        "reasons": [
+          "指定したプロパティの値だけを取り出す。",
+          "参照文字列の分解はすでに済んでいる。",
+          "URLを分解する用途だ。",
+          "リポジトリの短縮表現を生成する。"
+        ],
+        "reference": "https://backstage.io/docs/features/software-templates/templating-extensions/"
+      },
+      {
+        "number": 98,
+        "category": "Customizing Backstage",
+        "prompt": "フロントエンドの拡張を、特定の親の入力欄に接続したい。拡張ツリー上の配置先を決める指定はどれか。",
+        "choices": [
+          "ID",
+          "Output",
+          "Factory",
+          "Attachment point"
+        ],
+        "correct": 3,
+        "reasons": [
+          "その拡張自身を識別する。",
+          "親へ渡すデータを示す。",
+          "入力や設定から拡張の動作を実装する。",
+          "親の識別子と接続先の入力を指定する。"
+        ],
+        "reference": "https://backstage.io/docs/frontend-system/architecture/extensions/"
+      },
+      {
+        "number": 99,
+        "category": "Customizing Backstage",
+        "prompt": "画面拡張で受け取った入力と設定を使って、親へ渡す出力を生成したい。この処理を実装する関数はどれか。",
+        "choices": [
+          "Attachment point",
+          "ID",
+          "Factory",
+          "Configuration schema"
+        ],
+        "correct": 2,
+        "reasons": [
+          "拡張の配置先を指定する。",
+          "拡張を区別する識別子だ。",
+          "拡張の実装本体として入力と設定から出力を作る。",
+          "構成値の形を定義する。"
+        ],
+        "reference": "https://backstage.io/docs/frontend-system/architecture/extensions/"
+      },
+      {
+        "number": 100,
+        "category": "Customizing Backstage",
+        "prompt": "サービスの詳細画面に、記述ファイルの閲覧先とは別に編集画面への導線を指定したい。編集先に対応する注釈はどれか。",
+        "choices": [
+          "backstage.io/view-url",
+          "backstage.io/edit-url",
+          "backstage.io/techdocs-ref",
+          "backstage.io/source-template"
+        ],
+        "correct": 1,
+        "reasons": [
+          "閲覧用の遷移先を指定する。",
+          "編集操作の遷移先を明示する。",
+          "文書の生成元を指定する。",
+          "作成元のひな型を識別する。"
+        ],
+        "reference": "https://backstage.io/docs/features/software-catalog/well-known-annotations/"
       }
     ]
   }
