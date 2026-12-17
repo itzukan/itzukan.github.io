@@ -760,6 +760,386 @@ window.itzukanIpaEditions = {
           "個々の注文を識別できません。"
         ],
         "reference": "https://docs.cloud.google.com/logging/docs/structured-logging"
+      },
+      {
+        "number": 41,
+        "category": "Google Cloudサービスとの連携",
+        "prompt": "GoogleのAIP-158に従う一覧APIで100件を指定しました。応答は60件ですが、next_page_tokenに値があります。全件を取得するには？",
+        "choices": [
+          "60件で終了する",
+          "同じ条件で返されたトークンを次のpage_tokenに渡す",
+          "トークンを数値に変換して1を足す",
+          "トークンを指定せず最初の要求を繰り返す"
+        ],
+        "correct": 1,
+        "reasons": [
+          "指定件数より少なくても続きがある場合があります。",
+          "次のページを取得し、トークンが空になるまで続けます。",
+          "トークンは中身を解釈せず使います。",
+          "最初のページを再取得してしまいます。"
+        ],
+        "reference": "https://google.aip.dev/158"
+      },
+      {
+        "number": 42,
+        "category": "Google Cloudサービスとの連携",
+        "prompt": "写真一覧でCloud Storageのオブジェクト名とサイズだけを表示します。JSON APIから届く各項目の余分なメタデータを減らすには？",
+        "choices": [
+          "fieldsで必要な項目を指定する",
+          "1ページの件数だけ減らす",
+          "取得後に画面で列を隠す",
+          "名前順に並べ替える"
+        ],
+        "correct": 0,
+        "reasons": [
+          "部分レスポンスで必要なフィールドだけを返せます。",
+          "件数を減らしても個々の項目の列は減りません。",
+          "非表示にしても転送は済んでいます。",
+          "順序を変えても返る情報量は減りません。"
+        ],
+        "reference": "https://docs.cloud.google.com/storage/docs/json_api/v1/how-tos/performance"
+      },
+      {
+        "number": 43,
+        "category": "Google Cloudサービスとの連携",
+        "prompt": "倉庫アプリがCloud Storageから在庫表を読み取るとき、一時的な503が返ります。自動再試行のないクライアントで、再試行の集中を避ける設計は？",
+        "choices": [
+          "全端末で即座に連続再試行する",
+          "全端末で毎秒ちょうど同時に再試行する",
+          "待ち時間を指数的に延ばし、ランダムな揺らぎと上限を設ける",
+          "取得失敗を在庫ゼロとして確定する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "集中して負荷が高まります。",
+          "時刻がそろったままで混雑が続き得ます。",
+          "待ち時間の延長と分散で再試行の集中を抑え、上限で待ち過ぎを防げます。",
+          "取得失敗と在庫なしは別の状態です。"
+        ],
+        "reference": "https://docs.cloud.google.com/storage/docs/retry-strategy"
+      },
+      {
+        "number": 44,
+        "category": "アプリケーションのビルドとテスト",
+        "prompt": "Cloud Buildで作ったコンテナイメージを、ビルドが成功した場合だけビルド終了時に自動でレジストリに送ります。生成したイメージ名を指定するトップレベルの項目は？",
+        "choices": [
+          "stepsの各ステップのid",
+          "timeout",
+          "logsBucket",
+          "images"
+        ],
+        "correct": 3,
+        "reasons": [
+          "idは依存関係などでステップを識別します。",
+          "実行時間の上限です。",
+          "ログの保存先を指定します。",
+          "指定したイメージをビルド成功後にプッシュします。"
+        ],
+        "reference": "https://docs.cloud.google.com/build/docs/build-config-file-schema"
+      },
+      {
+        "number": 45,
+        "category": "クラウドネイティブなアプリケーションの設計",
+        "prompt": "毎日何度も読まれ、数日で差し替える商品画像をCloud Storageに置きます。最低保存期間がなく、取り出し料金もないクラスは？",
+        "choices": [
+          "Nearline",
+          "Standard",
+          "Coldline",
+          "Archive"
+        ],
+        "correct": 1,
+        "reasons": [
+          "最低保存期間は30日で取り出し料金もあります。",
+          "頻繁に利用するデータ向けで、短期の差し替えにも対応します。",
+          "最低保存期間は90日です。",
+          "最低保存期間は365日で長期保存向けです。"
+        ],
+        "reference": "https://docs.cloud.google.com/storage/docs/storage-classes"
+      },
+      {
+        "number": 46,
+        "category": "クラウドネイティブなアプリケーションの設計",
+        "prompt": "写真アプリで一つのCloud Storageバケットを使い、対応する二つのリージョンを自分で指定して地理的に分散したい。どのロケーションを選びますか？",
+        "choices": [
+          "単一リージョン",
+          "マルチリージョン",
+          "オブジェクトのストレージクラス",
+          "構成可能なデュアルリージョン"
+        ],
+        "correct": 3,
+        "reasons": [
+          "複数ゾーンに分散してもリージョンは一つです。",
+          "広域を選べますが個々の保管リージョンは指定できません。",
+          "利用頻度に応じた区分であり保管場所の指定ではありません。",
+          "対応する組み合わせから二つのリージョンを指定できます。"
+        ],
+        "reference": "https://docs.cloud.google.com/storage/docs/bucket-locations"
+      },
+      {
+        "number": 47,
+        "category": "クラウドネイティブなアプリケーションの設計",
+        "prompt": "Cloud SQL for MySQLで、同一リージョン内のゾーン障害時に別ゾーンの待機系へ自動で切り替えたい。どの構成にしますか？",
+        "choices": [
+          "高可用性のリージョン構成",
+          "単一ゾーンでCPUを増やす",
+          "日次バックアップだけを有効化",
+          "通常の読み取りレプリカを作るだけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "別ゾーンにスタンバイを持ち、自動フェイルオーバーに対応します。",
+          "障害時の切り替え先がありません。",
+          "復元用のデータは残りますが自動切り替え先にはなりません。",
+          "読み取り負荷の分散だけでは待機系への自動切り替えになりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/sql/docs/mysql/high-availability"
+      },
+      {
+        "number": 48,
+        "category": "クラウドネイティブなアプリケーションの設計",
+        "prompt": "多数の温度計から毎秒Bigtableに書き込みます。端末IDは十分に分散しており、検索は端末ごとの時間範囲が中心です。書き込みの集中も避けやすい行キーは？",
+        "choices": [
+          "昇順の時刻の後に端末ID",
+          "端末IDだけ",
+          "端末IDの後に固定長の時刻",
+          "毎回無関係な乱数だけ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "新しい書き込みが近いキー範囲に集中します。",
+          "同じ端末の時刻別の行を区別できません。",
+          "端末ごとに書き込み先が分かれ、同じ端末の記録が時刻順に並びます。",
+          "端末と時間を指定した範囲検索が難しくなります。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigtable/docs/schema-design"
+      },
+      {
+        "number": 49,
+        "category": "クラウドネイティブなアプリケーションの設計",
+        "prompt": "非公開のCloud Runサービスを別のCloud Runサービスから呼びます。呼び出し元には起動権限を付与済みです。受信側の標準URLを対象にした認証に使うものは？",
+        "choices": [
+          "対象サービスのURLをaudienceとするGoogle署名付きIDトークン",
+          "プロジェクト名だけ",
+          "ビルドの識別番号",
+          "Cloud TraceのトレースID"
+        ],
+        "correct": 0,
+        "reasons": [
+          "受信側が対象と呼び出し元の身元を確認できます。",
+          "呼び出し元の身元は証明できません。",
+          "ビルドを識別する値で、呼び出しの証明ではありません。",
+          "リクエストの追跡用です。"
+        ],
+        "reference": "https://docs.cloud.google.com/run/docs/authenticating/service-to-service"
+      },
+      {
+        "number": 50,
+        "category": "クラウドネイティブなアプリケーションの設計",
+        "prompt": "注文APIがリクエストごとにCloud SQLへの接続を新規作成し、接続確立の待ち時間が増えています。接続数を抑えて再利用するには？",
+        "choices": [
+          "各要求で接続を作り閉じずに残す",
+          "上限付き接続プールから借り、処理後に返す",
+          "接続タイムアウトだけを延ばす",
+          "SQLの結果だけをログに残す"
+        ],
+        "correct": 1,
+        "reasons": [
+          "利用できない接続が増え続けます。",
+          "既存接続を再利用し、プールごとの接続数も制御できます。",
+          "接続を再利用する仕組みは増えません。",
+          "記録しても接続確立の回数は変わりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/sql/docs/mysql/manage-connections"
+      },
+      {
+        "number": 51,
+        "category": "アプリケーションのビルドとテスト",
+        "prompt": "品質確認を通過したイメージだけを配備するため、Binary Authorizationで検査担当の証明を必須にしました。検査済みのイメージに対して何を作成しますか？",
+        "choices": [
+          "合格という名前のタグだけ",
+          "テスト件数の集計表だけ",
+          "対象ダイジェストに結び付く署名付きの証明（attestation）",
+          "リリース予定日だけ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "付け替え可能な名前は要求された署名付き証明ではありません。",
+          "集計だけでは対象イメージの証明が作られません。",
+          "ポリシーが指定した証明の有無を配備時に検証できます。",
+          "日付から検査結果は判定できません。"
+        ],
+        "reference": "https://docs.cloud.google.com/binary-authorization/docs/overview"
+      },
+      {
+        "number": 52,
+        "category": "アプリケーションのビルドとテスト",
+        "prompt": "Cloud Buildで古い候補のテストが長くキューに残ると、開始時には結果が不要になります。実行時間とは別に、開始を待てる時間を制限する項目は？",
+        "choices": [
+          "ステップのtimeout",
+          "waitFor",
+          "images",
+          "queueTtl"
+        ],
+        "correct": 3,
+        "reasons": [
+          "そのステップが実行されてからの制限です。",
+          "ステップ間の依存を指定します。",
+          "成功後に送信するイメージを指定します。",
+          "キューに置かれたままのビルドの有効期間を指定します。"
+        ],
+        "reference": "https://docs.cloud.google.com/build/docs/build-config-file-schema"
+      },
+      {
+        "number": 53,
+        "category": "アプリケーションのビルドとテスト",
+        "prompt": "Cloud BuildのDockerビルドで毎回同じ依存パッケージを入れ直しています。前回のイメージを取得済みで、再利用できる層をキャッシュ元にする指定は？",
+        "choices": [
+          "--no-cache",
+          "新しいタグを付けるだけ",
+          "--cache-from",
+          "ログの保持期間を延長する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "キャッシュの利用を止めます。",
+          "出力名だけではキャッシュ元を指定できません。",
+          "既存イメージをビルドキャッシュの候補にできます。",
+          "ビルドの層は再利用されません。"
+        ],
+        "reference": "https://docs.cloud.google.com/build/docs/optimize-builds/speeding-up-builds"
+      },
+      {
+        "number": 54,
+        "category": "アプリケーションのビルドとテスト",
+        "prompt": "昨日から結合テストが不安定です。Cloud Buildで特定の失敗した実行について、どのステップが失敗したかとログを確認する入口は？",
+        "choices": [
+          "ビルド履歴から該当するビルドの詳細を開く",
+          "イメージのタグ一覧",
+          "本番サービスのトラフィック設定",
+          "ソースファイルの更新時刻だけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "実行単位でステップやログを照合できます。",
+          "成果物が残らない失敗もあり、実行ログを確認できません。",
+          "配信の割合を調べる画面です。",
+          "ビルド時のエラーは分かりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/build/docs/view-build-results"
+      },
+      {
+        "number": 55,
+        "category": "デプロイのためのアプリケーション構成",
+        "prompt": "GKEのWeb APIで、平均CPU使用率に応じてDeploymentのPod数を3〜12の範囲で自動調整したい。何を使いますか？",
+        "choices": [
+          "Vertical Pod Autoscaler",
+          "クラスタのノード自動スケーリングだけ",
+          "Serviceのポート設定",
+          "Horizontal Pod Autoscaler"
+        ],
+        "correct": 3,
+        "reasons": [
+          "Podあたりのリソース要求を調整します。",
+          "ノード数の調整だけではDeploymentの希望Pod数は変わりません。",
+          "通信の転送先を定義します。",
+          "指標と目標値に応じてレプリカ数を調整します。"
+        ],
+        "reference": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/horizontalpodautoscaler"
+      },
+      {
+        "number": 56,
+        "category": "デプロイのためのアプリケーション構成",
+        "prompt": "Cloud Runの各インスタンスが下流のDBに接続します。急増時の負荷を抑えるため、サービス全体で増える台数に上限の目安を設けたい。どの設定ですか？",
+        "choices": [
+          "最小インスタンス数",
+          "サービスの最大インスタンス数",
+          "リクエストタイムアウト",
+          "インスタンス当たりのメモリ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "待機させる台数の下限です。",
+          "台数の増加を抑えます。一時的な超過も考え、DB側の制限も別に設けます。",
+          "応答までの時間を制限します。",
+          "1台が使える容量で、台数の上限ではありません。"
+        ],
+        "reference": "https://docs.cloud.google.com/run/docs/configuring/max-instances"
+      },
+      {
+        "number": 57,
+        "category": "デプロイのためのアプリケーション構成",
+        "prompt": "Cloud Runの処理がリクエストタイムアウトを超え、利用者に504が返りました。重複登録を防ぐために考慮すべき挙動は？",
+        "choices": [
+          "処理した変更はすべて自動で取り消される",
+          "必ずコンテナが直ちに終了する",
+          "504は登録成功を保証する",
+          "接続が閉じてもコンテナ内では処理が続く場合がある"
+        ],
+        "correct": 3,
+        "reasons": [
+          "応答の期限はDBのロールバックを保証しません。",
+          "タイムアウトだけで強制終了するとは限りません。",
+          "応答が間に合わなかったことしか判断できません。",
+          "再送時は既に登録されていないか識別できる設計が必要です。"
+        ],
+        "reference": "https://docs.cloud.google.com/run/docs/configuring/request-timeout"
+      },
+      {
+        "number": 58,
+        "category": "デプロイのためのアプリケーション構成",
+        "prompt": "Cloud RunでSecret Managerの値を環境変数として読み込みます。同一リビジョン内で起動時刻が違う台にも同じ版を渡すには？",
+        "choices": [
+          "常にlatestを参照する",
+          "台数の上限を増やす",
+          "シークレットのバージョン番号を固定する",
+          "環境変数名に日付を入れるだけ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "更新後に起動した台は別の版を取得し得ます。",
+          "参照する版の指定は変わりません。",
+          "起動時の参照先を特定の版にそろえられます。",
+          "名前だけでは取得するバージョンは決まりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/run/docs/configuring/services/secrets"
+      },
+      {
+        "number": 59,
+        "category": "Google Cloudサービスとの連携",
+        "prompt": "Pub/Subのプル購読で、画像処理が最初の確認期限より長くかかることがあります。完了後に確認応答しつつ、処理中の期限切れを減らすには？",
+        "choices": [
+          "処理開始前に必ず確認応答する",
+          "処理中のメッセージの確認期限を必要に応じて延長する",
+          "トピックの名前を変更する",
+          "最初の確認期限を短くするだけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "失敗時に再配信されなくなります。",
+          "リース管理で処理時間を確保し、完了後に確認応答できます。",
+          "受信済みメッセージの期限には関係しません。",
+          "長い処理ではさらに早く期限を迎えます。"
+        ],
+        "reference": "https://docs.cloud.google.com/pubsub/docs/lease-management"
+      },
+      {
+        "number": 60,
+        "category": "Google Cloudサービスとの連携",
+        "prompt": "Cloud Loggingで同じHTTPリクエストの親ログと処理中の子ログをまとめたい。異なるログ名で同じ時間帯に記録される各エントリで、共通にする値は？",
+        "choices": [
+          "同じリクエストを示すtraceの値",
+          "すべての要求に共通のサービス名だけ",
+          "同じ重大度だけ",
+          "処理したインスタンスの名前だけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "共通のトレースで関連するログをまとめられます。",
+          "別の要求のログも混ざります。",
+          "重大度は要求を識別しません。",
+          "同じ台が複数の要求を処理できます。"
+        ],
+        "reference": "https://docs.cloud.google.com/logging/docs/view/correlate-logs"
       }
     ]
   }
