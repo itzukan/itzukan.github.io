@@ -380,6 +380,386 @@ window.itzukanIpaEditions = {
           "個々の呼び出し関係は残りません。"
         ],
         "reference": "https://docs.cloud.google.com/trace/docs/overview"
+      },
+      {
+        "number": 21,
+        "category": "Google Cloudサービスとの連携",
+        "prompt": "Pub/Subで何度再配信しても処理できない注文を、通常の購読とは別に集めて調査したい。何を設定しますか？",
+        "choices": [
+          "専用のデッドレタートピックと調査用の購読",
+          "メッセージの保持期間を短縮",
+          "通常購読の受信者を増員",
+          "すべてのメッセージを即時に確認応答"
+        ],
+        "correct": 0,
+        "reasons": [
+          "必要な権限を設定すると、配信試行回数の目安を超えたメッセージを別のトピックへ転送できます。",
+          "期限切れになっても調査先には転送されません。",
+          "繰り返し失敗する注文を隔離できません。",
+          "処理失敗を再配信できなくなります。"
+        ],
+        "reference": "https://docs.cloud.google.com/pubsub/docs/dead-letter-topics"
+      },
+      {
+        "number": 22,
+        "category": "クラウドネイティブなアプリケーションの設計",
+        "prompt": "Cloud Runでセッションアフィニティを有効にした買い物サイトです。インスタンスが終了してもカートを維持するには？",
+        "choices": [
+          "インスタンスのメモリだけに保存する",
+          "同じ台の一時ファイルだけに保存する",
+          "最大台数を1にするだけ",
+          "カートを共有データストアに保存する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "終了時にカートが失われます。",
+          "新しい台からは参照できません。",
+          "台数を制限してもインスタンスの交代は起きます。",
+          "同じインスタンスへの転送は保証されないため、別の台でも状態を読めるようにします。"
+        ],
+        "reference": "https://docs.cloud.google.com/run/docs/configuring/session-affinity"
+      },
+      {
+        "number": 23,
+        "category": "クラウドネイティブなアプリケーションの設計",
+        "prompt": "Cloud Runの画像処理サービスだけに、指定バケットの画像を読む権限を与えます。配備担当と実行時の権限を分けるには？",
+        "choices": [
+          "配備担当者だけに閲覧権限を付ける",
+          "専用のサービスアカウントを実行用に割り当て、対象バケットで閲覧権限を付ける",
+          "ビルド用のアカウントだけに権限を付ける",
+          "画像処理用に全プロジェクトの管理権限を与える"
+        ],
+        "correct": 1,
+        "reasons": [
+          "配備した人の権限は自動でアプリに渡りません。",
+          "実行中のコードが使う主体と対象範囲を限定できます。",
+          "ビルドとサービス実行は別の処理です。",
+          "読み取りに必要な範囲を超えます。"
+        ],
+        "reference": "https://docs.cloud.google.com/run/docs/securing/service-identity"
+      },
+      {
+        "number": 24,
+        "category": "クラウドネイティブなアプリケーションの設計",
+        "prompt": "開発PCでは開発者用の認証情報、クラウドでは実行環境に割り当てたサービスアカウントを使います。認証情報の場所をコードに埋め込まず同じクライアントライブラリを使う仕組みは？",
+        "choices": [
+          "Cloud Trace",
+          "Cloud Buildの置換変数",
+          "Application Default Credentials",
+          "ロードバランサのセッション維持"
+        ],
+        "correct": 2,
+        "reasons": [
+          "呼び出し経路を追跡します。",
+          "ビルド時の値を差し替える機能です。",
+          "環境に応じて利用可能な認証情報を探します。",
+          "通信の転送先を調整します。"
+        ],
+        "reference": "https://docs.cloud.google.com/docs/authentication/application-default-credentials"
+      },
+      {
+        "number": 25,
+        "category": "クラウドネイティブなアプリケーションの設計",
+        "prompt": "商品写真を何百万枚も保管します。写真は名前で指定してファイル全体を読み書きし、表の結合は不要です。バケットとオブジェクトで管理するサービスは？",
+        "choices": [
+          "Cloud SQL",
+          "Cloud Storage",
+          "Firestore",
+          "Pub/Sub"
+        ],
+        "correct": 1,
+        "reasons": [
+          "リレーショナルデータベースです。",
+          "画像などのバイナリをオブジェクト単位で保管します。",
+          "ドキュメントとコレクションで管理します。",
+          "メッセージを配信する仕組みです。"
+        ],
+        "reference": "https://docs.cloud.google.com/storage/docs/objects"
+      },
+      {
+        "number": 26,
+        "category": "クラウドネイティブなアプリケーションの設計",
+        "prompt": "複数リージョンで運営する予約システムです。関係表と強い整合性を持つトランザクションを使い、書き込み負荷に合わせて水平拡張する分散データベースは？",
+        "choices": [
+          "Spanner",
+          "Cloud Storage",
+          "Memorystoreのキャッシュ",
+          "Cloud SQLの読み取りレプリカだけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "リレーショナルな処理と水平拡張を両立できます。",
+          "複数の関係表をトランザクションで更新する用途ではありません。",
+          "永続的な分散リレーショナル基盤とは役割が異なります。",
+          "読み取りの分散だけでは書き込みを水平拡張できません。"
+        ],
+        "reference": "https://docs.cloud.google.com/spanner/docs/overview"
+      },
+      {
+        "number": 27,
+        "category": "クラウドネイティブなアプリケーションの設計",
+        "prompt": "店舗の点検アプリで、店舗ごとの点検記録をドキュメントとして保存し、変更をモバイル端末でリアルタイムに購読したい。標準SDKで実現できるのは？",
+        "choices": [
+          "Cloud Storageの署名付きURL",
+          "Cloud Build",
+          "BigQueryの定期クエリ",
+          "Firestore"
+        ],
+        "correct": 3,
+        "reasons": [
+          "指定オブジェクトへの一時的なアクセスに使います。",
+          "ソフトウェアのビルドを実行します。",
+          "一定間隔の集計であり、変更の即時購読ではありません。",
+          "ドキュメントの変更をリスナーで受け取れます。"
+        ],
+        "reference": "https://docs.cloud.google.com/firestore/native/docs/overview"
+      },
+      {
+        "number": 28,
+        "category": "クラウドネイティブなアプリケーションの設計",
+        "prompt": "公開サイトの同じホスト名で、/images/と/api/をパスに応じて別のバックエンドへ転送します。HTTPSのリクエストを見て振り分ける構成は？",
+        "choices": [
+          "DNSのAレコードを二つ登録",
+          "ポート番号だけで振り分ける",
+          "外部アプリケーションロードバランサのURLマップ",
+          "インスタンス数を増やすだけ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "DNSはURLのパスを判定しません。",
+          "同じHTTPSポートではパスの違いを識別できません。",
+          "ホストやパスに基づき転送先を選べます。",
+          "台数を変えてもパスのルールは作られません。"
+        ],
+        "reference": "https://docs.cloud.google.com/load-balancing/docs/https"
+      },
+      {
+        "number": 29,
+        "category": "アプリケーションのビルドとテスト",
+        "prompt": "Cloud Buildの同じ設定を開発用と検証用に使います。ビルドごとに対象名を渡すユーザー定義の置換変数として有効な名前は？",
+        "choices": [
+          "_TARGET",
+          "TARGET",
+          "_target",
+          "_TARGET-NAME"
+        ],
+        "correct": 0,
+        "reasons": [
+          "先頭の下線と大文字の名前が規則を満たします。",
+          "ユーザー定義に必要な下線がありません。",
+          "小文字はこの命名規則に合いません。",
+          "ハイフンは許可される文字に含まれません。"
+        ],
+        "reference": "https://docs.cloud.google.com/build/docs/configuring-builds/substitute-variable-values"
+      },
+      {
+        "number": 30,
+        "category": "アプリケーションのビルドとテスト",
+        "prompt": "Cloud Buildで全体は30分まで許可しますが、応答しなくなった単体テストだけは5分で打ち切りたい。どこに5分のtimeoutを設定しますか？",
+        "choices": [
+          "ビルド全体",
+          "キューの待機期限",
+          "該当テストのビルドステップ",
+          "Cloud Runのリクエスト設定"
+        ],
+        "correct": 2,
+        "reasons": [
+          "他のステップも含めて5分に制限されます。",
+          "実行開始前の待ち時間の制限です。",
+          "そのステップの実行時間を制限できます。",
+          "配備先の応答時間を制御する設定です。"
+        ],
+        "reference": "https://docs.cloud.google.com/build/docs/build-config-file-schema"
+      },
+      {
+        "number": 31,
+        "category": "アプリケーションのビルドとテスト",
+        "prompt": "Firestoreのローカルエミュレータで結合テストを繰り返すと、前のテストの文書が次の検索に混ざります。毎回空の状態から始めるには？",
+        "choices": [
+          "アプリのログを削除する",
+          "検索結果を逆順にする",
+          "テスト間の待ち時間を延ばすだけ",
+          "各テスト前にエミュレータのデータ消去を完了させる"
+        ],
+        "correct": 3,
+        "reasons": [
+          "保存済みの文書は残ります。",
+          "並びを変えても前の文書は残ります。",
+          "時間の経過は初期化を保証しません。",
+          "テスト用データを初期化してから条件をそろえられます。"
+        ],
+        "reference": "https://firebase.google.com/docs/emulator-suite/connect_firestore"
+      },
+      {
+        "number": 32,
+        "category": "アプリケーションのビルドとテスト",
+        "prompt": "ローカルのPub/Subエミュレータで配信テストを行います。再起動後にも同じテストを再現するため、起動ごとに用意すべきものは？",
+        "choices": [
+          "前の起動時のメッセージIDだけ",
+          "テスト用のトピックとサブスクリプション",
+          "本番トピックへの接続",
+          "ログ表示の色設定"
+        ],
+        "correct": 1,
+        "reasons": [
+          "IDだけでは配信先を構成できません。",
+          "エミュレータのリソースは実行中のセッションに限られます。",
+          "ローカル環境での独立したテストになりません。",
+          "メッセージを送受信するリソースは作られません。"
+        ],
+        "reference": "https://docs.cloud.google.com/pubsub/docs/emulator"
+      },
+      {
+        "number": 33,
+        "category": "デプロイのためのアプリケーション構成",
+        "prompt": "Cloud Runサービスの受信コンテナがローカルでは起動しますが、ループバックだけで待ち受けています。Cloud Runから要求を受けるための待ち受け先は？",
+        "choices": [
+          "127.0.0.1とPORTのポート",
+          "任意の空きポートだけを自動選択",
+          "待ち受けず起動直後に正常終了",
+          "0.0.0.0と環境変数PORTのポート"
+        ],
+        "correct": 3,
+        "reasons": [
+          "同じコンテナ内からの接続に限られます。",
+          "指定された転送先ポートと一致する保証がありません。",
+          "サービスはリクエストを受けられません。",
+          "外部から届く要求を指定ポートで受けられます。"
+        ],
+        "reference": "https://docs.cloud.google.com/run/docs/container-contract"
+      },
+      {
+        "number": 34,
+        "category": "デプロイのためのアプリケーション構成",
+        "prompt": "Cloud Runのサービスで初期辞書の読み込みに時間がかかります。読み込みが終わったことを専用のHTTP応答で確認してから起動成功と判断するには？",
+        "choices": [
+          "HTTPスタートアッププローブ",
+          "稼働中の生存確認だけ",
+          "最小インスタンス数を増やすだけ",
+          "CPU使用率の集計"
+        ],
+        "correct": 0,
+        "reasons": [
+          "初期化の完了を起動時に判定できます。",
+          "起動時の初期化完了を判定するための設定ではありません。",
+          "辞書を読めたかは確認できません。",
+          "負荷から初期化成功を断定できません。"
+        ],
+        "reference": "https://docs.cloud.google.com/run/docs/configuring/healthchecks"
+      },
+      {
+        "number": 35,
+        "category": "デプロイのためのアプリケーション構成",
+        "prompt": "Cloud Runサービスの環境変数で表示言語を変更します。既存のリビジョンにどのような影響がありますか？",
+        "choices": [
+          "過去の全リビジョンが書き換わる",
+          "変更後の設定を持つ新しいリビジョンが作られる",
+          "元のコンテナイメージが書き換わる",
+          "同じプロジェクトの全サービスに反映される"
+        ],
+        "correct": 1,
+        "reasons": [
+          "既存のリビジョンは変更されません。",
+          "環境変数はリビジョン単位の設定です。",
+          "実行時設定とイメージは別です。",
+          "設定したサービスの範囲を超えません。"
+        ],
+        "reference": "https://docs.cloud.google.com/run/docs/configuring/services/environment-variables"
+      },
+      {
+        "number": 36,
+        "category": "デプロイのためのアプリケーション構成",
+        "prompt": "GKEのクラスタ内だけで使う在庫APIです。Podの入れ替えでIPが変わっても、別のPodから一定のサービス名で接続するには？",
+        "choices": [
+          "現在のPodのIPを固定値として書く",
+          "外部公開用のロードバランサを作る",
+          "ClusterIPのServiceを作る",
+          "コンテナのタグを固定するだけ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "Podを作り直すと古いIPが残ります。",
+          "内部限定という要件を超えます。",
+          "内部の安定した接続先から対象Podに転送できます。",
+          "イメージの指定では接続先を維持できません。"
+        ],
+        "reference": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/service"
+      },
+      {
+        "number": 37,
+        "category": "デプロイのためのアプリケーション構成",
+        "prompt": "Cloud Runジョブで日報の出力が正常に完了しました。処理を終えたコンテナが成功を伝える方法は？",
+        "choices": [
+          "終了コード1で終了する",
+          "HTTPサーバーを起動して待機し続ける",
+          "成功とログに書いて異常終了する",
+          "終了コード0で終了する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "失敗として扱われます。",
+          "終了しないため完了を伝えられません。",
+          "ログの文面では終了コードを上書きできません。",
+          "ジョブの正常完了を表します。"
+        ],
+        "reference": "https://docs.cloud.google.com/run/docs/container-contract"
+      },
+      {
+        "number": 38,
+        "category": "Google Cloudサービスとの連携",
+        "prompt": "同じリージョンから店舗ごとの在庫変更をPub/Subに発行します。順序付き配信を有効にし、店舗内だけ順序を保ちたい。順序キーには何を使いますか？",
+        "choices": [
+          "毎回異なるイベントID",
+          "全店舗共通の固定値",
+          "店舗ID",
+          "発行時刻の秒数"
+        ],
+        "correct": 2,
+        "reasons": [
+          "同じ店舗でも別のキーになります。",
+          "無関係な店舗まで同じ順序に拘束します。",
+          "同じ店舗のイベントが同じキーにまとまります。",
+          "時刻が違えば同じ店舗でも別のキーになります。"
+        ],
+        "reference": "https://docs.cloud.google.com/pubsub/docs/ordering"
+      },
+      {
+        "number": 39,
+        "category": "Google Cloudサービスとの連携",
+        "prompt": "指定バケットに画像が新規保存されたときだけCloud Runの変換サービスを呼びたい。定期的な一覧取得をせずにイベントを渡すには？",
+        "choices": [
+          "Cloud Schedulerで毎分起動する",
+          "Eventarcで対象バケットのオブジェクト確定イベントを指定する",
+          "削除イベントだけを受け取る",
+          "バケットの容量だけを監視する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "保存の有無に関係なく起動します。",
+          "保存が完了したイベントを対象サービスに転送できます。",
+          "保存した時点で処理されません。",
+          "処理対象のオブジェクトを個別に特定できません。"
+        ],
+        "reference": "https://docs.cloud.google.com/eventarc/docs/overview"
+      },
+      {
+        "number": 40,
+        "category": "Google Cloudサービスとの連携",
+        "prompt": "Cloud Loggingで注文番号と処理段階を別々の項目として絞り込みたい。自由文の文字列解析を避ける出力形式は？",
+        "choices": [
+          "注文番号と処理段階を別フィールドにした構造化JSONログ",
+          "二つをつないだ自由文だけ",
+          "処理時間だけを記録する",
+          "全注文の合計件数だけを記録する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "jsonPayload内の各項目を指定して検索できます。",
+          "項目ごとに分ける処理が必要です。",
+          "注文番号と段階が残りません。",
+          "個々の注文を識別できません。"
+        ],
+        "reference": "https://docs.cloud.google.com/logging/docs/structured-logging"
       }
     ]
   }
