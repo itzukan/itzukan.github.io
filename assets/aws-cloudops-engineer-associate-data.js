@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "同じ利用者を同じターゲットに振り分ける設定で、解除時の猶予とは異なる。"
         ],
         "reference": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html"
+      },
+      {
+        "number": 61,
+        "category": "監視・ログ・分析・修復・性能最適化",
+        "prompt": "CloudWatch で1分ごとの応答時間を監視する。欠損はなく、直近5分のうち連続しなくても3回以上しきい値を超えたら通知したい。評価期間数とアラームを実行するデータポイント数の組合せはどれか。",
+        "choices": [
+          "評価期間5、必要数3",
+          "評価期間3、必要数3",
+          "評価期間5、必要数5",
+          "評価期間5、必要数1"
+        ],
+        "correct": 0,
+        "reasons": [
+          "直近5点のうち3点以上が超過すれば、間に正常な点があっても条件を満たす。",
+          "直近3点すべてが超過する必要があり、間に正常な点が入ると見逃す。",
+          "5点すべての超過が必要になる。",
+          "単発の超過でも条件を満たしてしまう。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-evaluation.html"
+      },
+      {
+        "number": 62,
+        "category": "セキュリティとコンプライアンス",
+        "prompt": "監査中の請求書を S3 Object Lock が有効なバケットで保管する。対象バージョンの削除を、終了日を決めずに担当者が解除するまで防ぐには何を使うか。",
+        "choices": [
+          "バージョニングだけ",
+          "リーガルホールド",
+          "ライフサイクルの有効期限",
+          "デフォルト暗号化"
+        ],
+        "correct": 1,
+        "reasons": [
+          "過去の版は残せるが、特定の版の完全削除までは防げない。",
+          "特定の版に期限を設けず、権限を持つ担当者が解除するまで保護できる。",
+          "期限に従って削除する仕組みで、解除まで保護する指定ではない。",
+          "保存データを暗号化しても削除を制限しない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
+      },
+      {
+        "number": 63,
+        "category": "デプロイ・プロビジョニング・自動化",
+        "prompt": "注文サイトの CloudFormation 更新で、リソースの変更完了後も10分間、注文失敗率を監視したい。その間に既存の CloudWatch アラームが ALARM になったら自動で更新前に戻すにはどうするか。",
+        "choices": [
+          "変更セットのプレビューを保存する",
+          "終了保護を有効にする",
+          "ロールバックトリガーにアラームを登録し監視時間を10分にする",
+          "SNS で担当者にメールを送るだけにする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "実行前の変更内容は確認できるが、更新後の失敗率には反応しない。",
+          "スタックの削除を防ぐ設定で、アプリの異常時に変更を戻さない。",
+          "変更完了後の監視時間を設定でき、対象アラームが発報するとスタックをロールバックする。",
+          "通知だけでは更新前の状態に戻す処理は始まらない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-rollback-triggers.html"
+      },
+      {
+        "number": 64,
+        "category": "ネットワークとコンテンツ配信",
+        "prompt": "2つのアベイラビリティーゾーンにある集計サーバーが、ゾーンAのゾーン型 NAT ゲートウェイを共用している。Aの障害時もBから外部の公開APIへ通信できるようにするにはどうするか。引き続きゾーン型を使う。",
+        "choices": [
+          "Aのゲートウェイに送信元IPを追加する",
+          "Aの別サブネットに予備を置く",
+          "Bの経路も引き続きAに向ける",
+          "Bにもゲートウェイを設け、各ゾーンから同じゾーンのゲートウェイへ送る"
+        ],
+        "correct": 3,
+        "reasons": [
+          "通信に使うIPが増えてもAへの依存は残る。",
+          "同じゾーン内の予備はゾーン全体の障害に巻き込まれる。",
+          "Bのサーバーが正常でもAを経由する通信は影響を受ける。",
+          "Bの外向き通信がAのゲートウェイを経由しなくなる。"
+        ],
+        "reference": "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-basics.html"
+      },
+      {
+        "number": 65,
+        "category": "監視・ログ・分析・修復・性能最適化",
+        "prompt": "注文ログに今後届く配送エラーだけを、ほぼリアルタイムで Lambda に渡したい。CloudWatch Logs で何を設定するか。",
+        "choices": [
+          "メトリクスフィルター",
+          "保存期間",
+          "サブスクリプションフィルター",
+          "ダッシュボード"
+        ],
+        "correct": 2,
+        "reasons": [
+          "件数などの数値を作る機能で、ログ本文を関数に届けない。",
+          "ログを残す日数を決めても転送先は設定されない。",
+          "条件に一致した新着イベントを処理先に転送できる。",
+          "グラフを表示してもイベントごとに関数は呼び出されない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Subscriptions.html"
+      },
+      {
+        "number": 66,
+        "category": "監視・ログ・分析・修復・性能最適化",
+        "prompt": "月次監査のため、CloudWatch Logs に保存済みの先月分のログを一度だけ同じリージョンの S3 に書き出す。対象期間を直接指定できる操作はどれか。",
+        "choices": [
+          "CreateLogStream",
+          "PutRetentionPolicy",
+          "PutMetricAlarm",
+          "CreateExportTask"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ログの格納先をグループ内に新設するだけで過去分を転送しない。",
+          "保存期間を定める操作で、期限切れの前に自動コピーするものではない。",
+          "メトリクスの監視条件を作る操作でログ本文は出力しない。",
+          "ロググループ、開始・終了時刻、出力先バケットを指定して書き出せる。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_CreateExportTask.html"
+      },
+      {
+        "number": 67,
+        "category": "監視・ログ・分析・修復・性能最適化",
+        "prompt": "CPU 使用率の CloudWatch アラームで、ALARM になったときのアクションを SNS 通知だけにした。発報後も10回連続で評価結果が ALARM のままだった。追加通知が来ない理由はどれか。",
+        "choices": [
+          "SNS 通知は通常、アラームの状態が変わるときに実行される",
+          "SNS は最初の配信後に購読を解除する",
+          "発報後にメトリクスの収集が停止する",
+          "発報したアラームは自動で削除される"
+        ],
+        "correct": 0,
+        "reasons": [
+          "同じ ALARM 状態が続いても、評価のたびに通知アクションは繰り返されない。",
+          "通常の通知で購読は解除されない。",
+          "アラームの状態が変わっても収集は継続できる。",
+          "アラームは残り、引き続き状態が評価される。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html"
+      },
+      {
+        "number": 68,
+        "category": "監視・ログ・分析・修復・性能最適化",
+        "prompt": "複数のレジ端末のログを同じ CloudWatch Logs ロググループに保存する。保持期間は共通にして、発生元ごとにイベントの系列を分けたい。何を端末ごとに作るか。",
+        "choices": [
+          "保持ポリシー",
+          "ログストリーム",
+          "CloudWatch アラーム",
+          "ダッシュボード"
+        ],
+        "correct": 1,
+        "reasons": [
+          "グループ単位の保存期間であり、発生元を分ける入れ物ではない。",
+          "同一グループ内で端末ごとに名前を分け、各端末のイベントをまとめられる。",
+          "しきい値の監視に使い、ログの保存先にはならない。",
+          "表示を分けてもイベントの格納単位は変わらない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_CreateLogStream.html"
+      },
+      {
+        "number": 69,
+        "category": "信頼性と事業継続",
+        "prompt": "研修用の RDS for MySQL DB インスタンスを10日間使わない。通常の停止操作だけで期間中ずっと停止する計画の注意点は何か。",
+        "choices": [
+          "7日後にインスタンスが自動削除される",
+          "停止した瞬間にデータが消える",
+          "手動起動までは必ず停止し続ける",
+          "連続7日間の停止後に RDS が自動起動する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "停止期間の上限で起こるのは起動であり、削除ではない。",
+          "停止操作ではデータを保持する。",
+          "RDS には連続停止期間の上限がある。",
+          "必要なメンテナンスを適用できるよう自動で起動するため、10日間の停止は保証されない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_StopInstance.html"
+      },
+      {
+        "number": 70,
+        "category": "信頼性と事業継続",
+        "prompt": "S3 Glacier Deep Archive の映像を3日間だけ閲覧するために復元した。復元期間が終わった後も元の保管物を残したい。削除ルールがない場合の動作はどれか。",
+        "choices": [
+          "元の映像も同時に消える",
+          "一時コピーが消え、アーカイブは残る",
+          "元の映像が恒久的に S3 Standard へ移る",
+          "再度の閲覧には必ず再アップロードが必要になる"
+        ],
+        "correct": 1,
+        "reasons": [
+          "復元期限は元のオブジェクトの有効期限ではない。",
+          "指定期間は復元したコピーの利用期間であり、元のオブジェクトは引き続き保管される。",
+          "復元だけでは元のストレージクラスは変わらない。",
+          "残ったアーカイブに対して再び復元を依頼できる。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects.html"
+      },
+      {
+        "number": 71,
+        "category": "信頼性と事業継続",
+        "prompt": "データ用 EBS ボリュームをスナップショットに残す。アプリに未書き込みのデータがあり、短時間なら更新を止められる。整合性を高める操作はどれか。",
+        "choices": [
+          "更新を一時停止し、バッファをディスクに書き出してから取得を開始する",
+          "取得後に初めてバッファを書き出す",
+          "ボリュームの容量だけ増やす",
+          "取得後に別リージョンへコピーする"
+        ],
+        "correct": 0,
+        "reasons": [
+          "メモリだけに残る更新を減らし、取得時点のディスク上の状態をそろえられる。",
+          "取得開始時点で未反映の内容は後から追加されない。",
+          "空き容量が増えてもアプリのバッファは同期されない。",
+          "コピー先でも取得時点の内容が維持され、未書き込み分は補えない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-creating-snapshot.html"
+      },
+      {
+        "number": 72,
+        "category": "信頼性と事業継続",
+        "prompt": "EC2 Auto Scaling で長時間の集計中だけ特定の正常なインスタンスを通常のスケールイン対象から外したい。他の台数調整は継続する。何を使うか。",
+        "choices": [
+          "EC2 の API 終了保護だけを使う",
+          "グループ全体の最小容量を現在台数に固定する",
+          "対象のインスタンスにスケールイン保護を設定する",
+          "ヘルスチェック間隔を長くする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "手動の終了操作への保護だけでは Auto Scaling の縮小を防げない。",
+          "他のインスタンスまで縮小できなくなる。",
+          "保護対象を通常の縮小時の終了候補から外せる。集計後は解除する。",
+          "正常なインスタンスも縮小候補になるため、間隔では対象を指定できない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-instance-protection.html"
+      },
+      {
+        "number": 73,
+        "category": "デプロイ・プロビジョニング・自動化",
+        "prompt": "CloudFormation のネットワークスタックの出力を、別スタックが Fn::ImportValue で参照している。既存のエクスポート値を変更する前に必要な対応は何か。",
+        "choices": [
+          "参照側を新しい出力などに移し、旧値へのインポートをすべて解消する",
+          "出力の説明だけを書き換える",
+          "参照元のスタックにタグを付ける",
+          "更新する時刻を深夜にする"
+        ],
+        "correct": 0,
+        "reasons": [
+          "他のスタックから参照されている間はそのエクスポート値を変更できない。",
+          "説明を変更しても参照関係は残る。",
+          "タグは依存関係を解除しない。",
+          "利用者が少なくてもスタック間の制約は変わらない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-exports.html"
+      },
+      {
+        "number": 74,
+        "category": "デプロイ・プロビジョニング・自動化",
+        "prompt": "各店舗のシステムで監視部分の CloudFormation テンプレートを再利用したい。店舗スタックの作成時に監視部分も子スタックとして作成し、親から管理するには何を使うか。",
+        "choices": [
+          "変更セット",
+          "ドリフト検出",
+          "スタックポリシー",
+          "ネストされたスタック"
+        ],
+        "correct": 3,
+        "reasons": [
+          "更新の影響を確認する機能で、親子関係を作らない。",
+          "実際の状態との差を調べるだけで構成を再利用しない。",
+          "更新可能な操作を制御するもので子の定義ではない。",
+          "共通テンプレートを親から参照して子スタックを作成できる。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-nested-stacks.html"
+      },
+      {
+        "number": 75,
+        "category": "デプロイ・プロビジョニング・自動化",
+        "prompt": "画像変換用の EC2 は起動時の準備に15分かかる。突発的な増加に備え、事前に初期化したインスタンスを停止状態で待機させ、台数を増やすときに利用したい。",
+        "choices": [
+          "スケーリングのクールダウン",
+          "ヘルスチェック猶予期間",
+          "Auto Scaling のウォームプール",
+          "希望容量を常に最大にする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "次の調整までの時間を制御しても待機用の実体は作らない。",
+          "起動後の判定を遅らせるだけで初期化を前倒ししない。",
+          "初期化済みのインスタンスを待機させ、必要時の準備時間を短縮する。",
+          "全台を稼働させるため停止状態での待機にならない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-warm-pools.html"
+      },
+      {
+        "number": 76,
+        "category": "デプロイ・プロビジョニング・自動化",
+        "prompt": "CloudFormation の更新が失敗し、元に戻す処理も止まって UPDATE_ROLLBACK_FAILED になった。原因だった権限設定を管理者が修正済みで、全リソースを元に戻したい。次の操作はどれか。",
+        "choices": [
+          "直ちに通常のスタック更新を開始する",
+          "リソースをスキップせず更新のロールバックを続行する",
+          "変更セットの一覧を削除する",
+          "スタックを削除する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "この状態では先にロールバックを完了させる必要がある。",
+          "原因を解消したので中断した復元処理を再開できる。",
+          "変更案を削除しても停止した復元処理は再開されない。",
+          "稼働中のリソースも削除対象になり得るため、更新前に戻す目的に合わない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-continueupdaterollback.html"
+      },
+      {
+        "number": 77,
+        "category": "セキュリティとコンプライアンス",
+        "prompt": "昨日、特定リージョンで誰が EC2 を停止したかを調べたい。証跡を別途作っていないアカウントで、まず見る場所はどれか。",
+        "choices": [
+          "EC2 の CPU 使用率グラフ",
+          "該当リージョンの CloudTrail イベント履歴",
+          "VPC フローログ",
+          "請求ダッシュボード"
+        ],
+        "correct": 1,
+        "reasons": [
+          "停止前後の負荷は分かっても API の実行者は分からない。",
+          "過去90日間の管理イベントから StopInstances の実行主体を確認できる。",
+          "通信の記録から管理操作の実行主体は特定できない。",
+          "費用の推移は表示するが停止要求の記録ではない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html"
+      },
+      {
+        "number": 78,
+        "category": "セキュリティとコンプライアンス",
+        "prompt": "新しい問い合わせログにメールアドレスが混じる可能性がある。CloudWatch Logs への取り込み時に検出し、通常の閲覧者には該当箇所をマスクしたい。どれを使うか。",
+        "choices": [
+          "ログの保持期間を短くする",
+          "保存時の暗号化だけを使う",
+          "ロググループのデータ保護ポリシー",
+          "ログストリームを日単位に分ける"
+        ],
+        "correct": 2,
+        "reasons": [
+          "削除までの期間中は表示内容が変わらない。",
+          "読み取りを許可された人に対して文字列の一部を隠す機能ではない。",
+          "対象のデータ識別子を指定すると新たに取り込む機密情報を検出し、通常の閲覧時にマスクできる。",
+          "格納単位を変えても内容はマスクされない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data.html"
+      },
+      {
+        "number": 79,
+        "category": "ネットワークとコンテンツ配信",
+        "prompt": "VPC に example.com のプライベートホストゾーンを関連付けた。公開側にだけ shop.example.com の A レコードがある。転送ルールやワイルドカードはなく、非公開側にその名前はない。VPC Resolver の応答はどうなるか。",
+        "choices": [
+          "名前が存在しないことを示す NXDOMAIN",
+          "公開側の A レコードを返す",
+          "ゾーンの頂点の IP を返す",
+          "VPC 内の全端末の IP を返す"
+        ],
+        "correct": 0,
+        "reasons": [
+          "一致するプライベートゾーンで名前が見つからない場合、公開側には問い合わせ直さない。",
+          "同じ名前空間の公開側への自動切り替えは行われない。",
+          "親の名前のレコードを子の名前に流用しない。",
+          "ホスト名が存在しなくても機器一覧の応答にはならない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html"
+      },
+      {
+        "number": 80,
+        "category": "ネットワークとコンテンツ配信",
+        "prompt": "CloudFront が配信元から受けた 404 をキャッシュし、新しい商品画像を置いてもすぐには表示されない。配信元はキャッシュ期間を指定していない。今後の404の保持時間だけを短縮するには何を見直すか。",
+        "choices": [
+          "DNS レコードの TTL",
+          "オリジン接続タイムアウト",
+          "ログの保存期間",
+          "404 のエラーキャッシュ最小 TTL"
+        ],
+        "correct": 3,
+        "reasons": [
+          "名前解決の保持時間で、HTTP エラーのキャッシュには影響しない。",
+          "接続を待つ時間を変えても取得済みの404の保持期間は変わらない。",
+          "アクセス記録の削除時期と応答のキャッシュ期限は別である。",
+          "ステータスコード別にエラーを保持する時間を調整できる。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/custom-error-pages-expiration.html"
       }
     ]
   }
