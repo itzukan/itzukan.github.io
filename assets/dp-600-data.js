@@ -1520,6 +1520,386 @@ window.itzukanIpaEditions = {
           "列数を減らしても非マテリアライズドビューのままです。"
         ],
         "reference": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview"
+      },
+      {
+        "number": 81,
+        "category": "セマンティックモデルの実装と管理",
+        "prompt": "月次の予算カードで改定予算が未入力なら当初予算を使い、両方が未入力なら0を表示したい。改定予算が明示的に0の場合もその値を優先する。DAXでどの順に評価する？",
+        "choices": [
+          "当初予算、改定予算、0の順にCOALESCE",
+          "改定予算、当初予算、0の順にCOALESCE",
+          "改定予算と当初予算の最大値",
+          "改定予算と当初予算の合計"
+        ],
+        "correct": 1,
+        "reasons": [
+          "両方に値があると当初予算が優先されます。",
+          "最初の空白でない値を返すので、改定予算の0も維持し、両方空白のときだけ末尾の0を使えます。",
+          "減額時に古い高い金額を採用してしまいます。",
+          "両方に金額があると二重に計上します。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/dax/coalesce-function-dax"
+      },
+      {
+        "number": 82,
+        "category": "データの準備",
+        "prompt": "Fabric Warehouseで、確定した受注だけを複数の集計ツールから同じ表のように参照したい。データを複製せず、共通のSELECT定義に名前を付けて公開する方法は？",
+        "choices": [
+          "確定分を別表へ日次コピーする",
+          "各ツールに条件を個別に書く",
+          "抽出時点のCSVを共有する",
+          "ビューを作成する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "複製が生じ、次回更新までの遅れも出ます。",
+          "一つの定義として管理できません。",
+          "元データの更新が反映されない複製です。",
+          "クエリの定義を保存し、利用側は表と同様に参照できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/sql/t-sql/statements/create-view-transact-sql"
+      },
+      {
+        "number": 83,
+        "category": "データの準備",
+        "prompt": "取込用の文字列列には「120」「未定」「45」があります。WarehouseのSQLでTRY_CONVERTを使い整数に変換した際、「未定」の行はどうなる？",
+        "choices": [
+          "変換結果がNULLになる",
+          "自動で0になる",
+          "行ごと消える",
+          "必ずクエリ全体が失敗する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "文字列から整数への変換自体は許可されますが、この値は整数にできません。",
+          "NULLを0に置き換える処理は別途必要です。",
+          "変換だけでは行を削除しません。",
+          "許可された型間での値の変換失敗はNULLになります。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/sql/t-sql/functions/try-convert-transact-sql"
+      },
+      {
+        "number": 84,
+        "category": "データの準備",
+        "prompt": "機器Aの測定値が時刻順に12、18、15、機器Bは40です。SQLで機器ごとに区切り、時刻順にLAGで一つ前の測定値を取得します。既定値を指定しない場合、Bの最初の行の結果は？",
+        "choices": [
+          "15",
+          "40",
+          "NULL",
+          "0"
+        ],
+        "correct": 2,
+        "reasons": [
+          "機器Aの最後の値は区画が違います。",
+          "現在行の値です。",
+          "機器Bの区画には前の行がありません。",
+          "前の行がないときの値に0は指定していません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/sql/t-sql/functions/lag-transact-sql"
+      },
+      {
+        "number": 85,
+        "category": "データの準備",
+        "prompt": "アンケートの評価列は5、NULL、5、3の4行です。SQLのCOUNT(*)とCOUNT(評価)の結果をこの順で選ぶと？",
+        "choices": [
+          "4と2",
+          "3と3",
+          "4と3",
+          "4と4"
+        ],
+        "correct": 2,
+        "reasons": [
+          "重複した5を除外する指定はありません。",
+          "COUNT(*)は評価がNULLの行も含みます。",
+          "前者は全行、後者は評価がNULLでない行を数えます。",
+          "列を指定したCOUNTはNULLを数えません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/sql/t-sql/functions/count-transact-sql"
+      },
+      {
+        "number": 86,
+        "category": "データの準備",
+        "prompt": "KQLで1行に商品名の配列が3要素、数量の配列が2要素あります。一つのmv-expandで両列を同時に展開したとき、3番目の商品に対応する数量は？",
+        "choices": [
+          "null",
+          "2番目の数量",
+          "0",
+          "3番目の商品は出力されない"
+        ],
+        "correct": 0,
+        "reasons": [
+          "並行して展開するため、短い配列で足りない位置はnullになります。",
+          "最後の値を繰り返す動作ではありません。",
+          "不足分を数値の0に補う指定はありません。",
+          "長い方の要素数まで行が作られます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/kusto/query/mv-expand-operator"
+      },
+      {
+        "number": 87,
+        "category": "データの準備",
+        "prompt": "KQLで2つのログ表をunionのkind=innerで縦にまとめます。列は一方が時刻と店舗、他方が時刻と端末で、時刻の型は同じです。残る列は？",
+        "choices": [
+          "時刻と店舗と端末",
+          "時刻だけ",
+          "店舗と端末だけ",
+          "時刻が2列"
+        ],
+        "correct": 1,
+        "reasons": [
+          "全列を残すのはouterです。",
+          "入力すべてに共通する列だけを返します。",
+          "共通でない列は残りません。",
+          "同じ名前と型の列は一つにまとまります。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/kusto/query/union-operator"
+      },
+      {
+        "number": 88,
+        "category": "データの準備",
+        "prompt": "DAXのTOPNで売上の上位2店舗を抽出します。売上は100、90、90、70万円。降順の売上だけで判定し、同点を分ける条件はありません。何店舗返る？",
+        "choices": [
+          "2店舗",
+          "1店舗",
+          "4店舗",
+          "3店舗"
+        ],
+        "correct": 3,
+        "reasons": [
+          "同点を分ける条件がないため必ず2店舗にはなりません。",
+          "2位の同点をまとめて除外する機能ではありません。",
+          "70万円は境界の90万円に届きません。",
+          "2位と同額の店舗もすべて含まれます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/dax/topn-function-dax"
+      },
+      {
+        "number": 89,
+        "category": "データの準備",
+        "prompt": "KQLで測定値が基準以上の行だけを残します。値が欠けたreal型のnullの行に対し、測定値が10以上というwhere条件だけを指定すると？",
+        "choices": [
+          "その行は残らない",
+          "10に置換されて残る",
+          "直前の値で判定する",
+          "すべての行の処理が止まる"
+        ],
+        "correct": 0,
+        "reasons": [
+          "比較の結果が真になる行だけが残ります。",
+          "whereは値を補いません。",
+          "前の行を参照する指定はありません。",
+          "nullを含む列でも行ごとの判定はできます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/kusto/query/where-operator"
+      },
+      {
+        "number": 90,
+        "category": "データの準備",
+        "prompt": "SQLで支店と商品ごとの売上に加え、支店ごとの小計と全体の総計だけを一度に求めたい。商品だけの小計は不要。どのグループ化が合う？",
+        "choices": [
+          "商品、支店の順にROLLUP",
+          "支店、商品の順にROLLUP",
+          "支店と商品のCUBE",
+          "通常の支店と商品のGROUP BYだけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "中間の小計が商品ごとになります。",
+          "支店と商品の組、支店単独、全体の順で集計できます。",
+          "商品だけの小計も含みます。",
+          "小計や総計は追加されません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/sql/t-sql/queries/select-group-by-transact-sql"
+      },
+      {
+        "number": 91,
+        "category": "分析ソリューションの保守",
+        "prompt": "対応する容量で、外部のモデル管理ツールからXMLA経由でメジャーを更新する。テナントの許可と利用者の編集権限は確認済み。容量のXMLAエンドポイントが読み取り専用なら何が必要？",
+        "choices": [
+          "読み取り専用のまま更新頻度を上げる",
+          "レポートをお気に入りにする",
+          "モデルの説明文を長くする",
+          "読み取りと書き込みを有効にする"
+        ],
+        "correct": 3,
+        "reasons": [
+          "データ更新の頻度ではモデルの編集可否は変わりません。",
+          "表示の利便性だけが変わります。",
+          "接続の動作モードは変更されません。",
+          "定義の変更には容量側でも書き込みを許可する必要があります。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/enterprise/service-premium-connect-tools"
+      },
+      {
+        "number": 92,
+        "category": "分析ソリューションの保守",
+        "prompt": "配置先でのみ修正したレポートがあり、配置元とペアになっています。配置パイプラインで差異が表示された。この項目を通常どおり配置元から再配置する前に何を考慮すべき？",
+        "choices": [
+          "新しい日時の方が自動的に残る",
+          "両方の変更は自動で統合される",
+          "配置先だけの修正を保全してから差分を整理する",
+          "配置先の変更が配置元に自動で戻る"
+        ],
+        "correct": 2,
+        "reasons": [
+          "日時で配置の方向は決まりません。",
+          "差分表示は自動統合を保証しません。",
+          "再配置では配置元の内容が配置先の対応項目を上書きします。",
+          "指定した配置方向と逆です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/compare-pipeline-content"
+      },
+      {
+        "number": 93,
+        "category": "分析ソリューションの保守",
+        "prompt": "既存のFabricワークスペースで、あるレポートがどのモデルを参照し、その上流でどの項目につながるかを図でたどりたい。どの表示が適切？",
+        "choices": [
+          "容量の利用状況",
+          "レポートの閲覧回数",
+          "ワークスペースのアクセス一覧",
+          "系列ビュー"
+        ],
+        "correct": 3,
+        "reasons": [
+          "リソース消費の確認が中心です。",
+          "利用頻度だけではデータの流れは分かりません。",
+          "利用者と役割を確認する表示です。",
+          "項目同士の依存関係を線でたどれます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/governance/lineage"
+      },
+      {
+        "number": 94,
+        "category": "分析ソリューションの保守",
+        "prompt": "Warehouseで電話番号を扱う。参照を許された担当者のうち、マスク解除権限を持たない人には末尾だけを残して表示したい。保存値を変えず、通常の問い合わせ結果の表示を調整する機能は？",
+        "choices": [
+          "行レベルセキュリティ",
+          "列の読み取り権限を取り除く",
+          "動的データマスクの部分マスク",
+          "保存前に番号を削る"
+        ],
+        "correct": 2,
+        "reasons": [
+          "対象の行全体を絞る仕組みです。",
+          "末尾も含め列を読み取れなくなります。",
+          "元の値を保持し、返す値の一部分を隠せます。機密データへのアクセス制御は別途必要です。",
+          "元の値を残せません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dynamic-data-masking"
+      },
+      {
+        "number": 95,
+        "category": "分析ソリューションの保守",
+        "prompt": "Git連携したワークスペースで同一項目が、前回同期以降にブランチとワークスペースの両方で編集された。両方の変更を残すには最初にどう扱う？",
+        "choices": [
+          "ワークスペース版だけを無条件に採用する",
+          "競合として双方の差分を確認し、変更を保全して統合方針を決める",
+          "ブランチ版だけで上書きする",
+          "変更日時だけで新しい方を採用する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ブランチ側だけの編集を失うおそれがあります。",
+          "片方の版だけを採用すると独自の編集を失う可能性があります。",
+          "ワークスペース側だけの編集が消えるおそれがあります。",
+          "新しい版に両方の修正が含まれる保証はありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/cicd/git-integration/git-integration-process"
+      },
+      {
+        "number": 96,
+        "category": "セマンティックモデルの実装と管理",
+        "prompt": "モデルにリレーションシップのない販促対象商品リストがある。このリストで選ばれた商品コードを、特定のメジャーの計算中だけ商品表のコード列へのフィルターにしたい。使うDAX関数は？",
+        "choices": [
+          "TREATAS",
+          "USERELATIONSHIP",
+          "REMOVEFILTERS",
+          "COUNTROWS"
+        ],
+        "correct": 0,
+        "reasons": [
+          "テーブル式の値を別の列へのフィルターとして適用できます。",
+          "既存のリレーションシップが必要です。",
+          "指定したフィルターを解除します。",
+          "行数を返すだけで別表に選択を適用しません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/dax/treatas-function-dax"
+      },
+      {
+        "number": 97,
+        "category": "セマンティックモデルの実装と管理",
+        "prompt": "支店別の表で、スライサーは東店と西店を選択中です。東店の行でも西店の行でも、分母には選択した2店舗の合計を使いたい。支店名列にどの関数を適用する？",
+        "choices": [
+          "ALL",
+          "VALUES",
+          "ALLSELECTED",
+          "SELECTEDVALUE"
+        ],
+        "correct": 2,
+        "reasons": [
+          "同じ列のスライサーの絞り込みも外れます。",
+          "現在行で見える店舗に限定されます。",
+          "表の行による絞り込みを外し、外側で選択された店舗の範囲を保持できます。",
+          "現在行の単一の値を取り出すだけです。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/dax/allselected-function-dax"
+      },
+      {
+        "number": 98,
+        "category": "セマンティックモデルの実装と管理",
+        "prompt": "顧客表から注文表へ有効な一対多の関係があります。顧客表の計算列で現在の顧客に対応する注文行の集合を取得し、後で件数を数えたい。どの関数で集合を取得する？",
+        "choices": [
+          "RELATED",
+          "RELATEDTABLE",
+          "COUNTROWS",
+          "MAX"
+        ],
+        "correct": 1,
+        "reasons": [
+          "関連先の一つの値を取得する関数です。",
+          "現在の顧客に関連した複数の注文行を表として返します。",
+          "行数を返すので行の集合は残りません。",
+          "最大値だけを返します。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/dax/relatedtable-function-dax"
+      },
+      {
+        "number": 99,
+        "category": "セマンティックモデルの実装と管理",
+        "prompt": "連続した日付テーブルで2025年4月10日から12日が選択中です。DAXのDATEADDに日付列とマイナス1、単位にMONTHを指定すると返る日付は？",
+        "choices": [
+          "2025年3月10日から12日",
+          "2025年3月の全日",
+          "2025年4月9日から11日",
+          "2025年5月10日から12日"
+        ],
+        "correct": 0,
+        "reasons": [
+          "選択した日付の集合を1か月前に移します。",
+          "月全体を指定したわけではありません。",
+          "1日前に移した場合の範囲です。",
+          "移動の方向が逆です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/dax/dateadd-function-dax"
+      },
+      {
+        "number": 100,
+        "category": "セマンティックモデルの実装と管理",
+        "prompt": "通常の一対多の関係で、商品表のコードはAとBだけです。売上表にはAとBのほか未登録のCがあります。フィルターなしで商品表のコード列をVALUESで取得すると、参照整合性の不一致によって追加される値は？",
+        "choices": [
+          "C",
+          "数値の0",
+          "Aの重複",
+          "空白"
+        ],
+        "correct": 3,
+        "reasons": [
+          "売上側のコードが商品表にそのまま追加されるわけではありません。",
+          "空白を数値に置き換える指定はありません。",
+          "VALUESは同じ列値を重複して返しません。",
+          "関連先がない行に対応する空白のメンバーが現れます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/dax/values-function-dax"
       }
     ]
   }
