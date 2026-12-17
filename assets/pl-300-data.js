@@ -1520,6 +1520,386 @@ window.itzukanIpaEditions = {
           "指定した時間帯に定期的な取り込みを実行できます。開始時刻は前後することがあります。"
         ],
         "reference": "https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-scheduled-refresh"
+      },
+      {
+        "number": 81,
+        "category": "データの可視化と分析",
+        "prompt": "売上グラフの代替テキストに「東京の売上は300万円」と固定で書くと、利用者が大阪に切り替えた後も東京の数値が読み上げられます。選択中の地域と売上に合わせるには？",
+        "choices": [
+          "グラフのタブ順を変える",
+          "全地域の昨年度の値を固定文に並べる",
+          "地域と売上を返すDAXメジャーを作り、代替テキストの条件付き書式に指定する",
+          "グラフの凡例の色を地域別に変える"
+        ],
+        "correct": 2,
+        "reasons": [
+          "タブ順は移動順を変える設定で、説明文の数値は変わりません。",
+          "固定文では地域の選択やデータ更新に追随できません。",
+          "メジャーが現在のフィルターに応じて説明文を返すので、表示中の数値を読み上げに反映できます。",
+          "色分けは見た目を変えますが、固定の代替テキストは更新されません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-accessibility-creating-reports"
+      },
+      {
+        "number": 82,
+        "category": "データの準備",
+        "prompt": "棚卸しで台帳にはAとB、実地調査にはBとCが各1行あります。商品コードで照合し、Bの両方の数量を横に並べ、AとCも片側を空欄にして残す結合は？",
+        "choices": [
+          "完全外部結合",
+          "内部結合",
+          "台帳を左にした左外部結合",
+          "台帳を左にした左反結合"
+        ],
+        "correct": 0,
+        "reasons": [
+          "両表の全コードを残し、一致しない側は展開後にnullになります。",
+          "一致するBだけになります。",
+          "台帳にないCが抜けます。",
+          "実地調査にないAだけになります。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-query/merge-queries-full-outer"
+      },
+      {
+        "number": 83,
+        "category": "データの準備",
+        "prompt": "研修の参加申込は社員番号10、20、30の各1行、出席記録は20が午前と午後の2行、40が午前の1行です。Power Queryで社員番号による内部結合後、出席時間帯を展開すると何行になる？",
+        "choices": [
+          "1行",
+          "3行",
+          "4行",
+          "2行"
+        ],
+        "correct": 3,
+        "reasons": [
+          "一致する社員は1人ですが、時間帯ごとに行ができます。",
+          "申込の3人全員が出席記録にあるわけではありません。",
+          "未一致の10と30は残りません。",
+          "両表にある20について午前と午後の2行が残り、申込のない40は含まれません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-query/merge-queries-inner"
+      },
+      {
+        "number": 84,
+        "category": "データのモデル化",
+        "prompt": "売上表の現在の絞り込み結果は大阪店が3行だけです。店舗列のSELECTEDVALUEで代替値に「単一店舗なし」を設定したカードには何が表示される？",
+        "choices": [
+          "3",
+          "大阪店",
+          "単一店舗なし",
+          "空白"
+        ],
+        "correct": 1,
+        "reasons": [
+          "行数を数える関数ではありません。",
+          "3行とも同じ店舗で、異なる値は1種類なので大阪店が返ります。",
+          "代替値を使うのは異なる値が0種類または複数種類のときです。",
+          "店舗列には大阪店という値があります。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/dax/selectedvalue-function-dax"
+      },
+      {
+        "number": 85,
+        "category": "データの準備",
+        "prompt": "会員コード「ab12」と「AB12」は同じ会員です。Power Queryでコードの一覧を作るとき、大文字と小文字の違いで2行残るのを防ぐには？",
+        "choices": [
+          "そのまま重複を削除する",
+          "昇順に並べ替える",
+          "前後の空白を削除する",
+          "大文字に統一してから重複を削除する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "大小の違いが残り別の値として扱われます。",
+          "並ぶ位置を変えても値は統一されません。",
+          "英字の大小は変わりません。",
+          "重複判定では大文字と小文字を区別するため、先に表記をそろえます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-query/working-with-duplicates"
+      },
+      {
+        "number": 86,
+        "category": "データの準備",
+        "prompt": "「大阪支店」「福岡支店」から末尾の「支店」を除く新しい列を作りたい。元の列を残し、数行に「大阪」「福岡」と入力して変換規則の候補を得る機能は？",
+        "choices": [
+          "例からの列",
+          "値の置換",
+          "列の複製",
+          "インデックス列"
+        ],
+        "correct": 0,
+        "reasons": [
+          "入力した出力例から変換を推測し、新しい列の内容を確認できます。",
+          "既存列を指定した規則で書き換える操作です。",
+          "同じ値をコピーするだけです。",
+          "順番を示す番号を追加します。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-query/column-from-example"
+      },
+      {
+        "number": 87,
+        "category": "データの準備",
+        "prompt": "取引先名の「青空商店」と「青空商店本店」など、完全一致しない候補もPower Queryで照合したい。担当者が確認できるよう、一致の度合いも出したい。どの方法が合う？",
+        "choices": [
+          "完全一致の内部結合",
+          "テキスト列をあいまい一致でマージし、類似度スコアを表示する",
+          "クエリの追加",
+          "列の分割"
+        ],
+        "correct": 1,
+        "reasons": [
+          "表記の違う候補を拾えません。",
+          "似た表記を候補として並べ、数値を参考に人が確認できます。",
+          "行を縦に連結するだけで類似性を判定しません。",
+          "文字を分けても別表との一致度は出ません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-query/merge-queries-fuzzy-match"
+      },
+      {
+        "number": 88,
+        "category": "データの準備",
+        "prompt": "支店、品番、4月、5月の列があり、毎月新しい月の列だけが増えます。更新時に6月以降も自動で縦に並べるには、どの列を選び、何をする？",
+        "choices": [
+          "4月と5月だけを選び、選択した列だけのピボットを解除する",
+          "支店と品番だけのピボットを解除する",
+          "支店と品番を選び、その他の列のピボットを解除する",
+          "表を転置する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "対象を固定すると追加月が漏れます。",
+          "残したい識別列が行に変わります。",
+          "固定列以外が対象なので後から増えた月も含まれます。",
+          "支店と品番も含めて行と列が入れ替わります。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-query/unpivot-column"
+      },
+      {
+        "number": 89,
+        "category": "データのモデル化",
+        "prompt": "待ち時間の数値列に0分、10分、20分、空白の4行があります。DAXのAVERAGEでこの列を集計すると何分？",
+        "choices": [
+          "7.5分",
+          "10分",
+          "15分",
+          "30分"
+        ],
+        "correct": 1,
+        "reasons": [
+          "空白も0として4行で割った値です。",
+          "0は数に含め、空白は除外するので30を3で割ります。",
+          "待ち時間0分まで除外した場合の値です。",
+          "合計であり平均ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/dax/average-function-dax"
+      },
+      {
+        "number": 90,
+        "category": "データのモデル化",
+        "prompt": "地域列はレポートで東と西に絞られています。CALCULATEで同じ列に西と南という条件をKEEPFILTERS付きで加えた場合、集計に残る地域は？",
+        "choices": [
+          "西だけ",
+          "西と南",
+          "東と西と南",
+          "東だけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "元の条件と追加条件の両方を満たすのは西です。",
+          "元の条件を上書きした場合の範囲です。",
+          "両条件の和集合にはなりません。",
+          "東は追加条件を満たしません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/dax/keepfilters-function-dax"
+      },
+      {
+        "number": 91,
+        "category": "データのモデル化",
+        "prompt": "確定額が空白のときだけ見込額を使うため、COALESCEに確定額、見込額、0の順で渡します。確定額が0円、見込額が800円なら結果は？",
+        "choices": [
+          "800円",
+          "400円",
+          "0円",
+          "空白"
+        ],
+        "correct": 2,
+        "reasons": [
+          "確定額が空白の場合には見込額を採用します。",
+          "複数の値を平均する関数ではありません。",
+          "最初の0円は空白ではないため、その時点で値が決まります。",
+          "値があるため空白にはなりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/dax/coalesce-function-dax"
+      },
+      {
+        "number": 92,
+        "category": "データのモデル化",
+        "prompt": "返品表で今月の行だけに絞ると、該当する行はありません。この表をDAXのCOUNTROWSだけで数え、別の処理で値を補わない場合の戻り値は？",
+        "choices": [
+          "数値の0",
+          "数値の1",
+          "エラー",
+          "BLANK"
+        ],
+        "correct": 3,
+        "reasons": [
+          "常に0を表示したい場合はCOALESCEなどで補います。",
+          "列見出しはデータ行に含まれません。",
+          "空の表も集計の対象にできます。",
+          "対象の表に行がないときCOUNTROWSは空白を返します。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/dax/countrows-function-dax"
+      },
+      {
+        "number": 93,
+        "category": "データの可視化と分析",
+        "prompt": "月ごとに売上の多い商品を上から並べ、商品ごとの順位がいつ入れ替わったかを帯のつながりで見せたい。どのビジュアルが適している？",
+        "choices": [
+          "リボングラフ",
+          "円グラフ",
+          "カード",
+          "散布図"
+        ],
+        "correct": 0,
+        "reasons": [
+          "時点ごとの順位と前後の変化を帯で追えます。",
+          "ある時点の構成比には向きますが順位の移動を結びません。",
+          "一つの集計値の表示に向きます。",
+          "二つの数値の関係を見るのに向きます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/visuals/desktop-ribbon-charts"
+      },
+      {
+        "number": 94,
+        "category": "データの可視化と分析",
+        "prompt": "採用担当者が応募、書類通過、面接通過、内定の順に人数が減っていく様子を、各段階の幅で比較したい。適したビジュアルは？",
+        "choices": [
+          "ゲージ",
+          "折れ線グラフ",
+          "ファネルグラフ",
+          "マップ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "目標値に対する一つの値の進み具合に向きます。",
+          "値を点と線で示し、段階の幅には対応しません。",
+          "段階別の件数を幅で表し、大きく減る箇所を確認できます。",
+          "地域の違いを示すためのものです。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-funnel-charts"
+      },
+      {
+        "number": 95,
+        "category": "データの可視化と分析",
+        "prompt": "同じ棒グラフの横軸を、閲覧者が店舗名と商品カテゴリで切り替えたい。グラフを複製せず、軸に使う列自体を選べる仕組みは？",
+        "choices": [
+          "店舗名だけのスライサー",
+          "数値範囲パラメーター",
+          "ページの背景設定",
+          "フィールドパラメーター"
+        ],
+        "correct": 3,
+        "reasons": [
+          "表示する店舗を絞っても軸の列は変わりません。",
+          "数値を変える用途で列を選ぶものではありません。",
+          "見た目だけが変わります。",
+          "候補の列をまとめ、選択に応じてビジュアルのフィールドを切り替えます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-field-parameters"
+      },
+      {
+        "number": 96,
+        "category": "データの可視化と分析",
+        "prompt": "商品別のグラフから選択した商品の明細ページにドリルスルーしたい。移動元には商品コード列がある。移動先のどこに同じ列を置いて連携を定義する？",
+        "choices": [
+          "ページタイトルだけ",
+          "ドリルスルーのフィルター欄",
+          "ツールヒント欄だけ",
+          "並べ替えの基準だけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "見出しは移動条件を受け取りません。",
+          "移動元で選んだ商品のコンテキストを受け取る項目です。",
+          "ポインターを合わせたときの情報を指定します。",
+          "行の順序を決めてもページ間の連携にはなりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-drillthrough"
+      },
+      {
+        "number": 97,
+        "category": "Power BIの管理と保護",
+        "prompt": "東日本担当者向けのRLSロールを設定した。実際の担当者に配る前にPower BIサービス上で、このロールの表示範囲を検証するには？",
+        "choices": [
+          "作成者の通常画面だけを見る",
+          "更新履歴で成功を確認する",
+          "対象ロールのテスト機能で東西の既知のデータを照合する",
+          "ページ名に東日本と書く"
+        ],
+        "correct": 2,
+        "reasons": [
+          "作成者の権限では対象ロールの表示を再現できない場合があります。",
+          "更新の成功と行の制限は別です。",
+          "表示すべき行と非表示にすべき行の両方を確認できます。",
+          "見出しだけでは行は制限されません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/enterprise/service-admin-rls"
+      },
+      {
+        "number": 98,
+        "category": "Power BIの管理と保護",
+        "prompt": "共同作成者に、既に公開したワークスペースアプリの更新を委任したい。役割を変更せず、管理者が許可する設定は？",
+        "choices": [
+          "モデルのビルドを許可する",
+          "共同作成者によるアプリの更新を許可する",
+          "閲覧者に共有を許可する",
+          "更新スケジュールを有効にする"
+        ],
+        "correct": 1,
+        "reasons": [
+          "レポート作成に関する権限です。",
+          "既存アプリの更新を管理者が委任できます。",
+          "既存アプリの更新権限とは異なります。",
+          "データを更新する日時の設定です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-roles-new-workspaces"
+      },
+      {
+        "number": 99,
+        "category": "Power BIの管理と保護",
+        "prompt": "作成者はワークスペースのレポートに新しいページを追加して保存した。配布済みのPower BIアプリにもその変更を反映するには？",
+        "choices": [
+          "利用者のブラウザーだけを再読み込みする",
+          "モデルのデータを再取得する",
+          "アプリのリンクを再送する",
+          "ワークスペースからアプリを更新する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "未反映の変更は公開されません。",
+          "ページ構成を公開する操作ではありません。",
+          "同じ公開版へのリンクが届くだけです。",
+          "編集した内容をアプリの利用者に公開する操作です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-create-distribute-apps"
+      },
+      {
+        "number": 100,
+        "category": "Power BIの管理と保護",
+        "prompt": "月次会議レポートの整理にあたり、最近の閲覧回数と閲覧した人数を分けて把握したい。利用可能なPower BIのどの情報を確認する？",
+        "choices": [
+          "使用状況メトリック",
+          "セマンティックモデルの更新履歴",
+          "データリネージ",
+          "パフォーマンスアナライザー"
+        ],
+        "correct": 0,
+        "reasons": [
+          "閲覧回数と閲覧者数を区別して利用状況を調べられます。",
+          "データを読み込んだ履歴です。",
+          "データの依存関係を示します。",
+          "ビジュアルの処理時間を分析します。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-modern-usage-metrics"
       }
     ]
   }
