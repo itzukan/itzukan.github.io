@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "ブランチの指定だけではその中のディレクトリは選べません。"
         ],
         "reference": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/settings/vcs"
+      },
+      {
+        "number": 61,
+        "category": "Terraformの基礎",
+        "prompt": "研修用の構成でネットワーク、サーバー、データソースの依存関係を図で説明します。リソース間の依存を表すDOT形式のデータを出力するコマンドは？",
+        "choices": [
+          "terraform providers",
+          "terraform graph",
+          "terraform output",
+          "terraform state list"
+        ],
+        "correct": 1,
+        "reasons": [
+          "モジュールごとのプロバイダー要件を確認するためのものです。",
+          "依存関係をDOT形式で出力します。画像にするには別途描画が必要です。",
+          "ルートモジュールの出力値を表示します。",
+          "状態にあるリソースのアドレスを並べますが、依存を表す線は出力しません。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/cli/commands/graph"
+      },
+      {
+        "number": 62,
+        "category": "IaCとTerraform",
+        "prompt": "支店ごとに管理画面から設定していたため、いつ何を変更したのか追えません。IaCで意図した設定の変更理由を後から確認しやすくする運用は？",
+        "choices": [
+          "最新のstateだけを保管する",
+          "実行時刻だけを記録する",
+          "構成をバージョン管理し、差分と変更理由をレビューに残す",
+          "担当者ごとに別の手順書を使う"
+        ],
+        "correct": 2,
+        "reasons": [
+          "現在の対応関係だけでは変更の意図は分かりません。",
+          "時刻から変更した設定や理由は読めません。",
+          "構成の変更内容と判断の経緯を対応付けられます。",
+          "同じ変更を基準に比較しにくくなります。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/intro"
+      },
+      {
+        "number": 63,
+        "category": "IaCとTerraform",
+        "prompt": "研修環境を毎月新しい受講者向けに用意します。クラスごとに識別子だけを変え、構成のばらつきを抑えたい。IaCの再現性を活かす方法は？",
+        "choices": [
+          "確認済みの構成の版をそろえ、クラスごとの値を入力で渡す",
+          "前回のstateを別クラス用に複製する",
+          "各担当が前回の記憶で設定する",
+          "前回の保存済み計画を全クラスで共用する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "共通仕様を固定しつつ、必要な違いを入力として管理できます。",
+          "前回の実体との対応まで引き継いでしまいます。",
+          "手作業の差が残ります。",
+          "計画は作成時の構成や状態を前提とします。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/intro"
+      },
+      {
+        "number": 64,
+        "category": "Terraformの基本ワークフロー",
+        "prompt": "変更計画に「追加1、変更0、削除1」とあり、対象の同じアドレスには置き換えの表示があります。この1件をどう読みますか？",
+        "choices": [
+          "変更が0なので何も起こらない",
+          "必ず無停止で切り替わる",
+          "管理する実体が最終的に2件増える",
+          "既存の実体を別の実体に置き換える計画"
+        ],
+        "correct": 3,
+        "reasons": [
+          "その場での更新が0でも追加と削除があります。",
+          "件数だけでは順序や稼働の継続は保証されません。",
+          "作成だけでなく削除も予定されています。",
+          "置き換えは作成と削除の両方に数えられます。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/cli/commands/plan"
+      },
+      {
+        "number": 65,
+        "category": "Terraformの基本ワークフロー",
+        "prompt": "CIでterraform planの詳細終了コードを利用します。実行が正常終了し、構成に差分があるときのコードは？",
+        "choices": [
+          "0",
+          "2",
+          "1",
+          "追加する台数と同じ数"
+        ],
+        "correct": 1,
+        "reasons": [
+          "正常終了して差分がない場合です。",
+          "詳細終了コードでは差分ありの成功を2で表します。",
+          "エラーを示します。",
+          "終了コードはリソースの件数を表しません。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/cli/commands/plan"
+      },
+      {
+        "number": 66,
+        "category": "構成の記述",
+        "prompt": "交換が必要な機器で、新旧を同時に用意でき、識別子の重複も起きません。既存の実体を削除する前に新しい実体を作る順序を指定するのは？",
+        "choices": [
+          "prevent_destroy",
+          "depends_on",
+          "count",
+          "create_before_destroy"
+        ],
+        "correct": 3,
+        "reasons": [
+          "削除を含む計画を制限する設定で、順序は指定しません。",
+          "別の依存先との順序を表します。",
+          "管理するインスタンス数の指定です。",
+          "置き換え時の作成と削除の順序を指定します。稼働確認は別途必要です。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle"
+      },
+      {
+        "number": 67,
+        "category": "構成の記述",
+        "prompt": "重要な保管領域のresourceブロックを残したまま設定変更を検討します。削除を伴う置き換えが必要な場合にTerraformが計画を拒否する保護は？",
+        "choices": [
+          "create_before_destroy",
+          "変更計画をファイルに保存する",
+          "prevent_destroy",
+          "出力をsensitiveにする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "作成を先にしても旧実体の削除は残ります。",
+          "保存だけでは計画内容を制限しません。",
+          "この設定が構成に残っている間、対象の削除を含む計画を拒否します。",
+          "表示を抑制しても削除は制限されません。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle"
+      },
+      {
+        "number": 68,
+        "category": "stateの管理",
+        "prompt": "同じ作業ディレクトリで複数のCLIワークスペースを使っています。切り替えずに、今選んでいるワークスペースの識別名だけを表示するのは？",
+        "choices": [
+          "terraform workspace list",
+          "terraform workspace show",
+          "terraform state list",
+          "terraform version"
+        ],
+        "correct": 1,
+        "reasons": [
+          "現在の選択を含む一覧が出ます。",
+          "現在選択しているワークスペースを表示します。",
+          "管理対象のリソースアドレスを表示します。",
+          "CLIなどのバージョンを表示します。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/cli/commands/workspace/show"
+      },
+      {
+        "number": 69,
+        "category": "インフラの保守",
+        "prompt": "架空の研修データで診断ログを有効にしています。標準エラー出力だけでなく、指定した保護済みファイルへログを追記するための環境変数は？",
+        "choices": [
+          "TF_LOG_PATH",
+          "TF_LOG",
+          "TF_WORKSPACE",
+          "TF_VAR_region"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ログが有効なときの保存先を指定します。機密情報を含み得るため閲覧者を限定します。",
+          "ログの有効化や詳細度を制御しますが、保存先ではありません。",
+          "CLIワークスペースを指定します。",
+          "regionという入力変数に値を渡します。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/internals/debugging"
+      },
+      {
+        "number": 70,
+        "category": "stateの管理",
+        "prompt": "同じルートモジュールに、チームA用とB用のbackendブロックを二つ書きました。Terraformの構成上の制約は？",
+        "choices": [
+          "ファイルを二つにすれば同じディレクトリでも有効",
+          "一つの構成で指定できるbackendブロックは一つまで",
+          "最後に書いた設定だけが優先される",
+          "プロバイダーごとに一つずつ必要"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ファイルを分けても同じモジュールとして読まれます。",
+          "保存先を独立させるなら構成の分離などを検討します。",
+          "複数のバックエンドを上書き順で処理しません。",
+          "バックエンドの個数はプロバイダー数とは連動しません。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/language/backend"
+      },
+      {
+        "number": 71,
+        "category": "stateの管理",
+        "prompt": "承認済みの保存先へバックエンドを移す計画です。既存stateを新しい保存先にコピーする目的で、初期化時に検討するオプションは？",
+        "choices": [
+          "再設定用の-reconfigure",
+          "依存関係更新用の-upgrade",
+          "バックエンド初期化を省く-backend=false",
+          "移行を行う-migrate-state"
+        ],
+        "correct": 3,
+        "reasons": [
+          "以前の設定を無視して再設定し、既存stateを移行しません。",
+          "プロバイダーやモジュールの更新に使います。",
+          "保存先を移すための指定ではありません。",
+          "既存stateの移行を試みます。実施前にバックアップや移行先の確認が必要です。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/cli/commands/init"
+      },
+      {
+        "number": 72,
+        "category": "stateの管理",
+        "prompt": "別の構成がterraform_remote_stateで参照する予定の値は、作成側の子モジュールだけが出力しています。作成側で共有を許可した値を参照可能にするには？",
+        "choices": [
+          "ルートモジュールの出力として明示する",
+          "子モジュールのフォルダー名を変える",
+          "子モジュールに説明文を追加する",
+          "参照側に同名のローカル値だけを宣言する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "参照できるのは保存されたルート出力です。状態全体へのアクセス権限も考慮します。",
+          "出力の公開範囲は変わりません。",
+          "説明を付けてもルート出力は増えません。",
+          "同名にしても別の状態から値は取得されません。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/language/state/remote-state-data"
+      },
+      {
+        "number": 73,
+        "category": "stateの管理",
+        "prompt": "構成から古いリソースの定義がなくなった後も、Terraformはその実体とほかのリソースの依存順序を考慮します。そのためにstateが持つ情報は？",
+        "choices": [
+          "設定ファイルの行番号だけ",
+          "Gitのコミットメッセージだけ",
+          "過去に記録したリソース間の依存関係",
+          "担当者の操作時刻だけ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "行の位置は依存順序を表しません。",
+          "変更理由はTerraformの依存グラフではありません。",
+          "構成だけから復元できない順序の判断にも使います。",
+          "作業の時系列だけでは依存の向きは分かりません。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/language/state/purpose"
+      },
+      {
+        "number": 74,
+        "category": "インフラの保守",
+        "prompt": "部署間で管理を移管します。元の構成で、実体を残して管理対象から外す意図をレビュー可能にする設定は？",
+        "choices": [
+          "removedブロックでdestroyをfalseにする",
+          "resourceブロックだけを取り除く",
+          "movedで同じ構成内の別アドレスへ移す",
+          "出力値だけを取り除く"
+        ],
+        "correct": 0,
+        "reasons": [
+          "対象の実体を削除せずに管理から外す計画を表せます。",
+          "通常は実体の削除が計画されるため要件に合いません。",
+          "アドレスを変えても管理は続きます。",
+          "表示対象から消えても実体の管理は続きます。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/language/block/removed"
+      },
+      {
+        "number": 75,
+        "category": "インフラの保守",
+        "prompt": "既存の保管領域を取り込むレビューで、一つの実体が同じstateの二つのアドレスに登録される案を見つけました。適切な判断は？",
+        "choices": [
+          "二つに登録すると自動で予備機ができる",
+          "同じ実体なら先に書いた方だけが管理する",
+          "管理先を一つに決め、二重の取り込みを避ける",
+          "タグを分けるだけで別の実体になる"
+        ],
+        "correct": 2,
+        "reasons": [
+          "取り込みは実体の複製ではありません。",
+          "記述順で管理者が自動選択される仕組みはありません。",
+          "Terraformは一つの実体と一つのリソースインスタンスの対応を前提とします。",
+          "属性を変えても同じ実体への二重の対応は解消しません。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/cli/import/usage"
+      },
+      {
+        "number": 76,
+        "category": "構成の記述",
+        "prompt": "研修用の文字列とリストだけで、Terraformの関数を組み合わせた式の結果を対話的に確認します。構成に一時的な出力を増やさず使うのは？",
+        "choices": [
+          "terraform validate",
+          "terraform console",
+          "terraform fmt",
+          "terraform providers"
+        ],
+        "correct": 1,
+        "reasons": [
+          "構成の妥当性を調べるコマンドです。",
+          "式を入力して評価した結果を確認できます。",
+          "書式の整形が目的です。",
+          "依存するプロバイダー要件を確認します。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/cli/commands/console"
+      },
+      {
+        "number": 77,
+        "category": "モジュール",
+        "prompt": "Gitで配布する社内モジュールをレビューした時点の内容に固定したい。移動するブランチ先端に追従せず、同じコミットを識別する方法は？",
+        "choices": [
+          "refに更新され続けるmainを指定する",
+          "プロバイダーの制約だけを厳密にする",
+          "モジュール呼び出しのラベルを変更する",
+          "Gitソースのrefに完全なコミットIDを指定する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "取得時期によって内容が異なり得ます。",
+          "Gitモジュールの版までは固定しません。",
+          "呼び出し先のコミットは指定されません。",
+          "対象のコミットを直接指定できます。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/language/modules/sources"
+      },
+      {
+        "number": 78,
+        "category": "HCP Terraform",
+        "prompt": "HCP Terraformをstateの保存先に使いつつ、計画の処理は社内の承認済み端末で実行する運用です。ワークスペースで選ぶ実行モードは？",
+        "choices": [
+          "Remote",
+          "Agent",
+          "Local",
+          "プロジェクトの表示名を変える"
+        ],
+        "correct": 2,
+        "reasons": [
+          "HCP Terraform側の実行環境で処理します。",
+          "指定したエージェントに実行を委任する方式です。",
+          "実行はローカル側で行い、状態はHCP Terraformで管理できます。",
+          "表示名は実行場所を選ぶ設定ではありません。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/settings"
+      },
+      {
+        "number": 79,
+        "category": "HCP Terraform",
+        "prompt": "HCP Terraformのワークスペースで、構成が宣言するwarehouse_sizeという入力変数に値を直接渡します。TF_VAR_の接頭辞を付けず同名で登録する種類は？",
+        "choices": [
+          "環境変数のwarehouse_size",
+          "ワークスペースのタグ",
+          "実行のコメント",
+          "Terraform変数"
+        ],
+        "correct": 3,
+        "reasons": [
+          "通常の環境変数は同名だけではTerraformの入力になりません。",
+          "分類や検索用で、構成の入力値ではありません。",
+          "レビュー用の説明で、入力値を設定しません。",
+          "構成の入力変数に対応するキーを指定します。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/variables"
+      },
+      {
+        "number": 80,
+        "category": "HCP Terraform",
+        "prompt": "HCP Terraformで自動適用は無効です。変更を含む計画が成功し、必要な事前検査も終わりました。画面がNeeds Confirmationのときの状況は？",
+        "choices": [
+          "権限を持つ担当者の確認を待っている",
+          "適用が成功して完了した",
+          "計画の構文エラーで停止した",
+          "変更がなく終了した"
+        ],
+        "correct": 0,
+        "reasons": [
+          "計画はできていますが、変更はまだ適用されていません。",
+          "適用完了と確認待ちは別の段階です。",
+          "前提では計画が正常に完了しています。",
+          "変更があるため確認が必要な状態です。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/cloud-docs/run/states"
       }
     ]
   }
