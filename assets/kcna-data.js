@@ -380,6 +380,386 @@ window.itzukanIpaEditions = {
           "自発的な中断時の可用性を守る設定で、負荷に応じた増減は行わない。"
         ],
         "reference": "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/"
+      },
+      {
+        "number": 21,
+        "category": "Kubernetesの基礎",
+        "prompt": "開発環境と検証環境で同じコンテナイメージを使い、画面の見出しとログの詳細度だけを変えたい。機密情報を含まない設定をイメージから分離し、Pod にファイルとして渡すには何を使うか。",
+        "choices": [
+          "Service",
+          "ConfigMap",
+          "ResourceQuota",
+          "Job"
+        ],
+        "correct": 1,
+        "reasons": [
+          "通信先を提供するためのリソースで、設定ファイルを渡すものではない。",
+          "機密性のない設定値を保持し、ボリュームとして Pod にマウントできる。",
+          "名前空間で使用できる資源の総量を制限する。",
+          "完了を目指す処理を管理し、設定値の保管先ではない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/configuration/configmap/"
+      },
+      {
+        "number": 22,
+        "category": "Kubernetesの基礎",
+        "prompt": "注文 API の Deployment で、希望するレプリカ数は3、現在利用可能な数は2である。希望数と観測された状態を区別するとき、どの読み方が正しいか。",
+        "choices": [
+          "status が希望数で spec が実測値である",
+          "metadata.name が希望数を決める",
+          "apiVersion が現在の稼働数を示す",
+          "spec に希望数、status に観測された状態がある"
+        ],
+        "correct": 3,
+        "reasons": [
+          "宣言と観測の役割が逆である。",
+          "名前はオブジェクトの識別に使う。",
+          "使用する API のバージョンを指定する項目である。",
+          "spec は実現したい構成を示し、status には現在の利用可能数などが報告される。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/overview/working-with-objects/"
+      },
+      {
+        "number": 23,
+        "category": "Kubernetesの基礎",
+        "prompt": "希望数が3の ReplicaSet から管理対象の Pod が一つ削除された。自動スケーリングは無効で、資源には余裕がある。補充が行われる仕組みはどれか。",
+        "choices": [
+          "コントローラーが希望状態との差を検出して新しい Pod を作る",
+          "DNS が古い名前を新しい Pod に変換する",
+          "削除した Pod の UID がそのまま復活する",
+          "利用者がアクセスするまで必ず待機する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "制御ループが実際の状態を確認し、指定数を満たすよう調整する。",
+          "名前解決は Pod の数を管理しない。",
+          "作り直された Pod は別のオブジェクトで新しい UID を持つ。",
+          "ReplicaSet はアクセスの有無を条件に補充する仕組みではない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/architecture/controller/"
+      },
+      {
+        "number": 24,
+        "category": "Kubernetesの基礎",
+        "prompt": "毎時の集計を一つの CronJob で管理する。前の実行が続いている間は、その処理を止めずに次の予定時刻での重複起動を防ぎたい。",
+        "choices": [
+          "Allow にする",
+          "Replace にする",
+          "concurrencyPolicy を Forbid にする",
+          "履歴の保存数を1にする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "重複実行が許可される。",
+          "進行中の Job を新しいものに置き換える。",
+          "同じ CronJob の前回の Job が実行中なら、その時点では次の Job を開始しない。",
+          "完了した Job の保持数を変えても実行中の重複は制御しない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/"
+      },
+      {
+        "number": 25,
+        "category": "Kubernetesの基礎",
+        "prompt": "クラスター内のデータ保管アプリで、各レプリカに固定の通し番号を持たせ、再作成後も対応する永続ボリュームを使わせたい。どれが適切か。",
+        "choices": [
+          "Deployment と emptyDir",
+          "StatefulSet とボリューム要求テンプレート",
+          "Service だけ",
+          "CronJob と実行履歴"
+        ],
+        "correct": 1,
+        "reasons": [
+          "Pod を置き換えると一時データが失われ、固定の番号も保証されない。",
+          "レプリカごとの安定した識別子と、それに対応する永続ストレージを管理できる。",
+          "接続先は提供できるが各レプリカの記憶領域を管理しない。",
+          "定期処理の履歴はレプリカごとの永続ボリュームではない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/"
+      },
+      {
+        "number": 26,
+        "category": "Kubernetesの基礎",
+        "prompt": "アプリを起動する前に設定ファイルを生成し、次にその内容を検査したい。両方の処理が正常終了するまではアプリを開始しない。",
+        "choices": [
+          "三つを通常のアプリコンテナとして並べる",
+          "起動後の readinessProbe だけで検査する",
+          "定期的な別の Job で検査するだけ",
+          "通常の init コンテナを生成、検査の順に定義する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "定義した順に一つずつ完了する保証はない。",
+          "通信受付の制御はできてもアプリの起動自体を待たせられない。",
+          "個々の Pod の起動前に検査が完了する保証はない。",
+          "通常の init コンテナは順に実行され、すべて成功してからアプリコンテナが始まる。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/pods/init-containers/"
+      },
+      {
+        "number": 27,
+        "category": "Kubernetesの基礎",
+        "prompt": "専用ノードに NoSchedule のテイントがある。対応する toleration を Pod に追加した。配置先を限定するほかの条件がないとき、どうなるか。",
+        "choices": [
+          "必ず専用ノードに配置される",
+          "ノードのテイント自体が消える",
+          "そのテイントを理由に除外されなくなるが、専用ノードへの配置は保証されない",
+          "既存の Pod がすべて退避する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "許容しただけではほかのノードも候補に残る。",
+          "変更されるのは Pod 側の許容条件である。",
+          "許容は配置の妨げを一つ取り除く。配置先の限定には別の条件が必要である。",
+          "NoSchedule は新規配置を制限するもので、既存の Pod を一斉退避させない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/"
+      },
+      {
+        "number": 28,
+        "category": "Kubernetesの基礎",
+        "prompt": "複数のチームが同じクラスターを使う。開発用 Namespace 全体で同時に存在できる未終了の Pod 数を制限したい。",
+        "choices": [
+          "一つの Deployment のレプリカ数を固定する",
+          "ResourceQuota で pods の上限を設定する",
+          "コンテナごとのメモリ上限を設定する",
+          "ノードのラベルを増やす"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ほかの Deployment などが作る Pod は制限できない。",
+          "名前空間内の未終了 Pod の合計数に上限を設けられる。",
+          "個々のメモリ使用量と名前空間全体の Pod 数は別である。",
+          "配置先の分類だけでは作成可能な総数を制限できない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/policy/resource-quotas/"
+      },
+      {
+        "number": 29,
+        "category": "Kubernetesの基礎",
+        "prompt": "ノードでイメージを取得し、コンテナを実際に起動・停止するソフトウェアとして containerd が使われている。これはどの種類の構成要素か。",
+        "choices": [
+          "コンテナランタイム",
+          "イメージレジストリ",
+          "スケジューラー",
+          "DNS サーバー"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ノード上でコンテナの実行を担い、kubelet と連携する。",
+          "イメージを保存・配布する場所で、ノード上の実行環境ではない。",
+          "Pod の配置先を選ぶ。",
+          "名前解決を担当する。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/containers/"
+      },
+      {
+        "number": 30,
+        "category": "コンテナオーケストレーション",
+        "prompt": "対応するコントローラーが稼働している環境で、同じホスト名の /shop と /help を別々の Service に振り分けたい。既存の Ingress API を使う場合の設定はどれか。",
+        "choices": [
+          "Ingress にパスごとの転送先 Service を定義する",
+          "同じホスト名に二つの DNS レコードを追加するだけ",
+          "Service のポート名だけを変える",
+          "Pod のレプリカ数を増やす"
+        ],
+        "correct": 0,
+        "reasons": [
+          "HTTP のパスに応じたルールをコントローラーが反映する。",
+          "DNS は URL のパスを見て振り分けない。",
+          "ポート名は HTTP パスの転送ルールではない。",
+          "処理能力を変えてもパス別の宛先は指定されない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/ingress/"
+      },
+      {
+        "number": 31,
+        "category": "コンテナオーケストレーション",
+        "prompt": "社内アプリで DB 用 Pod への接続を業務用 Pod に限定したい。NetworkPolicy の定義を実際の通信制御に反映するため、基盤側で何を確認するか。",
+        "choices": [
+          "イメージのタグがすべて同じか",
+          "すべての Pod が同じノードか",
+          "ネットワークプラグインが NetworkPolicy をサポートしているか",
+          "DNS 名が短いか"
+        ],
+        "correct": 2,
+        "reasons": [
+          "タグの一致はネットワーク制御の実装条件ではない。",
+          "通信ポリシーの適用に同一ノードへの集約は必要ない。",
+          "ポリシーを実装するネットワーク機能がなければ、定義だけでは制御されない。",
+          "名前の長さからポリシーの対応状況は判断できない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/network-policies/"
+      },
+      {
+        "number": 32,
+        "category": "コンテナオーケストレーション",
+        "prompt": "管理者が高速用と標準用の二種類のストレージを提供する。利用者の要求に応じてボリュームを動的に作成する仕組みで、プロビジョナーや作成パラメーターを種類ごとに定義するのはどれか。",
+        "choices": [
+          "PersistentVolumeClaim",
+          "VolumeMount",
+          "ResourceQuota",
+          "StorageClass"
+        ],
+        "correct": 3,
+        "reasons": [
+          "容量などを要求する側であり、種類ごとの作成方式を定義する側ではない。",
+          "コンテナ内のマウント先などを指定する。",
+          "使用量の合計を制限するもので、作成方式を選ぶ定義ではない。",
+          "利用者は要求側からクラス名を指定し、対応する方式で作成を依頼できる。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/storage/storage-classes/"
+      },
+      {
+        "number": 33,
+        "category": "コンテナオーケストレーション",
+        "prompt": "アプリの認証情報を Kubernetes Secret に保存する。データが Base64 で表現されていることだけでは何が保証されないか。",
+        "choices": [
+          "値をテキストで表現できること",
+          "保存先で暗号化されていること",
+          "元のバイト列を表現できること",
+          "テキスト形式の設定に値を記載できること"
+        ],
+        "correct": 1,
+        "reasons": [
+          "バイナリを文字列で表すことは Base64 の用途である。",
+          "Base64 は表現形式で、保存時の暗号化とアクセス制御は別に確認する必要がある。",
+          "Base64 は元データを保持する符号化方式である。",
+          "文字列として設定に含められることと、内容の保護は別である。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/configuration/secret/"
+      },
+      {
+        "number": 34,
+        "category": "コンテナオーケストレーション",
+        "prompt": "セレクター付き Service の接続先を調査する。バックエンドのアドレスとポート、各エンドポイントの準備状態を一覧で確認したい。どのリソースを見るか。",
+        "choices": [
+          "ConfigMap",
+          "StorageClass",
+          "EndpointSlice",
+          "ServiceAccount"
+        ],
+        "correct": 2,
+        "reasons": [
+          "設定値を保持するが、接続先の稼働状態は自動で集約しない。",
+          "ストレージの種類を定義する。",
+          "Service に対応する接続先を分割して管理し、アドレスやポート、準備状態を示す。",
+          "アプリの識別情報であり通信先の一覧ではない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/"
+      },
+      {
+        "number": 35,
+        "category": "クラウドネイティブアプリケーションの配信",
+        "prompt": "Deployment でアプリのイメージを更新し、その後にレプリカ数を3から5へ増やした。以前のリビジョンが残っている状態で、更新前のリビジョンへロールバックすると何が戻るか。",
+        "choices": [
+          "Pod テンプレートは旧版に戻り、希望レプリカ数は5のまま",
+          "イメージと台数が両方とも更新前に戻る",
+          "イメージは新版のままで台数だけ3に戻る",
+          "永続ボリュームのデータも更新前に戻る"
+        ],
+        "correct": 0,
+        "reasons": [
+          "リビジョンに記録されるのは Pod テンプレートで、台数変更はロールバックの対象外である。",
+          "レプリカ数は Pod テンプレートに含まれない。",
+          "ロールバックは台数だけを変更する操作ではない。",
+          "アプリの配布履歴とは別にデータの復元が必要である。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+      },
+      {
+        "number": 36,
+        "category": "クラウドネイティブアプリケーションの配信",
+        "prompt": "起動に数分かかるアプリが、初期化中に生存確認の失敗で再起動を繰り返す。起動後の異常にはこれまでどおり短時間で対応したい。",
+        "choices": [
+          "生存確認を常に無効にする",
+          "生存確認の失敗許容回数を常に大幅に増やす",
+          "Service のポートを変更する",
+          "起動に必要な時間を許容する startupProbe を追加する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "起動後の異常も検知できなくなる。",
+          "起動後の異常への反応まで遅くなる。",
+          "起動確認と生存確認のタイミングは変わらない。",
+          "起動確認が成功するまで生存確認などを待たせ、起動後は通常の判定を使える。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/"
+      },
+      {
+        "number": 37,
+        "category": "クラウドネイティブアプリケーションの配信",
+        "prompt": "コンテナ内の独自ファイルだけにアプリの診断メッセージを書いている。一般的なコンテナログの仕組みで収集するため、アプリの出力先をどこに変えるか。",
+        "choices": [
+          "イメージのタグ",
+          "Pod の名前",
+          "Service のポート名",
+          "標準出力と標準エラー出力"
+        ],
+        "correct": 3,
+        "reasons": [
+          "配布する版の識別に使い、実行中のログを受け取らない。",
+          "オブジェクトの識別子であり、連続するメッセージを出力する場所ではない。",
+          "ネットワーク上のポートの識別に使う。",
+          "コンテナランタイムが扱う通常のログ経路に載せられる。長期保管は別途設計する。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/cluster-administration/logging/"
+      },
+      {
+        "number": 38,
+        "category": "クラウドネイティブアーキテクチャ",
+        "prompt": "注文処理の観測で、1分ごとのエラー件数をグラフにし、急増した時間帯を見つけたい。まず用意するデータはどれか。",
+        "choices": [
+          "特定の注文1件のトレースだけ",
+          "時刻と対応付けたエラー件数のメトリクス",
+          "現在のイメージ名だけ",
+          "担当者の一覧だけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "個別の経路は追えるが全注文のエラー数は分からない。",
+          "数値の推移として比較でき、増加した時間帯を見つけやすい。",
+          "配布した版から時間ごとの件数は算出できない。",
+          "運用体制の情報であって実際のエラー件数ではない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/cluster-administration/observability/"
+      },
+      {
+        "number": 39,
+        "category": "クラウドネイティブアーキテクチャ",
+        "prompt": "複数のサービスが公開する時系列メトリクスを収集・保存し、ラベルで絞って PromQL で集計したい。適したプロジェクトはどれか。",
+        "choices": [
+          "CoreDNS",
+          "containerd",
+          "Prometheus",
+          "etcd"
+        ],
+        "correct": 2,
+        "reasons": [
+          "名前解決を担う DNS サーバーである。",
+          "コンテナの実行を担うランタイムである。",
+          "時系列データの収集と保存、PromQL による問い合わせを提供する。",
+          "分散キーバリューストアで、PromQL の問い合わせ基盤ではない。"
+        ],
+        "reference": "https://www.cncf.io/projects/prometheus/"
+      },
+      {
+        "number": 40,
+        "category": "クラウドネイティブアーキテクチャ",
+        "prompt": "複数言語で作られたアプリの計装を統一し、トレースやメトリクスの送信先を将来変更できるようにしたい。特定の監視製品に依存しない API や SDK を提供するのはどれか。",
+        "choices": [
+          "OpenTelemetry",
+          "Helm",
+          "CoreDNS",
+          "Kubernetes の Deployment"
+        ],
+        "correct": 0,
+        "reasons": [
+          "計装や観測データの収集・転送を標準化し、保存や分析の仕組みを選べる。",
+          "Kubernetes アプリのパッケージ管理を担う。",
+          "サービス名などの名前解決に使う。",
+          "Pod の配布や更新を管理するリソースで、アプリの計装 API ではない。"
+        ],
+        "reference": "https://www.cncf.io/projects/opentelemetry/"
       }
     ]
   }
