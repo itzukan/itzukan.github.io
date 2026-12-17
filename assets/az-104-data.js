@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
         "reference": "https://learn.microsoft.com/en-us/azure/backup/backup-azure-monitoring-built-in-monitor",
         "correct": 2,
         "number": 60
+      },
+      {
+        "number": 61,
+        "category": "ストレージ",
+        "prompt": "Azure Blob Storageでコンテナーの論理削除を有効にしています。削除した帳票用コンテナーは保持期間内ですが、同じストレージアカウントに同名の新しいコンテナーが作られました。復元前に確認すべき制約は？",
+        "choices": [
+          "元の名前が使われている間は復元できない",
+          "新しいコンテナーに自動で統合される",
+          "復元時に任意の別名を指定できる",
+          "保持期間の終了後に復元できる"
+        ],
+        "correct": 0,
+        "reasons": [
+          "復元先は元の名前に限られます。新しいデータの保全を確認し、名前の競合を解消する必要があります。",
+          "別のコンテナーへの自動統合は行われません。",
+          "復元時に別名を指定することはできません。",
+          "復元できるのは保持期間内です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/storage/blobs/soft-delete-container-overview"
+      },
+      {
+        "number": 62,
+        "category": "ストレージ",
+        "prompt": "Azure FilesのSMB共有をIDベースで利用しています。利用者には共有レベルで読み取りを許可しましたが、特定フォルダーの読み取りができません。ネットワークと認証が正常な場合、次に確認するのは？",
+        "choices": [
+          "共有名の文字数",
+          "ストレージの冗長性",
+          "対象フォルダーのWindows ACL",
+          "バックアップの頻度"
+        ],
+        "correct": 2,
+        "reasons": [
+          "同じ共有内の特定フォルダーの違いを説明できません。",
+          "複製方法は利用者の権限を決めません。",
+          "共有レベルとファイルやディレクトリの両方で必要な権限が求められます。",
+          "復元用コピーを作る頻度は読み取り権限に影響しません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-identity-ad-ds-assign-permissions"
+      },
+      {
+        "number": 63,
+        "category": "ストレージ",
+        "prompt": "Azure Storageの保存データを暗号化し、暗号鍵の更新時期を自社で管理します。対応するストレージアカウントで選ぶ構成は？",
+        "choices": [
+          "Microsoft管理キーだけを使う",
+          "Azure Key Vaultで管理するカスタマー管理キーを指定する",
+          "保存先のリージョンだけを変更する",
+          "コンテナーを追加する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "鍵の更新をMicrosoftに任せる構成です。",
+          "自社で鍵のライフサイクルを管理できます。",
+          "保管場所を変えても鍵の管理主体は変わりません。",
+          "データの分類先を増やしても鍵の更新予定は管理できません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/storage/common/storage-service-encryption"
+      },
+      {
+        "number": 64,
+        "category": "ストレージ",
+        "prompt": "保存先を1リージョン内に限定しながら、複数の可用性ゾーンに同期的にデータを複製したい。対応リージョンのAzure Storageでどれを選びますか？",
+        "choices": [
+          "LRS",
+          "GRS",
+          "GZRS",
+          "ZRS"
+        ],
+        "correct": 3,
+        "reasons": [
+          "単一の物理的な場所で複製します。",
+          "別のリージョンにも複製されます。",
+          "ゾーン間に加えて別リージョンにも複製します。",
+          "同一リージョンの複数ゾーンに同期複製できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy"
+      },
+      {
+        "number": 65,
+        "category": "ストレージ",
+        "prompt": "大量の画像をAzCopyで転送中に処理が中断しました。元のジョブのプランファイルが残っており、アクセス権も有効です。完了済みの転送をやり直さずに済む方法は？",
+        "choices": [
+          "ジョブIDを指定して元のジョブを再開する",
+          "プランファイルを削除してから再開する",
+          "全画像を別名で再転送する",
+          "ログの詳細度だけを変える"
+        ],
+        "correct": 0,
+        "reasons": [
+          "保存されたプランを使い、完了していない転送を再試行できます。",
+          "再開時に必要な情報を失います。",
+          "完了分も含めて重複して転送します。",
+          "記録の量だけでは処理は再開されません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/storage/common/storage-use-azcopy-configure"
+      },
+      {
+        "number": 66,
+        "category": "AzureのIDとガバナンスの管理",
+        "prompt": "運用チームは同じサブスクリプション内の複数のリソースグループで閲覧者です。検証用グループだけに共同作成者を追加しました。拒否やロックがない場合、役割はどう適用されますか？",
+        "choices": [
+          "全グループで共同作成者になる",
+          "検証用でも閲覧しかできない",
+          "検証用では共同作成者の操作ができ、他は閲覧のまま",
+          "他グループの閲覧権限が消える"
+        ],
+        "correct": 2,
+        "reasons": [
+          "下位スコープの付与は他のグループに広がりません。",
+          "閲覧者の付与が追加の許可を打ち消すことはありません。",
+          "対象範囲で有効なロールの許可が合わさります。",
+          "検証用への追加で別の割り当ては削除されません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-steps"
+      },
+      {
+        "number": 67,
+        "category": "AzureのIDとガバナンスの管理",
+        "prompt": "Azure Policyで部署コードのないリソースを洗い出します。導入初期は作成を拒否せず、値も自動変更せず、非準拠として記録したい。どの効果を使いますか？",
+        "choices": [
+          "Deny",
+          "Modify",
+          "Disabled",
+          "Audit"
+        ],
+        "correct": 3,
+        "reasons": [
+          "条件に合う作成要求を拒否します。",
+          "対象のプロパティを変更する用途です。",
+          "評価が無効になり非準拠を調べられません。",
+          "要求を止めずに条件違反を記録できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-audit"
+      },
+      {
+        "number": 68,
+        "category": "AzureのIDとガバナンスの管理",
+        "prompt": "リソースグループに「費用負担部門＝営業」とタグを付けました。タグを引き継ぐポリシーはありません。配下の既存VMのタグ一覧はどうなりますか？",
+        "choices": [
+          "グループのタグは自動では追加されない",
+          "再起動時に必ず追加される",
+          "翌月初に追加される",
+          "VMの全タグがグループのタグに置き換わる"
+        ],
+        "correct": 0,
+        "reasons": [
+          "タグは親から自動継承されないため別途設定が必要です。",
+          "再起動はタグを複製しません。",
+          "請求期間の切り替えでVMのタグは変わりません。",
+          "既存のタグを一括置換する動作はありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/tag-resources"
+      },
+      {
+        "number": 69,
+        "category": "AzureのIDとガバナンスの管理",
+        "prompt": "ストレージアカウントを誤って削除しないよう、管理ロックのCanNotDeleteを設定しました。アプリが扱う個々のBlobの誤削除対策として、この設定だけで十分ですか？",
+        "choices": [
+          "十分。すべてのBlobも自動でロックされる",
+          "不十分。データ操作に備えてBlobの論理削除なども検討する",
+          "十分。すべてのBlobが読み取り専用になる",
+          "不十分。VMを再起動すればロックが有効になる"
+        ],
+        "correct": 1,
+        "reasons": [
+          "管理ロックはデータそのものの削除保護ではありません。",
+          "管理プレーンの保護とデータプレーンの復旧対策は別に設計します。",
+          "読み取り専用にする機能ではありません。",
+          "VMの起動状態と保護範囲は関係しません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources"
+      },
+      {
+        "number": 70,
+        "category": "コンピューティング",
+        "prompt": "同一の可用性セット内で複数VMを動かします。物理ラックの電源やネットワーク機器の障害が同時に及ぶ範囲を分ける概念は？",
+        "choices": [
+          "更新ドメイン",
+          "リソースグループ",
+          "管理グループ",
+          "障害ドメイン"
+        ],
+        "correct": 3,
+        "reasons": [
+          "計画メンテナンス時の再起動単位です。",
+          "管理上のまとまりで物理配置は決まりません。",
+          "サブスクリプションをまとめる階層です。",
+          "共通の電源やネットワーク機器を持つ単位を分けます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview"
+      },
+      {
+        "number": 71,
+        "category": "コンピューティング",
+        "prompt": "VMスケールセットが現在6台で、自動スケールの最小は3台、最大は8台です。負荷増加で4台追加のルールが発動しました。ほかの制約がない場合、目標台数は？",
+        "choices": [
+          "8台",
+          "10台",
+          "6台",
+          "4台"
+        ],
+        "correct": 0,
+        "reasons": [
+          "6＋4は上限を超えるため8台までです。",
+          "設定上限を超えています。",
+          "上限まで2台増やせます。",
+          "追加数と合計台数は異なります。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-autoscale-overview"
+      },
+      {
+        "number": 72,
+        "category": "コンピューティング",
+        "prompt": "App Serviceで1つの処理が必要とするメモリが不足します。処理は複数インスタンスに分割できません。1台当たりのメモリを増やすには？",
+        "choices": [
+          "同じサイズのインスタンスを追加する",
+          "アプリの表示名を変える",
+          "メモリの多いプランへスケールアップする",
+          "デプロイスロットを追加する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "台数が増えても1台のメモリは変わりません。",
+          "実行資源に影響しません。",
+          "より大きなインスタンスを使うことで単一処理の余裕を増やせます。",
+          "スロットの追加だけではメモリは増えません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/app-service/manage-scale-up"
+      },
+      {
+        "number": 73,
+        "category": "コンピューティング",
+        "prompt": "Bicepの定義を修正しました。実際の構成を変更する前に、追加・変更されるリソースの見込みを確認する方法は？",
+        "choices": [
+          "すぐに本番へデプロイする",
+          "What-Ifの結果を確認する",
+          "ファイルの行数だけ比較する",
+          "前回の請求額を確認する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "適用前の確認になりません。",
+          "デプロイを実行した場合の変更予測を確認できます。",
+          "実際のリソースとの差は分かりません。",
+          "今回の構成変更を示す情報ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/deploy-what-if"
+      },
+      {
+        "number": 74,
+        "category": "コンピューティング",
+        "prompt": "Azure Container Instancesで、Webアプリとそのログ処理用コンテナーを同じホストで動かし、localhostで通信させたい。どう配置しますか？",
+        "choices": [
+          "別リージョンに分ける",
+          "同じタグを付けて別グループにする",
+          "同じイメージ名を付ける",
+          "同じコンテナーグループに含める"
+        ],
+        "correct": 3,
+        "reasons": [
+          "配置先が分離します。",
+          "管理用タグはネットワークを共有させません。",
+          "イメージ名で実行場所は決まりません。",
+          "同じグループのコンテナーはネットワークを共有しlocalhostで通信できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/container-instances/container-instances-container-groups"
+      },
+      {
+        "number": 75,
+        "category": "仮想ネットワーク",
+        "prompt": "仮想マシンのネットワークインターフェイスに、社内システムから指定された使用可能なプライベートIPv4アドレスを割り当てたい。Azure側のどこで設定しますか？",
+        "choices": [
+          "ネットワークインターフェイスのIP構成で静的割り当てを選ぶ",
+          "パブリックIPを固定する",
+          "リソースグループのタグに書く",
+          "DNSのTTLだけを変更する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "接続先サブネットの使用可能なアドレスを指定できます。",
+          "外部用アドレスを固定しても内部用は指定されません。",
+          "タグはアドレスの割り当てに使われません。",
+          "キャッシュ期間の変更でIP構成は変わりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/private-ip-addresses"
+      },
+      {
+        "number": 76,
+        "category": "仮想ネットワーク",
+        "prompt": "社内とAzureは既にネットワーク接続済みです。社内DNSからAzure側へ問い合わせを転送し、仮想ネットワークにリンクしたプライベートDNSゾーンを解決します。Azure DNS Private Resolverのどこを転送先にしますか？",
+        "choices": [
+          "送信エンドポイント",
+          "仮想ネットワークの表示名",
+          "受信エンドポイントのIPアドレス",
+          "DNSゾーンの有効期間"
+        ],
+        "correct": 2,
+        "reasons": [
+          "Azureから外部へ問い合わせを転送する方向で使います。",
+          "表示名はDNSの転送先アドレスではありません。",
+          "社内DNSからの問い合わせを受け付ける側です。",
+          "キャッシュ期間は転送先ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview"
+      },
+      {
+        "number": 77,
+        "category": "仮想ネットワーク",
+        "prompt": "社内アプリからAzure Blob Storageへ接続します。ストレージへの接続先として自社VNetのサブネット内に専用のプライベートIPアドレスを割り当てたい。何を作成しますか？",
+        "choices": [
+          "サービスエンドポイントだけ",
+          "Blob用プライベートエンドポイント",
+          "パブリックIPアドレス",
+          "新しい請求先"
+        ],
+        "correct": 1,
+        "reasons": [
+          "サービスへの専用プライベートIPは作られません。",
+          "サブネット内のプライベートIPで対象サービスへ接続できます。DNSも適切に構成します。",
+          "求めているのは内部アドレスです。",
+          "課金情報と接続経路は別です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview"
+      },
+      {
+        "number": 78,
+        "category": "仮想ネットワーク",
+        "prompt": "1つのAzure Load Balancerで、利用者向けと取引先向けの2つの異なる公開IPアドレスを受け口にします。それぞれのIPを規則で指定するには何を複数用意しますか？",
+        "choices": [
+          "正常性プローブだけ",
+          "バックエンドVMのタグ",
+          "サブスクリプション",
+          "フロントエンドIP構成"
+        ],
+        "correct": 3,
+        "reasons": [
+          "プローブはバックエンドの状態を調べます。",
+          "タグでは公開IPを追加できません。",
+          "負荷分散の受け口を定義するものではありません。",
+          "複数のフロントエンドを設定し、それぞれを規則に関連付けます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-multiple-ip"
+      },
+      {
+        "number": 79,
+        "category": "監視と保守",
+        "prompt": "Azureリソースが生成する特定カテゴリのリソースログを、既存のLog Analyticsワークスペースで今後検索できるようにしたい。転送に使う設定は？",
+        "choices": [
+          "予算アラート",
+          "診断設定",
+          "管理ロック",
+          "VMのサイズ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "費用の通知に使います。",
+          "収集カテゴリと送信先ワークスペースを指定できます。",
+          "ログを転送する機能ではありません。",
+          "実行リソースの容量を変える設定です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/azure-monitor/platform/diagnostic-settings"
+      },
+      {
+        "number": 80,
+        "category": "監視と保守",
+        "prompt": "毎週の保守時間だけ、指定リソースのAzure Monitorアラートの通知を止めたい。条件の評価と発生記録は維持します。適切な方法は？",
+        "choices": [
+          "アラートルールを削除する",
+          "監視指標の収集を中断する",
+          "アラート処理ルールで時間帯を指定してアクショングループを抑制する",
+          "通知先のメールアドレスを恒久的に削除する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ルール自体がなくなり評価が続きません。",
+          "監視データに欠落が生じます。",
+          "保守時間だけ通知動作を抑え、発生したアラートは確認できます。",
+          "保守終了後も通知が戻りません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-processing-rules"
       }
     ]
   }
