@@ -760,6 +760,386 @@ window.itzukanIpaEditions = {
           "金額の大小を判定できません。"
         ],
         "reference": "https://argoproj.github.io/argo-events/sensors/filters/data/"
+      },
+      {
+        "number": 41,
+        "category": "Argo Rollouts",
+        "prompt": "複数の名前空間で同じ品質検査のひな型を参照したい。各名前空間へのコピーを避けるため、どのリソースに定義するか。",
+        "choices": [
+          "AnalysisTemplate",
+          "AnalysisRun",
+          "ClusterAnalysisTemplate",
+          "ClusterWorkflowTemplate"
+        ],
+        "correct": 2,
+        "reasons": [
+          "一つの名前空間に属します。",
+          "個別の検査実行です。",
+          "名前空間をまたいで参照できる分析定義です。",
+          "ワークフローの共有定義で、配布の分析定義ではありません。"
+        ],
+        "reference": "https://argo-rollouts.readthedocs.io/en/stable/features/analysis/"
+      },
+      {
+        "number": 42,
+        "category": "Argo Workflows",
+        "prompt": "地域別の集計を独立した枝に分けた DAG で、ある地域の処理が失敗しても、ほかの地域の未開始タスクを進めたい。どの設定が合うか。",
+        "choices": [
+          "failFast を true にする",
+          "failFast を false にする",
+          "並列数を1にする",
+          "再試行回数を0にする"
+        ],
+        "correct": 1,
+        "reasons": [
+          "失敗後の新しいタスクの開始を抑えます。",
+          "失敗した枝とは独立した枝を最後まで進められます。",
+          "同時実行数を制限しても失敗時の方針は変わりません。",
+          "失敗した処理の再試行と他の枝の継続は別です。"
+        ],
+        "reference": "https://argo-workflows.readthedocs.io/en/stable/walk-through/dag/"
+      },
+      {
+        "number": 43,
+        "category": "Argo CD",
+        "prompt": "大量のリソースを管理する Argo CD アプリで、同期時に差分があるリソースだけを適用して API サーバーの負荷を減らしたい。適切な同期オプションはどれか。",
+        "choices": [
+          "PruneLast=true",
+          "CreateNamespace=true",
+          "Validate=false",
+          "ApplyOutOfSyncOnly=true"
+        ],
+        "correct": 3,
+        "reasons": [
+          "削除の順序を調整します。",
+          "宛先の名前空間を必要に応じて作成します。",
+          "検証を省いても適用対象の選別にはなりません。",
+          "同期済みのリソースを再適用せず、差分のあるものに絞ります。"
+        ],
+        "reference": "https://argo-cd.readthedocs.io/en/stable/user-guide/sync-options/"
+      },
+      {
+        "number": 44,
+        "category": "Argo Workflows",
+        "prompt": "同じ試算テンプレートを5回実行したい。個々の値を列挙せず、失敗時の再試行とも分けて回数を指定するにはどれか。",
+        "choices": [
+          "withSequence の count に5を指定",
+          "parallelism に5を指定",
+          "retryStrategy の limit に5を指定",
+          "suspend の duration に5秒を指定"
+        ],
+        "correct": 0,
+        "reasons": [
+          "連番を生成し、各要素について一度ずつ実行します。",
+          "同時実行の上限だけでは実行回数は決まりません。",
+          "失敗時などの追加試行の上限です。",
+          "待ち時間の指定で、繰り返しにはなりません。"
+        ],
+        "reference": "https://argo-workflows.readthedocs.io/en/stable/walk-through/loops/"
+      },
+      {
+        "number": 45,
+        "category": "Argo Workflows",
+        "prompt": "同じ名前空間で一つのコントローラーが管理する複数の Workflow が、一台しかない印刷機を使う。印刷ステップだけを一度に一つに制限し、前処理は並行させたい。どの設計が合うか。",
+        "choices": [
+          "実行ごとに異なる名前の Mutex を使う",
+          "各 Workflow の並列数を1にする",
+          "Workflow 全体で共通の Mutex を使う",
+          "印刷テンプレートに共通名の Mutex を設定する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "別のロックなので同時に印刷できてしまいます。",
+          "別々の Workflow の間では制限を共有できません。",
+          "印刷と関係のない前処理まで待たせます。",
+          "同じロックを取る印刷処理だけを排他制御できます。"
+        ],
+        "reference": "https://argo-workflows.readthedocs.io/en/stable/synchronization/"
+      },
+      {
+        "number": 46,
+        "category": "Argo Workflows",
+        "prompt": "同じコントローラーが管理する同一名前空間の複数の Workflow から、同時に最大3件まで処理できる変換サービスを使う。空き枠はどの実行からも使いたい。何を共有するか。",
+        "choices": [
+          "一つの Mutex",
+          "上限3のセマフォ",
+          "各 Workflow で独立した上限3のセマフォ",
+          "再試行回数3の設定"
+        ],
+        "correct": 1,
+        "reasons": [
+          "一度に1件となり、残りの枠を使えません。",
+          "共通の枠を取得している処理を合計3件に制限できます。",
+          "複数の実行を合算すると上限を超え得ます。",
+          "同時処理数を制限する設定ではありません。"
+        ],
+        "reference": "https://argo-workflows.readthedocs.io/en/stable/synchronization/"
+      },
+      {
+        "number": 47,
+        "category": "Argo Workflows",
+        "prompt": "海外拠点の日次処理を現地の午前9時に実行する。夏時間が始まっても現地の9時を維持するため、CronWorkflow の時刻指定と組み合わせる設定はどれか。",
+        "choices": [
+          "UTC の同じ時刻に固定する",
+          "実行履歴の保存数を増やす",
+          "timezone に現地の地域名を指定する",
+          "concurrencyPolicy を Forbid にする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "現地との時差が変わると現地の実行時刻がずれます。",
+          "履歴の保存と時刻の解釈は別です。",
+          "地域の時刻規則に従って予定を解釈できます。",
+          "実行の重なりを制御するもので時差は調整できません。"
+        ],
+        "reference": "https://argo-workflows.readthedocs.io/en/stable/cron-workflows/"
+      },
+      {
+        "number": 48,
+        "category": "Argo Workflows",
+        "prompt": "毎時の集計で、コントローラーの一時停止により開始時刻を逃した。予定から5分以内に復旧した場合だけ遅れて起動したい。どの設定が合うか。",
+        "choices": [
+          "startingDeadlineSeconds を300にする",
+          "activeDeadlineSeconds を300にする",
+          "5分ごとのスケジュールに変更する",
+          "suspend を有効にする"
+        ],
+        "correct": 0,
+        "reasons": [
+          "予定時刻を過ぎてからの起動猶予を秒で指定します。",
+          "開始した処理の実行時間を制限します。",
+          "正常時にも余分な実行が発生します。",
+          "定時起動自体を停止します。"
+        ],
+        "reference": "https://argo-workflows.readthedocs.io/en/stable/cron-workflows/"
+      },
+      {
+        "number": 49,
+        "category": "Argo Workflows",
+        "prompt": "一つの Workflow に、全体の処理をまとめる daily と部品である fetch、report の三つのテンプレートがある。最初に daily を実行するためにどこへ名前を指定するか。",
+        "choices": [
+          "spec.entrypoint",
+          "metadata.generateName",
+          "spec.onExit",
+          "最初のテンプレートの説明文"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ワークフローの開始地点を指定します。",
+          "生成するリソース名の接頭辞です。",
+          "通常処理の終了時に呼ぶテンプレートです。",
+          "記述順や説明文では開始地点を選べません。"
+        ],
+        "reference": "https://argo-workflows.readthedocs.io/en/stable/walk-through/steps/"
+      },
+      {
+        "number": 50,
+        "category": "Argo Workflows",
+        "prompt": "データ変換と帳票出力を順に実行する。ステップごとではなく、開始から合計30分で Workflow を打ち切りたい。適切な指定はどれか。",
+        "choices": [
+          "各コンテナにそれぞれ1800秒の上限を付ける",
+          "終了後に30分間履歴を残す",
+          "Workflow の spec.activeDeadlineSeconds を1800にする",
+          "開始予定時刻からの猶予を1800秒にする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "順番に動くため合計30分を超え得ます。",
+          "実行中の処理時間を制限しません。",
+          "ワークフロー全体の実行時間に上限を設けます。",
+          "開始が遅れた場合の扱いで、実行中の期限ではありません。"
+        ],
+        "reference": "https://argo-workflows.readthedocs.io/en/stable/walk-through/timeouts/"
+      },
+      {
+        "number": 51,
+        "category": "Argo CD",
+        "prompt": "Argo CD で新しい構成に切り替える。不要になった旧リソースの削除は、ほかのウェーブが正常に完了した後にまとめたい。削除は許可済みである。どの同期オプションを使うか。",
+        "choices": [
+          "Prune=false",
+          "CreateNamespace=true",
+          "ApplyOutOfSyncOnly=true",
+          "PruneLast=true"
+        ],
+        "correct": 3,
+        "reasons": [
+          "削除を後回しにするのではなく抑止します。",
+          "宛先の名前空間の作成を扱います。",
+          "適用する対象を絞りますが削除順は指定しません。",
+          "不要なリソースの削除を最後の暗黙のウェーブに回します。"
+        ],
+        "reference": "https://argo-cd.readthedocs.io/en/stable/user-guide/sync-options/"
+      },
+      {
+        "number": 52,
+        "category": "Argo CD",
+        "prompt": "既存 Deployment の replicas は別のコントローラーが管理し、Argo CD の ignoreDifferences に登録済み。イメージ更新の同期時にも、この項目を適用対象から外したい。何を追加するか。",
+        "choices": [
+          "PruneLast=true",
+          "RespectIgnoreDifferences=true",
+          "同期の再試行回数を増やす",
+          "比較対象からの除外指定だけを残す"
+        ],
+        "correct": 1,
+        "reasons": [
+          "不要なリソースの削除順を変更します。",
+          "すでに存在するリソースの同期時にも除外指定を反映します。",
+          "反映するフィールドは変わりません。",
+          "既定では比較時の除外だけで同期時の適用までは制御できません。"
+        ],
+        "reference": "https://argo-cd.readthedocs.io/en/stable/user-guide/sync-options/"
+      },
+      {
+        "number": 53,
+        "category": "Argo CD",
+        "prompt": "同じ固定名のフック用 Job を同期ごとに作り直す。次の Job を作成する直前に前回のものを削除したい。対応するフック削除方針はどれか。",
+        "choices": [
+          "HookSucceeded",
+          "HookFailed",
+          "BeforeHookCreation",
+          "PostSync"
+        ],
+        "correct": 2,
+        "reasons": [
+          "成功したときに削除するため、次回の直前まで残せません。",
+          "失敗したときだけ削除します。",
+          "新しいフックの作成前に既存のものを削除します。",
+          "実行する段階を表し、削除時点は指定しません。"
+        ],
+        "reference": "https://argo-cd.readthedocs.io/en/stable/user-guide/sync-waves/"
+      },
+      {
+        "number": 54,
+        "category": "Argo CD",
+        "prompt": "検証用のフックが成功したらすぐに片付け、失敗した場合は調査用に残したい。どの削除方針を単独で指定するか。",
+        "choices": [
+          "HookFailed",
+          "HookSucceeded",
+          "BeforeHookCreation",
+          "SyncFail"
+        ],
+        "correct": 1,
+        "reasons": [
+          "調査したい失敗時の記録を削除してしまいます。",
+          "成功したフックを削除対象にします。",
+          "次の作成直前まで成功したものも残ります。",
+          "同期失敗時に動かすフックの種類です。"
+        ],
+        "reference": "https://argo-cd.readthedocs.io/en/stable/user-guide/sync-waves/"
+      },
+      {
+        "number": 55,
+        "category": "Argo CD",
+        "prompt": "Argo CD の複数ソースを使う Application で、二つのソースが同じグループ・種類・名前空間・名前の ConfigMap を生成した。どのように扱われるか。",
+        "choices": [
+          "先に指定したソースが常に優先される",
+          "二つのデータ項目を自動で結合する",
+          "異なる名前の二つの ConfigMap に分かれる",
+          "後に指定したソースが優先され、重複の警告が出る"
+        ],
+        "correct": 3,
+        "reasons": [
+          "優先する順序が逆です。",
+          "同一リソースの内容をキーごとに合成する仕組みではありません。",
+          "重複しても名前が自動で変更されるわけではありません。",
+          "同一リソースには後のソースが優先され、RepeatedResourceWarning が出ます。"
+        ],
+        "reference": "https://argo-cd.readthedocs.io/en/stable/user-guide/multiple_sources/"
+      },
+      {
+        "number": 56,
+        "category": "Argo Rollouts",
+        "prompt": "Blue-Green 配布で通信先を新版に切り替えた直後、経路の更新が全ノードに伝わるまで旧版の Pod を短時間残したい。どの項目を調整するか。",
+        "choices": [
+          "scaleDownDelaySeconds",
+          "previewReplicaCount",
+          "autoPromotionSeconds",
+          "revisionHistoryLimit"
+        ],
+        "correct": 0,
+        "reasons": [
+          "切り替え後に旧版を縮小するまでの時間を設けます。",
+          "昇格前の候補版の台数を指定します。",
+          "昇格するまでの待ち時間です。",
+          "保持する過去の版の数であり、稼働時間ではありません。"
+        ],
+        "reference": "https://argo-rollouts.readthedocs.io/en/stable/features/bluegreen/"
+      },
+      {
+        "number": 57,
+        "category": "Argo Rollouts",
+        "prompt": "本番は20台必要だが、Blue-Green 配布で昇格を待つ間の候補版は2台で検証したい。昇格時には必要台数まで増やす。どれを指定するか。",
+        "choices": [
+          "Rollout 全体の replicas を2にする",
+          "previewReplicaCount を2にする",
+          "scaleDownDelaySeconds を2にする",
+          "revisionHistoryLimit を2にする"
+        ],
+        "correct": 1,
+        "reasons": [
+          "通常運用で必要な20台の指定まで変わります。",
+          "候補版だけを少ない台数で待機させられます。",
+          "旧版を縮小するまでの秒数です。",
+          "保存する版数であり、台数ではありません。"
+        ],
+        "reference": "https://argo-rollouts.readthedocs.io/en/stable/features/bluegreen/"
+      },
+      {
+        "number": 58,
+        "category": "Argo Rollouts",
+        "prompt": "Argo Rollouts で成功率を判定に使っている。新しい遅延指標も試しに評価し、測定結果は見たいが、遅延指標の不合格で配布を止めたくない。どうするか。",
+        "choices": [
+          "遅延指標だけを dryRun に指定する",
+          "全指標を dryRun にする",
+          "遅延指標を定義から外す",
+          "成功率のしきい値だけを緩める"
+        ],
+        "correct": 0,
+        "reasons": [
+          "測定しながら判定への影響を除けます。",
+          "既存の成功率まで判定に使えなくなります。",
+          "試験的な測定結果が得られません。",
+          "遅延指標の判定への影響は残ります。"
+        ],
+        "reference": "https://argo-rollouts.readthedocs.io/en/stable/features/analysis/"
+      },
+      {
+        "number": 59,
+        "category": "Argo Events",
+        "prompt": "Argo Events で、倉庫Aまたは倉庫Bの入荷通知に加え、必ず本部の承認が必要である。A、B、承認を依存イベントとすると、適切なトリガー条件はどれか。",
+        "choices": [
+          "A または（B かつ 承認）",
+          "A かつ B かつ 承認",
+          "（A かつ B）または 承認",
+          "（A または B）かつ 承認"
+        ],
+        "correct": 3,
+        "reasons": [
+          "A だけで成立してしまいます。",
+          "両倉庫の通知が必要になり条件が厳しすぎます。",
+          "承認だけでも成立してしまいます。",
+          "どちらの倉庫の場合も承認が必要です。"
+        ],
+        "reference": "https://argoproj.github.io/argo-events/sensors/trigger-conditions/"
+      },
+      {
+        "number": 60,
+        "category": "Argo Events",
+        "prompt": "日ごとの締め処理で、売上確定と在庫確定の両方が必要である。前日の売上確定だけが残り、翌日の在庫確定と組み合わされるのを防ぎたい。Sensor で何を設定するか。",
+        "choices": [
+          "条件を「または」に変更する",
+          "イベントの到着順だけを入れ替える",
+          "営業日の境界で conditionsReset により条件をリセットする",
+          "通知先の名前を日ごとに変える"
+        ],
+        "correct": 2,
+        "reasons": [
+          "片方の通知だけで起動してしまいます。",
+          "前日分の成立状態は消えません。",
+          "次の営業日に前日の成立状態を持ち越さずに済みます。",
+          "トリガーの条件をリセットすることにはなりません。"
+        ],
+        "reference": "https://argoproj.github.io/argo-events/sensors/trigger-conditions/"
       }
     ]
   }
