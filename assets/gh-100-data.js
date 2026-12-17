@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "個人の利用明細と企業の集計範囲は異なり、企業全体の利用額は対応する請求権限で確認します。"
         ],
         "reference": "https://docs.github.com/en/billing/reference/billing-roles"
+      },
+      {
+        "number": 61,
+        "category": "ユーザーとチームの管理",
+        "prompt": "GitHubとSlackを連携済みのチームで、レビューを依頼されたままのプルリクエストを平日の朝にまとめて確認したい。担当者の自動割り当てや権限は変えません。適した機能は？",
+        "choices": [
+          "チームのスケジュール済みリマインダー",
+          "チームのコードレビュー自動割り当て",
+          "Organizationの監査ログ",
+          "チームの親子関係の変更"
+        ],
+        "correct": 0,
+        "reasons": [
+          "チーム宛てのレビュー依頼を指定した曜日と時刻にSlackへ通知できます。",
+          "個人への割り当てと定時の通知は別の機能です。",
+          "管理操作などの記録で、レビュー待ちを定時に知らせる設定ではありません。",
+          "チームの階層を変えても通知の時刻は設定されません。"
+        ],
+        "reference": "https://docs.github.com/en/organizations/organizing-members-into-teams/managing-scheduled-reminders-for-your-team"
+      },
+      {
+        "number": 62,
+        "category": "ユーザーとチームの管理",
+        "prompt": "組織所有のリポジトリで、担当者にリポジトリの説明の編集を任せます。削除や管理者権限の付与までは不要です。標準ロールのうち、これらの編集ができる最小のものは？",
+        "choices": [
+          "Triage",
+          "Write",
+          "Maintain",
+          "Admin"
+        ],
+        "correct": 2,
+        "reasons": [
+          "Issueなどの整理が中心で、リポジトリの説明は変更できません。",
+          "コードに書き込めても、リポジトリの説明を編集する権限は含みません。",
+          "説明を管理でき、削除などの管理操作は含みません。",
+          "必要な操作に加えて削除などの権限も含みます。"
+        ],
+        "reference": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization"
+      },
+      {
+        "number": 63,
+        "category": "ユーザーとチームの管理",
+        "prompt": "組織の基本権限がReadで、あるメンバーは開発チームを通じて対象リポジトリにWriteを持ちます。ほかの制約がないとき、そのリポジトリでの実効権限は？",
+        "choices": [
+          "Read",
+          "Write",
+          "Triage",
+          "Admin"
+        ],
+        "correct": 1,
+        "reasons": [
+          "基本権限は上限ではありません。",
+          "個別に得たより高い権限が有効です。",
+          "二つのロールの中間になる仕組みではありません。",
+          "読み取りと書き込みを両方得ても管理者にはなりません。"
+        ],
+        "reference": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/setting-base-permissions-for-an-organization"
+      },
+      {
+        "number": 64,
+        "category": "ユーザーとチームの管理",
+        "prompt": "組織の基本権限をReadにしたとき、外部コラボレーターが既に招待された非公開リポジトリ以外も自動で読めるようになりますか？",
+        "choices": [
+          "組織内の全非公開リポジトリを読める",
+          "全リポジトリに自動で書き込める",
+          "既存の招待先も自動で読めなくなる",
+          "基本権限は外部コラボレーターに適用されない"
+        ],
+        "correct": 3,
+        "reasons": [
+          "外部の人は組織メンバーと同じ対象ではありません。",
+          "Readは書き込みを含まず、適用対象も違います。",
+          "組織の基本権限だけで既存の個別許可は消えません。",
+          "組織メンバー向けの設定で、外部の人には対象ごとの許可が必要です。"
+        ],
+        "reference": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/setting-base-permissions-for-an-organization"
+      },
+      {
+        "number": 65,
+        "category": "Enterprise環境の管理",
+        "prompt": "企業の方針で上書きされていない組織で、新規リポジトリの既定ブランチ名をmainに統一しました。既存のリポジトリへの影響は？",
+        "choices": [
+          "既存の全ブランチがmainに変わる",
+          "既存の既定ブランチ名はそのまま",
+          "既存の既定ブランチだけが自動で改名される",
+          "既存のプルリクエストがすべて閉じる"
+        ],
+        "correct": 1,
+        "reasons": [
+          "一括改名ではありません。",
+          "新しく作るリポジトリの初期値を指定する設定です。",
+          "既存分の改名は個別に計画します。",
+          "初期値を変えても進行中のレビューは終了しません。"
+        ],
+        "reference": "https://docs.github.com/en/organizations/managing-organization-settings/managing-the-default-branch-name-for-repositories-in-your-organization"
+      },
+      {
+        "number": 66,
+        "category": "Enterprise環境の管理",
+        "prompt": "GitHub Enterprise Cloudで、複数組織にまたがる社内サポート窓口の変更を、企業内のページ上部で利用者に知らせたい。使う機能は？",
+        "choices": [
+          "一つのリポジトリのREADME",
+          "組織ごとの請求レポート",
+          "特定チームのレビュー通知",
+          "Enterpriseのグローバル告知バナー"
+        ],
+        "correct": 3,
+        "reasons": [
+          "そのリポジトリを見ない人には届きません。",
+          "利用費の記録で告知用の表示ではありません。",
+          "対象も通知の目的も異なります。",
+          "組織を横断するお知らせをページ上部に表示できます。"
+        ],
+        "reference": "https://docs.github.com/en/enterprise-cloud@latest/admin/managing-accounts-and-repositories/communicating-information-to-users-in-your-enterprise/customizing-user-messages-for-your-enterprise"
+      },
+      {
+        "number": 67,
+        "category": "Enterprise環境の管理",
+        "prompt": "GitHub Enterprise Cloudの一つの組織で、外部コラボレーター1人が同じアカウントで三つの非公開リポジトリにアクセスできます。ほかの製品を除き、この人が使うEnterpriseのユーザーライセンスは？",
+        "choices": [
+          "3席",
+          "0席",
+          "1席",
+          "4席"
+        ],
+        "correct": 2,
+        "reasons": [
+          "リポジトリの数をそのまま足すわけではありません。",
+          "非公開リポジトリの外部コラボレーターは対象です。",
+          "同じ組織の複数の非公開リポジトリに招待されても同じ外部アカウントは一度だけ数えます。",
+          "アカウント分とリポジトリ分を別々に加算しません。"
+        ],
+        "reference": "https://docs.github.com/en/enterprise-cloud@latest/billing/reference/github-license-users"
+      },
+      {
+        "number": 68,
+        "category": "安全な開発とコンプライアンス",
+        "prompt": "同じブランチに二つの有効なルールセットが適用され、一方は承認1件、もう一方は承認3件を要求します。例外はなく、ほかの条件は満たしています。最低何件の承認が必要ですか？",
+        "choices": [
+          "1件",
+          "3件",
+          "4件",
+          "2件"
+        ],
+        "correct": 1,
+        "reasons": [
+          "もう一方の条件を満たしません。",
+          "条件が重なると厳しい方を満たす必要があります。",
+          "同じ承認数の条件を足し算しません。",
+          "必要数を平均する仕組みではありません。"
+        ],
+        "reference": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets"
+      },
+      {
+        "number": 69,
+        "category": "安全な開発とコンプライアンス",
+        "prompt": "リリース用ブランチで、取り込むコミットに検証済みの署名を求めたい。レビュー人数の設定とは別に選ぶルールは？",
+        "choices": [
+          "署名付きコミットを必須にする",
+          "線形履歴を必須にする",
+          "会話の解決を必須にする",
+          "承認者を2人にする"
+        ],
+        "correct": 0,
+        "reasons": [
+          "コミットの署名が検証されていることを要求します。",
+          "履歴の形を制限しても署名は検証しません。",
+          "指摘への対応状況を確認する条件です。",
+          "レビューの承認とコミットの署名は別です。"
+        ],
+        "reference": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets"
+      },
+      {
+        "number": 70,
+        "category": "安全な開発とコンプライアンス",
+        "prompt": "組織とリポジトリの両方にルールセットがあります。特定のブランチにどのルールが適用されているか、設定を変更せず確認したい。最初に見るのは？",
+        "choices": [
+          "最新のコミットメッセージ",
+          "対象ブランチの有効なルールの一覧",
+          "チームのメンバー一覧",
+          "Actionsの月間利用量"
+        ],
+        "correct": 1,
+        "reasons": [
+          "変更の説明から現在のルール全体は分かりません。",
+          "ブランチに実際に適用される条件を確認できます。",
+          "所属だけではブランチの条件を特定できません。",
+          "実行時間は適用ルールを示しません。"
+        ],
+        "reference": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/troubleshooting-rules"
+      },
+      {
+        "number": 71,
+        "category": "安全な開発とコンプライアンス",
+        "prompt": "依存関係レビューが利用可能なリポジトリです。プルリクエストで追加・削除される依存パッケージやライセンスをマージ前に比較するには？",
+        "choices": [
+          "現在の依存関係の一覧だけ",
+          "ブランチの保護条件だけ",
+          "コードの行数集計",
+          "Dependency review"
+        ],
+        "correct": 3,
+        "reasons": [
+          "現状だけでは今回の追加や削除を特定できません。",
+          "取り込みの条件で、パッケージの変更内容ではありません。",
+          "増減した行数ではパッケージの種類を区別できません。",
+          "提案された変更による依存関係の差分を確認できます。"
+        ],
+        "reference": "https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/about-dependency-review"
+      },
+      {
+        "number": 72,
+        "category": "安全な開発とコンプライアンス",
+        "prompt": "セキュリティ通知の有無にかかわらず、対応するライブラリの新版を定期確認し、更新案をプルリクエストとしてレビューしたい。適する機能は？",
+        "choices": [
+          "Dependabot version updates",
+          "Dependabot alertsだけ",
+          "CODEOWNERSだけ",
+          "リリースノートの自動作成"
+        ],
+        "correct": 0,
+        "reasons": [
+          "設定した頻度で新しいバージョンを調べ、更新を提案します。",
+          "既知の問題に関する通知だけでは通常の新版を定期提案しません。",
+          "レビュー担当を決めても更新案は作られません。",
+          "リリースの説明を作成する機能です。"
+        ],
+        "reference": "https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/about-dependabot-version-updates"
+      },
+      {
+        "number": 73,
+        "category": "GitHub Actionsの管理",
+        "prompt": "複数のジョブ内で、準備用の3ステップだけをひとまとめにして一つのステップとして呼びたい。各ジョブの実行環境は呼び出し元で決めます。適する形式は？",
+        "choices": [
+          "再利用可能なワークフローをステップとして使う",
+          "ランナーグループ",
+          "複合アクション",
+          "ジョブのマトリックス"
+        ],
+        "correct": 2,
+        "reasons": [
+          "再利用可能なワークフローはジョブ単位で呼び出します。",
+          "実行先の管理で、ステップの定義ではありません。",
+          "複数のステップを一つのアクションとしてジョブ内で利用できます。",
+          "条件の組合せでジョブを増やす仕組みです。"
+        ],
+        "reference": "https://docs.github.com/en/actions/concepts/workflows-and-actions/reusing-workflow-configurations"
+      },
+      {
+        "number": 74,
+        "category": "GitHub Actionsの管理",
+        "prompt": "セルフホステッドランナーを複数のジョブで順に使います。以前の実行で作った作業ファイルについて、運用設計で前提にすべきことは？",
+        "choices": [
+          "毎回初期状態とは限らないため、作業領域の管理を計画する",
+          "全ジョブで必ず新しい仮想マシンが提供される",
+          "ラベルを付けるだけでファイルが初期化される",
+          "実行履歴の保存期間と作業ファイルの寿命は必ず同じ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "同じマシンを再利用する場合に残存データへの配慮が必要です。",
+          "セルフホステッドでは毎回の新規作成は保証されません。",
+          "ラベルは実行先を選ぶ情報です。",
+          "GitHub側の履歴とマシン上のファイルは別です。"
+        ],
+        "reference": "https://docs.github.com/en/actions/concepts/runners/self-hosted-runners"
+      },
+      {
+        "number": 75,
+        "category": "GitHub Actionsの管理",
+        "prompt": "GitHub Actionsで機密性のない報告書の表示言語を組織で共通化し、一部のリポジトリのみ別の値にします。組織とリポジトリに同名の構成変数がある場合は？",
+        "choices": [
+          "常に組織の値が優先される",
+          "二つの値が連結される",
+          "リポジトリの値が優先される",
+          "先に登録した値が優先される"
+        ],
+        "correct": 2,
+        "reasons": [
+          "組織の値を個別に変更できないわけではありません。",
+          "同名変数を結合する仕組みではありません。",
+          "この二つではより限定された範囲の値が使われます。",
+          "作成順ではなく設定範囲で決まります。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/variables"
+      },
+      {
+        "number": 76,
+        "category": "GitHub Actionsの管理",
+        "prompt": "組織のシークレットを利用できるリポジトリに、同名のリポジトリシークレットもあります。環境は指定していません。ジョブで同名の参照に使われるのは？",
+        "choices": [
+          "組織のシークレット",
+          "リポジトリのシークレット",
+          "直近に更新した方",
+          "両方が自動的に連結された値"
+        ],
+        "correct": 1,
+        "reasons": [
+          "リポジトリ側の同名設定が優先されます。",
+          "利用可能な同名の値では対象範囲が狭い方が優先されます。",
+          "更新時刻で選択しません。",
+          "一つの参照から二つの値は返りません。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/security/secrets"
+      },
+      {
+        "number": 77,
+        "category": "GitHub Actionsの管理",
+        "prompt": "GitHub Actionsの環境で、リリース担当者がすぐ承認しても、ジョブの起動要求から一定時間は実行を待たせたい。対応するプランで使える環境の保護ルールは？",
+        "choices": [
+          "ジョブのタイムアウト",
+          "成果物の保存期間",
+          "ワークフロー名の指定",
+          "待機タイマー"
+        ],
+        "correct": 3,
+        "reasons": [
+          "実行時間の上限であり開始前の待機ではありません。",
+          "実行後のファイルの保管期間です。",
+          "表示名だけでは実行開始を遅らせません。",
+          "環境を参照するジョブがトリガーされてから一定時間待たせます。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments"
+      },
+      {
+        "number": 78,
+        "category": "利用状況の監視と最適化",
+        "prompt": "リポジトリで複数のワークフローが毎日動きます。昨日のmainブランチで失敗したテストだけを探したい。Actions画面での効率的な絞り方は？",
+        "choices": [
+          "最新の成功した実行だけを見る",
+          "組織全体の月次請求額だけを見る",
+          "テストのワークフローを選び、ブランチと実行結果で絞って日時を確認する",
+          "現在のランナー一覧だけを見る"
+        ],
+        "correct": 2,
+        "reasons": [
+          "失敗したものが対象外になります。",
+          "ブランチ別の成否は分かりません。",
+          "対象処理、main、失敗の条件から該当する実行を探せます。",
+          "昨日のテスト結果は特定できません。"
+        ],
+        "reference": "https://docs.github.com/en/actions/how-tos/monitor-workflows/viewing-workflow-run-history"
+      },
+      {
+        "number": 79,
+        "category": "利用状況の監視と最適化",
+        "prompt": "非公開リポジトリで同じ種類の標準GitHubホステッドランナーを使い、各5分のジョブ3本が並列に完了しました。無料枠を差し引く前の各ジョブの実行時間の合計は？",
+        "choices": [
+          "5分",
+          "10分",
+          "0分",
+          "15分"
+        ],
+        "correct": 3,
+        "reasons": [
+          "並列処理の開始から終了までの時間です。",
+          "3本のうち2本しか数えていません。",
+          "並列にしても個々のジョブは実行されています。",
+          "経過時間は約5分でも、3本の実行時間を合計すると15分です。"
+        ],
+        "reference": "https://docs.github.com/en/billing/concepts/product-billing/github-actions"
+      },
+      {
+        "number": 80,
+        "category": "利用状況の監視と最適化",
+        "prompt": "GitHubの従量課金製品に新しい月次予算を設定します。月の途中で利用状況を知らせたい一方、予算到達時に利用を自動停止する予定はありません。設定の考え方は？",
+        "choices": [
+          "予算通知を有効にし、上限到達時の利用停止は選択しない",
+          "利用停止だけを有効にする",
+          "月末に請求書だけを確認する",
+          "リポジトリを別の組織へ移す"
+        ],
+        "correct": 0,
+        "reasons": [
+          "通知と利用停止を分けて管理できます。通知だけでは費用の上限にはなりません。",
+          "業務を継続したい条件に反します。",
+          "月の途中での通知がありません。",
+          "予算の通知条件を指定する操作ではありません。"
+        ],
+        "reference": "https://docs.github.com/en/billing/how-tos/set-up-budgets"
       }
     ]
   }
