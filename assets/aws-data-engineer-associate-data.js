@@ -380,6 +380,386 @@ window.itzukanIpaEditions = {
           "読み取りを許可した人ごとに表示する桁数を変えられない。"
         ],
         "reference": "https://docs.aws.amazon.com/redshift/latest/dg/t_ddm.html"
+      },
+      {
+        "number": 21,
+        "category": "データストア管理",
+        "prompt": "Athena 専用のアクセスログを S3 に毎時保存する。日付と時刻から保存先のパスが一意に決まり、欠ける時間帯はほぼない。新しい区画を毎時カタログへ登録せず、クエリ時に規則から候補を計算する機能はどれか。",
+        "choices": [
+          "Glue クローラーの毎時実行",
+          "Athena のパーティションプロジェクション",
+          "Athena のクエリ結果の再利用",
+          "S3 Inventory の毎日出力"
+        ],
+        "correct": 1,
+        "reasons": [
+          "区画を検出して登録する方法で、登録処理が残る。",
+          "テーブルのプロパティに範囲や形式を定義し、Athena が実行時にパーティションの値と場所を計算できる。",
+          "既存のクエリ結果を使う機能で、新しいパスは計算しない。",
+          "オブジェクトの一覧を定期作成するだけで、クエリ時の区画の計算は行わない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/athena/latest/ug/partition-projection.html"
+      },
+      {
+        "number": 22,
+        "category": "データの取り込みと変換",
+        "prompt": "同じ Kinesis データストリームを在庫更新と売上速報のアプリが読む。各アプリが全件を受け取りつつ、互いにシャードの読み取り帯域を奪い合わないようにしたい。",
+        "choices": [
+          "両方で標準の GetRecords を使う",
+          "ストリームの保持期間を延ばす",
+          "両方を拡張ファンアウトのコンシューマーにする",
+          "書き込み側の送信をまとめる"
+        ],
+        "correct": 2,
+        "reasons": [
+          "同じシャードの標準読み取り帯域を共有する。",
+          "過去のデータを読める期間は延びるが帯域は専用にならない。",
+          "登録したコンシューマーごとにシャード単位の専用読み取り帯域を利用できる。",
+          "送信回数を減らしても読み取り側の帯域は分離されない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/streams/latest/dev/enhanced-consumers.html"
+      },
+      {
+        "number": 23,
+        "category": "データの取り込みと変換",
+        "prompt": "各店舗の JSON が一つの Amazon Data Firehose 配信ストリームに届く。受信時に本文の店舗コードで S3 の出力先プレフィックスを分けたい。",
+        "choices": [
+          "バッファサイズを小さくする",
+          "一つの固定プレフィックスを指定する",
+          "配信後に Glue クローラーを動かす",
+          "動的パーティショニングで店舗コードを抽出する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "書き出す量は変わるが店舗を区別しない。",
+          "全店のデータが同じ場所に入る。",
+          "配置済みのデータをカタログ化するだけで書き込み先は決めない。",
+          "レコードから得たキーの値ごとに配信先を分けられる。"
+        ],
+        "reference": "https://docs.aws.amazon.com/firehose/latest/dev/dynamic-partitioning.html"
+      },
+      {
+        "number": 24,
+        "category": "データの取り込みと変換",
+        "prompt": "Glue の二つの DynamicFrame に注文と会員マスターがある。共通の会員IDが等しい行を対応付け、注文に会員ランクを加える操作はどれか。",
+        "choices": [
+          "join",
+          "union",
+          "select_fields",
+          "rename_field"
+        ],
+        "correct": 0,
+        "reasons": [
+          "指定キーが一致する行を結合して両方の情報を取り出せる。",
+          "行を縦に連結する処理で、同じ会員を横に対応付けない。",
+          "既存の列を選ぶだけでは別の表の列を取得できない。",
+          "列名を変えても会員ランクの値は追加されない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-crawler-pyspark-extensions-dynamic-frame.html"
+      },
+      {
+        "number": 25,
+        "category": "データの取り込みと変換",
+        "prompt": "Glue の DynamicFrame に注文ごとに複数の商品を含む配列がある。注文本体と商品明細を後から結合できる複数の表に変換したい。",
+        "choices": [
+          "drop_fields で配列を削除する",
+          "filter で商品数の多い注文を選ぶ",
+          "repartition で分割数を増やす",
+          "relationalize"
+        ],
+        "correct": 3,
+        "reasons": [
+          "明細を失うため後から復元できない。",
+          "行数は絞れるが配列は明細表にならない。",
+          "分散処理の区画を変えても論理的な表の構造は変わらない。",
+          "入れ子を平坦化し、配列を親と対応付けられる別の表に展開する。"
+        ],
+        "reference": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-crawler-pyspark-extensions-dynamic-frame.html"
+      },
+      {
+        "number": 26,
+        "category": "データの取り込みと変換",
+        "prompt": "Step Functions の標準ワークフローで S3 の大きなCSVを行ごとに並列処理する。各行を独立した子ワークフローとして実行し、親の実行履歴を膨らませたくない。",
+        "choices": [
+          "Map のインラインモード",
+          "Map の分散モード",
+          "Choice",
+          "Wait"
+        ],
+        "correct": 1,
+        "reasons": [
+          "反復の履歴が親の実行履歴に含まれる。",
+          "S3 から入力を読み、子の実行履歴を親から分離できる。",
+          "条件に従って進路を選ぶだけで全行を反復しない。",
+          "待ち時間を設定する機能で行別の子実行を作らない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/step-functions/latest/dg/state-map-distributed.html"
+      },
+      {
+        "number": 27,
+        "category": "データの取り込みと変換",
+        "prompt": "S3 の同じフォルダーに確定分と再集計中のファイルが混在する。Redshift の COPY で、移動せずに承認済みの12ファイルだけを読み込みたい。",
+        "choices": [
+          "共通プレフィックスだけを指定する",
+          "MAXERROR の値を大きくする",
+          "対象ファイルの URL を列挙したマニフェストを指定する",
+          "出力表にソートキーを設定する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "対象外のファイルまで一致する。",
+          "許容するエラー数を変えても承認状態は判別しない。",
+          "読み込むオブジェクトを個別に指定できる。",
+          "格納順を変えるだけで入力ファイルは選別しない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/redshift/latest/dg/loading-data-files-using-manifest.html"
+      },
+      {
+        "number": 28,
+        "category": "データの取り込みと変換",
+        "prompt": "Athena で抽出した明細を別システム向けに Parquet で空の S3 出力先へ書き出す。新しいテーブルは作成しない。",
+        "choices": [
+          "UNLOAD",
+          "CTAS",
+          "通常の SELECT の結果ファイルをそのまま渡す",
+          "CREATE VIEW"
+        ],
+        "correct": 0,
+        "reasons": [
+          "SELECT の結果をテーブル作成なしで指定形式に書き出せる。",
+          "結果の保存と同時に新しい表を作成する。",
+          "通常の結果は CSV で、指定した Parquet 形式にならない。",
+          "クエリの定義を保存するが明細ファイルは出力しない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/athena/latest/ug/unload.html"
+      },
+      {
+        "number": 29,
+        "category": "データストア管理",
+        "prompt": "Redshift の時系列表で直近1週間の記録を日時の範囲条件で頻繁に検索する。読み飛ばせるブロックを増やすため、手動で選ぶ先頭ソートキーはどれか。",
+        "choices": [
+          "記録日時",
+          "ランダムな注文ID",
+          "全行で同じ固定値",
+          "日時と無関係な担当者名"
+        ],
+        "correct": 0,
+        "reasons": [
+          "日時が近い行をまとめると、ブロックの最小値と最大値を使って範囲外を除外しやすい。",
+          "記録日時が散らばり、各ブロックに広い期間が含まれやすい。",
+          "値が同じなので日時による並びを作れない。",
+          "担当者ごとの並びでは直近の記録が各所に分散し得る。"
+        ],
+        "reference": "https://docs.aws.amazon.com/redshift/latest/dg/t_Sorting_data.html"
+      },
+      {
+        "number": 30,
+        "category": "データストア管理",
+        "prompt": "DynamoDB の一時集計に項目ごとに異なる有効期限がある。数日程度の削除遅延を許容し、独自の定期削除処理を省きたい。",
+        "choices": [
+          "期限を日付の文字列として TTL 属性に保存する",
+          "期限をミリ秒の値のまま TTL 属性に入れる",
+          "期限でインデックスを作るだけにする",
+          "TTL 属性に有効期限を Unix 時刻の秒数で数値として保存する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "TTL は数値のエポック秒を必要とする。",
+          "秒として解釈されるため予定よりはるかに先の期限になる。",
+          "検索には使えても自動削除は行われない。",
+          "設定した属性を基に期限切れ項目を非同期に削除できる。"
+        ],
+        "reference": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html"
+      },
+      {
+        "number": 31,
+        "category": "データストア管理",
+        "prompt": "Redshift の画面で同じ重い店舗別集計を何度も使う。夜間ロード後に更新する前提で、集計結果を保存し日中の再計算を減らすにはどうするか。",
+        "choices": [
+          "通常のビューだけを作る",
+          "マテリアライズドビューを作成しロード後に更新する",
+          "SQL に別名を付ける",
+          "接続数の上限を増やす"
+        ],
+        "correct": 1,
+        "reasons": [
+          "定義は保存するが、集計結果そのものは保持しない。",
+          "計算済みの結果を保持し、更新時に元データの変更を取り込める。",
+          "読みやすさは変わるが計算結果は保存されない。",
+          "受け付けられる接続数を変えても集計処理は残る。"
+        ],
+        "reference": "https://docs.aws.amazon.com/redshift/latest/dg/materialized-view-overview.html"
+      },
+      {
+        "number": 32,
+        "category": "データストア管理",
+        "prompt": "Athena で Iceberg テーブルの修正前後を照合する。修正前のスナップショットIDが分かり、その版は保持されている。現在の表を変更せず過去の版を指定するにはどうするか。",
+        "choices": [
+          "現在の表を登録日で絞り込む",
+          "日付順に並べ替える",
+          "FOR VERSION AS OF にスナップショットIDを指定する",
+          "最新の表を別名のビューにする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "登録後に修正された行は現在の値のままになる。",
+          "並び順を変えても古い版には切り替わらない。",
+          "保持されている特定の版を直接参照できる。",
+          "ビュー名を変えただけでは参照する版を固定できない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/athena/latest/ug/querying-iceberg-time-travel-and-version-travel-queries.html"
+      },
+      {
+        "number": 33,
+        "category": "データ運用とサポート",
+        "prompt": "Redshift に大量の行を追加した後、結合対象の件数見積もりが実態と合わない。自動更新を待たず、プランナーが使う列の統計情報を収集する操作はどれか。",
+        "choices": [
+          "EXPLAIN",
+          "ANALYZE",
+          "UNLOAD",
+          "GRANT"
+        ],
+        "correct": 1,
+        "reasons": [
+          "実行計画を表示するが、その操作自体は統計の再収集ではない。",
+          "値の分布などの統計情報を更新し、実行計画の作成に役立てる。",
+          "検索結果を外部に書き出す処理である。",
+          "アクセス権の付与であり件数の推定情報は変わらない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/redshift/latest/dg/t_Analyzing_tables.html"
+      },
+      {
+        "number": 34,
+        "category": "データ運用とサポート",
+        "prompt": "対応する AWS Glue Spark ジョブで、読み込み中と結合中に必要なワーカー数が大きく変わる。指定した最大数の範囲で処理の途中にもワーカー数を調整したい。",
+        "choices": [
+          "Glue Auto Scaling を有効にする",
+          "同時ジョブ実行数の上限を増やす",
+          "ジョブのタイムアウトを延ばす",
+          "失敗時の再試行回数を増やす"
+        ],
+        "correct": 0,
+        "reasons": [
+          "処理段階の並列度などに応じて必要なワーカーを増減できる。",
+          "複数の実行を許す設定で、実行中のワーカー数を調整しない。",
+          "時間の上限だけが変わる。",
+          "失敗後の再実行を増やしても通常実行中の負荷には追従しない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/glue/latest/dg/auto-scaling.html"
+      },
+      {
+        "number": 35,
+        "category": "データ運用とサポート",
+        "prompt": "Kinesis Data Streams の GetRecords で売上を読むアプリが、最新の記録から時間的にどれだけ遅れているか調べたい。どの CloudWatch メトリクスを確認するか。",
+        "choices": [
+          "IncomingBytes",
+          "IncomingRecords",
+          "GetRecords.Latency",
+          "GetRecords.IteratorAgeMilliseconds"
+        ],
+        "correct": 3,
+        "reasons": [
+          "書き込まれたデータ量であり読み取りの遅れではない。",
+          "流入件数だけでは古い記録を読んでいるか分からない。",
+          "読み取り要求自体の処理時間であり、取得した記録の古さとは異なる。",
+          "読み取ったバッチの最後の記録がストリームに書かれてからの経過時間を表す。"
+        ],
+        "reference": "https://docs.aws.amazon.com/streams/latest/dev/monitoring-with-cloudwatch.html"
+      },
+      {
+        "number": 36,
+        "category": "データ運用とサポート",
+        "prompt": "Athena の同じワークグループで、同一の集計を短時間に何度も実行する。対応クエリで結果の保存先にもアクセスでき、15分以内の結果なら再計算は不要。",
+        "choices": [
+          "S3 の結果ファイルを15分以上残すだけにする",
+          "クエリのタイムアウトを15分にする",
+          "クエリ結果の再利用を有効にし最大経過時間を15分にする",
+          "表示する行数を15行にする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "保存しているだけでは再利用の設定にならない。",
+          "実行時間の制限で結果の鮮度を指定する設定ではない。",
+          "再利用条件を満たす過去の結果があれば再スキャンを省ける。",
+          "件数の制限では前回の結果を使う条件を指定できない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/athena/latest/ug/reusing-query-results.html"
+      },
+      {
+        "number": 37,
+        "category": "データ運用とサポート",
+        "prompt": "同じ Glue ジョブを1日に複数回実行する。CloudWatch で JobRunId に対応するメトリクスを使い、遅かった午後の1回だけに絞りたい。",
+        "choices": [
+          "JobRunId に ALL を指定する",
+          "ジョブ名だけを照合する",
+          "グラフの単位を秒に変える",
+          "JobName と該当実行の JobRunId を指定する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "複数実行をまとめるため午後の1回に限定できない。",
+          "同じ名前で何度も実行されている。",
+          "単位を変えても対象の実行は選択されない。",
+          "ジョブ名に加えて実行IDを選ぶと特定の実行を識別できる。"
+        ],
+        "reference": "https://docs.aws.amazon.com/glue/latest/dg/monitoring-awsglue-with-cloudwatch-metrics.html"
+      },
+      {
+        "number": 38,
+        "category": "データセキュリティとガバナンス",
+        "prompt": "Lake Formation で部門と機密区分の組み合わせに基づき、多数のテーブルの読み取り権限を一括管理したい。今後同じ分類を付ける表にも同じルールを適用したい。",
+        "choices": [
+          "LF タグを割り当て、タグ式に基づくアクセス許可を使う",
+          "既存テーブル名を個別に指定して許可する",
+          "テーブルの説明欄に部門を記載する",
+          "S3 の保存クラスを部門ごとに変える"
+        ],
+        "correct": 0,
+        "reasons": [
+          "分類に一致するリソースをまとめて管理できる。",
+          "追加した表への個別対応が必要になる。",
+          "説明文だけではアクセス許可は変わらない。",
+          "保管方法は Lake Formation の権限判定用タグではない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/lake-formation/latest/dg/tag-based-access-control.html"
+      },
+      {
+        "number": 39,
+        "category": "データセキュリティとガバナンス",
+        "prompt": "集計アプリが使う対応データベースのパスワードを、ソースコードに含めず保管し、管理された仕組みで定期的に更新したい。",
+        "choices": [
+          "KMS キーのローテーションだけを設定する",
+          "Secrets Manager に保存しローテーションを構成する",
+          "Glue Data Catalog に列定義を登録する",
+          "アプリの再起動を定期実行する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "暗号鍵の更新はデータベースのパスワード変更とは異なる。",
+          "権限のあるアプリが取得でき、接続先と連携した認証情報の更新を管理できる。",
+          "スキーマ管理はパスワードの定期更新を行わない。",
+          "起動し直すだけでは接続先のパスワードは更新されない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+      },
+      {
+        "number": 40,
+        "category": "データセキュリティとガバナンス",
+        "prompt": "監査対象の S3 バケットで今後の GetObject を記録し、どの IAM ロールが対象ファイルを取得したか調べられるようにしたい。",
+        "choices": [
+          "CloudTrail の管理イベントだけを記録する",
+          "S3 Inventory でキー一覧を作る",
+          "CloudTrail の S3 オブジェクトの読み取りデータイベントを記録する",
+          "S3 のバージョニングを有効にする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "オブジェクトの読み取りはデータイベントに該当する。",
+          "ファイル一覧に個々の取得操作の実行主体は記録されない。",
+          "対象の取得操作と実行主体をイベントとして追跡できる。",
+          "オブジェクトの版は残るが読み取り履歴は残らない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/enable-cloudtrail-logging-for-s3.html"
       }
     ]
   }
