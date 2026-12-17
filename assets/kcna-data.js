@@ -760,6 +760,386 @@ window.itzukanIpaEditions = {
           "Pod の配布や更新を管理するリソースで、アプリの計装 API ではない。"
         ],
         "reference": "https://www.cncf.io/projects/opentelemetry/"
+      },
+      {
+        "number": 41,
+        "category": "コンテナオーケストレーション",
+        "prompt": "検証用のPersistentVolumeClaimを削除した後も、管理者が内容を確認するまでストレージを残したい。PersistentVolumeの回収ポリシーには何を選ぶ？",
+        "choices": [
+          "Delete",
+          "Retain",
+          "ReadWriteOnce",
+          "WaitForFirstConsumer"
+        ],
+        "correct": 1,
+        "reasons": [
+          "対応するストレージでは背後の資源も削除されます。",
+          "解放後もデータを残し、管理者が手動で回収できます。",
+          "単一ノードからの読み書きを表すアクセスモードです。",
+          "利用するPodが現れるまでバインドを待つ設定です。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/"
+      },
+      {
+        "number": 42,
+        "category": "Kubernetesの基礎",
+        "prompt": "運用画面から送ったリソースの作成要求を受け付ける、コントロールプレーンの窓口はどれか。",
+        "choices": [
+          "etcd",
+          "kube-scheduler",
+          "kubelet",
+          "kube-apiserver"
+        ],
+        "correct": 3,
+        "reasons": [
+          "状態を保存するデータストアです。",
+          "未配置の Pod に対してノードを選びます。",
+          "各ノードでコンテナの稼働を管理します。",
+          "Kubernetes API を公開し、クライアントの要求を受けます。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/overview/components/"
+      },
+      {
+        "number": 43,
+        "category": "Kubernetesの基礎",
+        "prompt": "自社で管理する標準構成のクラスターで、API に登録されたオブジェクトの状態を復旧できるようにしたい。永続的なキーと値の保存先としてバックアップ対象になるのはどれか。",
+        "choices": [
+          "etcd",
+          "CoreDNS",
+          "コンテナレジストリ",
+          "kube-proxy"
+        ],
+        "correct": 0,
+        "reasons": [
+          "クラスターの構成や状態を保持します。アプリのボリュームは別途保護します。",
+          "サービス名などの名前解決を担当します。",
+          "配布するイメージを保管します。",
+          "ノード上の通信ルールを管理する構成要素です。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/overview/components/"
+      },
+      {
+        "number": 44,
+        "category": "Kubernetesの基礎",
+        "prompt": "配置先が決まった Pod について、ノード上で仕様どおりにコンテナが動くようランタイムと連携するエージェントはどれか。",
+        "choices": [
+          "kube-scheduler",
+          "kube-apiserver",
+          "kubelet",
+          "CoreDNS"
+        ],
+        "correct": 2,
+        "reasons": [
+          "配置先を決める段階を担当します。",
+          "API の窓口であり、各ノードでコンテナを管理する役割とは異なります。",
+          "割り当てられた Pod の仕様を基にノード上で稼働を管理します。",
+          "名前解決を行います。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/overview/components/"
+      },
+      {
+        "number": 45,
+        "category": "Kubernetesの基礎",
+        "prompt": "自動配信ツールが Deployment にビルド記録の長い URL を付記する。検索条件には使わず、Pod の動作も変えたくない。適した記録場所はどれか。",
+        "choices": [
+          "Deployment のラベル値",
+          "Deployment 自身の annotations",
+          "Pod の環境変数",
+          "Deployment の名前"
+        ],
+        "correct": 1,
+        "reasons": [
+          "文字種と長さに制約があり、URL をそのまま格納する用途には向きません。",
+          "選択に使わない補足情報を文字列で付けられます。",
+          "実行環境と Pod テンプレートを変更してしまいます。",
+          "識別に用いる名前には書式制限があり、補足情報の追記には使えません。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/"
+      },
+      {
+        "number": 46,
+        "category": "Kubernetesの基礎",
+        "prompt": "同じ Namespace で Pod を削除し、同じ名前で作り直した。監査記録で新旧を確実に区別するには何を比較するか。",
+        "choices": [
+          "metadata.name",
+          "metadata.namespace",
+          "kind",
+          "metadata.uid"
+        ],
+        "correct": 3,
+        "reasons": [
+          "同じ名前が再利用されています。",
+          "新旧とも同じ所属先です。",
+          "どちらも Pod なので区別できません。",
+          "オブジェクトの作成ごとに固有の識別子が割り当てられます。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/overview/working-with-objects/names/"
+      },
+      {
+        "number": 47,
+        "category": "Kubernetesの基礎",
+        "prompt": "研修用 Namespace で、メモリー上限を書き忘れたコンテナに、Pod の受け入れ時に既定の上限値を補いたい。何を設定するか。",
+        "choices": [
+          "ResourceQuota",
+          "PriorityClass",
+          "LimitRange",
+          "HorizontalPodAutoscaler"
+        ],
+        "correct": 2,
+        "reasons": [
+          "Namespace 全体の使用枠を制限し、個々の既定値を補う設定とは異なります。",
+          "スケジューリング時の優先度を表します。",
+          "コンテナ単位に既定の上限や要求量を設定できます。",
+          "負荷などに応じてレプリカ数を調整します。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/policy/limit-range/"
+      },
+      {
+        "number": 48,
+        "category": "Kubernetesの基礎",
+        "prompt": "単一コンテナの Pod が終了コード1で停止し、再起動ポリシーは Never である。再起動されず終了が確定したときの Pod の phase はどれか。",
+        "choices": [
+          "Succeeded",
+          "Failed",
+          "Pending",
+          "Running"
+        ],
+        "correct": 1,
+        "reasons": [
+          "すべて正常終了した場合の値です。",
+          "全コンテナが終了し、一つ以上が失敗しています。",
+          "受理後に実行の準備が整うのを待つ段階です。",
+          "少なくとも一つが実行中、起動中などの段階です。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/"
+      },
+      {
+        "number": 49,
+        "category": "Kubernetesの基礎",
+        "prompt": "同種の集計を合計12回正常終了させる Job を作る。並列度の目標は3としたい。固定完了数の Job の指定はどれか。",
+        "choices": [
+          "completions が12、parallelism が3",
+          "completions が3、parallelism が12",
+          "completions が12、backoffLimit が3だけ",
+          "parallelism が3、backoffLimit が12だけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "必要な成功数と並行実行の規模を別々に指定します。",
+          "成功数と並列度が逆です。",
+          "失敗時の再試行を制限しても並列度3を指定できません。",
+          "再試行の上限は必要な正常終了数を表しません。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/job/"
+      },
+      {
+        "number": 50,
+        "category": "コンテナオーケストレーション",
+        "prompt": "動画の変換途中のファイルを同じ Pod 内の二つのコンテナで共有する。コンテナの再起動には耐え、Pod がノードから削除されたら自動で破棄したい。",
+        "choices": [
+          "emptyDir",
+          "各コンテナの書き込み可能レイヤー",
+          "hostPath",
+          "ConfigMap のボリューム"
+        ],
+        "correct": 0,
+        "reasons": [
+          "Pod の存続中は共有でき、コンテナだけの再起動では消えません。",
+          "別々のコンテナから同じ領域を共有できません。",
+          "ノードのディレクトリを使うため、Pod 削除に連動した破棄は保証されません。",
+          "設定を読み取る用途で、変換途中の書き込み先には使えません。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/storage/volumes/"
+      },
+      {
+        "number": 51,
+        "category": "コンテナオーケストレーション",
+        "prompt": "独自に接続先を選ぶクライアントが、DNS から準備済みの各 Pod の IP を直接取得したい。セレクター付きの Service をどうするか。",
+        "choices": [
+          "通常の ClusterIP を自動割り当てする",
+          "sessionAffinity を ClientIP にする",
+          "clusterIP を None にする",
+          "ポートに名前を付ける"
+        ],
+        "correct": 2,
+        "reasons": [
+          "名前は通常、個々の Pod ではなく仮想 IP に解決されます。",
+          "接続先の固定に関する設定で、DNS の応答形式は変わりません。",
+          "ヘッドレス Service となり、仮想 IP を介さず接続先を名前解決できます。",
+          "ポートの識別に使う設定で、ヘッドレスにはなりません。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/service/"
+      },
+      {
+        "number": 52,
+        "category": "コンテナオーケストレーション",
+        "prompt": "Service の利用者にはポート80で公開し、転送先の Pod は8080で待ち受ける。ポート番号の対応はどれか。",
+        "choices": [
+          "port が8080、targetPort が80",
+          "port が80、targetPort は省略",
+          "port が8080、targetPort が8080",
+          "port が80、targetPort が8080"
+        ],
+        "correct": 3,
+        "reasons": [
+          "送信先と利用者側が逆です。",
+          "省略すると通常は port と同じ80に転送します。",
+          "利用者が指定する番号も8080になってしまいます。",
+          "利用者側のポートから転送先の待ち受けポートに対応付けます。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/service/"
+      },
+      {
+        "number": 53,
+        "category": "コンテナオーケストレーション",
+        "prompt": "定期保守で Eviction API を使ってノードを空ける。正常なレプリカが5個ある状態で、保守による退避中も少なくとも4個を利用可能に保つ制約はどれか。",
+        "choices": [
+          "Deployment の replicas を4にする",
+          "PodDisruptionBudget の minAvailable を4にする",
+          "Pod の restartPolicy を Always にする",
+          "Deployment の更新時の maxSurge を1にする"
+        ],
+        "correct": 1,
+        "reasons": [
+          "目標数を減らすだけで、保守時の退避を制限できません。",
+          "対象の自発的な退避を制限します。突発的な故障まで防ぐ保証はありません。",
+          "コンテナの再起動方針であり、退避数を調整しません。",
+          "ローリング更新時の一時的な増加数を定めるものです。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/pods/disruptions/"
+      },
+      {
+        "number": 54,
+        "category": "コンテナオーケストレーション",
+        "prompt": "3ゾーンのどこにも十分な空きがある。新しい Pod の配置で同じアプリの個数がゾーン間で偏らないよう、許容する個数差を直接指定したい。",
+        "choices": [
+          "nodeSelector に一つのゾーンを指定",
+          "全 Pod に同じ優先度を指定",
+          "topologySpreadConstraints の maxSkew",
+          "レプリカ数を3の倍数に設定"
+        ],
+        "correct": 2,
+        "reasons": [
+          "一つのゾーンに配置先を絞り込みます。",
+          "他の Pod との優先順位を表し、ゾーン間の差は指定できません。",
+          "ゾーンを表すキーと対象のセレクターを指定し、分布の偏りを制限できます。",
+          "総数が割り切れても配置の均等性は保証されません。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/"
+      },
+      {
+        "number": 55,
+        "category": "クラウドネイティブアプリケーションの配信",
+        "prompt": "アプリの新旧バージョンを同時に動かせない。Deployment のバージョン更新時、旧版の Pod をすべて終了してから新版を作りたい。停止時間は許容する。",
+        "choices": [
+          "更新戦略を Recreate にする",
+          "RollingUpdate で maxSurge を1にする",
+          "revisionHistoryLimit を0にする",
+          "minReadySeconds を長くする"
+        ],
+        "correct": 0,
+        "reasons": [
+          "更新時に旧 Pod の終了を待って新版を作ります。",
+          "新版を先に増やせるため、新旧が重なる可能性があります。",
+          "古い ReplicaSet の履歴保持数を変える設定です。",
+          "利用可能と判定するまでの時間であり、新旧の重複を禁止しません。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+      },
+      {
+        "number": 56,
+        "category": "クラウドネイティブアプリケーションの配信",
+        "prompt": "Deployment の更新後、Pod が Ready になっても短時間で異常終了する場合がある。新しい Pod が再起動せず Ready のまま30秒経過してから利用可能数に含めたい。",
+        "choices": [
+          "progressDeadlineSeconds を30にする",
+          "terminationGracePeriodSeconds を30にする",
+          "readinessProbe の initialDelaySeconds を30にする",
+          "minReadySeconds を30にする"
+        ],
+        "correct": 3,
+        "reasons": [
+          "更新の進捗がないと判定する期限です。",
+          "終了処理を待つ猶予です。",
+          "最初の検査を遅らせても Ready 後の安定時間を測れません。",
+          "安定して Ready であるべき最短時間を指定します。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+      },
+      {
+        "number": 57,
+        "category": "クラウドネイティブアプリケーションの配信",
+        "prompt": "展示用ノードに必要なイメージを事前配布する。起動時は取得を一切試みず、ローカルにない場合は起動を失敗させたい。imagePullPolicy はどれか。",
+        "choices": [
+          "IfNotPresent",
+          "Always",
+          "ポリシーを省略して latest タグを指定",
+          "Never"
+        ],
+        "correct": 3,
+        "reasons": [
+          "手元にない場合に取得を試みます。",
+          "起動時にレジストリに問い合わせます。",
+          "新規作成時は通常 Always となります。",
+          "ローカルのイメージだけを利用します。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/containers/images/"
+      },
+      {
+        "number": 58,
+        "category": "クラウドネイティブアプリケーションの配信",
+        "prompt": "Deployment の更新が期限を超えて進まない。外部の自動復旧ツールは導入していない。progressDeadlineSeconds の超過で Kubernetes が標準で行うことはどれか。",
+        "choices": [
+          "必ず直前の版へ自動で戻す",
+          "進捗停止をステータス条件に記録する",
+          "希望レプリカ数を自動で0にする",
+          "旧版の履歴をすべて削除する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "期限の設定だけでロールバックは実行されません。",
+          "Progressing が False となり、理由に ProgressDeadlineExceeded が記録されます。",
+          "進捗の報告によって希望数は変更されません。",
+          "履歴の保持は別の設定で管理します。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+      },
+      {
+        "number": 59,
+        "category": "クラウドネイティブアーキテクチャ",
+        "prompt": "ノードごとに異なる対応コンテナランタイムを採用できるよう、kubelet とランタイムの間の通信仕様を共通化する仕組みはどれか。",
+        "choices": [
+          "CSI",
+          "CNI",
+          "CRI",
+          "OCI Image Specification"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ストレージを接続するためのインターフェースです。",
+          "コンテナのネットワーク構成に関する仕様です。",
+          "コンテナランタイムと kubelet の間のインターフェースです。",
+          "イメージの形式を定め、kubelet との通信仕様とは役割が異なります。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/architecture/cri/"
+      },
+      {
+        "number": 60,
+        "category": "クラウドネイティブアーキテクチャ",
+        "prompt": "社内の申請リソースに希望する保管領域の容量を記録する。実際の容量と希望値がずれた場合にも自動的に近づけ続ける仕組みはどれか。",
+        "choices": [
+          "コントローラーによる制御ループ",
+          "申請時だけの書式検査",
+          "監査ログへの変更履歴の保存",
+          "現在の容量を表示するダッシュボード"
+        ],
+        "correct": 0,
+        "reasons": [
+          "現在の状態を観測し、希望状態に近づくよう継続的に調整します。",
+          "受理した後の容量の変化は調整できません。",
+          "履歴を記録するだけでは差を修正できません。",
+          "可視化だけでは調整処理は行われません。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/architecture/controller/"
       }
     ]
   }
