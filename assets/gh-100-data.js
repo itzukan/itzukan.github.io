@@ -1520,6 +1520,386 @@ window.itzukanIpaEditions = {
           "予算の通知条件を指定する操作ではありません。"
         ],
         "reference": "https://docs.github.com/en/billing/how-tos/set-up-budgets"
+      },
+      {
+        "number": 81,
+        "category": "Enterprise環境の管理",
+        "prompt": "提供が終了した社内ツールの履歴は同じ場所で参照できるように残し、リポジトリ全体を読み取り専用にしたい。管理者が選ぶ操作は？",
+        "choices": [
+          "既定ブランチを変更する",
+          "リポジトリをアーカイブする",
+          "Issuesだけ無効にする",
+          "リポジトリの説明に保守終了と書く"
+        ],
+        "correct": 1,
+        "reasons": [
+          "最初に開くブランチが変わるだけです。",
+          "アーカイブすると履歴を残して読み取り専用にできます。変更を再開するにはアーカイブを解除します。",
+          "コードの変更までは止まりません。",
+          "利用者には伝わりますが書き込みを制限する機能はありません。"
+        ],
+        "reference": "https://docs.github.com/en/repositories/archiving-a-github-repository/archiving-repositories"
+      },
+      {
+        "number": 82,
+        "category": "ユーザーとチームの管理",
+        "prompt": "組織所有者の権限を渡さず、社内の安全管理チームに組織全体のセキュリティ警告を管理してもらう。適切な組織ロールは？",
+        "choices": [
+          "Billing manager",
+          "GitHub App manager",
+          "Team maintainer",
+          "Security manager"
+        ],
+        "correct": 3,
+        "reasons": [
+          "請求設定を扱う役割です。",
+          "アプリ登録の管理を委任します。",
+          "特定チームの管理が中心です。",
+          "チームに組織全体のセキュリティ管理を委任できます。"
+        ],
+        "reference": "https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization"
+      },
+      {
+        "number": 83,
+        "category": "ユーザーとチームの管理",
+        "prompt": "組織所有のGitHub Appの登録設定だけを担当者に委任したい。組織全体の管理権限は不要です。選ぶ役割は？",
+        "choices": [
+          "GitHub App manager",
+          "Organization owner",
+          "Billing manager",
+          "リポジトリのAdmin"
+        ],
+        "correct": 0,
+        "reasons": [
+          "組織所有のアプリ登録を管理できます。",
+          "登録以外にも広い権限が付きます。",
+          "支払いや請求の担当です。",
+          "個別リポジトリの管理権限であり、組織のアプリ登録権限ではありません。"
+        ],
+        "reference": "https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization"
+      },
+      {
+        "number": 84,
+        "category": "Enterprise環境の管理",
+        "prompt": "チーム宛てのレビューを自動で割り振る。未処理件数を考慮せず、最後に依頼を受けてから最も時間がたった人を優先する方式は？",
+        "choices": [
+          "Load balance",
+          "CODEOWNERS",
+          "Round robin",
+          "必須承認数"
+        ],
+        "correct": 2,
+        "reasons": [
+          "最近の依頼数や未処理件数も考慮します。",
+          "ファイルに応じて担当を指定する仕組みです。",
+          "前回の依頼が最も古い人から順に割り当てます。",
+          "必要な人数を決める条件です。"
+        ],
+        "reference": "https://docs.github.com/en/organizations/organizing-members-into-teams/managing-code-review-settings-for-your-team"
+      },
+      {
+        "number": 85,
+        "category": "Enterprise環境の管理",
+        "prompt": "繁忙期にレビューが特定の担当者へ集中した。チームの自動割り当てで、最近の依頼数と未処理の件数も加味するには？",
+        "choices": [
+          "Round robin",
+          "リマインダー",
+          "Load balance",
+          "既定ブランチの変更"
+        ],
+        "correct": 2,
+        "reasons": [
+          "未処理件数にかかわらず依頼の順番を重視します。",
+          "依頼済みの作業を知らせる機能です。",
+          "最近の実績と残っているレビューを考慮して配分します。",
+          "担当の負荷配分には影響しません。"
+        ],
+        "reference": "https://docs.github.com/en/organizations/organizing-members-into-teams/managing-code-review-settings-for-your-team"
+      },
+      {
+        "number": 86,
+        "category": "安全な開発とコンプライアンス",
+        "prompt": "同じブランチに、承認1件を求める組織のルールセットと、承認2件を求めるリポジトリのルールセットが有効です。他に条件がない場合、必要な最少承認数は？",
+        "choices": [
+          "2件",
+          "1件",
+          "3件",
+          "0件"
+        ],
+        "correct": 0,
+        "reasons": [
+          "同じ種類の制約はより厳しい条件を満たせば両方に適合します。",
+          "リポジトリ側の条件を満たしません。",
+          "同じ承認を両条件に数えられるので単純加算しません。",
+          "重複してもルールは無効になりません。"
+        ],
+        "reference": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets"
+      },
+      {
+        "number": 87,
+        "category": "安全な開発とコンプライアンス",
+        "prompt": "対象ブランチに署名を求めるルールセットと、テスト成功を求める別のルールセットが有効。署名済みでテストは失敗中です。通常のマージ判断は？",
+        "choices": [
+          "署名だけでよい",
+          "テスト成功も必要",
+          "作成日の新しい方だけで判定",
+          "名前順で最初の条件を適用"
+        ],
+        "correct": 1,
+        "reasons": [
+          "署名ではテスト結果を代替できません。",
+          "異なる制約は重ねて適用されます。",
+          "新旧による優先順位はありません。",
+          "表示名は適用順を決めません。"
+        ],
+        "reference": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets"
+      },
+      {
+        "number": 88,
+        "category": "安全な開発とコンプライアンス",
+        "prompt": "保護ブランチで、マージ前に最新のベースブランチを取り込んだ状態でのチェック成功を求めたい。どの設定が合う？",
+        "choices": [
+          "緩い設定の必須チェック",
+          "会話の解決",
+          "署名の必須化",
+          "必須ステータスチェックの厳格な設定"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ベースの更新ごとに追随する必要はありません。",
+          "コメントの未解決状態を扱います。",
+          "コミットの署名を確認する条件です。",
+          "最新のベースに追随した状態での合格を求めます。"
+        ],
+        "reference": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"
+      },
+      {
+        "number": 89,
+        "category": "安全な開発とコンプライアンス",
+        "prompt": "多数のPRが並び、先行PRの取り込み後に後続との組み合わせでテストが失敗する。順番を管理し、先行変更を含めた検査を自動化する機能は？",
+        "choices": [
+          "マージキュー",
+          "自動割り当て",
+          "線形履歴",
+          "ブランチの自動削除"
+        ],
+        "correct": 0,
+        "reasons": [
+          "最新の取り込み先と先行する変更を合わせて確認します。",
+          "レビュー担当を選ぶ機能です。",
+          "履歴の形を制限しても組み合わせの検査にはなりません。",
+          "マージ後の整理に使います。"
+        ],
+        "reference": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"
+      },
+      {
+        "number": 90,
+        "category": "安全な開発とコンプライアンス",
+        "prompt": "保護された既定ブランチを保守期間だけ全員に対して読み取り専用にしたい。別ブランチでの作業は続ける。適切な設定は？",
+        "choices": [
+          "リポジトリをアーカイブ",
+          "対象ブランチのロック",
+          "PRの承認を必須化",
+          "既定ブランチを改名"
+        ],
+        "correct": 1,
+        "reasons": [
+          "別ブランチも読み取り専用になります。",
+          "対象のブランチへの更新を止めます。",
+          "承認を満たす更新は可能です。",
+          "書き込みを止める設定ではありません。"
+        ],
+        "reference": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"
+      },
+      {
+        "number": 91,
+        "category": "安全な開発とコンプライアンス",
+        "prompt": "必須チェックにしたいテストが別のワークフローのジョブと同名で、結果を区別しにくい。管理基準として適切なのは？",
+        "choices": [
+          "ステップの説明だけ変える",
+          "両方の実行時刻をずらす",
+          "保存期間を短くする",
+          "ワークフローをまたいでジョブ名を一意にする"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ジョブの名前は重複したままです。",
+          "別の時刻でも同じ名前が残ります。",
+          "ログの保持期間はチェックの識別には使えません。",
+          "同名のチェックによる判定の曖昧さを防げます。"
+        ],
+        "reference": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"
+      },
+      {
+        "number": 92,
+        "category": "GitHub Actionsの管理",
+        "prompt": "本番環境の必須レビュアーとして3人を登録した。標準の環境承認だけを使い、全員が承認可能な場合、承認条件を満たす最少人数は？",
+        "choices": [
+          "2人",
+          "3人",
+          "1人",
+          "0人"
+        ],
+        "correct": 2,
+        "reasons": [
+          "過半数による投票ではありません。",
+          "全員の承認を求める設定ではありません。",
+          "登録された候補のうち1人の承認でこの条件を満たします。",
+          "候補を指定しても自動承認にはなりません。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments"
+      },
+      {
+        "number": 93,
+        "category": "GitHub Actionsの管理",
+        "prompt": "配布の実行者も本番環境のレビュアーです。開始した本人とは別の人が承認する運用を徹底する設定は？",
+        "choices": [
+          "待機時間を延ばす",
+          "実行名を記録する",
+          "候補を2人に増やすだけ",
+          "環境で自己レビューを禁止する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "時間を空けても承認者の条件は変わりません。",
+          "追跡はできますが承認者は制限されません。",
+          "候補に実行者が残れば本人が承認できる場合があります。",
+          "実行を開始した人による承認を防ぎます。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments"
+      },
+      {
+        "number": 94,
+        "category": "GitHub Actionsの管理",
+        "prompt": "社内の変更管理サービスが配布可能と判定するまで、GitHub Actionsの本番ジョブを待たせたい。対応プランで外部の判定を直接組み込む機能は？",
+        "choices": [
+          "固定の待機タイマー",
+          "ステータスバッジ",
+          "GitHub Appsを使うカスタムデプロイ保護ルール",
+          "ランナーのラベル"
+        ],
+        "correct": 2,
+        "reasons": [
+          "判定の変化には連動しません。",
+          "状態を表示しますが配布を制御しません。",
+          "外部サービスの判定を環境の開始条件にできます。",
+          "実行場所を選ぶ条件です。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments"
+      },
+      {
+        "number": 95,
+        "category": "GitHub Actionsの管理",
+        "prompt": "必須レビューのある環境に配布用シークレットを登録済み。承認待ちのジョブがこの値を使えるのはいつ？",
+        "choices": [
+          "PRを作った時点",
+          "承認など環境の保護条件を満たしてジョブが始まった後",
+          "ワークフローの起動直後に全ジョブで使える",
+          "ジョブが終了してからだけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "PRの作成は環境の承認ではありません。",
+          "環境のシークレットは保護条件が満たされてから利用できます。",
+          "対象環境を参照しないジョブには共有されません。",
+          "配布処理の実行中に利用する値です。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments"
+      },
+      {
+        "number": 96,
+        "category": "GitHub Actionsの管理",
+        "prompt": "必須レビュアーに監査担当者を指定する。リポジトリへのアクセスに関して必要な最低条件は？",
+        "choices": [
+          "Read以上",
+          "アクセス不要",
+          "Write以上が必須",
+          "Adminが必須"
+        ],
+        "correct": 0,
+        "reasons": [
+          "対象リポジトリを少なくとも読み取れる必要があります。",
+          "名前を指定するだけでは要件を満たしません。",
+          "レビューのためだけに変更権限を与える必要はありません。",
+          "設定を管理する人と承認する人は分けられます。"
+        ],
+        "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments"
+      },
+      {
+        "number": 97,
+        "category": "利用状況の監視と最適化",
+        "prompt": "同じ利用者が何度も資料を開く。リポジトリのTrafficで、閲覧の延べ回数と区別して訪問の広がりを見る指標は？",
+        "choices": [
+          "総閲覧数",
+          "クローン数",
+          "ユニーク訪問者数",
+          "未解決Issue数"
+        ],
+        "correct": 2,
+        "reasons": [
+          "同じ人の複数回の閲覧も含みます。",
+          "リポジトリの取得回数です。",
+          "繰り返しの閲覧と訪問者の広がりを分けて考えられます。",
+          "残っている課題の数です。"
+        ],
+        "reference": "https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/viewing-traffic-to-a-repository"
+      },
+      {
+        "number": 98,
+        "category": "利用状況の監視と最適化",
+        "prompt": "研修で初日は各自がリポジトリを完全にクローンし、翌日は更新分をfetchした。Trafficのクローン集計に含まれる操作は？",
+        "choices": [
+          "翌日のfetchだけ",
+          "初日の完全なクローンだけ",
+          "両日の操作",
+          "どちらも対象外"
+        ],
+        "correct": 1,
+        "reasons": [
+          "差分の取得は対象外です。",
+          "完全なクローンが対象でfetchは含みません。",
+          "ローカルにデータを取得する操作すべてを数えるわけではありません。",
+          "初日の完全なクローンは集計対象です。"
+        ],
+        "reference": "https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/viewing-traffic-to-a-repository"
+      },
+      {
+        "number": 99,
+        "category": "利用状況の監視と最適化",
+        "prompt": "外部の技術ブログから利用者が来ているかをリポジトリのTrafficで調べたい。どの欄を開く？",
+        "choices": [
+          "Referring sites",
+          "Popular content",
+          "Clones",
+          "Contributors"
+        ],
+        "correct": 0,
+        "reasons": [
+          "外部の参照元サイトを確認できます。",
+          "よく閲覧されたリポジトリ内のページです。",
+          "完全なクローンを集計します。",
+          "コードに貢献した人の情報です。"
+        ],
+        "reference": "https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/viewing-traffic-to-a-repository"
+      },
+      {
+        "number": 100,
+        "category": "利用状況の監視と最適化",
+        "prompt": "リポジトリへの訪問数は増えた。入門資料と移行ガイドのどちらのページがよく読まれているかをTrafficで調べるには？",
+        "choices": [
+          "Referring sites",
+          "Unique cloners",
+          "コミット数",
+          "Popular content"
+        ],
+        "correct": 3,
+        "reasons": [
+          "訪問元の比較に使います。",
+          "取得した利用者の指標で個別ページを区別しません。",
+          "更新頻度と読まれた回数は別の指標です。",
+          "ページごとに閲覧数やユニーク訪問者数を確認できます。"
+        ],
+        "reference": "https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/viewing-traffic-to-a-repository"
       }
     ]
   }
