@@ -760,6 +760,386 @@ window.itzukanIpaEditions = {
           "定期的な動作通知が途絶えていないか確認できます。"
         ],
         "reference": "https://docs.cloud.google.com/composer/docs/composer-3/monitor-environments"
+      },
+      {
+        "number": 41,
+        "category": "運用と自動化",
+        "prompt": "BigQuery の日付分割表で、特定の日だけ取り込み量が急増した疑いがあります。明細を全件読み取らずに、各パーティションの行数と論理バイト数を直接比較できるメタデータは？",
+        "choices": [
+          "INFORMATION_SCHEMA.JOBS",
+          "INFORMATION_SCHEMA.PARTITIONS",
+          "INFORMATION_SCHEMA.COLUMNS",
+          "INFORMATION_SCHEMA.SCHEMATA"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ジョブ単位の処理実績で、現在の区画別の保存量とは異なります。",
+          "PARTITION_ID ごとに TOTAL_ROWS と TOTAL_LOGICAL_BYTES を確認できます。",
+          "列名やデータ型などの定義です。",
+          "データセット単位の情報で、個別の区画の行数は分かりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/information-schema-partitions"
+      },
+      {
+        "number": 42,
+        "category": "データ処理システムの設計",
+        "prompt": "Cloud Storage の Parquet を移動せず BigQuery から分析します。利用者にバケットの直接閲覧権限を配らず、表側でアクセスを管理する設計は？",
+        "choices": [
+          "利用者ごとにバケットの閲覧権限を付与",
+          "毎晩全ファイルを BigQuery にコピー",
+          "ファイル名だけを表に登録",
+          "接続を使ってアクセスを委任する BigLake テーブル"
+        ],
+        "correct": 3,
+        "reasons": [
+          "直接閲覧させない条件に反します。",
+          "データを複製せずに使う条件に合いません。",
+          "ファイル内の列を分析できません。",
+          "接続のサービスアカウントが元データを読み、利用者の表への権限と分離できます。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/biglake-intro"
+      },
+      {
+        "number": 43,
+        "category": "データ処理システムの設計",
+        "prompt": "複数の取引先が、提供者の更新する BigQuery データを自分のプロジェクトから利用します。配布用コピーを増やさず、掲載と購読を管理する仕組みは？",
+        "choices": [
+          "BigQuery sharing の限定公開のデータ交換でリスティングを提供",
+          "取引先ごとに表を複製",
+          "毎月 CSV を送付",
+          "各社に別々のスナップショットを配る"
+        ],
+        "correct": 0,
+        "reasons": [
+          "購読側はリンクされたデータセットを通じて参照できます。",
+          "更新のたびに配布先との同期が必要です。",
+          "提供元の最新データに直接つながりません。",
+          "作成後の変更をそのまま参照できません。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/analytics-hub-introduction"
+      },
+      {
+        "number": 44,
+        "category": "データ処理システムの設計",
+        "prompt": "複数の BigQuery 表に散在する給与列だけを同じ機密区分で管理します。権限のない人が給与列を明示して読むとエラーにしたい。値の置換は不要です。使う機能は？",
+        "choices": [
+          "行レベルの制御だけ",
+          "給与をゼロにマスクする",
+          "共通のポリシータグによる列レベルのアクセス制御",
+          "テーブルに費用管理ラベルを付ける"
+        ],
+        "correct": 2,
+        "reasons": [
+          "行を絞っても同じ行の列を区別できません。",
+          "読み取り拒否ではなく代替値を返します。",
+          "複数の列に同じタグを割り当て、機密区分ごとに権限を設定できます。",
+          "列ごとの閲覧権限を設定できません。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/column-level-security-intro"
+      },
+      {
+        "number": 45,
+        "category": "データ処理システムの設計",
+        "prompt": "東京リージョンに作る BigQuery 表で、セキュリティ部門が管理する Cloud KMS の鍵を使います。サービスアカウントの権限は設定済みです。鍵の配置は？",
+        "choices": [
+          "大阪リージョン",
+          "米国マルチリージョン",
+          "データセットと同じ東京リージョン",
+          "鍵の配置はどこでもよい"
+        ],
+        "correct": 2,
+        "reasons": [
+          "国内でもデータセットの場所とは異なります。",
+          "東京のデータセットには対応しません。",
+          "単一リージョンのデータセットに対応する場所の鍵を使います。",
+          "権限だけでなく場所の要件があります。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption"
+      },
+      {
+        "number": 46,
+        "category": "データの取り込みと処理",
+        "prompt": "Pub/Sub の一部のメッセージだけが形式不正で繰り返し失敗します。何度か配信を試した後に隔離し、後から調査できるようにするには？",
+        "choices": [
+          "配信不能トピックと調査用の購読を用意する",
+          "受信処理の台数だけ増やす",
+          "全てのエラーを確認応答して破棄",
+          "タイムアウトを長くするだけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "必要な権限を設定すると、配信試行回数の目安に達したメッセージを転送できます。",
+          "形式不正は直らず隔離もされません。",
+          "後から調べる情報が残りません。",
+          "再試行後の移送先がありません。"
+        ],
+        "reference": "https://docs.cloud.google.com/pubsub/docs/dead-letter-topics"
+      },
+      {
+        "number": 47,
+        "category": "データの取り込みと処理",
+        "prompt": "イベントの送信元が増えたので、Pub/Sub がメッセージ本文を受け入れる時点で必須項目や型を検査したい。どこに規約を設定しますか？",
+        "choices": [
+          "購読の属性フィルタ",
+          "トピックに Avro または Protocol Buffers のスキーマを関連付ける",
+          "受信先の表の説明",
+          "配信順序の設定"
+        ],
+        "correct": 1,
+        "reasons": [
+          "本文の型は検証しません。",
+          "発行時に本文が指定形式に合うか検証されます。",
+          "発行時の検査に使われません。",
+          "順番とデータ形式は別です。"
+        ],
+        "reference": "https://docs.cloud.google.com/pubsub/docs/schemas"
+      },
+      {
+        "number": 48,
+        "category": "データの取り込みと処理",
+        "prompt": "Dataflow の処理結果は重複なく確定する設定ですが、変換中に呼ぶ外部のポイント加算 API には再試行があり得ます。二重加算を防ぐ設計は？",
+        "choices": [
+          "呼び出すたびに別の ID を発行",
+          "ワーカー数を1にする",
+          "Dataflow の結果保証だけに任せる",
+          "注文ごとに同じ処理 ID を送り、受信側で加算と処理済み記録を一体で確定"
+        ],
+        "correct": 3,
+        "reasons": [
+          "同じ注文の再試行か判別できません。",
+          "単一ワーカーでも再試行は起こります。",
+          "外部 API の副作用まで一度に制限されません。",
+          "再試行でも同じ注文を識別し、一度だけ反映できます。"
+        ],
+        "reference": "https://docs.cloud.google.com/dataflow/docs/concepts/exactly-once"
+      },
+      {
+        "number": 49,
+        "category": "データの取り込みと処理",
+        "prompt": "BigQuery に読み込む CSV の備考欄には引用符で囲んだ複数行の文章があります。正常な備考の途中で行が切れる場合、引用符の指定が正しければ何を変更しますか？",
+        "choices": [
+          "引用符内の改行を許可する",
+          "ヘッダーのスキップ行数を増やす",
+          "末尾の列不足を許可する",
+          "エラー行の許容数を増やす"
+        ],
+        "correct": 0,
+        "reasons": [
+          "囲まれた改行を一つのフィールドの一部として扱います。",
+          "本文中の改行の解釈は変わりません。",
+          "文章の途中で分割される原因は残ります。",
+          "正常な備考が取り込まれずに失われるおそれがあります。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-csv"
+      },
+      {
+        "number": 50,
+        "category": "データの取り込みと処理",
+        "prompt": "日付分割表の昨日の区画だけを再作成します。新しい全件が別表に準備済みです。読み手に途中の空の状態を見せず、差し替え失敗時には元のデータを残すには？",
+        "choices": [
+          "削除を確定後に別ジョブで追加",
+          "対象日の削除と再挿入を一つのトランザクションで確定",
+          "新しい行を追記するだけ",
+          "表全体を昨日分だけで上書き"
+        ],
+        "correct": 1,
+        "reasons": [
+          "追加まで空になり、失敗時に元に戻りません。",
+          "両方をまとめて反映し、失敗時はロールバックできます。",
+          "既存分と重複します。",
+          "ほかの日付のデータまで消えます。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/using-dml-with-partitioned-tables"
+      },
+      {
+        "number": 51,
+        "category": "データの保存",
+        "prompt": "BigQuery の表を1時間前に誤更新しました。タイムトラベル期間内で、更新直前と現在の行を比較してから修正対象を決めます。今の表を変更せず、過去の内容を読むには？",
+        "choices": [
+          "今の表をそのままコピー",
+          "ジョブの開始時刻だけを調べる",
+          "表の有効期限を延ばす",
+          "更新直前の時刻を FOR SYSTEM_TIME AS OF で指定"
+        ],
+        "correct": 3,
+        "reasons": [
+          "更新済みの値がコピーされます。",
+          "変更前の行の内容は得られません。",
+          "読み取る時点は変わりません。",
+          "保持期間内の過去の状態を読み取れます。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/time-travel"
+      },
+      {
+        "number": 52,
+        "category": "データの保存",
+        "prompt": "月末の BigQuery 表を、元表のタイムトラベル期間を超えて半年間、読み取り専用の状態で残したい。作成時の全件コピーも避けるには？",
+        "choices": [
+          "現在の表を読む論理ビューを作る",
+          "タイムトラベルだけを利用",
+          "月末にテーブル スナップショットを作り必要な有効期限を指定",
+          "CSV として全行を書き出す"
+        ],
+        "correct": 2,
+        "reasons": [
+          "元表の更新が結果に反映されます。",
+          "半年間は参照できません。",
+          "取得時点を固定し、元表と共通のデータを共有できます。",
+          "最初に全件を複製します。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/table-snapshots-intro"
+      },
+      {
+        "number": 53,
+        "category": "データの保存",
+        "prompt": "複製された Bigtable の2クラスタで、日中は店舗用の読み書きを一方に、多少の遅延を許容する分析を他方に固定します。経路を分ける設定は？",
+        "choices": [
+          "両方とも同じ単一クラスタを指定",
+          "両方とも全クラスタへの自動ルーティングを利用",
+          "行キーに用途名を付けるだけ",
+          "用途別のアプリ プロファイルで異なる単一クラスタを指定"
+        ],
+        "correct": 3,
+        "reasons": [
+          "分析の負荷が店舗処理と競合します。",
+          "用途別の行き先が固定されません。",
+          "リクエストを受けるクラスタは選択できません。",
+          "各アプリの要求先を分けて負荷を隔離できます。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigtable/docs/routing"
+      },
+      {
+        "number": 54,
+        "category": "データの保存",
+        "prompt": "Cloud Storage のバージョニングで旧世代の費用が増えました。現行版は残し、旧版になってから30日経過した世代だけを削除対象にする条件は？",
+        "choices": [
+          "全世代を作成から30日で削除",
+          "旧版を作成から30日で削除",
+          "非現行世代を対象に非現行になってからの日数を30日にする",
+          "新しい世代を3個残す"
+        ],
+        "correct": 2,
+        "reasons": [
+          "現行版も対象になり得ます。",
+          "長く現行だった版は上書き直後に対象になり得ます。",
+          "上書きで旧版になった時点を基準にできます。",
+          "世代数と経過日数は一致しません。"
+        ],
+        "reference": "https://docs.cloud.google.com/storage/docs/lifecycle"
+      },
+      {
+        "number": 55,
+        "category": "分析用データの準備",
+        "prompt": "BigQuery で地域別、店舗別の売上に加えて、地域ごとの小計と全体合計を同じ集計で出します。店舗だけの横断合計は不要です。使うグループ化は？",
+        "choices": [
+          "地域と店舗の通常の GROUP BY",
+          "ROLLUP(地域, 店舗)",
+          "CUBE(地域, 店舗) を絞り込みなしで使う",
+          "ROLLUP(店舗, 地域)"
+        ],
+        "correct": 1,
+        "reasons": [
+          "地域と店舗の組しか得られません。",
+          "指定順に階層をたどり、地域別小計と総合計も作れます。",
+          "店舗だけの集計も作られます。",
+          "小計が店舗単位になります。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax"
+      },
+      {
+        "number": 56,
+        "category": "分析用データの準備",
+        "prompt": "数十億件のログから利用者 ID の種類数を概算し、集計に使うメモリを抑えたい。正確な請求には使いません。適した BigQuery 関数は？",
+        "choices": [
+          "APPROX_COUNT_DISTINCT",
+          "COUNT(*)",
+          "COUNT(DISTINCT 利用者ID)",
+          "APPROX_TOP_COUNT"
+        ],
+        "correct": 0,
+        "reasons": [
+          "異なる値の数を近似して求めます。",
+          "同じ人の複数行も全て数えます。",
+          "正確な重複除去を求める処理です。",
+          "頻出値とその概算件数を返します。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/approximate_aggregate_functions"
+      },
+      {
+        "number": 57,
+        "category": "分析用データの準備",
+        "prompt": "注文表で明細の配列が空の注文も、注文番号を残して一覧化します。BigQuery で明細を1行ずつ展開し、空のときは明細側が NULL の行を残すには？",
+        "choices": [
+          "INNER JOIN UNNEST",
+          "CROSS JOIN UNNEST",
+          "注文を左側にした LEFT JOIN UNNEST",
+          "ARRAY_LENGTH だけを表示"
+        ],
+        "correct": 2,
+        "reasons": [
+          "空配列に対応する行は残りません。",
+          "展開結果が0件の注文は消えます。",
+          "対応する明細がなくても左側の注文が残ります。",
+          "件数は得られますが個々の明細を展開できません。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/arrays"
+      },
+      {
+        "number": 58,
+        "category": "運用と自動化",
+        "prompt": "BigQuery で2表を結合すると処理量が想定の数十倍になります。両表に同じキーの行が多数あることが原因か、どの工程で行数が膨らんだかをまず確かめるには？",
+        "choices": [
+          "最終結果の表示行数だけを見る",
+          "実行グラフで結合ステージの入力行数と出力行数を比べる",
+          "データセットの作成日を見る",
+          "出力表の列数を調べる"
+        ],
+        "correct": 1,
+        "reasons": [
+          "途中で増えて再集計された行は見えません。",
+          "結合時の行数増加を特定し、キーの重複調査につなげられます。",
+          "工程ごとの処理量は分かりません。",
+          "行数の変化は分かりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/query-plan-explanation"
+      },
+      {
+        "number": 59,
+        "category": "運用と自動化",
+        "prompt": "BigQuery の複数のジョブが同時に動いたとき、どの秒に計算資源の消費が集中したか調べたい。ジョブごとの合計だけでは不十分です。使うメタデータは？",
+        "choices": [
+          "JOBS_TIMELINE の period_slot_ms",
+          "JOBS の total_slot_ms だけ",
+          "PARTITIONS の total_rows",
+          "TABLES の creation_time"
+        ],
+        "correct": 0,
+        "reasons": [
+          "1秒ごとのスロット使用量を集計できます。",
+          "合計値からピークの秒は分かりません。",
+          "保存した行数です。",
+          "表の作成時刻です。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/information-schema-jobs-timeline"
+      },
+      {
+        "number": 60,
+        "category": "運用と自動化",
+        "prompt": "オンデマンド課金の BigQuery で、同じプロジェクトの各利用者に共通の日次クエリ処理量の上限を設けたい。厳密な金額の上限ではなく使い過ぎの抑制が目的です。どれを使いますか？",
+        "choices": [
+          "個別ジョブの最大課金バイト数だけ",
+          "請求予算の通知だけ",
+          "プロジェクト全体の日次上限だけ",
+          "ユーザーごとの1日あたりのカスタム クエリ割り当て"
+        ],
+        "correct": 3,
+        "reasons": [
+          "複数ジョブの日次合計は制限できません。",
+          "通知ではクエリ実行を制限できません。",
+          "1人が枠を使い切る可能性があります。",
+          "利用者単位の日次処理量を制限できます。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/custom-quotas"
       }
     ]
   }
