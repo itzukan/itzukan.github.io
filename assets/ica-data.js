@@ -760,6 +760,386 @@ window.itzukanIpaEditions = {
           "階層の優先順位は作成日時で決まらない。"
         ],
         "reference": "https://istio.io/latest/docs/reference/config/telemetry/"
+      },
+      {
+        "number": 41,
+        "category": "可観測性",
+        "prompt": "社内の配送追跡システムは、一回の gRPC 呼び出しに対してサーバーから複数の位置情報をストリームで返す。サーバーが送ったメッセージ数を追う Istio の標準指標はどれか。",
+        "choices": [
+          "istio_response_messages_total",
+          "istio_requests_total",
+          "istio_request_messages_total",
+          "istio_tcp_connections_opened_total"
+        ],
+        "correct": 0,
+        "reasons": [
+          "サーバーが送信した gRPC メッセージごとに増える。",
+          "呼び出しの件数とストリーム内のメッセージ数は一致しない。",
+          "クライアントから送信されたメッセージを数える。",
+          "接続の開始を数える。同じ接続で複数のメッセージを送れる。"
+        ],
+        "reference": "https://istio.io/latest/docs/reference/config/metrics/"
+      },
+      {
+        "number": 42,
+        "category": "Istio の基礎",
+        "prompt": "制御プレーンを先に導入し、入口のゲートウェイは別途構成する。istioctl で制御プレーンのコンポーネントだけを導入するための組み込みプロファイルはどれか。",
+        "choices": [
+          "demo",
+          "minimal",
+          "empty",
+          "ambient"
+        ],
+        "correct": 1,
+        "reasons": [
+          "機能の実演向けでゲートウェイも含む。",
+          "制御プレーンだけを先に用意できる。",
+          "コンポーネントを選択しない状態から始める。",
+          "アンビエント方式のデータプレーンも対象だ。"
+        ],
+        "reference": "https://istio.io/latest/docs/setup/additional-setup/config-profiles/"
+      },
+      {
+        "number": 43,
+        "category": "Istio の基礎",
+        "prompt": "社内研修で Bookinfo を動かし、少ないリソースで Istio の機能を実演したい。公式がこの用途に用意するプロファイルはどれか。",
+        "choices": [
+          "remote",
+          "empty",
+          "demo",
+          "preview"
+        ],
+        "correct": 2,
+        "reasons": [
+          "別クラスタの制御プレーンを使う構成向けだ。",
+          "必要な機能を個別に選ぶための出発点だ。",
+          "サンプルを使った実演を想定している。",
+          "開発中の機能を試すための構成だ。"
+        ],
+        "reference": "https://istio.io/latest/docs/setup/additional-setup/config-profiles/"
+      },
+      {
+        "number": 44,
+        "category": "Istio の基礎",
+        "prompt": "既存の仮想マシン1台を、社内サービスの接続先の一つとして登録する。ServiceEntry からラベルで選べるよう、個々の仮想マシンのアドレスや属性を記述するものはどれか。",
+        "choices": [
+          "Gateway",
+          "VirtualService",
+          "Telemetry",
+          "WorkloadEntry"
+        ],
+        "correct": 3,
+        "reasons": [
+          "境界で接続を受ける設定だ。",
+          "要求の経路を定義する。",
+          "監視データの生成方法を決める。",
+          "Kubernetes 外の個別のワークロードを表す。"
+        ],
+        "reference": "https://istio.io/latest/docs/reference/config/networking/workload-entry/"
+      },
+      {
+        "number": 45,
+        "category": "Istio の基礎",
+        "prompt": "Kubernetes Service の同じポートに、ポート名によるプロトコル指定と appProtocol があり、内容が食い違っている。Istio の明示的な判定で優先されるのはどれか。",
+        "choices": [
+          "appProtocol",
+          "ポート名",
+          "ポート番号の大小",
+          "Service の作成日時"
+        ],
+        "correct": 0,
+        "reasons": [
+          "両方ある場合に優先するフィールドだ。",
+          "appProtocol があればそちらが優先される。",
+          "番号の大きさで優先順位は決まらない。",
+          "同じポートの二つの指定を日時では比較しない。"
+        ],
+        "reference": "https://istio.io/latest/docs/ops/configuration/traffic-management/protocol-selection/"
+      },
+      {
+        "number": 46,
+        "category": "Istio の基礎",
+        "prompt": "注文サービスの特定のサイドカーに、どの経路が実際に配布されたか調べたい。同期状態の一覧では分からない個別の経路を確認できる機能はどれか。",
+        "choices": [
+          "istioctl version",
+          "istioctl proxy-status の一覧",
+          "istioctl analyze のローカル解析",
+          "istioctl proxy-config routes"
+        ],
+        "correct": 3,
+        "reasons": [
+          "導入版の確認に使う。",
+          "同期の概況を示すが個々の経路一覧ではない。",
+          "手元の定義を解析しても配布結果は分からない。",
+          "指定したプロキシが持つ経路設定を確認できる。"
+        ],
+        "reference": "https://istio.io/latest/docs/ops/diagnostic-tools/proxy-cmd/"
+      },
+      {
+        "number": 47,
+        "category": "トラフィック管理",
+        "prompt": "社内検索の HTTP 要求で、上流サービスの応答を待つ時間に上限を設けたい。VirtualService の経路で指定する項目はどれか。",
+        "choices": [
+          "weight",
+          "rewrite",
+          "timeout",
+          "mirror"
+        ],
+        "correct": 2,
+        "reasons": [
+          "宛先への振り分け比率を決める。",
+          "転送時のパスなどを変更する。",
+          "応答待ちを打ち切るまでの時間を指定する。",
+          "別の宛先にコピーを送る。"
+        ],
+        "reference": "https://istio.io/latest/docs/tasks/traffic-management/request-timeouts/"
+      },
+      {
+        "number": 48,
+        "category": "トラフィック管理",
+        "prompt": "サイドカー方式で、ある VirtualService のルールを参照できる名前空間を限定したい。通信の認可は別途管理する。どの項目が合うか。",
+        "choices": [
+          "hosts",
+          "exportTo",
+          "gateways",
+          "http.timeout"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ルールが対象とするホスト名を指定する。",
+          "ルールを公開する名前空間を指定する。",
+          "ルールを適用するゲートウェイなどを選ぶ。",
+          "応答待ちの上限を設定する。"
+        ],
+        "reference": "https://istio.io/latest/docs/reference/config/networking/virtual-service/"
+      },
+      {
+        "number": 49,
+        "category": "トラフィック管理",
+        "prompt": "予約 API の二つの版を、同じ Service の配下でラベルに基づいて区別したい。経路から参照する版ごとの名前とラベルの対応をどこで定義するか。",
+        "choices": [
+          "DestinationRule の subsets",
+          "VirtualService の hosts",
+          "Gateway の servers",
+          "Telemetry の providers"
+        ],
+        "correct": 0,
+        "reasons": [
+          "宛先の一部をラベルで選び名前を付けられる。",
+          "経路の対象ホストを指定する。",
+          "入口のポートやホストを定義する。",
+          "監視データを扱うプロバイダーを選ぶ。"
+        ],
+        "reference": "https://istio.io/latest/docs/reference/config/networking/destination-rule/"
+      },
+      {
+        "number": 50,
+        "category": "トラフィック管理",
+        "prompt": "旧サイトへ来たブラウザーに、新しい URL に移るよう HTTP 応答で知らせたい。VirtualService のどの動作を選ぶか。",
+        "choices": [
+          "rewrite",
+          "mirror",
+          "redirect",
+          "retries"
+        ],
+        "correct": 2,
+        "reasons": [
+          "プロキシ内部でパスなどを変更する。",
+          "要求のコピーを別の宛先に送る。",
+          "転送先をクライアントに知らせて再要求を促す。",
+          "失敗した要求をプロキシ側で再試行する。"
+        ],
+        "reference": "https://istio.io/latest/docs/reference/config/networking/virtual-service/"
+      },
+      {
+        "number": 51,
+        "category": "セキュリティ",
+        "prompt": "社内サービスの認可条件に source.namespace を使う。送信元ワークロードの所属を検証できるように、公式資料で前提とされる通信方式はどれか。",
+        "choices": [
+          "サーバーだけを認証する TLS",
+          "相互 TLS",
+          "平文の HTTP",
+          "DNS による名前解決だけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "接続元のワークロードを相互に確認できない。",
+          "接続相手を認証して送信元の所属を判断する。",
+          "通信相手の証明書による認証がない。",
+          "接続先のアドレスを調べても送信元を認証できない。"
+        ],
+        "reference": "https://istio.io/latest/docs/reference/config/security/conditions/"
+      },
+      {
+        "number": 52,
+        "category": "セキュリティ",
+        "prompt": "検証済み JWT がどの API 向けに発行されたか、aud の値を認可条件で確認したい。適切なキーはどれか。",
+        "choices": [
+          "request.auth.principal",
+          "source.namespace",
+          "destination.port",
+          "request.auth.audiences"
+        ],
+        "correct": 3,
+        "reasons": [
+          "発行者と主体を組み合わせた識別情報だ。",
+          "送信元ワークロードの名前空間だ。",
+          "要求を受けるポート番号だ。",
+          "トークンが想定する受け手を表す。"
+        ],
+        "reference": "https://istio.io/latest/docs/reference/config/security/conditions/"
+      },
+      {
+        "number": 53,
+        "category": "セキュリティ",
+        "prompt": "社内 API で検証済み JWT の文字列クレーム department が経理部を示すことを確認したい。どの条件キーを使うか。",
+        "choices": [
+          "request.auth.claims[department]",
+          "request.headers[department]",
+          "source.principal",
+          "request.auth.audiences"
+        ],
+        "correct": 0,
+        "reasons": [
+          "認証済みトークンの指定したクレームを参照する。",
+          "HTTP ヘッダーと検証済みクレームは別の情報だ。",
+          "接続元のワークロード主体を示す。",
+          "トークンの受け手を示す。"
+        ],
+        "reference": "https://istio.io/latest/docs/reference/config/security/conditions/"
+      },
+      {
+        "number": 54,
+        "category": "セキュリティ",
+        "prompt": "ルートではない sales 名前空間に PeerAuthentication を置き、selector で role が report のワークロードを指定した。同じラベルは他の名前空間にもある。対象はどれか。",
+        "choices": [
+          "全名前空間でラベルが一致するもの",
+          "sales 内でラベルが一致するもの",
+          "sales 内の全ワークロード",
+          "sales に接続する全クライアント"
+        ],
+        "correct": 1,
+        "reasons": [
+          "通常の名前空間から全体には適用されない。",
+          "通常の名前空間に置いたセレクターの対象はその名前空間内に限られる。",
+          "ラベル条件による絞り込みがある。",
+          "この指定は受信側のワークロードを選択する。"
+        ],
+        "reference": "https://istio.io/latest/docs/reference/config/security/peer_authentication/"
+      },
+      {
+        "number": 55,
+        "category": "可観測性",
+        "prompt": "異なる名前空間に同名の在庫 Service がある。Istio 標準指標の destination_service_name と組み合わせ、宛先 Service の所属別に集計するラベルはどれか。",
+        "choices": [
+          "source_workload_namespace",
+          "reporter",
+          "response_code",
+          "destination_service_namespace"
+        ],
+        "correct": 3,
+        "reasons": [
+          "呼び出し側の所属を示す。",
+          "どちら側のプロキシによる報告かを示す。",
+          "HTTP の処理結果を示す。",
+          "宛先 Service が存在する名前空間を示す。"
+        ],
+        "reference": "https://istio.io/latest/docs/reference/config/metrics/"
+      },
+      {
+        "number": 56,
+        "category": "可観測性",
+        "prompt": "社内の TCP サービスが応答として送ったデータ量を、直近1時間のバイト数で見たい。区間増分を求める対象はどれか。",
+        "choices": [
+          "istio_tcp_connections_opened_total",
+          "istio_tcp_received_bytes_total",
+          "istio_tcp_sent_bytes_total",
+          "istio_response_messages_total"
+        ],
+        "correct": 2,
+        "reasons": [
+          "新しく開いた接続の本数だ。",
+          "受信方向のバイト数だ。",
+          "応答で送信したバイト数の累計だ。",
+          "gRPC の応答メッセージ数で、バイト数ではない。"
+        ],
+        "reference": "https://istio.io/latest/docs/reference/config/metrics/"
+      },
+      {
+        "number": 57,
+        "category": "可観測性",
+        "prompt": "受信側プロキシの標準メトリクスで、Istio の相互 TLS を使った通信の割合を集計したい。mutual_tls という値を確認するラベルはどれか。",
+        "choices": [
+          "connection_security_policy",
+          "request_protocol",
+          "destination_service_name",
+          "response_code"
+        ],
+        "correct": 0,
+        "reasons": [
+          "受信側で観測した通信の保護方式を表す。",
+          "HTTP など要求のプロトコルを示す。",
+          "宛先のサービス名を示す。",
+          "HTTP の応答結果を示す。"
+        ],
+        "reference": "https://istio.io/latest/docs/reference/config/metrics/"
+      },
+      {
+        "number": 58,
+        "category": "Istio の応用",
+        "prompt": "新旧の制御プレーンを並行運用している。多数の名前空間に具体的な版番号を直接書かず、stable という名前と実際のリビジョンの対応を管理したい。どれを使うか。",
+        "choices": [
+          "経路の重み",
+          "Service のポート名",
+          "JWT の発行者名",
+          "リビジョンタグ"
+        ],
+        "correct": 3,
+        "reasons": [
+          "アプリの要求を振り分ける設定だ。",
+          "通信プロトコルの指定などに使う。",
+          "トークンの検証に使う識別情報だ。",
+          "複数の名前空間が参照する別名とリビジョンを関連付けられる。"
+        ],
+        "reference": "https://istio.io/latest/docs/setup/upgrade/canary/"
+      },
+      {
+        "number": 59,
+        "category": "Istio の応用",
+        "prompt": "アンビエント環境で、名前空間とその中の一つの Service に異なる istio.io/use-waypoint がある。両方が Service 宛ての通信を扱える場合、その Service 宛てのメッシュ内通信で優先されるのはどれか。",
+        "choices": [
+          "名前空間に指定した waypoint",
+          "両方を必ず順に通る",
+          "Service に指定した waypoint",
+          "作成日時が新しい waypoint"
+        ],
+        "correct": 2,
+        "reasons": [
+          "個別指定がない場合の既定となる。",
+          "指定の優先順位は直列処理の指示ではない。",
+          "対応する通信種別なら、個別の指定が名前空間の指定より優先される。",
+          "適用範囲によって決まり、作成順ではない。"
+        ],
+        "reference": "https://istio.io/latest/docs/ambient/usage/waypoint/"
+      },
+      {
+        "number": 60,
+        "category": "Istio の応用",
+        "prompt": "複数の名前空間でサイドカーの共通設定を使いたい。各名前空間には Sidecar の定義がない。メッシュ全体の既定を置く場所はどこか。",
+        "choices": [
+          "任意の業務用名前空間に一つ置く",
+          "メッシュのルート名前空間にセレクターなしで置く",
+          "各アプリの Service に同じ名前を付ける",
+          "監視ダッシュボードの設定に書く"
+        ],
+        "correct": 1,
+        "reasons": [
+          "通常の名前空間の既定は他の名前空間に広がらない。",
+          "独自の Sidecar がない名前空間に共通の既定を提供できる。",
+          "サービス名はプロキシの既定設定を配布しない。",
+          "観測画面の設定はプロキシ構成を決めない。"
+        ],
+        "reference": "https://istio.io/latest/docs/reference/config/networking/sidecar/"
       }
     ]
   }
