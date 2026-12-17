@@ -1520,6 +1520,386 @@ window.itzukanIpaEditions = {
           "割り当て済みでも未使用の人が抜けます。"
         ],
         "reference": "https://docs.github.com/en/rest/copilot/copilot-user-management"
+      },
+      {
+        "number": 81,
+        "category": "開発とテスト",
+        "prompt": "Copilotが申込画面のキーボード操作を改善する変更を提案した。マウスを使わず、入力を誤った後も訂正して送信できるかを確認するには？",
+        "choices": [
+          "修正前後の画面の色を比較する",
+          "入力欄にラベルがあるかだけを検査する",
+          "テスト用画面でキー操作だけで入力、エラーの訂正、再送信まで試し、フォーカスの移動を確認する",
+          "マウスで送信したときの通信結果を確認する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "配色だけでは操作順や到達可能性を判断できません。",
+          "ラベルがあっても訂正する欄に戻れるとは限りません。",
+          "実際の操作条件に合わせてエラー後の復帰と送信の両方を検証できます。",
+          "送信先が正常でもキー操作でボタンに到達できるかは分かりません。"
+        ],
+        "reference": "https://docs.github.com/en/copilot/tutorials/enhance-agent-mode-with-mcp"
+      },
+      {
+        "number": 82,
+        "category": "開発とテスト",
+        "prompt": "図書館の予約上限は1人5冊。Copilotに、1冊追加したときの上限判定をテストさせたい。追加前の冊数をどの組で試すと境目の誤りを検出できる？",
+        "choices": [
+          "0冊と1冊",
+          "3冊と4冊",
+          "5冊と6冊",
+          "4冊と5冊"
+        ],
+        "correct": 3,
+        "reasons": [
+          "どちらも追加できます。",
+          "追加後も両方とも上限内です。",
+          "許可される最後のケースを試せません。",
+          "追加後が5冊と6冊になり、受理と拒否の境目を確認できます。"
+        ],
+        "reference": "https://docs.github.com/en/copilot/tutorials/write-tests"
+      },
+      {
+        "number": 83,
+        "category": "開発とテスト",
+        "prompt": "割引計算の単体テストが、実行日の曜日によって失敗する。平日と週末の規則を毎回検査するためにCopilotへ頼む変更は？",
+        "choices": [
+          "日付を引数で渡し、金曜と土曜を固定して試す",
+          "実行日の曜日をログに出す",
+          "土曜にだけテストを実行する",
+          "許容する金額の幅を広げる"
+        ],
+        "correct": 0,
+        "reasons": [
+          "同じ実行で両方の条件を再現できます。",
+          "原因の調査には役立ちますが両方を試せません。",
+          "平日の検証が抜けます。",
+          "適用する割引の誤りを見逃します。"
+        ],
+        "reference": "https://docs.github.com/en/copilot/tutorials/write-tests"
+      },
+      {
+        "number": 84,
+        "category": "開発とテスト",
+        "prompt": "Copilotが作った在庫テストは、単独では成功するのに先に返品テストを実行すると失敗する。実行順に依存しないようにするには？",
+        "choices": [
+          "在庫テストを必ず先にする",
+          "各テストの開始時に独立した在庫データを用意する",
+          "返品テスト後に待ち時間を入れる",
+          "テスト名を短くする"
+        ],
+        "correct": 1,
+        "reasons": [
+          "順番への依存が残ります。",
+          "前のテストによる数量の変化を持ち越しません。",
+          "変更済みの数量は元に戻りません。",
+          "共有されたデータの状態は変わりません。"
+        ],
+        "reference": "https://docs.github.com/en/copilot/tutorials/write-tests"
+      },
+      {
+        "number": 85,
+        "category": "指示とコンテキスト",
+        "prompt": "GitHub上のCopilot Chatで、自分だけがどの案件でも短い日本語の回答を希望する。どこに希望を書く？",
+        "choices": [
+          "組織の指示",
+          "各案件の共通指示",
+          "個人用の指示",
+          "特定パス向けの指示"
+        ],
+        "correct": 2,
+        "reasons": [
+          "他のメンバーにも関わる範囲です。",
+          "その案件の他の利用者にも影響します。",
+          "利用者自身の言語や回答形式の好みに適します。",
+          "対象ファイルに依存するので案件横断の希望には不向きです。"
+        ],
+        "reference": "https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions"
+      },
+      {
+        "number": 86,
+        "category": "指示とコンテキスト",
+        "prompt": "チームの開発規約と個人用の指示で、同じ変数に異なる命名形式を指定していた。提案のばらつきを抑えるため、まず何を直す？",
+        "choices": [
+          "個人用の競合する指定を見直し、命名形式を規約に合わせる",
+          "両方に「必ず」と追記する",
+          "規約を別の表現でもう一度追加する",
+          "同じ依頼を何度も繰り返す"
+        ],
+        "correct": 0,
+        "reasons": [
+          "両方の指示を同時に満たせるようにします。",
+          "矛盾は残ります。",
+          "相反する指示は解消しません。",
+          "偶然合う場合があっても指示は改善されません。"
+        ],
+        "reference": "https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions"
+      },
+      {
+        "number": 87,
+        "category": "指示とコンテキスト",
+        "prompt": "社内の「受付日」は申請を送った日でなく、担当者が受理した日を指す。Copilotに集計を頼むとき、用語の取り違えを防ぐ情報は？",
+        "choices": [
+          "受付日を太字で出力させる",
+          "受付日は受理日時の列から取り、送信日時は使わないと明示する",
+          "集計表の行数を伝える",
+          "日時を年月日で表示させる"
+        ],
+        "correct": 1,
+        "reasons": [
+          "表示方法では参照列を決められません。",
+          "業務用語と入力列の対応が決まります。",
+          "件数では日付の意味を特定できません。",
+          "形式は決まりますがどちらの日時かは不明です。"
+        ],
+        "reference": "https://docs.github.com/en/copilot/concepts/prompting-and-context"
+      },
+      {
+        "number": 88,
+        "category": "指示とコンテキスト",
+        "prompt": "請求書の修正で、旧様式は税額欄がなく、新様式にはある。Copilotに両方を扱わせたい。例として何を渡す？",
+        "choices": [
+          "新様式の金額だけを変えた例",
+          "旧様式の画像だけ",
+          "様式の作成部署だけ",
+          "様式ごとの架空の入力と、税額欄がない場合も含む期待出力"
+        ],
+        "correct": 3,
+        "reasons": [
+          "旧様式の欠落を示せません。",
+          "新様式での扱いが分かりません。",
+          "項目と出力の関係が不明です。",
+          "構造の違いと必要な動作の両方が伝わります。"
+        ],
+        "reference": "https://docs.github.com/en/copilot/concepts/prompting-and-context"
+      },
+      {
+        "number": 89,
+        "category": "責任ある利用",
+        "prompt": "Copilotの既定のコードレビューで指摘が0件だった。人の承認が1件必要なPRに、まだ誰も承認していない。承認条件はどうなる？",
+        "choices": [
+          "未達のまま",
+          "承認1件になる",
+          "必要な承認数が0になる",
+          "変更要求が1件になる"
+        ],
+        "correct": 0,
+        "reasons": [
+          "既定のCopilotレビューはコメント扱いで承認ではありません。",
+          "指摘の有無と承認は別です。",
+          "レビュー結果でルールは変わりません。",
+          "既定のコメントは変更要求にもなりません。"
+        ],
+        "reference": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/copilot-code-review"
+      },
+      {
+        "number": 90,
+        "category": "責任ある利用",
+        "prompt": "命名規則をCopilotのカスタム指示に追加した。規約違反を含む変更を確実に検出したい。運用に何を加える？",
+        "choices": [
+          "指示の全文を毎回繰り返す",
+          "命名規則を機械判定する検査をCIに組み込む",
+          "候補の採用率を毎週確認する",
+          "回答の説明を長くする"
+        ],
+        "correct": 1,
+        "reasons": [
+          "遵守が保証されるわけではありません。",
+          "生成のばらつきにかかわらず同じ条件で検査できます。",
+          "採用されたコードが規則を守るかは分かりません。",
+          "説明の長さは検査結果ではありません。"
+        ],
+        "reference": "https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions"
+      },
+      {
+        "number": 91,
+        "category": "責任ある利用",
+        "prompt": "部長が「補完の採用率が高い部署ほどリリース後の不具合が少ない」と結論づけた。この推論に不足しているものは？",
+        "choices": [
+          "チャットの利用回数だけ",
+          "シートの購入数だけ",
+          "補完候補の文字数だけ",
+          "リリース後の不具合の実測と変更規模などの比較条件"
+        ],
+        "correct": 3,
+        "reasons": [
+          "相談の頻度では障害数を測れません。",
+          "利用枠から品質は判断できません。",
+          "長さと正しさは別の性質です。",
+          "採用率は提案を採用した割合で、品質の直接測定ではありません。"
+        ],
+        "reference": "https://docs.github.com/en/copilot/reference/copilot-usage-metrics/copilot-usage-metrics"
+      },
+      {
+        "number": 92,
+        "category": "Copilotの機能",
+        "prompt": "毎回のプッシュ後にCopilotの再レビューを自動で依頼したい。自動コードレビューが設定済みのルールセットで追加する設定は？",
+        "choices": [
+          "必要な承認数を増やす",
+          "ブランチを自動削除する",
+          "Review new pushes",
+          "会話の解決を必須にする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "人の承認条件を変えても再依頼は行われません。",
+          "マージ後の整理です。",
+          "新しいプッシュごとの再レビューを設定できます。",
+          "コメントへの対応を求める条件です。"
+        ],
+        "reference": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/copilot-code-review"
+      },
+      {
+        "number": 93,
+        "category": "Copilotの機能",
+        "prompt": "運用手順が毎週変わる。Copilot Spaceで変更を継続的に反映するには、GitHubで管理中の手順書をどう登録する？",
+        "choices": [
+          "初版の本文だけを貼り付ける",
+          "初版の画面写真を保存する",
+          "ファイル名だけ説明欄に書く",
+          "GitHubのファイルをソースとして追加する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "コピーした文章は元ファイルと同期しません。",
+          "撮影時点の内容で固定されます。",
+          "名前だけではソースの同期を設定できません。",
+          "元のファイルの変更が自動反映されます。"
+        ],
+        "reference": "https://docs.github.com/en/copilot/concepts/prompting-and-context/spaces"
+      },
+      {
+        "number": 94,
+        "category": "Copilotの機能",
+        "prompt": "組織所有のCopilot Spaceに研修参加者を招待する。資料を使って質問できれば十分で、編集や管理を任せない。最も限定的な選択は？",
+        "choices": [
+          "Editor",
+          "Admin",
+          "Viewer",
+          "No access"
+        ],
+        "correct": 2,
+        "reasons": [
+          "編集できる範囲が増えます。",
+          "管理権限まで付与します。",
+          "閲覧して利用する目的に合います。",
+          "目的のスペースを利用できません。"
+        ],
+        "reference": "https://docs.github.com/en/copilot/concepts/prompting-and-context/spaces"
+      },
+      {
+        "number": 95,
+        "category": "データと仕組み",
+        "prompt": "「注文を取り消す処理」を探しているが、実装では別の用語が使われている。Copilot Chatで意味に基づいて関連コードを見つける仕組みは？",
+        "choices": [
+          "ファイル名の完全一致検索",
+          "セマンティックコード検索",
+          "行番号の指定",
+          "更新日時の並べ替え"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ファイル名が不明だと絞れません。",
+          "語句の完全一致に限らず意味の近さを利用します。",
+          "場所が既知の場合に使います。",
+          "新しさは処理の意味を示しません。"
+        ],
+        "reference": "https://docs.github.com/en/copilot/concepts/prompting-and-context/repository-indexing"
+      },
+      {
+        "number": 96,
+        "category": "データと仕組み",
+        "prompt": "コンテンツ除外を設定したリポジトリにセマンティック検索のインデックスがある。Copilot Chatへの受け渡しでどの扱いが説明されている？",
+        "choices": [
+          "Chatへ渡す前に除外ポリシーに従って絞り込む",
+          "索引があれば全情報を必ず渡す",
+          "元のリポジトリから対象を削除する",
+          "索引全体を毎回破棄する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "検索用の索引があることと回答に渡す情報は区別されます。",
+          "除外ポリシーの処理を無視しています。",
+          "生成支援の設定はファイル削除ではありません。",
+          "情報の絞り込みに索引全体の破棄は必要ありません。"
+        ],
+        "reference": "https://docs.github.com/en/copilot/concepts/prompting-and-context/repository-indexing"
+      },
+      {
+        "number": 97,
+        "category": "データと仕組み",
+        "prompt": "除外対象ファイルの本文を使わせない設定でも、IDEから間接的に伝わり得る情報として公式資料が挙げているものは？",
+        "choices": [
+          "契約の請求先住所",
+          "チーム全員の勤務予定",
+          "エディターが提供する型情報",
+          "組織の支払い履歴"
+        ],
+        "correct": 2,
+        "reasons": [
+          "コードの型解析が提供する情報ではありません。",
+          "プロジェクトの意味情報ではありません。",
+          "型などの意味情報が間接的に文脈へ含まれる場合があります。",
+          "エディターのコード解析とは別の情報です。"
+        ],
+        "reference": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion"
+      },
+      {
+        "number": 98,
+        "category": "プライバシーと管理",
+        "prompt": "組織で補完候補が合計240件提示され、そのうち60件が採用された。件数ベースの補完採用率は？",
+        "choices": [
+          "75％",
+          "25％",
+          "40％",
+          "400％"
+        ],
+        "correct": 1,
+        "reasons": [
+          "採用されなかった180件の割合です。",
+          "採用60件を提示240件で割ります。",
+          "60を240で割った値とは一致しません。",
+          "提示数と採用数の順序が逆です。"
+        ],
+        "reference": "https://docs.github.com/en/copilot/reference/copilot-usage-metrics/copilot-usage-metrics"
+      },
+      {
+        "number": 99,
+        "category": "プライバシーと管理",
+        "prompt": "担当者は組織のCopilot利用指標だけを閲覧する。カスタム組織ロールを使える環境で、割り当てる専用権限は？",
+        "choices": [
+          "View Organization Copilot Metrics",
+          "View Enterprise Copilot Metrics",
+          "組織所有者",
+          "リポジトリのWrite"
+        ],
+        "correct": 0,
+        "reasons": [
+          "対象組織の利用指標を閲覧する権限です。",
+          "対象が企業全体になり、組織だけという要件を超えます。",
+          "閲覧以外の管理権限も広く付与します。",
+          "コード変更の権限であり組織の指標閲覧を目的としません。"
+        ],
+        "reference": "https://docs.github.com/en/copilot/reference/copilot-usage-metrics/copilot-usage-metrics"
+      },
+      {
+        "number": 100,
+        "category": "プライバシーと管理",
+        "prompt": "GitHub以外で管理するリポジトリのセマンティックインデックス機能を組織で検討中。該当ポリシーが未構成なら、利用可否をどう案内する？",
+        "choices": [
+          "未構成なら全員利用できる",
+          "リポジトリ名だけで決まる",
+          "シート数が多ければ自動で有効になる",
+          "管理者が明示的に有効にするまでは利用できない"
+        ],
+        "correct": 3,
+        "reasons": [
+          "明示的な有効化が必要です。",
+          "名称は組織の利用方針を決めません。",
+          "割り当て数と管理ポリシーは別です。",
+          "この機能のポリシーは未構成では有効になりません。"
+        ],
+        "reference": "https://docs.github.com/en/copilot/concepts/prompting-and-context/repository-indexing"
       }
     ]
   }
