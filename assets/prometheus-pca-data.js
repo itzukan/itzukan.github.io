@@ -1520,6 +1520,386 @@ window.itzukanIpaEditions = {
           "経路が動いているかを検査できません。"
         ],
         "reference": "https://prometheus.io/docs/practices/alerting/"
+      },
+      {
+        "number": 81,
+        "category": "PromQL",
+        "prompt": "未処理の荷物が21個あり、台車1台に10個まで載る。荷物数を示すゲージ parcels から、必要な台車の最小台数を整数で表示する式はどれか。",
+        "choices": [
+          "ceil(parcels / 10)",
+          "floor(parcels / 10)",
+          "round(parcels / 10)",
+          "parcels % 10"
+        ],
+        "correct": 0,
+        "reasons": [
+          "2.1を切り上げると3台です。",
+          "切り捨てると2台になり1個残ります。",
+          "最も近い整数は2で、全量を載せられません。",
+          "余りの1を返し、必要な台数ではありません。"
+        ],
+        "reference": "https://prometheus.io/docs/prometheus/latest/querying/functions/"
+      },
+      {
+        "number": 82,
+        "category": "オブザーバビリティの概念",
+        "prompt": "伝票の取り込みと照合が別々に動く。取り込みは毎分120件、照合は毎分90件で、取り込んだ伝票は必ず一度だけ照合する。この状態が10分続いた場合、未照合の件数はどう変わるか。",
+        "choices": [
+          "30件増える",
+          "900件増える",
+          "1200件増える",
+          "300件増える"
+        ],
+        "correct": 3,
+        "reasons": [
+          "1分間の差しか計算していません。",
+          "照合が完了した件数であり、未照合の増加分ではありません。",
+          "取り込みの総数から照合済みの件数を引く必要があります。",
+          "流入と処理完了の差は毎分30件で、10分では300件増えます。"
+        ],
+        "reference": "https://prometheus.io/docs/practices/instrumentation/"
+      },
+      {
+        "number": 83,
+        "category": "オブザーバビリティの概念",
+        "prompt": "二つの窓口の平均処理時間をまとめる。窓口Aは90件で合計180秒、窓口Bは10件で合計60秒だった。全件の平均処理時間はどれか。",
+        "choices": [
+          "4秒",
+          "2.4秒",
+          "2秒",
+          "6秒"
+        ],
+        "correct": 1,
+        "reasons": [
+          "窓口別平均を単純平均すると件数の違いを反映できません。",
+          "合計240秒を100件で割ります。",
+          "窓口Aだけの平均です。",
+          "窓口Bだけの平均です。"
+        ],
+        "reference": "https://prometheus.io/docs/practices/histograms/"
+      },
+      {
+        "number": 84,
+        "category": "オブザーバビリティの概念",
+        "prompt": "帳票を順に処理するキューで、毎分の完了件数は安定しているが、一部の古い帳票が取り残されている疑いがある。待ち時間の長い未処理分を把握するにはどれを見るか。",
+        "choices": [
+          "直近で完了した帳票の数だけ",
+          "最後に追加した帳票のサイズ",
+          "未処理で最も古い帳票の投入時刻と現在時刻の差",
+          "キューに格納できる最大件数"
+        ],
+        "correct": 2,
+        "reasons": [
+          "完了した分だけでは取り残された帳票の古さは分かりません。",
+          "データ量は待ち始めた時刻を表しません。",
+          "残っている帳票の待ち時間の最大値を直接確認できます。",
+          "設定上の容量と個々の待ち時間は別です。"
+        ],
+        "reference": "https://prometheus.io/docs/practices/instrumentation/"
+      },
+      {
+        "number": 85,
+        "category": "オブザーバビリティの概念",
+        "prompt": "商品検索は内部で複数回の再試行を行う。利用者が受け取った最終結果の成功率を知りたい。どの単位で集計するか。",
+        "choices": [
+          "利用者の要求ごとに最終結果を一度だけ数える",
+          "内部の試行ごとに成功と失敗を数える",
+          "最後の内部試行に要した時間だけを記録する",
+          "再試行がなかった要求だけを分母にする"
+        ],
+        "correct": 0,
+        "reasons": [
+          "再試行で成功した場合も、一つの要求に対する成功として扱えます。",
+          "内部処理の成功率になり、再試行の多い要求が重くなります。",
+          "時間の値から成功した要求の割合は求められません。",
+          "再試行後の成功や失敗を含む全体の結果になりません。"
+        ],
+        "reference": "https://prometheus.io/docs/practices/instrumentation/"
+      },
+      {
+        "number": 86,
+        "category": "Prometheusの基礎",
+        "prompt": "Prometheus が予期せず停止した。ローカルでまだ永続ブロックにまとめられていない直近のサンプルを、再起動時に再生するための記録はどれか。",
+        "choices": [
+          "アラートの通知履歴",
+          "サービスディスカバリーの対象一覧",
+          "記録ルールの定義ファイル",
+          "WAL（先行書き込みログ）"
+        ],
+        "correct": 3,
+        "reasons": [
+          "通知結果から元の全サンプルを再構成することはできません。",
+          "収集先の情報であり、測定値の履歴ではありません。",
+          "計算式を保存しますが、計算に使ったサンプルそのものは含みません。",
+          "メモリー上の直近のデータを保護し、再起動時に読み直せます。"
+        ],
+        "reference": "https://prometheus.io/docs/prometheus/latest/storage/"
+      },
+      {
+        "number": 87,
+        "category": "Prometheusの基礎",
+        "prompt": "大阪と東京で別々の Prometheus を運用し、外部保存先へ送る系列に送信元の地域を付けたい。既存の系列に region はなく、ローカルの系列自体には追加しない。どの設定が合うか。",
+        "choices": [
+          "全収集対象の静的ラベルに region を追加する",
+          "ルールの評価間隔を地域別に変える",
+          "各サーバーの external_labels に region を設定する",
+          "通知テンプレートに地域名を書く"
+        ],
+        "correct": 2,
+        "reasons": [
+          "収集段階で付くため、ローカルの系列も変わります。",
+          "評価頻度を変えても地域のラベルは付きません。",
+          "外部システムと通信するときに、既存の同名ラベルがなければ追加されます。",
+          "通知文だけが変わり、保存先に送る系列は変わりません。"
+        ],
+        "reference": "https://prometheus.io/docs/prometheus/latest/configuration/configuration/"
+      },
+      {
+        "number": 88,
+        "category": "Prometheusの基礎",
+        "prompt": "本番用の収集間隔が10秒のジョブで、scrape_timeout を15秒にする案が出た。設定の整合性について正しい判断はどれか。",
+        "choices": [
+          "15秒のまま設定でき、毎回5秒ずつ遅れる",
+          "タイムアウトを10秒以下にする必要がある",
+          "ルールの評価間隔が15秒なら有効になる",
+          "対象が一台なら制限はない"
+        ],
+        "correct": 1,
+        "reasons": [
+          "間隔を超す指定が有効であるという前提が誤りです。",
+          "取得タイムアウトはそのジョブの収集間隔を超えられません。",
+          "比較対象はルール評価ではなく収集間隔です。",
+          "対象数にかかわらず間隔との関係を満たす必要があります。"
+        ],
+        "reference": "https://prometheus.io/docs/prometheus/latest/configuration/configuration/"
+      },
+      {
+        "number": 89,
+        "category": "Prometheusの基礎",
+        "prompt": "同じメトリクス名でほかのラベルも同じ二つのサンプルがある。一方は備考ラベル note がなく、もう一方は note=\"\" である。データモデル上の扱いはどれか。",
+        "choices": [
+          "空文字のラベルは存在しない場合と同等になる",
+          "ラベルの個数が違うので必ず別系列になる",
+          "note がない方のサンプルだけが無効になる",
+          "空文字は自動的に数値の0になる"
+        ],
+        "correct": 0,
+        "reasons": [
+          "この違いだけでは別の時系列を識別できません。",
+          "値が空文字の場合には、ラベルがない状態と同じ扱いです。",
+          "全系列に note を付ける必要はありません。",
+          "ラベル値は文字列で、サンプル値の0には変換されません。"
+        ],
+        "reference": "https://prometheus.io/docs/concepts/data_model/"
+      },
+      {
+        "number": 90,
+        "category": "PromQL",
+        "prompt": "複数のサーバーの累積要求数から全体の毎秒増加率を求めたい。個別サーバーの再起動によるカウンターのリセットを見落としにくい順序はどれか。",
+        "choices": [
+          "カウンターを先に合計して保存し、その合計だけに rate を適用する",
+          "全系列の現在値を足して稼働台数で割る",
+          "各系列の rate の最大値だけを取る",
+          "系列ごとに rate を適用してから sum で合計する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "別のサーバーの増加で個別のリセットが隠れることがあります。",
+          "各台の平均累積値であり、毎秒の変化ではありません。",
+          "最も高い一台の値となり、全体の合計ではありません。",
+          "各系列の減少を検出した上で増加率を足せます。"
+        ],
+        "reference": "https://prometheus.io/docs/prometheus/latest/querying/functions/"
+      },
+      {
+        "number": 91,
+        "category": "PromQL",
+        "prompt": "倉庫在庫 stock は region、product、shelf のラベルを持つ。棚だけを集計から外し、今後ほかのラベルが加わってもそのラベルを残す式はどれか。",
+        "choices": [
+          "sum by (region, product) (stock)",
+          "sum by (shelf) (stock)",
+          "sum without (shelf) (stock)",
+          "sum(stock)"
+        ],
+        "correct": 2,
+        "reasons": [
+          "現在の内訳には合いますが、後から追加されたラベルは残りません。",
+          "棚だけが集計の軸に残ります。",
+          "指定した棚ラベルだけを除き、残りのラベルの組み合わせで合計します。",
+          "すべての倉庫と商品をまとめます。"
+        ],
+        "reference": "https://prometheus.io/docs/prometheus/latest/querying/operators/"
+      },
+      {
+        "number": 92,
+        "category": "PromQL",
+        "prompt": "配送失敗数 failed と全配送数 total を店舗ごとに割る。ラベルは shop だけで、店舗Aには両方、店舗Bには total だけが存在する。値はすべて正である。failed / total の結果はどうなるか。",
+        "choices": [
+          "店舗Bの失敗率は自動的に0になる",
+          "店舗Aだけが返る",
+          "店舗Bの失敗率は自動的に1になる",
+          "店舗AとBの合計失敗率が返る"
+        ],
+        "correct": 1,
+        "reasons": [
+          "分子の欠落は数値0で補われません。",
+          "両側に対応する系列がある店舗だけで演算されます。",
+          "対応しない系列には既定の比率が付きません。",
+          "店舗をまたぐ集計は指定されていません。"
+        ],
+        "reference": "https://prometheus.io/docs/prometheus/latest/querying/operators/"
+      },
+      {
+        "number": 93,
+        "category": "PromQL",
+        "prompt": "昨日の障害発生時刻を Unix 秒で記録した。調査画面で評価時刻を動かしても、セレクターの参照時刻をその固定値にしたい。どの修飾子を使うか。",
+        "choices": [
+          "offset に1日を指定する",
+          "範囲を [1d] にする",
+          "比較に bool を付ける",
+          "@ に記録した時刻を指定する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "評価時刻が動くと参照時刻も同じだけ動きます。",
+          "過去1日分の範囲であり、特定の時刻への固定ではありません。",
+          "比較結果を0か1にする指定で、時刻は変えません。",
+          "セレクターを指定したタイムスタンプで評価できます。"
+        ],
+        "reference": "https://prometheus.io/docs/prometheus/latest/querying/basics/"
+      },
+      {
+        "number": 94,
+        "category": "計装とエクスポーター",
+        "prompt": "成功割合を直接表すメトリクスを設計する。成功率が98%のとき、Prometheus の推奨する比率の表し方はどれか。",
+        "choices": [
+          "success_ratio に 0.98 を記録する",
+          "success_ratio に 98 を記録する",
+          "success_total に 0.98 を記録する",
+          "成功率をラベル名にして値を常に1にする"
+        ],
+        "correct": 0,
+        "reasons": [
+          "比率は0から1で記録し、必要なら画面で百分率に変換します。",
+          "百分率の数値をそのまま比率として扱うと100倍のずれが生じます。",
+          "total は累積量を示す用途で、変動する割合と区別できません。",
+          "率が変わるたびに異なる系列となり、数値として比較しにくくなります。"
+        ],
+        "reference": "https://prometheus.io/docs/practices/naming/"
+      },
+      {
+        "number": 95,
+        "category": "計装とエクスポーター",
+        "prompt": "一つのサービスで三つの外部処理を呼び出している。処理別の呼び出し回数を集計しやすく、処理が増えても同じ集計式を使える設計はどれか。",
+        "choices": [
+          "処理名ごとに別のメトリクス名を組み立てる",
+          "共通の呼び出しカウンターに処理種別のラベルを付ける",
+          "呼び出し総数だけを一つの値にする",
+          "呼び出しごとに一意な番号だけをラベルにする"
+        ],
+        "correct": 1,
+        "reasons": [
+          "共通の式で処理種別ごとに集計するには名前の解析などが必要になります。",
+          "限られた種類の同じ量を一つの名前で記録し、ラベルで分類できます。",
+          "処理別の内訳を失います。",
+          "処理種別が分からず、系列数も増え続けます。"
+        ],
+        "reference": "https://prometheus.io/docs/practices/instrumentation/"
+      },
+      {
+        "number": 96,
+        "category": "計装とエクスポーター",
+        "prompt": "従来型ヒストグラムで応答時間の累積バケットが、0.2秒以下で70件、0.5秒以下で95件、全体で100件だった。0.2秒を超え0.5秒以下だった件数はどれか。",
+        "choices": [
+          "95件",
+          "30件",
+          "25件",
+          "5件"
+        ],
+        "correct": 2,
+        "reasons": [
+          "0.2秒以下の応答も含まれています。",
+          "0.5秒を超える5件も含む数です。",
+          "95件から短い側の70件を引きます。",
+          "0.5秒を超えた件数です。"
+        ],
+        "reference": "https://prometheus.io/docs/practices/histograms/"
+      },
+      {
+        "number": 97,
+        "category": "アラートとダッシュボード",
+        "prompt": "初めて障害を検出したとき、関連アラートを少し待って最初の通知にまとめたい。既に発火したルールを変えず、Alertmanager 側で何を調整するか。",
+        "choices": [
+          "group_interval",
+          "repeat_interval",
+          "ルールの for",
+          "group_wait"
+        ],
+        "correct": 3,
+        "reasons": [
+          "最初の通知後にグループ内の変化を確認する間隔です。",
+          "内容が変わらない通知を再送する間隔です。",
+          "発火する前の条件継続時間であり、通知側の待機ではありません。",
+          "新しいグループで初回の通知まで待つ時間です。"
+        ],
+        "reference": "https://prometheus.io/docs/alerting/latest/configuration/"
+      },
+      {
+        "number": 98,
+        "category": "アラートとダッシュボード",
+        "prompt": "同じ支店のアラートを一通にまとめた。全件のラベルに同じ branch と severity があるが、instance はそれぞれ異なる。グループ化に使ったのは branch だけである。通知テンプレートで共通の branch と severity をまとめて参照するにはどれを使うか。",
+        "choices": [
+          "CommonLabels",
+          "GroupLabels",
+          "CommonAnnotations",
+          "Receiver"
+        ],
+        "correct": 0,
+        "reasons": [
+          "同じ値で全件に共通するラベルを含みます。",
+          "グループ化に使った branch だけが対象です。",
+          "ラベルではなく共通の注釈です。",
+          "通知の受信先名を表します。"
+        ],
+        "reference": "https://prometheus.io/docs/alerting/latest/notifications/"
+      },
+      {
+        "number": 99,
+        "category": "アラートとダッシュボード",
+        "prompt": "アラートルールを公開する前に、人工的な入力系列と指定時刻での期待アラートを照合したい。実際の通知は送らない。何が適切か。",
+        "choices": [
+          "設定ファイルの構文だけを検査する",
+          "通知先の一覧だけを確認する",
+          "promtool のルール単体テスト",
+          "収集先の稼働状態だけを調べる"
+        ],
+        "correct": 2,
+        "reasons": [
+          "正しい構文でも意図した時刻に発火するとは限りません。",
+          "条件式や継続時間の動作を検証できません。",
+          "入力値と評価時刻、期待するアラートを用意して判定を検証できます。",
+          "人工的な系列での期待結果と照合できません。"
+        ],
+        "reference": "https://prometheus.io/docs/prometheus/latest/configuration/unit_testing_rules/"
+      },
+      {
+        "number": 100,
+        "category": "アラートとダッシュボード",
+        "prompt": "アラート式の出力に branch=\"west\" と severity=\"info\" が含まれる。ルールの labels で severity=\"warning\" を明示した。ほかに変更がなければ、発火したアラートのラベルはどうなるか。",
+        "choices": [
+          "severity は info のまま",
+          "branch は west のまま、severity は warning",
+          "branch が消えて severity だけが残る",
+          "severity が二つの値を同時に持つ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "同名の出力ラベルよりルールの指定が優先されます。",
+          "同名のラベルはルール側の指定で上書きされ、別のラベルは残ります。",
+          "指定していない別のラベルまで削除されません。",
+          "同じキーに二つの値は保持されません。"
+        ],
+        "reference": "https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/"
       }
     ]
   }
