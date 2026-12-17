@@ -380,6 +380,386 @@ window.itzukanIpaEditions = {
           "設定が変更された時刻だけではデータ処理の成否は判断できません。"
         ],
         "reference": "https://opentelemetry.io/docs/collector/internal-telemetry/"
+      },
+      {
+        "number": 21,
+        "category": "OpenTelemetry APIとSDK",
+        "prompt": "社内の検証用サービスで、機密情報を含まない地域コードを Baggage で後続サービスへ渡した。受信側で値は読めるが、スパンの属性には表示されない。地域コードを属性として記録したい場合、どの対応が適切か。",
+        "choices": [
+          "すべてのスパンの開始時刻をそろえる",
+          "サンプリング率を上げるだけにする",
+          "記録を許可した地域コードを読み取り、スパン属性に明示的に追加する",
+          "地域コードをスパン ID として使う"
+        ],
+        "correct": 2,
+        "reasons": [
+          "時刻は属性への変換に関係しません。",
+          "記録対象を増やしても属性は追加されません。",
+          "Baggage とスパン属性は別の仕組みです。必要な項目だけを選んで記録します。",
+          "個別の処理を識別する ID は地域を記録する欄ではありません。"
+        ],
+        "reference": "https://opentelemetry.io/docs/concepts/signals/baggage/"
+      },
+      {
+        "number": 22,
+        "category": "OpenTelemetry Collector",
+        "prompt": "各ノードで動く複数のアプリが、同じノード上の Collector を共有する。対象ノードを増やすと Collector も一つずつ増える Kubernetes の配置方式はどれか。",
+        "choices": [
+          "DaemonSet",
+          "各アプリの Pod ごとのサイドカー",
+          "全体で一つの固定ゲートウェイ",
+          "集計時だけ起動する Job"
+        ],
+        "correct": 0,
+        "reasons": [
+          "対象ノード単位でエージェントを配置できます。",
+          "アプリの Pod ごとに別々のインスタンスが動きます。",
+          "一か所への集約で、ノード単位の配置にはなりません。",
+          "常時受け取るエージェントになりません。"
+        ],
+        "reference": "https://opentelemetry.io/docs/collector/deployment/agent/"
+      },
+      {
+        "number": 23,
+        "category": "OpenTelemetry APIとSDK",
+        "prompt": "複数の独立した注文トレースから届いたメッセージを、一つの集計スパンでまとめて処理する。各元スパンとの因果関係を、親を一つに決めずに表すにはどれか。",
+        "choices": [
+          "全注文に同じスパン ID を付け直す",
+          "集計スパンに元スパンへのリンクを複数追加する",
+          "集計スパンの開始時刻だけを合わせる",
+          "注文数のカウンターだけを増やす"
+        ],
+        "correct": 1,
+        "reasons": [
+          "元の処理を識別できなくなります。",
+          "Span Links なら異なるトレースを含む複数の関連先を記録できます。",
+          "時刻の一致だけではどの処理が関係したか分かりません。",
+          "件数には関連先の識別情報がありません。"
+        ],
+        "reference": "https://opentelemetry.io/docs/concepts/signals/traces/"
+      },
+      {
+        "number": 24,
+        "category": "OpenTelemetry Collector",
+        "prompt": "Collector の同じ経路で、属性を追加する処理と、その属性を使う絞り込みを順に行いたい。実行順を決めるのはどれか。",
+        "choices": [
+          "設定ファイルの冒頭で各処理を定義した順",
+          "処理名のアルファベット順",
+          "Exporter の並び順",
+          "対象パイプラインの processors に列挙した順"
+        ],
+        "correct": 3,
+        "reasons": [
+          "定義だけでは経路上の適用順を指定できません。",
+          "名前で自動的に並べ替える仕組みではありません。",
+          "送信先の並びは前段の処理順を決めません。",
+          "パイプラインに指定した順に処理するため、属性追加を先に置きます。"
+        ],
+        "reference": "https://opentelemetry.io/docs/collector/architecture/"
+      },
+      {
+        "number": 25,
+        "category": "オブザーバビリティの基礎",
+        "prompt": "店舗の予約サイトに OpenTelemetry を導入する。半年分のトレースを保存し、後から検索して画面で見たい。導入時に別途決めるべきものはどれか。",
+        "choices": [
+          "スパン名に付ける年月だけ",
+          "Collector の受信ポートだけ",
+          "トレース ID の表示順だけ",
+          "保存と検索に対応したバックエンドとその保持期間"
+        ],
+        "correct": 3,
+        "reasons": [
+          "名前に年月を付けてもデータを保存する機能は増えません。",
+          "通信の入り口を選んでも半年分の検索環境は整いません。",
+          "識別子の表示方法はデータの保持期間に影響しません。",
+          "OpenTelemetry は計装や収集、出力を担い、長期保存と検索の仕組みは利用側が選びます。"
+        ],
+        "reference": "https://opentelemetry.io/docs/concepts/what-is-opentelemetry/"
+      },
+      {
+        "number": 26,
+        "category": "オブザーバビリティの基礎",
+        "prompt": "自動計装で HTTP 呼び出しは見えるが、アプリ独自の送料計算に何秒かかったか分からない。既存の自動計装を残して計算部分の所要時間を区別したい。",
+        "choices": [
+          "送料計算の開始と終了に合わせて独自のスパンを作る",
+          "HTTP のスパン名を送料計算に変える",
+          "アプリの起動時刻だけを記録する",
+          "同じトレースを二つの保存先に送る"
+        ],
+        "correct": 0,
+        "reasons": [
+          "業務処理の区間をコードで指定すれば、通信処理とは別に時間を記録できます。",
+          "名前を変えても測定区間は通信のままです。",
+          "個々の計算の開始と終了は分かりません。",
+          "出力先を増やしても未計装の区間は追加されません。"
+        ],
+        "reference": "https://opentelemetry.io/docs/concepts/instrumentation/"
+      },
+      {
+        "number": 27,
+        "category": "オブザーバビリティの基礎",
+        "prompt": "同時刻に複数の利用者が注文し、同じサービスから似た警告ログが出た。ある注文の特定のスパンに対応するログを絞り込むには、何を記録しておくとよいか。",
+        "choices": [
+          "サービス名だけ",
+          "その処理のトレース ID とスパン ID",
+          "ログの重要度だけ",
+          "秒単位の時刻だけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "同じサービスの別の要求も該当します。",
+          "同じ一連の要求の中で、どの処理から出たログかを関連付けられます。",
+          "同じ警告レベルの記録を区別できません。",
+          "同じ秒に並行する別の処理が含まれます。"
+        ],
+        "reference": "https://opentelemetry.io/docs/concepts/signals/logs/"
+      },
+      {
+        "number": 28,
+        "category": "OpenTelemetry APIとSDK",
+        "prompt": "受付サービスが在庫 API から同期的に応答を待つ。受付側の送信操作と在庫側の受信処理を記録するスパンの種類はどの組み合わせか。",
+        "choices": [
+          "受付側が SERVER、在庫側が CLIENT",
+          "両方とも INTERNAL",
+          "受付側が CLIENT、在庫側が SERVER",
+          "受付側が PRODUCER、在庫側が CONSUMER"
+        ],
+        "correct": 2,
+        "reasons": [
+          "この呼び出しにおける送信側と受信側が逆です。",
+          "サービスをまたぐ要求と応答の役割が表現されません。",
+          "要求を送る側と受けて処理する側の役割を表します。",
+          "メッセージの生成と後続処理を区別する場合の組み合わせです。"
+        ],
+        "reference": "https://opentelemetry.io/docs/concepts/signals/traces/"
+      },
+      {
+        "number": 29,
+        "category": "OpenTelemetry APIとSDK",
+        "prompt": "一つのスパンに「配送方法は店頭受取」という分類を持たせたい。処理の途中で起きた出来事ではなく、スパン全体の性質として記録する欄はどれか。",
+        "choices": [
+          "スパンの終了時刻",
+          "親スパン ID",
+          "スパン属性",
+          "スパンのステータス"
+        ],
+        "correct": 2,
+        "reasons": [
+          "処理が終わった時点を表す欄です。",
+          "呼び出し関係を示す識別子です。",
+          "処理を説明するキーと値を持たせられます。",
+          "処理の成否を表し、配送方法の分類には向きません。"
+        ],
+        "reference": "https://opentelemetry.io/docs/concepts/signals/traces/"
+      },
+      {
+        "number": 30,
+        "category": "OpenTelemetry APIとSDK",
+        "prompt": "アプリ内でメトリクスの計装を始める。MeterProvider から取得し、Counter や Histogram の作成に使うものはどれか。",
+        "choices": [
+          "Tracer",
+          "SpanContext",
+          "Resource",
+          "Meter"
+        ],
+        "correct": 3,
+        "reasons": [
+          "トレースのスパンを作るために使います。",
+          "スパンの識別情報などを伝えます。",
+          "データの発生元を記述します。",
+          "計測用の各種計器を作成する窓口です。"
+        ],
+        "reference": "https://opentelemetry.io/docs/concepts/signals/metrics/"
+      },
+      {
+        "number": 31,
+        "category": "OpenTelemetry APIとSDK",
+        "prompt": "外部ライブラリが現在の接続数を返す関数を提供している。接続の開始や終了には割り込めないため、収集時にその関数を呼び、その時点の値を報告したい。",
+        "choices": [
+          "ObservableGauge",
+          "同期 Counter に現在値を毎回加算する",
+          "同期 UpDownCounter に現在値を毎回加算する",
+          "要求時間の Histogram"
+        ],
+        "correct": 0,
+        "reasons": [
+          "コールバックを通して現在の値を観測できます。",
+          "同じ接続が残るたびに繰り返し足してしまいます。",
+          "現在値をそのまま増減量として扱うと累積してしまいます。",
+          "接続数の現在値と処理時間の分布は別の情報です。"
+        ],
+        "reference": "https://opentelemetry.io/docs/concepts/signals/metrics/"
+      },
+      {
+        "number": 32,
+        "category": "OpenTelemetry APIとSDK",
+        "prompt": "処理が終わるまで分からない合計時間やエラーの有無でトレースの採否を判断したい。判断に必要なスパンは収集できている。どの方式が適しているか。",
+        "choices": [
+          "ルートスパン開始時の固定確率サンプリング",
+          "テールサンプリング",
+          "送信先のラウンドロビン振り分け",
+          "計装コードを取り除く"
+        ],
+        "correct": 1,
+        "reasons": [
+          "開始時点では最終的な所要時間を評価できません。",
+          "処理の結果を見てから選べますが、判断までのデータ保持が必要です。",
+          "送信先を分けるだけでは処理結果による選別になりません。",
+          "判断に必要なスパン自体が得られなくなります。"
+        ],
+        "reference": "https://opentelemetry.io/docs/concepts/sampling/"
+      },
+      {
+        "number": 33,
+        "category": "OpenTelemetry APIとSDK",
+        "prompt": "同じアプリの中で二つの計装ライブラリがスパンを生成している。どのライブラリのどのバージョンが生成したかを表す仕組みはどれか。",
+        "choices": [
+          "サービスのインスタンス ID",
+          "Instrumentation Scope",
+          "トレース ID",
+          "スパンの所要時間"
+        ],
+        "correct": 1,
+        "reasons": [
+          "アプリの実行個体を識別しても、内部の計装ライブラリは区別できません。",
+          "計装を行うコードの名前やバージョンを識別できます。",
+          "一連の処理を識別するための値です。",
+          "生成元のライブラリの情報は含まれません。"
+        ],
+        "reference": "https://opentelemetry.io/docs/concepts/instrumentation-scope/"
+      },
+      {
+        "number": 34,
+        "category": "OpenTelemetry APIとSDK",
+        "prompt": "複数の言語で予約処理のトレースを実装する。TracerProvider から取得し、個々の処理を表すスパンを開始する API の役割はどれか。",
+        "choices": [
+          "Tracer",
+          "Meter",
+          "SpanExporter",
+          "Propagator"
+        ],
+        "correct": 0,
+        "reasons": [
+          "アプリがスパンを作成するためのインターフェースです。",
+          "メトリクスの計器を作成します。",
+          "記録されたスパンを出力する役割です。",
+          "通信をまたぐコンテキストの注入や抽出を担います。"
+        ],
+        "reference": "https://opentelemetry.io/docs/concepts/signals/traces/"
+      },
+      {
+        "number": 35,
+        "category": "OpenTelemetry Collector",
+        "prompt": "各アプリが共通の送信先にテレメトリーを送り、集約した場所で変換して保存先へ転送する。各ホストへの配置を必須にせず、独立した Collector 群を運用する方式はどれか。",
+        "choices": [
+          "アプリごとのサイドカーだけで直接保存先へ送る方式",
+          "各ホストのエージェントから個別に保存先へ直送する方式",
+          "アプリからバックエンドへ直接送る方式",
+          "ゲートウェイ方式"
+        ],
+        "correct": 3,
+        "reasons": [
+          "各アプリに隣接する構成で、共通の集約層がありません。",
+          "ホストごとに処理が分かれ、独立した集約層を通りません。",
+          "共通の Collector で変換する要件を満たしません。",
+          "複数の送信元から独立した Collector のサービスへ集約できます。"
+        ],
+        "reference": "https://opentelemetry.io/docs/collector/deployment/gateway/"
+      },
+      {
+        "number": 36,
+        "category": "OpenTelemetry Collector",
+        "prompt": "Collector の稼働確認用に、使用中の配布版が対応する health_check 拡張を定義した。どこでこの拡張を有効にするか。",
+        "choices": [
+          "メトリクス経路の processors",
+          "トレース経路の exporters",
+          "service.extensions",
+          "ログ経路の receivers"
+        ],
+        "correct": 2,
+        "reasons": [
+          "テレメトリーの処理段階であり、拡張の有効化欄ではありません。",
+          "トレースの送信先を指定する欄です。",
+          "拡張の定義をサービスから参照して有効にします。",
+          "ログを取り込む受け口を選ぶ欄です。"
+        ],
+        "reference": "https://opentelemetry.io/docs/collector/configuration/"
+      },
+      {
+        "number": 37,
+        "category": "OpenTelemetry Collector",
+        "prompt": "同じ Collector がトレースとメトリクスを受信する。トレースだけ加工し、メトリクスは加工せずに送るにはどうするか。",
+        "choices": [
+          "一つのトレース経路に両方の種類を混ぜる",
+          "両方の経路に同じ全件加工処理を置く",
+          "シグナル別に経路を分け、トレース経路だけに加工用 Processor を置く",
+          "メトリクスの受信を無効にする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "各パイプラインが扱うシグナルの種類は一つです。",
+          "加工しないはずのメトリクスにも適用されます。",
+          "経路ごとに対象シグナルと処理段階を指定できます。",
+          "加工せずに送るべきデータまで届きません。"
+        ],
+        "reference": "https://opentelemetry.io/docs/collector/architecture/"
+      },
+      {
+        "number": 38,
+        "category": "OpenTelemetry Collector",
+        "prompt": "テールサンプリングを行う Collector を複数台に増やす。同じトレースのスパンを別々の台に送ると判断に必要な情報が分散する。適した振り分けの基準はどれか。",
+        "choices": [
+          "スパン ID",
+          "到着した時刻の秒数",
+          "スパンごとに独立した乱数",
+          "トレース ID"
+        ],
+        "correct": 3,
+        "reasons": [
+          "同じトレースでもスパンごとに ID が異なります。",
+          "秒をまたぐ処理のスパンが分散します。",
+          "関連するスパンが同じ受け手に届く保証がありません。",
+          "同じトレースのスパンを同じ判断先に集められます。"
+        ],
+        "reference": "https://opentelemetry.io/docs/collector/scaling/"
+      },
+      {
+        "number": 39,
+        "category": "パイプラインの保守とデバッグ",
+        "prompt": "Collector の受信件数は通常どおりだが、送信キューが増え、送信失敗も続く。最初に確認する内容はどれか。",
+        "choices": [
+          "アプリのスパン名の文字数だけ",
+          "Exporter のエラー記録と送信先の受け入れ状況",
+          "ダッシュボードの表示期間だけ",
+          "受信件数だけを再確認し正常と判断する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "キューの増加と送信失敗の理由を直接確認できません。",
+          "受信後の送信段階で滞っている可能性があり、宛先の応答などが手掛かりになります。",
+          "表示期間を変えるだけでは送信失敗の原因を特定できません。",
+          "受信に成功しても保存先まで届いたとは限りません。"
+        ],
+        "reference": "https://opentelemetry.io/docs/collector/troubleshooting/"
+      },
+      {
+        "number": 40,
+        "category": "パイプラインの保守とデバッグ",
+        "prompt": "同じ HTTP 要求がサービス境界で二つの独立したトレースに分かれた。両側とも W3C Trace Context を使う想定である。検証用の要求で最初に照合する箇所はどれか。",
+        "choices": [
+          "送信側が注入した traceparent と、受信側が取り出したトレース ID",
+          "二つのサービスの表示名が同じか",
+          "両側で記録した処理時間が等しいか",
+          "メトリクスの集計周期が同じか"
+        ],
+        "correct": 0,
+        "reasons": [
+          "伝搬情報が境界で失われたか、受信側で引き継げたかを切り分けられます。",
+          "異なるサービス名でも一つのトレースにできます。",
+          "通信などが含まれるため時間が異なっても正常です。",
+          "数値の集計間隔はトレースの親子関係を決めません。"
+        ],
+        "reference": "https://opentelemetry.io/docs/concepts/context-propagation/"
       }
     ]
   }
