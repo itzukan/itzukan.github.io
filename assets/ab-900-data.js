@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "経理の利用率は60％です。"
         ],
         "reference": "https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage?view=o365-worldwide"
+      },
+      {
+        "number": 61,
+        "category": "Microsoft 365サービスの基本機能と管理対象",
+        "prompt": "社内のTeams研修資料を来月の機能変更に合わせて更新します。自社向けの展開予定や事前に必要な対応をMicrosoft 365管理センターで確認する場所は？",
+        "choices": [
+          "サービス正常性",
+          "メッセージセンター",
+          "アクティブなユーザー",
+          "請求書の一覧"
+        ],
+        "correct": 1,
+        "reasons": [
+          "主にサービス障害や復旧状況を確認する場所です。",
+          "組織に関係する変更予定や管理者に必要な対応を確認できます。",
+          "利用者のアカウント管理が目的です。",
+          "料金の明細から機能の展開予定は分かりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/message-center"
+      },
+      {
+        "number": 62,
+        "category": "Microsoft 365サービスの基本機能と管理対象",
+        "prompt": "営業チームの既存メンバーのうち3人だけで人事評価を相談します。別チームは作らず、親チーム外の人は参加させないチャネルの種類は？",
+        "choices": [
+          "標準チャネル",
+          "共有チャネル",
+          "プライベートチャネル",
+          "会議チャット"
+        ],
+        "correct": 2,
+        "reasons": [
+          "親チーム全員が参加できます。",
+          "親チーム外の人にも参加範囲を広げられる種類です。",
+          "親チームのメンバーの一部だけを指定できます。",
+          "チーム内に作るチャネルではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/microsoftteams/private-channels"
+      },
+      {
+        "number": 63,
+        "category": "Microsoft 365サービスの基本機能と管理対象",
+        "prompt": "外部の印刷会社の担当者を社内のExchangeアドレス帳から選びたい。メールは相手の既存アドレスで受信し、自社のサインイン用アカウントは不要です。登録するのは？",
+        "choices": [
+          "メール連絡先",
+          "メールユーザー",
+          "会議室メールボックス",
+          "共有メールボックス"
+        ],
+        "correct": 0,
+        "reasons": [
+          "外部アドレスを持ち、自社のユーザーアカウントは持ちません。",
+          "外部アドレスに加えて組織のアカウントを持ちます。",
+          "施設の予約に使います。",
+          "組織側に共同利用の受信箱を用意します。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/exchange/recipients-in-exchange-online/manage-mail-contacts"
+      },
+      {
+        "number": 64,
+        "category": "Microsoft 365サービスの基本機能と管理対象",
+        "prompt": "Microsoft 365グループに接続していないSharePointコミュニケーションサイトです。記事を掲載・修正する広報担当に、権限管理まで任せず、標準の編集権限を与えるグループは？",
+        "choices": [
+          "サイトの閲覧者",
+          "サイトの所有者",
+          "メール配布リスト",
+          "サイトのメンバー"
+        ],
+        "correct": 3,
+        "reasons": [
+          "通常は読み取りのみです。",
+          "フルコントロールまで与えてしまいます。",
+          "メールの配信先で、サイトの編集権限を付与するグループではありません。",
+          "標準でコンテンツの編集ができます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/sharepoint/modern-experience-sharing-permissions"
+      },
+      {
+        "number": 65,
+        "category": "Microsoft 365サービスの基本機能と管理対象",
+        "prompt": "本人確認にパスワードと別の種類の要素を組み合わせます。知識と所持の2種類を使う例は？",
+        "choices": [
+          "パスワードと別の暗証番号",
+          "パスワードと登録済みスマホの認証アプリによる承認",
+          "パスワードと社員番号の入力",
+          "パスワードの再入力"
+        ],
+        "correct": 1,
+        "reasons": [
+          "両方とも知識です。",
+          "知っている情報と登録端末の所持を組み合わせます。",
+          "社員番号は識別情報で、所持の証明にはなりません。",
+          "同じ要素を繰り返しています。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-methods"
+      },
+      {
+        "number": 66,
+        "category": "Microsoft 365サービスの基本機能と管理対象",
+        "prompt": "Defender XDRでメールと端末に関係する複数のアラートが一つの事象にまとめられました。関連する資産と対応状況をまとめて確認する単位は？",
+        "choices": [
+          "個別アラートの件名",
+          "端末の機種名",
+          "ライセンスの種類",
+          "インシデント"
+        ],
+        "correct": 3,
+        "reasons": [
+          "一つの検出の表題だけでは全体を追えません。",
+          "機器の属性で、事象のまとまりではありません。",
+          "利用できる機能を決める情報です。",
+          "関連するアラートや証拠をまとめて扱えます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/defender-xdr/incidents-overview"
+      },
+      {
+        "number": 67,
+        "category": "Microsoft 365サービスの基本機能と管理対象",
+        "prompt": "Microsoft Entraで昨日、研修グループのメンバーを変更した管理者と変更時刻を調べます。ディレクトリ操作を直接記録するものは？",
+        "choices": [
+          "サインインログ",
+          "現在のメンバー一覧",
+          "Entraの監査ログ",
+          "Identity Secure Score"
+        ],
+        "correct": 2,
+        "reasons": [
+          "認証結果だけではメンバー変更の実行者を確定できません。",
+          "現状だけでは変更の時刻は分かりません。",
+          "グループ変更などの操作と実行者を記録します。",
+          "対策状況を評価する指標です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-audit-logs"
+      },
+      {
+        "number": 68,
+        "category": "データ保護とガバナンス",
+        "prompt": "社内の提案書は形式も言い回しも異なり、固定の識別番号がありません。該当する文書と該当しない文書の例から内容の特徴を学ばせるPurviewの機能は？",
+        "choices": [
+          "固定の文字列との完全一致",
+          "トレーニング可能な分類子",
+          "保存期間の指定",
+          "監査ログの検索"
+        ],
+        "correct": 1,
+        "reasons": [
+          "表現が異なる文書を例から学習しません。",
+          "正例と負例を使って文書の分類を学習できます。",
+          "いつまで残すかを決める設定です。",
+          "操作履歴を調べる機能です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/purview/classifier-learn-about"
+      },
+      {
+        "number": 69,
+        "category": "データ保護とガバナンス",
+        "prompt": "架空の社員台帳と照合し、社員番号と氏名が同じレコードに登録されている組合せを検出したい。番号の桁数だけでは誤検出が多い場合に適した機能は？",
+        "choices": [
+          "完全データ一致（EDM）を使う機密情報の種類",
+          "数字の桁数だけを照合する規則",
+          "ファイル拡張子の判定",
+          "共有リンクの有効期限"
+        ],
+        "correct": 0,
+        "reasons": [
+          "登録済みのデータと複数の項目を照合できます。",
+          "台帳にない候補も拾います。",
+          "文書内の社員情報を照合できません。",
+          "リンクを使える期間の管理です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/purview/sit-learn-about-exact-data-match-based-sits"
+      },
+      {
+        "number": 70,
+        "category": "データ保護とガバナンス",
+        "prompt": "Wordで機密度の高いラベルを低いものに変える際、利用者に理由を記録してもらいます。変更自体は許可します。使う設定は？",
+        "choices": [
+          "新規文書に既定ラベルを付けるだけ",
+          "ラベルの格下げ時に理由を求める",
+          "ラベルの指定を必須にするだけ",
+          "ページに透かしを付けるだけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "最初の分類を決めても変更理由は求めません。",
+          "変更の根拠を入力してもらえます。",
+          "ラベルが付いていても格下げの理由は残りません。",
+          "視覚的な表示で、変更理由の収集ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/purview/sensitivity-labels-office-apps"
+      },
+      {
+        "number": 71,
+        "category": "データ保護とガバナンス",
+        "prompt": "社員ごとに入社時期が違います。人事文書を退職日から5年間残す社内ルールです。退職の登録を起点にできる方法は？",
+        "choices": [
+          "文書の作成から5年",
+          "最後の編集から5年",
+          "入社時のラベル付与から5年",
+          "退職をイベントとして扱うイベントベースの保持"
+        ],
+        "correct": 3,
+        "reasons": [
+          "退職前に満了する可能性があります。",
+          "編集日と退職日は一致するとは限りません。",
+          "在籍期間が長いと退職日を基準にできません。",
+          "文書の作成とは別の業務上の出来事から期間を数えられます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/purview/event-driven-retention"
+      },
+      {
+        "number": 72,
+        "category": "データ保護とガバナンス",
+        "prompt": "SharePoint文書を最終更新から3年間保持する設定です。作成から2年後に一度だけ更新しました。他の保持指定はありません。更新後の保持期間の起点は？",
+        "choices": [
+          "2年後の更新日",
+          "最初の作成日",
+          "最後に読んだ日",
+          "担当者の異動日"
+        ],
+        "correct": 0,
+        "reasons": [
+          "最終更新を基準にした設定なので更新時に期間が再計算されます。",
+          "作成を基準にした場合の起点です。",
+          "閲覧しただけでは最終更新日は変わりません。",
+          "人事イベントはこの設定の起点ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/purview/retention-settings"
+      },
+      {
+        "number": 73,
+        "category": "データ保護とガバナンス",
+        "prompt": "研究資料の保持期間が満了した後、担当者が内容を見て廃棄するか延長するか判断します。保持ラベルの満了時の動作として選ぶのは？",
+        "choices": [
+          "自動削除する",
+          "何もしない",
+          "廃棄レビューを開始する",
+          "作成時に透かしを入れる"
+        ],
+        "correct": 2,
+        "reasons": [
+          "個別の確認を挟みません。",
+          "レビューの依頼が始まりません。",
+          "指定されたレビュー担当者に判断を委ねられます。",
+          "満了時の判断とは関係ありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/purview/disposition"
+      },
+      {
+        "number": 74,
+        "category": "データ保護とガバナンス",
+        "prompt": "コミュニケーションコンプライアンスのレビューで、調査対象者の氏名を通常の確認画面では伏せ、先入観を減らしたい。適切な機能は？",
+        "choices": [
+          "ユーザー名の仮名化",
+          "メッセージの抽出率を下げる",
+          "対象期間を短くする",
+          "通知をまとめて送る"
+        ],
+        "correct": 0,
+        "reasons": [
+          "本人の識別情報の表示を抑えて内容を確認できます。",
+          "件数を減らしても氏名の表示は変わりません。",
+          "時期の絞り込みと匿名性は別です。",
+          "通知頻度は氏名を伏せる設定ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/purview/communication-compliance"
+      },
+      {
+        "number": 75,
+        "category": "データ保護とガバナンス",
+        "prompt": "社内調査の対象となるメールを、調査終了まで保全します。担当者が検索結果を確認するだけでは足りません。対象ケースで設定するものは？",
+        "choices": [
+          "検索条件を保存するだけ",
+          "監査ログの表示順を変更する",
+          "電子情報開示の保留",
+          "対象者にフラグ付きメールを送る"
+        ],
+        "correct": 2,
+        "reasons": [
+          "検索の再利用だけでは元のメールを保全できません。",
+          "操作記録の見せ方を変えるだけです。",
+          "対象のコンテンツを調査用に保持できます。",
+          "依頼の連絡だけでは保持を強制できません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/purview/ediscovery-create-holds"
+      },
+      {
+        "number": 76,
+        "category": "Copilotとエージェントの管理",
+        "prompt": "同じ営業担当者が同じ日に、社内の会議記録を使って回答してほしいと依頼します。Web検索だけの回答と区別するため、管理者が確認すべき利用条件は？",
+        "choices": [
+          "ブラウザーの表示言語だけ",
+          "業務データを参照できる利用形態で、当人が会議記録を読めること",
+          "会議の参加者数だけ",
+          "依頼文の文字数だけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "言語を変えても参照できる情報源は増えません。",
+          "組織データを根拠にする機能と利用者のアクセス権の両方が必要です。",
+          "人数では記録へのアクセス可否は決まりません。",
+          "依頼文を長くしても参照対象は保証されません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-architecture"
+      },
+      {
+        "number": 77,
+        "category": "Copilotとエージェントの管理",
+        "prompt": "Copilot利用レポートの最終アクティビティ日が、ある社員について6月8日でした。この日付だけから判断できるのは？",
+        "choices": [
+          "初めてライセンスを割り当てた日",
+          "毎日使い始めた日",
+          "最後にCopilotの回答が正しかった日",
+          "レポートに記録された直近の対象操作の日"
+        ],
+        "correct": 3,
+        "reasons": [
+          "利用日と割り当て日は異なります。",
+          "一つの日付から継続頻度は判断できません。",
+          "回答の正確さを測る項目ではありません。",
+          "直近の利用日を表す項目です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage"
+      },
+      {
+        "number": 78,
+        "category": "Copilotとエージェントの管理",
+        "prompt": "承認済みのエージェントを、利用者が自分で探して追加する手間を省くため、対象部門に管理者がまとめて導入します。対応する管理操作は？",
+        "choices": [
+          "カタログで利用可能にするだけ",
+          "エージェントの説明を更新する",
+          "対象グループを指定して展開する",
+          "利用状況レポートを出力する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "発見可能にするだけでは各利用者への導入は保証されません。",
+          "利用方法の説明が変わるだけです。",
+          "管理者が対象者に配布できます。",
+          "利用実績の確認で、配布ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/microsoft-365/copilot/agent-essentials/m365-agents-admin-guide"
+      },
+      {
+        "number": 79,
+        "category": "Copilotとエージェントの管理",
+        "prompt": "Agent Builderで、社内FAQの承認済み資料を優先したい。「指定されたソースのみを使用する」を選べば、一般知識が回答に含まれないと保証できますか？",
+        "choices": [
+          "保証できるので回答の確認を終了する",
+          "設定すると資料の閲覧権限も全員に付く",
+          "設定すると資料が自動的に最新版に書き換わる",
+          "保証できないので、根拠資料と回答を照合して評価する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "情報源の優先と一般知識の完全な排除は異なります。",
+          "情報源の設定は資料の権限を付与しません。",
+          "情報源を選んでも原本は更新されません。",
+          "指定した情報源を優先しても、モデルの一般知識を完全に遮断する設定ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agent-builder-add-knowledge"
+      },
+      {
+        "number": 80,
+        "category": "Copilotとエージェントの管理",
+        "prompt": "Copilotの対象機能について、利用量にかかわらず契約期間中は一定人数分の月額を見積もりたい。対象者全員が日常的に使い、追加の従量課金機能は使いません。合う方式は？",
+        "choices": [
+          "ユーザーごとの月額ライセンス",
+          "実際の利用量に応じた従量課金",
+          "月ごとの利用レポートの出力だけ",
+          "部署別の費用集計だけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "対象人数と月額単価から基本費用を見積もれます。",
+          "利用量によって費用が変わります。",
+          "実績の把握で、料金方式を固定する設定ではありません。",
+          "集計単位を変えても契約方式は変わりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-licensing"
       }
     ]
   }
