@@ -1520,6 +1520,386 @@ window.itzukanIpaEditions = {
           "保守終了後も通知が戻りません。"
         ],
         "reference": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-processing-rules"
+      },
+      {
+        "number": 81,
+        "category": "ストレージ",
+        "prompt": "商品画像のBlobコンテナーを誤って丸ごと削除した場合、14日間はコンテナーと中身をまとめて戻せるようにしたい。事前に何を設定する？",
+        "choices": [
+          "Blobのバージョン管理だけを有効にする",
+          "コンテナーの論理的な削除を有効にし、保持期間を14日にする",
+          "アクセス層をクールに変更する",
+          "ゾーン冗長ストレージにする"
+        ],
+        "correct": 1,
+        "reasons": [
+          "個々のBlobの以前の版を管理する機能で、コンテナー自体の削除には対応しません。",
+          "保持期間内なら削除時点のコンテナーとその内容を復元できます。",
+          "アクセス層は保存と読み出しのコストに関わる設定です。",
+          "ゾーン障害に備える複製にも削除が反映されるため、誤削除への対策は別に必要です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/storage/blobs/soft-delete-container-overview"
+      },
+      {
+        "number": 82,
+        "category": "AzureのIDとガバナンスの管理",
+        "prompt": "許可リージョンと必須タグなど複数のAzure Policy定義を、共通の基準としてまとめて割り当てたい。何を作る？",
+        "choices": [
+          "リソースグループ",
+          "管理グループ",
+          "アクショングループ",
+          "イニシアチブ"
+        ],
+        "correct": 3,
+        "reasons": [
+          "まとめる対象はリソースです。",
+          "サブスクリプションを階層化します。",
+          "通知先や自動処理をまとめます。",
+          "関連する複数のポリシー定義を一つの集合として扱えます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/governance/policy/overview"
+      },
+      {
+        "number": 83,
+        "category": "AzureのIDとガバナンスの管理",
+        "prompt": "タグを補うModifyポリシーを割り当てた。以前から存在する対象リソースは非準拠と判定されたままです。必要な権限を持つマネージドIDがある場合、既存分をまとめて直すには？",
+        "choices": [
+          "修復タスクを作成する",
+          "評価だけを再実行する",
+          "非準拠の一覧を出力する",
+          "効果をAuditに変える"
+        ],
+        "correct": 0,
+        "reasons": [
+          "既存の非準拠リソースに対し、指定した変更を実行できます。",
+          "再評価だけでは既存タグを補いません。",
+          "対象の特定はできますが値は変わりません。",
+          "記録が目的となり、タグを追加しません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/governance/policy/how-to/remediate-resources"
+      },
+      {
+        "number": 84,
+        "category": "AzureのIDとガバナンスの管理",
+        "prompt": "同じサブスクリプションに開発用と本番用のリソースグループがある。今後追加するものも含め、開発用の全リソースだけを閲覧してもらいたい。閲覧者ロールの割り当て先は？",
+        "choices": [
+          "サブスクリプション",
+          "現在の開発用VMだけ",
+          "開発用リソースグループ",
+          "上位の管理グループ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "本番用まで含まれます。",
+          "将来のリソースやVM以外が対象外です。",
+          "配下の現在と将来のリソースに権限が継承されます。",
+          "他のサブスクリプションにも及び得ます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/role-based-access-control/scope-overview"
+      },
+      {
+        "number": 85,
+        "category": "AzureのIDとガバナンスの管理",
+        "prompt": "運用担当者にテスト用リソースグループで各種リソースの作成と変更を任せる。Azure RBACのロール割り当てを管理する権限は不要。汎用ロールでどれが合う？",
+        "choices": [
+          "所有者",
+          "閲覧者",
+          "共同作成者",
+          "ユーザーアクセス管理者"
+        ],
+        "correct": 2,
+        "reasons": [
+          "アクセス管理も許可するため広すぎます。",
+          "リソースを作成できません。",
+          "リソース管理を許可し、Azure RBACのロール割り当て管理は含みません。",
+          "アクセス管理が主目的で、求める業務と逆です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles"
+      },
+      {
+        "number": 86,
+        "category": "AzureのIDとガバナンスの管理",
+        "prompt": "会社が許可したリージョン以外では、新規リソース作成を要求時点で止めたい。Azure Policyのどの効果を使う？",
+        "choices": [
+          "Deny",
+          "Audit",
+          "Disabled",
+          "Append"
+        ],
+        "correct": 0,
+        "reasons": [
+          "条件に合致した作成要求を拒否します。",
+          "違反を記録しますが作成を阻止しません。",
+          "そのポリシーの評価を無効にします。",
+          "要求に項目を追加する用途で、許可地域を判定して拒否する専用の効果ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/governance/policy/overview"
+      },
+      {
+        "number": 87,
+        "category": "ストレージ",
+        "prompt": "月に数回しか読まない報告書を半年間保存する。読み出しは即時で、ホットより保管料を抑えたい。標準のブロックBlobで選ぶ層は？",
+        "choices": [
+          "アーカイブ",
+          "クール",
+          "ホット",
+          "PremiumのページBlob"
+        ],
+        "correct": 1,
+        "reasons": [
+          "読み出す前にオンライン層への復元が必要です。",
+          "アクセス頻度が低くてもオンラインで読み出せます。",
+          "頻繁な読み書きを想定し、保管料削減の条件に合いません。",
+          "対象のブロックBlobのアクセス層ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview"
+      },
+      {
+        "number": 88,
+        "category": "ストレージ",
+        "prompt": "社内の承認済みサービスが、特定のBlobを短時間だけ読めるSASを発行する。アカウントキーを使わず、Microsoft Entraの資格情報を基に署名したい。どの方式？",
+        "choices": [
+          "アカウントSAS",
+          "サービスSAS",
+          "格納されているアクセスポリシーだけ",
+          "ユーザー委任SAS"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ストレージアカウントキーで署名します。",
+          "サービスSASの署名にはアカウントキーを使います。",
+          "アクセス条件を管理しますが、署名用の資格情報ではありません。",
+          "Entraで取得するユーザー委任キーで署名します。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blob-user-delegation-sas-create-cli"
+      },
+      {
+        "number": 89,
+        "category": "ストレージ",
+        "prompt": "別リージョンに非同期複製し、通常時にもセカンダリから読みたい。プライマリ側は単一データセンター内でのローカル冗長とする。該当する構成は？",
+        "choices": [
+          "RA-GRS",
+          "GRS",
+          "RA-GZRS",
+          "LRS"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ローカル冗長のプライマリと読み取り可能な別リージョンを組み合わせます。",
+          "通常時のセカンダリ読み取りがありません。",
+          "プライマリは複数のゾーンに分散します。",
+          "別リージョンへの複製がありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy"
+      },
+      {
+        "number": 90,
+        "category": "コンピューティング",
+        "prompt": "同じBicepファイルを検証と本番で使い、VMのサイズだけをデプロイ時に外から渡したい。サイズの受け口にする宣言は？",
+        "choices": [
+          "var",
+          "param",
+          "output",
+          "resource"
+        ],
+        "correct": 1,
+        "reasons": [
+          "テンプレート内の式から値を決めます。",
+          "デプロイ時の入力値を定義します。",
+          "デプロイの結果を返します。",
+          "作成するリソースなどを表します。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/parameters"
+      },
+      {
+        "number": 91,
+        "category": "コンピューティング",
+        "prompt": "Bicepで作ったストレージアカウントの公開エンドポイントを、デプロイ結果から別の担当者が確認できるようにしたい。秘密情報は含めない。使う宣言は？",
+        "choices": [
+          "param",
+          "var",
+          "targetScope",
+          "output"
+        ],
+        "correct": 3,
+        "reasons": [
+          "呼び出し側から受け取る値です。",
+          "テンプレート内の変数だけでは結果に公開されません。",
+          "デプロイ先の範囲を指定します。",
+          "作成結果から取得した値をデプロイの出力にできます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/outputs"
+      },
+      {
+        "number": 92,
+        "category": "コンピューティング",
+        "prompt": "可用性セット内のVMを、計画メンテナンスで同時に再起動されない単位に分ける仕組みは？",
+        "choices": [
+          "障害ドメイン",
+          "リソースグループ",
+          "更新ドメイン",
+          "近接配置グループ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "電源やネットワーク機器を共有する物理的な障害範囲です。",
+          "管理上の分類で再起動の順序を決めません。",
+          "計画メンテナンス時に一緒に更新される単位です。",
+          "物理的な距離を近づけるための指定です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview"
+      },
+      {
+        "number": 93,
+        "category": "コンピューティング",
+        "prompt": "Azure Container Appsの稼働中のリビジョンで、夜間に要求がなくてもレプリカを最低2個維持したい。どの設定を2にする？",
+        "choices": [
+          "最大レプリカ数",
+          "同時HTTP要求数のしきい値",
+          "リビジョンの保存数",
+          "最小レプリカ数"
+        ],
+        "correct": 3,
+        "reasons": [
+          "増えるときの上限だけを制限します。",
+          "負荷に応じて増減する基準で、最低数を保証しません。",
+          "過去の版の保持と稼働レプリカ数は別です。",
+          "負荷が下がっても自動スケールでこの数を下回らないようにします。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/container-apps/scale-app"
+      },
+      {
+        "number": 94,
+        "category": "コンピューティング",
+        "prompt": "専用のApp Serviceプランで、VMの性能は変えずにインスタンスを2台から4台に増やす。この変更の呼び方は？",
+        "choices": [
+          "スケールアップ",
+          "スケールイン",
+          "スケールアウト",
+          "スロットの交換"
+        ],
+        "correct": 2,
+        "reasons": [
+          "1台あたりの性能を上げます。",
+          "台数を減らします。",
+          "同じ処理を担うインスタンスの数を増やします。",
+          "アプリの公開版を入れ替えます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/app-service/overview-hosting-plans"
+      },
+      {
+        "number": 95,
+        "category": "仮想ネットワーク",
+        "prompt": "Azureの通常のIPv4サブネットを/27で作成した。Azureの予約分以外は未使用です。リソースに割り当て可能なIPアドレスは最大いくつ？",
+        "choices": [
+          "32個",
+          "27個",
+          "30個",
+          "28個"
+        ],
+        "correct": 1,
+        "reasons": [
+          "予約分を含んだ総数です。",
+          "全32個から先頭4個と末尾1個を除きます。",
+          "先頭と末尾だけを除いた数で、Azureの予約分が不足します。",
+          "先頭4個に加え末尾の1個も予約されます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq"
+      },
+      {
+        "number": 96,
+        "category": "仮想ネットワーク",
+        "prompt": "Azure DNSの同じAレコードセットに2個のIPv4アドレスがある。片方だけTTLを短くできる？",
+        "choices": [
+          "できない。TTLはレコードセット単位",
+          "できる。各IPに秒数を設定する",
+          "できる。登録順を変更する",
+          "できない。ゾーン全体が必ず同じTTL"
+        ],
+        "correct": 0,
+        "reasons": [
+          "同じセットの全レコードは共通のTTLを使います。",
+          "個別の値にTTLは指定しません。",
+          "並び順ではキャッシュ期間は変わりません。",
+          "別のレコードセットでは個別に設定できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/dns/dns-zones-records"
+      },
+      {
+        "number": 97,
+        "category": "仮想ネットワーク",
+        "prompt": "Azure DNSのゾーンがaobane.exampleで、wwwなどの接頭辞を付けずaobane.example自体のAレコードを登録する。相対名で頂点を表す記号は？",
+        "choices": [
+          "www",
+          "*",
+          "@",
+          "aobane"
+        ],
+        "correct": 2,
+        "reasons": [
+          "www.aobane.exampleを表します。",
+          "ワイルドカードであり、頂点そのものではありません。",
+          "ゾーンの頂点を表します。",
+          "相対名ではaobane.aobane.exampleになります。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/dns/dns-zones-records"
+      },
+      {
+        "number": 98,
+        "category": "監視と保守",
+        "prompt": "Azure VMのサイズ変更が行われた時刻と、変更要求を送ったアカウントを翌日に調べたい。最初に確認する記録は？",
+        "choices": [
+          "CPU使用率",
+          "Azureアクティビティログ",
+          "ゲストOSのアプリケーションログ",
+          "バックアップの復元ポイント"
+        ],
+        "correct": 1,
+        "reasons": [
+          "負荷の推移から操作したアカウントは特定できません。",
+          "管理操作の時刻や呼び出し元を調べられます。",
+          "Azure管理操作の記録先とは異なります。",
+          "以前の状態を復元するためのものです。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/azure-monitor/platform/activity-log"
+      },
+      {
+        "number": 99,
+        "category": "監視と保守",
+        "prompt": "選択したAzureサービスとリージョンで、自社のサブスクリプションに影響する計画メンテナンスの通知を受けたい。どのアラートが適切？",
+        "choices": [
+          "Service Healthアラート",
+          "Resource Healthアラート",
+          "CPU使用率アラート",
+          "予算アラート"
+        ],
+        "correct": 0,
+        "reasons": [
+          "利用中のサービスに関係する計画メンテナンスなどを通知できます。",
+          "個別リソースの正常性の変化が対象です。",
+          "負荷の変化だけでは予定を把握できません。",
+          "費用に関する通知です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-types"
+      },
+      {
+        "number": 100,
+        "category": "監視と保守",
+        "prompt": "管理操作の確認会が半年ごとにある。エクスポート未設定のAzureアクティビティログを標準のまま使うと、半年前の操作を調べられる？",
+        "choices": [
+          "既定で1年間残る",
+          "対象のVMが残っていれば無期限に読める",
+          "確認会当日に転送を始めれば過去半年分が戻る",
+          "標準保持は90日なので、事前に長期保存先へエクスポートする"
+        ],
+        "correct": 3,
+        "reasons": [
+          "標準の保持期間は1年より短くなっています。",
+          "リソースの存続期間とログの保持期間は別です。",
+          "標準期間を過ぎて削除された記録は転送で戻りません。",
+          "半年分を残すには標準期間を超える保存が必要です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/azure-monitor/platform/activity-log"
       }
     ]
   }
