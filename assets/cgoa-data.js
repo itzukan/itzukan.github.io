@@ -1520,6 +1520,386 @@ window.itzukanIpaEditions = {
           "反映後に正常性を確認する対象を指定する。"
         ],
         "reference": "https://fluxcd.io/flux/components/kustomize/kustomizations/"
+      },
+      {
+        "number": 81,
+        "category": "関連実務",
+        "prompt": "GitHub の保護ブランチで、マージ前に取り込み先の最新の変更を反映する設定を有効にした。検査が通った後で main に別の変更が入った。今回の変更案はどう扱うか。",
+        "choices": [
+          "変更案を最新の main に追従させ、必要な検査結果を改めて確認する",
+          "以前の検査に合格していれば追従しなくてよい",
+          "main の変更内容は説明欄に書くだけでよい",
+          "レビュー担当者を増やせば追従済みになる"
+        ],
+        "correct": 0,
+        "reasons": [
+          "厳格な設定では取り込み先に対して最新であることも条件になる。",
+          "過去の検査結果だけでは最新の組み合わせを確認できない。",
+          "説明の更新はブランチの内容に反映されない。",
+          "レビュー人数とブランチの更新状態は別の条件だ。"
+        ],
+        "reference": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"
+      },
+      {
+        "number": 82,
+        "category": "GitOps の用語",
+        "prompt": "Flux の設計資料で、望ましい状態の取得元と取得する版の条件をひとまとめに表す用語はどれか。",
+        "choices": [
+          "Artifact",
+          "Source",
+          "Health",
+          "レビュー"
+        ],
+        "correct": 1,
+        "reasons": [
+          "取得処理で生成された成果物だ。",
+          "設定の所在と取得条件を定義する。",
+          "対象が正常に動くかを表す観点だ。",
+          "変更案を人が確認する工程だ。"
+        ],
+        "reference": "https://fluxcd.io/flux/concepts/"
+      },
+      {
+        "number": 83,
+        "category": "GitOps の用語",
+        "prompt": "Flux で設定を取得した後、別のコンポーネントがその内容を使って反映処理を行う。取得側から渡される成果物を何と呼ぶか。",
+        "choices": [
+          "Receiver",
+          "Interval",
+          "Artifact",
+          "Digest"
+        ],
+        "correct": 2,
+        "reasons": [
+          "外部からの通知を受け取る役割だ。",
+          "確認の間隔を表す。",
+          "取得した内容を後続の処理が利用できる形にしたものだ。",
+          "内容を識別する値であり、ファイル群そのものではない。"
+        ],
+        "reference": "https://fluxcd.io/flux/concepts/"
+      },
+      {
+        "number": 84,
+        "category": "GitOps の用語",
+        "prompt": "新しいクラスタに Flux 自身の構成を導入し、以降はその設定も GitOps で管理するための初期設定を何と呼ぶか。",
+        "choices": [
+          "ドリフト",
+          "レビュー",
+          "ロールバック",
+          "ブートストラップ"
+        ],
+        "correct": 3,
+        "reasons": [
+          "実際の状態が目標から離れる現象だ。",
+          "変更内容を評価する作業だ。",
+          "以前の状態へ戻す処理だ。",
+          "管理を始めるためのコンポーネントと同期の仕組みを用意する。"
+        ],
+        "reference": "https://fluxcd.io/flux/concepts/"
+      },
+      {
+        "number": 85,
+        "category": "GitOps の用語",
+        "prompt": "複数のコントローラーや組み合わせ可能な API など、Flux の構成管理を支える道具の集合を指す名前はどれか。",
+        "choices": [
+          "GitOps Toolkit",
+          "GitRepository",
+          "HelmRelease",
+          "Kustomization"
+        ],
+        "correct": 0,
+        "reasons": [
+          "専門のツールやコントローラー、API などの総称だ。",
+          "取得元を定義する個別のリソースだ。",
+          "個別の Helm リリースの目標を表す。",
+          "適用対象のリソース群を扱う定義だ。"
+        ],
+        "reference": "https://fluxcd.io/flux/concepts/"
+      },
+      {
+        "number": 86,
+        "category": "GitOps の原則",
+        "prompt": "夜間の設定変更が承認された。端末は朝まで停止するため、変更時には設定を受け取れない。起動後の自動取得に必要な前提はどれか。",
+        "choices": [
+          "変更時だけ内容を含む一回限りの通知を送る",
+          "停止中の端末を同期成功として記録する",
+          "承認時刻だけを端末に残す",
+          "起動後もエージェントが保存先の目標を参照できる"
+        ],
+        "correct": 3,
+        "reasons": [
+          "端末が停止している間の通知を取り逃す。",
+          "記録だけでは内容を受け取れない。",
+          "時刻から目標の内容を復元できない。",
+          "変更時刻に依存せず承認済みの宣言を取得できる。"
+        ],
+        "reference": "https://github.com/open-gitops/documents/blob/main/GLOSSARY.md"
+      },
+      {
+        "number": 87,
+        "category": "GitOps の原則",
+        "prompt": "注文処理の目標は毎分の処理能力を一定以上にすることだ。基盤が必要な台数を計算する前提で、実現方法を基盤に任せる宣言はどれか。",
+        "choices": [
+          "朝9時にサーバーを二つ追加する",
+          "負荷表を開いて担当者に電話する",
+          "毎分600件以上を処理できる状態を維持する",
+          "前回の増設手順をもう一度実行する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "時刻と具体的な操作を指定している。",
+          "作業の流れしか示していない。",
+          "達成すべき条件を記述している。",
+          "処理能力の目標値が含まれていない。"
+        ],
+        "reference": "https://github.com/open-gitops/documents/blob/main/PRINCIPLES.md"
+      },
+      {
+        "number": 88,
+        "category": "GitOps の原則",
+        "prompt": "監査で、火曜日に承認された版と水曜日の版の中間にも設定変更があったと分かった。毎晩の最新版だけを保存する仕組みの弱点はどれか。",
+        "choices": [
+          "宣言形式のファイルを保存できない",
+          "日中に追加されて戻された版が履歴に残らない場合がある",
+          "担当者がレビューできなくなる",
+          "必ず同期が停止する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "保存頻度は形式を制限しない。",
+          "変更の全履歴と一日一回の記録は一致するとは限らない。",
+          "保存間隔からレビュー可否は決まらない。",
+          "履歴の欠落と同期の稼働は別の問題だ。"
+        ],
+        "reference": "https://github.com/open-gitops/documents/blob/main/PRINCIPLES.md"
+      },
+      {
+        "number": 89,
+        "category": "GitOps の原則",
+        "prompt": "拠点の通信が復旧したとき、保存先の目標は版5から版8へ進んでいた。途中の版に必須の移行作業はなく、現在の目標への一致が要件だ。最初に比較する組はどれか。",
+        "choices": [
+          "復旧時の実測状態と承認済みの版8",
+          "版5と版6だけ",
+          "版6と版7だけ",
+          "切断前の実測状態と版5だけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "現在の目標に対して必要な調整を判断できる。",
+          "現在の目標と現場の状態が含まれない。",
+          "過去の変更同士の比較になる。",
+          "通信断中の変化を反映できない。"
+        ],
+        "reference": "https://github.com/open-gitops/documents/blob/main/GLOSSARY.md"
+      },
+      {
+        "number": 90,
+        "category": "GitOps の原則",
+        "prompt": "新システムはログを中央に送っているが、設定を調整する処理はその結果を一切参照しない。閉ループの管理に近づける設計はどれか。",
+        "choices": [
+          "ログの保存期間だけを延ばす",
+          "ログの形式だけを統一する",
+          "適用後の観測結果を次の調整の判断に戻す",
+          "画面の更新間隔だけを短くする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "保存しても判断に利用されない。",
+          "形式をそろえるだけでは制御につながらない。",
+          "前の処理が実際に及ぼした影響を次の制御に使える。",
+          "見え方が変わっても調整処理は結果を参照しない。"
+        ],
+        "reference": "https://github.com/open-gitops/documents/blob/main/GLOSSARY.md"
+      },
+      {
+        "number": 91,
+        "category": "GitOps の原則",
+        "prompt": "設定の宣言は不変の履歴として保存され、エージェントも自動取得している。変更時だけ反映し、以後は対象を観測しない構成で未達の原則はどれか。",
+        "choices": [
+          "版管理と不変性",
+          "継続的な状態調整",
+          "自動取得",
+          "宣言的な記述"
+        ],
+        "correct": 1,
+        "reasons": [
+          "履歴の保持は前提で満たされている。",
+          "変更の有無にかかわらず実際の状態を観測し続ける必要がある。",
+          "取得はエージェントが行っている。",
+          "目標は既に宣言として保存されている。"
+        ],
+        "reference": "https://github.com/open-gitops/documents/blob/main/GLOSSARY.md"
+      },
+      {
+        "number": 92,
+        "category": "関連実務",
+        "prompt": "チームは自動テストに合格したコード変更を、人の追加判断を挟まず本番へ自動で展開する。この点を明示する用語はどれか。",
+        "choices": [
+          "コードレビュー",
+          "版管理",
+          "手動リリース",
+          "継続的デプロイ"
+        ],
+        "correct": 3,
+        "reasons": [
+          "変更案の評価を指す。",
+          "変更の履歴を扱う。",
+          "本番反映に人の操作を必要とする。",
+          "テストを通った変更を本番へ自動で反映する。"
+        ],
+        "reference": "https://fluxcd.io/flux/concepts/"
+      },
+      {
+        "number": 93,
+        "category": "関連実務",
+        "prompt": "予約画面の新版をまず利用者の5%に届け、応答時間とエラー率を確認してから対象を広げる。採用している考え方はどれか。",
+        "choices": [
+          "プログレッシブデリバリー",
+          "全利用者への一括切り替え",
+          "コードの静的解析だけ",
+          "変更履歴の長期保存だけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "段階的に対象を広げながら影響を観測する。",
+          "初回から全員を対象にする。",
+          "実際の利用状況は測らない。",
+          "保存期間では配布対象を制御できない。"
+        ],
+        "reference": "https://fluxcd.io/flux/concepts/"
+      },
+      {
+        "number": 94,
+        "category": "GitOps のパターン",
+        "prompt": "同じ設定の取得元を複数の Flux コンポーネントが使いたい。取得処理の重複を減らす構成はどれか。",
+        "choices": [
+          "処理ごとに同じ内容を個別に取得する",
+          "共通の Source が作った成果物を複数の処理から参照する",
+          "各担当者が手元のコピーを個別に転送する",
+          "共有するのは取得時刻だけにする"
+        ],
+        "correct": 1,
+        "reasons": [
+          "取得の重複が残る。",
+          "取得元を共有し、反映処理と取得処理を分けられる。",
+          "配布作業が増え、版の一致も確認しにくい。",
+          "内容自体の重複取得は減らない。"
+        ],
+        "reference": "https://fluxcd.io/flux/concepts/"
+      },
+      {
+        "number": 95,
+        "category": "GitOps のパターン",
+        "prompt": "Git でレビューした宣言を OCI 成果物として登録し、本番の Flux はレジストリから取得する。Gitless GitOps の構成で本番の取得経路にどんな変化があるか。",
+        "choices": [
+          "変更レビューができなくなる",
+          "版の識別が不要になる",
+          "レジストリも不要になる",
+          "本番コントローラーが Git サーバーを直接参照せずに済む"
+        ],
+        "correct": 3,
+        "reasons": [
+          "成果物の作成前にレビューできる。",
+          "取得対象の版を引き続き識別する必要がある。",
+          "今回の構成ではレジストリが取得元だ。",
+          "目標の取得元を OCI レジストリにできる。"
+        ],
+        "reference": "https://fluxcd.io/flux/concepts/"
+      },
+      {
+        "number": 96,
+        "category": "GitOps のパターン",
+        "prompt": "同じアプリを複数拠点に配布する。Argo CD でクラスタ名などの一覧を入力にし、共通テンプレートから拠点ごとの Application を生成したい。何を組み合わせるか。",
+        "choices": [
+          "一つの Application の同期履歴とログ",
+          "同期の wave 番号とタイムアウト",
+          "ApplicationSet と List ジェネレーター",
+          "差分表示と正常性表示"
+        ],
+        "correct": 2,
+        "reasons": [
+          "記録は拠点別の定義を生成しない。",
+          "処理順や時間を変えても拠点の一覧は展開されない。",
+          "列挙した値を使い複数の Application を生成できる。",
+          "状態を確認する機能であり定義を生成しない。"
+        ],
+        "reference": "https://argo-cd.readthedocs.io/en/stable/operator-manual/applicationset/"
+      },
+      {
+        "number": 97,
+        "category": "GitOps のパターン",
+        "prompt": "監査表に「設定取得済み」と「対象環境に適用済み」を分けて記録する。Flux の Source が新しい成果物を作成した後、後者の判断に必要な追加情報はどれか。",
+        "choices": [
+          "対象環境の反映処理が適用した版とその結果",
+          "取得先の URL だけ",
+          "成果物のファイルサイズだけ",
+          "レビュー担当者の人数だけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "どの版を実際に反映できたかを区別できる。",
+          "取得先から適用結果は分からない。",
+          "サイズは対象環境での処理を示さない。",
+          "承認状況と適用状況は異なる。"
+        ],
+        "reference": "https://fluxcd.io/flux/concepts/"
+      },
+      {
+        "number": 98,
+        "category": "ツール",
+        "prompt": "Flux の OCIRepository が追跡するタグは stable のまま、参照先のダイジェストが変わった。次の正常な取得で何が起こるか。",
+        "choices": [
+          "タグ名が同じなので取得を見送る",
+          "取得間隔が自動で延びる",
+          "リソース名が新しい値に変わる",
+          "新しい成果物が作られる"
+        ],
+        "correct": 3,
+        "reasons": [
+          "同じタグでも参照する内容は変わり得る。",
+          "取得間隔は設定で決まる。",
+          "取得先の更新でリソース名は変わらない。",
+          "ダイジェストの違いで新しい版を識別し、成果物を更新する。"
+        ],
+        "reference": "https://fluxcd.io/flux/components/source/ocirepositories/"
+      },
+      {
+        "number": 99,
+        "category": "ツール",
+        "prompt": "Flux で承認済みの変更通知を受け、次の定期確認より早く対象リソースの再照合を促したい。受信した Webhook を再照合のきっかけにするリソースはどれか。",
+        "choices": [
+          "Artifact",
+          "HelmRelease",
+          "Receiver",
+          "GitRepository の interval"
+        ],
+        "correct": 2,
+        "reasons": [
+          "取得結果の内容で、通知の受け口ではない。",
+          "Helm リリースの目標を定義する。",
+          "通知を受けて対象のリソース群の調整を促す。",
+          "定期確認の間隔であり通知を受け取る機能ではない。"
+        ],
+        "reference": "https://fluxcd.io/flux/components/notification/receivers/"
+      },
+      {
+        "number": 100,
+        "category": "ツール",
+        "prompt": "Flux で Helm リリースの望ましい状態を宣言し、稼働中のリリースがその内容に合うよう管理したい。どのリソースを使うか。",
+        "choices": [
+          "HelmRepository",
+          "HelmRelease",
+          "GitRepository",
+          "Receiver"
+        ],
+        "correct": 1,
+        "reasons": [
+          "チャートの取得元を定義する。",
+          "リリースの状態を宣言と照合して必要な反映を行う対象だ。",
+          "Git の取得元を定義する。",
+          "通知を受けて再照合を促す役割だ。"
+        ],
+        "reference": "https://fluxcd.io/flux/concepts/"
       }
     ]
   }
