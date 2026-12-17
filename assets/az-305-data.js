@@ -1520,6 +1520,386 @@ window.itzukanIpaEditions = {
           "正規の削除も複製されるため元に戻せません。"
         ],
         "reference": "https://learn.microsoft.com/en-us/azure/storage/blobs/soft-delete-container-overview"
+      },
+      {
+        "number": 81,
+        "category": "インフラストラクチャの設計",
+        "prompt": "配送依頼の送信直後に通信が途切れ、同じ依頼を再送する場合があります。パーティションなしのService Bus Standardキューで、10分以内の再送をキューへの追加時に除く設計は？",
+        "choices": [
+          "再送のたびに新しいMessageIdを発行する",
+          "有効期限を10分にする",
+          "重複検出期間を10分にし、同じ配送依頼の再送には同じMessageIdを使う",
+          "配送先ごとにセッションを分ける"
+        ],
+        "correct": 2,
+        "reasons": [
+          "毎回別の識別子では同じ依頼と判定できません。",
+          "有効期限は未処理のメッセージを保持する時間で、再送を識別しません。",
+          "指定期間内に記録されたMessageIdなら再送分を破棄します。受信側での再処理への備えは別途必要です。",
+          "セッションは関連する処理の順序管理に使い、再送自体を除去しません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/duplicate-detection"
+      },
+      {
+        "number": 82,
+        "category": "インフラストラクチャの設計",
+        "prompt": "月次帳票の生成に5分かかる。ブラウザーには受付結果をすぐ返し、後から同じ依頼の進捗を問い合わせられるようにしたい。どの応答設計が合う？",
+        "choices": [
+          "完成するまで最初の応答を保留する",
+          "問い合わせのたびに生成を新規依頼する",
+          "受付時に完成済みとだけ返す",
+          "受付時に202と状態確認先を返す"
+        ],
+        "correct": 3,
+        "reasons": [
+          "受付結果をすぐに返せません。",
+          "元の処理の進捗確認になりません。",
+          "後の失敗や進行状態を追跡できません。",
+          "長い処理と通信を切り離し、依頼ごとの状態を照会できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/architecture/patterns/async-request-reply"
+      },
+      {
+        "number": 83,
+        "category": "インフラストラクチャの設計",
+        "prompt": "旅行予約で宿の確保後に交通手段が確保できなかった。各社の予約は個別に確定し、共通トランザクションは使えない。規約に沿って宿の予約を取り消す設計は？",
+        "choices": [
+          "補償トランザクション",
+          "全社共通のDBロールバック",
+          "検索結果のキャッシュを削除する",
+          "予約状況の表示だけを未確定に戻す"
+        ],
+        "correct": 0,
+        "reasons": [
+          "完了済みの操作に対応する取消処理を業務規則に沿って行います。",
+          "共通トランザクションがないため使えません。",
+          "確定済みの予約は取り消されません。",
+          "宿側に予約が残ります。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction"
+      },
+      {
+        "number": 84,
+        "category": "インフラストラクチャの設計",
+        "prompt": "販売システムで受注時は複雑な業務規則を検証する。一覧画面は少し遅れてもよいので、集計済みの専用モデルを独立して拡張したい。適切な設計は？",
+        "choices": [
+          "更新モデルをそのまま一覧画面に使う",
+          "CQRSで更新用と参照用のモデルを分離する",
+          "参照と更新のすべてを同じ直列処理にする",
+          "一覧を開くたびに受注処理を再実行する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "参照用の専用モデルがありません。",
+          "更新時の検証と一覧の読み取りを別々に最適化できます。",
+          "読み取りだけを拡張しにくくなります。",
+          "参照で業務データを変更してしまいます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs"
+      },
+      {
+        "number": 85,
+        "category": "インフラストラクチャの設計",
+        "prompt": "店舗端末のAPIは稼働中でも、必須の台帳サービスが使えないと受け付けられない。外部監視からこの状態を判別したい。どの設計がよい？",
+        "choices": [
+          "プロセスの存在だけを確認する",
+          "静的なロゴだけを取得する",
+          "必須の依存先も軽量に確認し、結果だけ返す監視用エンドポイント",
+          "直近のデプロイ日時だけを取得する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "台帳の停止を判断できません。",
+          "業務APIとは別の経路が正常でも成功します。",
+          "処理に必要な依存先を含めて利用可否を判定できます。",
+          "現在の利用可否は分かりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/architecture/patterns/health-endpoint-monitoring"
+      },
+      {
+        "number": 86,
+        "category": "インフラストラクチャの設計",
+        "prompt": "商品紹介ページで公開画像の取得がアプリサーバーの負荷の大半を占める。画像ごとの動的処理は不要。アプリを経由する転送を減らす設計は？",
+        "choices": [
+          "公開用ストレージから画像を直接配信する",
+          "アプリで毎回画像を再生成する",
+          "画像をDBに移しアプリから配信する",
+          "アプリの台数だけを増やす"
+        ],
+        "correct": 0,
+        "reasons": [
+          "静的なファイルの転送をアプリから分離できます。",
+          "処理負荷が増えます。",
+          "配信経路にアプリが残ります。",
+          "負荷は分散しますが経由する転送量は減りません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/architecture/patterns/static-content-hosting"
+      },
+      {
+        "number": 87,
+        "category": "ID・ガバナンス・監視の設計",
+        "prompt": "夜間は利用者がいない予約サイトで、複数地域から定期的に公開ページを取得し、応答時間と期待する文字列を確認したい。何を使う？",
+        "choices": [
+          "実利用者のページビューだけ",
+          "Application Insightsの標準可用性テスト",
+          "VMのCPUメトリックだけ",
+          "管理操作のアクティビティログ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "利用者がいなければ観測できません。",
+          "利用者の操作がなくても複数の場所から定期的に要求を送れます。",
+          "ページの内容は確認できません。",
+          "利用者向けページの応答を測りません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/azure-monitor/app/availability"
+      },
+      {
+        "number": 88,
+        "category": "ID・ガバナンス・監視の設計",
+        "prompt": "大量のリクエストを処理するサービスで、全件の保存は不要。残した要求については依存先の呼び出しを関連付けて追跡したい。どの単位でサンプリングする？",
+        "choices": [
+          "依存先の記録をすべて破棄する",
+          "関連する各記録を独立に抽選する",
+          "保存後に表示件数だけ減らす",
+          "一つのトレース内で採否をそろえる"
+        ],
+        "correct": 3,
+        "reasons": [
+          "呼び出し先を追跡できません。",
+          "処理の一部だけが欠ける場合があります。",
+          "取り込むデータ量は減りません。",
+          "関連する処理のまとまりを維持しやすくなります。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/azure-monitor/app/sampling"
+      },
+      {
+        "number": 89,
+        "category": "ID・ガバナンス・監視の設計",
+        "prompt": "Log Analyticsの分析ログ取り込み量が毎日ほぼ一定で多い。すべての記録を維持したまま、一定量の利用を約束して費用を抑えられるか検討する。比較対象は？",
+        "choices": [
+          "従量課金とコミットメントレベル",
+          "保持期間を短縮した場合だけ",
+          "アラートの通知先を減らした場合だけ",
+          "サンプリングで半数を除いた場合"
+        ],
+        "correct": 0,
+        "reasons": [
+          "日々の実績量から一定量を契約した場合の費用と比較できます。",
+          "取り込み単価を比較できません。",
+          "ログ取り込みの契約とは別です。",
+          "全件を維持する条件に反します。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/cost-logs"
+      },
+      {
+        "number": 90,
+        "category": "ID・ガバナンス・監視の設計",
+        "prompt": "廃止予定のシステム1件だけ、例外が審査で承認された。Azure Policyの割り当てを組織に残し、期限後は自動的に通常評価へ戻したい。何を設計する？",
+        "choices": [
+          "組織全体の割り当てを削除する",
+          "対象に有効期限付きのポリシー免除を設定する",
+          "期限をタグに書くだけ",
+          "対象を恒久的に別の管理グループへ移す"
+        ],
+        "correct": 1,
+        "reasons": [
+          "他のシステムも評価されません。",
+          "免除対象と期限を記録し、期限後は免除が適用されません。",
+          "タグの値だけでは評価は変わりません。",
+          "指定した期限での自動復帰になりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/exemption-structure"
+      },
+      {
+        "number": 91,
+        "category": "ID・ガバナンス・監視の設計",
+        "prompt": "同じコンテナーに複数部署のBlobがある。承認済みの部署別グループに、管理されたBlobインデックスタグが自部署と一致する場合だけ読み取りを許す。ほかにアクセス権はない。適した設計は？",
+        "choices": [
+          "コンテナー全体に無条件の読み取り権限を与える",
+          "リソースグループに部署タグだけを付ける",
+          "部署ごとに保存層を変える",
+          "Blobデータ閲覧ロールにAzure ABAC条件を付ける"
+        ],
+        "correct": 3,
+        "reasons": [
+          "部署の区別がなくなります。",
+          "個々のBlobの読み取り条件にはなりません。",
+          "保存層はデータアクセスの認可条件ではありません。",
+          "ロールで許可する読み取りを属性の条件で絞れます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/role-based-access-control/conditions-overview"
+      },
+      {
+        "number": 92,
+        "category": "ID・ガバナンス・監視の設計",
+        "prompt": "社内標準とは異なる方法で同等の統制を実現しており、審査でも確認済み。Azure Policyの免除に、別の方法で目的を満たしたことを表す区分を記録したい。どれを使う？",
+        "choices": [
+          "Waiver",
+          "Audit",
+          "Mitigated",
+          "Deny"
+        ],
+        "correct": 2,
+        "reasons": [
+          "非準拠を受け入れる免除で、代替策による達成とは区別されます。",
+          "評価時の効果であり免除区分ではありません。",
+          "別の方法でポリシーの目的を満たしている場合の区分です。",
+          "要求を拒否する効果であり免除区分ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/exemption-structure"
+      },
+      {
+        "number": 93,
+        "category": "データストレージの設計",
+        "prompt": "複数のLinux VMで共有する作業領域が必要です。既存アプリはNFS 4.1のマウントを前提とし、自社でファイルサーバーを保守したくない。どの構成を選ぶ？",
+        "choices": [
+          "Azure FilesのSMB専用共有",
+          "各VMのローカルディスク",
+          "自社管理のNFSサーバーVM",
+          "Azure FilesのNFS 4.1共有"
+        ],
+        "correct": 3,
+        "reasons": [
+          "NFSを前提とするアプリにそのまま使えません。",
+          "他のVMと同じファイルを共有できません。",
+          "ファイルサーバーの運用が必要です。",
+          "指定されたプロトコルで複数のクライアントから利用できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/storage/files/files-nfs-protocol"
+      },
+      {
+        "number": 94,
+        "category": "データストレージの設計",
+        "prompt": "Azure Cosmos DBで更新Aの後に更新Bを行う。別の利用者に最新値がすぐに見えなくてもよいが、Aを反映せずBだけを反映した状態は見せたくない。同じ論理パーティションでこの順序を保証する最も弱い整合性は？",
+        "choices": [
+          "結果整合性",
+          "強固な整合性",
+          "一貫性のあるプレフィックス",
+          "有界整合性制約"
+        ],
+        "correct": 2,
+        "reasons": [
+          "反映の順序までは保証しません。",
+          "最新の確定値まで要求するため条件より強くなります。",
+          "更新順を保った途中までの状態を読み取れます。",
+          "順序に加えて遅れの上限も課します。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels"
+      },
+      {
+        "number": 95,
+        "category": "データストレージの設計",
+        "prompt": "Azure Cosmos DBの単一リージョン構成で、書き込みが正常に確定した後は別セッションからの読み取りにも常に最新の確定値が必要です。どの整合性を選ぶ？",
+        "choices": [
+          "セッション整合性",
+          "強固な整合性",
+          "結果整合性",
+          "一貫性のあるプレフィックス"
+        ],
+        "correct": 1,
+        "reasons": [
+          "自分の書き込みが読める保証はセッション単位です。",
+          "最新のコミット済みの値を読む要件に合います。",
+          "古い値が一時的に見える可能性があります。",
+          "順序は保ちますが最新とは限りません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels"
+      },
+      {
+        "number": 96,
+        "category": "データストレージの設計",
+        "prompt": "既存のSSISパッケージを大幅に書き直さず、Azure Data Factoryからマネージドな実行環境で動かしたい。何を選ぶ？",
+        "choices": [
+          "Azure-SSIS統合ランタイム",
+          "通常のAzure統合ランタイム",
+          "セルフホステッド統合ランタイム",
+          "スケジュールトリガーだけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "SSISパッケージの実行環境を提供します。",
+          "クラウドのデータ移動などを担い、SSISの実行環境とは異なります。",
+          "プライベート環境とのデータ移動などに使い、SSIS専用の管理環境ではありません。",
+          "処理の開始時刻は決められますが実行環境は提供しません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/data-factory/concepts-integration-runtime"
+      },
+      {
+        "number": 97,
+        "category": "データストレージの設計",
+        "prompt": "Blobへの追加や更新、削除を後から日次で読み返したい。処理が停止した日も、記録を保持して後日追いつけるようにする。ストレージ側にどの仕組みを用意する？",
+        "choices": [
+          "毎晩のファイル名一覧だけ",
+          "最終更新時刻だけを取得する",
+          "Blob変更フィード",
+          "利用容量の合計を保存する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "同日中に作成して削除したファイルが残りません。",
+          "削除済みの対象を追えません。",
+          "変更記録を保持し、後で読み取って処理できます。",
+          "同じ容量の上書きなど、個々の変更を区別できません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blob-change-feed"
+      },
+      {
+        "number": 98,
+        "category": "事業継続の設計",
+        "prompt": "規定の保存期間が終わるまで、対応するAzure Backupの復旧ポイントを保持する。管理者による期間短縮を防ぎ、保護設定そのものも元に戻せない設計は？",
+        "choices": [
+          "不変性を有効化するがロックしない",
+          "バックアップコンテナーの不変性を有効化してロックする",
+          "通知メールを追加する",
+          "バックアップ頻度だけを上げる"
+        ],
+        "correct": 1,
+        "reasons": [
+          "不変性を解除できる状態です。",
+          "ロック後は不変性を解除できず、保持期間を短縮する変更も制限されます。",
+          "変更を知らせても操作自体を制限しません。",
+          "取得間隔を短くしても保持期間は守れません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/backup/backup-azure-immutable-vault-concept"
+      },
+      {
+        "number": 99,
+        "category": "事業継続の設計",
+        "prompt": "Azure Backupで誤って保護対象のバックアップデータを削除した場合に備え、削除後の一定期間は元に戻せる猶予を設けたい。対応する機能は？",
+        "choices": [
+          "バックアップデータの論理削除",
+          "VMの自動スケール",
+          "バックアップジョブの成功通知",
+          "ファイル共有の容量拡張"
+        ],
+        "correct": 0,
+        "reasons": [
+          "完全削除までの期間に復旧の機会を残します。",
+          "処理能力を調整する機能です。",
+          "取得後の誤削除からは復旧できません。",
+          "削除されたバックアップの保持には関係しません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/backup/backup-azure-security-feature-cloud"
+      },
+      {
+        "number": 100,
+        "category": "事業継続の設計",
+        "prompt": "災害時に予備リージョンで注文の受付を継続した。主リージョンは復旧したが、予備側だけに新規注文が残っている。主系へ戻す前の計画に含めるべきことは？",
+        "choices": [
+          "主系が起動した時点で全利用者を戻す",
+          "障害直前のバックアップだけで主系を再開する",
+          "両側で別々に受付を続け同期しない",
+          "予備側から変更を同期し、整合性と書き込み先を確認して切り戻す"
+        ],
+        "correct": 3,
+        "reasons": [
+          "予備側のみの注文が主系から見えません。",
+          "障害中の注文が反映されません。",
+          "データの差が広がります。",
+          "復旧中の注文も保持し、二つの拠点で更新が分かれるのを防ぎます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/well-architected/reliability/disaster-recovery"
       }
     ]
   }
