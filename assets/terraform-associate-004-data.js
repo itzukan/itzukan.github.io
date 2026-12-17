@@ -1520,6 +1520,386 @@ window.itzukanIpaEditions = {
           "変更があるため確認が必要な状態です。"
         ],
         "reference": "https://developer.hashicorp.com/terraform/cloud-docs/run/states"
+      },
+      {
+        "number": 81,
+        "category": "構成の記述",
+        "prompt": "支店別の研修会場コードをまとめたリストは、先頭が［A、B］、次が空のリスト、最後が［B、C］です。Terraformのflattenだけを適用するとどうなる？",
+        "choices": [
+          "［A、B、C］",
+          "［A、B、B、C］",
+          "［A、B、null、B、C］",
+          "［C、B、B、A］"
+        ],
+        "correct": 1,
+        "reasons": [
+          "重複を除く処理は別に必要です。",
+          "内側のリストの要素が順に並び、両方のBが残ります。",
+          "空のリストは要素を追加しないためnullは入りません。",
+          "入れ子の解消で順序は反転しません。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/language/functions/flatten"
+      },
+      {
+        "number": 82,
+        "category": "Terraformの基礎",
+        "prompt": "すべてのプロバイダー構成にaliasを付けた。別名を指定していないリソースが使う既定の構成はどうなる？",
+        "choices": [
+          "最初に書いた別名が選ばれる",
+          "最後に書いた別名が選ばれる",
+          "全構成がまとめて使われる",
+          "暗黙の空の既定構成が使われる"
+        ],
+        "correct": 3,
+        "reasons": [
+          "記述順で既定は決まりません。",
+          "後から書いても既定にはなりません。",
+          "一つのリソースで複数の別名を合成しません。",
+          "必須設定をほかから取得できない場合はエラーになります。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/language/providers/configuration"
+      },
+      {
+        "number": 83,
+        "category": "IaCとTerraform",
+        "prompt": "親のフォルダー内に、試作した設定を子フォルダーとして置いた。親にはその子を呼び出す記述がない。親の構成を読むとき、試作分も自動で含まれる？",
+        "choices": [
+          "含まれない。子フォルダーは別のモジュールとして扱われる",
+          "必ず含まれる。配下をすべて再帰的に読む",
+          "子のファイルがmain.tfなら含まれる",
+          "親と同じプロバイダーなら含まれる"
+        ],
+        "correct": 0,
+        "reasons": [
+          "利用するには親から呼び出します。",
+          "一つのモジュールの範囲は同じディレクトリです。",
+          "ファイル名だけでは呼び出されません。",
+          "利用先の一致はモジュールの指定にはなりません。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/language/files"
+      },
+      {
+        "number": 84,
+        "category": "IaCとTerraform",
+        "prompt": "後輩が「先に作りたいものをファイルの先頭へ移せば順序を固定できる」と提案した。独立したリソースが複数ある場合、どの説明が適切？",
+        "choices": [
+          "先頭の定義が必ず完了してから次に進む",
+          "ファイル名の辞書順で必ず直列になる",
+          "依存関係がなければ並行して処理され得る",
+          "リソース名の短い順に処理する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "記述順を手続きの順序とはみなしません。",
+          "ファイル名では処理順を固定できません。",
+          "宣言の掲載順だけでは依存関係になりません。",
+          "文字数は依存関係の根拠になりません。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/language"
+      },
+      {
+        "number": 85,
+        "category": "Terraformの基礎",
+        "prompt": "同じモジュールで、提供元が異なり末尾の種類名がどちらもhttpのプロバイダーを使う。構成内の名前の衝突をどう解消する？",
+        "choices": [
+          "両方を同じローカル名で宣言する",
+          "別のtfファイルに分けるだけ",
+          "提供元ごとに異なるローカル名を付けて参照する",
+          "バージョン番号だけを変える"
+        ],
+        "correct": 2,
+        "reasons": [
+          "どちらの提供元か区別できません。",
+          "同じモジュールでは名前の範囲が共通です。",
+          "各ソースにモジュール内で一意の識別名を対応させます。",
+          "ソースの区別にはなりません。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/language/providers/requirements"
+      },
+      {
+        "number": 86,
+        "category": "Terraformの基礎",
+        "prompt": "安定版のプロバイダーに「~> 3.4.2」という制約がある。ほかの制約がない場合、次のうち許容される版は？",
+        "choices": [
+          "3.4.9",
+          "3.4.1",
+          "3.5.0",
+          "4.0.0"
+        ],
+        "correct": 0,
+        "reasons": [
+          "3.4.2以上で3.5.0未満の範囲です。",
+          "指定した下限より古い版です。",
+          "次のマイナー版は含みません。",
+          "メジャー版の更新は範囲外です。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/language/expressions/version-constraints"
+      },
+      {
+        "number": 87,
+        "category": "Terraformの基礎",
+        "prompt": "子モジュールが親から既定のプロバイダー構成を継承する。子自身が必要とするプロバイダーのソースと版の条件はどこに宣言する？",
+        "choices": [
+          "親の変数ファイルだけ",
+          "子のrequired_providers",
+          "子のoutputだけ",
+          "stateの保存先だけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "入力値の指定ではプロバイダー要件になりません。",
+          "接続設定を継承しても、依存するプロバイダーの要件はモジュールごとに宣言します。",
+          "出力は利用側に結果を渡す仕組みです。",
+          "保存先にプロバイダーの版の条件は記述しません。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/language/modules/develop/providers"
+      },
+      {
+        "number": 88,
+        "category": "Terraformの基本ワークフロー",
+        "prompt": "構成の検証に使うCIで、モジュールとプロバイダーは準備したいが、実運用のバックエンドへの接続は不要。validateの前に使う初期化方法は？",
+        "choices": [
+          "terraform fmtだけ",
+          "terraform outputだけ",
+          "terraform versionだけ",
+          "terraform init -backend=false"
+        ],
+        "correct": 3,
+        "reasons": [
+          "整形では必要なプラグインを取得しません。",
+          "状態に記録した出力を読む操作です。",
+          "バージョンを表示しても依存関係は準備されません。",
+          "バックエンドの初期化を省き検証に必要な依存関係を準備できます。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/cli/commands/validate"
+      },
+      {
+        "number": 89,
+        "category": "Terraformの基本ワークフロー",
+        "prompt": "親の構成に外部レジストリの子モジュールを新しく追加した。既存の作業ディレクトリで再度初期化してもよい？",
+        "choices": [
+          "よい。既存の作業場所で再実行して新しい依存先を取得できる",
+          "不可。毎回新しいリポジトリが必要",
+          "不可。既存のstateを消す必要がある",
+          "不要。ファイルを保存した瞬間に必ず取得される"
+        ],
+        "correct": 0,
+        "reasons": [
+          "初期化は構成変更後にも繰り返せます。",
+          "同じ作業場所で再実行できます。",
+          "依存先の追加で状態の削除は不要です。",
+          "保存だけではTerraformの初期化は実行されません。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/cli/commands/init"
+      },
+      {
+        "number": 90,
+        "category": "Terraformの基本ワークフロー",
+        "prompt": "親と、その下にある複数の自作モジュールをまとめて標準形式に整えたい。terraform fmtでサブディレクトリも対象にする指定は？",
+        "choices": [
+          "-check",
+          "-recursive",
+          "-diff",
+          "-list=false"
+        ],
+        "correct": 1,
+        "reasons": [
+          "書き換えずに整形済みかを検査します。",
+          "配下のディレクトリもたどります。",
+          "整形による差分を表示します。",
+          "ファイル名の表示を抑える指定です。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/cli/commands/fmt"
+      },
+      {
+        "number": 91,
+        "category": "Terraformの基本ワークフロー",
+        "prompt": "構成がterraform validateに合格した。来週使う具体的な入力値と現在の環境で何が変わるかを審査したい。合格だけで分かる？",
+        "choices": [
+          "分かる。実環境との差分もすべて検査済み",
+          "分かる。運用時の権限もすべて検証済み",
+          "分かる。料金の上限内であることも保証される",
+          "分からない。対象の入力値と環境で計画を確認する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "実際の状態との比較は計画の役割です。",
+          "リモートサービスの操作可否までは保証しません。",
+          "構成検査は請求額を保証しません。",
+          "validateは主に構成の構文や内部の整合性を検査します。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/cli/commands/validate"
+      },
+      {
+        "number": 92,
+        "category": "モジュール",
+        "prompt": "親と子の両方にregionという入力変数がある。親は東京を指定し、子の既定値は大阪。親のmoduleブロックからregionを渡さなかった。子が使う値は？",
+        "choices": [
+          "東京",
+          "東京と大阪の両方",
+          "大阪",
+          "必ずエラー"
+        ],
+        "correct": 2,
+        "reasons": [
+          "同じ変数名でも親の値が自動で渡ることはありません。",
+          "入力値の自動結合はありません。",
+          "子の変数は独立しており、省略時は子の既定値を使います。",
+          "子には既定値があります。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/language/values/variables"
+      },
+      {
+        "number": 93,
+        "category": "モジュール",
+        "prompt": "共通モジュールの利用者が、使い方と前提条件をリポジトリの入口で確認できるようにしたい。標準構成で説明文を置く代表的なファイルは？",
+        "choices": [
+          "outputs.tf",
+          "variables.tf",
+          "main.tf",
+          "README.md"
+        ],
+        "correct": 3,
+        "reasons": [
+          "出力値の定義をまとめる場所です。",
+          "入力値の定義をまとめる場所です。",
+          "主なリソースの定義などを置きます。",
+          "利用方法や前提条件を文章で示せます。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/language/modules/develop/structure"
+      },
+      {
+        "number": 94,
+        "category": "モジュール",
+        "prompt": "共通モジュールの中で、再利用できる小さな子モジュールを複数提供する。標準構成でそれらをまとめるディレクトリは？",
+        "choices": [
+          "examples/",
+          ".terraform/",
+          "modules/",
+          "README.md"
+        ],
+        "correct": 2,
+        "reasons": [
+          "利用例の構成を置きます。",
+          "初期化で取得したデータなどの作業用です。",
+          "個々の子モジュールをその下に配置します。",
+          "ディレクトリではなく説明ファイルです。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/language/modules/develop/structure"
+      },
+      {
+        "number": 95,
+        "category": "モジュール",
+        "prompt": "既存ネットワークを使う部門と、新しくネットワークを用意する部門で同じアプリモジュールを共有する。アプリ側をネットワークの作成方法から独立させるには？",
+        "choices": [
+          "必ずアプリ内部でネットワークを新設する",
+          "必要なネットワーク情報を入力として受け取る",
+          "一つの部門のネットワークIDを内部に固定する",
+          "モジュールを部門ごとに複製する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "既存ネットワークを使う条件に合いません。",
+          "呼び出し側が取得方法を選択でき、アプリは共通化できます。",
+          "別部門での再利用が難しくなります。",
+          "同じ実装を共有できなくなります。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/language/modules/develop/composition"
+      },
+      {
+        "number": 96,
+        "category": "モジュール",
+        "prompt": "レジストリ版のモジュールから、同じリポジトリ内の相対パスを参照する構成に変えた。moduleブロックのversion引数はどう扱う？",
+        "choices": [
+          "外す。versionによる版指定はレジストリ用",
+          "必ず最新の番号を入力する",
+          "ブランチ名をversionに渡す",
+          "Terraform本体の版を渡す"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ローカルの内容は参照先のファイルで決まります。",
+          "相対パスの版はこの引数で管理できません。",
+          "ブランチ名はレジストリの版制約ではありません。",
+          "本体の版は別の設定で管理します。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/language/modules/sources"
+      },
+      {
+        "number": 97,
+        "category": "構成の記述",
+        "prompt": "店舗の設定は店名が文字列、座席数が数値です。入力の属性名と型を個別に指定したい。最も直接的な型は？",
+        "choices": [
+          "map(string)",
+          "list(number)",
+          "object",
+          "bool"
+        ],
+        "correct": 2,
+        "reasons": [
+          "各値が文字列になり、座席数を数値として区別できません。",
+          "文字列の店名を持つ名前付き属性に向きません。",
+          "属性ごとに名前と型を宣言できます。",
+          "真偽値しか表せません。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/language/expressions/types"
+      },
+      {
+        "number": 98,
+        "category": "構成の記述",
+        "prompt": "ネットワーク製品のリソースを一つだけ定義し、入力された拠点の数だけ、その内部に同じ種類の設定ブロックを生成したい。何を使う？",
+        "choices": [
+          "リソース直下のcount",
+          "dynamicブロック",
+          "outputブロック",
+          "depends_on"
+        ],
+        "correct": 1,
+        "reasons": [
+          "リソース本体の個数が増えます。",
+          "コレクションから繰り返しの入れ子ブロックを生成します。",
+          "値を外に公開するためのものです。",
+          "処理の依存関係を示すもので設定を繰り返しません。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/language/expressions/dynamic-blocks"
+      },
+      {
+        "number": 99,
+        "category": "構成の記述",
+        "prompt": "店舗コードをキーにして複数のリソースをfor_eachで管理する。新規作成した後に初めて分かるIDをキーにすると、計画時に何が問題になる？",
+        "choices": [
+          "各インスタンスを識別するキーが計画時に確定しない",
+          "キーは連番の数値以外使えない",
+          "店舗が複数あるとfor_eachを使えない",
+          "マップの値はすべて同じでなければならない"
+        ],
+        "correct": 0,
+        "reasons": [
+          "事前に分かる店舗コードなどをキーにします。",
+          "文字列のキーを使えます。",
+          "複数の要素を扱うための指定です。",
+          "要素ごとに異なる設定を渡せます。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/language/meta-arguments/for_each"
+      },
+      {
+        "number": 100,
+        "category": "HCP Terraform",
+        "prompt": "HCP Terraformで経理部の複数ワークスペースを、状態は別々のまま一つの管理単位にまとめたい。何を作る？",
+        "choices": [
+          "一つの共有state",
+          "変数セット",
+          "モジュールの新しい版",
+          "プロジェクト"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ワークスペースごとに状態を分ける条件に反します。",
+          "入力値の共有が目的です。",
+          "設定の再利用と管理単位の整理は別です。",
+          "関連するワークスペースをまとめて管理できます。"
+        ],
+        "reference": "https://developer.hashicorp.com/terraform/cloud-docs/projects"
       }
     ]
   }
