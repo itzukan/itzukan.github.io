@@ -1520,6 +1520,386 @@ window.itzukanIpaEditions = {
           "保管場所を選んでも公開範囲は制限されません。"
         ],
         "reference": "https://docs.cloud.google.com/storage/docs/public-access-prevention"
+      },
+      {
+        "number": 81,
+        "category": "運用管理",
+        "prompt": "Cloud Storage に毎日追加する Standard の納品書を、作成から90日経過したものから順に Nearline へ自動で移したい。閲覧頻度にかかわらず同じ基準を使うには？",
+        "choices": [
+          "バケットの既定のストレージ クラスを Nearline にする",
+          "ライフサイクル ルールで経過日数を90日にし、Nearline への変更を指定する",
+          "Autoclass でアクセス状況に応じて切り替える",
+          "バケットに90日の保持ポリシーを設定する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "既定値を変えると、新たな納品書が最初から Nearline になり得ます。",
+          "オブジェクトごとの作成からの経過日数を条件に、SetStorageClass で変更できます。処理は非同期です。",
+          "アクセス状況で切り替わるため、作成からの日数だけで決める要件に合いません。",
+          "保持期間は削除や置き換えを制限します。保管クラスは変わりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/storage/docs/lifecycle"
+      },
+      {
+        "number": 82,
+        "category": "運用管理",
+        "prompt": "Cloud Storage の PDF をブラウザーで直接取得するとき、画面内での表示よりダウンロードを促したい。ファイルの種類は正しく保ちます。設定するメタデータは？",
+        "choices": [
+          "Content-Disposition を attachment にする",
+          "Content-Type を application/pdf にする",
+          "Cache-Control を no-store にする",
+          "Content-Language を ja にする"
+        ],
+        "correct": 0,
+        "reasons": [
+          "attachment は受け取ったファイルを保存するようブラウザーに伝えます。",
+          "PDF という形式を示しますが、画面内での表示も可能です。",
+          "キャッシュへの保存を制御します。利用者への保存案内とは別です。",
+          "文書の言語を示す値です。表示方法は指定しません。"
+        ],
+        "reference": "https://docs.cloud.google.com/storage/docs/metadata"
+      },
+      {
+        "number": 83,
+        "category": "設計と実装",
+        "prompt": "同じバケットにある同一ストレージ クラスの売上データ12個を月順に連結したい。各ファイルは見出しなしで末尾に改行があり、変換は不要です。端末に転送せず一度の操作でまとめるには？",
+        "choices": [
+          "12個に共通の接頭辞を付ける",
+          "バケット間で一括コピーする",
+          "Cloud Storage の compose に月順で渡す",
+          "一覧を月順に並べて取得する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "接頭辞は対象の絞り込みに使えますが、ファイルは分かれたままです。",
+          "コピーでは月ごとに別のオブジェクトが作られます。",
+          "最大32個の入力を指定順に連結できるため、12個なら一度で済みます。",
+          "一覧で取得するのはオブジェクトの情報で、売上データ本体は連結されません。"
+        ],
+        "reference": "https://docs.cloud.google.com/storage/docs/composite-objects"
+      },
+      {
+        "number": 84,
+        "category": "運用管理",
+        "prompt": "毎朝同じオブジェクト名で価格表を更新します。Cloud Storage でメタデータだけの修正と区別して、集計に使ったオブジェクトの世代を記録したい。バケット名とオブジェクト名に何を添えますか？",
+        "choices": [
+          "サイズ",
+          "更新日時",
+          "metageneration",
+          "generation"
+        ],
+        "correct": 3,
+        "reasons": [
+          "同じサイズの別の価格表があり得ます。",
+          "メタデータだけの更新でも日時は変わります。",
+          "同一世代内のメタデータの版を表し、別の世代で同じ値を取り得ます。",
+          "オブジェクトを置き換えると新しい世代番号が割り当てられます。メタデータだけの変更では変わりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/storage/docs/metadata"
+      },
+      {
+        "number": 85,
+        "category": "環境のセットアップ",
+        "prompt": "Compute Engine の費用を個々の VM ごとに BigQuery で調べたい。今後の利用分について、リソース単位の情報を含む出力は？",
+        "choices": [
+          "標準の使用料金のエクスポート",
+          "料金表のエクスポート",
+          "詳細な使用料金のエクスポート",
+          "予算の通知"
+        ],
+        "correct": 2,
+        "reasons": [
+          "個別の VM を識別する詳細情報が不足します。",
+          "単価を調べるデータで、各 VM の利用実績は含みません。",
+          "対応サービスでは個別のリソース情報まで含みます。",
+          "しきい値の確認用で、利用明細ではありません。"
+        ],
+        "reference": "https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery"
+      },
+      {
+        "number": 86,
+        "category": "環境のセットアップ",
+        "prompt": "各部署の予算状況を社内の集計プログラムに自動で渡したい。Cloud Billing の予算設定で指定する通知先は？",
+        "choices": [
+          "Pub/Sub トピック",
+          "ストレージのバケット",
+          "BigQuery のビュー",
+          "請求管理者のメール"
+        ],
+        "correct": 0,
+        "reasons": [
+          "予算情報を機械処理できる形式で受け取れます。",
+          "予算通知の直接の配信先には指定できません。",
+          "保存されたデータの参照に使います。",
+          "人が読む通知で、集計用のメッセージ配信には向きません。"
+        ],
+        "reference": "https://docs.cloud.google.com/billing/docs/how-to/budgets"
+      },
+      {
+        "number": 87,
+        "category": "環境のセットアップ",
+        "prompt": "引き継いだプロジェクトで有効になっている API を、直近の利用がないものも含めて調べたい。確認先は？",
+        "choices": [
+          "先月の請求明細",
+          "昨日のリクエスト数",
+          "担当者の IAM ロール一覧",
+          "Service Usage の有効なサービス一覧"
+        ],
+        "correct": 3,
+        "reasons": [
+          "料金が発生しなかった API が漏れます。",
+          "利用ゼロでも有効な場合があります。",
+          "操作できる範囲と有効化の状態は別です。",
+          "有効化の状態を基準に抽出できます。"
+        ],
+        "reference": "https://docs.cloud.google.com/service-usage/docs/list-services"
+      },
+      {
+        "number": 88,
+        "category": "環境のセットアップ",
+        "prompt": "新規プロジェクトの表示名を既存のものと同じにしたい。作成時に自分で指定でき、Google Cloud 全体で一意にする必要がある識別子は？",
+        "choices": [
+          "プロジェクト番号",
+          "プロジェクト ID",
+          "表示名",
+          "部署ラベル"
+        ],
+        "correct": 1,
+        "reasons": [
+          "一意ですが自動で割り当てられます。",
+          "作成時に選べる一意の文字列です。",
+          "ほかのプロジェクトと重複できます。",
+          "同じ部署で共通の値を使えます。"
+        ],
+        "reference": "https://docs.cloud.google.com/resource-manager/docs/creating-managing-projects"
+      },
+      {
+        "number": 89,
+        "category": "設計と実装",
+        "prompt": "Cloud Run で画像を1枚だけ処理してもメモリ上限を超えて終了します。必要量を測定済みで、現在の CPU でその量を指定できます。調整するのは？",
+        "choices": [
+          "最大インスタンス数",
+          "同時実行数を1にする",
+          "タイムアウト",
+          "インスタンスのメモリ上限"
+        ],
+        "correct": 3,
+        "reasons": [
+          "個々のメモリ上限は増えません。",
+          "1件でも不足する状況は変わりません。",
+          "待てる時間を延ばしても容量は増えません。",
+          "1件の処理に必要な容量を確保します。"
+        ],
+        "reference": "https://docs.cloud.google.com/run/docs/configuring/services/memory-limits"
+      },
+      {
+        "number": 90,
+        "category": "設計と実装",
+        "prompt": "Cloud Run でアクセス急増時に接続先 DB の負荷を抑えたい。各インスタンスの接続プールは調整済みです。サービス全体の増え過ぎを抑制する設定は？",
+        "choices": [
+          "最小インスタンス数",
+          "起動時の CPU ブースト",
+          "最大インスタンス数",
+          "リクエストのタイムアウト"
+        ],
+        "correct": 2,
+        "reasons": [
+          "待機させる台数の下限です。",
+          "起動を速めるための設定です。",
+          "台数の拡大を抑えます。一時的な超過に備え DB 側にも余裕を持たせます。",
+          "応答を待つ時間の設定です。"
+        ],
+        "reference": "https://docs.cloud.google.com/run/docs/configuring/max-instances"
+      },
+      {
+        "number": 91,
+        "category": "設計と実装",
+        "prompt": "対応リージョンの Cloud Run で、GPU を必要とする画像推論ライブラリを動かします。割り当ては確保済みです。実行環境に必要な指定は？",
+        "choices": [
+          "最大台数だけ増やす",
+          "対応する GPU をインスタンスに割り当てる",
+          "メモリだけ増やす",
+          "最小台数だけ増やす"
+        ],
+        "correct": 1,
+        "reasons": [
+          "各台に GPU は追加されません。",
+          "要件を満たす CPU とメモリも合わせて設定します。",
+          "容量を増やしても GPU は使えません。",
+          "待機台数と演算装置の種類は別です。"
+        ],
+        "reference": "https://docs.cloud.google.com/run/docs/configuring/services/gpu"
+      },
+      {
+        "number": 92,
+        "category": "設計と実装",
+        "prompt": "GKE で、同じクラスタ内の注文アプリから在庫 Pod 群に安定した仮想 IP で接続したい。外部公開は不要です。何を使いますか？",
+        "choices": [
+          "ClusterIP の Service",
+          "個別の Pod IP",
+          "外部ロードバランサ",
+          "ヘッドレス Service"
+        ],
+        "correct": 0,
+        "reasons": [
+          "入れ替わる Pod 群にクラスタ内部の接続先を提供します。",
+          "Pod の入れ替えで変わり得ます。",
+          "外部向けの入口は不要です。",
+          "単一の仮想 IP を割り当てません。"
+        ],
+        "reference": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/service"
+      },
+      {
+        "number": 93,
+        "category": "設計と実装",
+        "prompt": "GKE のアプリで、秘密情報を含まない店舗別の営業時間をコンテナイメージから切り離し、キーと値で渡す専用の仕組みは？",
+        "choices": [
+          "Service",
+          "ConfigMap",
+          "PersistentVolumeClaim",
+          "Horizontal Pod Autoscaler"
+        ],
+        "correct": 1,
+        "reasons": [
+          "通信先をまとめます。",
+          "設定を管理して環境変数やファイルとして渡せます。",
+          "永続ストレージを要求します。",
+          "負荷に応じて Pod 数を調整します。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/configuration/configmap/"
+      },
+      {
+        "number": 94,
+        "category": "設計と実装",
+        "prompt": "単一ゾーンの障害に備え、VM のデータディスクへの書き込みを同一リージョン内の2ゾーンに同期複製したい。選ぶのは？",
+        "choices": [
+          "ゾーン永続ディスク",
+          "日次スナップショット",
+          "Local SSD",
+          "リージョン永続ディスク"
+        ],
+        "correct": 3,
+        "reasons": [
+          "単一ゾーンのディスクです。",
+          "取得後の変更を同期し続けるものではありません。",
+          "ホストに直結する一時領域です。",
+          "2ゾーンに同期複製します。VM の切り替えは別途設計します。"
+        ],
+        "reference": "https://docs.cloud.google.com/compute/docs/disks/regional-persistent-disk"
+      },
+      {
+        "number": 95,
+        "category": "設計と実装",
+        "prompt": "1台の VM で動く複数のサービスに、同一サブネットの内部 IPv4 アドレスをまとめて割り当てたい。仮想 NIC は1枚のままです。何を使いますか？",
+        "choices": [
+          "エイリアス IP 範囲",
+          "外部静的 IP",
+          "Cloud NAT",
+          "Cloud DNS の別名"
+        ],
+        "correct": 0,
+        "reasons": [
+          "1枚の NIC に追加の内部アドレス範囲を割り当てられます。",
+          "必要なのは内部アドレスです。",
+          "外向きの通信でアドレス変換を行います。",
+          "名前の参照先を指定しても NIC のアドレスは増えません。"
+        ],
+        "reference": "https://docs.cloud.google.com/vpc/docs/alias-ip"
+      },
+      {
+        "number": 96,
+        "category": "設計と実装",
+        "prompt": "同じ VM に適用される通常の静的ルートが2本あります。宛先は 10.8.0.0/16 と 10.8.4.0/24 で、どちらも有効です。この2本だけが候補のとき、10.8.4.7 宛てに選ばれるのは？",
+        "choices": [
+          "/16 のルート",
+          "2本に均等分散",
+          "/24 のルート",
+          "先に作ったルート"
+        ],
+        "correct": 2,
+        "reasons": [
+          "広い範囲にも一致しますが、より具体的な候補があります。",
+          "一致するプレフィックス長が違います。",
+          "一致する範囲がより具体的です。",
+          "作成順で選びません。"
+        ],
+        "reference": "https://docs.cloud.google.com/vpc/docs/using-routes"
+      },
+      {
+        "number": 97,
+        "category": "運用管理",
+        "prompt": "Cloud SQL の大規模なデータ修正の直前に、定時実行を待たず、その時点のバックアップを明示的に残したい。選ぶのは？",
+        "choices": [
+          "オンデマンド バックアップ",
+          "リードレプリカ",
+          "高可用性のスタンバイ",
+          "次回の自動バックアップ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "作業前に取得を開始し、完了を確認してから変更できます。",
+          "修正内容も反映されていきます。",
+          "障害対策であり、修正前の状態を固定しません。",
+          "修正前の取得を保証できません。"
+        ],
+        "reference": "https://docs.cloud.google.com/sql/docs/mysql/backup-recovery/backups"
+      },
+      {
+        "number": 98,
+        "category": "運用管理",
+        "prompt": "Pub/Sub で新しい注文を倉庫と経理がそれぞれ全件受け取り、独立に処理完了を通知したい。配信開始前にどう構成しますか？",
+        "choices": [
+          "1つのサブスクリプションを両部署で共有する",
+          "同じトピックに部署別のサブスクリプションを作る",
+          "倉庫の受信プロセスを2つにする",
+          "注文に順序キーだけを付ける"
+        ],
+        "correct": 1,
+        "reasons": [
+          "メッセージが部署間で分担され得ます。",
+          "部署ごとに配信と確認応答を管理できます。",
+          "経理向けの独立した配信がありません。",
+          "順序の指定では配信先は増えません。"
+        ],
+        "reference": "https://docs.cloud.google.com/pubsub/docs/subscription-overview"
+      },
+      {
+        "number": 99,
+        "category": "アクセスとセキュリティ",
+        "prompt": "監査担当者が複数の IAM ロールを比較します。ロールに含まれる操作を、誰に付与済みかとは切り離して確認するには？",
+        "choices": [
+          "グループの所属一覧",
+          "操作ログだけ",
+          "ロール定義の権限一覧",
+          "請求先の一覧"
+        ],
+        "correct": 2,
+        "reasons": [
+          "誰が属するかを示します。",
+          "未使用の権限は分かりません。",
+          "ロールがまとめている個別の権限を確認できます。",
+          "費用の負担先を示します。"
+        ],
+        "reference": "https://docs.cloud.google.com/iam/docs/understanding-roles"
+      },
+      {
+        "number": 100,
+        "category": "アクセスとセキュリティ",
+        "prompt": "同じプロジェクトにある複数のバケットのうち、広報用だけを閲覧する担当者がいます。追加の権限はなく、グループと閲覧ロールは確定済みです。付与範囲を最小にするには、どこに IAM ポリシーを設定しますか？",
+        "choices": [
+          "プロジェクト",
+          "親フォルダ",
+          "組織",
+          "広報用バケット"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ほかのバケットにも権限が及びます。",
+          "配下の別プロジェクトまで範囲に含みます。",
+          "組織全体に継承される広い設定です。",
+          "そのバケットに限定して閲覧ロールを付与できます。"
+        ],
+        "reference": "https://docs.cloud.google.com/iam/docs/overview"
       }
     ]
   }
