@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "件数が同じでも寄与度は変わり得ます。"
         ],
         "reference": "https://docs.cloud.google.com/vertex-ai/docs/model-monitoring/overview"
+      },
+      {
+        "number": 61,
+        "category": "モデルの開発と学習",
+        "prompt": "TensorFlowの学習で、次のバッチの準備中はGPUが待ち、GPUの計算中は入力処理が止まります。準備と計算を重ねて待ち時間を減らすには？",
+        "choices": [
+          "学習率を下げる",
+          "データを並べ替えるだけにする",
+          "入力パイプラインの末尾でprefetchを使う",
+          "エポック数を増やす"
+        ],
+        "correct": 2,
+        "reasons": [
+          "重みの更新幅を変えても入力の待ち方は変わりません。",
+          "順番の変更だけでは次のバッチを先に用意できません。",
+          "現在の計算中に次の入力を準備し、バッファに置けます。",
+          "周回数を増やしてもバッチごとの待ち時間は減りません。"
+        ],
+        "reference": "https://www.tensorflow.org/guide/data_performance"
+      },
+      {
+        "number": 62,
+        "category": "ローコードAIソリューションの設計",
+        "prompt": "BigQuery MLで作った回帰モデルを、別に残した検証表で評価します。平均絶対誤差などをまとめて返す関数は？",
+        "choices": [
+          "ML.PREDICT",
+          "ML.EVALUATE",
+          "ML.FEATURE_INFO",
+          "ML.EXPLAIN_PREDICT"
+        ],
+        "correct": 1,
+        "reasons": [
+          "行ごとの予測値を返します。",
+          "指定したデータで回帰の評価指標を計算します。",
+          "学習に使った特徴量の統計を返します。",
+          "個々の予測への寄与を示します。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-evaluate"
+      },
+      {
+        "number": 63,
+        "category": "ローコードAIソリューションの設計",
+        "prompt": "配送先を東・西・南の3区分に予測するBigQuery MLモデルで、実際は東なのに西と判定した件数を読みたい。どの出力を使いますか？",
+        "choices": [
+          "全体の正解率",
+          "予測区分だけの件数表",
+          "特徴量の相関表",
+          "ML.CONFUSION_MATRIXの表"
+        ],
+        "correct": 3,
+        "reasons": [
+          "誤りの方向までは残りません。",
+          "実際の区分が抜けています。",
+          "入力同士の関係を示す表です。",
+          "実際の区分と予測区分が交わるセルで件数を読めます。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-confusion"
+      },
+      {
+        "number": 64,
+        "category": "データとモデルの共同管理",
+        "prompt": "引き継いだBigQuery MLモデルで、学習時の「面積」列に欠損が何件あったか調べます。ML.FEATURE_INFOで見る項目は？",
+        "choices": [
+          "null_count",
+          "mean",
+          "min",
+          "stddev"
+        ],
+        "correct": 0,
+        "reasons": [
+          "学習入力のNULL件数です。",
+          "数値の平均です。",
+          "最小値であり欠損件数ではありません。",
+          "値のばらつきの指標です。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-feature"
+      },
+      {
+        "number": 65,
+        "category": "データとモデルの共同管理",
+        "prompt": "研究チームで長さの違う文章を整数列にしました。切り捨てずに、各バッチ内の最長の列に合わせて短い列の末尾を埋めるtf.dataの処理は？",
+        "choices": [
+          "unbatch",
+          "shuffle",
+          "padded_batch",
+          "repeat"
+        ],
+        "correct": 2,
+        "reasons": [
+          "バッチを個々の要素に戻します。",
+          "要素の順番を変えます。",
+          "可変長の要素を埋めてバッチにまとめられます。",
+          "同じデータセットを繰り返します。"
+        ],
+        "reference": "https://www.tensorflow.org/guide/data"
+      },
+      {
+        "number": 66,
+        "category": "データとモデルの共同管理",
+        "prompt": "画像とラベルを別々のDatasetで受け取りました。件数と順序は一致しています。先頭同士、次の要素同士という組で学習担当に渡す操作は？",
+        "choices": [
+          "concatenate",
+          "個別にshuffle",
+          "両方にtakeだけを使う",
+          "zip"
+        ],
+        "correct": 3,
+        "reasons": [
+          "一方の末尾に他方をつなげます。",
+          "画像とラベルの対応が崩れ得ます。",
+          "先頭から件数を絞っても組にはなりません。",
+          "対応する位置の要素を組にします。"
+        ],
+        "reference": "https://www.tensorflow.org/guide/data"
+      },
+      {
+        "number": 67,
+        "category": "モデルの開発と学習",
+        "prompt": "Kerasで検証損失が改善しない状態が5エポック続いたら学習を終了したい。どのコールバックで待つ期間を指定しますか？",
+        "choices": [
+          "CSVLogger",
+          "EarlyStopping",
+          "ReduceLROnPlateau",
+          "ModelCheckpoint"
+        ],
+        "correct": 1,
+        "reasons": [
+          "学習履歴をファイルに記録します。",
+          "監視値とpatienceで終了を判断します。",
+          "改善が止まると学習率を下げます。",
+          "学習途中のモデルなどを保存します。"
+        ],
+        "reference": "https://www.tensorflow.org/api_docs/python/tf/keras/callbacks"
+      },
+      {
+        "number": 68,
+        "category": "モデルの開発と学習",
+        "prompt": "毎周回の画像復号が重く、復号済みデータはメモリに収まります。ランダムな色変更は毎回やり直したい。tf.dataでcacheを入れる位置は？",
+        "choices": [
+          "復号の後、色変更の前",
+          "復号の前",
+          "色変更の後",
+          "色変更後にバッチ化した直後"
+        ],
+        "correct": 0,
+        "reasons": [
+          "復号結果を再利用し、色は毎回変えられます。",
+          "重い復号を毎回実行します。",
+          "最初に変えた色まで保存します。",
+          "まとめても変更済みの色が固定されます。"
+        ],
+        "reference": "https://www.tensorflow.org/guide/data_performance"
+      },
+      {
+        "number": 69,
+        "category": "モデルの開発と学習",
+        "prompt": "独立した画像ごとに同じ変換を行います。CPUに余裕があり、mapで1枚ずつ処理する部分が遅い場合に複数枚の変換を並行させる指定は？",
+        "choices": [
+          "shuffleのbuffer_size",
+          "mapのnum_parallel_calls",
+          "batchのdrop_remainder",
+          "repeatの回数"
+        ],
+        "correct": 1,
+        "reasons": [
+          "並べ替えの候補数を変えます。",
+          "複数要素の変換を同時に実行できます。",
+          "端数のバッチを残すか決めます。",
+          "データを読む周回数です。"
+        ],
+        "reference": "https://www.tensorflow.org/guide/data_performance"
+      },
+      {
+        "number": 70,
+        "category": "推論の提供とスケーリング",
+        "prompt": "外部の正規クライアントから生成モデルを利用します。公開型の推論先で、gRPCと応答のストリーミングが必要です。対応する接続先は？",
+        "choices": [
+          "専用パブリックエンドポイント",
+          "バッチ予測の出力バケット",
+          "モデルの登録先",
+          "学習ジョブのログ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "両方の通信機能に対応します。",
+          "結果の保存場所です。",
+          "モデルの版を管理する場所です。",
+          "学習の記録であり推論を受け付けません。"
+        ],
+        "reference": "https://docs.cloud.google.com/vertex-ai/docs/predictions/using-dedicated-endpoints"
+      },
+      {
+        "number": 71,
+        "category": "推論の提供とスケーリング",
+        "prompt": "オンライン推論が昼休みだけ遅いという報告です。入力本文を記録せず、リクエストごとの時刻と所要時間を調べるログは？",
+        "choices": [
+          "学習時の損失ログ",
+          "日別の総リクエスト数",
+          "モデルの版一覧",
+          "アクセスログ"
+        ],
+        "correct": 3,
+        "reasons": [
+          "学習の進み方を示します。",
+          "個々の所要時間を追えません。",
+          "配備候補の情報であり処理時間は含みません。",
+          "各リクエストの時刻やレイテンシを記録します。"
+        ],
+        "reference": "https://docs.cloud.google.com/vertex-ai/docs/predictions/online-prediction-logging"
+      },
+      {
+        "number": 72,
+        "category": "推論の提供とスケーリング",
+        "prompt": "推論コンテナが起動時に標準エラーへ出した初期化メッセージをCloud Loggingで確認したい。対象は？",
+        "choices": [
+          "アクセスログだけ",
+          "リクエストと応答の記録だけ",
+          "コンテナログ",
+          "学習データの統計"
+        ],
+        "correct": 2,
+        "reasons": [
+          "通信の記録から内部の初期化メッセージは読めません。",
+          "起動中はまだ推論要求がない場合があります。",
+          "推論ノードの標準出力と標準エラーを収集します。",
+          "配備時の出力を含みません。"
+        ],
+        "reference": "https://docs.cloud.google.com/vertex-ai/docs/predictions/online-prediction-logging"
+      },
+      {
+        "number": 73,
+        "category": "推論の提供とスケーリング",
+        "prompt": "合成データだけを使う評価用の推論先で、許可済みの入力と応答の組を一部抽出してBigQueryで比較したい。適した機能は？",
+        "choices": [
+          "リクエストと応答のロギング",
+          "アクセスログの時間集計",
+          "CPU使用率のグラフ",
+          "モデル名の一覧取得"
+        ],
+        "correct": 0,
+        "reasons": [
+          "サンプリングして入出力をBigQueryに保存できます。",
+          "速さを集計しても入出力の組は残りません。",
+          "処理負荷を示します。",
+          "利用時の入力と応答は取得できません。"
+        ],
+        "reference": "https://docs.cloud.google.com/vertex-ai/docs/predictions/online-prediction-logging"
+      },
+      {
+        "number": 74,
+        "category": "MLパイプラインの自動化",
+        "prompt": "Kubeflow Pipelinesで評価ステップが返した精度が0.9以上のときだけ配備処理を実行します。条件を表す構文は？",
+        "choices": [
+          "dsl.ParallelFor",
+          "dsl.Collected",
+          "dsl.If",
+          "dsl.ExitHandler"
+        ],
+        "correct": 2,
+        "reasons": [
+          "リストの要素ごとに処理を繰り返します。",
+          "反復結果をまとめます。",
+          "実行中の出力値を条件に後続処理を選べます。",
+          "失敗時も含めた終了処理に使います。"
+        ],
+        "reference": "https://www.kubeflow.org/docs/components/pipelines/user-guides/core-functions/control-flow/"
+      },
+      {
+        "number": 75,
+        "category": "MLパイプラインの自動化",
+        "prompt": "地域コードの一覧を受け取り、地域ごとに独立したモデルを並列学習するKFPの構文は？",
+        "choices": [
+          "dsl.Ifだけ",
+          "dsl.ParallelFor",
+          "dsl.OneOf",
+          "dsl.ExitHandler"
+        ],
+        "correct": 1,
+        "reasons": [
+          "条件で分岐しても一覧の反復は行いません。",
+          "各コードに同じ学習処理を展開できます。",
+          "排他的な分岐の出力を受け取ります。",
+          "終了時の処理を指定します。"
+        ],
+        "reference": "https://www.kubeflow.org/docs/components/pipelines/user-guides/core-functions/control-flow/"
+      },
+      {
+        "number": 76,
+        "category": "MLパイプラインの自動化",
+        "prompt": "KFPで並列に学習した全地域のモデルを、後続の比較処理がリストで受け取ります。ループ出力を束ねる機能は？",
+        "choices": [
+          "dsl.OneOf",
+          "dsl.Else",
+          "並列数を1にする",
+          "dsl.Collected"
+        ],
+        "correct": 3,
+        "reasons": [
+          "排他的な経路のうち一つの出力を選びます。",
+          "条件を満たさない場合の経路です。",
+          "同時実行数を変えても出力は束ねられません。",
+          "各反復の出力を後続にまとめて渡します。"
+        ],
+        "reference": "https://www.kubeflow.org/docs/components/pipelines/user-guides/core-functions/control-flow/"
+      },
+      {
+        "number": 77,
+        "category": "MLパイプラインの自動化",
+        "prompt": "KFPで条件に応じて新規学習と既存モデルの読込のどちらか一方を必ず実行します。同じ型のモデル出力を分岐後の評価へ一本化するには？",
+        "choices": [
+          "両方のモデルの平均を取る",
+          "dsl.OneOf",
+          "dsl.Collected",
+          "新規学習の出力だけを参照する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "実行しない側に出力はありません。",
+          "排他的な分岐で実際に生成された出力を渡せます。",
+          "並列ループの結果を集める用途です。",
+          "既存モデルを使う経路で入力が欠けます。"
+        ],
+        "reference": "https://www.kubeflow.org/docs/components/pipelines/user-guides/core-functions/control-flow/"
+      },
+      {
+        "number": 78,
+        "category": "AIの運用監視",
+        "prompt": "要点検と予測した機器50台を調べると、本当に点検が必要なのは35台でした。実際に要点検の機器は全体で70台です。通知の適合率は？",
+        "choices": [
+          "50%",
+          "30%",
+          "100%",
+          "70%"
+        ],
+        "correct": 3,
+        "reasons": [
+          "35÷70は再現率です。",
+          "通知中の誤報15台の割合です。",
+          "通知には誤報も含まれています。",
+          "通知50台のうち35台が正しく、35÷50です。"
+        ],
+        "reference": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+      },
+      {
+        "number": 79,
+        "category": "AIの運用監視",
+        "prompt": "監視レポートで適合率は80%、再現率は20%でした。両者の調和平均を取るF1スコアは？",
+        "choices": [
+          "32%",
+          "50%",
+          "16%",
+          "60%"
+        ],
+        "correct": 0,
+        "reasons": [
+          "2×0.8×0.2÷(0.8+0.2)で0.32です。",
+          "これは算術平均です。",
+          "二つの率を掛けただけの値です。",
+          "二つの率の差です。"
+        ],
+        "reference": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+      },
+      {
+        "number": 80,
+        "category": "AIの運用監視",
+        "prompt": "同じ検証データで、スコアがしきい値以上なら要確認とします。しきい値を0.6から0.8に上げた場合、必ず成り立つのは？",
+        "choices": [
+          "適合率は必ず上がる",
+          "見逃しが必ず減る",
+          "要確認の件数は増えない",
+          "誤報が必ずゼロになる"
+        ],
+        "correct": 2,
+        "reasons": [
+          "対象が変わらない場合もあります。",
+          "以前の見逃しは新たに拾えません。",
+          "新しい対象は以前の対象の部分集合です。",
+          "高得点の誤報が残る場合があります。"
+        ],
+        "reference": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
       }
     ]
   }
