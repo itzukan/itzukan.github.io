@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "ラックを示すノードラベルとは異なります。"
         ],
         "reference": "https://docs.cilium.io/en/stable/network/bgp-control-plane/bgp-control-plane-configuration/"
+      },
+      {
+        "number": 61,
+        "category": "サービスメッシュ",
+        "prompt": "専用ロードバランサーを使う Cilium Ingress について、作成される Service を担当するロードバランサーのクラスを明示したい。適した指定はどれか。",
+        "choices": [
+          "request-timeout",
+          "force-https",
+          "TLS のサーバー名",
+          "loadbalancer-class"
+        ],
+        "correct": 3,
+        "reasons": [
+          "HTTP 要求の待ち時間です。",
+          "HTTP から HTTPS への転送を制御します。",
+          "接続先の識別に使われ、クラスは選べません。",
+          "専用モードでロードバランサーのクラスを指定できます。"
+        ],
+        "reference": "https://docs.cilium.io/en/stable/network/servicemesh/ingress/"
+      },
+      {
+        "number": 62,
+        "category": "アーキテクチャ",
+        "prompt": "検証クラスタで IPv4 の /24 のプールを、ノードごとに重ならない /26 の範囲に分ける。予約範囲はなく各ノードに一つずつ割り当てる場合、何台分になるか。",
+        "choices": [
+          "4台",
+          "2台",
+          "8台",
+          "64台"
+        ],
+        "correct": 0,
+        "reasons": [
+          "プレフィックスの差は2ビットなので、4区画になります。",
+          "2区画になるのは /25 に分ける場合です。",
+          "8区画になるのは /27 に分ける場合です。",
+          "64は一つの /26 に含まれるアドレス数です。"
+        ],
+        "reference": "https://docs.cilium.io/en/stable/network/concepts/ipam/cluster-pool/"
+      },
+      {
+        "number": 63,
+        "category": "ネットワークの可観測性",
+        "prompt": "自社の検証環境で、パケットが破棄された件数の変化を追いたい。Hubble で優先して集めるメトリクスはどれか。",
+        "choices": [
+          "dns",
+          "drop",
+          "port-distribution",
+          "httpV2"
+        ],
+        "correct": 1,
+        "reasons": [
+          "名前解決の状況を扱い、破棄全般を数える指標ではありません。",
+          "破棄の発生を集計し、時系列で増減を確認できます。",
+          "通信先ポートの分布を扱います。",
+          "HTTP に関する指標であり、HTTP 以外も含む破棄全体は分かりません。"
+        ],
+        "reference": "https://docs.cilium.io/en/stable/observability/metrics/"
+      },
+      {
+        "number": 64,
+        "category": "クラスタメッシュ",
+        "prompt": "二つの検証クラスタを接続した。各クラスタ内のテストは成功したが、拠点間の Pod 通信が成立するかは未確認である。目的に最も合う追加検査はどれか。",
+        "choices": [
+          "両方のノード数を比較する",
+          "片方だけで内部テストを繰り返す",
+          "両方を対象にマルチクラスタ接続テストを行う",
+          "クラスタ ID の一覧だけを保存する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "台数から拠点間の通信結果は判断できません。",
+          "もう一方への経路を試せません。",
+          "クラスタの境界をまたぐ実際の接続性を確認できます。",
+          "識別情報だけでは通信の成立を確認できません。"
+        ],
+        "reference": "https://docs.cilium.io/en/stable/network/clustermesh/setup/index.html"
+      },
+      {
+        "number": 65,
+        "category": "アーキテクチャ",
+        "prompt": "マルチプール IPAM で、ある Pod が同じ IPv4 用の二つの専用プールの選択条件に同時に一致した。どちらも空きがある。割り当てはどうなるか。",
+        "choices": [
+          "空きの多い方が必ず選ばれる",
+          "両方から一つずつ付与される",
+          "名前順で最初のものを使う",
+          "一致先を一つに決められず失敗する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "空きの比較で重複は解消されません。",
+          "同じファミリーでの重複一致は複数付与の指定ではありません。",
+          "名前順による選択規則はありません。",
+          "同じアドレスファミリーでは一致するプールを一つに絞る必要があります。"
+        ],
+        "reference": "https://docs.cilium.io/en/stable/network/concepts/ipam/multi-pool/"
+      },
+      {
+        "number": 66,
+        "category": "アーキテクチャ",
+        "prompt": "専用のアドレス範囲を使う経理用 Pod が、マルチプール IPAM の専用プールに一致しなかった。既定プールへの割り当てを防ぎ、設定の不一致に気付けるようにしたい。どの方針が合うか。",
+        "choices": [
+          "既定プールだけを拡張する",
+          "対象 Pod に require-pool-match を有効にする",
+          "Pod の CPU 要求量を増やす",
+          "専用プールの表示名だけを変える"
+        ],
+        "correct": 1,
+        "reasons": [
+          "空きが増えても専用プールへの一致は保証されません。",
+          "既定以外のプールに一致することを割り当ての条件にできます。",
+          "アドレス選択の条件は変わりません。",
+          "名前変更だけでは一致を必須にできません。"
+        ],
+        "reference": "https://docs.cilium.io/en/stable/network/concepts/ipam/multi-pool/"
+      },
+      {
+        "number": 67,
+        "category": "アーキテクチャ",
+        "prompt": "外部から来る同一の通信を、どのノードで受けても同じバックエンドに振り分けたい。バックエンド集合は共通で、ノード間で接続状態を逐次共有せず通信の5要素から選ぶ。対応する方式はどれか。",
+        "choices": [
+          "ノードごとに独立した無作為抽選",
+          "Pod IP のプール分割",
+          "Maglev による一貫性ハッシュ",
+          "DNS の記録期間の延長"
+        ],
+        "correct": 2,
+        "reasons": [
+          "同じ通信でも選択結果が変わり得ます。",
+          "アドレスの供給方法であり転送先の選択方式ではありません。",
+          "同じ構成と入力を使い、ノードをまたいで一貫した選択ができます。",
+          "観測履歴は転送先の決定に使われません。"
+        ],
+        "reference": "https://docs.cilium.io/en/stable/network/kubernetes/kubeproxy-free/"
+      },
+      {
+        "number": 68,
+        "category": "ネットワークポリシー",
+        "prompt": "自社クラスタの Pod から、その Pod が動いているノード自身にある管理用サービスへの通信を表したい。ローカルノードを指す Cilium のエンティティはどれか。",
+        "choices": [
+          "host",
+          "remote-node",
+          "world",
+          "cluster"
+        ],
+        "correct": 0,
+        "reasons": [
+          "対象の Pod が動くローカルホストを表します。",
+          "ローカル以外のノードを表します。",
+          "クラスタ外の相手を表します。",
+          "ローカルノード以外の対象も含みます。"
+        ],
+        "reference": "https://docs.cilium.io/en/stable/security/policy/layer3/"
+      },
+      {
+        "number": 69,
+        "category": "ネットワークポリシー",
+        "prompt": "クラスタ外の委託先ネットワークのうち、専用の検証区画だけを一つの許可範囲から除きたい。検証区画はその範囲に完全に含まれ、他の許可ルールはない。適した CIDR の表現はどれか。",
+        "choices": [
+          "大きな範囲を指定し、検証区画を except に指定する",
+          "大きな範囲と検証区画を両方とも許可先に並べる",
+          "検証区画だけを許可する",
+          "大きな範囲だけを許可する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "指定範囲から部分範囲を差し引けます。",
+          "許可範囲を足しても検証区画は除かれません。",
+          "対象が逆になります。",
+          "検証区画も含まれたままです。"
+        ],
+        "reference": "https://docs.cilium.io/en/stable/security/policy/layer3/"
+      },
+      {
+        "number": 70,
+        "category": "ネットワークポリシー",
+        "prompt": "自社の二つの接続済みクラスタで、ローカルホストを除くノード群をまとめて表したい。個別ノードのラベルで絞り込む必要はない。適切なエンティティはどれか。",
+        "choices": [
+          "host",
+          "world",
+          "remote-node",
+          "kube-apiserver"
+        ],
+        "correct": 2,
+        "reasons": [
+          "自ノードを指すため逆の指定です。",
+          "クラスタ外の一般の通信相手を表します。",
+          "接続されたクラスタのうち、自ノード以外のノードを指します。",
+          "API サーバーに対象が限られます。"
+        ],
+        "reference": "https://docs.cilium.io/en/stable/security/policy/layer3/"
+      },
+      {
+        "number": 71,
+        "category": "サービスメッシュ",
+        "prompt": "Cilium Ingress でパス /shop を Prefix として登録した。/shop/cart と /shopping への要求のうち、このルールに一致するのはどれか。",
+        "choices": [
+          "/shopping だけ",
+          "両方",
+          "どちらも一致しない",
+          "/shop/cart だけ"
+        ],
+        "correct": 3,
+        "reasons": [
+          "shopping は shop と異なる要素です。",
+          "先頭の文字列が同じだけでは一致しません。",
+          "Prefix は下位のパスにも一致します。",
+          "スラッシュで区切った要素ごとに比較するため、shop の後に別の要素を続けられます。"
+        ],
+        "reference": "https://docs.cilium.io/en/stable/network/servicemesh/ingress/"
+      },
+      {
+        "number": 72,
+        "category": "サービスメッシュ",
+        "prompt": "社内クラスタで Gateway API の導入を準備している。Kubernetes が HTTPRoute というリソースの種類そのものを認識していない。最初に確認する前提はどれか。",
+        "choices": [
+          "バックエンドのレプリカ数が偶数か",
+          "対応する Gateway API の CRD が導入されているか",
+          "Pod のログ保持日数が十分か",
+          "サイトの証明書が更新済みか"
+        ],
+        "correct": 1,
+        "reasons": [
+          "台数と API の種類の登録は無関係です。",
+          "API サーバーが種類を認識するにはリソース定義が必要です。",
+          "保存期間を変えても種類は登録されません。",
+          "証明書はリソースの種類を登録しません。"
+        ],
+        "reference": "https://docs.cilium.io/en/stable/network/servicemesh/gateway-api/gateway-api/"
+      },
+      {
+        "number": 73,
+        "category": "サービスメッシュ",
+        "prompt": "Cilium Ingress の Envoy で HTTPS を終端し、社内アプリへ HTTP を転送している。信頼済みプロキシの設定に沿ってクライアントの経路を記録するため、転送元アドレスの列を参照できるヘッダーはどれか。",
+        "choices": [
+          "Content-Type",
+          "Accept-Language",
+          "X-Forwarded-For",
+          "Content-Length"
+        ],
+        "correct": 2,
+        "reasons": [
+          "本文の種類を表します。",
+          "希望する言語の情報です。",
+          "プロキシが転送元のアドレス情報を引き継ぐために使います。",
+          "本文の長さを示します。"
+        ],
+        "reference": "https://docs.cilium.io/en/stable/network/servicemesh/ingress/"
+      },
+      {
+        "number": 74,
+        "category": "ネットワークの可観測性",
+        "prompt": "Hubble の古い http メトリクスから httpV2 へ移行する。設定の組み合わせとして正しいものはどれか。",
+        "choices": [
+          "同じ設定で両方を常時有効にする",
+          "従来の http を外して httpV2 に切り替える",
+          "dns だけに置き換える",
+          "http のまま収集間隔を短くする"
+        ],
+        "correct": 1,
+        "reasons": [
+          "同時利用の制約に反します。",
+          "二つのメトリクスは同時に有効化できません。",
+          "HTTP の観測が目的なので DNS だけでは足りません。",
+          "取得頻度が変わっても新しい形式には移りません。"
+        ],
+        "reference": "https://docs.cilium.io/en/stable/observability/metrics/"
+      },
+      {
+        "number": 75,
+        "category": "インストールと構成",
+        "prompt": "Cilium の更新に備え、現在クラスタに登録されている CiliumNetworkPolicy の定義が妥当かを確認したい。事前点検のどの機能が対応するか。",
+        "choices": [
+          "新版イメージの事前取得",
+          "Hubble のフロー集計",
+          "ノードの空きメモリ確認",
+          "CNP Validator"
+        ],
+        "correct": 3,
+        "reasons": [
+          "更新時の取得待ちを減らします。",
+          "発生した通信の集計だけでは定義全体を検査できません。",
+          "容量の確認と定義の検証は別です。",
+          "既存のポリシー定義を検査します。"
+        ],
+        "reference": "https://docs.cilium.io/en/stable/operations/upgrade/"
+      },
+      {
+        "number": 76,
+        "category": "インストールと構成",
+        "prompt": "更新後に一部のノードで不調が続いた。許可された社内調査用に、複数のノードに関する Cilium の状態やログをまとめて収集したい。どの機能が合うか。",
+        "choices": [
+          "Cilium の sysdump",
+          "単一の Pod の標準出力だけを保存する",
+          "導入した Helm の版だけを記録する",
+          "Ingress のルール一覧だけを保存する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "クラスタの診断に使う情報をまとめて収集できます。",
+          "ほかのノードの状態が分かりません。",
+          "現在の稼働状況やログが含まれません。",
+          "ネットワーク全体の診断に必要な情報を網羅できません。"
+        ],
+        "reference": "https://docs.cilium.io/en/stable/operations/troubleshooting/"
+      },
+      {
+        "number": 77,
+        "category": "クラスタメッシュ",
+        "prompt": "二つの拠点を通常の Cluster Mesh で結ぶ。片方はカプセル化、もう片方はネイティブルーティングを使用中である。接続準備で整合させるべき設定はどれか。",
+        "choices": [
+          "クラスタ ID を同じにする",
+          "両クラスタのデータパスモードを同じにする",
+          "両方で同じ Pod アドレス範囲を使う",
+          "片方だけで Hubble UI を有効にする"
+        ],
+        "correct": 1,
+        "reasons": [
+          "識別子はそれぞれ一意にする必要があります。",
+          "参加クラスタは同じ転送モードで構成する必要があります。",
+          "範囲が重複してしまいます。",
+          "表示機能を変えても転送方式はそろいません。"
+        ],
+        "reference": "https://docs.cilium.io/en/stable/network/clustermesh/setup/index.html"
+      },
+      {
+        "number": 78,
+        "category": "eBPF",
+        "prompt": "eBPF で各 CPU が個別に件数を更新し、後からまとめて全体を集計したい。同じキーに対して CPU ごとの値を保持する構造はどれか。",
+        "choices": [
+          "per-CPU マップ",
+          "すべての CPU が同じ一つの値を共有する通常のマップ",
+          "プログラムの戻り値だけ",
+          "コンテナの名前"
+        ],
+        "correct": 0,
+        "reasons": [
+          "各 CPU に対応する値を持てるため、集計時にそれらを合算できます。",
+          "同一キーに対する CPU ごとの値を自動では持ちません。",
+          "各回の結果だけでは継続して件数を保持できません。",
+          "CPU 別の集計領域ではありません。"
+        ],
+        "reference": "https://docs.cilium.io/en/stable/reference-guides/bpf/architecture/"
+      },
+      {
+        "number": 79,
+        "category": "eBPF",
+        "prompt": "eBPF プログラムでカーネルが提供する既定の処理を利用したい。マップの要素を参照するなど、定められた機能を呼び出すための仕組みはどれか。",
+        "choices": [
+          "テールコールだけ",
+          "JIT コンパイル",
+          "オブジェクトのピン留め",
+          "BPF ヘルパー関数"
+        ],
+        "correct": 3,
+        "reasons": [
+          "別の BPF プログラムへ処理を移すための仕組みです。",
+          "命令を機械語へ変換する役割です。",
+          "オブジェクトへの参照を維持する仕組みです。",
+          "カーネル側が提供する機能を定められた形で利用できます。"
+        ],
+        "reference": "https://docs.cilium.io/en/stable/reference-guides/bpf/architecture/"
+      },
+      {
+        "number": 80,
+        "category": "BGPと外部ネットワーク",
+        "prompt": "複数の BGP ピアで接続設定を共用したい。CiliumBGPClusterConfig 内の各ピアから同じ CiliumBGPPeerConfig を参照する項目はどれか。",
+        "choices": [
+          "nodeSelector",
+          "peerAddress",
+          "peerConfigRef",
+          "peerASN"
+        ],
+        "correct": 2,
+        "reasons": [
+          "構成を適用するノードを選びます。",
+          "相手のアドレスを指定する欄です。",
+          "定義済みのピア設定を名前で参照できます。",
+          "相手の自律システム番号を表します。"
+        ],
+        "reference": "https://docs.cilium.io/en/stable/network/bgp-control-plane/bgp-control-plane-configuration/"
       }
     ]
   }
