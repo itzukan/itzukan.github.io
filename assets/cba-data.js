@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "テンプレートの担当を示す欄だ。"
         ],
         "reference": "https://backstage.io/docs/features/software-templates/writing-templates/"
+      },
+      {
+        "number": 61,
+        "category": "Backstage Infrastructure",
+        "prompt": "起動時に --config で共通設定、次に検証用設定を指定した。同じキーに共通側は「青」、検証側は「緑」と記載し、環境変数による上書きはない。読み込まれる値はどれか。",
+        "choices": [
+          "緑",
+          "青",
+          "青と緑の配列",
+          "未設定"
+        ],
+        "correct": 0,
+        "reasons": [
+          "後に指定した設定ファイルの優先度が高い。",
+          "先に指定した共通側の値は置き換わる。",
+          "文字列同士は配列に統合されない。",
+          "両方で値が指定されており、キーは消えない。"
+        ],
+        "reference": "https://backstage.io/docs/conf/writing/"
+      },
+      {
+        "number": 62,
+        "category": "Backstage Development Workflow",
+        "prompt": "レビュー前に、変更したプラグイン一つのテストだけをそのパッケージ内で実行したい。Backstage CLIで目的に合うものはどれか。",
+        "choices": [
+          "repo test",
+          "package test",
+          "package lint",
+          "package build"
+        ],
+        "correct": 1,
+        "reasons": [
+          "プロジェクト全体が対象になる。",
+          "対象パッケージに限ってテストする。",
+          "ソースの規則違反を検査する。",
+          "配布用の成果物を作る。"
+        ],
+        "reference": "https://backstage.io/docs/tooling/cli/commands/"
+      },
+      {
+        "number": 63,
+        "category": "Backstage Development Workflow",
+        "prompt": "共通のコード規約を変更した。すべてのパッケージを対象に静的な規則違反を確認するにはどれを使うか。",
+        "choices": [
+          "package lint",
+          "repo test",
+          "repo lint",
+          "config:check"
+        ],
+        "correct": 2,
+        "reasons": [
+          "一つのパッケージに範囲が限られる。",
+          "テストを実行する処理だ。",
+          "リポジトリ内の全パッケージが検査対象だ。",
+          "設定ファイルとスキーマを検証する。"
+        ],
+        "reference": "https://backstage.io/docs/tooling/cli/commands/"
+      },
+      {
+        "number": 64,
+        "category": "Backstage Development Workflow",
+        "prompt": "本番用設定の変更をレビューしている。構成が読み込めてスキーマにも合うことを自動で判定するにはどれを使うか。",
+        "choices": [
+          "config:docs",
+          "config:schema",
+          "package build",
+          "config:check"
+        ],
+        "correct": 3,
+        "reasons": [
+          "設定の参考文書を閲覧する。",
+          "検査基準となるスキーマを表示する。",
+          "パッケージの成果物を作る。",
+          "読込とスキーマへの適合を検査する。"
+        ],
+        "reference": "https://backstage.io/docs/tooling/cli/commands/"
+      },
+      {
+        "number": 65,
+        "category": "Backstage Development Workflow",
+        "prompt": "ひな型の変更を提出する前に、リポジトリを実際に作らずソフトウェアテンプレートを検証したい。どのCLI機能が合うか。",
+        "choices": [
+          "template dry-run",
+          "config:schema",
+          "package lint",
+          "versions:bump"
+        ],
+        "correct": 0,
+        "reasons": [
+          "変更を適用せずテンプレートを検証する。",
+          "アプリの設定スキーマを出力する。",
+          "パッケージのコード規則を検査する。",
+          "依存パッケージの版を更新する。"
+        ],
+        "reference": "https://backstage.io/docs/tooling/cli/commands/"
+      },
+      {
+        "number": 66,
+        "category": "Backstage Development Workflow",
+        "prompt": "独自アクションで試行時に外部登録を行わない分岐を実装した。実行基盤に試行対応を明示する定義はどれか。",
+        "choices": [
+          "description に試行可能と書く",
+          "入力項目を任意にする",
+          "出力項目を追加する",
+          "supportsDryRun を true にする"
+        ],
+        "correct": 3,
+        "reasons": [
+          "人向けの説明だけでは対応フラグは変わらない。",
+          "入力の必須条件と試行対応は別だ。",
+          "返す情報を増やしても対応の宣言にはならない。",
+          "アクションが試行実行に対応すると宣言する。"
+        ],
+        "reference": "https://backstage.io/docs/features/software-templates/dry-run-testing/"
+      },
+      {
+        "number": 67,
+        "category": "Backstage Infrastructure",
+        "prompt": "配備構成によって宛先が変わる。バックエンドから別のプラグインを呼ぶ際、接続先を解決する標準サービスはどれか。",
+        "choices": [
+          "Scheduler",
+          "Logger",
+          "Discovery",
+          "Lifecycle"
+        ],
+        "correct": 2,
+        "reasons": [
+          "バックグラウンド処理の実行を調整する。",
+          "動作の記録を残す。",
+          "プラグイン間通信に必要な宛先を調べる。",
+          "起動や終了に合わせて処理を呼ぶ。"
+        ],
+        "reference": "https://backstage.io/docs/backend-system/core-services/index/"
+      },
+      {
+        "number": 68,
+        "category": "Backstage Infrastructure",
+        "prompt": "あるプラグインだけで開いた接続を、そのプラグインの終了に合わせて閉じたい。処理を登録するサービスはどれか。",
+        "choices": [
+          "Root Lifecycle",
+          "Lifecycle",
+          "Discovery",
+          "Scheduler"
+        ],
+        "correct": 1,
+        "reasons": [
+          "バックエンド全体の起動と終了が対象だ。",
+          "プラグイン単位の終了処理を登録できる。",
+          "通信先を解決する。",
+          "定期処理などの実行時期を管理する。"
+        ],
+        "reference": "https://backstage.io/docs/backend-system/core-services/index/"
+      },
+      {
+        "number": 69,
+        "category": "Backstage Infrastructure",
+        "prompt": "複数台のバックエンドで毎晩一度、社内の集計データを更新したい。分散環境での定期処理を担当するのはどれか。",
+        "choices": [
+          "Scheduler",
+          "Lifecycle",
+          "Logger",
+          "Discovery"
+        ],
+        "correct": 0,
+        "reasons": [
+          "分散したバックグラウンドタスクを調整する。",
+          "起動時や停止時の処理を扱う。",
+          "集計結果を記録できるが時刻は管理しない。",
+          "呼び出し先を調べる仕組みだ。"
+        ],
+        "reference": "https://backstage.io/docs/backend-system/core-services/index/"
+      },
+      {
+        "number": 70,
+        "category": "Backstage Infrastructure",
+        "prompt": "検証環境で設定ファイルの案内文が「通常」、同じ項目に対応するAPP_CONFIG_環境変数が「点検中」だ。どちらが反映されるか。",
+        "choices": [
+          "通常",
+          "通常点検中",
+          "点検中",
+          "起動ごとに変わる"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ファイルは環境変数より優先されない。",
+          "同じキーの文字列は連結しない。",
+          "対応する環境変数の優先度がファイルより高い。",
+          "読込元には優先規則がある。"
+        ],
+        "reference": "https://backstage.io/docs/conf/writing/"
+      },
+      {
+        "number": 71,
+        "category": "Backstage Software Catalog",
+        "prompt": "配送サービスは経路データベースがないと動作しない。配送サービスからデータベースへの一般的な依存を示す関係はどれか。",
+        "choices": [
+          "dependencyOf",
+          "dependsOn",
+          "ownedBy",
+          "memberOf"
+        ],
+        "correct": 1,
+        "reasons": [
+          "依存される側から見た逆向きの関係だ。",
+          "動作に必要な相手を指す。",
+          "管理責任を持つ主体を指す。",
+          "主に利用者が所属するグループを指す。"
+        ],
+        "reference": "https://backstage.io/docs/features/software-catalog/well-known-relations/"
+      },
+      {
+        "number": 72,
+        "category": "Backstage Software Catalog",
+        "prompt": "カタログで利用者のページから、その人が所属する開発グループを一覧にしたい。利用者側からたどる関係はどれか。",
+        "choices": [
+          "hasMember",
+          "parentOf",
+          "ownerOf",
+          "memberOf"
+        ],
+        "correct": 3,
+        "reasons": [
+          "グループから構成員へ向かう。",
+          "組織の親子関係を示す。",
+          "所有する対象への関係だ。",
+          "利用者から所属先への関係だ。"
+        ],
+        "reference": "https://backstage.io/docs/features/software-catalog/well-known-relations/"
+      },
+      {
+        "number": 73,
+        "category": "Backstage Software Catalog",
+        "prompt": "組織図で、営業部の直下にある営業一課と二課を表示したい。営業部から下位グループをたどる関係はどれか。",
+        "choices": [
+          "parentOf",
+          "childOf",
+          "hasMember",
+          "dependsOn"
+        ],
+        "correct": 0,
+        "reasons": [
+          "上位組織から子組織へ向かう。",
+          "子から親を指す。",
+          "所属する個人を探す用途に向く。",
+          "稼働に必要な相手を表す。"
+        ],
+        "reference": "https://backstage.io/docs/features/software-catalog/well-known-relations/"
+      },
+      {
+        "number": 74,
+        "category": "Backstage Software Catalog",
+        "prompt": "運用チームのページで、そのチームが責任を持つ全サービスを列挙したい。チームから対象へたどる関係はどれか。",
+        "choices": [
+          "ownedBy",
+          "ownerOf",
+          "hasMember",
+          "consumesApi"
+        ],
+        "correct": 1,
+        "reasons": [
+          "サービス側から管理主体に向かう。",
+          "管理主体から管理対象に向かう。",
+          "チームに属する構成員を表す。",
+          "利用しているAPIを示す。"
+        ],
+        "reference": "https://backstage.io/docs/features/software-catalog/well-known-relations/"
+      },
+      {
+        "number": 75,
+        "category": "Backstage Software Catalog",
+        "prompt": "特定の取込元で、登録を受け付けるエンティティの種類を制限したい。どの設定を確認するか。",
+        "choices": [
+          "一覧の種類フィルター",
+          "担当者の表示名",
+          "文書のナビゲーション",
+          "取込元のrulesにあるallow"
+        ],
+        "correct": 3,
+        "reasons": [
+          "表示を絞っても取込条件は変わらない。",
+          "所有者の名称は種類の判定に使わない。",
+          "文書の目次は登録条件に関係しない。",
+          "取り込める種類を明示できる。"
+        ],
+        "reference": "https://backstage.io/docs/features/software-catalog/configuration/"
+      },
+      {
+        "number": 76,
+        "category": "Customizing Backstage",
+        "prompt": "テンプレートの独自アクションで、実行ごとに割り当てられた作業ディレクトリに案内ファイルを生成したい。基準にする値はどれか。",
+        "choices": [
+          "ctx.logger",
+          "ctx.output",
+          "ctx.workspacePath",
+          "ctx.metadata"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ログを記録するためのサービスだ。",
+          "後続処理に値を渡す関数だ。",
+          "実行中の作業領域のパスを示す。",
+          "テンプレート名などの情報を持つ。"
+        ],
+        "reference": "https://backstage.io/docs/features/software-templates/writing-custom-actions/"
+      },
+      {
+        "number": 77,
+        "category": "Customizing Backstage",
+        "prompt": "独自アクションで作成したチケットの番号を、後続ステップが出力値として利用したい。処理内で何を使うか。",
+        "choices": [
+          "ctx.output",
+          "ctx.logger",
+          "ctx.input",
+          "ctx.workspacePath"
+        ],
+        "correct": 0,
+        "reasons": [
+          "名前を付けて出力を設定できる。",
+          "記録を残してもステップの出力にはならない。",
+          "呼び出し時に受け取る側の値だ。",
+          "作業領域の場所を示す。"
+        ],
+        "reference": "https://backstage.io/docs/features/software-templates/writing-custom-actions/"
+      },
+      {
+        "number": 78,
+        "category": "Customizing Backstage",
+        "prompt": "テンプレートから独自アクションに渡されたサービス名を、処理の開始時に読みたい。どこを参照するか。",
+        "choices": [
+          "ctx.metadata.name",
+          "ctx.output",
+          "ctx.logger",
+          "ctx.input"
+        ],
+        "correct": 3,
+        "reasons": [
+          "テンプレート自体の名前を表す。",
+          "処理結果を設定する関数だ。",
+          "動作を記録するサービスだ。",
+          "そのステップに渡された入力値が入る。"
+        ],
+        "reference": "https://backstage.io/docs/features/software-templates/writing-custom-actions/"
+      },
+      {
+        "number": 79,
+        "category": "Customizing Backstage",
+        "prompt": "部署コードを入力すると候補が絞られる専用フォームを作る。独自フィールド拡張で入力画面そのものを担当するのはどれか。",
+        "choices": [
+          "validation",
+          "name",
+          "component",
+          "description"
+        ],
+        "correct": 2,
+        "reasons": [
+          "入力値の妥当性を判定する。",
+          "拡張を識別する。",
+          "利用者が操作する入力部分を描画する。",
+          "項目の意味を説明する。"
+        ],
+        "reference": "https://backstage.io/docs/features/software-templates/writing-custom-field-extensions/"
+      },
+      {
+        "number": 80,
+        "category": "Customizing Backstage",
+        "prompt": "独自の入力欄で、指定した部署が台帳に存在するか非同期に照合し、存在しなければ入力エラーを表示したい。適切な設計はどれか。",
+        "choices": [
+          "文字数のみ制限する",
+          "非同期の検証関数で照合し、失敗時にエラーを追加する",
+          "入力例を表示する",
+          "初期値を一つ決める"
+        ],
+        "correct": 1,
+        "reasons": [
+          "長さが正しくても存在するとは限らない。",
+          "外部の確認結果をフォームの検証に反映できる。",
+          "例示では入力値を照合できない。",
+          "利用者が変更した値を検査できない。"
+        ],
+        "reference": "https://backstage.io/docs/features/software-templates/writing-custom-field-extensions/"
       }
     ]
   }
