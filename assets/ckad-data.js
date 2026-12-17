@@ -380,6 +380,386 @@ window.itzukanIpaEditions = {
           "サービス名がapiではない。"
         ],
         "reference": "https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/"
+      },
+      {
+        "number": 21,
+        "category": "アプリケーションの設計と構築",
+        "prompt": "分割した画像処理で、成功した処理を合計12件、同時実行の目標を3件にする。Jobのcompletionsとparallelismは順にどれか。",
+        "choices": [
+          "3と12",
+          "12と3",
+          "12と12",
+          "3と3"
+        ],
+        "correct": 1,
+        "reasons": [
+          "完了数と並行度が逆だ。",
+          "完了数の目標と並行度をそれぞれ指定する。",
+          "同時実行の目標が多すぎる。",
+          "成功3件で目標に達してしまう。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/job/"
+      },
+      {
+        "number": 22,
+        "category": "アプリケーションの設計と構築",
+        "prompt": "同じCronJobの前回の集計がまだ続いている。次の時刻になっても前回分を止めず、二重実行も避けたい。どの方針か。",
+        "choices": [
+          "Allow",
+          "Replace",
+          "OnFailure",
+          "Forbid"
+        ],
+        "correct": 3,
+        "reasons": [
+          "重なって実行できる。",
+          "実行中の処理を新しい処理に置き換える。",
+          "コンテナの再起動に関する指定だ。",
+          "前回の実行中は新たな実行を見送る。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/"
+      },
+      {
+        "number": 23,
+        "category": "アプリケーションの設計と構築",
+        "prompt": "アプリが出力するファイルを別の処理が継続的に転送する。各Podで本体と並行して働く補助コンテナの役割はどれか。",
+        "choices": [
+          "サイドカー",
+          "通常の初期化コンテナ",
+          "独立したCronJob",
+          "ノードごとのDaemonSet"
+        ],
+        "correct": 0,
+        "reasons": [
+          "同じPod内で本体の動作を継続して補助する。",
+          "本体の起動前に完了する。",
+          "時刻に従うため各Podの寿命と一致しない。",
+          "アプリのPodごとに一つとは限らない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/"
+      },
+      {
+        "number": 24,
+        "category": "アプリケーションの設計と構築",
+        "prompt": "Podを入れ替えても残したい帳票がある。アプリ側から必要な容量とアクセスモードを指定して永続領域を要求するものはどれか。",
+        "choices": [
+          "PersistentVolume",
+          "emptyDir",
+          "PersistentVolumeClaim",
+          "StorageClass"
+        ],
+        "correct": 2,
+        "reasons": [
+          "提供される領域そのものを表す。",
+          "Podを削除すると内容も失われる。",
+          "ストレージを利用する側の要求を表す。",
+          "ストレージの提供方法を定義する。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/"
+      },
+      {
+        "number": 25,
+        "category": "アプリケーションの配備",
+        "prompt": "Deploymentの更新中、希望数を超えて増やせるPod数を調整したい。どの項目を見直すか。",
+        "choices": [
+          "maxUnavailable",
+          "revisionHistoryLimit",
+          "maxSurge",
+          "minReadySeconds"
+        ],
+        "correct": 2,
+        "reasons": [
+          "一時的に利用できない数を制御する。",
+          "保持する旧版の数を決める。",
+          "更新のために許容する追加数を制御する。",
+          "利用可能とみなすまでの準備完了時間だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+      },
+      {
+        "number": 26,
+        "category": "アプリケーションの配備",
+        "prompt": "繁忙期にDeploymentの希望数だけを3から6へ変更した。Podテンプレートは変えていない。通常どの動作になるか。",
+        "choices": [
+          "既存の版のPodが増える",
+          "新版への切り替えが始まる",
+          "以前の版に戻る",
+          "6個のDeploymentになる"
+        ],
+        "correct": 0,
+        "reasons": [
+          "台数だけの変更では新しいロールアウトは始まらない。",
+          "テンプレートの変更がない。",
+          "台数変更は復元の指示ではない。",
+          "変更したのはPodの希望数だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+      },
+      {
+        "number": 27,
+        "category": "アプリケーションの配備",
+        "prompt": "直前のDeploymentの版に戻せるようにしたい。更新完了後も履歴として保持される対象はどれか。",
+        "choices": [
+          "終了したPodのログだけ",
+          "過去のServiceのIP",
+          "CronJobの実行履歴",
+          "以前のReplicaSet"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ログから構成を復元する仕組みではない。",
+          "転送先の版を表さない。",
+          "定期処理の履歴は別管理だ。",
+          "過去のPodテンプレートが保持される。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+      },
+      {
+        "number": 28,
+        "category": "アプリケーションの配備",
+        "prompt": "起動直後の不安定なPodをすぐ利用可能数に含めたくない。Readyになってから一定時間安定したことをDeploymentに確かめさせる項目はどれか。",
+        "choices": [
+          "replicas",
+          "minReadySeconds",
+          "maxSurge",
+          "revisionHistoryLimit"
+        ],
+        "correct": 1,
+        "reasons": [
+          "希望数の指定だ。",
+          "Readyを維持すべき最短時間を設定する。",
+          "更新時の増加枠だ。",
+          "旧版の保持数を決める。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+      },
+      {
+        "number": 29,
+        "category": "観測と保守",
+        "prompt": "同じPodの中でアプリコンテナが一度再起動した。直前の実行の終了理由を調べるため、保持されているどのログを優先するか。",
+        "choices": [
+          "そのコンテナの前回実行分",
+          "現在の実行分だけ",
+          "別Podの最新ログ",
+          "初期化コンテナのログだけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "再起動の直前に出た情報を追える。",
+          "再起動前の出力が含まれるとは限らない。",
+          "対象の実行とは異なる。",
+          "アプリの終了直前の出力とは異なる。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/cluster-administration/logging/"
+      },
+      {
+        "number": 30,
+        "category": "観測と保守",
+        "prompt": "同じPodにWeb本体とログ転送用のコンテナがある。転送側の出力だけを調べるため、Podに加えて何を指定するか。",
+        "choices": [
+          "Serviceのポート",
+          "希望レプリカ数",
+          "Deploymentの履歴数",
+          "コンテナ名"
+        ],
+        "correct": 3,
+        "reasons": [
+          "通信先の番号であり出力元を選べない。",
+          "個々の処理を識別できない。",
+          "過去の構成の保持設定だ。",
+          "同じPodの中で出力元を特定できる。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/cluster-administration/logging/"
+      },
+      {
+        "number": 31,
+        "category": "観測と保守",
+        "prompt": "生存確認のfailureThresholdは3だ。直近の判定が失敗、失敗、成功、失敗の順だった。現在の連続失敗は何回か。",
+        "choices": [
+          "3回",
+          "1回",
+          "2回",
+          "0回"
+        ],
+        "correct": 1,
+        "reasons": [
+          "累計を数えている。",
+          "成功で連続失敗が途切れ、最後の1回だけが続いている。",
+          "最初の2回は成功より前だ。",
+          "最後の判定は失敗している。"
+        ],
+        "reference": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/"
+      },
+      {
+        "number": 32,
+        "category": "環境・設定・セキュリティ",
+        "prompt": "実行中のPod名をアプリの環境変数に渡したい。アプリからAPIを呼ばずに取得する仕組みはどれか。",
+        "choices": [
+          "Service",
+          "Ingress",
+          "Downward API",
+          "StorageClass"
+        ],
+        "correct": 2,
+        "reasons": [
+          "接続先を提供する。",
+          "外部からの経路を管理する。",
+          "Pod自身の情報を環境変数などで渡せる。",
+          "領域の提供方式を示す。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/pods/downward-api/"
+      },
+      {
+        "number": 33,
+        "category": "環境・設定・セキュリティ",
+        "prompt": "Podに付けた複数のラベルをまとめてアプリからファイルとして読みたい。適する方法はどれか。",
+        "choices": [
+          "単一ラベルの値だけを環境変数にする",
+          "Pod名だけを環境変数にする",
+          "Downward APIのボリューム",
+          "Serviceの名前を参照する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ラベル全体を読み取れない。",
+          "ラベルの集合とは違う。",
+          "ラベルの集合をファイルに投影できる。",
+          "個別Podのラベルを提供しない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/pods/downward-api/"
+      },
+      {
+        "number": 34,
+        "category": "環境・設定・セキュリティ",
+        "prompt": "CPU要求量を0.75 CPUと同じ値で表したい。どれか。",
+        "choices": [
+          "75m",
+          "750m",
+          "7500m",
+          "0.75m"
+        ],
+        "correct": 1,
+        "reasons": [
+          "0.075 CPUに相当する。",
+          "1 CPUは1000mなので750mになる。",
+          "7.5 CPUに相当する。",
+          "単位を付けた分だけ値が小さく、指定精度にも合わない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/"
+      },
+      {
+        "number": 35,
+        "category": "環境・設定・セキュリティ",
+        "prompt": "あるコンテナが設定したCPU上限を超えて処理を続けようとした。通常起きる制御はどれか。",
+        "choices": [
+          "Podが必ず即時削除される",
+          "上限が自動で倍になる",
+          "メモリ上限が減る",
+          "CPU利用が抑制される"
+        ],
+        "correct": 3,
+        "reasons": [
+          "CPU上限の通常の制御は削除ではない。",
+          "設定値自体は変わらない。",
+          "CPUとメモリは別の資源だ。",
+          "上限に合わせてCPU時間が制限される。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/"
+      },
+      {
+        "number": 36,
+        "category": "環境・設定・セキュリティ",
+        "prompt": "ConfigMap全体を通常のボリュームとしてマウントした。変更をアプリが読み取るには何に注意するか。",
+        "choices": [
+          "反映に時間がかかり、アプリ側の再読込も必要になり得る",
+          "保存と同時に全プロセスの内部値が変わる",
+          "必ずイメージの再作成が必要だ",
+          "Serviceの作り直しが必要だ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ファイルへの反映とプロセスが読む時点は別だ。",
+          "読み込み済みの値は自動で置き換わらない。",
+          "設定を外に分離している。",
+          "通信設定はファイルの更新を制御しない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/configuration/configmap/"
+      },
+      {
+        "number": 37,
+        "category": "サービスとネットワーク",
+        "prompt": "外部公開せずクラスタ内の別アプリから利用する通常のServiceを作る。typeを省略したときの既定値はどれか。",
+        "choices": [
+          "NodePort",
+          "LoadBalancer",
+          "ExternalName",
+          "ClusterIP"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ノードのポートを使う明示的な種類だ。",
+          "ロードバランサーを利用する指定だ。",
+          "外部名への対応を定義する。",
+          "クラスタ内部向けの既定の種類だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/service/"
+      },
+      {
+        "number": 38,
+        "category": "サービスとネットワーク",
+        "prompt": "クライアントがDNSから個々のPodのアドレスを取得して接続先を選ぶ。セレクター付きServiceに仮想IPを割り当てない構成はどれか。",
+        "choices": [
+          "通常のClusterIP",
+          "ExternalName",
+          "ヘッドレスService",
+          "Ingress"
+        ],
+        "correct": 2,
+        "reasons": [
+          "Serviceの仮想IPを使う。",
+          "外部名への別名を提供する。",
+          "clusterIPにNoneを指定して個別の接続先を公開できる。",
+          "HTTPなどの経路を扱う。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/service/"
+      },
+      {
+        "number": 39,
+        "category": "サービスとネットワーク",
+        "prompt": "同じServiceでWeb用と管理画面用の二つのポートを提供する。各ポートを区別するため必要な設定はどれか。",
+        "choices": [
+          "各ポートに異なる名前を付ける",
+          "両方とも名前を省略する",
+          "同じ名前を両方に使う",
+          "Pod名を二つ用意する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "複数のポートを一意に識別できる。",
+          "複数ポートでは名前が必要だ。",
+          "一意に識別できない。",
+          "Serviceのポート名にはならない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/service/"
+      },
+      {
+        "number": 40,
+        "category": "サービスとネットワーク",
+        "prompt": "Ingressのパス種別をExactにし、パスを/shopとした。同じホストでこの規則に一致するものはどれか。",
+        "choices": [
+          "/shop/cart",
+          "/shop",
+          "/Shop",
+          "/shop/"
+        ],
+        "correct": 1,
+        "reasons": [
+          "子のパスは完全一致しない。",
+          "指定と完全に一致する。",
+          "大文字と小文字が異なる。",
+          "末尾のスラッシュが余分だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/ingress/"
       }
     ]
   }
