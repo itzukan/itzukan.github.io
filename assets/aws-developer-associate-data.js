@@ -760,6 +760,386 @@ window.itzukanIpaEditions = {
           "固定件数の抽出は各区間の95パーセンタイルではありません。"
         ],
         "reference": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax-Stats.html"
+      },
+      {
+        "number": 41,
+        "category": "トラブルシューティングと最適化",
+        "prompt": "Lambda のコンソールで、保存先の環境変数に別の環境変数を参照する文字列を入力しました。実行時に参照部分がそのまま残る場合の対処は？",
+        "choices": [
+          "メモリを増やす",
+          "別のバージョンを発行するだけで展開を待つ",
+          "関数コード側で各値を読み、必要な文字列を組み立てる",
+          "タイムアウトを延長する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "計算資源は文字列展開の規則を変えません。",
+          "バージョンを変えても自動展開されません。",
+          "Lambda は環境変数を文字列として扱い、呼び出し前に変数参照を評価しません。",
+          "実行時間の上限が原因ではありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html"
+      },
+      {
+        "number": 42,
+        "category": "AWS サービスによる開発",
+        "prompt": "DynamoDB の BatchGetItem で複数商品の価格を取得します。存在する商品だけを、画面で指定した順に並べたい場合は？",
+        "choices": [
+          "応答をそのまま指定順とみなす",
+          "主キーも取得し、要求時のキー順にアプリ側で並べる",
+          "価格の昇順に並べる",
+          "存在しない商品の位置には必ず空の項目が返ると仮定する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "処理結果は要求順とは限りません。",
+          "応答の順序は保証されず、存在しない項目は返らないのでキーで対応付けます。",
+          "指定した商品の順とは限りません。",
+          "該当項目は結果に含まれません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchGetItem.html"
+      },
+      {
+        "number": 43,
+        "category": "AWS サービスによる開発",
+        "prompt": "DynamoDB の項目に、最上位の属性名として「支店.コード」が登録されています。ドットを含めて一つの属性として式から参照するには？",
+        "choices": [
+          "式にそのままドットを記入する",
+          "支店とコードを別々の別名にしてドットでつなぐ",
+          "式属性値のプレースホルダーだけで名前を置き換える",
+          "属性名全体に式属性名の別名を割り当てる"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ドットは文書パスの区切りとして扱われます。",
+          "入れ子の属性を参照する形になります。",
+          "値の指定と属性名の指定は別です。",
+          "ドットを含む実際の名前を一つの別名で参照できます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ExpressionAttributeNames.html"
+      },
+      {
+        "number": 44,
+        "category": "AWS サービスによる開発",
+        "prompt": "JSONPath を使う Step Functions の Task で、元の注文データを残しながら配送計算の結果を新しい子フィールドに追加します。何を使いますか？",
+        "choices": [
+          "ResultPath で格納先の子フィールドを指定",
+          "ResultPath を null にする",
+          "ResultPath を省略する",
+          "InputPath で注文番号だけを渡す"
+        ],
+        "correct": 0,
+        "reasons": [
+          "入力にタスクの結果を組み込めます。",
+          "元の入力だけを渡し、計算結果は捨てます。",
+          "既定では結果が入力全体を置き換えます。",
+          "タスクへの入力を選ぶ設定で、結果の格納先ではありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/step-functions/latest/dg/input-output-resultpath.html"
+      },
+      {
+        "number": 45,
+        "category": "AWS サービスによる開発",
+        "prompt": "EventBridge のルールで一致した注文イベントから、注文IDと合計金額だけを取り出し、決まった形式の通知文にして渡します。追加の関数を使わない方法は？",
+        "choices": [
+          "イベントパターンに文面を書く",
+          "固定の入力文字列だけを渡す",
+          "ターゲットの入力トランスフォーマーで変数とテンプレートを指定",
+          "再試行の上限を変更する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "パターンは一致するイベントを選ぶためのものです。",
+          "注文ごとの値を反映できません。",
+          "イベント中の値を抽出して文面に組み込めます。",
+          "失敗時の配信回数を変えても本文は整形されません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-transform-target-input.html"
+      },
+      {
+        "number": 46,
+        "category": "AWS サービスによる開発",
+        "prompt": "S3 から読み取った設定ファイルを編集し、読み取り時と同じETagのときだけ上書きします。PutObject に付ける条件は？",
+        "choices": [
+          "If-Match に読み取り時のETagを指定",
+          "If-None-Match にアスタリスクを指定",
+          "条件なしで同じキーに送信",
+          "ファイル名にETagを追加して送信"
+        ],
+        "correct": 0,
+        "reasons": [
+          "現在のETagが一致する場合に更新でき、異なれば競合として扱えます。",
+          "同じキーの現行オブジェクトがある場合は書き込めません。",
+          "別の更新を確認せずに上書きします。",
+          "別のキーになり、元の設定の条件付き更新になりません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html"
+      },
+      {
+        "number": 47,
+        "category": "AWS サービスによる開発",
+        "prompt": "Lambda の Invoke API を同期で呼び出し、HTTP 200 が返りました。関数内で例外が発生した可能性を確認するには？",
+        "choices": [
+          "200だけで関数の成功を確定する",
+          "非同期の送信先だけを確認する",
+          "実行されたバージョン番号だけを確認する",
+          "FunctionError の有無と応答ペイロードを調べる"
+        ],
+        "correct": 3,
+        "reasons": [
+          "関数内で失敗しても呼び出し自体は成功し得ます。",
+          "同期呼び出しの応答を確認する方法ではありません。",
+          "どの版かが分かっても例外の有無は分かりません。",
+          "呼び出し要求の成功と関数実行の成功は別で、実行エラーの情報が応答に含まれます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-sync.html"
+      },
+      {
+        "number": 48,
+        "category": "セキュリティ",
+        "prompt": "新しい IAM ポリシーを配布する前に、文法上の問題や AWS の推奨事項に基づく警告を自動で確認したいです。どれを使いますか？",
+        "choices": [
+          "CloudTrail の過去の利用記録だけ",
+          "IAM Access Analyzer のポリシー検証",
+          "IAM 認証情報レポート",
+          "AWS Budgets の予算アラート"
+        ],
+        "correct": 1,
+        "reasons": [
+          "未配布の文書の構文を検査できません。",
+          "ポリシー文書を評価し、エラーや警告、改善案を返します。",
+          "利用者の認証情報の状態を調べるためのものです。",
+          "費用の管理用でポリシーの検証は行いません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-policy-validation.html"
+      },
+      {
+        "number": 49,
+        "category": "セキュリティ",
+        "prompt": "開発用 IAM ロールに読み取りだけを許すアクセス許可の境界を設定しました。対象の読み取りを許すアイデンティティポリシーも、ほかの付与経路もありません。読み取れますか？",
+        "choices": [
+          "境界に許可があるので読み取れる",
+          "境界の設定で管理者権限になる",
+          "境界だけでは読み取れない",
+          "時間が経てば自動で許可される"
+        ],
+        "correct": 2,
+        "reasons": [
+          "上限と実際の権限付与を混同しています。",
+          "境界が新しい権限を生成することはありません。",
+          "境界は許可の上限を定めるもので、それ自体は権限を付与しません。",
+          "権限を付与する設定がないため、待つだけでは解決しません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html"
+      },
+      {
+        "number": 50,
+        "category": "セキュリティ",
+        "prompt": "ブラウザだけで実行する会員アプリを Cognito ユーザープールに登録します。利用者の端末に機密の値を安全に保管できない場合、適切なアプリクライアントは？",
+        "choices": [
+          "シークレットを配布するJavaScriptに埋め込む",
+          "クライアントシークレットを持たないパブリッククライアント",
+          "シークレットをHTMLの非表示項目に置く",
+          "ユーザーごとにアプリの共通シークレットを手入力する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "配布物の中で秘密を保護できません。",
+          "ブラウザ配布型のアプリは共有の秘密を保持できない前提で設計します。",
+          "画面に表示されなくてもブラウザに渡ります。",
+          "アプリの秘密を利用者に配布することになります。"
+        ],
+        "reference": "https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-client-apps.html"
+      },
+      {
+        "number": 51,
+        "category": "セキュリティ",
+        "prompt": "同じアプリを開発用と本番用の別リージョンに配置します。各リージョンの異なる KMS キーを、同じ論理名で暗号化時に指定したい場合は？",
+        "choices": [
+          "各リージョンで同じ名前のエイリアスを対応する鍵に関連付ける",
+          "一つのエイリアスを同時に二つの鍵へ割り当てる",
+          "二つの鍵に同一のキーIDを手入力する",
+          "鍵の説明を同じにして識別子に使う"
+        ],
+        "correct": 0,
+        "reasons": [
+          "エイリアス名はアカウントとリージョンの範囲で管理されます。",
+          "一つのエイリアスが一度に指す鍵は一つです。",
+          "キーIDを任意の共通名として指定する方法ではありません。",
+          "説明文は暗号化要求の鍵識別子ではありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/kms/latest/developerguide/alias-about.html"
+      },
+      {
+        "number": 52,
+        "category": "セキュリティ",
+        "prompt": "Secrets Manager でローテーション直後の接続不具合を調べます。以前の値が有効かは別途確認するとして、直前の現行版を指定する標準のステージングラベルは？",
+        "choices": [
+          "AWSCURRENT",
+          "AWSPENDING",
+          "シークレットの名前だけ",
+          "AWSPREVIOUS"
+        ],
+        "correct": 3,
+        "reasons": [
+          "現在の版を指します。",
+          "ローテーション途中の候補に使われます。",
+          "バージョン未指定では通常、現行版が返ります。",
+          "現行版が切り替わると、直前の版を指すために使われます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/whats-in-a-secret.html"
+      },
+      {
+        "number": 53,
+        "category": "セキュリティ",
+        "prompt": "API Gateway の REST API で、顧客別の利用状況を把握するために使用量プランとAPIキーを導入します。会員ごとに注文履歴へのアクセスを判断する設計は？",
+        "choices": [
+          "APIキーだけで会員本人と断定する",
+          "月間クォータだけで注文の所有者を判定する",
+          "スロットリングだけで会員を認証する",
+          "認証と認可を別途行い、APIキーは利用状況の識別に使う"
+        ],
+        "correct": 3,
+        "reasons": [
+          "利用元のキーだけでは個々の会員の身元は保証できません。",
+          "回数ではデータの所有関係は分かりません。",
+          "呼び出し頻度の制御と本人確認は別です。",
+          "使用量プランは利用量の管理用で、会員ごとのアクセス判断には別の仕組みが必要です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html"
+      },
+      {
+        "number": 54,
+        "category": "デプロイ",
+        "prompt": "CloudFormation で環境名パラメータとデプロイ先リージョンを固定文字列に埋め込み、通知トピック名を生成します。文字列中の変数を置換する組み込み関数は？",
+        "choices": [
+          "Fn::Split",
+          "Fn::Sub",
+          "Fn::Select",
+          "Fn::Equals"
+        ],
+        "correct": 1,
+        "reasons": [
+          "文字列を区切ってリストにします。",
+          "パラメータや疑似パラメータの値を文字列に展開できます。",
+          "リストから項目を取り出します。",
+          "二つの値が等しいかを判定します。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/intrinsic-function-reference-sub.html"
+      },
+      {
+        "number": 55,
+        "category": "デプロイ",
+        "prompt": "CloudFormation の更新が終わった直後にもエラー率を監視し、指定した監視期間中に対象アラームが ALARM になったら更新を自動で戻したいです。何を設定しますか？",
+        "choices": [
+          "CloudWatch アラームをロールバックトリガーに指定し、監視時間を設定",
+          "変更セットの名前だけを変更",
+          "スタックの終了保護だけを有効化",
+          "テンプレートを保存するバケットのバージョニングだけを有効化"
+        ],
+        "correct": 0,
+        "reasons": [
+          "スタック操作とその後の指定期間にアラームの状態を監視できます。",
+          "変更案の識別に使う名前は監視に関係しません。",
+          "スタックの削除を防ぐ機能で、更新後の異常を検知しません。",
+          "過去のファイルを残しても更新は自動で戻りません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_RollbackTrigger.html"
+      },
+      {
+        "number": 56,
+        "category": "デプロイ",
+        "prompt": "CodeDeploy で Lambda の新しい版に、3分ごとに10パーセントポイントずつトラフィックを移します。毎回同じ割合を追加する方式は？",
+        "choices": [
+          "Canary",
+          "AllAtOnce",
+          "Linear",
+          "手動承認だけ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "最初に一部を移し、待機後に残りをまとめて移します。",
+          "全量を一度に切り替えます。",
+          "一定間隔で同じ割合ずつ新しい版に移します。",
+          "開始を承認しても段階的な移行割合は決まりません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html"
+      },
+      {
+        "number": 57,
+        "category": "デプロイ",
+        "prompt": "CodePipeline でソースアクションの出力変数であるコミットIDを、後続のビルドアクションの環境変数に渡します。出力元を明示する仕組みは？",
+        "choices": [
+          "ソースアクションに名前空間を付け、後続の設定から変数を参照",
+          "ビルドに固定のコミットIDを記入",
+          "パイプラインの表示名だけを変える",
+          "成果物の保存期間を変更する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "名前空間と変数名でその実行の出力を識別できます。",
+          "次回の変更に追随しません。",
+          "出力変数の参照元は設定されません。",
+          "変数を後続に渡す設定ではありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/codepipeline/latest/userguide/reference-variables.html"
+      },
+      {
+        "number": 58,
+        "category": "トラブルシューティングと最適化",
+        "prompt": "同じ Lambda 実行環境が再利用されるとき、毎回のSDKクライアントの初期化を減らしたいです。利用者ごとの情報を混同しない設計は？",
+        "choices": [
+          "顧客の注文情報を全呼び出しで共用する",
+          "クライアントを処理のたびに作り直す",
+          "次回も必ず同じ環境になる前提で保存する",
+          "共通クライアントはハンドラー外で初期化し、顧客データは呼び出し内で扱う"
+        ],
+        "correct": 3,
+        "reasons": [
+          "別の利用者の情報が残るおそれがあります。",
+          "初期化の繰り返しを減らせません。",
+          "実行環境の再利用は保証されません。",
+          "再利用可能な接続などを活用し、利用者固有の状態は分けられます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html"
+      },
+      {
+        "number": 59,
+        "category": "トラブルシューティングと最適化",
+        "prompt": "CloudWatch で1分ごとの値が欠けずに届く前提です。直近5分のうち、連続していなくても3回以上しきい値を超えたら通知する設定は？",
+        "choices": [
+          "評価期間を3、必要数を3にする",
+          "評価期間を5、アラームに必要なデータポイントを3にする",
+          "評価期間を5、必要数を5にする",
+          "5分の平均値だけを評価する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "直近3期間すべての違反が必要になります。",
+          "直近5期間に含まれる違反を3件以上という条件で評価します。",
+          "5回すべての違反が必要になります。",
+          "平均値から超過回数は判定できません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html"
+      },
+      {
+        "number": 60,
+        "category": "トラブルシューティングと最適化",
+        "prompt": "AWS X-Ray で毎秒最初の一定件数を優先して記録し、それを超えるリクエストは一定割合で追跡したいです。対応するサンプリングルールで組み合わせる設定は？",
+        "choices": [
+          "アノテーションとメタデータ",
+          "ログの保存期間と削除日",
+          "リザーバーと固定レート",
+          "関数のタイムアウトとメモリ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "記録内容の付加情報で、採取件数は指定しません。",
+          "保存済みの記録を残す期間の設定です。",
+          "優先して採取する枠と、枠を超えた分の割合を別々に指定できます。",
+          "実行資源の設定で、トレースの選択規則ではありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/xray/latest/devguide/xray-console-sampling.html"
       }
     ]
   }
