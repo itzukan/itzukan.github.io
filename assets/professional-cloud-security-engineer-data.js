@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "処理の遅延分析が目的で、規制要件の違反は判定しません。"
         ],
         "reference": "https://docs.cloud.google.com/assured-workloads/docs/monitor-folder?hl=en"
+      },
+      {
+        "number": 61,
+        "category": "セキュリティ運用",
+        "prompt": "監査ログを保存する Cloud Logging のユーザー定義ログバケットをロックする予定です。保持期間がまだ社内審査中のとき、どの進め方が適切ですか？",
+        "choices": [
+          "先にロックして、審査後に解除する",
+          "ログビューだけで保持期間を固定する",
+          "転送先を変えればロックを取り消せると考える",
+          "必要な保持期間と保存対象を確定し、影響を確認してからロックする"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ロックは解除できません。",
+          "ビューは閲覧範囲を管理し、保持期間は固定しません。",
+          "転送設定を変えても既存バケットのロックは解除されません。",
+          "ロックは不可逆なので、保持要件や保存対象を事前に検証します。"
+        ],
+        "reference": "https://docs.cloud.google.com/logging/docs/buckets"
+      },
+      {
+        "number": 62,
+        "category": "アクセス管理",
+        "prompt": "棚卸しで、あるバケットの読み取り権限を許可ポリシーから得ている主体を一覧にしたいです。利用実績とは区別して調べるには？",
+        "choices": [
+          "Policy Analyzer でリソースと権限を指定",
+          "データアクセス監査ログを集計",
+          "Policy Simulator に変更案を入力",
+          "バケットの容量を確認"
+        ],
+        "correct": 0,
+        "reasons": [
+          "許可ポリシーに基づく付与先を横断的に分析できます。",
+          "実際に使わなかった主体が漏れます。",
+          "変更の影響評価が目的で、現在の付与先一覧とは異なります。",
+          "保存量から権限を持つ人は分かりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/policy-intelligence/docs/policy-analyzer-overview"
+      },
+      {
+        "number": 63,
+        "category": "アクセス管理",
+        "prompt": "担当者はVMの作成権限を持っています。指定のサービスアカウントをVMに関連付ける権限だけを追加し、短期トークンの直接発行権限は付けない場合は？",
+        "choices": [
+          "Service Account Token Creator",
+          "Service Account Key Admin",
+          "対象IDに対する Service Account User",
+          "Service Account Viewer"
+        ],
+        "correct": 2,
+        "reasons": [
+          "認証情報の発行用で、今回の役割を超えます。",
+          "鍵を管理する権限で、IDを関連付ける役割ではありません。",
+          "関連付けに必要な actAs 権限を含みます。",
+          "情報の閲覧だけでは関連付けられません。"
+        ],
+        "reference": "https://docs.cloud.google.com/iam/docs/service-account-permissions"
+      },
+      {
+        "number": 64,
+        "category": "アクセス管理",
+        "prompt": "サービスアカウント鍵の利用状況を調べると、Cloud Monitoring に使用回数が記録されていました。業務処理が成功した証拠として使えますか？",
+        "choices": [
+          "記録が1件なら注文が1件確定した",
+          "成功とは断定せず、業務側の処理記録も確認する",
+          "記録があれば必要な全権限がある",
+          "記録だけで利用者の氏名が確定する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "認証関連の回数と注文数は一致するとは限りません。",
+          "認証時の鍵の照会でも記録され得るため、処理の成否は別に確認します。",
+          "認証と個別操作の認可は別です。",
+          "鍵の利用指標だけで操作した本人を特定できません。"
+        ],
+        "reference": "https://docs.cloud.google.com/iam/docs/service-account-monitoring"
+      },
+      {
+        "number": 65,
+        "category": "アクセス管理",
+        "prompt": "同じ独自の権限セットを複数のプロジェクトで使い、定義を一か所で更新したいです。すべて同じ組織に属する場合、カスタムロールはどこで定義しますか？",
+        "choices": [
+          "最初のプロジェクトだけ",
+          "各プロジェクトで個別に定義",
+          "請求先アカウント",
+          "組織"
+        ],
+        "correct": 3,
+        "reasons": [
+          "プロジェクトで定義したロールは別プロジェクトで共用できません。",
+          "共通の更新箇所がなくなります。",
+          "カスタムロールの定義単位は組織またはプロジェクトです。",
+          "組織で定義し、必要な配下のプロジェクトで付与できます。"
+        ],
+        "reference": "https://docs.cloud.google.com/iam/docs/understanding-custom-roles"
+      },
+      {
+        "number": 66,
+        "category": "アクセス管理",
+        "prompt": "ある利用者集団がアクセス対象にできるリソースの上限を設けたいです。対応する権限について、上限内の操作には別途許可が必要な方式は？",
+        "choices": [
+          "閲覧ロールの追加",
+          "プリンシパル アクセス境界ポリシー",
+          "リソースの表示名変更",
+          "監査ログの集約"
+        ],
+        "correct": 1,
+        "reasons": [
+          "許可が増えるだけで、他の付与の上限にはなりません。",
+          "対象にできるリソースを制限し、それ自体は操作を許可しません。",
+          "名前だけでは許可対象を制限できません。",
+          "記録の集約はアクセス判定を変更しません。"
+        ],
+        "reference": "https://docs.cloud.google.com/iam/docs/principal-access-boundary-policies"
+      },
+      {
+        "number": 67,
+        "category": "通信と境界保護",
+        "prompt": "サービス境界外の承認済み分析端末から、境界内の対応サービスを直接読み取ります。IAM権限は設定済みです。境界のどちら向きのルールを確認しますか？",
+        "choices": [
+          "内向きの ingress",
+          "外向きの egress だけ",
+          "VPCの外部IP割り当てだけ",
+          "ログ転送の方向"
+        ],
+        "correct": 0,
+        "reasons": [
+          "境界外のクライアントから内側のリソースへのアクセスです。",
+          "境界内から外側のリソースを利用する場合の制御です。",
+          "アドレスの割り当てでは境界の許可を定義できません。",
+          "アクセス要求とログ転送は別の処理です。"
+        ],
+        "reference": "https://docs.cloud.google.com/vpc-service-controls/docs/ingress-egress-rules"
+      },
+      {
+        "number": 68,
+        "category": "通信と境界保護",
+        "prompt": "サービス境界内のVPCから利用できる Google API の範囲も絞りたいです。VPC Service Controls で境界を越える通信とは別に確認する設定は？",
+        "choices": [
+          "境界の表示名",
+          "ログバケットのリージョン",
+          "VPC でアクセス可能なサービス",
+          "VMのマシンタイプ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "識別用の名前で利用可能なAPIは変わりません。",
+          "記録の保存場所を決めます。",
+          "境界内のVPCから利用できるサービスを制限する設定です。",
+          "CPUやメモリの構成でAPIの許可範囲は決まりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/vpc-service-controls/docs/service-perimeters"
+      },
+      {
+        "number": 69,
+        "category": "通信と境界保護",
+        "prompt": "Cloud Armor の同一ポリシーで、送信元IPだけを条件にする通常のルール2件が一致しました。優先度100が許可、200が拒否で、どちらも強制中です。判定は？",
+        "choices": [
+          "優先度200の拒否",
+          "優先度に関係なく拒否",
+          "デフォルトルールで決定",
+          "優先度100の許可"
+        ],
+        "correct": 3,
+        "reasons": [
+          "大きい数字ほど高優先という解釈は逆です。",
+          "この場合は処理の種類より評価順が決め手です。",
+          "すでに上位のルールが一致しています。",
+          "数字が小さい方が高優先で、先に一致した処理が適用されます。"
+        ],
+        "reference": "https://docs.cloud.google.com/armor/docs/security-policy-overview"
+      },
+      {
+        "number": 70,
+        "category": "通信と境界保護",
+        "prompt": "公開ドメインのDNS応答について、検証するリゾルバがデータの出所と完全性を確認できるようにしたいです。何を整備しますか？",
+        "choices": [
+          "DNSレコードのTTL短縮",
+          "WebサイトのTLS証明書だけ",
+          "DNSSEC の署名と親ゾーンからの信頼の連鎖",
+          "DNSクエリログの長期保存"
+        ],
+        "correct": 2,
+        "reasons": [
+          "キャッシュ時間を短くしても署名は付きません。",
+          "Web通信の保護とDNS応答の検証は別です。",
+          "署名を検証し、応答データの真正性を確認できます。",
+          "過去の問い合わせ記録は署名検証の代わりになりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/dns/docs/dnssec"
+      },
+      {
+        "number": 71,
+        "category": "通信と境界保護",
+        "prompt": "VPCのAとB、BとCをそれぞれピアリングしました。他に接続はありません。AとCの接続設計で前提にすることは？",
+        "choices": [
+          "Bを経由する推移的な接続は提供されない",
+          "Bが自動的に中継する",
+          "同じ組織ならBが中継する",
+          "同じリージョンならBが中継する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "AとCの通信が必要なら、別途対応する接続設計が必要です。",
+          "ピアリングは推移的ではありません。",
+          "所属組織はピアリングの推移性を変えません。",
+          "配置場所だけで中継経路は作られません。"
+        ],
+        "reference": "https://docs.cloud.google.com/vpc/docs/vpc-peering"
+      },
+      {
+        "number": 72,
+        "category": "データ保護",
+        "prompt": "BigQuery の同じ顧客表で、窓口担当には電話番号の末尾4桁だけ、許可された責任者には元の値を表示したいです。元データを残す方法は？",
+        "choices": [
+          "元の電話番号を末尾4桁で上書き",
+          "動的データマスキングと役割別の閲覧権限",
+          "行レベルで窓口担当の行を除外",
+          "表の有効期限を短縮"
+        ],
+        "correct": 1,
+        "reasons": [
+          "責任者にも元の値を表示できなくなります。",
+          "クエリ時に権限に応じた表示を返せます。",
+          "同じ行の値を部分的に表示する要件と異なります。",
+          "保存期間は表示内容を制御しません。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/column-data-masking-intro"
+      },
+      {
+        "number": 73,
+        "category": "データ保護",
+        "prompt": "BigQuery の売上表を分割せず、各支店の担当者が直接クエリを実行しても自店の売上行だけを返したいです。全行を読める別の権限はありません。何を設定しますか？",
+        "choices": [
+          "支店コード列のマスキング",
+          "支店コードでクラスタ化",
+          "支店を選ぶ画面上のフィルタだけ",
+          "支店ごとの行アクセスポリシー"
+        ],
+        "correct": 3,
+        "reasons": [
+          "コードを隠しても他店の売上行が残ります。",
+          "格納方法の最適化で、閲覧範囲は変わりません。",
+          "表への直接クエリには強制されません。",
+          "担当者と行の条件を対応付けて結果を絞れます。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/row-level-security-intro"
+      },
+      {
+        "number": 74,
+        "category": "データ保護",
+        "prompt": "自社で作成した対応形式の鍵素材を Cloud KMS の鍵バージョンとして取り込みます。取り込み時に鍵素材を保護するための仕組みは？",
+        "choices": [
+          "鍵素材を説明欄に記載",
+          "新しい鍵を自動生成するだけ",
+          "インポート ジョブの公開鍵を使ったラッピング",
+          "鍵のローテーション期間を変更"
+        ],
+        "correct": 2,
+        "reasons": [
+          "説明欄は鍵素材を保護する場所ではありません。",
+          "自社で作成済みの鍵素材を取り込めません。",
+          "取り込み先のジョブに対応する鍵で素材を保護して転送します。",
+          "更新間隔は既存素材の取り込み方式ではありません。"
+        ],
+        "reference": "https://docs.cloud.google.com/kms/docs/importing-a-key"
+      },
+      {
+        "number": 75,
+        "category": "データ保護",
+        "prompt": "個人情報の検査で、対象の情報タイプと検出の最小尤度を複数ジョブから共通参照し、一元管理します。Sensitive Data Protection で何を作りますか？",
+        "choices": [
+          "検査テンプレート",
+          "匿名化テンプレートだけ",
+          "ジョブの実行間隔だけ",
+          "出力先のテーブルだけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "検査条件を保存して複数の処理から参照できます。",
+          "検出後の変換方法が中心で、検査条件の共有には検査テンプレートを使います。",
+          "いつ処理するかを決めても検査条件は共通化されません。",
+          "結果の保存先で検出条件は定義できません。"
+        ],
+        "reference": "https://docs.cloud.google.com/sensitive-data-protection/docs/creating-templates"
+      },
+      {
+        "number": 76,
+        "category": "セキュリティ運用",
+        "prompt": "監査対象の設定変更が5分間に10回を超えたら通知します。個別の一致通知と区別して、時系列で件数を扱うには？",
+        "choices": [
+          "個別ログが一致するたびに通知",
+          "カウンタ型のログベース指標としきい値アラート",
+          "ログビューに期間を指定するだけ",
+          "ログの保持期間を5分にする"
+        ],
+        "correct": 1,
+        "reasons": [
+          "10回を超えたかを集計していません。",
+          "一致した件数を時間窓で集計して判定できます。",
+          "閲覧範囲を絞っても自動通知にはなりません。",
+          "保存期間と件数を評価する時間窓は別です。"
+        ],
+        "reference": "https://docs.cloud.google.com/logging/docs/logs-based-metrics"
+      },
+      {
+        "number": 77,
+        "category": "セキュリティ運用",
+        "prompt": "Security Command Center で条件に合う検出結果の新規作成や更新を運用システムへ継続的に届けます。受信側が Pub/Sub に対応している場合は？",
+        "choices": [
+          "月末の一覧を一度だけダウンロード",
+          "画面の並び順を更新日時に変更",
+          "検出結果をすべてミュート",
+          "フィルタ付きの Pub/Sub への継続的エクスポート"
+        ],
+        "correct": 3,
+        "reasons": [
+          "出力後の変化は配信されません。",
+          "表示順の変更では別システムへ転送されません。",
+          "通知対象を配信する設定ではありません。",
+          "条件に合う検出結果の変化を購読側で受け取れます。"
+        ],
+        "reference": "https://docs.cloud.google.com/security-command-center/docs/how-to-export-data"
+      },
+      {
+        "number": 78,
+        "category": "セキュリティ運用",
+        "prompt": "監査担当がプロジェクトの標準の Logs Viewer だけを持っています。記録済みの _Default バケットのデータアクセス監査ログも含めて読みたい場合、設定変更権限を渡さずに選ぶ事前定義ロールは？",
+        "choices": [
+          "Private Logs Viewer",
+          "Logs Viewer の再付与",
+          "Logs Writer",
+          "Logging Admin"
+        ],
+        "correct": 0,
+        "reasons": [
+          "通常の閲覧権限に加え、対象のデータアクセス監査ログを読めます。",
+          "同じ権限を重ねても対象は広がりません。",
+          "ログを書き込む役割で、監査記録の閲覧用ではありません。",
+          "ログ設定の管理権限まで含み、閲覧のみの要件を超えます。"
+        ],
+        "reference": "https://docs.cloud.google.com/logging/docs/audit"
+      },
+      {
+        "number": 79,
+        "category": "コンプライアンス",
+        "prompt": "先週の審査日に、対象のクラウド資産がどの構成だったかを確認します。履歴対応の資産で保存期間内です。状態の変遷を直接調べるには？",
+        "choices": [
+          "現在の構成だけをエクスポート",
+          "今から変更通知を登録",
+          "Cloud Asset Inventory の資産履歴",
+          "月間の利用金額を表示"
+        ],
+        "correct": 2,
+        "reasons": [
+          "先週から変わっている可能性があります。",
+          "今後の通知だけでは過去の状態を取得できません。",
+          "指定期間の対象資産の状態と変化を調べられます。",
+          "請求額だけでは設定内容を確定できません。"
+        ],
+        "reference": "https://docs.cloud.google.com/asset-inventory/docs/get-asset-history?hl=en"
+      },
+      {
+        "number": 80,
+        "category": "コンプライアンス",
+        "prompt": "Dataform の対応リソースに対し、標準の制約では表現できない社内基準を作成時に強制します。対象フィールドと操作がサポートされている場合は？",
+        "choices": [
+          "IAM のカスタムロールに手順を記載",
+          "カスタム制約を定義し、組織ポリシーで適用",
+          "審査用に資産一覧を保存",
+          "費用配分用のラベルを付与"
+        ],
+        "correct": 1,
+        "reasons": [
+          "操作権限と構成値の検査は別です。",
+          "対象の構成値に応じて許可または拒否する基準を設定できます。",
+          "事後の確認には使えますが、作成時には制限できません。",
+          "分類だけでは社内基準を強制できません。"
+        ],
+        "reference": "https://docs.cloud.google.com/dataform/docs/create-custom-constraints?hl=en"
       }
     ]
   }
