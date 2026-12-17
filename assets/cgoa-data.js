@@ -760,6 +760,386 @@ window.itzukanIpaEditions = {
           "名前だけでは依存関係を定義できない。"
         ],
         "reference": "https://fluxcd.io/flux/components/kustomize/kustomizations/"
+      },
+      {
+        "number": 41,
+        "category": "ツール",
+        "prompt": "Flux の GitRepository が設定の更新を何分ごとに確認するか、運用表と照合したい。通常の取得間隔を示す項目はどれか。",
+        "choices": [
+          "spec.ref.branch",
+          "spec.interval",
+          "status.artifact.revision",
+          "spec.url"
+        ],
+        "correct": 1,
+        "reasons": [
+          "追跡するブランチを指定する。",
+          "ソースの変更を定期的に確認する間隔を指定する。アプリの反映完了までの時間を保証するものではない。",
+          "取得した版を示す結果だ。",
+          "取得先の場所を指定する。"
+        ],
+        "reference": "https://fluxcd.io/flux/components/source/gitrepositories/"
+      },
+      {
+        "number": 42,
+        "category": "GitOps の用語",
+        "prompt": "社内ポータルは Git に記録された版と同じ構成で動いているが、利用者の要求にはエラーを返す。Argo CD の用語で、要求に応えられるかを確認する観点はどれか。",
+        "choices": [
+          "Sync status",
+          "Target state",
+          "Sync operation status",
+          "Health"
+        ],
+        "correct": 3,
+        "reasons": [
+          "目標と実際の構成の一致を表す。",
+          "Git に記録した目標そのものだ。",
+          "同期処理の成否を表す。",
+          "アプリが正常に機能しているかを扱う。"
+        ],
+        "reference": "https://argo-cd.readthedocs.io/en/stable/core_concepts/"
+      },
+      {
+        "number": 43,
+        "category": "GitOps の用語",
+        "prompt": "先ほどの反映処理が正常終了したかを運用日誌に記録する。Argo CD で現在の構成の一致とは区別して、同期操作そのものの成否を表す用語はどれか。",
+        "choices": [
+          "Sync operation status",
+          "Live state",
+          "Target state",
+          "Health"
+        ],
+        "correct": 0,
+        "reasons": [
+          "実行した同期処理の成功や失敗を示す。",
+          "現在展開されている内容だ。",
+          "目標として記述された内容だ。",
+          "アプリの正常性を表す。"
+        ],
+        "reference": "https://argo-cd.readthedocs.io/en/stable/core_concepts/"
+      },
+      {
+        "number": 44,
+        "category": "GitOps の用語",
+        "prompt": "社内の手順書では「同期する」と「同期状態を見る」を使い分けたい。Argo CD の Sync という操作に相当するものはどれか。",
+        "choices": [
+          "目標との差の有無を表示するだけ",
+          "次の版の変更案を起草する",
+          "クラスタに設定を反映して目標に近づける",
+          "利用者からの応答時間を集計する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "一致状態の確認にとどまる。",
+          "まだ対象環境へ反映する操作ではない。",
+          "実際の状態を目標へ移す処理を指す。",
+          "稼働状況の測定だ。"
+        ],
+        "reference": "https://argo-cd.readthedocs.io/en/stable/core_concepts/"
+      },
+      {
+        "number": 45,
+        "category": "GitOps の用語",
+        "prompt": "配布予定の版は v5、稼働環境を調べると v4、最後に成功した同期の記録は v3 だった。Argo CD の Live state として記録する版はどれか。",
+        "choices": [
+          "v5",
+          "v3",
+          "v4",
+          "三つのうち番号が最大の版"
+        ],
+        "correct": 2,
+        "reasons": [
+          "予定された目標を表す。",
+          "過去の処理記録であり、現在の観測値とは異なる。",
+          "現時点で実際に展開されている版だ。",
+          "番号の大小では現在の稼働版を判定できない。"
+        ],
+        "reference": "https://argo-cd.readthedocs.io/en/stable/core_concepts/"
+      },
+      {
+        "number": 46,
+        "category": "GitOps の原則",
+        "prompt": "店舗の営業時間を宣言として管理する一方で、管理エージェントの内部では機器ごとに異なる操作命令を使っている。宣言的な管理の原則からどう評価するか。",
+        "choices": [
+          "目標と実現手順が分離されていれば両立する",
+          "内部に操作命令が一つでもあれば違反になる",
+          "全機種で命令の順序が同じ場合だけ成立する",
+          "機器の設定結果を観測してはならない"
+        ],
+        "correct": 0,
+        "reasons": [
+          "目標の記述と実際に操作を行う実装は区別できる。",
+          "実現方法まで宣言だけで書くことは求められない。",
+          "実装を統一する必要はない。",
+          "観測は目標との差を判断するために必要だ。"
+        ],
+        "reference": "https://github.com/open-gitops/documents/blob/main/GLOSSARY.md"
+      },
+      {
+        "number": 47,
+        "category": "GitOps の原則",
+        "prompt": "構成ファイルは版管理されているが、配布のたびにテンプレートが無作為な値を作り、その値まで比較対象にしている。同じ版で不要な差が続く理由はどれか。",
+        "choices": [
+          "版管理をすると必ず値が変わる",
+          "差があるなら必ず現場で手作業があった",
+          "同期間隔が短ければ値は必ず固定される",
+          "同じ入力でも比較する目標の内容が毎回変わる"
+        ],
+        "correct": 3,
+        "reasons": [
+          "値を変えているのは生成処理だ。",
+          "生成側だけでも差は生じ得る。",
+          "頻度を変えても無作為な生成は残る。",
+          "再生成時に値が変わると現状との一致が安定しない。"
+        ],
+        "reference": "https://argo-cd.readthedocs.io/en/stable/user-guide/diffing/"
+      },
+      {
+        "number": 48,
+        "category": "GitOps の原則",
+        "prompt": "設定の保存先が一時的に読めなくなった。前回取得した版と実際の状態は一致している。監査報告として妥当な結論はどれか。",
+        "choices": [
+          "保存先の最新版とも必ず一致している",
+          "前回取得版との一致は確認できたが、保存先の最新版との一致は未確認だ",
+          "必ずドリフトが発生している",
+          "前回の取得記録はすべて無効になる"
+        ],
+        "correct": 1,
+        "reasons": [
+          "新しい版の有無が不明だ。",
+          "最後に取得した後の目標変更を確認できていない。",
+          "取得不能だけでは差の存在を断定できない。",
+          "当時の版と比較した事実は残る。"
+        ],
+        "reference": "https://github.com/open-gitops/documents/blob/main/PRINCIPLES.md"
+      },
+      {
+        "number": 49,
+        "category": "GitOps の原則",
+        "prompt": "社内の配布担当が承認済みの宣言を Git に送信し、その後、各環境のエージェントが Git から自動で読み取る。自動取得の原則で注目する区間はどれか。",
+        "choices": [
+          "担当者が変更案を Git に送る区間だけ",
+          "保存先からエージェントが目標を取得する区間",
+          "監視画面から担当者へ通知する区間",
+          "アプリが利用者へ応答を送る区間"
+        ],
+        "correct": 1,
+        "reasons": [
+          "保存先への書き込みと実行環境への配布は別だ。",
+          "運用側が宣言を取りに行けることが重要だ。",
+          "通知は目標の取得ではない。",
+          "業務通信は宣言の取得経路と異なる。"
+        ],
+        "reference": "https://github.com/open-gitops/documents/blob/main/GLOSSARY.md"
+      },
+      {
+        "number": 50,
+        "category": "GitOps の原則",
+        "prompt": "管理するのは受付サービスの稼働台数だ。エージェントは前回の申請書と最新の申請書だけを比較している。目標を変えずに1台停止した場合を検出するには、何を比較に加えるか。",
+        "choices": [
+          "申請者の所属",
+          "申請書の保存件数",
+          "次回の予定台数",
+          "現時点で実際に稼働する台数"
+        ],
+        "correct": 3,
+        "reasons": [
+          "変更者の情報は台数の実測値ではない。",
+          "版数は稼働数を示さない。",
+          "将来の予定でも現在の台数は分からない。",
+          "宣言間の比較だけでは現場の停止を検出できない。"
+        ],
+        "reference": "https://github.com/open-gitops/documents/blob/main/PRINCIPLES.md"
+      },
+      {
+        "number": 51,
+        "category": "GitOps の原則",
+        "prompt": "イベント会場の案内端末を一度だけ目標設定に合わせ、以降は管理処理を終了する設計だ。初回に全台一致していても、継続的な調整が必要な理由はどれか。",
+        "choices": [
+          "その後に端末の状態が変化する可能性がある",
+          "同じ目標も毎回別の版で保存する義務がある",
+          "一致後も必ず全台を再起動する必要がある",
+          "履歴を残すと設定が自動で失効する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "目標を更新しなくても実際の状態は変わり得る。",
+          "調整のたびに新しい版は必要ない。",
+          "一致していれば変更不要な場合がある。",
+          "履歴の保存と有効期限は別だ。"
+        ],
+        "reference": "https://github.com/open-gitops/documents/blob/main/GLOSSARY.md"
+      },
+      {
+        "number": 52,
+        "category": "関連実務",
+        "prompt": "店舗別の設定変更について GitHub でレビューする。変更した行と削除した行をまとめて確認するタブはどれか。",
+        "choices": [
+          "Conversation",
+          "Checks",
+          "Files changed",
+          "Commits"
+        ],
+        "correct": 2,
+        "reasons": [
+          "議論や全体の経緯が中心だ。",
+          "自動検査の結果を見る。",
+          "取り込み対象の差分を確認できる。",
+          "個々のコミットの一覧が中心だ。"
+        ],
+        "reference": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests"
+      },
+      {
+        "number": 53,
+        "category": "関連実務",
+        "prompt": "担当者は未完成の設定案を共有したいが、まだ取り込み可能にせず、コードオーナーへの自動レビュー依頼も開始したくない。GitHub で適切な状態はどれか。",
+        "choices": [
+          "Draft のプルリクエスト",
+          "通常のレビュー準備完了状態",
+          "マージ済み",
+          "承認済みの通常のプルリクエスト"
+        ],
+        "correct": 0,
+        "reasons": [
+          "下書きの間はマージできず、コードオーナーへの自動依頼も保留される。",
+          "対象ファイルの担当者に自動依頼が出る場合がある。",
+          "すでに変更が取り込まれている。",
+          "未完成の案を承認済みとして扱う目的ではない。"
+        ],
+        "reference": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests"
+      },
+      {
+        "number": 54,
+        "category": "関連実務",
+        "prompt": "main へのプルリクエストで、変更ブランチ側の CODEOWNERS も書き換えた。GitHub が今回の自動レビュー依頼先を決めるときに参照するのはどれか。",
+        "choices": [
+          "変更ブランチの新しい定義だけ",
+          "両方の定義のうち新しい日時の方",
+          "変更を作成した人のローカル設定",
+          "取り込み先 main の CODEOWNERS"
+        ],
+        "correct": 3,
+        "reasons": [
+          "取り込み前の変更案は今回の基準ではない。",
+          "更新時刻で選択しない。",
+          "GitHub 上の依頼先は個人の作業コピーからは決まらない。",
+          "依頼先の決定にはベースブランチの定義を使う。"
+        ],
+        "reference": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners"
+      },
+      {
+        "number": 55,
+        "category": "関連実務",
+        "prompt": "共有基盤の更新を本番に広げる前に、検証環境で影響を確かめたい。環境ごとの宣言を管理している場合、適切なレビュー順序はどれか。",
+        "choices": [
+          "両環境へ同時反映してから検証を始める",
+          "本番に先に反映して検証環境へコピーする",
+          "検証環境に先に反映し、稼働結果を確認して本番の変更案を審査する",
+          "検証用の差分が作られた時点で本番の成功とみなす"
+        ],
+        "correct": 2,
+        "reasons": [
+          "検証結果を本番反映前に使えない。",
+          "検証より先に利用者へ影響する。",
+          "先行環境の結果を本番の判断に使える。",
+          "実際の稼働結果を確認していない。"
+        ],
+        "reference": "https://fluxcd.io/flux/guides/repository-structure/"
+      },
+      {
+        "number": 56,
+        "category": "GitOps のパターン",
+        "prompt": "複数クラスタを一つのリポジトリで管理する。共通アプリ定義は再利用し、各クラスタが採用する構成をレビューしやすくする案はどれか。",
+        "choices": [
+          "全クラスタで同じファイルを順番に上書きする",
+          "クラスタごとのディレクトリから必要な共通定義や差分を参照する",
+          "対象クラスタは担当者の記憶だけで選ぶ",
+          "共通定義だけを置き個別の違いは記録しない"
+        ],
+        "correct": 1,
+        "reasons": [
+          "異なる目標を同時に表せない。",
+          "対象クラスタと採用する構成の対応が明示される。",
+          "差分から対象を確認できない。",
+          "クラスタごとの構成を再現できない。"
+        ],
+        "reference": "https://fluxcd.io/flux/guides/repository-structure/"
+      },
+      {
+        "number": 57,
+        "category": "GitOps のパターン",
+        "prompt": "基盤チームとアプリチームで管理者や変更頻度が異なる。定義を別のリポジトリに分ける主な利点はどれか。",
+        "choices": [
+          "管理責任に応じて変更権限やレビュー範囲を分けやすい",
+          "依存関係が必ずなくなる",
+          "すべての変更が一つのコミットで確定する",
+          "同期状態の確認が不要になる"
+        ],
+        "correct": 0,
+        "reasons": [
+          "別々の管理境界を設けられる。",
+          "保存先を分けても実行時の依存は残る。",
+          "通常はリポジトリごとに履歴を持つ。",
+          "どちらも稼働側との照合が必要だ。"
+        ],
+        "reference": "https://fluxcd.io/flux/guides/repository-structure/"
+      },
+      {
+        "number": 58,
+        "category": "GitOps のパターン",
+        "prompt": "同期操作の直後に、管理対象のオブジェクトにクラスタ側で既定値が追加され、差分が表示された。まず行うべき調査はどれか。",
+        "choices": [
+          "同期が成功したので差分を確認しない",
+          "すべての差分を手動変更と断定する",
+          "設定の履歴が破損したと断定する",
+          "宣言と保存後の値を比較し、どの処理が値を補ったか確認する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "操作成功と現在の一致は別の情報だ。",
+          "クラスタ側の自動処理でも差が生じる。",
+          "値の追加だけでは履歴の破損は判断できない。",
+          "反映後に別の処理が値を変更すると差が残り得る。"
+        ],
+        "reference": "https://argo-cd.readthedocs.io/en/stable/user-guide/diffing/"
+      },
+      {
+        "number": 59,
+        "category": "GitOps のパターン",
+        "prompt": "検証環境は新しいアプリの版を自動で追い、本番では人が更新を承認する。両環境で自動取得を維持するには、どこに承認の判断を置くか。",
+        "choices": [
+          "本番の各端末が設定を読むたびに人がファイルを渡す",
+          "本番用の版を変更する宣言の取り込み前",
+          "本番への反映後だけ",
+          "検証環境のログを開くときだけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "自動取得の要件から外れる。",
+          "承認後の目標は本番側も自動で取得できる。",
+          "反映前に採用可否を決められない。",
+          "本番で使う版の判断にはならない。"
+        ],
+        "reference": "https://fluxcd.io/flux/guides/repository-structure/"
+      },
+      {
+        "number": 60,
+        "category": "ツール",
+        "prompt": "Flux の Kustomization で相互に相手の準備完了を待つ依存関係を作った。どちらも未準備の初回反映で、設計上の問題は何か。",
+        "choices": [
+          "取得間隔が短い方が必ず先に準備完了する",
+          "作成時刻の古い方だけ依存が解除される",
+          "両方が待ち続け、どちらも先に進めない",
+          "二つが自動的に一つの定義へ統合される"
+        ],
+        "correct": 2,
+        "reasons": [
+          "間隔を短くしても前提条件は満たされない。",
+          "作成順は準備完了の条件を消さない。",
+          "依存関係の循環を解き、先に準備できる単位を作る必要がある。",
+          "依存関係の指定は定義の統合ではない。"
+        ],
+        "reference": "https://fluxcd.io/flux/components/kustomize/kustomizations/"
       }
     ]
   }
