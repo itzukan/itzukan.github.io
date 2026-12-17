@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "同じ台が複数の要求を処理できます。"
         ],
         "reference": "https://docs.cloud.google.com/logging/docs/view/correlate-logs"
+      },
+      {
+        "number": 61,
+        "category": "Google Cloudサービスとの連携",
+        "prompt": "Pub/Subで新しい集計処理を試します。更新直前の確認応答の状態を保存し、問題があれば有効期間内にその状態へ戻して再処理したい。更新前に作るものは？",
+        "choices": [
+          "トピックのラベル",
+          "配信件数のグラフ",
+          "サブスクリプションのスナップショット",
+          "メッセージの順序キー"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ラベルは分類用で確認応答の状態を持ちません。",
+          "件数から個別の配信状態は復元できません。",
+          "保存した確認応答の状態にシークできます。再処理で集計が重複しない設計も必要です。",
+          "順序キーは同じキー内の配信順に関する指定です。"
+        ],
+        "reference": "https://docs.cloud.google.com/pubsub/docs/replay-overview"
+      },
+      {
+        "number": 62,
+        "category": "クラウドネイティブなアプリケーションの設計",
+        "prompt": "商品写真を同じオブジェクト名で更新します。差し替える前の世代も非現行版として同じバケットで管理したい。Cloud Storageのどの機能を使いますか？",
+        "choices": [
+          "オブジェクトのバージョニング",
+          "ストレージクラスの変更",
+          "キャッシュの有効期限延長",
+          "名前順の一覧表示"
+        ],
+        "correct": 0,
+        "reasons": [
+          "置換前の現行版が非現行版として残ります。",
+          "保管料金の区分を変えても世代は管理されません。",
+          "一時的なコピーは過去の世代を保管する仕組みではありません。",
+          "上書き前のデータは一覧の並び順では保存できません。"
+        ],
+        "reference": "https://docs.cloud.google.com/storage/docs/object-versioning"
+      },
+      {
+        "number": 63,
+        "category": "クラウドネイティブなアプリケーションの設計",
+        "prompt": "保存期間が確定した帳票をCloud Storageで管理します。設定後に担当者がバケットの保持期間を短縮できないようにする機能は？",
+        "choices": [
+          "ロックしない保持ポリシー",
+          "期限後の自動削除ルール",
+          "保存先を別のリージョンにする",
+          "保持ポリシーのロック"
+        ],
+        "correct": 3,
+        "reasons": [
+          "権限のある担当者が期間を短縮できます。",
+          "削除時期を決めても保持期間の変更は防げません。",
+          "地理的な配置と保持期間の変更制限は別です。",
+          "ロック後は削除や期間短縮ができないため、事前の確認が必要です。"
+        ],
+        "reference": "https://docs.cloud.google.com/storage/docs/bucket-lock"
+      },
+      {
+        "number": 64,
+        "category": "クラウドネイティブなアプリケーションの設計",
+        "prompt": "申込者に自分の受付票だけを10分間ダウンロードしてもらいます。Cloud Storageのバケットを公開せず、申込者にGoogleアカウントを求めない方法は？",
+        "choices": [
+          "全ファイルを一般公開する",
+          "本人確認後に対象ファイルの読み取り用署名付きURLを短い期限で渡す",
+          "バケット名だけを案内する",
+          "ファイル名に日付を入れるだけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "他の申込者の票も対象になります。",
+          "対象と操作と期限を指定できます。URLを持つ人が使えるため共有先にも注意します。",
+          "非公開ファイルへの読み取り権限は得られません。",
+          "日付の文字列で権限は失効しません。"
+        ],
+        "reference": "https://docs.cloud.google.com/storage/docs/access-control/signed-urls"
+      },
+      {
+        "number": 65,
+        "category": "クラウドネイティブなアプリケーションの設計",
+        "prompt": "Cloud SQLの注文DBで、多少の遅延を許容する売上集計が注文登録を圧迫しています。登録先は維持して集計の読み取り負荷を分散するには？",
+        "choices": [
+          "高可用性構成の待機系に直接集計を送る",
+          "バックアップの回数だけ増やす",
+          "読み取りレプリカに集計クエリを送る",
+          "接続の待機時間だけ延ばす"
+        ],
+        "correct": 2,
+        "reasons": [
+          "待機系は通常の読み取り専用接続先ではありません。",
+          "集計クエリの実行場所は変わりません。",
+          "複製の遅れを許容できる参照処理を別の台に移せます。",
+          "集計処理は引き続き登録先で実行されます。"
+        ],
+        "reference": "https://docs.cloud.google.com/sql/docs/mysql/replication"
+      },
+      {
+        "number": 66,
+        "category": "クラウドネイティブなアプリケーションの設計",
+        "prompt": "世界各地の利用者が同じ公開カタログ画像を繰り返し取得します。配信元へのアクセスを減らし利用者に近い場所から返すサービスは？",
+        "choices": [
+          "Cloud Trace",
+          "Cloud CDN",
+          "Cloud Build",
+          "Cloud Scheduler"
+        ],
+        "correct": 1,
+        "reasons": [
+          "遅延を調べますが画像は配信しません。",
+          "キャッシュ可能なコンテンツをエッジから配信できます。",
+          "ビルド処理を実行します。",
+          "定時実行を管理する仕組みです。"
+        ],
+        "reference": "https://docs.cloud.google.com/cdn/docs/overview"
+      },
+      {
+        "number": 67,
+        "category": "クラウドネイティブなアプリケーションの設計",
+        "prompt": "異なる言語で作る二つのサービスで、gRPCの呼び出し方法と送受信する型を共有します。Protocol Buffersを使う場合に両チームで管理する契約は？",
+        "choices": [
+          "サービスとメッセージを定義した.protoファイル",
+          "一度だけ取得した応答例",
+          "コンテナの起動時刻",
+          "DNSレコード"
+        ],
+        "correct": 0,
+        "reasons": [
+          "メソッドや要求・応答の型から各言語向けのコードを生成できます。",
+          "例だけでは全メソッドや要求型を定義できません。",
+          "実行記録には通信の型情報がありません。",
+          "接続先の名前解決に使う情報です。"
+        ],
+        "reference": "https://docs.cloud.google.com/endpoints/docs/grpc/about-grpc"
+      },
+      {
+        "number": 68,
+        "category": "クラウドネイティブなアプリケーションの設計",
+        "prompt": "Firestoreで、あらかじめ値が確定した三つの文書を全件まとめて反映するか、全件反映しないかにしたい。現在値を読む必要がないときの書き込み専用の仕組みは？",
+        "choices": [
+          "独立した書き込みを順番に送る",
+          "独立した書き込みを同時送信する",
+          "更新後に件数を表示する",
+          "バッチ書き込み"
+        ],
+        "correct": 3,
+        "reasons": [
+          "途中で失敗すると先の更新だけ残ります。",
+          "並列にしても一括成功は保証されません。",
+          "件数を確認しても失敗した更新は取り消されません。",
+          "複数の書き込みを一つの原子的な操作にまとめられます。"
+        ],
+        "reference": "https://docs.cloud.google.com/firestore/native/docs/manage-data/transactions"
+      },
+      {
+        "number": 69,
+        "category": "アプリケーションのビルドとテスト",
+        "prompt": "Cloud Buildでビルダーの既定の起動コマンドを使い、テスト対象のディレクトリなどを引数のリストで渡します。ステップ内のどの項目ですか？",
+        "choices": [
+          "args",
+          "name",
+          "id",
+          "waitFor"
+        ],
+        "correct": 0,
+        "reasons": [
+          "指定した引数をビルダーに渡します。",
+          "実行するビルダーのイメージを指定します。",
+          "他のステップから参照する識別名です。",
+          "先に完了すべきステップを指定します。"
+        ],
+        "reference": "https://docs.cloud.google.com/build/docs/configuring-builds/create-basic-configuration"
+      },
+      {
+        "number": 70,
+        "category": "アプリケーションのビルドとテスト",
+        "prompt": "Cloud Buildの一つのステップでscriptに複数行のテスト処理を記述し、同じステップにargsとentrypointも残したら設定エラーになりました。scriptを使い続ける修正は？",
+        "choices": [
+          "argsだけ外す",
+          "argsとentrypointを両方外し必要な処理をscriptにまとめる",
+          "entrypointだけ外す",
+          "ステップのidだけ変える"
+        ],
+        "correct": 1,
+        "reasons": [
+          "entrypointとの競合が残ります。",
+          "scriptは同一ステップのどちらの項目とも併用できません。",
+          "argsとの競合が残ります。",
+          "実行方法の指定は変わりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/build/docs/configuring-builds/run-bash-scripts"
+      },
+      {
+        "number": 71,
+        "category": "アプリケーションのビルドとテスト",
+        "prompt": "社内の複数のPythonパッケージリポジトリを、利用者には一つの取得先として案内したい。上流の検索優先順位も管理するArtifact Registryの機能は？",
+        "choices": [
+          "標準リポジトリ単体",
+          "一つの外部取得元のキャッシュだけ",
+          "仮想リポジトリ",
+          "パッケージ名の一覧表"
+        ],
+        "correct": 2,
+        "reasons": [
+          "自分で格納した成果物の保管先です。",
+          "複数の上流の検索順を設定できません。",
+          "複数の上流に対し単一の入口と優先順位を設定できます。",
+          "クライアントが利用する取得先は統合されません。"
+        ],
+        "reference": "https://docs.cloud.google.com/artifact-registry/docs/repositories/virtual-overview"
+      },
+      {
+        "number": 72,
+        "category": "アプリケーションのビルドとテスト",
+        "prompt": "外部のパッケージを最初に要求したときに取得し、次回はArtifact Registryに保存されたコピーを利用したい。適切な種類は？",
+        "choices": [
+          "標準リポジトリへの手作業での登録",
+          "仮想リポジトリだけでの保管",
+          "ビルド履歴の保存",
+          "リモートリポジトリ"
+        ],
+        "correct": 3,
+        "reasons": [
+          "初回の要求による自動取得にはなりません。",
+          "仮想リポジトリ自身は成果物を保管しません。",
+          "外部パッケージの本体は保存しません。",
+          "上流のパッケージを要求に応じて取得しキャッシュします。"
+        ],
+        "reference": "https://docs.cloud.google.com/artifact-registry/docs/repositories/remote-overview"
+      },
+      {
+        "number": 73,
+        "category": "デプロイのためのアプリケーション構成",
+        "prompt": "Cloud Runジョブで100店舗を1店舗1タスクで集計します。接続先の都合で同時に処理するタスクを最大5に抑えたい。どの設定にしますか？",
+        "choices": [
+          "タスク数5、並列度5",
+          "タスク数100、再試行回数5だけ指定",
+          "タスク数100、並列度5",
+          "タスク数100、並列度100"
+        ],
+        "correct": 2,
+        "reasons": [
+          "1店舗1タスクなら5店舗分しかありません。",
+          "失敗後の再試行回数は並列度を制限しません。",
+          "処理の総数を保ちながら同時実行数を制限できます。",
+          "5タスクを超えて実行される可能性があります。"
+        ],
+        "reference": "https://docs.cloud.google.com/run/docs/configuring/parallelism"
+      },
+      {
+        "number": 74,
+        "category": "デプロイのためのアプリケーション構成",
+        "prompt": "Cloud Runジョブのあるタスクで最大再試行回数を2にしました。初回から毎回失敗し、途中の中止がない場合、そのタスクは初回を含め計何回実行されますか？",
+        "choices": [
+          "3回",
+          "1回",
+          "2回",
+          "4回"
+        ],
+        "correct": 0,
+        "reasons": [
+          "初回1回と再試行2回を合計します。",
+          "再試行をゼロにした場合の回数です。",
+          "初回を数えていません。",
+          "初回の後に3回の再試行が必要です。"
+        ],
+        "reference": "https://docs.cloud.google.com/run/docs/configuring/max-retries"
+      },
+      {
+        "number": 75,
+        "category": "デプロイのためのアプリケーション構成",
+        "prompt": "Cloud Runサービスで既存のNFS共有をマウントする必要があります。実行環境の世代について適切な判断は？",
+        "choices": [
+          "第1世代でメモリだけ増やす",
+          "第1世代で同時実行数を下げる",
+          "第1世代で待ち受けポートを変更する",
+          "NFSをサポートする第2世代を使う"
+        ],
+        "correct": 3,
+        "reasons": [
+          "容量を増やしてもNFS対応にはなりません。",
+          "リクエスト数の制御では対応しません。",
+          "受信ポートはファイルシステムの対応を変えません。",
+          "NFSを使うには第2世代の実行環境が必要です。"
+        ],
+        "reference": "https://docs.cloud.google.com/run/docs/configuring/execution-environments"
+      },
+      {
+        "number": 76,
+        "category": "デプロイのためのアプリケーション構成",
+        "prompt": "Cloud Runでサービス起動時の初期計算だけがCPU不足です。通常時のCPU割り当てを維持しながら、起動時に限って一時的に増やす機能は？",
+        "choices": [
+          "常時のCPU上限を引き上げる",
+          "起動時のCPUブースト",
+          "起動確認の待ち時間だけ延ばす",
+          "同時リクエスト数を増やす"
+        ],
+        "correct": 1,
+        "reasons": [
+          "通常時の設定も変わります。",
+          "起動中とその直後に追加のCPUを利用できます。",
+          "初期計算に使えるCPUは増えません。",
+          "起動時のCPU追加にはなりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/run/docs/configuring/services/cpu"
+      },
+      {
+        "number": 77,
+        "category": "デプロイのためのアプリケーション構成",
+        "prompt": "Cloud Runで同じイメージを再利用し、既定の起動プログラムは変えずに、起動時に渡す引数だけを変更します。何を指定しますか？",
+        "choices": [
+          "commandに引数だけを書く",
+          "ポート番号を変更するだけ",
+          "リビジョンの配信割合を変える",
+          "commandを上書きせずargsを設定する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "実行するコマンド自体を置き換えてしまいます。",
+          "受信先の設定であり起動引数の指定ではありません。",
+          "リクエストの振り分けだけが変わります。",
+          "起動プログラムを維持して引数を置き換えられます。"
+        ],
+        "reference": "https://docs.cloud.google.com/run/docs/configuring/services/containers"
+      },
+      {
+        "number": 78,
+        "category": "Google Cloudサービスとの連携",
+        "prompt": "Pub/Subに全国の注文が届きます。関西担当の購読で属性regionがkansaiのメッセージだけを配信対象にするには？",
+        "choices": [
+          "同じ値を本文にだけ入れて本文を購読フィルタで検索する",
+          "購読名をkansaiにするだけ",
+          "サブスクリプションに属性フィルタを設定する",
+          "確認期限を短くする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "購読フィルタは本文を検査しません。",
+          "名前から属性条件は作られません。",
+          "メッセージ属性に基づいて配信対象を限定できます。",
+          "配信する地域は変わりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/pubsub/docs/subscription-message-filter"
+      },
+      {
+        "number": 79,
+        "category": "Google Cloudサービスとの連携",
+        "prompt": "移動中の端末から大きな動画をCloud Storageへ送ります。通信が途切れても送信済みの範囲を確認して続ける方式は？",
+        "choices": [
+          "再開可能なアップロード",
+          "切断ごとにファイル全体を新規送信する",
+          "保存後にストレージクラスを変える",
+          "オブジェクトの一覧を名前順に並べる"
+        ],
+        "correct": 0,
+        "reasons": [
+          "同じセッションで受領済みの位置から転送を継続できます。",
+          "送信済みの部分も送り直します。",
+          "転送中断時の再開には使えません。",
+          "受領済みのバイト範囲を管理できません。"
+        ],
+        "reference": "https://docs.cloud.google.com/storage/docs/resumable-uploads"
+      },
+      {
+        "number": 80,
+        "category": "Google Cloudサービスとの連携",
+        "prompt": "アプリは在庫不足が起きるたびに1件のログを出しています。コードを変えず、今後の該当ログ件数を時間別にグラフ化したい。何を作りますか？",
+        "choices": [
+          "ログの保存期間だけ延長する",
+          "在庫不足の条件に一致するログベースのカウンタ指標",
+          "リクエストの所要時間の分布だけを見る",
+          "ビルド成功率のグラフ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "保管期間を変えても件数の指標は作られません。",
+          "フィルタに一致したログの件数を時系列として集計できます。",
+          "在庫不足の発生件数とは異なります。",
+          "アプリ稼働中の在庫状態を表しません。"
+        ],
+        "reference": "https://docs.cloud.google.com/logging/docs/logs-based-metrics"
       }
     ]
   }
