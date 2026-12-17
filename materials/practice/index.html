@@ -33,13 +33,10 @@
     .exam-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; }
     .exam-row .series-start { min-width:0; align-self:stretch; overflow-wrap:anywhere; gap:.45rem; padding-inline:.7rem; }
     .exam-pin { position:relative; display:grid; place-items:center; width:44px; height:44px; margin:3px 5px; padding:0; border:1px solid var(--display-border,#526c89); border-radius:.7rem; background:transparent; color:var(--display-link,#8beaf6); cursor:pointer; }
-    .exam-pin svg { transform:rotate(35deg); }
     .exam-pin[aria-pressed="true"] { background:var(--display-link,#8beaf6); color:var(--display-surface,#132036); }
     .exam-pin[aria-pressed="true"] svg { fill:currentColor; transform:translateX(-4px); }
     .exam-pin[aria-pressed="true"]::after { content:""; position:absolute; right:5px; bottom:10px; width:5px; height:10px; transform:rotate(45deg); border:solid currentColor; border-width:0 2px 2px 0; }
     .exam-pin:focus-visible,.exam-pin:hover { outline:2px solid var(--display-link,#8beaf6); outline-offset:1px; }
-    #pinned-exams .series-list { border-color:var(--display-link,#8beaf6); }
-    #pinned-exams p { font-size:.85rem; margin:0 0 .6rem; }
     #pin-status:not(:empty) { position:fixed; bottom:1rem; left:50%; transform:translateX(-50%); width:max-content; max-width:88vw; padding:.6rem .9rem; border-radius:.6rem; background:var(--display-ink,#eef5ff); color:var(--display-surface,#132036); z-index:20; pointer-events:none; }
     @media(max-width:440px) {
       .exam-row .series-book { display:none; }
@@ -48,7 +45,6 @@
       .exam-row .series-resume { justify-self:start; }
     }
   </style>
-  <script defer src="/assets/dojo-exam-pins.js?v=1"></script>
   <script defer src="/assets/dojo-sync.js?v=public-progress-1"></script>
   <script defer src="/assets/dojo-public-progress.js?v=1"></script>
   <script defer src="/assets/dojo-resume-badges.js?v=2"></script>
@@ -61,11 +57,6 @@
   <main class="wrap series-main">
     <div class="series-hero"><span class="series-roof" aria-hidden="true"></span><h1>IT資格道場</h1></div>
     <div role="status" id="pin-status"></div>
-    <section id="pinned-exams" class="series-group" aria-labelledby="pinned-title" hidden>
-      <h2 id="pinned-title">ピン留めした試験</h2>
-      <p>このブラウザーに保存されます。</p>
-      <ul class="series-list"></ul>
-    </section>
     <section class="series-group" aria-labelledby="ipa-group">
       <h2 id="ipa-group">IPA試験</h2>
       <ul class="series-list">

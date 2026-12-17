@@ -269,6 +269,8 @@ header[data-library-header]:has(> .materials-header:only-child) { border-bottom:
 .materials-header[data-panel] > nav { align-items: stretch; gap: 0; }
 .materials-header[data-panel] > nav > * { flex-basis: 100%; }
 .materials-header[data-panel] .category-menu ul { position: static; width: auto; max-width: none; box-shadow: none; }
+#header-materials-pins { max-height: 76vh; overflow: auto; overflow-wrap: anywhere; }
+#header-materials-pins h3 { margin: .75rem 0 .25rem; font-size: .9rem; color: inherit; }
 #header-materials-pins h2 { margin: 0 0 .25rem; font-size: .95rem; }
 #header-materials-pins p { margin: .3rem 0; color: var(--display-muted, #cbd5e1); font-size: .85rem; }
 #header-materials-pins p:empty, #header-materials-pins ul:empty { display: none; }
