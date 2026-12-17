@@ -1520,6 +1520,386 @@ window.itzukanIpaEditions = {
           "応答に含める属性の指定で、索引を作る操作ではありません。"
         ],
         "reference": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ProjectionExpressions.html"
+      },
+      {
+        "number": 81,
+        "category": "AWS サービスによる開発",
+        "prompt": "Step Functions で、注文ごとに件数が異なる明細のJSON配列を受け取ります。明細ごとに同じ在庫確認と金額計算を繰り返す状態は？",
+        "choices": [
+          "Parallel",
+          "Choice",
+          "Map",
+          "Wait"
+        ],
+        "correct": 2,
+        "reasons": [
+          "定義済みの複数の分岐を並行実行する仕組みで、配列の要素数に応じた反復とは異なります。",
+          "条件に応じて遷移先を選びます。",
+          "データセットの各要素に対して共通の一連の処理を実行できます。",
+          "指定した時間や日時まで待つ状態です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/step-functions/latest/dg/state-map.html"
+      },
+      {
+        "number": 82,
+        "category": "AWS サービスによる開発",
+        "prompt": "DynamoDB の注文項目に、すでにリスト型の履歴があります。既存の順序を保ち、新しい記録を末尾に加える更新式の考え方は？",
+        "choices": [
+          "追加分を第1引数、既存分を第2引数にする",
+          "SET で list_append の第1引数に既存リスト、第2引数に追加分のリストを渡す",
+          "SET で追加分だけを代入する",
+          "ADD でリストを加算する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "新しい記録が先頭になります。",
+          "前のリストの後ろに次のリストが連結されます。",
+          "元のリストが置き換わります。",
+          "ADD は数値やセット向けでリストの連結には使えません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.UpdateExpressions.html"
+      },
+      {
+        "number": 83,
+        "category": "AWS サービスによる開発",
+        "prompt": "Step Functions の JSONPath を使う Task に注文全体が届きます。まず配送先の部分だけを選び、その結果を Parameters で整形します。最初に適用される選択は？",
+        "choices": [
+          "ResultSelector",
+          "ResultPath",
+          "OutputPath",
+          "InputPath"
+        ],
+        "correct": 3,
+        "reasons": [
+          "タスクの実行結果を整形する段階です。",
+          "結果を入力に組み込む場所の指定です。",
+          "状態から次へ渡す出力を絞ります。",
+          "入力の対象部分を選んでから Parameters で組み立てます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/step-functions/latest/dg/input-output-inputpath-params.html"
+      },
+      {
+        "number": 84,
+        "category": "AWS サービスによる開発",
+        "prompt": "EventBridge の PutEvents に異なる3件をまとめて送り、失敗件数が1件でした。対応する元のイベントを特定するには？",
+        "choices": [
+          "応答の Entries でエラーがある位置を要求配列の同じ位置と対応付ける",
+          "失敗は必ず末尾に並ぶとみなす",
+          "FailedEntryCount の値をそのまま失敗位置とみなす",
+          "成功したイベントIDの文字列順で並べ直す"
+        ],
+        "correct": 0,
+        "reasons": [
+          "各結果は要求時の順序と対応し、失敗した要素にはエラー情報があります。",
+          "失敗だけを後ろに集める仕様ではありません。",
+          "件数は配列の添字ではありません。",
+          "IDの大小は元の位置を表しません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_PutEvents.html"
+      },
+      {
+        "number": 85,
+        "category": "AWS サービスによる開発",
+        "prompt": "SQS の SendMessageBatch で、同じ注文から作った通知を複数送ります。各通知を成功・失敗の応答と照合するために、送信前に設定する Id は？",
+        "choices": [
+          "同一注文なら全エントリに同じ注文番号を付ける",
+          "受信時の ReceiptHandle を使う",
+          "同じバッチ内で各エントリに異なる値を付ける",
+          "送信後に発行される MessageId を事前に使う"
+        ],
+        "correct": 2,
+        "reasons": [
+          "同一バッチ内の Id が重複します。",
+          "メッセージを受信するまで得られません。",
+          "要求内の識別子として結果との対応に使えます。",
+          "サービスが送信結果として返す値です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_SendMessageBatch.html"
+      },
+      {
+        "number": 86,
+        "category": "AWS サービスによる開発",
+        "prompt": "S3 の保存済み画像に設定したユーザー定義メタデータの撮影区分を変えます。画像の内容は変えません。どんな処理が必要ですか？",
+        "choices": [
+          "必要なメタデータを指定してオブジェクトをコピーする",
+          "HeadObject だけを呼ぶ",
+          "オブジェクトタグだけを更新する",
+          "バケット名の表示を変更する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "既存のユーザー定義メタデータは直接編集できず、コピー時に置き換えます。",
+          "メタデータの取得用です。",
+          "タグとユーザー定義メタデータは別に管理されます。",
+          "個々の画像のメタデータには反映されません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingMetadata.html"
+      },
+      {
+        "number": 87,
+        "category": "セキュリティ",
+        "prompt": "IAM ポリシーで、単一値の文字列条件キーが存在し、値が「sales」と大文字小文字まで完全に一致することを求めます。どの比較を選びますか？",
+        "choices": [
+          "StringEqualsIgnoreCase",
+          "StringLike で sales* を指定",
+          "Null で存在だけを確認",
+          "StringEquals"
+        ],
+        "correct": 3,
+        "reasons": [
+          "SALES なども一致します。",
+          "sales-east などの接頭辞一致も許します。",
+          "キーの中身は比較しません。",
+          "指定文字列と大文字小文字を区別して比較できます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html"
+      },
+      {
+        "number": 88,
+        "category": "セキュリティ",
+        "prompt": "API Gateway の REST API で、認可にヘッダーとクエリ文字列の両方を使います。複数の入力をキャッシュキーにできる Lambda オーソライザーの設定は？",
+        "choices": [
+          "TOKEN 型で単一のヘッダーだけを指定",
+          "REQUEST 型で両方をIDソースに指定",
+          "CORS の許可ヘッダーだけを設定",
+          "ステージの説明にパラメータ名を記入"
+        ],
+        "correct": 1,
+        "reasons": [
+          "クエリの異なる要求を区別できません。",
+          "複数のリクエストパラメータを組み合わせて区別できます。",
+          "認可結果のキャッシュキーではありません。",
+          "説明文は認可の入力に使われません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-use-lambda-authorizer.html"
+      },
+      {
+        "number": 89,
+        "category": "セキュリティ",
+        "prompt": "Cognito ユーザープールを利用する会員アプリで、OAuth スコープに基づいて注文APIの利用を認可します。スコープを確認するためにAPIへ渡すトークンは？",
+        "choices": [
+          "IDトークン",
+          "更新トークン",
+          "アクセストークン",
+          "認可コード"
+        ],
+        "correct": 2,
+        "reasons": [
+          "主に認証された利用者の属性を表します。",
+          "新しいトークンを取得するために使います。",
+          "認可されたスコープを含み、APIのアクセス判断に利用できます。",
+          "トークンと交換する一時的なコードです。"
+        ],
+        "reference": "https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-the-access-token.html"
+      },
+      {
+        "number": 90,
+        "category": "セキュリティ",
+        "prompt": "AWS KMS で承認済みのグラントを作成後、許可の反映を待たずに対象の処理を開始する必要があります。対応するリクエストで一時的に指定する情報は？",
+        "choices": [
+          "グラントの表示名だけ",
+          "作成時に返されたグラントトークン",
+          "鍵の説明文",
+          "別の鍵のエイリアス"
+        ],
+        "correct": 1,
+        "reasons": [
+          "名前だけでは新しい許可の反映を補えません。",
+          "新しいグラントが行き渡るまで、その許可を認識させるために使えます。",
+          "鍵の用途を記す情報で、グラントを示しません。",
+          "対象鍵と許可の組み合わせが変わります。"
+        ],
+        "reference": "https://docs.aws.amazon.com/kms/latest/developerguide/grant-manage.html"
+      },
+      {
+        "number": 91,
+        "category": "セキュリティ",
+        "prompt": "S3 の Object Ownership が「バケット所有者の強制」で、ACLを使わない構成に移行します。別アカウントからの新しいアップロードの所有とアクセス管理は？",
+        "choices": [
+          "バケット所有者が所有し、ポリシーでアクセスを管理",
+          "アップロード元が常に所有しACLで許可",
+          "オブジェクトごとに公開ACLを必須にする",
+          "所有権を得た全利用者に自動で読み取りが許可される"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ACLは無効で、バケット所有者がオブジェクトを所有します。",
+          "強制設定ではアップロード元の所有になりません。",
+          "ACLを使わない設定と矛盾します。",
+          "所有権の扱いと利用者へのアクセス許可は別です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html"
+      },
+      {
+        "number": 92,
+        "category": "デプロイ",
+        "prompt": "CloudFormation スタックの通常更新で、アプリ部分は変更しつつ重要なDBリソースへの更新操作を制限します。対象の論理IDを指定して保護するには？",
+        "choices": [
+          "終了保護だけを有効にする",
+          "テンプレートの説明に注意書きを加える",
+          "変更セットに分かりやすい名前を付ける",
+          "スタックポリシーで必要な更新だけを許可しDBの更新を拒否する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "スタック全体の削除を防ぐ機能です。",
+          "更新を強制的に止められません。",
+          "変更案は識別できても操作を禁止できません。",
+          "スタック更新時のリソースごとの操作を制御できます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/protect-stack-resources.html"
+      },
+      {
+        "number": 93,
+        "category": "デプロイ",
+        "prompt": "CloudFormation でリソースAが作成された後にBを作りたいです。属性の参照などによる暗黙の依存関係はありません。明示する方法は？",
+        "choices": [
+          "A の DependsOn に B を指定",
+          "テンプレートの先頭に A を書く",
+          "A と B に同じタグを付ける",
+          "B の DependsOn に A を指定"
+        ],
+        "correct": 3,
+        "reasons": [
+          "依存関係が逆になります。",
+          "記述順だけでは並行作成を防げません。",
+          "タグは処理順を指定しません。",
+          "B が A に依存することを示し、作成順を制御できます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-attribute-dependson.html"
+      },
+      {
+        "number": 94,
+        "category": "デプロイ",
+        "prompt": "AWS SAM で開発用のクラウド環境に対し、ローカルのコード変更を検知して継続的に同期したいです。本番環境は対象外です。適した機能は？",
+        "choices": [
+          "sam local invoke",
+          "sam sync の監視機能",
+          "sam validate",
+          "sam local generate-event"
+        ],
+        "correct": 1,
+        "reasons": [
+          "手元での関数実行で、クラウドへの同期は行いません。",
+          "変更を監視し開発用のスタックに反映できます。",
+          "テンプレートを検証する機能です。",
+          "テスト入力の例を生成する機能です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-sync.html"
+      },
+      {
+        "number": 95,
+        "category": "デプロイ",
+        "prompt": "CodePipeline で短時間に複数の変更が届きます。対応するV2パイプラインで、先の実行を後続が追い越さず、投入順に一つずつ処理するモードは？",
+        "choices": [
+          "QUEUED",
+          "PARALLEL",
+          "SUPERSEDED",
+          "手動承認アクションだけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "待ち行列の順に処理します。",
+          "複数の実行が並行するため、順番の保証には向きません。",
+          "古い実行が新しい実行に置き換えられる場合があります。",
+          "承認待ちの追加だけでは実行モードを指定できません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/codepipeline/latest/userguide/concepts-how-it-works.html"
+      },
+      {
+        "number": 96,
+        "category": "デプロイ",
+        "prompt": "CodeBuild が GitHub からソースを取得します。ダウンロード完了後、ブランチ名ではなく実際にビルドしたコミットIDを記録する環境変数は？",
+        "choices": [
+          "CODEBUILD_BUILD_ID",
+          "CODEBUILD_SRC_DIR",
+          "CODEBUILD_RESOLVED_SOURCE_VERSION",
+          "CODEBUILD_BUILD_IMAGE"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ビルド実行の識別子です。",
+          "ソースが置かれたディレクトリです。",
+          "解決済みのソースリビジョンで、GitHub ではコミットIDを確認できます。",
+          "実行に使ったビルドイメージです。"
+        ],
+        "reference": "https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-env-vars.html"
+      },
+      {
+        "number": 97,
+        "category": "トラブルシューティングと最適化",
+        "prompt": "Kinesis Data Streams を読み取る Lambda の処理が新しい記録に追い付いているか調べます。バッチの最後のレコードが処理に渡されるまでの時間を表す指標は？",
+        "choices": [
+          "IteratorAge",
+          "Duration",
+          "Invocations",
+          "ConcurrentExecutions"
+        ],
+        "correct": 0,
+        "reasons": [
+          "レコードの経過時間が増え続ける場合、処理遅延を調べる手掛かりになります。",
+          "関数自体の実行時間です。",
+          "関数が呼び出された回数です。",
+          "同時に実行されている数です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/lambda/latest/dg/monitoring-metrics-types.html"
+      },
+      {
+        "number": 98,
+        "category": "トラブルシューティングと最適化",
+        "prompt": "API Gateway の REST API が遅くなりました。API Gateway が統合先へ要求を送って応答を受け取るまでの時間を、ゲートウェイ全体の時間と分けて調べる指標は？",
+        "choices": [
+          "Latency",
+          "Count",
+          "4XXError",
+          "IntegrationLatency"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ゲートウェイ自体の処理も含む全体の時間です。",
+          "API要求の件数です。",
+          "クライアント側のエラーに関する指標です。",
+          "バックエンドへの送信から応答受信までを測ります。"
+        ],
+        "reference": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-metrics-and-dimensions.html"
+      },
+      {
+        "number": 99,
+        "category": "トラブルシューティングと最適化",
+        "prompt": "CloudWatch Logs Insights で、定型のテキストログから自動認識されていない配送区分を取り出し、区分ごとに集計します。最初に使う抽出コマンドは？",
+        "choices": [
+          "sort",
+          "parse",
+          "limit",
+          "dedup"
+        ],
+        "correct": 1,
+        "reasons": [
+          "結果の順番を変えます。",
+          "パターンから値を抜き出して新しいフィールドとして扱えます。",
+          "返す件数を制限します。",
+          "指定したフィールドの重複を除きます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax-Parse.html"
+      },
+      {
+        "number": 100,
+        "category": "トラブルシューティングと最適化",
+        "prompt": "DynamoDB の Scan で対象表を複数ワーカーに分けて読みます。並列スキャンで担当範囲が重ならないように指定するには？",
+        "choices": [
+          "全員が同じ Segment を読み取る",
+          "Limit だけをワーカーごとに変える",
+          "全員で同じ TotalSegments を使い、各ワーカーに異なる Segment を割り当てる",
+          "各ワーカーが異なる属性だけを取得する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "同じ範囲を重複して読み取ります。",
+          "1回の評価件数を変えても担当範囲は分かれません。",
+          "同じ分割数を共有し、異なる番号の範囲を担当できます。",
+          "列を変えても同じ項目を読む可能性があります。"
+        ],
+        "reference": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html"
       }
     ]
   }
