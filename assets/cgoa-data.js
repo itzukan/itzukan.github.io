@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "依存関係の指定は定義の統合ではない。"
         ],
         "reference": "https://fluxcd.io/flux/components/kustomize/kustomizations/"
+      },
+      {
+        "number": 61,
+        "category": "ツール",
+        "prompt": "Argo CD で同じ同期フェーズにある基盤とアプリの設定を見直している。基盤は wave 0、アプリは wave 2 で、どちらも承認済みの整理対象だ。通常の作成順と比べ、プルーニングの順序はどうなるか。",
+        "choices": [
+          "基盤が先になる",
+          "同じフェーズなら必ず同時になる",
+          "アプリが先になる",
+          "名前の辞書順だけで決まる"
+        ],
+        "correct": 2,
+        "reasons": [
+          "小さい番号が先なのは作成時の順序だ。",
+          "同じフェーズでも wave による順序がある。",
+          "プルーニングでは大きい番号から処理するため、基盤に依存する側を先に整理できる。",
+          "異なる wave の順序はリソース名だけでは決まらない。"
+        ],
+        "reference": "https://argo-cd.readthedocs.io/en/stable/user-guide/sync-waves/"
+      },
+      {
+        "number": 62,
+        "category": "GitOps の用語",
+        "prompt": "社内ポータルの更新前に、Argo CD で Git の最新設定と稼働中の内容を比較したい。適用を指示する操作と区別して、この比較を何と呼ぶか。",
+        "choices": [
+          "Sync",
+          "Refresh",
+          "Health",
+          "Target state"
+        ],
+        "correct": 1,
+        "reasons": [
+          "目標に近づけるために反映を行う。",
+          "最新の目標と稼働状態を比べて差を調べる。",
+          "アプリの正常性を示す。",
+          "比較対象となる目標そのものだ。"
+        ],
+        "reference": "https://argo-cd.readthedocs.io/en/stable/core_concepts/"
+      },
+      {
+        "number": 63,
+        "category": "GitOps の用語",
+        "prompt": "Argo CD で受付システムの Deployment と Service をひとまとまりとして管理する。マニフェストで定義したこのリソース群を表す単位はどれか。",
+        "choices": [
+          "Pod",
+          "コミット",
+          "同期フェーズ",
+          "Application"
+        ],
+        "correct": 3,
+        "reasons": [
+          "個々の実行単位であり Service を含めるものではない。",
+          "変更履歴の単位で、複数アプリの変更も含み得る。",
+          "反映するタイミングの区分だ。",
+          "複数の Kubernetes リソースを一つのアプリとして管理できる。"
+        ],
+        "reference": "https://argo-cd.readthedocs.io/en/stable/core_concepts/"
+      },
+      {
+        "number": 64,
+        "category": "GitOps の用語",
+        "prompt": "Argo CD の管理台帳に Application source type の列を追加する。ここに Kustomize と記録したとき、何を表しているか。",
+        "choices": [
+          "マニフェストを組み立てる方法",
+          "配布先のクラスタ名",
+          "最後に承認した担当者",
+          "同期結果の成否"
+        ],
+        "correct": 0,
+        "reasons": [
+          "元のファイルから構成を生成するツールの種類を示す。",
+          "生成方法と配布先は別の情報だ。",
+          "レビュー記録に属する情報だ。",
+          "使用ツールが同じでも結果は異なる。"
+        ],
+        "reference": "https://argo-cd.readthedocs.io/en/stable/core_concepts/"
+      },
+      {
+        "number": 65,
+        "category": "GitOps の用語",
+        "prompt": "Kustomize で本番と検証の両方から参照する共通定義を作った。個々の環境の存在を知らずに再利用できる側を何と呼ぶか。",
+        "choices": [
+          "ベース",
+          "オーバーレイ",
+          "リビジョン",
+          "エージェント"
+        ],
+        "correct": 0,
+        "reasons": [
+          "共通定義は複数の環境から参照できる。",
+          "共通定義を取り込み個別の違いを加える側だ。",
+          "履歴上の版を示す。",
+          "設定の取得や調整をするソフトウェアだ。"
+        ],
+        "reference": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/"
+      },
+      {
+        "number": 66,
+        "category": "GitOps の原則",
+        "prompt": "店舗ごとの設定は履歴に残るが、実際の適用時に必要な目標台数を毎回担当者が口頭で指定する。担当交代後も同じ状態を再現するために何を補うか。",
+        "choices": [
+          "作業開始時刻だけを記録する",
+          "機器の一覧を五十音順にする",
+          "前回の担当者名だけを保存する",
+          "承認対象の宣言に店舗ごとの目標台数を含める"
+        ],
+        "correct": 3,
+        "reasons": [
+          "必要な台数は分からない。",
+          "順番を変えても目標値は残らない。",
+          "担当者に聞かなければ再現できない。",
+          "再現に必要な設定値を宣言から取得できる。"
+        ],
+        "reference": "https://github.com/open-gitops/documents/blob/main/GLOSSARY.md"
+      },
+      {
+        "number": 67,
+        "category": "GitOps の原則",
+        "prompt": "今月の設定は版番号付きで保管されているが、同じ番号のファイルを後から違う内容に差し替えられる。版番号だけでは満たせない性質はどれか。",
+        "choices": [
+          "取得処理の自動化",
+          "現状観測の頻度",
+          "保存した版の不変性",
+          "構成の宣言形式"
+        ],
+        "correct": 2,
+        "reasons": [
+          "差し替え可能かどうかと取得方法は別だ。",
+          "記録の変更可否では観測間隔は決まらない。",
+          "同じ版の参照から常に同じ内容を得られる必要がある。",
+          "宣言形式のファイルでも差し替えは起こり得る。"
+        ],
+        "reference": "https://github.com/open-gitops/documents/blob/main/PRINCIPLES.md"
+      },
+      {
+        "number": 68,
+        "category": "GitOps の原則",
+        "prompt": "管理エージェントが目標を取得するたびに、宣言に含まれる未固定の外部設定を読み込む。同じ版を指定しても昨日と異なる結果になった。再現性を高める見直しはどれか。",
+        "choices": [
+          "主ファイルの取得時刻だけを保存する",
+          "外部設定も不変の版で特定し、参照を宣言に含める",
+          "同じ外部設定を何度も読み直す",
+          "主ファイルを別の名前で複製する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "外部設定の内容は特定できない。",
+          "再構成に必要な入力の組み合わせを固定できる。",
+          "参照先が変化すれば結果も変わる。",
+          "外部参照の条件は変わらない。"
+        ],
+        "reference": "https://github.com/open-gitops/documents/blob/main/PRINCIPLES.md"
+      },
+      {
+        "number": 69,
+        "category": "GitOps の原則",
+        "prompt": "閉店後に機器を交換したところ、新しい機器は初期状態だった。設定の保存先に新規コミットはない。自動取得の利点を活かす復旧方法はどれか。",
+        "choices": [
+          "次回の仕様変更まで初期状態で待つ",
+          "旧機器の稼働開始時刻だけを転記する",
+          "新しい機器の初期値を承認済みの目標とみなす",
+          "新しい機器の管理エージェントが既存の承認済み宣言を読み取る"
+        ],
+        "correct": 3,
+        "reasons": [
+          "現行の目標は既に存在する。",
+          "設定内容を復元できない。",
+          "機器の入れ替えだけで目標は変わらない。",
+          "意図した変更がなくても必要なときに目標を取得できる。"
+        ],
+        "reference": "https://github.com/open-gitops/documents/blob/main/GLOSSARY.md"
+      },
+      {
+        "number": 70,
+        "category": "GitOps の原則",
+        "prompt": "フロアごとに案内端末を6台稼働させる。最初の調整で4台から5台まで増えた。次の判断に使う情報の組み合わせはどれか。",
+        "choices": [
+          "目標6台と再観測した5台",
+          "目標6台と調整前の4台だけ",
+          "増設を依頼した2台と目標6台だけ",
+          "申請番号と担当者名だけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "直近の結果を反映すると不足は1台だ。",
+          "既に増えた1台を見落とす。",
+          "実際に増えた台数が分からない。",
+          "現状との差を計算できない。"
+        ],
+        "reference": "https://github.com/open-gitops/documents/blob/main/GLOSSARY.md"
+      },
+      {
+        "number": 71,
+        "category": "GitOps の原則",
+        "prompt": "あるシステムは10分ごとに設定を取得し直すが、現場の状態を一度も読み取らない。取得回数を増やすだけでは補えない要件はどれか。",
+        "choices": [
+          "保存先へのアクセス頻度を上げること",
+          "実際の状態を観測し、目標との差に基づいて調整すること",
+          "保存先の新版をより早く見つけること",
+          "取得処理の実行記録を増やすこと"
+        ],
+        "correct": 1,
+        "reasons": [
+          "取得間隔を短くすれば頻度は上がる。",
+          "保存先の取得回数だけでは現場の結果は分からない。",
+          "取得頻度を上げると検出までの待ち時間を短縮できる。",
+          "取得ごとに記録すれば回数に応じて増える。"
+        ],
+        "reference": "https://github.com/open-gitops/documents/blob/main/PRINCIPLES.md"
+      },
+      {
+        "number": 72,
+        "category": "関連実務",
+        "prompt": "変更案には必要な承認がそろっているが、GitHub の必須チェックの一つが失敗している。通常の取り込み条件を満たすには何をするか。",
+        "choices": [
+          "承認者を一人増やすだけ",
+          "別の変更案での成功を根拠にする",
+          "失敗原因を修正し、対象の変更で必須チェックの合格を確認する",
+          "完了予定日を更新する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "失敗した検査の結果は変わらない。",
+          "今回の差分の確認にならない。",
+          "人による承認と必須チェックは別の条件だ。",
+          "管理上の日付と検査結果は別だ。"
+        ],
+        "reference": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"
+      },
+      {
+        "number": 73,
+        "category": "関連実務",
+        "prompt": "GitHub で取り込み前にレビューの会話を解決する設定が有効だ。検査と承認が済んだ後も質問が一つ未解決のまま残った。適切な対応はどれか。",
+        "choices": [
+          "自動検査だけを再実行する",
+          "説明欄の文字数を減らす",
+          "別の承認を追加するだけ",
+          "質問に対応し、関係者が内容を確認して会話を解決済みにする"
+        ],
+        "correct": 3,
+        "reasons": [
+          "会話の状態は変わらない。",
+          "レビューの質問への対応にならない。",
+          "承認数と未解決の会話は別々に判定される。",
+          "未解決の指摘を残さないことが取り込み条件に含まれる。"
+        ],
+        "reference": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"
+      },
+      {
+        "number": 74,
+        "category": "関連実務",
+        "prompt": "監査担当が GitHub で先月末と今月末の設定差分を再確認する。両時点のコミット ID は記録済みだ。動き続けるブランチの影響を避けるには何を比較するか。",
+        "choices": [
+          "今日の main と今日の開発ブランチ",
+          "両月のコミット件数だけ",
+          "先月末の ID と現在の main",
+          "記録した二つのコミット ID"
+        ],
+        "correct": 3,
+        "reasons": [
+          "両時点から更新されている可能性がある。",
+          "どの設定が変わったかは分からない。",
+          "今月末より後の変更が混ざり得る。",
+          "比較対象の履歴上の位置を固定できる。"
+        ],
+        "reference": "https://docs.github.com/en/pull-requests/committing-changes-to-your-project/viewing-and-comparing-commits/comparing-commits"
+      },
+      {
+        "number": 75,
+        "category": "GitOps のパターン",
+        "prompt": "共通設定を利用する東京店と大阪店のうち、大阪店だけサービス名に接頭辞を付けたい。Kustomize で変更範囲を限定するにはどこに指定するか。",
+        "choices": [
+          "大阪店のオーバーレイ",
+          "共通ベースだけ",
+          "東京店のオーバーレイ",
+          "両店のオーバーレイに同じ接頭辞"
+        ],
+        "correct": 0,
+        "reasons": [
+          "共通定義を取り込んだ後、大阪店向けだけに名前の違いを加えられる。",
+          "両店が参照する定義に影響する。",
+          "変更したい店舗と逆だ。",
+          "大阪店だけという条件を満たさない。"
+        ],
+        "reference": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/"
+      },
+      {
+        "number": 76,
+        "category": "GitOps のパターン",
+        "prompt": "アプリのコードと配布設定を同じリポジトリで管理している。設定の変更者が本番への影響をレビュー時に見分けやすくしたい。どの構成が適切か。",
+        "choices": [
+          "全環境で同じ設定ファイルを都度上書きする",
+          "本番用の設定を識別できる専用ディレクトリに分ける",
+          "本番向けかどうかを担当者の記憶だけに頼る",
+          "反映した後で初めて対象環境を記録する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "保存された差分からどの環境の目標かを区別しにくい。",
+          "変更したパスから本番用の定義を特定しやすい。",
+          "ほかの人が差分を判断しにくい。",
+          "レビュー時の判断に間に合わない。"
+        ],
+        "reference": "https://fluxcd.io/flux/guides/repository-structure/"
+      },
+      {
+        "number": 77,
+        "category": "GitOps のパターン",
+        "prompt": "社内サービスを新しいクラスタにも展開する。共通定義を更新したときに複製したファイルの修正漏れを減らしたい。どの設計が合うか。",
+        "choices": [
+          "同じ定義をクラスタ数だけ手でコピーする",
+          "各環境で異なるファイル名にするだけ",
+          "共通部分を一つのベースに置き、各クラスタから参照する",
+          "共通値を各担当者の手順書だけに記載する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "変更のたびに各コピーを直す必要がある。",
+          "ファイル間の更新は連動しない。",
+          "共有箇所を一元化し、個別の差だけを分離できる。",
+          "実際の定義への反映漏れが残る。"
+        ],
+        "reference": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/"
+      },
+      {
+        "number": 78,
+        "category": "GitOps のパターン",
+        "prompt": "本番は検証に合格した特定のコミットだけを参照する設計だ。検証ブランチに新しい変更が取り込まれたとき、次の承認まで本番を同じ版に保つ方法はどれか。",
+        "choices": [
+          "本番の参照先を合格済みのコミット SHA に固定しておく",
+          "本番で検証ブランチの先頭を追跡する",
+          "本番の取得間隔だけを延ばす",
+          "ブランチ名を運用日誌に書くだけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ブランチが進んでも指定のコミットは変わらない。",
+          "新しい変更まで目標に入る。",
+          "次の取得で新しい版が対象になり得る。",
+          "記録だけでは参照設定を固定できない。"
+        ],
+        "reference": "https://argo-cd.readthedocs.io/en/stable/user-guide/tracking_strategies/"
+      },
+      {
+        "number": 79,
+        "category": "ツール",
+        "prompt": "Argo CD のアプリが Git のどの版を追跡する設定かを調べる。ブランチ名やコミット SHA の指定を確認する項目はどれか。",
+        "choices": [
+          "repoURL",
+          "targetRevision",
+          "path",
+          "destination.namespace"
+        ],
+        "correct": 1,
+        "reasons": [
+          "リポジトリの場所を示す。",
+          "取得対象のリビジョンを指定する。",
+          "リポジトリ内のディレクトリを示す。",
+          "反映先の名前空間を示す。"
+        ],
+        "reference": "https://argo-cd.readthedocs.io/en/stable/user-guide/tracking_strategies/"
+      },
+      {
+        "number": 80,
+        "category": "ツール",
+        "prompt": "Flux の GitRepository が取得した設定の一部だけを、クラスタの担当範囲として反映する。Kustomization で取得済み成果物の中の対象ディレクトリを選ぶ項目はどれか。",
+        "choices": [
+          "spec.interval",
+          "spec.dependsOn",
+          "spec.path",
+          "spec.healthChecks"
+        ],
+        "correct": 2,
+        "reasons": [
+          "照合の間隔を決める。",
+          "先に準備する別の定義を指定する。",
+          "マニフェストを読み込む場所を指定する。",
+          "反映後に正常性を確認する対象を指定する。"
+        ],
+        "reference": "https://fluxcd.io/flux/components/kustomize/kustomizations/"
       }
     ]
   }
