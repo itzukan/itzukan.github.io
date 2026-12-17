@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "業務データを読むうえ、NULLがない標本でも許可設定は判定できません。"
         ],
         "reference": "https://docs.cloud.google.com/bigquery/docs/information-schema-columns"
+      },
+      {
+        "number": 61,
+        "category": "データ分析",
+        "prompt": "BigQueryで店舗ごとの月間売上額を集計済みです。売上が100万円、100万円、80万円の3店に、売上額の降順で1位、1位、2位と順位を付けたい。どの関数を使いますか？",
+        "choices": [
+          "ROW_NUMBER",
+          "RANK",
+          "DENSE_RANK",
+          "NTILE"
+        ],
+        "correct": 2,
+        "reasons": [
+          "同じ売上額にも異なる連番を割り当てます。",
+          "同額は同じ順位ですが、1位が2店あると次は3位です。",
+          "同額を同じ順位にし、次の異なる金額には一つだけ順位を進めて2位を付けます。",
+          "行数がなるべく均等になるようにグループに分ける関数で、同額を必ず同じ順位にはしません。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/numbering_functions"
+      },
+      {
+        "number": 62,
+        "category": "データ準備と取り込み",
+        "prompt": "JSON経由でBigQueryのINT64列に取引番号9007199254740993を読み込みます。途中の処理はJSONの数値を倍精度浮動小数点で扱います。桁落ちを防ぐ渡し方は？",
+        "choices": [
+          "引用符なしのJSON数値で渡す",
+          "番号を引用符で囲んだ10進の文字列として渡す",
+          "下3桁を切り捨てる",
+          "読み込み後に丸めた値を文字列にする"
+        ],
+        "correct": 1,
+        "reasons": [
+          "途中で隣の整数と区別できなくなる可能性があります。",
+          "安全に表現できる整数の範囲を超える値を途中で丸めずに渡せます。",
+          "別の取引と区別できなくなります。",
+          "既に失われた桁は元に戻せません。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-json"
+      },
+      {
+        "number": 63,
+        "category": "データ準備と取り込み",
+        "prompt": "BigQueryに3列のCSVを読み込みます。最後の備考列は省略可能で、一部の行だけ末尾の区切り文字ごと省かれています。先頭2列を残し、欠けた備考をNULLにする設定は？",
+        "choices": [
+          "末尾の省略を許すallowJaggedRows",
+          "余分な列を無視するignoreUnknownValues",
+          "先頭の行を飛ばすskipLeadingRows",
+          "不正行の許容件数を増やすだけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "不足した末尾の省略可能な列をNULLとして扱います。",
+          "列が多い場合への対応です。",
+          "途中にある短い行には対応できません。",
+          "対象行が読み飛ばされると先頭2列も残りません。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-csv"
+      },
+      {
+        "number": 64,
+        "category": "データ準備と取り込み",
+        "prompt": "商品コードは必ず英字2文字、ハイフン、数字の順です。BigQueryで「AB-007」から数字部分を文字列の「007」として取り出すには？",
+        "choices": [
+          "数字部分を整数に変換する",
+          "コード全体にLOWERを使う",
+          "ハイフンだけを削除する",
+          "ハイフンでSPLITし、2番目の要素を選ぶ"
+        ],
+        "correct": 3,
+        "reasons": [
+          "整数では007と7の区別がなくなります。",
+          "英字の大文字と小文字が変わるだけです。",
+          "英字も残りAB007になります。",
+          "区切った後も文字列なので先頭のゼロを保てます。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/string_functions"
+      },
+      {
+        "number": 65,
+        "category": "データ準備と取り込み",
+        "prompt": "BigQueryのJSON列で配送情報のcityに「大阪」が文字列として入っています。引用符を含まないSQLのSTRINGとして取り出す関数は？",
+        "choices": [
+          "JSON_QUERY",
+          "JSON_VALUE",
+          "JSON_KEYS",
+          "JSON_TYPE"
+        ],
+        "correct": 1,
+        "reasons": [
+          "JSON型の入力からはJSON値が返ります。",
+          "指定したスカラー値をSQL文字列として返します。",
+          "項目のキーを調べる関数です。",
+          "値そのものではなく型を返します。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/json_functions"
+      },
+      {
+        "number": 66,
+        "category": "データ準備と取り込み",
+        "prompt": "BigQueryの商品表に日次の変更一覧を反映します。両表とも商品IDは一意で、一致すれば価格を更新し、新規なら追加します。一つの文で取り込みを表すのは？",
+        "choices": [
+          "変更一覧を全行INSERTする",
+          "一致する商品だけUPDATEする",
+          "変更一覧で表全体を置き換える",
+          "MERGEで一致時と不一致時の処理を分ける"
+        ],
+        "correct": 3,
+        "reasons": [
+          "既存の商品が重複します。",
+          "新商品の行が追加されません。",
+          "変更のない商品が消えてしまいます。",
+          "照合結果に応じた更新と挿入をまとめられます。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax"
+      },
+      {
+        "number": 67,
+        "category": "データ準備と取り込み",
+        "prompt": "昨日までの履歴があるBigQueryの表に、今日初めて届いた本日分だけをロードします。過去分と列構成は同じです。履歴を残す書き込み方法は？",
+        "choices": [
+          "表全体を上書き",
+          "空の表だけに書き込む設定",
+          "既存表への追記",
+          "スキーマだけ作成する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "本日分しかないので過去の行が失われます。",
+          "既に履歴があるため条件を満たしません。",
+          "既存の行を維持して今日の行を追加できます。",
+          "列定義だけでは今日の行が入りません。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/batch-loading-data"
+      },
+      {
+        "number": 68,
+        "category": "データ分析",
+        "prompt": "売上明細から、返品を除いた後の合計が10万円以上の店舗だけを出します。BigQueryで集計前と集計後の条件をどう分けますか？",
+        "choices": [
+          "WHEREで1件10万円以上の明細だけを残す",
+          "WHEREで返品を除き、HAVINGで店舗別合計を絞る",
+          "返品も含めて合計し、HAVINGで金額だけを絞る",
+          "合計の降順で先頭10店舗だけを返す"
+        ],
+        "correct": 1,
+        "reasons": [
+          "小さな注文の積み上げで達成した店舗を見落とします。",
+          "明細の除外とグループの判定を順に行えます。",
+          "返品を除いた金額になりません。",
+          "店舗数と金額のしきい値は別です。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax"
+      },
+      {
+        "number": 69,
+        "category": "データ分析",
+        "prompt": "配送表は1行1件で、遅延フラグはTRUEが3件、FALSEが5件、NULLが2件です。BigQueryでCOUNTIFにこのフラグをそのまま渡した結果は？",
+        "choices": [
+          "3件",
+          "8件",
+          "10件",
+          "5件"
+        ],
+        "correct": 0,
+        "reasons": [
+          "条件がTRUEの行だけを数えます。",
+          "NULL以外のフラグをすべて数えた値です。",
+          "全行数です。",
+          "FALSEの件数です。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions"
+      },
+      {
+        "number": 70,
+        "category": "データ分析",
+        "prompt": "BigQueryで店舗ごとに注文時刻の昇順に並べ、各注文に同じ店舗の初回注文額を添えます。時刻は重複せず、窓は店舗の先頭から現在行までです。使う関数は？",
+        "choices": [
+          "MIN",
+          "FIRST_VALUE",
+          "LAST_VALUE",
+          "ROW_NUMBER"
+        ],
+        "correct": 1,
+        "reasons": [
+          "初回が最安とは限りません。",
+          "各行の窓の先頭にある初回の金額を返します。",
+          "この窓では現在行の金額になります。",
+          "金額ではなく行の番号を返します。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/navigation_functions"
+      },
+      {
+        "number": 71,
+        "category": "データ分析",
+        "prompt": "BigQuery MLで二つの分類モデルを作りました。学習に使っていない正解ラベル付きの同じ検証データで、各モデルの評価指標を直接得るには？",
+        "choices": [
+          "ML.PREDICTで予測ラベルを出すだけ",
+          "学習に使った行数だけを比べる",
+          "検証データも学習に加えてから同じ行で測る",
+          "各モデルに検証データを指定してML.EVALUATEを使う"
+        ],
+        "correct": 3,
+        "reasons": [
+          "各行の予測だけでは集計した評価指標になりません。",
+          "件数は未知のデータへの予測性能を示しません。",
+          "未学習のデータで測る条件が崩れます。",
+          "同じデータに対する精度などの指標を比較できます。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-evaluate"
+      },
+      {
+        "number": 72,
+        "category": "データ分析",
+        "prompt": "店舗ごとの売場面積と月間売上の関係を見て、同じ広さでも売上が大きく異なる店を探します。1店舗を1点として示すグラフは？",
+        "choices": [
+          "横軸を面積、縦軸を売上にした散布図",
+          "売上構成比の円グラフ",
+          "全店舗の合計売上のスコアカード",
+          "面積のヒストグラム"
+        ],
+        "correct": 0,
+        "reasons": [
+          "二つの数値の組を位置で比較でき、離れた点に気付けます。",
+          "面積との組合せは分かりません。",
+          "店舗ごとの差が消えます。",
+          "面積の分布だけで売上との関係は読み取れません。"
+        ],
+        "reference": "https://docs.cloud.google.com/looker/docs/studio/scatter-chart-reference"
+      },
+      {
+        "number": 73,
+        "category": "パイプライン管理",
+        "prompt": "Pub/Subで一つの注文イベントを在庫更新と売上集計の両方に配り、それぞれ独立して受信確認したい。配信開始前に用意する構成は？",
+        "choices": [
+          "一つのサブスクリプションを二つの処理で取り合う",
+          "トピックを二つ作り在庫用だけに発行する",
+          "同じトピックに用途別の二つのサブスクリプション",
+          "確認応答期限を2倍にする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "同じ購読内では負荷分散され、両方への配信を保証できません。",
+          "売上用のトピックには届きません。",
+          "それぞれにイベントが配られ、確認応答も独立します。",
+          "処理の猶予が延びても配信先は増えません。"
+        ],
+        "reference": "https://docs.cloud.google.com/pubsub/docs/pubsub-basics"
+      },
+      {
+        "number": 74,
+        "category": "パイプライン管理",
+        "prompt": "Pub/Subで形式不正の一部のメッセージだけが繰り返し処理に失敗します。必要な権限は設定済みです。再配信を何度か試した後で調査用に分ける仕組みは？",
+        "choices": [
+          "デッドレタートピックと確認用の購読を設ける",
+          "メッセージの保持期間だけを延ばす",
+          "全メッセージを処理前に確認応答する",
+          "同じトピックの全件を別の購読で読むだけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "配信試行回数の目安を超えたメッセージを別の経路で調査できます。",
+          "長く残すだけでは失敗分を分離できません。",
+          "失敗したものを再配信で救えなくなります。",
+          "正常なメッセージも届き、失敗分だけにはなりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/pubsub/docs/dead-letter-topics"
+      },
+      {
+        "number": 75,
+        "category": "パイプライン管理",
+        "prompt": "Dataflowのストリーミングジョブを計画停止します。新たな読み取りを止め、既に受け取った処理中のデータはできる限り処理してから終了したい。選ぶ操作は？",
+        "choices": [
+          "キャンセル",
+          "ワーカー数の上限を下げる",
+          "ドレイン",
+          "監視画面を閉じる"
+        ],
+        "correct": 2,
+        "reasons": [
+          "処理中のデータの完了を待つ停止方法ではありません。",
+          "処理能力を変える設定で、正常終了の指示ではありません。",
+          "新規入力を止め、処理中のデータを処理して終了します。窓が早く閉じる点にも注意します。",
+          "実行中のジョブは停止しません。"
+        ],
+        "reference": "https://docs.cloud.google.com/dataflow/docs/guides/stopping-a-pipeline"
+      },
+      {
+        "number": 76,
+        "category": "データ管理",
+        "prompt": "BigQueryの大きな売上表を使い、検証用の表だけを更新します。元表とは独立して書き込めて、作成時に全データを物理コピーしない方法は？",
+        "choices": [
+          "読み取り専用のスナップショットを作る",
+          "同じリージョン、同じ組織内でテーブルクローンを作る",
+          "元表を参照する論理ビューだけを作る",
+          "全行を抽出して新しい表に保存する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "そのままでは検証用の行を更新できません。",
+          "変更可能な軽量コピーで、元表とは独立して更新できます。",
+          "独立して書き込めるデータのコピーにはなりません。",
+          "最初に全データを書き出すことになります。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/table-clones-intro"
+      },
+      {
+        "number": 77,
+        "category": "データ管理",
+        "prompt": "BigQueryで日別のアクセス記録を一つの表に蓄積しています。表の定義は維持し、日付の古い区画から順に自動で削除する設定は？",
+        "choices": [
+          "表全体の有効期限だけ",
+          "日付の降順で表示する",
+          "利用者IDでクラスタリングする",
+          "日別パーティションの有効期限"
+        ],
+        "correct": 3,
+        "reasons": [
+          "新しい行も含めた表全体が期限の対象です。",
+          "並び替えでは保管量は減りません。",
+          "配置の最適化であって削除期限ではありません。",
+          "各区画の境界時刻を基準に期限を設定できます。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/partitioned-tables"
+      },
+      {
+        "number": 78,
+        "category": "データ管理",
+        "prompt": "Cloud SQL for MySQLで、毎日の定期バックアップとは別に、大きなデータ移行の直前の状態を復旧用に確保します。移行開始前に何をしますか？",
+        "choices": [
+          "読み取りレプリカを追加するだけ",
+          "移行後の定期バックアップを待つ",
+          "オンデマンドバックアップを作成し成功を確認する",
+          "接続数のグラフだけを保存する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "変更も複製されるため直前の状態が固定されません。",
+          "移行後のデータが含まれます。",
+          "定期時刻を待たずに必要な時点で取得できます。",
+          "性能記録からデータ本体は復元できません。"
+        ],
+        "reference": "https://docs.cloud.google.com/sql/docs/mysql/backup-recovery/backups"
+      },
+      {
+        "number": 79,
+        "category": "データ管理",
+        "prompt": "Cloud Storageで同じオブジェクト名の原稿を毎日上書きします。過去の内容を非現行世代として残し、世代番号で選べるようにする機能は？",
+        "choices": [
+          "Autoclass",
+          "公開アクセスの防止",
+          "バケットのラベル",
+          "オブジェクトのバージョニング"
+        ],
+        "correct": 3,
+        "reasons": [
+          "保存クラスを管理する機能です。",
+          "公開範囲の制御で、変更履歴は保持しません。",
+          "分類情報を付けても旧世代は残りません。",
+          "置換された旧世代を非現行として保持できます。保管費用にも注意が必要です。"
+        ],
+        "reference": "https://docs.cloud.google.com/storage/docs/object-versioning"
+      },
+      {
+        "number": 80,
+        "category": "データ管理",
+        "prompt": "BigQueryで昨日のクエリごとにジョブID、開始時刻、処理バイト数を調べ、読み取り量が多かった処理を特定します。権限と対象リージョンを確認した後に参照するのは？",
+        "choices": [
+          "INFORMATION_SCHEMA.JOBS",
+          "INFORMATION_SCHEMA.COLUMNS",
+          "INFORMATION_SCHEMA.TABLES",
+          "現在の表の行数だけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "プロジェクトのジョブ単位で実行時刻や処理量を確認できます。",
+          "列の定義を確認するビューです。",
+          "表単位のメタデータで、個々の実行記録ではありません。",
+          "過去のクエリごとの処理量は分かりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/information-schema-jobs"
       }
     ]
   }
