@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "件数だけではメッセージ本文を探せません。"
         ],
         "reference": "https://learn.microsoft.com/en-us/fabric/data-engineering/spark-detail-monitoring"
+      },
+      {
+        "number": 61,
+        "category": "データ基盤の実装と管理",
+        "prompt": "Fabricで販売部と物流部の日次パイプラインから、同じワークスペースにある共通の住所整形パイプラインを呼び出します。整形手順の修正は1か所にまとめたい。どのアクティビティを使いますか？",
+        "choices": [
+          "Lookup",
+          "Wait",
+          "Invoke pipeline",
+          "Get Metadata"
+        ],
+        "correct": 2,
+        "reasons": [
+          "設定値などを読み取る処理です。別のパイプラインは実行しません。",
+          "指定時間だけ待機します。共通処理を起動する機能はありません。",
+          "既存のパイプラインを呼び出せるので、整形の定義を一つに保てます。",
+          "ファイルやフォルダーなどの属性を調べる処理です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-factory/invoke-pipeline-activity"
+      },
+      {
+        "number": 62,
+        "category": "データ基盤の実装と管理",
+        "prompt": "Fabricの集計が正常に終わったときだけ、指定したTeamsチャネルに「日報を更新しました」と自動投稿する設計です。集計の成功時に接続する専用アクティビティは？",
+        "choices": [
+          "Lookup",
+          "Teams",
+          "Get Metadata",
+          "Wait"
+        ],
+        "correct": 1,
+        "reasons": [
+          "データを読み取る処理で、投稿先を指定しません。",
+          "指定したチャットやチャネルへのメッセージを設定できます。",
+          "ファイルなどの属性を取得します。",
+          "指定時間待ってもメッセージは送られません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-factory/teams-activity"
+      },
+      {
+        "number": 63,
+        "category": "データ基盤の実装と管理",
+        "prompt": "売上を取り込んだ後、既にFabricで作成したPySparkノートブックを実行したい。処理を別の言語に書き直さず、パイプラインから起動するものは？",
+        "choices": [
+          "Notebook",
+          "Script",
+          "Copy Data",
+          "Filter"
+        ],
+        "correct": 0,
+        "reasons": [
+          "既存のノートブックを指定して実行できます。",
+          "接続先でSQLを実行するための機能です。",
+          "データの移送が中心で、ノートブックを起動しません。",
+          "配列から条件に合う要素を選びます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-factory/notebook-activity"
+      },
+      {
+        "number": 64,
+        "category": "データ基盤の実装と管理",
+        "prompt": "Fabric Warehouseに接続し、承認済みの集計用SQL文を複数まとめてパイプライン内に直接記述します。ストアドプロシージャは作りません。適するアクティビティは？",
+        "choices": [
+          "Stored Procedure",
+          "Get Metadata",
+          "Invoke pipeline",
+          "Script"
+        ],
+        "correct": 3,
+        "reasons": [
+          "呼び出すストアドプロシージャが必要です。",
+          "接続先の属性を調べる機能です。",
+          "別のパイプラインを呼ぶ機能です。",
+          "SQL文を直接記述して実行できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-factory/script-activity"
+      },
+      {
+        "number": 65,
+        "category": "データ基盤の実装と管理",
+        "prompt": "毎週月曜日の午前6時に、ファイルの到着とは無関係に在庫集計を始めます。日本時間で運用する場合に適した設計は？",
+        "choices": [
+          "ファイル作成イベントだけを起点にする",
+          "タイムゾーンを確認して週次スケジュールを設定する",
+          "実行開始後に6時間待つ",
+          "月曜日に一度だけ手動実行する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "到着時刻によって開始が変わります。",
+          "曜日と開始時刻を指定して繰り返せます。",
+          "開始自体の曜日と時刻は決まりません。",
+          "翌週以降の実行が予約されません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-factory/pipeline-runs"
+      },
+      {
+        "number": 66,
+        "category": "データ基盤の実装と管理",
+        "prompt": "複数のFabricノートブックで同じバージョンの分析ライブラリとSparkの設定を再利用します。各ノートブックの先頭に設定をコピーせず管理する単位は？",
+        "choices": [
+          "レイクハウスのフォルダー",
+          "パイプラインの表示名",
+          "監視ハブのフィルター",
+          "Fabric環境（Environment）"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ファイルの整理だけでは実行環境を指定できません。",
+          "名称はライブラリの版に影響しません。",
+          "表示する実行履歴を絞る機能です。",
+          "ライブラリや計算設定をまとめ、各ノートブックに関連付けられます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-engineering/create-and-use-environment"
+      },
+      {
+        "number": 67,
+        "category": "データ基盤の実装と管理",
+        "prompt": "開発用ワークスペースで変更した対応アイテムを、検証用、本番用の順に段階的に移したい。Fabricでステージごとの内容を比較しながら進める機能は？",
+        "choices": [
+          "データのコピーパイプライン",
+          "監視ハブ",
+          "配置パイプライン",
+          "データの更新スケジュール"
+        ],
+        "correct": 2,
+        "reasons": [
+          "業務データの転送とアイテムのリリースは別です。",
+          "ジョブの状況を確認します。",
+          "ステージにワークスペースを割り当て、差分を見ながら展開できます。",
+          "最新データの取得時刻を決める設定です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines"
+      },
+      {
+        "number": 68,
+        "category": "データの取り込みと変換",
+        "prompt": "店舗別の表に店舗ID、4月、5月、6月の列があります。Dataflow Gen2で店舗IDを残し、月と売上額を縦に並べたい。Power Queryで月の3列に行う変換は？",
+        "choices": [
+          "行と列の入れ替え",
+          "列のピボット解除",
+          "3列を一つの文字列に結合",
+          "3列の削除"
+        ],
+        "correct": 1,
+        "reasons": [
+          "表全体が反転し、店舗IDを各月に残せません。",
+          "列見出しが月の値になり、対応する金額と対になります。",
+          "月ごとの金額を別々の行にできません。",
+          "売上額が失われます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-query/unpivot-column"
+      },
+      {
+        "number": 69,
+        "category": "データの取り込みと変換",
+        "prompt": "Power Queryで注文表を左、登録顧客表を右に置き、顧客IDで照合します。登録顧客表に該当IDがない注文だけを調査用に残す結合は？",
+        "choices": [
+          "左アンチ結合",
+          "内部結合",
+          "左外部結合だけ",
+          "右アンチ結合"
+        ],
+        "correct": 0,
+        "reasons": [
+          "右に一致がない左の行だけを返します。",
+          "一致した注文だけが残ります。",
+          "一致した注文も含みます。",
+          "注文のない登録顧客が残ります。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-query/merge-queries-left-anti"
+      },
+      {
+        "number": 70,
+        "category": "データの取り込みと変換",
+        "prompt": "Power Queryで東京店と大阪店の表を追加します。東京は商品、数量の順、大阪は数量、商品、担当の順です。列名は共通で、東京に担当列はありません。追加後は？",
+        "choices": [
+          "東京の商品と大阪の数量が同じ列になる",
+          "同じ列名でそろい、東京の担当はnull",
+          "両店の担当列が消える",
+          "両店の商品が一致する行だけが残る"
+        ],
+        "correct": 1,
+        "reasons": [
+          "列の位置だけでは対応させません。",
+          "追加は列名で対応し、ない項目はnullになります。",
+          "片方にしかない列も残ります。",
+          "表の追加はキーで行を照合する処理ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-query/append-queries"
+      },
+      {
+        "number": 71,
+        "category": "データの取り込みと変換",
+        "prompt": "売上明細は1注文に複数行あります。店舗ごとの明細行数と売上合計を一つの表にしたい。Power Queryのグループ化で指定するのは？",
+        "choices": [
+          "店舗と注文番号をキーに売上だけを集計",
+          "店舗ごとに売上の最大値だけを集計",
+          "店舗の重複行を削除してから集計",
+          "店舗をキーに行数と売上の合計を集計"
+        ],
+        "correct": 3,
+        "reasons": [
+          "注文ごとに分かれ、明細行数も得られません。",
+          "最も高い明細しか分かりません。",
+          "集計に必要な明細を先に失います。",
+          "同じ店舗に属する明細を一つにまとめて両方を計算できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/power-query/group-by"
+      },
+      {
+        "number": 72,
+        "category": "データの取り込みと変換",
+        "prompt": "Eventhouseで配送イベント1行に荷物IDの配列が入っています。KQLでイベント番号を各行に残し、配列の要素ごとに1行へ展開する演算子は？",
+        "choices": [
+          "mv-expand",
+          "take",
+          "sort",
+          "distinct"
+        ],
+        "correct": 0,
+        "reasons": [
+          "配列の要素を行に展開し、ほかの列は複製されます。",
+          "返す行数を制限します。",
+          "行の並びを変えるだけです。",
+          "値の重複を取り除く処理です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/kusto/query/mv-expand-operator"
+      },
+      {
+        "number": 73,
+        "category": "データの取り込みと変換",
+        "prompt": "KQLのbinで記録時刻を正時から15分刻みの区間に切り下げます。10時29分の記録に付く区間の開始時刻は？",
+        "choices": [
+          "10時30分",
+          "10時00分",
+          "10時15分",
+          "10時29分"
+        ],
+        "correct": 2,
+        "reasons": [
+          "最も近い境界に丸める処理ではありません。",
+          "最初の15分間は既に過ぎています。",
+          "10時15分以上10時30分未満に入ります。",
+          "区間の開始にそろえるため元の分は残りません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/kusto/query/bin-function"
+      },
+      {
+        "number": 74,
+        "category": "データの取り込みと変換",
+        "prompt": "Eventhouseで同じ日の観測をKQLで集計します。地点Aの気温は18度と22度、地点Bは26度です。地点ごとに平均を求めると結果は？",
+        "choices": [
+          "2行でAは20度、Bは26度",
+          "1行で22度",
+          "2行でAは40度、Bは26度",
+          "3行で18度、22度、26度"
+        ],
+        "correct": 0,
+        "reasons": [
+          "地点別にまとめ、Aは2件、Bは1件で平均します。",
+          "全観測をひとまとめにした値です。",
+          "平均ではなく合計です。",
+          "集計前の観測値のままです。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/kusto/query/summarize-operator"
+      },
+      {
+        "number": 75,
+        "category": "監視と最適化",
+        "prompt": "Fabricで複数のパイプラインと各アクティビティの実行ログをEventhouseに蓄積し、KQLで部署独自の監視レポートを作りたい。対応する機能は？",
+        "choices": [
+          "失敗時の通知メールのみ",
+          "配置ステージの比較",
+          "ワークスペース監視",
+          "データの分類ラベル"
+        ],
+        "correct": 2,
+        "reasons": [
+          "成功も含む実行ログをEventhouseに保存できません。",
+          "構成の差分を調べる機能です。",
+          "実行ログをEventhouseに保存し、横断して分析できます。",
+          "データの扱いを示し、ログの保存先は設定しません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-factory/monitor-pipeline-runs"
+      },
+      {
+        "number": 76,
+        "category": "監視と最適化",
+        "prompt": "コピー元には1万行あり、今回読み込んだ行がすべて書き込まれたか件数で確認します。集約も除外もない表同士のコピーです。実行詳細で比較する値は？",
+        "choices": [
+          "読み取りバイト数と書き込みバイト数",
+          "読み取った行数とコピーした行数",
+          "処理時間と待機時間",
+          "使用した接続数とファイル数"
+        ],
+        "correct": 1,
+        "reasons": [
+          "表現形式によってサイズが変わるため行数の代用にはなりません。",
+          "件数の差を確認できます。値そのものの一致は別に検査します。",
+          "遅延の手掛かりで、行数は示しません。",
+          "接続やファイルが同数でも行数は異なり得ます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-factory/monitor-copy-activity"
+      },
+      {
+        "number": 77,
+        "category": "監視と最適化",
+        "prompt": "Fabricノートブックを対話実行しています。あるセルで起動したSparkジョブの進み具合を、編集画面を離れずに追いたい。どこを見ますか？",
+        "choices": [
+          "ワークスペース全体のアイテム一覧",
+          "ノートブックの共有設定",
+          "配置履歴",
+          "セルの出力にあるSparkジョブの進行表示"
+        ],
+        "correct": 3,
+        "reasons": [
+          "個々のセルとジョブの対応が分かりません。",
+          "利用者の権限を確認する場所です。",
+          "アイテムを環境間で移した記録です。",
+          "実行中のセルに対応するジョブをその場で確認できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-engineering/spark-monitoring-overview"
+      },
+      {
+        "number": 78,
+        "category": "監視と最適化",
+        "prompt": "同じ利用者が同じ設定の小さなSparkノートブックを複数実行します。セッションの共有条件を満たしており、起動の待ち時間を減らしたい。適する機能は？",
+        "choices": [
+          "毎回独立したセッションを起動する",
+          "出力ファイルの名前を統一する",
+          "高コンカレンシーモード",
+          "実行履歴の表示件数を減らす"
+        ],
+        "correct": 2,
+        "reasons": [
+          "セッションを再利用できません。",
+          "セッションの起動方法は変わりません。",
+          "互換性のある処理でSparkセッションを共有し、新規起動の負担を抑えます。",
+          "変わるのは監視画面の表示です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-engineering/high-concurrency-overview"
+      },
+      {
+        "number": 79,
+        "category": "監視と最適化",
+        "prompt": "Fabric Warehouseで長い休止後の初回だけ集計が遅く、同じデータを続けて読むと速くなります。改修前後を公平に比較する方法は？",
+        "choices": [
+          "改修前の初回と改修後の最速値を比較する",
+          "両方の結果行数だけを比べる",
+          "改修後だけ入力を半分にする",
+          "初回とキャッシュが温まった後を分け、同条件で比べる"
+        ],
+        "correct": 3,
+        "reasons": [
+          "キャッシュ状態の違いも効果に含めてしまいます。",
+          "実行時間の改善は判定できません。",
+          "処理量も変わるため改修の影響を判断できません。",
+          "初回のデータ読み込みなどによる差を改修効果と分けて考えられます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-warehouse/guidelines-warehouse-performance"
+      },
+      {
+        "number": 80,
+        "category": "監視と最適化",
+        "prompt": "対応ランタイムのFabric Sparkで、大規模な表の結合や集計の高速化を検討します。既存の処理結果を維持しつつネイティブ実行エンジンの効果を確かめるには？",
+        "choices": [
+          "同じ入力で有効時と無効時の結果と処理時間を比較する",
+          "有効にすれば全処理が同じ倍率で速くなると見積もる",
+          "有効時だけ結合条件を省く",
+          "起動前の設定画面だけを比較する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "対応演算での効果を、結果の一致も含めて評価できます。",
+          "演算の種類によって対応状況や効果は異なります。",
+          "処理結果まで変わる可能性があります。",
+          "実行時の性能も結果も確認できません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-engineering/native-execution-engine-overview"
       }
     ]
   }
