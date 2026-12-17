@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "どの鍵で保護したかは分かっても生成したデータキー自体は取り戻せない。"
         ],
         "reference": "https://docs.aws.amazon.com/kms/latest/developerguide/data-keys.html"
+      },
+      {
+        "number": 61,
+        "category": "データストア管理",
+        "prompt": "S3 の売上表に Hive 互換の区画を複数追加した。Athena の既存テーブルではパーティションプロジェクションを使わず、追加した区画名を個別に列挙せずにテーブル配下を走査して未登録の区画をカタログに追加したい。どれを使うか。",
+        "choices": [
+          "SHOW PARTITIONS",
+          "MSCK REPAIR TABLE",
+          "DROP TABLE",
+          "SHOW CREATE TABLE"
+        ],
+        "correct": 1,
+        "reasons": [
+          "登録済みの区画を一覧表示する操作で、新しい区画は登録しない。",
+          "S3 のテーブル配下から Hive 互換の区画を検出して追加する。削除済み区画の登録を消す操作ではない。",
+          "既存の表定義が削除されるため、定義を維持したままの区画追加には使えない。",
+          "表の作成文を確認するだけでカタログは更新されない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/athena/latest/ug/msck-repair-table.html"
+      },
+      {
+        "number": 62,
+        "category": "データの取り込みと変換",
+        "prompt": "JSON の売上記録を Amazon Data Firehose から S3 に Parquet で配信したい。対応する列定義は Glue Data Catalog にある。独自コードを書かずに変換するにはどうするか。",
+        "choices": [
+          "出力ファイルの拡張子だけを変更する",
+          "GZIP 圧縮だけを有効にする",
+          "店舗コードで出力先を分けるだけにする",
+          "レコード形式変換でカタログのスキーマと Parquet 出力を指定する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ファイル名を変えても中身は JSON のままである。",
+          "圧縮してもデータ形式は変換されない。",
+          "保存場所の選択とファイル形式の変換は別の設定である。",
+          "入力の JSON を解釈し、指定したスキーマで列指向形式に変換できる。"
+        ],
+        "reference": "https://docs.aws.amazon.com/firehose/latest/dev/record-format-conversion.html"
+      },
+      {
+        "number": 63,
+        "category": "データの取り込みと変換",
+        "prompt": "AWS DMS で sales スキーマの全表を移行するが、作業用の scratch 表だけは対象外にしたい。今後追加される表名の列挙も避けたい。",
+        "choices": [
+          "選択ルールで sales の全表を含め、scratch を除外する",
+          "scratch の列名を変換する",
+          "既知の業務表を一つずつ指定する",
+          "sales 全体を除外する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "対象を広く指定し、その中の特定表を除外できる。",
+          "列名を変えても表は移行対象に残る。",
+          "表が増えるたびに対象一覧の保守が必要になる。",
+          "移行したい業務表まで除かれる。"
+        ],
+        "reference": "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Tasks.CustomizingTasks.TableMapping.SelectionTransformation.Selections.html"
+      },
+      {
+        "number": 64,
+        "category": "データの取り込みと変換",
+        "prompt": "Glue のジョブ定義で設定した引数を、個々の実行に渡す Arguments より常に優先したい。どこにその値を定義するか。",
+        "choices": [
+          "DefaultArguments",
+          "実行ごとの Arguments のみ",
+          "NonOverridableArguments",
+          "ジョブの説明欄"
+        ],
+        "correct": 2,
+        "reasons": [
+          "既定値は実行時の指定で置き換えられる。",
+          "呼び出し側ごとに値が変わり得る。",
+          "ジョブ定義のこの値は実行時の同名引数より優先される。",
+          "説明はジョブ引数として解決されない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl-glue-arguments.html"
+      },
+      {
+        "number": 65,
+        "category": "データの取り込みと変換",
+        "prompt": "Kinesis Producer Library で多数の小さい利用者レコードを送信する。API 呼び出しをまとめるだけでなく、一つの Kinesis Data Streams レコードに複数の利用者レコードを格納する機能はどれか。",
+        "choices": [
+          "Collection",
+          "Aggregation",
+          "シャード分割",
+          "保持期間の延長"
+        ],
+        "correct": 1,
+        "reasons": [
+          "複数のストリームレコードを一つの PutRecords 要求にまとめる処理である。",
+          "複数の利用者レコードを一つのストリームレコードにまとめる。",
+          "書き込み先の区画数を増やすがレコードを統合しない。",
+          "送信済みの記録を残す時間が変わるだけである。"
+        ],
+        "reference": "https://docs.aws.amazon.com/streams/latest/dev/kinesis-kpl-concepts.html"
+      },
+      {
+        "number": 66,
+        "category": "データの取り込みと変換",
+        "prompt": "Step Functions で売上集計と返品集計という別々の固定処理を並行して開始し、両方が成功してから日報を作る。どのステートが適切か。",
+        "choices": [
+          "Choice",
+          "Wait",
+          "Pass",
+          "Parallel"
+        ],
+        "correct": 3,
+        "reasons": [
+          "条件に従って遷移先を一つ選ぶ。",
+          "時間の経過を待つだけで二つの処理の完了は確認しない。",
+          "入力の受け渡しや加工に使い、並行処理を開始しない。",
+          "分岐ごとに異なる処理を定義でき、すべての分岐の終了を待って次へ進む。"
+        ],
+        "reference": "https://docs.aws.amazon.com/step-functions/latest/dg/state-parallel.html"
+      },
+      {
+        "number": 67,
+        "category": "データの取り込みと変換",
+        "prompt": "Redshift の取込用テーブルに商品IDごとに1行の最新価格がある。本表で同じIDの価格を更新し、未登録のIDは追加したい。一つの文で行うにはどれか。",
+        "choices": [
+          "INSERT で全件を追加する",
+          "UPDATE で一致する商品だけを更新する",
+          "MERGE で一致時に UPDATE、不一致時に INSERT を指定する",
+          "本表を空にして取込分だけを入れる"
+        ],
+        "correct": 2,
+        "reasons": [
+          "既存商品の行も追加され、元の価格を更新できない。",
+          "未登録の商品は作成されない。",
+          "照合結果によって既存行の更新と新規行の追加を分けられる。",
+          "今回変更がなかった既存商品が失われる。"
+        ],
+        "reference": "https://docs.aws.amazon.com/redshift/latest/dg/r_MERGE.html"
+      },
+      {
+        "number": 68,
+        "category": "データの取り込みと変換",
+        "prompt": "S3 で商品画像が作成されたイベントを既存の SQS FIFO キューへ送りたい。独自の中継コードを作らず、対応する配信経路を選ぶとどれか。",
+        "choices": [
+          "S3 の通知先に SQS FIFO キューを直接指定する",
+          "S3 のイベントを EventBridge に送り、ルールのターゲットに FIFO キューを指定する",
+          "S3 の直接通知先を SNS FIFO トピックにする",
+          "S3 Inventory だけを有効にする"
+        ],
+        "correct": 1,
+        "reasons": [
+          "S3 の直接通知は SQS FIFO に対応しない。",
+          "EventBridge を介すると FIFO キューを配信先にできる。",
+          "S3 の直接通知でサポートされる SNS トピックは標準タイプである。",
+          "定期的な一覧生成であり作成イベントをキューへ送らない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-event-types-and-destinations.html"
+      },
+      {
+        "number": 69,
+        "category": "データストア管理",
+        "prompt": "単一リージョンの DynamoDB で注文更新の成功直後に、主キーで同じ注文の最新状態を読みたい。後続の書き込みはない。どの方法が適切か。",
+        "choices": [
+          "ベーステーブルで GetItem の ConsistentRead を true にする",
+          "既定の結果整合性で GetItem を実行する",
+          "グローバルセカンダリインデックスで強い整合性を指定する",
+          "書き込み容量だけ増やす"
+        ],
+        "correct": 0,
+        "reasons": [
+          "強い整合性のある読み取りで、成功済みの書き込みを反映した値を取得できる。",
+          "直後は以前の値を返す可能性がある。",
+          "このインデックスは結果整合性の読み取りだけに対応する。",
+          "容量設定は読み取りの整合性を切り替えない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html"
+      },
+      {
+        "number": 70,
+        "category": "データストア管理",
+        "prompt": "Redshift の新しい表で、利用される結合条件や検索条件がまだ分からない。実際のワークロードを基に分散方法とソートキーの両方を自動調整させたい。",
+        "choices": [
+          "DISTSTYLE と SORTKEY の両方を AUTO にする",
+          "両方のキーを手動で固定する",
+          "圧縮方式だけ自動選択する",
+          "統計情報の更新だけを行う"
+        ],
+        "correct": 0,
+        "reasons": [
+          "自動テーブル最適化の対象とし、利用状況に応じた調整を任せられる。",
+          "固定した指定は自動選択に任せる条件に合わない。",
+          "列のエンコードと分散・並び順の選択は別の機能である。",
+          "実行計画の見積もりには役立つが両キーの自動調整は指定できない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/redshift/latest/dg/t_Creating_tables.html"
+      },
+      {
+        "number": 71,
+        "category": "データストア管理",
+        "prompt": "Athena で複数の表を結合する長い SQL に名前を付け、元データを複製せずに各チームから表のように参照したい。",
+        "choices": [
+          "CTAS で結果表を作る",
+          "UNLOAD で結果を書き出す",
+          "通常のビューを作成する",
+          "SQL を個人のメモに保存する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "結果データが別に保存される。",
+          "抽出時点のデータファイルが生成される。",
+          "クエリの定義を論理的な表として再利用できる。",
+          "他のクエリが表名として参照できない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/athena/latest/ug/views.html"
+      },
+      {
+        "number": 72,
+        "category": "データストア管理",
+        "prompt": "S3 に保存する大きな分析ファイルは、頻繁に参照される時期がファイルごとに異なり、事前に予測できない。アクセス状況に応じて自動で階層を移したい。",
+        "choices": [
+          "S3 Standard に固定する",
+          "作成30日後に一律移行する",
+          "S3 のバージョニングを有効にする",
+          "S3 Intelligent-Tiering"
+        ],
+        "correct": 3,
+        "reasons": [
+          "保存期間中にアクセス頻度が下がっても階層は固定される。",
+          "最近も利用中のファイルまで日数だけで移行される。",
+          "変更履歴の保持と利用頻度に応じた階層化は別である。",
+          "オブジェクトのアクセスパターンに応じて自動的に階層を調整する。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+      },
+      {
+        "number": 73,
+        "category": "データ運用とサポート",
+        "prompt": "Redshift のワークロード管理で、実行時間の基準を超えたクエリを調査対象に記録したい。処理は中断せず、優先度も変えない。クエリモニタリングルールのどのアクションを使うか。",
+        "choices": [
+          "abort",
+          "log",
+          "hop",
+          "change_query_priority"
+        ],
+        "correct": 1,
+        "reasons": [
+          "対象クエリを停止するため継続条件に合わない。",
+          "ルールに一致した記録を残し、クエリは継続する。",
+          "対象を別のキューに移すための処理で、記録だけにとどまらない。",
+          "クエリの優先度を変更する目的のアクションである。"
+        ],
+        "reference": "https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html"
+      },
+      {
+        "number": 74,
+        "category": "データ運用とサポート",
+        "prompt": "毎晩の Glue ジョブが昨夜だけ失敗した。再実行する前に、その回のエラーメッセージと出力ログを確認したい。どこから調べるか。",
+        "choices": [
+          "最新のジョブ定義だけを確認する",
+          "Data Catalog のテーブル数を調べる",
+          "Glue のジョブ実行モニタリングで失敗した実行を選んでログを開く",
+          "次回のスケジュールを確認する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "設定は分かるが昨夜の実行ログは含まれない。",
+          "定義の数から失敗時のメッセージは取得できない。",
+          "実行単位で状態やエラー、該当するログを確認できる。",
+          "起動予定では過去の実行中のエラーを確認できない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/glue/latest/dg/view-job-runs.html"
+      },
+      {
+        "number": 75,
+        "category": "データ運用とサポート",
+        "prompt": "Athena の処理完了までの時間が伸びた。クエリの実行開始前にキューで待った時間だけを調べたい。QueryExecutionStatistics のどの値を見るか。",
+        "choices": [
+          "QueryQueueTimeInMillis",
+          "EngineExecutionTimeInMillis",
+          "TotalExecutionTimeInMillis",
+          "DataScannedInBytes"
+        ],
+        "correct": 0,
+        "reasons": [
+          "実行リソースを待ってキューにいた時間を表す。",
+          "エンジンでの実行に要した時間を示す。",
+          "待ち時間以外も含めた全体の時間である。",
+          "読み取ったデータ量であり時間ではない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/athena/latest/APIReference/API_QueryExecutionStatistics.html"
+      },
+      {
+        "number": 76,
+        "category": "データ運用とサポート",
+        "prompt": "平日の昼に多く休日に少ない注文件数を CloudWatch に記録している。曜日や時間帯による通常の変動を考慮し、普段の範囲から外れたときだけ通知したい。",
+        "choices": [
+          "全時間帯で同じ固定しきい値を使う",
+          "グラフの縦軸だけ自動調整する",
+          "アラームの名前に曜日を加える",
+          "異常検出モデルの予測範囲を使うアラーム"
+        ],
+        "correct": 3,
+        "reasons": [
+          "曜日ごとに変わる基準には追従しない。",
+          "見た目が変わるだけで通知の判定には使われない。",
+          "名前の変更で判定条件は変化しない。",
+          "過去の傾向や周期性を考慮して通常の範囲を推定できる。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Anomaly_Detection.html"
+      },
+      {
+        "number": 77,
+        "category": "データ運用とサポート",
+        "prompt": "AWS DMS で対応する二つのDB間を移行した。主キーがある対象表について、件数は同じでも各行の値が一致しているか確認したい。",
+        "choices": [
+          "移行先の行数だけ確認する",
+          "レプリケーションの遅延値だけを確認する",
+          "タスクの終了時刻だけを確認する",
+          "DMS のデータ検証を有効にする"
+        ],
+        "correct": 3,
+        "reasons": [
+          "同じ件数でも列の値が異なる場合を見落とす。",
+          "反映の遅れと値の一致は別の観点である。",
+          "完了時刻は移行後の値が一致した証拠にならない。",
+          "ソースとターゲットの対応する行を比較し、不一致を報告できる。"
+        ],
+        "reference": "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Validating.html"
+      },
+      {
+        "number": 78,
+        "category": "データセキュリティとガバナンス",
+        "prompt": "複数の分析チームが同じ S3 汎用バケットを使う。データのコピーは増やさず、チームごとに異なる名前の接続先とアクセス方針を持たせたい。",
+        "choices": [
+          "バケット内のフォルダー名だけ変える",
+          "チーム別に S3 アクセスポイントを作り、それぞれにポリシーを設定する",
+          "チーム別のタグを付けるだけにする",
+          "チームごとにバケットを複製する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "名前を変えるだけでは個別の接続先や許可条件にならない。",
+          "同じバケットに対して個別のエンドポイントと許可条件を管理できる。バケット側の許可とも整合させる。",
+          "タグだけではエンドポイントも権限も作成されない。",
+          "データのコピーを増やさない条件に反する。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html"
+      },
+      {
+        "number": 79,
+        "category": "データセキュリティとガバナンス",
+        "prompt": "Redshift のプロビジョニング済みクラスターから COPY で指定の S3 プレフィックスだけを読みたい。SQL に長期のアクセスキーを書かずに必要な権限を渡すにはどうするか。",
+        "choices": [
+          "DB の表に対する INSERT 権限だけを与える",
+          "対象ファイル名をマニフェストに書くだけにする",
+          "読み取り範囲を限定した IAM ロールをクラスターに関連付けて利用する",
+          "クラスターの保存時暗号化だけを有効にする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "表への書き込み権限は S3 を読み取る権限にならない。",
+          "読み込む対象を指定してもアクセスの許可は付与されない。",
+          "ロール経由で一時的な認証情報を利用でき、取得対象も限定できる。",
+          "保存データの保護と S3 の読み取り権限は別である。"
+        ],
+        "reference": "https://docs.aws.amazon.com/redshift/latest/dg/copy-usage_notes-access-permissions.html"
+      },
+      {
+        "number": 80,
+        "category": "データセキュリティとガバナンス",
+        "prompt": "Glue ジョブの S3 出力、CloudWatch Logs、ジョブブックマークの暗号化設定をひとまとめにし、複数のジョブで再利用したい。どれを使うか。",
+        "choices": [
+          "Glue セキュリティ設定を作成して各ジョブに関連付ける",
+          "出力先の S3 バケットの既定の暗号化だけを設定する",
+          "ロググループの保持日数を統一する",
+          "クローラーのスキーマ変更方針を設定する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "三つの保存先に対する暗号化オプションをまとめて管理できる。",
+          "CloudWatch Logs やブックマークの設定は含まれない。",
+          "保存期間と暗号化方式は別の設定である。",
+          "テーブル定義の更新を扱い、ジョブの暗号化は指定しない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/glue/latest/dg/encryption-security-configuration.html"
       }
     ]
   }
