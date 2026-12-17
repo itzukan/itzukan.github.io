@@ -1520,6 +1520,386 @@ window.itzukanIpaEditions = {
           "値の書式までは確認できません。"
         ],
         "reference": "https://argoproj.github.io/argo-events/sensors/filters/data/"
+      },
+      {
+        "number": 81,
+        "category": "Argo Workflows",
+        "prompt": "結合テストのため一時的なサービスを daemon として起動した。呼び出したテンプレートの外ではそのサービスを使わない。Argo Workflows が自動で片付けるタイミングはいつか。",
+        "choices": [
+          "サービスが初めて利用可能になったとき",
+          "最初のリクエストが完了したとき",
+          "呼び出し元のテンプレートのスコープを抜けたとき",
+          "次回の同名ワークフローが開始したとき"
+        ],
+        "correct": 2,
+        "reasons": [
+          "準備完了後に後続のテストから利用できます。",
+          "リクエスト件数で終了する仕組みではありません。",
+          "起動したテンプレートのスコープを抜ける際に自動で終了します。",
+          "次の実行を待つ必要はありません。"
+        ],
+        "reference": "https://argo-workflows.readthedocs.io/en/stable/walk-through/daemon-containers/"
+      },
+      {
+        "number": 82,
+        "category": "Argo Workflows",
+        "prompt": "店舗ごとの処理は成功したが、ループ全体の outputs.result を JSON 配列として集めると解析エラーになる。一部の店舗だけ標準出力が「完了：12件」という生の文章だった。何を直すか。",
+        "choices": [
+          "ループの並列数を1にする",
+          "出力順を店舗番号順にする",
+          "最後の店舗だけ JSON にする",
+          "各反復の結果を有効な JSON にそろえる"
+        ],
+        "correct": 3,
+        "reasons": [
+          "直列でも文章の形式は変わりません。",
+          "順序を変えても不正な要素が残ります。",
+          "途中の要素も解析対象です。",
+          "配列にまとめる各要素が JSON として読める必要があります。"
+        ],
+        "reference": "https://argo-workflows.readthedocs.io/en/stable/walk-through/loops/"
+      },
+      {
+        "number": 83,
+        "category": "Argo Workflows",
+        "prompt": "対応する保管先を使い、一時成果物を Workflow 完了後のレビュー中は残し、Workflow 自体が削除されたときに片付けたい。適切な指定はどれか。",
+        "choices": [
+          "artifactGC の OnWorkflowDeletion",
+          "OnWorkflowCompletion",
+          "Never",
+          "Pod の終了時にローカルファイルだけ削除する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "実行記録を削除する時点に合わせて成果物を削除します。",
+          "完了時に削除されレビューに使えません。",
+          "自動削除の対象になりません。",
+          "保管先に出力した成果物は残ります。"
+        ],
+        "reference": "https://argo-workflows.readthedocs.io/en/stable/walk-through/artifacts/"
+      },
+      {
+        "number": 84,
+        "category": "Argo Workflows",
+        "prompt": "通常のコンテナステップで、主コンテナの業務エラーによる終了は再試行せず、初期化コンテナの失敗やコントローラーのエラーだけ再試行したい。追加の条件式を使わない場合の retryPolicy はどれか。",
+        "choices": [
+          "OnFailure",
+          "OnError",
+          "Always",
+          "再試行を無効にする"
+        ],
+        "correct": 1,
+        "reasons": [
+          "主コンテナの失敗を対象にします。",
+          "初期化や待機コンテナの失敗、コントローラーのエラーなどが対象です。",
+          "業務エラーによる失敗まで対象になります。",
+          "初期化時のエラーにも対応できません。"
+        ],
+        "reference": "https://argo-workflows.readthedocs.io/en/stable/retries/"
+      },
+      {
+        "number": 85,
+        "category": "Argo Workflows",
+        "prompt": "短時間の混雑で処理が失敗すると、すぐに再試行が集中する。再試行の上限回数は変えず、待ち時間を段階的に延ばすにはどこを調整するか。",
+        "choices": [
+          "retryStrategy.limit だけ",
+          "activeDeadlineSeconds だけ",
+          "retryStrategy.backoff の初期待ち時間と倍率",
+          "テンプレートの名前だけ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "試行回数の上限が変わります。",
+          "実行を打ち切る期限です。",
+          "待ち時間を設定し、倍率を1より大きくすると間隔を延ばせます。",
+          "実行間隔を決める情報ではありません。"
+        ],
+        "reference": "https://argo-workflows.readthedocs.io/en/stable/retries/"
+      },
+      {
+        "number": 86,
+        "category": "Argo Workflows",
+        "prompt": "毎日の CronWorkflow で、成功分は直近2件、失敗分は調査用に直近8件の Workflow を残す。どの指定が適切か。",
+        "choices": [
+          "成功を8、失敗を2にする",
+          "成功も失敗も5にする",
+          "再試行上限を8にする",
+          "successfulJobsHistoryLimit を2、failedJobsHistoryLimit を8"
+        ],
+        "correct": 3,
+        "reasons": [
+          "必要な件数が逆です。",
+          "合計が同じでも失敗分を8件残せません。",
+          "再試行回数は過去の実行記録の保持件数ではありません。",
+          "結果ごとに別の保持件数を設定できます。"
+        ],
+        "reference": "https://argo-workflows.readthedocs.io/en/stable/cron-workflows/"
+      },
+      {
+        "number": 87,
+        "category": "Argo Workflows",
+        "prompt": "主コンテナが同じ Pod のサイドカーの提供する検証サービスを使う。起動直後だけ接続準備が間に合わない。何を基準にテストを始めるべきか。",
+        "choices": [
+          "定義ファイルで先に書けば準備済みとみなす",
+          "サービスが応答可能になったことを確認してから始める",
+          "主コンテナの起動直後に必ず始める",
+          "サイドカーの終了を待って始める"
+        ],
+        "correct": 1,
+        "reasons": [
+          "記載順だけでは応答可能な時点を保証できません。",
+          "コンテナの起動順や準備時間のばらつきに対応できます。",
+          "サービスの準備が終わっていないことがあります。",
+          "終了すると検証サービスを使えません。"
+        ],
+        "reference": "https://argo-workflows.readthedocs.io/en/stable/walk-through/sidecars/"
+      },
+      {
+        "number": 88,
+        "category": "Argo CD",
+        "prompt": "Argo CD で大きなリソースを管理する。クライアント側の適用で直前の構成を保存する注釈がサイズ上限を超えた。注釈に構成全体を保存しない適用方式はどれか。",
+        "choices": [
+          "PruneLast=true",
+          "CreateNamespace=true",
+          "ServerSideApply=true",
+          "同期間隔を長くする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "削除の順序を変える指定です。",
+          "名前空間の作成を扱います。",
+          "サーバー側で適用し、従来の最終適用構成の注釈に依存しません。",
+          "構成の大きさは変わりません。"
+        ],
+        "reference": "https://argo-cd.readthedocs.io/en/stable/user-guide/sync-options/"
+      },
+      {
+        "number": 89,
+        "category": "Argo CD",
+        "prompt": "承認済みの別コントローラーが後から CRD を作成する。Argo CD の同期対象にはその CRD が含まれず、型がまだ未登録のため事前のドライランが失敗する。この場合に限定して事前確認を省略する指定はどれか。",
+        "choices": [
+          "SkipDryRunOnMissingResource=true",
+          "CreateNamespace=true",
+          "Prune=false",
+          "FailOnSharedResource=true"
+        ],
+        "correct": 0,
+        "reasons": [
+          "型が未登録の場合にドライランを省きます。実際の適用には型の登録が必要です。",
+          "名前空間を作っても型は登録されません。",
+          "不要なリソースの削除を抑える設定です。",
+          "他アプリとの管理対象の重複を検査します。"
+        ],
+        "reference": "https://argo-cd.readthedocs.io/en/stable/user-guide/sync-options/"
+      },
+      {
+        "number": 90,
+        "category": "Argo CD",
+        "prompt": "初回の同期で PreSync ジョブが、同じアプリの通常の Sync フェーズで作る ConfigMap を必要とする。ConfigMap のウェーブを負の値にしても間に合わない理由は何か。",
+        "choices": [
+          "フェーズの順序がウェーブ番号より優先される",
+          "負のウェーブはすべて無効になる",
+          "ConfigMap は常に最後に作成される",
+          "フックでは ConfigMap を一切使えない"
+        ],
+        "correct": 0,
+        "reasons": [
+          "Sync 内で早めても PreSync の後です。",
+          "負の番号も使えます。",
+          "種類だけで常に最後とは決まりません。",
+          "事前に利用できる構成なら参照できます。"
+        ],
+        "reference": "https://argo-cd.readthedocs.io/en/stable/user-guide/sync-waves/"
+      },
+      {
+        "number": 91,
+        "category": "Argo CD",
+        "prompt": "Argo CD の複数ソースで外部の Helm チャートと設定用 Git リポジトリを組み合わせる。Git 側の ref が values の場合、チャートの値ファイル指定で使う $values は何を指すか。",
+        "choices": [
+          "チャートを展開したディレクトリ",
+          "参照先の Git リポジトリのルート",
+          "宛先の名前空間",
+          "実行中の Pod の作業場所"
+        ],
+        "correct": 1,
+        "reasons": [
+          "今回は別の Git ソースへの参照です。",
+          "ref の名前を介して別ソースのルートからファイルを指定できます。",
+          "配布先を示す変数ではありません。",
+          "配布前のマニフェスト生成で解決されます。"
+        ],
+        "reference": "https://argo-cd.readthedocs.io/en/stable/user-guide/multiple_sources/"
+      },
+      {
+        "number": 92,
+        "category": "Argo CD",
+        "prompt": "監査記録を別途保管しているチームが Application の revisionHistoryLimit を0にした。この設定が直接変えるものはどれか。",
+        "choices": [
+          "Git の過去のコミットが消える",
+          "同期が実行されなくなる",
+          "稼働中のレプリカが0になる",
+          "Argo CD がそのアプリの配布履歴を保持しなくなる"
+        ],
+        "correct": 3,
+        "reasons": [
+          "Git 側の履歴は変更されません。",
+          "同期の有効化とは別の設定です。",
+          "履歴件数は稼働台数ではありません。",
+          "0は配布履歴を保存しない指定です。"
+        ],
+        "reference": "https://argo-cd.readthedocs.io/en/stable/user-guide/application-specification/"
+      },
+      {
+        "number": 93,
+        "category": "Argo CD",
+        "prompt": "単独管理の Application で automated.enabled が false、prune と selfHeal は true になっている。Git に変更を入れた直後の自動同期はどうなるか。",
+        "choices": [
+          "削除だけ自動で実行される",
+          "必ず自動で全件同期される",
+          "自動同期は実行されない",
+          "手動同期も禁止される"
+        ],
+        "correct": 2,
+        "reasons": [
+          "prune は自動同期を有効にしません。",
+          "selfHeal は無効指定より優先されません。",
+          "明示的な無効指定があるので個別のオプションを残しても自動同期は始まりません。",
+          "自動同期の停止は手動操作の禁止ではありません。"
+        ],
+        "reference": "https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/"
+      },
+      {
+        "number": 94,
+        "category": "Argo CD",
+        "prompt": "同じ Sync フェーズの三つのリソースのウェーブは順に未指定、1、2。すべて初回の反映対象で正常に進む場合、未指定のリソースはいつ処理されるか。",
+        "choices": [
+          "ウェーブ1と同時になる",
+          "ウェーブ0として1より先に処理される",
+          "ウェーブ2の次に処理される",
+          "同期対象から外れる"
+        ],
+        "correct": 1,
+        "reasons": [
+          "最小の指定済み番号を引き継ぎません。",
+          "ウェーブを省略した場合の既定値は0です。",
+          "未指定のものが末尾に回る規則ではありません。",
+          "番号は必須ではありません。"
+        ],
+        "reference": "https://argo-cd.readthedocs.io/en/stable/user-guide/sync-waves/"
+      },
+      {
+        "number": 95,
+        "category": "Argo Rollouts",
+        "prompt": "基本的なカナリア配布で平常時は10台。更新時に希望台数を超えて追加できるレプリカを最大2台に制限したい。どの指定が合うか。",
+        "choices": [
+          "maxSurge に整数の2を指定",
+          "maxUnavailable に2を指定",
+          "setWeight を2にする",
+          "replicas を2にする"
+        ],
+        "correct": 0,
+        "reasons": [
+          "希望台数を上回る追加枠を台数で指定できます。",
+          "利用できなくてもよい台数を制御します。",
+          "新版の目標比率であり追加台数ではありません。",
+          "平常時の希望台数まで変わります。"
+        ],
+        "reference": "https://argo-rollouts.readthedocs.io/en/stable/features/canary/"
+      },
+      {
+        "number": 96,
+        "category": "Argo Rollouts",
+        "prompt": "外部トラフィックルーターを使わないカナリア配布で、希望台数は12、maxUnavailable は25%。この値から求める更新中の最低利用可能台数はいくつか。",
+        "choices": [
+          "3台",
+          "12台",
+          "15台",
+          "9台"
+        ],
+        "correct": 3,
+        "reasons": [
+          "これは利用できなくてもよい台数です。",
+          "利用不可を一切認めない場合の値です。",
+          "3台を足した数であり下限ではありません。",
+          "利用不可を最大3台まで許すので12から3を引きます。"
+        ],
+        "reference": "https://argo-rollouts.readthedocs.io/en/stable/features/canary/"
+      },
+      {
+        "number": 97,
+        "category": "Argo Rollouts",
+        "prompt": "カナリア配布で新しい版への比率を段階的に増やす間、複数のステップにまたがって成功率の評価を並行して続けたい。適切な配置はどれか。",
+        "choices": [
+          "最終ステップのインライン分析だけ",
+          "Blue-Green の昇格後分析だけ",
+          "時間指定の pause だけ",
+          "カナリア戦略のバックグラウンド分析"
+        ],
+        "correct": 3,
+        "reasons": [
+          "最終段階より前の進行中には測定しません。",
+          "戦略と評価の時期が異なります。",
+          "待機するだけで指標は評価しません。",
+          "各ステップの進行と並行して評価を継続できます。"
+        ],
+        "reference": "https://argo-rollouts.readthedocs.io/en/stable/features/analysis/"
+      },
+      {
+        "number": 98,
+        "category": "Argo Rollouts",
+        "prompt": "新版の配分が20%になったら品質評価を実行し、成功するまで次の50%への変更を待たせたい。適切なステップの順序はどれか。",
+        "choices": [
+          "20%に変更、50%に変更、分析",
+          "分析、20%に変更、50%に変更",
+          "20%に変更、インライン分析、50%に変更",
+          "20%に変更、固定時間だけ待機、50%に変更"
+        ],
+        "correct": 2,
+        "reasons": [
+          "判定前に50%まで進んでしまいます。",
+          "20%での品質を評価できません。",
+          "分析がその位置で進行を止め、合格後に次へ進めます。",
+          "時間経過だけでは品質合格を保証しません。"
+        ],
+        "reference": "https://argo-rollouts.readthedocs.io/en/stable/features/analysis/"
+      },
+      {
+        "number": 99,
+        "category": "Argo Events",
+        "prompt": "Argo Events で受け取った数値を、数値型を要求する起動先の項目へ文字列化せず渡す。元のデータも数値型である。パラメーターのどの指定が適切か。",
+        "choices": [
+          "useRawData を false にする",
+          "useRawData を true にする",
+          "useRawData を省略する",
+          "宛先のフィールド名を数字にする"
+        ],
+        "correct": 1,
+        "reasons": [
+          "値は文字列として解決されます。",
+          "取得した値の型を保ったまま利用できます。",
+          "既定では文字列になります。",
+          "名前を変えても値の型は変わりません。"
+        ],
+        "reference": "https://argoproj.github.io/argo-events/tutorials/02-parameterization/"
+      },
+      {
+        "number": 100,
+        "category": "Argo Events",
+        "prompt": "Sensor の依存イベントにデータ条件が一つだけある。比較対象のパスが受信した本文に存在しない。データフィルターはその条件をどう評価するか。",
+        "choices": [
+          "偽として扱う",
+          "条件を無視して真にする",
+          "直前のイベントの値で補う",
+          "必ず数値の0で比較する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "存在しないパスなどの評価エラーは偽になります。",
+          "項目の欠落は条件成立にはなりません。",
+          "前回の値を自動で引き継ぎません。",
+          "欠落した値は自動で0に変換されません。"
+        ],
+        "reference": "https://argoproj.github.io/argo-events/sensors/filters/data/"
       }
     ]
   }
