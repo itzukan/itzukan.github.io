@@ -380,6 +380,386 @@ window.itzukanIpaEditions = {
           "時刻に基づいて実行を予定します。"
         ],
         "reference": "https://argoproj.github.io/argo-events/concepts/sensor/"
+      },
+      {
+        "number": 21,
+        "category": "Argo Events",
+        "prompt": "ファイル受信を知らせる EventSource と、その通知を購読する複数の Sensor がある。個々の起動条件を変更せず、発行側と購読側の間でイベントを運ぶ共通部分を点検したい。どれが該当するか。",
+        "choices": [
+          "EventBus",
+          "Trigger",
+          "CronWorkflow",
+          "AnalysisRun"
+        ],
+        "correct": 0,
+        "reasons": [
+          "EventSource が発行したイベントを Sensor へ届ける配送層です。",
+          "条件が満たされたときに起こす処理を表します。",
+          "時刻に基づいてワークフローを起動する仕組みです。",
+          "配布時の評価の実行を表し、イベント配送は担いません。"
+        ],
+        "reference": "https://argoproj.github.io/argo-events/concepts/eventbus/"
+      },
+      {
+        "number": 22,
+        "category": "Argo Workflows",
+        "prompt": "同じ名前空間に登録した WorkflowTemplate のワークフロー全体を新しい Workflow から参照し、実行ごとに引数だけ変えたい。どの項目を使うか。",
+        "choices": [
+          "entrypoint",
+          "onExit",
+          "parallelism",
+          "workflowTemplateRef"
+        ],
+        "correct": 3,
+        "reasons": [
+          "開始するテンプレート名の指定で、外部定義全体の参照にはなりません。",
+          "終了処理を指定します。",
+          "並行実行数の上限です。",
+          "登録済みの定義全体を参照して実行できます。"
+        ],
+        "reference": "https://argo-workflows.readthedocs.io/en/stable/workflow-templates/"
+      },
+      {
+        "number": 23,
+        "category": "Argo Workflows",
+        "prompt": "複数の名前空間から同じ承認済みテンプレート定義を参照したい。名前空間ごとにコピーせずクラスタ単位で登録するリソースはどれか。",
+        "choices": [
+          "WorkflowTemplate",
+          "ClusterWorkflowTemplate",
+          "CronWorkflow",
+          "Workflow"
+        ],
+        "correct": 1,
+        "reasons": [
+          "名前空間に属する定義です。",
+          "クラスタの範囲で定義を共有できます。",
+          "定時実行を管理します。",
+          "個別の実行を表します。"
+        ],
+        "reference": "https://argo-workflows.readthedocs.io/en/stable/cluster-workflow-templates/"
+      },
+      {
+        "number": 24,
+        "category": "Argo Workflows",
+        "prompt": "事前判定の出力が「差分あり」のときだけ変換ステップを実行する。差分なしは正常な分岐として扱う。適切な指定はどれか。",
+        "choices": [
+          "retryStrategy で再試行する",
+          "parallelism を1にする",
+          "when で判定結果を比較する",
+          "変換を先頭に移す"
+        ],
+        "correct": 2,
+        "reasons": [
+          "失敗時の処理であり正常な分岐には使えません。",
+          "同時実行数を制限しても分岐しません。",
+          "条件が成立しない回はそのステップを飛ばせます。",
+          "判定結果を受け取る前に実行されます。"
+        ],
+        "reference": "https://argo-workflows.readthedocs.io/en/stable/walk-through/conditionals/"
+      },
+      {
+        "number": 25,
+        "category": "Argo Workflows",
+        "prompt": "失敗が続くステップの retryStrategy.limit は 2。毎回再試行の対象となり、期限や別の制約はない。初回を含む最大実行回数は何回か。",
+        "choices": [
+          "3回",
+          "2回",
+          "1回",
+          "4回"
+        ],
+        "correct": 0,
+        "reasons": [
+          "初回の1回に再試行の2回を加えます。",
+          "再試行だけを数えています。",
+          "許可された再試行を含めていません。",
+          "3回目の再試行は上限を超えます。"
+        ],
+        "reference": "https://argo-workflows.readthedocs.io/en/stable/walk-through/retrying-failed-or-errored-steps/"
+      },
+      {
+        "number": 26,
+        "category": "Argo Workflows",
+        "prompt": "集計コンテナは標準出力に詳細ログを出し、件数だけを小さなファイルに書く。後続処理の引数として件数だけを渡す方法はどれか。",
+        "choices": [
+          "標準出力全体を result として渡す",
+          "件数ファイルのパス文字列だけを渡す",
+          "コンテナの終了コードを件数とみなす",
+          "出力パラメーターの valueFrom.path に件数ファイルを指定する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "件数だけが入ったファイルを読み取れません。",
+          "パスは件数そのものではありません。",
+          "終了状態と集計値は別の情報です。",
+          "ファイルの中身を値として取り出せます。"
+        ],
+        "reference": "https://argo-workflows.readthedocs.io/en/stable/walk-through/output-parameters/"
+      },
+      {
+        "number": 27,
+        "category": "Argo Workflows",
+        "prompt": "ワークフローの途中で担当者の確認を待つ。承認の操作があるまで時間経過だけでは進ませたくない。どの構成が合うか。",
+        "choices": [
+          "duration を10分にした suspend",
+          "終了ハンドラーだけで確認する",
+          "duration を指定しない suspend ステップ",
+          "再試行間隔を10分にする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "確認前でも時間がたつと再開します。",
+          "通常の処理が終わった後になります。",
+          "明示的な再開を待つ段階を設けられます。",
+          "失敗時の待ち時間で、承認待ちとは異なります。"
+        ],
+        "reference": "https://argo-workflows.readthedocs.io/en/stable/walk-through/suspending/"
+      },
+      {
+        "number": 28,
+        "category": "Argo Workflows",
+        "prompt": "先行タスクが毎日異なる店舗コードの JSON 配列を出力する。後続処理をその配列の要素ごとに展開するにはどれか。",
+        "choices": [
+          "withParam に配列の出力を渡す",
+          "固定の店舗一覧を withItems に書く",
+          "parallelism を店舗数と同じにする",
+          "一つの引数に配列全体を渡して一度だけ起動する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "実行中に決まるリストを反復できます。",
+          "日ごとに変わる出力を反映できません。",
+          "上限だけでは各店舗の入力を生成できません。",
+          "ワークフロー上で店舗ごとのタスクに分かれません。"
+        ],
+        "reference": "https://argo-workflows.readthedocs.io/en/stable/walk-through/loops/"
+      },
+      {
+        "number": 29,
+        "category": "Argo CD",
+        "prompt": "初回同期の宛先に指定した名前空間がまだない。作成は許可されており、名前空間のマニフェストを別途管理しない。使う同期オプションはどれか。",
+        "choices": [
+          "PruneLast=true",
+          "CreateNamespace=true",
+          "ApplyOutOfSyncOnly=true",
+          "Validate=false"
+        ],
+        "correct": 1,
+        "reasons": [
+          "不要なリソースを削除する順序の指定です。",
+          "宛先に指定した名前空間がなければ作成します。",
+          "差分のあるリソースに適用を絞る設定です。",
+          "検証動作の設定であり名前空間は作成しません。"
+        ],
+        "reference": "https://argo-cd.readthedocs.io/en/stable/user-guide/sync-options/"
+      },
+      {
+        "number": 30,
+        "category": "Argo CD",
+        "prompt": "通常の全体同期で、アプリを反映する前に前提条件を検査し、失敗なら同期を先に進めたくない。検査用ジョブをどこに配置するか。",
+        "choices": [
+          "PostSync フック",
+          "PreSync フック",
+          "SyncFail フック",
+          "PostDelete フック"
+        ],
+        "correct": 1,
+        "reasons": [
+          "本体の反映が済んでから実行します。",
+          "本体の同期前に実行され、失敗すれば同期を停止できます。",
+          "すでに同期が失敗した場合の処理です。",
+          "アプリ削除後の処理です。"
+        ],
+        "reference": "https://argo-cd.readthedocs.io/en/stable/user-guide/sync-waves/"
+      },
+      {
+        "number": 31,
+        "category": "Argo CD",
+        "prompt": "同じ Git リポジトリの同じディレクトリから、検証済みの特定コミットを指定して配布したい。コミットの識別子を設定する場所はどれか。",
+        "choices": [
+          "source.path",
+          "destination.server",
+          "source.targetRevision",
+          "metadata.name"
+        ],
+        "correct": 2,
+        "reasons": [
+          "リポジトリ内の場所を指定します。",
+          "配布先クラスタを指定します。",
+          "取得する Git の版を指定します。",
+          "Application の名前です。"
+        ],
+        "reference": "https://argo-cd.readthedocs.io/en/stable/user-guide/application-specification/"
+      },
+      {
+        "number": 32,
+        "category": "Argo CD",
+        "prompt": "AppProject で、クラスタスコープのリソースのうち作成を認める種類だけを列挙したい。使う項目はどれか。",
+        "choices": [
+          "namespaceResourceWhitelist",
+          "destinations",
+          "sourceRepos",
+          "clusterResourceWhitelist"
+        ],
+        "correct": 3,
+        "reasons": [
+          "名前空間に属するリソース用です。",
+          "配布先クラスタや名前空間を定めます。",
+          "取得を認めるリポジトリを定めます。",
+          "クラスタ単位のリソースの許可対象を指定します。"
+        ],
+        "reference": "https://argo-cd.readthedocs.io/en/stable/user-guide/projects/"
+      },
+      {
+        "number": 33,
+        "category": "Argo CD",
+        "prompt": "自動同期と自動 prune を有効にしたアプリで、生成結果が意図せず空になった。allowEmpty は既定のまま。自動同期での全件削除はどう扱われるか。",
+        "choices": [
+          "空の生成結果による自動全件削除は保護機能で止まる",
+          "prune が有効なら必ず全件削除される",
+          "最後の1件だけ残る",
+          "Git の削除コミットが自動で取り消される"
+        ],
+        "correct": 0,
+        "reasons": [
+          "誤って管理対象がゼロになる事態を防ぐ既定の保護があります。",
+          "空の結果には追加の保護があります。",
+          "件数を1件に調整する機能ではありません。",
+          "クラスタへの反映を制御する機能で、Git の履歴は書き換えません。"
+        ],
+        "reference": "https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/"
+      },
+      {
+        "number": 34,
+        "category": "Argo CD",
+        "prompt": "HPA の spec.metrics をコントローラーが毎回同じ順に並べ替え、内容は同じでも差分が残る。比較項目を減らさずに解消する方法はどれか。",
+        "choices": [
+          "metrics 全体を比較から外す",
+          "同期を繰り返すだけにする",
+          "Git 側もコントローラーが採用する順序にそろえる",
+          "同期失敗時の通知を増やす"
+        ],
+        "correct": 2,
+        "reasons": [
+          "本当の値の変更も見逃します。",
+          "再び並べ替えられて差が残ります。",
+          "並びの差を消しながら値の変更は検出できます。",
+          "表示される差分の原因は変わりません。"
+        ],
+        "reference": "https://argo-cd.readthedocs.io/en/stable/user-guide/diffing/"
+      },
+      {
+        "number": 35,
+        "category": "Argo CD",
+        "prompt": "同期に失敗したときだけ後片付け用ジョブを動かしたい。成功時は起動しない。どのフックが該当するか。",
+        "choices": [
+          "PreSync",
+          "SyncFail",
+          "PostSync",
+          "PostDelete"
+        ],
+        "correct": 1,
+        "reasons": [
+          "同期の結果が決まる前に実行します。",
+          "同期失敗を条件に実行されます。",
+          "同期が成功し正常になった後に実行します。",
+          "アプリ削除後に実行します。"
+        ],
+        "reference": "https://argo-cd.readthedocs.io/en/stable/user-guide/sync-waves/"
+      },
+      {
+        "number": 36,
+        "category": "Argo Rollouts",
+        "prompt": "Blue-Green 配布で新版の準備が整っても担当者が昇格させるまで本番経路を切り替えない。どの設定が適切か。",
+        "choices": [
+          "autoPromotionEnabled を true にする",
+          "scaleDownDelaySeconds を長くする",
+          "previewReplicaCount を増やす",
+          "autoPromotionEnabled を false にする"
+        ],
+        "correct": 3,
+        "reasons": [
+          "準備後の自動昇格を許可します。",
+          "切り替え後の旧版縮小を遅らせます。",
+          "検証用の台数を変えても昇格条件は変わりません。",
+          "自動昇格を止めて判断を待てます。"
+        ],
+        "reference": "https://argo-rollouts.readthedocs.io/en/stable/features/bluegreen/"
+      },
+      {
+        "number": 37,
+        "category": "Argo Rollouts",
+        "prompt": "外部ルーターを使わないカナリア配布で総レプリカ数は10、setWeight は30。段階が安定し、指定比率を台数で表せるときの新版と旧版の内訳はどれか。",
+        "choices": [
+          "新版7、旧版3",
+          "新版1、旧版9",
+          "新版10、旧版0",
+          "新版3、旧版7"
+        ],
+        "correct": 3,
+        "reasons": [
+          "新版と旧版の比率が逆です。",
+          "新版が10%にとどまります。",
+          "全台の切り替えが完了した状態です。",
+          "10台の30%に当たる3台が新版です。"
+        ],
+        "reference": "https://argo-rollouts.readthedocs.io/en/stable/features/canary/"
+      },
+      {
+        "number": 38,
+        "category": "Argo Rollouts",
+        "prompt": "配布の進行を判定する通常の AnalysisRun が Inconclusive で終了した。成功とも失敗とも確定しなかったとき、Rollout の進行はどうなるか。",
+        "choices": [
+          "一時停止して判断を待つ",
+          "成功として次へ進む",
+          "必ず失敗として中止する",
+          "分析の定義を自動削除する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "判定不能のため自動で次の段階へ進みません。",
+          "成功の判定は得られていません。",
+          "Failed とは別の結果です。",
+          "定義を消すための判定ではありません。"
+        ],
+        "reference": "https://argo-rollouts.readthedocs.io/en/stable/features/analysis/"
+      },
+      {
+        "number": 39,
+        "category": "Argo Events",
+        "prompt": "一つの入荷イベントについて、特急品または冷蔵品のどちらかに該当すれば通知したい。二つのデータ条件を組み合わせる dataLogicalOperator の設定値はどれか。",
+        "choices": [
+          "and",
+          "OR",
+          "or",
+          "xor"
+        ],
+        "correct": 2,
+        "reasons": [
+          "両方を同時に満たす必要があります。",
+          "指定値は小文字にする必要があります。",
+          "少なくとも片方が成立すれば通過します。",
+          "この設定でサポートされず、両方を満たす場合も意図と異なります。"
+        ],
+        "reference": "https://argoproj.github.io/argo-events/sensors/filters/data/"
+      },
+      {
+        "number": 40,
+        "category": "Argo Events",
+        "prompt": "Sensor が受け取る注文イベントには数値の合計金額が入る。金額が1万円を超えたときだけ通知する。依存イベントのデータフィルターで適切な比較はどれか。",
+        "choices": [
+          "数値として 10000 以上",
+          "数値として 10000 より大きい",
+          "数値として 10000 と等しい",
+          "金額の項目があることだけを確認する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ちょうど1万円の注文も含みます。",
+          "10000 を含めず超過分だけを選べます。",
+          "超えた注文が対象外になります。",
+          "金額の大小を判定できません。"
+        ],
+        "reference": "https://argoproj.github.io/argo-events/sensors/filters/data/"
       }
     ]
   }
