@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "未評価とエラーは別の結果だ。"
         ],
         "reference": "https://kyverno.io/docs/policy-reports/"
+      },
+      {
+        "number": 61,
+        "category": "Kyvernoの基礎",
+        "prompt": "申請時の評価で15秒の待ち時間を設定した。これは何の上限か。",
+        "choices": [
+          "レポートの保存期間",
+          "証明書の有効期間",
+          "定期点検の間隔",
+          "Webhookで判定を待つ時間"
+        ],
+        "correct": 3,
+        "reasons": [
+          "履歴の保持期間とは別だ。",
+          "証明書には固有の期限がある。",
+          "受付時の待ち時間とは独立している。",
+          "timeoutSecondsは受付時の応答待ちを制御する。"
+        ],
+        "reference": "https://kyverno.io/docs/policy-types/validating-policy/"
+      },
+      {
+        "number": 62,
+        "category": "Kyvernoの基礎",
+        "prompt": "部署一覧に応じて案内を生成する。原本のConfigMapと、生成先に作られたものを区別したい。後者を示す用語はどれか。",
+        "choices": [
+          "Downstream",
+          "Source",
+          "Trigger",
+          "PolicyReport"
+        ],
+        "correct": 0,
+        "reasons": [
+          "処理によって新しく作られたリソースを指す。",
+          "複製に使う原本のことだ。",
+          "生成を開始する契機だ。",
+          "評価結果を記録するものだ。"
+        ],
+        "reference": "https://kyverno.io/docs/policy-types/generating-policy/"
+      },
+      {
+        "number": 63,
+        "category": "Kyvernoの基礎",
+        "prompt": "担当者は受付時の検査に加え、定期点検の結果を確認している。この二つを比べる際、対象の違いを正しく説明したものはどれか。",
+        "choices": [
+          "両方とも過去の全要求を見る",
+          "定期点検は未提出の案も見る",
+          "受付時は要求、定期点検は保存済みの状態を見る",
+          "受付時は前日の集計だけを見る"
+        ],
+        "correct": 2,
+        "reasons": [
+          "定期点検は要求履歴の再生ではない。",
+          "手元の案はクラスタに存在しない。",
+          "申請時と点検時で参照する情報が異なる。",
+          "その時点の要求を評価する。"
+        ],
+        "reference": "https://kyverno.io/docs/policy-reports/"
+      },
+      {
+        "number": 64,
+        "category": "導入・設定・アップグレード",
+        "prompt": "受付担当だけを3台構成にした。全担当の冗長化が完了したと言えるか。",
+        "choices": [
+          "全担当が自動で3台になる",
+          "各担当のレプリカ数も確認する",
+          "規則が3件なら完了だ",
+          "レポートが3件なら完了だ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "受付担当の設定は全体に伝わらない。",
+          "別々のDeploymentなので可用性を個別に確認する。",
+          "規則の数は稼働数を示さない。",
+          "評価件数は冗長性を示さない。"
+        ],
+        "reference": "https://kyverno.io/docs/installation/installation/"
+      },
+      {
+        "number": 65,
+        "category": "導入・設定・アップグレード",
+        "prompt": "自動管理の証明書を収めるSecretに変更があった。次の定期検査まで有効性の確認は行われないのか。",
+        "choices": [
+          "定期確認だけが行われる",
+          "Secretのイベントでも確認される",
+          "ポリシー変更時だけ確認される",
+          "管理者の閲覧時だけ確認される"
+        ],
+        "correct": 1,
+        "reasons": [
+          "変更時の確認を考慮していない。",
+          "定期的な確認とイベントに応じた確認がある。",
+          "証明書の管理は規則の変更に限定されない。",
+          "自動管理は閲覧操作に依存しない。"
+        ],
+        "reference": "https://kyverno.io/docs/installation/customization/"
+      },
+      {
+        "number": 66,
+        "category": "導入・設定・アップグレード",
+        "prompt": "再インストールによる更新を計画し、旧版へ戻す必要にも備える。作業前にポリシー復元のため何を保管するか。",
+        "choices": [
+          "合格数の合計",
+          "最新Podの名前だけ",
+          "現行ポリシーの定義一式",
+          "CLIの版番号だけ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "条件式を復元できない。",
+          "規則の内容を含まない。",
+          "復元時に元の規則を参照し再構成できる。",
+          "どの規則があったか分からない。"
+        ],
+        "reference": "https://kyverno.io/docs/installation/upgrading/"
+      },
+      {
+        "number": 67,
+        "category": "Kyverno CLI",
+        "prompt": "kyverno testの結果をCIのJUnit対応画面で集計したい。どの出力形式を選ぶか。",
+        "choices": [
+          "junit",
+          "markdown",
+          "yaml",
+          "json"
+        ],
+        "correct": 0,
+        "reasons": [
+          "テスト結果を受け側が要求する形式で出力する。",
+          "人が読む文書向けだ。",
+          "構造化できるが指定された形式とは異なる。",
+          "JSON用の処理が別に必要だ。"
+        ],
+        "reference": "https://kyverno.io/docs/kyverno-cli/reference/kyverno_test/"
+      },
+      {
+        "number": 68,
+        "category": "Kyverno CLI",
+        "prompt": "既存の検査定義は部署共通のファイル名で保存されている。改名せずkyverno testに名前を伝える指定はどれか。",
+        "choices": [
+          "--git-branch",
+          "--fail-only",
+          "--detailed-results",
+          "--file-name"
+        ],
+        "correct": 3,
+        "reasons": [
+          "参照するブランチを選ぶ。",
+          "失敗した結果の表示を選ぶ。",
+          "詳しい結果を表示する。",
+          "探すテスト定義のファイル名を指定する。"
+        ],
+        "reference": "https://kyverno.io/docs/kyverno-cli/reference/kyverno_test/"
+      },
+      {
+        "number": 69,
+        "category": "Kyverno CLI",
+        "prompt": "手元で既定ラベルの付与を検査した。kyverno applyで変更後の構成をファイルに出してレビューする指定はどれか。",
+        "choices": [
+          "--table",
+          "--values-file",
+          "--output",
+          "--resource"
+        ],
+        "correct": 2,
+        "reasons": [
+          "結果を表で表示する。",
+          "変数の入力元を指定する。",
+          "変更後や生成後のリソースの出力先を決める。",
+          "検査対象を読み込む指定だ。"
+        ],
+        "reference": "https://kyverno.io/docs/kyverno-cli/reference/kyverno_apply/"
+      },
+      {
+        "number": 70,
+        "category": "ポリシーの適用",
+        "prompt": "販売部だけを対象とした基準がある。経理部の構成は対象条件に合わなかった。この基準の違反件数にはどう反映するか。",
+        "choices": [
+          "違反に数えない",
+          "必ず違反に1件加える",
+          "評価エラーに1件加える",
+          "合格として必ず記録する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "適用対象外という判定は違反を意味しない。",
+          "合否の基準に違反したわけではない。",
+          "対象の判定自体は成功している。",
+          "本体の検査に合格したとは言えない。"
+        ],
+        "reference": "https://kyverno.io/docs/policy-reports/"
+      },
+      {
+        "number": 71,
+        "category": "ポリシーの適用",
+        "prompt": "Pod向けの同一ValidatingPolicyで、Podコントローラー向け自動生成とKubernetes標準のValidatingAdmissionPolicy生成を両方設定した。どの挙動を想定するか。",
+        "choices": [
+          "必ず両方が生成される",
+          "標準側だけ生成される",
+          "交互に生成される",
+          "Podコントローラー向けだけ生成される"
+        ],
+        "correct": 3,
+        "reasons": [
+          "同時生成には対応していない。",
+          "優先される側が逆だ。",
+          "評価の回数で切り替わる仕組みではない。",
+          "二つは排他的で、こちらが設定されると標準側の生成は行われない。"
+        ],
+        "reference": "https://kyverno.io/docs/policy-types/validating-policy/"
+      },
+      {
+        "number": 72,
+        "category": "ポリシーの作成",
+        "prompt": "apps/v1のDeploymentを対象とする。resourceRulesのapiGroupsとapiVersionsに入れる値を順に選ぶとどれか。",
+        "choices": [
+          "v1、apps",
+          "apps、v1",
+          "apps、deployments",
+          "deployments、v1"
+        ],
+        "correct": 1,
+        "reasons": [
+          "二つの欄が逆だ。",
+          "グループとバージョンを分けて指定する。",
+          "後者はリソース名だ。",
+          "前者にはグループ名が必要だ。"
+        ],
+        "reference": "https://kyverno.io/docs/policy-types/validating-policy/"
+      },
+      {
+        "number": 73,
+        "category": "ポリシーの作成",
+        "prompt": "検証式で許可する環境名をdevとprodの2種類に限定する。文字列の完全一致が必要なとき、どの条件が合うか。",
+        "choices": [
+          "devと等しい、またはprodと等しい",
+          "devと等しく、かつprodと等しい",
+          "devを含むかprodを含む",
+          "空文字ではない"
+        ],
+        "correct": 0,
+        "reasons": [
+          "いずれかの完全一致だけを許可する。",
+          "一つの値が同時に両方にはならない。",
+          "dev2なども該当する。",
+          "未登録の値も通る。"
+        ],
+        "reference": "https://kyverno.io/docs/policy-types/validating-policy/"
+      },
+      {
+        "number": 74,
+        "category": "ポリシーの作成",
+        "prompt": "3部署の一覧を基に、部署ごとに異なる名前のConfigMapを一つずつ作る。部署が増えても式を複製せずに済む方法はどれか。",
+        "choices": [
+          "一覧の先頭だけを使う",
+          "固定名の1件に一覧をまとめる",
+          "3件分の定義を固定で書く",
+          "一覧を反復して部署ごとに生成する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "2部署目以降が欠ける。",
+          "部署別のリソースにならない。",
+          "部署が増えると定義の追加が必要だ。",
+          "一覧の要素ごとに生成内容を決められる。"
+        ],
+        "reference": "https://kyverno.io/docs/policy-types/generating-policy/"
+      },
+      {
+        "number": 75,
+        "category": "ポリシーの作成",
+        "prompt": "原本として保存したリソースは存在しない。申請内容から新しい案内文を組み立ててConfigMapを生成する場合、どの方式が合うか。",
+        "choices": [
+          "原本を単体で複製する",
+          "生成内容をデータとして直接定義する",
+          "原本を複数選んで複製する",
+          "検証メッセージだけを定義する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "参照する原本がない。",
+          "既存の複製元を必要とせず内容を構成できる。",
+          "複製元が必要な点は変わらない。",
+          "案内用リソースは作られない。"
+        ],
+        "reference": "https://kyverno.io/docs/policy-types/generating-policy/"
+      },
+      {
+        "number": 76,
+        "category": "ポリシーの作成",
+        "prompt": "既存のラベル表に新しい標準ラベルを一つ加える。ほかの部署ラベルを消さないことも要件だ。変更後の期待値はどれか。",
+        "choices": [
+          "標準ラベルだけになる",
+          "部署ラベルだけが残る",
+          "標準ラベルと元の部署ラベルが共存する",
+          "ラベル表が空になる"
+        ],
+        "correct": 2,
+        "reasons": [
+          "部署情報が失われている。",
+          "追加が反映されていない。",
+          "追加と既存値の保持を両方確かめられる。",
+          "両方の要件を満たさない。"
+        ],
+        "reference": "https://kyverno.io/docs/policy-types/mutating-policy/"
+      },
+      {
+        "number": 77,
+        "category": "ポリシーの作成",
+        "prompt": "希望台数が整数で指定されている。偶数の台数だけをペア構成として認めるには、どの式の考え方が適切か。",
+        "choices": [
+          "2で割った余りが1",
+          "2以上である",
+          "2で割った余りが0",
+          "2と等しい"
+        ],
+        "correct": 2,
+        "reasons": [
+          "正の奇数が該当する。",
+          "3なども含まれる。",
+          "整数が偶数である条件だ。",
+          "4や6が対象から外れる。"
+        ],
+        "reference": "https://kyverno.io/docs/policy-types/validating-policy/"
+      },
+      {
+        "number": 78,
+        "category": "ポリシーの作成",
+        "prompt": "安全な既定値を補う変更と、その値が許容範囲にあるかの検証を別々に試験する。変更処理だけの正しさを直接確かめる資料はどれか。",
+        "choices": [
+          "検証の合格件数だけ",
+          "受付処理の平均時間",
+          "証明書の期限",
+          "変更前後の構成の差分"
+        ],
+        "correct": 3,
+        "reasons": [
+          "どの値が補われたかは分からない。",
+          "処理内容を示さない。",
+          "既定値の変更と無関係だ。",
+          "補われた項目や意図しない変更を確認できる。"
+        ],
+        "reference": "https://kyverno.io/docs/policy-types/mutating-policy/"
+      },
+      {
+        "number": 79,
+        "category": "ポリシーの管理",
+        "prompt": "監査担当は、評価機能の種類ごとにレポート出力の対象を確認したい。どの設定が対象機能を選ぶか。",
+        "choices": [
+          "--enableReporting",
+          "--allowedResults",
+          "--output-format",
+          "--table"
+        ],
+        "correct": 0,
+        "reasons": [
+          "検証や生成など機能単位で対象を指定する。",
+          "保存する判定結果の種類を選ぶ。",
+          "CLIの出力形式を選ぶ。",
+          "CLIの表形式表示に使う。"
+        ],
+        "reference": "https://kyverno.io/docs/policy-reports/"
+      },
+      {
+        "number": 80,
+        "category": "ポリシーの管理",
+        "prompt": "組織の集計基盤がopenreports.ioのAPIを前提としている。Kyverno側で対応するレポート形式を確認する設定はどれか。",
+        "choices": [
+          "--allowedResults",
+          "--openreportsEnabled",
+          "--enableReporting",
+          "--values-file"
+        ],
+        "correct": 1,
+        "reasons": [
+          "保存する結果の種類の設定だ。",
+          "OpenReportsの利用を指定する。",
+          "報告する機能の選択だ。",
+          "CLIでの変数の入力元だ。"
+        ],
+        "reference": "https://kyverno.io/docs/policy-reports/"
       }
     ]
   }
