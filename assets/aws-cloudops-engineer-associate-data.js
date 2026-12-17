@@ -380,6 +380,386 @@ window.itzukanIpaEditions = {
           "ネットワーク経路の構成は判定できません。"
         ],
         "reference": "https://docs.aws.amazon.com/vpc/latest/reachability/what-is-reachability-analyzer.html"
+      },
+      {
+        "number": 21,
+        "category": "信頼性と事業継続",
+        "prompt": "AWS Backup の復旧ポイントが保持期間を過ぎても一覧に残り、状態は EXPIRED です。運用担当者はどう解釈しますか？",
+        "choices": [
+          "復元テストに合格した",
+          "保持期間を過ぎたが削除できていないので、権限などを確認する",
+          "削除が完了した",
+          "バックアップがまだ作成中である"
+        ],
+        "correct": 1,
+        "reasons": [
+          "復元テストの結果を示す状態ではありません。",
+          "権限不足などで期限後の削除が完了していない可能性があります。",
+          "期限到来と削除完了は異なります。",
+          "取得処理の進行状況を示すものではありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-backup/latest/APIReference/API_DescribeRecoveryPoint.html"
+      },
+      {
+        "number": 22,
+        "category": "監視・ログ・分析・修復・性能最適化",
+        "prompt": "同じリージョンの複数のAWSアカウントを運用しています。担当者が監視用アカウントから各環境のメトリクス、ログ、トレースをまとめて調べるには？",
+        "choices": [
+          "請求を一括化するだけ",
+          "全アカウントのロググループを同名にする",
+          "CloudWatch のクロスアカウントオブザーバビリティで各ソースをリンクする",
+          "各環境で個別にアラームを作るだけ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "費用をまとめても監視データは共有されません。",
+          "名前をそろえても参照権限や連携は設定されません。",
+          "共有するテレメトリを選び、監視アカウントから参照できます。",
+          "通知はできてもログやトレースの横断調査はできません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Cross-Account-Methods.html"
+      },
+      {
+        "number": 23,
+        "category": "監視・ログ・分析・修復・性能最適化",
+        "prompt": "CloudWatch Logs で同じアプリの複数のログストリームに共通の保存期間を適用します。ストリームを増やしても同じ方針が適用される設定単位は？",
+        "choices": [
+          "個々のログイベント",
+          "ダッシュボード",
+          "アラームの評価期間",
+          "ロググループ"
+        ],
+        "correct": 3,
+        "reasons": [
+          "記録ごとに保存期間を付ける仕組みではありません。",
+          "表示をまとめる単位です。",
+          "異常判定で参照する期間と保存期間は別です。",
+          "配下のストリームに共通の保持期間を適用できます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-with-log-groups-and-streams.html"
+      },
+      {
+        "number": 24,
+        "category": "監視・ログ・分析・修復・性能最適化",
+        "prompt": "多数の CloudWatch メトリクスを外部分析用の Amazon Data Firehose に低遅延で継続配信します。定期的な取得処理を自作しない方法は？",
+        "choices": [
+          "CloudWatch メトリクスストリーム",
+          "ロググループの保存期間を延長する",
+          "ダッシュボードを共有する",
+          "予算アラートを設定する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "対象メトリクスを選択し、Firehose に継続配信できます。",
+          "既存のメトリクスは転送されません。",
+          "グラフの閲覧とデータの連続配信は異なります。",
+          "費用の通知用で、性能指標の転送ではありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Metric-Streams.html"
+      },
+      {
+        "number": 25,
+        "category": "監視・ログ・分析・修復・性能最適化",
+        "prompt": "毎分のリクエスト数と失敗数を同じ粒度で記録しています。リクエストがある時間帯の失敗率を、新たな送信処理なしでグラフ化するには？",
+        "choices": [
+          "失敗数の合計だけを表示する",
+          "要求数から失敗数を引く",
+          "要求数と失敗数を足す",
+          "メトリクス数式で同じ期間の失敗数の合計を要求数の合計で割り100倍する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "総要求数の変動が反映されません。",
+          "成功件数になり、失敗率ではありません。",
+          "失敗が総要求数に含まれるため二重計上です。",
+          "件数の比を計算し、百分率で表示できます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/using-metric-math.html"
+      },
+      {
+        "number": 26,
+        "category": "信頼性と事業継続",
+        "prompt": "AWS Backup で対応するデータを初めて別リージョンへコピーします。初回の転送時間と容量はどう見積もりますか？",
+        "choices": [
+          "初回も前日からの差分だけとする",
+          "初回はフルコピーを前提にする",
+          "管理情報だけを送ると考える",
+          "すべてのサービスで毎回必ず増分とする"
+        ],
+        "correct": 1,
+        "reasons": [
+          "コピー先に前回の基準がありません。",
+          "新しいリージョンへの初回は全体がコピーされます。以後の増分対応はサービスや条件によります。",
+          "コピー先で復元するためのバックアップデータが必要です。",
+          "増分コピーの対応条件は一律ではありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html"
+      },
+      {
+        "number": 27,
+        "category": "信頼性と事業継続",
+        "prompt": "RDS のマルチAZ DBインスタンスで計画的なフェイルオーバーを実施しました。新しい接続は成功しますが、既存の接続プールでエラーが続きます。何を確認しますか？",
+        "choices": [
+          "切り替え前のIPに固定する",
+          "バックアップの保存期間だけを延長する",
+          "古い接続を破棄し、DBエンドポイントを再解決して再接続する処理",
+          "接続プールの上限だけを増やす"
+        ],
+        "correct": 2,
+        "reasons": [
+          "旧接続先を参照し続ける原因になります。",
+          "既存接続の復旧には影響しません。",
+          "切り替え時にDNSの参照先が変わるため、既存接続の再確立が必要です。",
+          "古い接続や名前解決の問題は解消されません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_RebootInstance.html"
+      },
+      {
+        "number": 28,
+        "category": "信頼性と事業継続",
+        "prompt": "Linux の EC2 で EBS ボリュームを拡張しました。OSは新しいディスク容量を認識していますが、パーティションとファイルシステムの容量は元のままです。次の作業は？",
+        "choices": [
+          "バックアップを確認し、パーティション、ファイルシステムの順に拡張する",
+          "EBSの性能設定だけを変更する",
+          "空の別ボリュームを作るだけ",
+          "既存領域を初期化する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ディスク上の領域とその中のファイルシステムにも拡張を反映します。",
+          "入出力性能と利用できる領域の広さは別です。",
+          "既存のマウント先は広がりません。",
+          "データを維持した容量拡張には不適切です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/ebs/latest/userguide/recognize-expanded-volume-linux.html"
+      },
+      {
+        "number": 29,
+        "category": "信頼性と事業継続",
+        "prompt": "バージョニングが有効な S3 バケットで、誤削除により最新が削除マーカー、直前が必要なファイルです。過去のファイル版を残して通常の読み取りを戻すには？",
+        "choices": [
+          "最新の削除マーカーだけをバージョンIDで指定して取り除く",
+          "バージョンIDなしで同じキーをもう一度削除する",
+          "直前のファイル版を削除する",
+          "同じキーに空のファイルを保存する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "直前のファイル版が再び最新になります。",
+          "さらに削除マーカーが作られます。",
+          "復元したい版が失われます。",
+          "最新として読めるのは空の内容です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/ManagingDelMarkers.html"
+      },
+      {
+        "number": 30,
+        "category": "デプロイ・プロビジョニング・自動化",
+        "prompt": "タグで指定した管理対象ノードで、監視エージェントが動く状態を定期的に維持します。新しく対象になったノードにも設定を適用する方法は？",
+        "choices": [
+          "現時点のノードに一度だけ手動設定する",
+          "Inventory で一覧を収集するだけ",
+          "費用配分タグを有効にするだけ",
+          "Systems Manager State Manager の関連付けで対象タグと実行内容を指定"
+        ],
+        "correct": 3,
+        "reasons": [
+          "将来の追加や設定のずれに対応できません。",
+          "状態の収集だけでは設定は適用されません。",
+          "コストの分類はエージェントの状態を維持しません。",
+          "望ましい設定を定義し、対象に繰り返し適用できます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-state.html"
+      },
+      {
+        "number": 31,
+        "category": "デプロイ・プロビジョニング・自動化",
+        "prompt": "Systems Manager Automation を多数の対象へ段階的に実行します。同時実行数を抑え、失敗が一定数を超えたら新しい対象への実行を止めるには？",
+        "choices": [
+          "同時実行数だけを絞る",
+          "同時実行数とエラーしきい値を組み合わせる",
+          "エラーしきい値だけを設定する",
+          "出力の保存先だけを変える"
+        ],
+        "correct": 1,
+        "reasons": [
+          "失敗数に応じた停止条件がありません。",
+          "並行度と追加実行の停止条件を別々に制御できます。",
+          "必要な並行度の上限を明示できません。",
+          "実行の制御条件は変わりません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/systems-manager/latest/userguide/running-automations-scale-controls.html"
+      },
+      {
+        "number": 32,
+        "category": "デプロイ・プロビジョニング・自動化",
+        "prompt": "社内の管理対象ノードについて、インストール済みソフトウェアの名称とバージョンを定期的に棚卸しします。適した収集機能は？",
+        "choices": [
+          "S3 Inventory",
+          "CloudTrail の管理イベントだけ",
+          "Systems Manager Inventory",
+          "EC2 のCPU使用率"
+        ],
+        "correct": 2,
+        "reasons": [
+          "S3オブジェクトの棚卸し用です。",
+          "APIの操作履歴だけではOS内の全ソフトを把握できません。",
+          "管理対象ノードからアプリケーションなどのメタデータを収集できます。",
+          "負荷からソフトのバージョンは分かりません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-inventory.html"
+      },
+      {
+        "number": 33,
+        "category": "デプロイ・プロビジョニング・自動化",
+        "prompt": "各部門のAWSアカウントと複数リージョンへ同じ監視基盤を展開し、後の変更も共通テンプレートから配布します。何を使いますか？",
+        "choices": [
+          "単一スタックの変更セットだけ",
+          "CloudFormation StackSets",
+          "一つのスタックの出力を表示するだけ",
+          "AWS Config の集約だけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "更新案を確認する機能で、複数環境の一括展開を管理しません。",
+          "複数のアカウントとリージョンを対象にスタックをまとめて管理できます。",
+          "出力の参照で他の環境にリソースは作られません。",
+          "設定を参照できますが、基盤を展開しません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/what-is-cfnstacksets.html"
+      },
+      {
+        "number": 34,
+        "category": "デプロイ・プロビジョニング・自動化",
+        "prompt": "CloudFormation で外部の初期設定が終わるまでスタック作成を待機させます。期限内に必要数の成功シグナルが届かなかった WaitCondition はどうなりますか？",
+        "choices": [
+          "失敗となり、標準の設定ではスタック作成がロールバックされる",
+          "無期限に待つ",
+          "成功として次へ進む",
+          "外部処理が自動で再実行される"
+        ],
+        "correct": 0,
+        "reasons": [
+          "待機条件を満たさないと作成が失敗し、通常のロールバック処理に進みます。",
+          "設定されたタイムアウトがあります。",
+          "成功には期限内の必要数のシグナルが必要です。",
+          "待機条件自体が外部の処理をやり直すわけではありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-waitcondition.html"
+      },
+      {
+        "number": 35,
+        "category": "セキュリティとコンプライアンス",
+        "prompt": "監査対象の S3 バケットで、今後、誰がどのオブジェクトを読み取ったか記録したいです。CloudTrail の証跡に追加する対象は？",
+        "choices": [
+          "バケットの管理イベントだけ",
+          "書き込みデータイベントだけ",
+          "コスト配分情報だけ",
+          "対象オブジェクトの読み取りデータイベント"
+        ],
+        "correct": 3,
+        "reasons": [
+          "バケットの設定変更とオブジェクトの読み取りは別です。",
+          "読み取り操作が含まれません。",
+          "請求用の集計から操作主体は分かりません。",
+          "GetObject などのオブジェクト操作を記録できます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html"
+      },
+      {
+        "number": 36,
+        "category": "セキュリティとコンプライアンス",
+        "prompt": "GuardDuty の同じ検出結果が繰り返し更新されています。初回の発生と直近の発生を区別して担当者へ引き継ぐには？",
+        "choices": [
+          "重大度だけを見る",
+          "検出結果のIDだけを記録する",
+          "最初と最後に観測された時刻と発生回数を確認する",
+          "コンソールを開いた時刻だけを残す"
+        ],
+        "correct": 2,
+        "reasons": [
+          "重要性の目安で、発生の時間幅を示しません。",
+          "識別には使えても時間経過は分かりません。",
+          "集約された事象の時間幅と繰り返しを把握できます。",
+          "担当者の確認時刻と事象の発生時刻は異なります。"
+        ],
+        "reference": "https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_findings-summary.html"
+      },
+      {
+        "number": 37,
+        "category": "セキュリティとコンプライアンス",
+        "prompt": "アカウントとバケットの両方に S3 ブロックパブリックアクセス設定があります。アカウント側で有効な制限をバケット側で無効にした場合、どのように評価されますか？",
+        "choices": [
+          "常にバケット側だけが優先される",
+          "最後に保存した設定だけが有効になる",
+          "両方の指定が異なるとすべて解除される",
+          "適用対象の設定を組み合わせ、より厳しい制限が効く"
+        ],
+        "correct": 3,
+        "reasons": [
+          "アカウントの保護設定も評価されます。",
+          "更新時刻による優先順位ではありません。",
+          "不一致によって保護が消えることはありません。",
+          "バケット側だけでアカウントの制限を緩めることはできません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+      },
+      {
+        "number": 38,
+        "category": "ネットワークとコンテンツ配信",
+        "prompt": "CloudFront で短時間しか保持したくない案内ページがあります。オリジンに max-age を設定しても、その値より長くキャッシュされる場合、まずどの下限を確認しますか？",
+        "choices": [
+          "キャッシュポリシーの最小TTL",
+          "DNSレコードのTTL",
+          "オリジンの接続タイムアウト",
+          "アクセスログの保存期間"
+        ],
+        "correct": 0,
+        "reasons": [
+          "最小TTLが指定した有効時間より長いと、下限が優先されます。",
+          "名前解決の保存期間です。",
+          "接続を待つ時間で、応答の保持時間ではありません。",
+          "記録の保持期間はページのキャッシュを変えません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html"
+      },
+      {
+        "number": 39,
+        "category": "ネットワークとコンテンツ配信",
+        "prompt": "Route 53 の同名・同種の加重レコードが2件あり、重みは1と3で両方正常です。重み1の宛先に対する期待値として適切なのは？",
+        "choices": [
+          "HTTP要求4件ごとに必ず1件届く",
+          "対象のDNS応答の約4分の1で選ばれる",
+          "重み3の宛先が停止した場合だけ選ばれる",
+          "重みの差に関係なく常に半分になる"
+        ],
+        "correct": 1,
+        "reasons": [
+          "DNS応答と個々のHTTP要求は一対一ではありません。",
+          "重みの合計に対する比率です。キャッシュなどで実際のHTTP要求比率は変わります。",
+          "待機系に限定する方式ではありません。",
+          "同じ割合になるのは重みが等しい場合です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resource-record-sets-values-weighted.html"
+      },
+      {
+        "number": 40,
+        "category": "ネットワークとコンテンツ配信",
+        "prompt": "VPC フローログで接続先ポートへの通信が ACCEPT ですが、利用者にはアプリのエラーが表示されます。報告できる範囲は？",
+        "choices": [
+          "注文の保存まで成功した",
+          "HTTP 200 が返ったと断定できる",
+          "記録した通信は許可されており、アプリの処理結果は別途確認が必要",
+          "利用者のログインが成功した"
+        ],
+        "correct": 2,
+        "reasons": [
+          "データベース処理の結果は含まれません。",
+          "ACCEPT はHTTPの応答コードではありません。",
+          "ネットワークの許可と業務処理の成功は異なります。",
+          "アプリの認証結果はフローログから判断できません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-records-examples.html"
       }
     ]
   }
