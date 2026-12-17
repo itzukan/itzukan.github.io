@@ -380,6 +380,386 @@ window.itzukanIpaEditions = {
           "まとめて通知する設定であり、期間を指定した抑制にはなりません。"
         ],
         "reference": "https://prometheus.io/docs/alerting/latest/alertmanager/"
+      },
+      {
+        "number": 21,
+        "category": "アラートとダッシュボード",
+        "prompt": "支店の回線断アラートが発火している間だけ、同じ支店の各端末の通信断通知を抑えたい。回線断の通知と他店の通知は残す。Alertmanager のどの機能を使うか。",
+        "choices": [
+          "Grouping",
+          "Silence",
+          "Inhibition",
+          "通知先の変更"
+        ],
+        "correct": 2,
+        "reasons": [
+          "複数の通知をまとめても、別の発火を条件に通知を抑えることはできません。",
+          "指定期間の抑制で、回線断の発火や解消には自動連動しません。",
+          "回線断を抑制元、端末の通信断を対象にし、支店ラベルの一致を条件にできます。",
+          "送信先の変更だけでは発火中に限った抑制にはなりません。"
+        ],
+        "reference": "https://prometheus.io/docs/alerting/latest/alertmanager/"
+      },
+      {
+        "number": 22,
+        "category": "オブザーバビリティの概念",
+        "prompt": "貸出サービスで、障害傾向の監視と、すべての貸出を漏れなく照合する台帳の両方が必要になった。Prometheus の特性に合う分担はどれか。",
+        "choices": [
+          "収集間隔を短くして台帳を廃止する",
+          "グラフの解像度を上げて個々の取引を復元する",
+          "アラート通知を取引の全件記録にする",
+          "集計値を監視し、個別の取引は業務台帳で管理する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "頻度を上げてもすべての取引の記録は保証できません。",
+          "集計値に含まれない取引の詳細は復元できません。",
+          "通知は定めた条件の成立を知らせる用途です。",
+          "時系列から傾向を追えますが、収集に欠落がないことまで保証する仕組みではありません。"
+        ],
+        "reference": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "number": 23,
+        "category": "オブザーバビリティの概念",
+        "prompt": "店舗サーバーの増減を管理システムが把握し、対応形式の対象一覧ファイルを更新する。変更のたびに Prometheus の主設定を書き換えず、対象を追随させたい。",
+        "choices": [
+          "ファイルベースのサービスディスカバリーを使う",
+          "static_configs に初回の一覧だけを書く",
+          "ダッシュボードの一覧を更新する",
+          "収集のタイムアウトを延ばす"
+        ],
+        "correct": 0,
+        "reasons": [
+          "file_sd_configs で参照した対象ファイルの変更を検出できます。",
+          "固定リストには後から追加された対象が反映されません。",
+          "表示対象を変えても収集先は登録されません。",
+          "待ち時間を変えても新しい対象は見つかりません。"
+        ],
+        "reference": "https://prometheus.io/docs/prometheus/latest/configuration/configuration/"
+      },
+      {
+        "number": 24,
+        "category": "オブザーバビリティの概念",
+        "prompt": "毎晩の集計が、本来の時刻に起動すらしなかった場合にも気付きたい。過去の成功記録が保持されているとき、特に役立つ指標はどれか。",
+        "choices": [
+          "最後に成功した処理の所要時間だけ",
+          "最後に正常終了した時刻",
+          "失敗した実行の累計だけ",
+          "直近の処理対象件数だけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "前回の処理が短くても今回の実行有無は分かりません。",
+          "成功が途切れた期間が分かり、失敗の記録が出ない未起動も検知できます。",
+          "起動しなければ失敗件数も増えない場合があります。",
+          "件数の値だけでは記録が古いか判断できません。"
+        ],
+        "reference": "https://prometheus.io/docs/practices/instrumentation/"
+      },
+      {
+        "number": 25,
+        "category": "Prometheusの基礎",
+        "prompt": "受注 API の3台を一つの収集ジョブに登録した。既定の付与ラベルを変更していない場合、3台に共通する収集ジョブ名と各対象のアドレスを示す組み合わせはどれか。",
+        "choices": [
+          "instance が共通名、job が対象アドレス",
+          "job が共通名、instance が対象アドレス",
+          "job が共通名、up が対象アドレス",
+          "instance が共通名、port が対象アドレス"
+        ],
+        "correct": 1,
+        "reasons": [
+          "二つの役割が逆です。",
+          "通常、instance は取得先のホストとポートで個々の対象を表します。",
+          "up は取得の成否を表すメトリクスです。",
+          "instance は対象ごとに異なり、port は標準の対象識別ラベルではありません。"
+        ],
+        "reference": "https://prometheus.io/docs/concepts/jobs_instances/"
+      },
+      {
+        "number": 26,
+        "category": "Prometheusの基礎",
+        "prompt": "あるジョブだけが標準の /metrics ではなく /stats でメトリクスを公開している。ホスト、ポート、通信方式は変えず、取得パスを指定する設定はどれか。",
+        "choices": [
+          "scheme",
+          "scrape_timeout",
+          "job_name",
+          "metrics_path"
+        ],
+        "correct": 3,
+        "reasons": [
+          "HTTP と HTTPS などの方式を指定します。",
+          "一回の取得で待つ時間です。",
+          "収集ジョブの識別名を指定します。",
+          "取得先 URL のパス部分を指定します。"
+        ],
+        "reference": "https://prometheus.io/docs/prometheus/latest/configuration/configuration/"
+      },
+      {
+        "number": 27,
+        "category": "Prometheusの基礎",
+        "prompt": "Prometheus の従来のテキスト公開形式で、requests_total がカウンターであることを機械が判別できるよう明示したい。正しい行はどれか。",
+        "choices": [
+          "# HELP requests_total counter",
+          "requests_total 1",
+          "# TYPE requests_total counter",
+          "# requests_total counter"
+        ],
+        "correct": 2,
+        "reasons": [
+          "説明文として扱われ、型の宣言にはなりません。",
+          "サンプルの値が1であることを示す行です。",
+          "最初のサンプルより前にメトリクス名と型を宣言します。",
+          "通常のコメントとして扱われます。"
+        ],
+        "reference": "https://prometheus.io/docs/instrumenting/exposition_formats/"
+      },
+      {
+        "number": 28,
+        "category": "Prometheusの基礎",
+        "prompt": "多くの画面が同じ重い集計式を使う。結果を定期的に計算し、新しい時系列として保存して表示に再利用したい。",
+        "choices": [
+          "アラートの通知先を追加する",
+          "記録ルールを定義する",
+          "画面を開くたびに元の式を実行する",
+          "取得間隔だけを短縮する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "通知先を増やしても集計結果の再利用にはなりません。",
+          "指定した式を定期評価し、結果を新しいメトリクス名で保存できます。",
+          "同じ計算が繰り返されます。",
+          "収集頻度を上げても事前集計は行われません。"
+        ],
+        "reference": "https://prometheus.io/docs/prometheus/latest/configuration/recording_rules/"
+      },
+      {
+        "number": 29,
+        "category": "PromQL",
+        "prompt": "現在と1週間前の在庫を比較する。評価時刻を変えず、1週間前の時点の値を参照するセレクターはどれか。",
+        "choices": [
+          "stock_items offset 1w",
+          "stock_items[1w]",
+          "stock_items - 7",
+          "max_over_time(stock_items[1w])"
+        ],
+        "correct": 0,
+        "reasons": [
+          "評価時刻から参照する時点を1週間前にずらします。",
+          "直近1週間のサンプル範囲を返します。",
+          "時刻ではなく在庫数から7を引きます。",
+          "1週間の最大値であり、特定時点の値とは限りません。"
+        ],
+        "reference": "https://prometheus.io/docs/prometheus/latest/querying/basics/"
+      },
+      {
+        "number": 30,
+        "category": "PromQL",
+        "prompt": "温度センサーの系列 room_temp が一本も存在しないときだけ、値1の要素を返したい。温度が0度で観測されている場合は対象外とする。",
+        "choices": [
+          "absent(room_temp)",
+          "room_temp == 0",
+          "room_temp == bool 0",
+          "sum(room_temp)"
+        ],
+        "correct": 0,
+        "reasons": [
+          "入力が空のときだけ値1の要素を返します。",
+          "観測値が0度の系列が対象になります。",
+          "存在する系列ごとに比較し、系列自体がなければ結果も空です。",
+          "存在する系列を合計する式で、欠落を1として返しません。"
+        ],
+        "reference": "https://prometheus.io/docs/prometheus/latest/querying/functions/"
+      },
+      {
+        "number": 31,
+        "category": "PromQL",
+        "prompt": "全店舗の現在の待ち件数を、店舗ごとに一つの系列で保持している。値はすべて異なる。件数の多い3店舗のラベルと値を残したい。",
+        "choices": [
+          "max(queue_size)",
+          "bottomk(3, queue_size)",
+          "topk(3, queue_size)",
+          "sort_desc(queue_size)"
+        ],
+        "correct": 2,
+        "reasons": [
+          "最大の値一つに集約されます。",
+          "件数が少ない側の3系列です。",
+          "上位3系列を元のラベル付きで返します。",
+          "降順になりますが4位以下も残ります。"
+        ],
+        "reference": "https://prometheus.io/docs/prometheus/latest/querying/operators/"
+      },
+      {
+        "number": 32,
+        "category": "PromQL",
+        "prompt": "累積カウンター jobs_total が直近の観測で100、108、3、9、1と推移した。resets(jobs_total[10m]) の対象がこの5点だけなら結果はいくつか。",
+        "choices": [
+          "0",
+          "1",
+          "5",
+          "2"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ゼロまで戻った観測値がなくても減少を検出できます。",
+          "最後の減少だけでなく区間全体を確認します。",
+          "サンプル数そのものではありません。",
+          "108から3、9から1の二度の減少をリセットと数えます。"
+        ],
+        "reference": "https://prometheus.io/docs/prometheus/latest/querying/functions/"
+      },
+      {
+        "number": 33,
+        "category": "PromQL",
+        "prompt": "給水タンクの残量を表すゲージ water_liters が10分前から減っている。範囲の先頭と末尾の差を区間全体へ外挿し、減少なら負の値で得たい。",
+        "choices": [
+          "increase(water_liters[10m])",
+          "delta(water_liters[10m])",
+          "idelta(water_liters[10m])",
+          "deriv(water_liters[10m])"
+        ],
+        "correct": 1,
+        "reasons": [
+          "カウンター向けで、減少をリセットとして扱います。",
+          "ゲージの差を指定区間に合わせて外挿します。",
+          "末尾の2点だけの差を使います。",
+          "線形回帰による毎秒の変化率を求めます。"
+        ],
+        "reference": "https://prometheus.io/docs/prometheus/latest/querying/functions/"
+      },
+      {
+        "number": 34,
+        "category": "計装とエクスポーター",
+        "prompt": "配送 API の処理時間を秒で記録する。推奨される基本単位と接尾辞を使い、名前から対象と単位が分かるものはどれか。",
+        "choices": [
+          "delivery_request_duration_ms",
+          "delivery_request_duration",
+          "delivery_request_duration_seconds",
+          "delivery_request_duration_bytes"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ミリ秒を示唆し、記録する秒と一致しません。",
+          "単位が分かりません。",
+          "対象を示す名前の末尾に基本単位の秒を付けています。",
+          "バイトはデータ量の単位です。"
+        ],
+        "reference": "https://prometheus.io/docs/practices/naming/"
+      },
+      {
+        "number": 35,
+        "category": "計装とエクスポーター",
+        "prompt": "画像変換の処理中件数をゲージで公開する。失敗して途中終了する場合も含め、実際の処理中件数に戻す計装はどれか。",
+        "choices": [
+          "開始時に1増やし、成否を問わず終了時に1減らす",
+          "開始時にだけ1増やす",
+          "成功した場合だけ1減らすようにして開始時に1増やす",
+          "一件完了するたびに必ず0にする"
+        ],
+        "correct": 0,
+        "reasons": [
+          "処理に入った数から終了済みの数を差し引けます。",
+          "完了しても値が減りません。",
+          "失敗した処理が残り続けます。",
+          "並行して動作中のほかの処理も消えてしまいます。"
+        ],
+        "reference": "https://prometheus.io/docs/practices/instrumentation/"
+      },
+      {
+        "number": 36,
+        "category": "計装とエクスポーター",
+        "prompt": "複数のサーバーを合わせた応答時間の95パーセンタイルを後から推定したい。従来型ヒストグラムとクライアント側で分位数を計算する Summary を比較する。",
+        "choices": [
+          "各サーバーの95パーセンタイルを単純平均する",
+          "個別の95パーセンタイルを足し合わせる",
+          "各サーバーの合計時間と件数だけを保存する",
+          "共通の境界でヒストグラムを記録し、境界ごとの分布を集計する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "個別の分位数の平均は全リクエストを合わせた分位数とは限りません。",
+          "分位数は件数のように加算できません。",
+          "平均は求められますが、分布の形は分かりません。",
+          "分布を合算すれば、全体の分位数をサーバー側で推定できます。"
+        ],
+        "reference": "https://prometheus.io/docs/practices/histograms/"
+      },
+      {
+        "number": 37,
+        "category": "計装とエクスポーター",
+        "prompt": "自社開発アプリの関数内部でしか分からない再計算回数を記録する。対応言語の公式ライブラリが利用できる。アプリ側で指標を定義して更新するために使うものはどれか。",
+        "choices": [
+          "Alertmanager の通知テンプレート",
+          "ダッシュボードの凡例",
+          "収集対象の自動検出",
+          "Prometheus クライアントライブラリ"
+        ],
+        "correct": 3,
+        "reasons": [
+          "通知の表示内容を組み立てる機能です。",
+          "既存データの表示を整える機能です。",
+          "取得先を見つけますが、関数内部の出来事を数える機能ではありません。",
+          "アプリ内でメトリクスを定義し、処理に合わせて更新できます。"
+        ],
+        "reference": "https://prometheus.io/docs/instrumenting/clientlibs/"
+      },
+      {
+        "number": 38,
+        "category": "アラートとダッシュボード",
+        "prompt": "アラートに担当者向けの説明文と手順書の URL を添えたい。通知の振り分けやアラートの識別には使わない。どこに記載するか。",
+        "choices": [
+          "labels",
+          "annotations",
+          "expr",
+          "for"
+        ],
+        "correct": 1,
+        "reasons": [
+          "アラートの識別や振り分けに使うため、変化する説明文には不向きです。",
+          "説明や手順書のリンクなどの補足情報に適しています。",
+          "発火を判定する式の欄です。",
+          "条件の継続時間を指定する欄です。"
+        ],
+        "reference": "https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/"
+      },
+      {
+        "number": 39,
+        "category": "アラートとダッシュボード",
+        "prompt": "同じ内容のアラートが未解決のまま続く。初回の通知に成功した後、内容に変化がない場合の再通知間隔を決める Alertmanager の設定はどれか。",
+        "choices": [
+          "group_wait",
+          "group_by",
+          "repeat_interval",
+          "receiver"
+        ],
+        "correct": 2,
+        "reasons": [
+          "新しいグループの初回通知を待つ時間です。",
+          "まとめる基準となるラベルを指定します。",
+          "同じ通知を繰り返すまでの間隔です。実際の判定はグループの通知周期にも依存します。",
+          "通知の宛先を指定します。"
+        ],
+        "reference": "https://prometheus.io/docs/alerting/latest/configuration/"
+      },
+      {
+        "number": 40,
+        "category": "アラートとダッシュボード",
+        "prompt": "夜間に担当者を呼び出す通知を見直す。利用者への影響があり、すぐ対処できる症状に絞る方針に最も合うのはどれか。",
+        "choices": [
+          "決済失敗率が基準を超えて続き、当番が切り戻しを判断できる",
+          "予定された集計の間だけ CPU 使用率が高いが応答は正常",
+          "定時バックアップが予定どおり成功した",
+          "翌月の容量計画に使う週次統計が完成した"
+        ],
+        "correct": 0,
+        "reasons": [
+          "サービスの異常と当番が実行できる対応が結び付いています。",
+          "想定内の負荷だけでは緊急対応の根拠が弱いです。",
+          "正常完了の記録であり、呼び出しは不要です。",
+          "計画作業向けの情報で、即時対応を求める症状ではありません。"
+        ],
+        "reference": "https://prometheus.io/docs/practices/alerting/"
       }
     ]
   }
