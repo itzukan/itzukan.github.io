@@ -1520,6 +1520,386 @@ window.itzukanIpaEditions = {
           "記録する割合を変えても属性の新旧対応は分かりません。"
         ],
         "reference": "https://opentelemetry.io/docs/specs/otel/schemas/"
+      },
+      {
+        "number": 81,
+        "category": "OpenTelemetry APIとSDK",
+        "prompt": "別プロセスから届いた有効な親の SpanContext を Propagator で抽出し、受信側で子スパンを作った。抽出した親と、新しい子自身の SpanContext の IsRemote はそれぞれどうなるか。",
+        "choices": [
+          "親も子も true",
+          "親は true、子は false",
+          "親は false、子は true",
+          "親も子も false"
+        ],
+        "correct": 1,
+        "reasons": [
+          "受信側で作った子自身にはリモートの印は引き継がれません。",
+          "抽出した親はリモート由来で、子自身のコンテキストはローカルで生成されます。",
+          "抽出された側とローカル生成の側が逆です。",
+          "別プロセスから伝搬して抽出された親の値は true です。"
+        ],
+        "reference": "https://opentelemetry.io/docs/specs/otel/trace/api/"
+      },
+      {
+        "number": 82,
+        "category": "オブザーバビリティの基礎",
+        "prompt": "決済画面で「月間の表示のうち、2秒以内に完了する割合を99%以上にする」と決めた。この目標全体を何と呼ぶか。",
+        "choices": [
+          "SLI",
+          "Span",
+          "Trace ID",
+          "SLO"
+        ],
+        "correct": 3,
+        "reasons": [
+          "実測する割合が指標で、達成目標とは区別します。",
+          "個別処理の作業単位です。",
+          "一連の処理を識別する値です。",
+          "指標に期間と達成水準を定めたサービス目標です。"
+        ],
+        "reference": "https://opentelemetry.io/docs/concepts/observability-primer/"
+      },
+      {
+        "number": 83,
+        "category": "オブザーバビリティの基礎",
+        "prompt": "注文処理で二つの子スパンが同時に始まり、各80ミリ秒、親は開始から終了まで100ミリ秒だった。利用者の待ち時間に最も近い、親の処理時間はどれか。",
+        "choices": [
+          "100ミリ秒",
+          "160ミリ秒",
+          "260ミリ秒",
+          "20ミリ秒"
+        ],
+        "correct": 0,
+        "reasons": [
+          "親自身の開始から終了までを使います。",
+          "子が並行する時間を二重に数えています。",
+          "親に含まれる子の時間をさらに加えています。",
+          "子が動いていない時間だけを求めています。"
+        ],
+        "reference": "https://opentelemetry.io/docs/concepts/signals/traces/"
+      },
+      {
+        "number": 84,
+        "category": "オブザーバビリティの基礎",
+        "prompt": "注文ごとに異なる番号をメトリクスの属性にすると系列数が急増した。配送方法別の件数だけが必要な場合、適した属性はどれか。",
+        "choices": [
+          "注文番号",
+          "トレースID",
+          "宅配・店頭受取などの配送方法",
+          "注文の正確な発生時刻"
+        ],
+        "correct": 2,
+        "reasons": [
+          "注文単位の系列が増え続けます。",
+          "処理ごとに異なる値で分割されます。",
+          "少数の区分に集約でき、必要な比較ができます。",
+          "時刻ごとに分かれ、配送方法も判別できません。"
+        ],
+        "reference": "https://opentelemetry.io/docs/concepts/signals/metrics/"
+      },
+      {
+        "number": 85,
+        "category": "オブザーバビリティの基礎",
+        "prompt": "外部通信を伴わず同一プロセスで動く画像の縮小処理をスパンにする。適切な SpanKind はどれか。",
+        "choices": [
+          "CLIENT",
+          "INTERNAL",
+          "SERVER",
+          "CONSUMER"
+        ],
+        "correct": 1,
+        "reasons": [
+          "別のサービスに要求する側を表します。",
+          "プロセス境界を越えない内部処理です。",
+          "外部からの要求を受ける側です。",
+          "配送されたメッセージなどを受け取る処理です。"
+        ],
+        "reference": "https://opentelemetry.io/docs/concepts/signals/traces/"
+      },
+      {
+        "number": 86,
+        "category": "OpenTelemetry APIとSDK",
+        "prompt": "スパン開始後に処理の正式名称が確定した。記録中のスパンを維持したまま名前だけを改める操作はどれか。",
+        "choices": [
+          "AddEvent",
+          "SetStatus",
+          "End",
+          "UpdateName"
+        ],
+        "correct": 3,
+        "reasons": [
+          "時点を示す記録が追加され、名前は変わりません。",
+          "結果の状態を設定する操作です。",
+          "スパンの記録を終了します。",
+          "既存スパンの操作名を更新します。"
+        ],
+        "reference": "https://opentelemetry.io/docs/specs/otel/trace/api/"
+      },
+      {
+        "number": 87,
+        "category": "OpenTelemetry APIとSDK",
+        "prompt": "一時的な Context を Attach した後、同じ実行単位で以前の Context に戻したい。Detach に渡すものはどれか。",
+        "choices": [
+          "現在の Trace ID",
+          "以前のスパン名",
+          "対応する Attach が返した Token",
+          "新しい属性キー"
+        ],
+        "correct": 2,
+        "reasons": [
+          "トレース識別子に切り替えの履歴はありません。",
+          "名前は復元のための識別子ではありません。",
+          "切り替えと復元を対応付けます。",
+          "値の検索用で、切り替えを取り消せません。"
+        ],
+        "reference": "https://opentelemetry.io/docs/specs/otel/context/"
+      },
+      {
+        "number": 88,
+        "category": "OpenTelemetry APIとSDK",
+        "prompt": "二つのモジュールで Context に保存した同じ値を読み書きする。キー名を同じにしても値が取れない。言語に依存しにくい設計はどれか。",
+        "choices": [
+          "読むたびに同名のキーを生成する",
+          "一度生成したキーを両方で共有する",
+          "名前を大文字に統一して毎回生成する",
+          "値を読む前に空の Context に置き換える"
+        ],
+        "correct": 1,
+        "reasons": [
+          "同名でも別のキーになり得ます。",
+          "同じキーで保存と検索を行えます。",
+          "表記を統一してもキーの同一性は保証されません。",
+          "保存先の Context を参照できなくなります。"
+        ],
+        "reference": "https://opentelemetry.io/docs/specs/otel/context/"
+      },
+      {
+        "number": 89,
+        "category": "OpenTelemetry APIとSDK",
+        "prompt": "単位は別途指定する。OpenTelemetry の計器名の構文に合うのはどれか。",
+        "choices": [
+          "cart.items_2",
+          "2cart.items",
+          "cart items",
+          "_cart.items"
+        ],
+        "correct": 0,
+        "reasons": [
+          "英字で始まり、ピリオドや下線、数字を含められます。",
+          "先頭が数字です。",
+          "途中に空白があります。",
+          "先頭が英字ではありません。"
+        ],
+        "reference": "https://opentelemetry.io/docs/specs/otel/metrics/api/"
+      },
+      {
+        "number": 90,
+        "category": "OpenTelemetry APIとSDK",
+        "prompt": "同じ Meter に Requests と requests という名前だけが違う計器を用意した。別々の計器名として扱えるか。",
+        "choices": [
+          "大文字と小文字だけでは区別できない",
+          "先頭の文字だけは区別できる",
+          "常に二つの異なる名前になる",
+          "どちらも構文上無効になる"
+        ],
+        "correct": 0,
+        "reasons": [
+          "計器名の比較は大文字小文字を区別しません。",
+          "先頭にも同じ比較規則が適用されます。",
+          "表記差だけで別名にすることはできません。",
+          "英字で始まる両方の表記は有効です。"
+        ],
+        "reference": "https://opentelemetry.io/docs/specs/otel/metrics/api/"
+      },
+      {
+        "number": 91,
+        "category": "OpenTelemetry APIとSDK",
+        "prompt": "在庫切れ通知を構造化ログにする。商品ごとに本文が違っても、同種のイベントを共通の型名で識別する専用フィールドはどれか。",
+        "choices": [
+          "Body",
+          "SeverityNumber",
+          "EventName",
+          "SpanId"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ログの本文や構造化された内容です。",
+          "重大度の数値です。",
+          "イベントの種類を示す名前を記録できます。",
+          "個別処理を表す識別子です。"
+        ],
+        "reference": "https://opentelemetry.io/docs/specs/otel/logs/data-model/"
+      },
+      {
+        "number": 92,
+        "category": "OpenTelemetry APIとSDK",
+        "prompt": "開始時刻が12時00分00秒250、終了時刻が同じ秒の910ミリ秒だった。スパンの Duration に相当する値はどれか。",
+        "choices": [
+          "910ミリ秒",
+          "250ミリ秒",
+          "1160ミリ秒",
+          "660ミリ秒"
+        ],
+        "correct": 3,
+        "reasons": [
+          "秒の先頭から終了までの時間です。",
+          "秒の先頭から開始までの時間です。",
+          "時刻の端数を足しても経過時間にはなりません。",
+          "終了時刻から開始時刻を引きます。"
+        ],
+        "reference": "https://opentelemetry.io/docs/specs/otel/trace/api/"
+      },
+      {
+        "number": 93,
+        "category": "OpenTelemetry APIとSDK",
+        "prompt": "完了した注文の累計を記録する。アプリが注文の完了ごとにその場で1を加算し、返品は別集計にする。適した同期計器はどれか。",
+        "choices": [
+          "ObservableCounter",
+          "Counter",
+          "Gauge",
+          "Histogram"
+        ],
+        "correct": 1,
+        "reasons": [
+          "収集時に累計を観測する非同期型です。",
+          "減少しない増分を事象ごとに記録します。",
+          "その時点の値を記録するため、1の記録を累積しません。",
+          "値の分布を調べる計器で、単純な累計には余分な集計を伴います。"
+        ],
+        "reference": "https://opentelemetry.io/docs/specs/otel/metrics/api/"
+      },
+      {
+        "number": 94,
+        "category": "OpenTelemetry Collector",
+        "prompt": "配布予定の Collector 設定を、受信を開始せずに構成として検査したい。適切な機能はどれか。",
+        "choices": [
+          "debug Exporter",
+          "batch Processor",
+          "validate サブコマンド",
+          "OTLP Receiver"
+        ],
+        "correct": 2,
+        "reasons": [
+          "実際に流れるテレメトリーを確認するための出力先です。",
+          "データをまとめる処理です。",
+          "指定した設定ファイルの妥当性を検査します。",
+          "送信元からデータを受信します。"
+        ],
+        "reference": "https://opentelemetry.io/docs/collector/configuration/"
+      },
+      {
+        "number": 95,
+        "category": "OpenTelemetry Collector",
+        "prompt": "アプリと Collector を一対一で配置している。アプリの複製数を大幅に増やすときに見積もるべき、この構成固有の負担はどれか。",
+        "choices": [
+          "複製に伴って増える Collector のメモリ使用量",
+          "全アプリが一台の中央 Collector に集中する負荷",
+          "必ず必要になる外部負荷分散装置の数",
+          "複製ごとに必要な別形式の計装API"
+        ],
+        "correct": 0,
+        "reasons": [
+          "各複製に付随するプロセスの資源も必要です。",
+          "一対一配置だけでは中央への集中は決まりません。",
+          "同居する Collector への転送に外部装置は必須ではありません。",
+          "同じアプリの複製でAPIを変える必要はありません。"
+        ],
+        "reference": "https://opentelemetry.io/docs/collector/deployment/agent/"
+      },
+      {
+        "number": 96,
+        "category": "OpenTelemetry Collector",
+        "prompt": "同じ名前と属性の累積メトリクスを独立した二つのゲートウェイが別々に集計し、同一系列に書き込んでいる。単一書き手の原則に沿う変更はどれか。",
+        "choices": [
+          "両方の送信間隔を同じにする",
+          "両方の送信を圧縮する",
+          "両方のバッチを小さくする",
+          "系列ごとに集計を担当するゲートウェイを一つに決める"
+        ],
+        "correct": 3,
+        "reasons": [
+          "同じ時刻でも書き手は二つです。",
+          "転送量が変わるだけです。",
+          "送信単位を変えても集計元は分かれたままです。",
+          "一つの系列の累積値を一か所で管理できます。"
+        ],
+        "reference": "https://opentelemetry.io/docs/collector/deployment/gateway/"
+      },
+      {
+        "number": 97,
+        "category": "OpenTelemetry Collector",
+        "prompt": "アプリのログの重大度は変えず、Collector 自身の内部ログだけを詳細化したい。変更対象はどれか。",
+        "choices": [
+          "アプリの SeverityText",
+          "service.telemetry.metrics の level",
+          "traces 経路のサンプリング率",
+          "service.telemetry.logs の level"
+        ],
+        "correct": 3,
+        "reasons": [
+          "転送対象のログに含まれる値です。",
+          "内部メトリクスの出力量に関する設定です。",
+          "トレースの記録割合を調整するものです。",
+          "Collector が自ら出力するログの粒度を調整します。"
+        ],
+        "reference": "https://opentelemetry.io/docs/collector/internal-telemetry/"
+      },
+      {
+        "number": 98,
+        "category": "OpenTelemetry Collector",
+        "prompt": "Collector の内部メトリクスは取得できているが、詳細レベルでのみ提供される統計も収集したい。何を変更するか。",
+        "choices": [
+          "内部ログの level を debug にする",
+          "内部メトリクスの level を detailed にする",
+          "メトリクスの収集間隔だけを短くする",
+          "アプリのトレースを全件記録する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ログの詳細度だけが変わります。",
+          "出力する内部指標の範囲を広げます。",
+          "出力されていない指標は増えません。",
+          "アプリの記録率では内部指標を選べません。"
+        ],
+        "reference": "https://opentelemetry.io/docs/collector/internal-telemetry/"
+      },
+      {
+        "number": 99,
+        "category": "パイプラインの保守とデバッグ",
+        "prompt": "設定ファイルを順に合成したところ、先のファイルにあった processors の定義が消えた。後のファイルでは processors キーの値が空欄だった。上書きを避ける確実な修正はどれか。",
+        "choices": [
+          "空欄を明示的な null にする",
+          "キーの直後にコメントだけを入れる",
+          "後のファイルから不要な processors キーを省く",
+          "先の定義を名前順に並べる"
+        ],
+        "correct": 2,
+        "reasons": [
+          "同じく前の定義を消し得ます。",
+          "コメントは設定値にならず空欄のままです。",
+          "空欄が null と解釈されて前の値を消すのを防ぎます。",
+          "後からの上書きには影響しません。"
+        ],
+        "reference": "https://opentelemetry.io/docs/collector/troubleshooting/"
+      },
+      {
+        "number": 100,
+        "category": "パイプラインの保守とデバッグ",
+        "prompt": "検証環境で Collector 内の処理を調べている。通常ログに出ていない内部スパンのエラーを診断用ページで確認できる拡張はどれか。",
+        "choices": [
+          "zPages",
+          "debug Exporter",
+          "batch Processor",
+          "OTLP Receiver"
+        ],
+        "correct": 0,
+        "reasons": [
+          "実行中の内部トレースやエラーを調べられます。",
+          "経路を流れる受信データの出力用です。",
+          "送信前の取りまとめを行います。",
+          "データ受信用で、診断ページは提供しません。"
+        ],
+        "reference": "https://opentelemetry.io/docs/collector/troubleshooting/"
       }
     ]
   }
