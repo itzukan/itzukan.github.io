@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "トリガーの条件をリセットすることにはなりません。"
         ],
         "reference": "https://argoproj.github.io/argo-events/sensors/trigger-conditions/"
+      },
+      {
+        "number": 61,
+        "category": "Argo Workflows",
+        "prompt": "画像の展開と加工を別の Pod で順番に行う。動的なストレージ確保が利用でき、実行ごとに専用の PVC を作って両ステップで共有したい。どの構成が合うか。",
+        "choices": [
+          "各 Pod に独立した emptyDir を用意する",
+          "両方の作業ディレクトリのパスだけをそろえる",
+          "毎回同じ既存 PVC を全実行で使う",
+          "volumeClaimTemplates で PVC を要求し両ステップに同じボリュームをマウントする"
+        ],
+        "correct": 3,
+        "reasons": [
+          "別の Pod の emptyDir は共有されません。",
+          "パスだけでは保存領域は共有されません。",
+          "実行ごとに独立した PVC を確保する条件を満たしません。",
+          "Workflow ごとに確保した領域をその実行の複数ステップから利用できます。"
+        ],
+        "reference": "https://argo-workflows.readthedocs.io/en/stable/walk-through/volumes/"
+      },
+      {
+        "number": 62,
+        "category": "Argo Workflows",
+        "prompt": "複数のテンプレートで、実行時に一度だけ指定した集計対象月を共通利用したい。Workflow の arguments.parameters に month を定義した。どの参照が適切か。",
+        "choices": [
+          "workflow.name",
+          "workflow.parameters.month",
+          "workflow.status",
+          "inputs.parameters.month と書くだけで自動継承する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "実行の名前であり対象月ではありません。",
+          "ワークフロー全体の引数を名前で参照します。",
+          "実行の成否などを示します。",
+          "テンプレートの入力として使う場合は引数の受け渡しが必要です。"
+        ],
+        "reference": "https://argo-workflows.readthedocs.io/en/stable/walk-through/parameters/"
+      },
+      {
+        "number": 63,
+        "category": "Argo Workflows",
+        "prompt": "Argo Workflows の script テンプレートが標準出力に短い集計値だけを書いた。ファイルや出力パラメーターを別途定義せず、後続ステップから取得できる出力はどれか。",
+        "choices": [
+          "outputs.result",
+          "outputs.exitCode",
+          "inputs.parameters",
+          "workflow.duration"
+        ],
+        "correct": 0,
+        "reasons": [
+          "スクリプトの標準出力が結果として取得されます。",
+          "終了コードは処理の成否などを示し、印字した値とは異なります。",
+          "処理の前に渡す入力です。",
+          "処理の経過時間です。"
+        ],
+        "reference": "https://argo-workflows.readthedocs.io/en/stable/walk-through/scripts-and-results/"
+      },
+      {
+        "number": 64,
+        "category": "Argo Workflows",
+        "prompt": "終了ハンドラーでワークフロー全体の成功と失敗に応じて通知文を変えたい。分岐に使う組み込みの値はどれか。",
+        "choices": [
+          "workflow.name",
+          "workflow.duration",
+          "workflow.status",
+          "workflow.parameters.month"
+        ],
+        "correct": 2,
+        "reasons": [
+          "実行を識別しますが成否は分かりません。",
+          "所要時間だけでは成否を判断できません。",
+          "終了時の実行結果を参照できます。",
+          "利用者が指定した対象月で、処理結果ではありません。"
+        ],
+        "reference": "https://argo-workflows.readthedocs.io/en/stable/walk-through/exit-handlers/"
+      },
+      {
+        "number": 65,
+        "category": "Argo Workflows",
+        "prompt": "DAG の検品タスクは when の条件が偽のため実行されなかった。この場合だけ代替処理を起動したい。拡張依存条件で見る結果はどれか。",
+        "choices": [
+          "Omitted",
+          "Failed",
+          "Succeeded",
+          "Skipped"
+        ],
+        "correct": 3,
+        "reasons": [
+          "depends の条件が成立しなかった状態です。",
+          "実行した処理が失敗した場合です。",
+          "実行して成功した状態です。",
+          "when の条件が成立しなかった状態です。"
+        ],
+        "reference": "https://argo-workflows.readthedocs.io/en/stable/enhanced-depends-logic/"
+      },
+      {
+        "number": 66,
+        "category": "Argo Workflows",
+        "prompt": "DAG で複数店舗のデータをループ取得する。全店舗の成功を必須とせず、成功した店舗が一つ以上あれば速報を作る。このループタスクに対する依存条件はどれか。",
+        "choices": [
+          "AllFailed",
+          "AnySucceeded",
+          "Skipped",
+          "Omitted"
+        ],
+        "correct": 1,
+        "reasons": [
+          "すべて失敗した場合の条件です。",
+          "ループ内で少なくとも一つ成功したことを表します。",
+          "条件によって実行されなかった状態です。",
+          "依存条件を満たさず省かれた状態です。"
+        ],
+        "reference": "https://argo-workflows.readthedocs.io/en/stable/enhanced-depends-logic/"
+      },
+      {
+        "number": 67,
+        "category": "Argo Workflows",
+        "prompt": "既存の DAG の一つのタスクだけで、同じ名前空間の WorkflowTemplate にある変換テンプレートを呼びたい。どこに参照を書くか。",
+        "choices": [
+          "Workflow 全体の workflowTemplateRef だけ",
+          "そのタスクの dependencies",
+          "そのタスクの templateRef",
+          "Workflow の onExit"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ワークフロー全体を参照するため、個別のタスクを指定できません。",
+          "実行前に待つタスクを表します。",
+          "外部定義の名前と使いたいテンプレートを指定できます。",
+          "通常処理の途中ではなく終了時の処理になります。"
+        ],
+        "reference": "https://argo-workflows.readthedocs.io/en/stable/workflow-templates/"
+      },
+      {
+        "number": 68,
+        "category": "Argo CD",
+        "prompt": "Argo CD の Application を削除するとき、管理している PVC だけは引き続き保管したい。PVC に指定する同期オプションはどれか。",
+        "choices": [
+          "PruneLast=true",
+          "CreateNamespace=true",
+          "Validate=false",
+          "Delete=false"
+        ],
+        "correct": 3,
+        "reasons": [
+          "同期時の削除順を調整するものです。",
+          "宛先の名前空間を作成する設定です。",
+          "適用時の検証に関する指定です。",
+          "アプリ削除に伴うリソース削除から対象を外します。"
+        ],
+        "reference": "https://argo-cd.readthedocs.io/en/stable/user-guide/sync-options/"
+      },
+      {
+        "number": 69,
+        "category": "Argo CD",
+        "prompt": "Git の整理で重要なリソースの定義が消えても、通常同期で削除する前に担当者の確認を求めたい。確認後は削除できるようにする。適切な指定はどれか。",
+        "choices": [
+          "Prune=confirm",
+          "Prune=false",
+          "PruneLast=true",
+          "Delete=confirm"
+        ],
+        "correct": 0,
+        "reasons": [
+          "同期時の削除に明示的な承認を要求します。",
+          "削除を抑止する指定で、承認待ちにはなりません。",
+          "削除の順序を変えるだけです。",
+          "Application 自体を削除する場合の確認です。"
+        ],
+        "reference": "https://argo-cd.readthedocs.io/en/stable/user-guide/sync-options/"
+      },
+      {
+        "number": 70,
+        "category": "Argo CD",
+        "prompt": "別の Argo CD Application がすでに管理している同じリソースを、誤って新しいアプリにも含めた。この競合を検出したら同期を失敗させたい。適切な設定はどれか。",
+        "choices": [
+          "FailOnSharedResource=true",
+          "ApplyOutOfSyncOnly=true",
+          "PruneLast=true",
+          "CreateNamespace=true"
+        ],
+        "correct": 0,
+        "reasons": [
+          "他のアプリの管理対象との重複を同期失敗として扱います。",
+          "差分の有無で対象を絞る設定です。",
+          "不要なリソースを削除する順序の設定です。",
+          "名前空間の有無に対応する設定です。"
+        ],
+        "reference": "https://argo-cd.readthedocs.io/en/stable/user-guide/sync-options/"
+      },
+      {
+        "number": 71,
+        "category": "Argo CD",
+        "prompt": "担当者が Argo CD の画面で一つの Deployment だけを選択して同期した。通常の全体同期で動く PreSync ジョブが今回は起動しなかった。まず考えるべき理由はどれか。",
+        "choices": [
+          "PreSync は初回の配布でしか動かない",
+          "PreSync は同期成功後にだけ動く",
+          "個別リソースの選択同期ではフックが実行されない",
+          "Deployment はフックを含むアプリで扱えない"
+        ],
+        "correct": 2,
+        "reasons": [
+          "通常の全体同期では次回以降も使用できます。",
+          "成功後のフックは PostSync です。",
+          "フックが必要な処理では全体同期との違いに注意します。",
+          "リソースの種類に起因する制限ではありません。"
+        ],
+        "reference": "https://argo-cd.readthedocs.io/en/stable/user-guide/sync-waves/"
+      },
+      {
+        "number": 72,
+        "category": "Argo CD",
+        "prompt": "複数の取得元を使うように Application を変更した。新しい sources 一覧と旧来の単数形の source が両方残っている。どの定義が使われるか。",
+        "choices": [
+          "source だけ",
+          "sources の一覧だけ",
+          "source を一覧の先頭に自動追加する",
+          "更新時刻の新しい方だけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "複数形の指定が優先されます。",
+          "複数形が指定されると単数形は無視されます。",
+          "単数形は一覧へ追加されません。",
+          "フィールドごとの更新時刻で決まりません。"
+        ],
+        "reference": "https://argo-cd.readthedocs.io/en/stable/user-guide/multiple_sources/"
+      },
+      {
+        "number": 73,
+        "category": "Argo CD",
+        "prompt": "Argo CD の宛先は team-a。マニフェストに名前空間の指定がない Service と、team-b を明示した ConfigMap がある。両方の宛先が許可され追加の変換もない。配置先は順にどこか。",
+        "choices": [
+          "両方 team-a",
+          "両方 team-b",
+          "default と team-b",
+          "team-a と team-b"
+        ],
+        "correct": 3,
+        "reasons": [
+          "明示した team-b まで上書きするわけではありません。",
+          "ConfigMap の指定は Service に伝わりません。",
+          "Service にはアプリの宛先が使われます。",
+          "宛先の既定値は名前空間の指定がない対象に使われます。"
+        ],
+        "reference": "https://argo-cd.readthedocs.io/en/stable/user-guide/application-specification/"
+      },
+      {
+        "number": 74,
+        "category": "Argo CD",
+        "prompt": "自動同期の再試行を待つ間に、追跡中のブランチへ修正版が入った。再試行の際に新しい版を取り込めるようにする設定はどれか。",
+        "choices": [
+          "再試行回数だけを増やす",
+          "同期ウェーブの番号を下げる",
+          "syncPolicy.retry.refresh を true にする",
+          "履歴保持数を増やす"
+        ],
+        "correct": 2,
+        "reasons": [
+          "回数を変えるだけでは版の更新を指定できません。",
+          "反映順序の変更です。",
+          "再試行中に新しいリビジョンを反映できます。",
+          "過去の版の保存数が変わります。"
+        ],
+        "reference": "https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/"
+      },
+      {
+        "number": 75,
+        "category": "Argo Rollouts",
+        "prompt": "Blue-Green 配布で候補版への検証リクエストの成功率を測り、合格してから一般利用者の通信を切り替えたい。分析の指定先はどれか。",
+        "choices": [
+          "prePromotionAnalysis",
+          "postPromotionAnalysis",
+          "scaleDownDelaySeconds",
+          "previewReplicaCount"
+        ],
+        "correct": 0,
+        "reasons": [
+          "通信を切り替える前の品質判定です。",
+          "切り替えた後に分析します。",
+          "旧版の台数を減らすまでの猶予です。",
+          "検証用の台数で、成否を判定しません。"
+        ],
+        "reference": "https://argo-rollouts.readthedocs.io/en/stable/features/bluegreen/"
+      },
+      {
+        "number": 76,
+        "category": "Argo Rollouts",
+        "prompt": "Blue-Green 配布で一般利用者の通信を新版へ切り替えた直後、postPromotionAnalysis が Failed になった。旧安定版はまだ稼働中である。通信はどうなるか。",
+        "choices": [
+          "新版に固定して分析結果だけ残す",
+          "昇格処理を中止して旧安定版へ戻す",
+          "必ず新旧に半分ずつ流す",
+          "両方への通信を停止する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "通常の判定に使う分析なので配布に影響します。",
+          "切り替え後の分析失敗時には以前の安定版へ通信を戻します。",
+          "均等配分はこの失敗時の動作ではありません。",
+          "旧安定版へ戻すため両方は停止しません。"
+        ],
+        "reference": "https://argo-rollouts.readthedocs.io/en/stable/features/bluegreen/"
+      },
+      {
+        "number": 77,
+        "category": "Argo Rollouts",
+        "prompt": "配布中の品質分析で、成功率を1分ごとに合計5回測りたい。途中終了条件には該当しない。メトリクスの設定はどれか。",
+        "choices": [
+          "interval が5分、count が1",
+          "interval が1分、count が5",
+          "initialDelay が1分、count が5だけ",
+          "interval が1分、failureLimit が5だけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "測定が1回だけです。",
+          "測定間隔と測定回数を指定します。",
+          "最初の待ち時間は測定間隔ではありません。",
+          "失敗の許容条件と測定回数は別です。"
+        ],
+        "reference": "https://argo-rollouts.readthedocs.io/en/stable/features/analysis/"
+      },
+      {
+        "number": 78,
+        "category": "Argo Events",
+        "prompt": "Argo Events で、届いた注文イベントのデータ本体にある注文番号を Workflow の引数へ渡したい。パラメーターの取得元で本体の項目を指定するのはどれか。",
+        "choices": [
+          "contextKey",
+          "dest",
+          "dependencyName だけ",
+          "dataKey"
+        ],
+        "correct": 3,
+        "reasons": [
+          "イベントの識別情報などのコンテキストを参照します。",
+          "取得元ではなく書き込み先を指定します。",
+          "どの依存イベントを使うかは決まりますが項目を選べません。",
+          "イベントデータ内の値を選択します。"
+        ],
+        "reference": "https://argoproj.github.io/argo-events/tutorials/02-parameterization/"
+      },
+      {
+        "number": 79,
+        "category": "Argo Events",
+        "prompt": "通知用の引数にイベントの任意項目である支店名を渡している。項目がない場合も通知を行い「支店未指定」と表示したい。どの設定が合うか。",
+        "choices": [
+          "支店名がないイベントをフィルターで除外する",
+          "dest を支店未指定に変更する",
+          "パラメーター取得元の value に既定値を置く",
+          "イベントの再送回数を増やす"
+        ],
+        "correct": 2,
+        "reasons": [
+          "通知自体が行われません。",
+          "値ではなく書き込み先が変わります。",
+          "指定したキーから値を取得できない場合の代替値になります。",
+          "欠けている支店名を補えません。"
+        ],
+        "reference": "https://argoproj.github.io/argo-events/tutorials/02-parameterization/"
+      },
+      {
+        "number": 80,
+        "category": "Argo Events",
+        "prompt": "商品コードが文字列で届く。先頭が JP- で、その後に数字が3桁だけ続くコードを Sensor で選びたい。どの判定が適切か。",
+        "choices": [
+          "文字列のデータフィルターで先頭から末尾までの形式を正規表現で指定する",
+          "JP- を含むかだけを確認する",
+          "コード全体を数値として比較する",
+          "コードの項目が存在することだけを確認する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "接頭辞と数字の桁数の両方を確認できます。",
+          "先頭位置と数字の桁数を確認できません。",
+          "英字を含む文字列の形式を判別できません。",
+          "値の書式までは確認できません。"
+        ],
+        "reference": "https://argoproj.github.io/argo-events/sensors/filters/data/"
       }
     ]
   }
