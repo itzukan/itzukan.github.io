@@ -1520,6 +1520,386 @@ window.itzukanIpaEditions = {
           "読み上げ利用時の体験を検証できません。"
         ],
         "reference": "https://cloud.google.com/responsible-ai"
+      },
+      {
+        "number": 81,
+        "category": "生成AIの出力改善",
+        "prompt": "問い合わせへの返信案を作る指示文を改訂しました。同じ問い合わせに対する新旧の返信案のうち、どちらが次の手続きを分かりやすく伝えるか直接比較したい。適した評価方法は？",
+        "choices": [
+          "生成時間の平均を比べる",
+          "新しい返信案だけに点数を付ける",
+          "新旧の返信案を対にし、共通の基準で優劣や同点を判定する",
+          "文字数が少ない方を必ず選ぶ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "処理速度から説明の分かりやすさは判断できません。",
+          "旧版との比較結果が得られません。",
+          "同じ入力に対する二つの出力を評価基準に沿って比較するペア評価です。",
+          "必要な手順が抜けて短くなっている可能性があります。"
+        ],
+        "reference": "https://docs.cloud.google.com/gemini/platform/models/eval-python-sdk/determine-eval"
+      },
+      {
+        "number": 82,
+        "category": "生成AIの基礎",
+        "prompt": "通販の返品メールを事前の分類ラベルなしで、内容が似たグループに分け、未知の返品理由を探ります。適した学習方法は？",
+        "choices": [
+          "教師あり分類",
+          "回帰",
+          "強化学習",
+          "教師なし学習のクラスタリング"
+        ],
+        "correct": 3,
+        "reasons": [
+          "既知の分類先を示す正解例を必要とします。",
+          "連続した数値を予測する目的に向きます。",
+          "行動に対する報酬をもとに方策を学ぶ方法です。",
+          "正解ラベルなしで類似する事例をまとめられます。"
+        ],
+        "reference": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml"
+      },
+      {
+        "number": 83,
+        "category": "生成AIの基礎",
+        "prompt": "来店予測で、曜日と天気から翌日の来店人数を学習します。過去の実績のうち、予測の正解を示すラベルは？",
+        "choices": [
+          "対象日の来店人数",
+          "対象日の曜日",
+          "当日の天気予報",
+          "利用する曜日の種類数"
+        ],
+        "correct": 0,
+        "reasons": [
+          "予測したい値の実績です。",
+          "予測に使う入力です。",
+          "人数を推定する手掛かりです。",
+          "入力の種類を数えても来店実績にはなりません。"
+        ],
+        "reference": "https://developers.google.com/machine-learning/glossary/"
+      },
+      {
+        "number": 84,
+        "category": "生成AIの基礎",
+        "prompt": "社内向け文章分類モデルの学習と評価が終わりました。承認済みモデルを業務アプリから呼び出せる状態にする工程は？",
+        "choices": [
+          "データ収集",
+          "デプロイ",
+          "ラベル付け",
+          "学習"
+        ],
+        "correct": 1,
+        "reasons": [
+          "学習などに使う材料を集めます。",
+          "学習済みモデルを利用できる環境に配置します。",
+          "事例に正解を付ける作業です。",
+          "データに合わせてモデルのパラメータを調整します。"
+        ],
+        "reference": "https://developers.google.com/machine-learning/glossary/"
+      },
+      {
+        "number": 85,
+        "category": "生成AIの基礎",
+        "prompt": "商品説明を生成するモデルの学習に、重複なしの例が1,200件あります。全例を1回ずつ使う処理を3回繰り返しました。何エポックですか？",
+        "choices": [
+          "1",
+          "1,200",
+          "3",
+          "3,600"
+        ],
+        "correct": 2,
+        "reasons": [
+          "全体を1周しただけの数です。",
+          "学習例の件数です。",
+          "学習データ全体を1周すると1エポックです。",
+          "延べ使用件数で、周回数ではありません。"
+        ],
+        "reference": "https://developers.google.com/machine-learning/glossary/"
+      },
+      {
+        "number": 86,
+        "category": "生成AIの基礎",
+        "prompt": "同じ顧客向けに案内文を作るモデルを比較します。応答時間が平均1秒でも一部の人が長く待つため、95%の依頼が何秒以内に終わるか把握したい。見る値は？",
+        "choices": [
+          "応答時間の95パーセンタイル",
+          "最短応答時間",
+          "応答時間の中央値",
+          "1秒あたりの処理件数"
+        ],
+        "correct": 0,
+        "reasons": [
+          "短い順に並べたとき約95%が収まる時間です。",
+          "最も速い1件しか分かりません。",
+          "約半数が収まる時間です。",
+          "処理量と個々の待ち時間の分布は別です。"
+        ],
+        "reference": "https://docs.cloud.google.com/stackdriver/docs/solutions/slo-monitoring/sli-metrics/lb-metrics"
+      },
+      {
+        "number": 87,
+        "category": "生成AIの基礎",
+        "prompt": "一度に入力できる上限が8万トークンのモデルに、指示文2千、会話履歴1万、資料7万トークンを送ります。他の入力はなく、出力枠は別です。最低何トークン減らす必要がありますか？",
+        "choices": [
+          "0",
+          "2千",
+          "1万",
+          "1万2千"
+        ],
+        "correct": 1,
+        "reasons": [
+          "資料以外の指示や履歴も入力に含みます。",
+          "合計8万2千から上限8万を引いた差です。",
+          "履歴を全て削る必要はありません。",
+          "指示と履歴の合計で、超過分ではありません。"
+        ],
+        "reference": "https://ai.google.dev/gemini-api/docs/tokens"
+      },
+      {
+        "number": 88,
+        "category": "Google Cloudの生成AIサービス",
+        "prompt": "出張報告の文章から、人名や組織名、地名を種類別に抜き出します。Cloud Natural Language のどの機能が合いますか？",
+        "choices": [
+          "感情分析",
+          "構文解析だけ",
+          "コンテンツ分類",
+          "エンティティ分析"
+        ],
+        "correct": 3,
+        "reasons": [
+          "肯定的か否定的かを推定します。",
+          "文法上の関係だけでは企業名などの分類になりません。",
+          "文書の話題を分類する機能です。",
+          "文中に現れる対象とその種類を抽出します。"
+        ],
+        "reference": "https://docs.cloud.google.com/natural-language/docs/analyzing-entities"
+      },
+      {
+        "number": 89,
+        "category": "Google Cloudの生成AIサービス",
+        "prompt": "レビュー全文が好意的か批判的か、その方向と感情表現の強さを数値で得たい。Cloud Natural Language で使う機能は？",
+        "choices": [
+          "感情分析",
+          "構文解析",
+          "エンティティ分析",
+          "言語検出"
+        ],
+        "correct": 0,
+        "reasons": [
+          "スコアと感情の強さを示す値を取得できます。",
+          "文の構造を調べます。",
+          "登場する人や製品などを特定します。",
+          "記述言語から好意の度合いは分かりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/natural-language/docs/analyzing-sentiment"
+      },
+      {
+        "number": 90,
+        "category": "Google Cloudの生成AIサービス",
+        "prompt": "イベントの写真から、写り込んだ有名ブランドのロゴを候補として一覧化し、掲載前に担当者が確認します。Vision API の専用機能は？",
+        "choices": [
+          "文字検出",
+          "ロゴ検出",
+          "ランドマーク検出",
+          "画像プロパティ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "文字のない図形ロゴを文字としては読めません。",
+          "認識できるブランドのロゴを探します。",
+          "著名な場所を特定します。",
+          "主な色などを調べます。"
+        ],
+        "reference": "https://docs.cloud.google.com/vision/docs/detecting-logos"
+      },
+      {
+        "number": 91,
+        "category": "Google Cloudの生成AIサービス",
+        "prompt": "位置情報が消えた旅行写真から有名な建造物の名称と推定位置を得たい。Vision API で使う機能は？",
+        "choices": [
+          "ラベル検出",
+          "ロゴ検出",
+          "テキスト検出",
+          "ランドマーク検出"
+        ],
+        "correct": 3,
+        "reasons": [
+          "建物などの一般的な分類だけでは位置を特定できません。",
+          "ブランドの識別向けです。",
+          "看板などが写っていなければ文字を読み取れません。",
+          "認識できた名所の名称や位置情報を返します。"
+        ],
+        "reference": "https://docs.cloud.google.com/vision/docs/detecting-landmarks"
+      },
+      {
+        "number": 92,
+        "category": "Google Cloudの生成AIサービス",
+        "prompt": "問い合わせ録音で自社商品名が一般語に誤認識されます。対応する Speech-to-Text モデルで、商品名を認識候補として重視させるには？",
+        "choices": [
+          "話者分離",
+          "自動句読点",
+          "音声適応でフレーズセットに商品名を指定",
+          "単語ごとの時刻を取得"
+        ],
+        "correct": 2,
+        "reasons": [
+          "誰の発話かを区別します。",
+          "文の区切りを読みやすくします。",
+          "特定の語句が認識されやすくなります。",
+          "発話位置が分かっても語彙の優先度は変わりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/speech-to-text/docs/adaptation-model"
+      },
+      {
+        "number": 93,
+        "category": "Google Cloudの生成AIサービス",
+        "prompt": "音声案内の受付番号「123」を「百二十三」ではなく一桁ずつ読みたい。対応する Text-to-Speech 音声の SSML で使う指定は？",
+        "choices": [
+          "break で番号の前に間を置く",
+          "prosody で速度を下げる",
+          "emphasis で強調する",
+          "say-as で characters を指定"
+        ],
+        "correct": 3,
+        "reasons": [
+          "番号自体の読み方は変わりません。",
+          "読み上げ速度の調整です。",
+          "強調と数の読み方は別です。",
+          "各文字を個別に読み上げます。"
+        ],
+        "reference": "https://docs.cloud.google.com/text-to-speech/docs/ssml"
+      },
+      {
+        "number": 94,
+        "category": "Google Cloudの生成AIサービス",
+        "prompt": "海外から届くメールを原文のまま言語別の窓口に振り分けます。翻訳文を生成せず言語コードだけを取得するには？",
+        "choices": [
+          "翻訳用語集の作成",
+          "Speech-to-Text",
+          "Cloud Translation の言語検出",
+          "Vision API のロゴ検出"
+        ],
+        "correct": 2,
+        "reasons": [
+          "固有名詞などの訳を統一する用途です。",
+          "音声の書き起こしに使います。",
+          "入力文の言語を推定してコードを返します。",
+          "画像のブランドを調べる用途です。"
+        ],
+        "reference": "https://docs.cloud.google.com/translate/docs/basic/detecting-language"
+      },
+      {
+        "number": 95,
+        "category": "生成AIの出力改善",
+        "prompt": "新商品の説明を作る指示に、完成例をちょうど1組だけ添えました。追加学習はしません。例の数による呼び方は？",
+        "choices": [
+          "ゼロショット",
+          "ワンショット",
+          "複数例を使うフューショット",
+          "ファインチューニング"
+        ],
+        "correct": 1,
+        "reasons": [
+          "手本を示さない場合です。",
+          "入出力の手本が1組です。",
+          "この指示に複数の手本はありません。",
+          "モデルを追加学習する方法です。"
+        ],
+        "reference": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+      },
+      {
+        "number": 96,
+        "category": "生成AIの出力改善",
+        "prompt": "議事録の要約で、指示文と議事録本文の境目が曖昧です。両者の範囲をモデルに明示するには？",
+        "choices": [
+          "本文の開始と終了を区切り記号で示す",
+          "応答時間の目標を短くする",
+          "同じ本文を2回貼る",
+          "出力の上限だけを増やす"
+        ],
+        "correct": 0,
+        "reasons": [
+          "どこまでが処理対象かを伝えられます。",
+          "入力の区切りは伝わりません。",
+          "重複しても境界は明示されません。",
+          "回答の長さと入力の構造は別です。"
+        ],
+        "reference": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+      },
+      {
+        "number": 97,
+        "category": "生成AIの出力改善",
+        "prompt": "候補を確率順に並べると A、B、C、D です。top-k に対応するモデルで k を2にし、ほかの絞り込みは行いません。抽選候補の決め方は？",
+        "choices": [
+          "必ず A を選ぶ",
+          "下位2件だけを残す",
+          "上位2件の A と B を残す",
+          "確率の合計が2%になるまで残す"
+        ],
+        "correct": 2,
+        "reasons": [
+          "2件から抽選するので確定しません。",
+          "確率が高い方から選びます。",
+          "top-k は候補数を指定します。",
+          "累積確率による指定ではありません。"
+        ],
+        "reference": "https://ai.google.dev/api/generate-content"
+      },
+      {
+        "number": 98,
+        "category": "生成AIの業務導入",
+        "prompt": "複数の Google Cloud プロジェクトで AI サービスを運用します。セキュリティ上の設定の不備に関する検出結果を集約し、担当者が優先順位を付けたい。使うサービスは？",
+        "choices": [
+          "Cloud Billing",
+          "Security Command Center",
+          "Model Garden",
+          "Cloud Translation"
+        ],
+        "correct": 1,
+        "reasons": [
+          "費用や請求を扱います。",
+          "組織のセキュリティに関する検出結果をまとめて確認できます。",
+          "利用するモデルを探す場所です。",
+          "言語の変換に使います。"
+        ],
+        "reference": "https://docs.cloud.google.com/security-command-center/docs/security-command-center-overview"
+      },
+      {
+        "number": 99,
+        "category": "生成AIの業務導入",
+        "prompt": "社内 AI アプリの利用者には承認済みモデルの呼び出しだけを許可し、管理設定の変更は担当者に限ります。Google Cloud で操作範囲を分ける仕組みは？",
+        "choices": [
+          "IAM のロールを業務別に付与する",
+          "回答の文字数を制限する",
+          "推論費用の予算を設定する",
+          "指示文に担当者名を書く"
+        ],
+        "correct": 0,
+        "reasons": [
+          "主体ごとに必要な操作の権限を割り当てられます。",
+          "管理画面の権限は変わりません。",
+          "費用監視であり操作権限は分けられません。",
+          "文章だけでは権限を制御できません。"
+        ],
+        "reference": "https://docs.cloud.google.com/iam/docs/overview"
+      },
+      {
+        "number": 100,
+        "category": "生成AIの業務導入",
+        "prompt": "FAQ の生成回答を導入する目的は、お客様が一度の相談で解決できる割合を高めることです。効果を最も直接測る指標は？",
+        "choices": [
+          "回答の平均文字数",
+          "月間の生成回数",
+          "モデルのパラメータ数",
+          "初回の相談で解決した件数を全相談件数で割った値"
+        ],
+        "correct": 3,
+        "reasons": [
+          "説明量だけでは解決したか分かりません。",
+          "利用量が増えても解決したとは限りません。",
+          "モデル規模は顧客の解決状況を示しません。",
+          "目標に掲げた解決の割合を直接測ります。"
+        ],
+        "reference": "https://developers.google.com/machine-learning/problem-framing/ml-framing"
       }
     ]
   }
