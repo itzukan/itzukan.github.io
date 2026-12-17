@@ -760,6 +760,386 @@ window.itzukanIpaEditions = {
           "計画作業向けの情報で、即時対応を求める症状ではありません。"
         ],
         "reference": "https://prometheus.io/docs/practices/alerting/"
+      },
+      {
+        "number": 41,
+        "category": "PromQL",
+        "prompt": "空き容量を表すゲージ free_bytes に直近6時間の十分な観測値がある。同じ傾向が続くと仮定し、線形回帰で1時間後の空き容量を推定する式はどれか。",
+        "choices": [
+          "deriv(free_bytes[6h])",
+          "predict_linear(free_bytes[6h], 3600)",
+          "avg_over_time(free_bytes[6h])",
+          "free_bytes offset 1h"
+        ],
+        "correct": 1,
+        "reasons": [
+          "毎秒の変化率を求めます。",
+          "過去6時間を使い、3600秒先の値を推定します。傾向が変わると予測は外れます。",
+          "過去の観測値の平均です。",
+          "1時間前の値を参照します。"
+        ],
+        "reference": "https://prometheus.io/docs/prometheus/latest/querying/functions/"
+      },
+      {
+        "number": 42,
+        "category": "オブザーバビリティの概念",
+        "prompt": "画像キャッシュの効果を調べる。一定期間の検索のうちキャッシュから返せた割合を求めるには、同じ期間のヒット数を何で割るか。",
+        "choices": [
+          "キャッシュのミス数",
+          "キャッシュ内の画像数",
+          "キャッシュの容量",
+          "キャッシュ検索の総数"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ヒットとミスの比になり、全体に占める割合ではありません。",
+          "画像一枚が複数回使われるため、検索回数とは一致しません。",
+          "保存できる量は検索の試行回数を示しません。",
+          "ヒットとミスを含む全検索が分母です。検索がない期間は別に扱います。"
+        ],
+        "reference": "https://prometheus.io/docs/practices/instrumentation/"
+      },
+      {
+        "number": 43,
+        "category": "オブザーバビリティの概念",
+        "prompt": "注文を受け付けてから処理を終えるまで時間がかかる。成功・失敗別の件数と処理時間を同じ完了集団で比較するには、どの時点で一件として数えるとよいか。",
+        "choices": [
+          "処理の終了時に結果と所要時間を記録する",
+          "受付時に成功件数を増やす",
+          "開始と終了で同じ完了カウンターを増やす",
+          "長時間かかった処理だけを終了時に数える"
+        ],
+        "correct": 0,
+        "reasons": [
+          "終了時なら成否が分かり、所要時間も確定した同じ処理を数えられます。",
+          "処理中に失敗する可能性があります。",
+          "一件の処理を二重に数えてしまいます。",
+          "短時間の処理が欠け、全体を比較できません。"
+        ],
+        "reference": "https://prometheus.io/docs/practices/instrumentation/"
+      },
+      {
+        "number": 44,
+        "category": "オブザーバビリティの概念",
+        "prompt": "問い合わせ窓口で、ある時刻の注文失敗件数の急増をグラフで発見した。次に個々の失敗で出たエラー文を読みたい。文面を別途記録している場合、何を見るか。",
+        "choices": [
+          "失敗件数の移動平均",
+          "応答時間の中央値",
+          "その時間帯のアプリケーションログ",
+          "監視対象の総数"
+        ],
+        "correct": 2,
+        "reasons": [
+          "数の変化は分かりますが、元のエラー文は含まれません。",
+          "待ち時間の代表値であり、個別の失敗内容は示しません。",
+          "個別の出来事に伴う具体的な文面を追えます。",
+          "監視規模を示す数値で、エラー文は記録されません。"
+        ],
+        "reference": "https://prometheus.io/docs/introduction/overview/"
+      },
+      {
+        "number": 45,
+        "category": "オブザーバビリティの概念",
+        "prompt": "配送データが受付、仕分け、配車の順に流れる。新しい注文がない時間帯にも、途中で流れが止まっていないか確かめたい。何を観測するか。",
+        "choices": [
+          "実注文の完了数だけを数える",
+          "定期的な確認用データを流し、各段階で最後に届いた確認データの発生時刻を記録する",
+          "受付サーバーの稼働時間だけを見る",
+          "登録済みの配送先の数を記録する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "注文がない状態と処理停止を区別できません。",
+          "実注文がなくても、確認用データの通過がどの段階まで進んだか比較できます。",
+          "仕分け以降が動作しているか判断できません。",
+          "登録数から処理経路の動作状況は分かりません。"
+        ],
+        "reference": "https://prometheus.io/docs/practices/instrumentation/"
+      },
+      {
+        "number": 46,
+        "category": "Prometheusの基礎",
+        "prompt": "自動検出したサーバーのうち、本番環境の対象だけに収集要求を送りたい。環境は検出時のラベルで識別できる。どの段階で選ぶか。",
+        "choices": [
+          "metric_relabel_configs で取得したサンプルを除外する",
+          "グラフの式で本番に絞る",
+          "通知の対象から開発環境を外す",
+          "relabel_configs で収集対象を選別する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "取得後の処理なので対象への要求は既に発生しています。",
+          "画面で絞っても収集先は変わりません。",
+          "通知の条件を変えても取得要求は止まりません。",
+          "取得前に対象のラベルを評価し、残す対象を決められます。"
+        ],
+        "reference": "https://prometheus.io/docs/prometheus/latest/configuration/configuration/"
+      },
+      {
+        "number": 47,
+        "category": "Prometheusの基礎",
+        "prompt": "監視対象を減らさず、各対象が返す多数の系列のうち特定の不要なメトリクスだけをローカル保存の直前に除外したい。",
+        "choices": [
+          "relabel_configs で対象を丸ごと除外",
+          "write_relabel_configs",
+          "metric_relabel_configs",
+          "ダッシュボードで系列を非表示にする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "同じ対象の必要な指標まで取得できなくなります。",
+          "リモートへの書き出しに関する設定で、ローカルの取り込みは減りません。",
+          "取得したサンプルを取り込み前に選別できます。",
+          "表示されなくてもデータは保存されます。"
+        ],
+        "reference": "https://prometheus.io/docs/prometheus/latest/configuration/configuration/"
+      },
+      {
+        "number": 48,
+        "category": "Prometheusの基礎",
+        "prompt": "特定の監視先について、Prometheus が一回の取得に要した秒数を確認したい。自動で付加されるどのメトリクスを見るか。",
+        "choices": [
+          "up",
+          "scrape_duration_seconds",
+          "scrape_samples_scraped",
+          "scrape_series_added"
+        ],
+        "correct": 1,
+        "reasons": [
+          "成否を表す値で所要時間ではありません。",
+          "取得処理に要した時間を秒で示します。",
+          "取得したサンプルの個数を表します。",
+          "新たに加わった系列数の概算です。"
+        ],
+        "reference": "https://prometheus.io/docs/concepts/jobs_instances/"
+      },
+      {
+        "number": 49,
+        "category": "Prometheusの基礎",
+        "prompt": "従来のテキスト公開形式で、倉庫の在庫指標に「返品処理中を除く」という意味を添えたい。新しいラベルや系列を作らず説明文を公開するにはどれか。",
+        "choices": [
+          "# HELP stock_items 返品処理中を除く在庫数",
+          "# TYPE stock_items 返品処理中を除く在庫数",
+          "説明文を毎回ラベル値として付ける",
+          "サンプルの数値の代わりに説明文を書く"
+        ],
+        "correct": 0,
+        "reasons": [
+          "HELP 行には指標の意味を説明する文章を記載できます。",
+          "TYPE 行には gauge などの型を指定します。",
+          "ラベルは系列の識別に使われ、説明の変更も系列に影響します。",
+          "サンプル値は数値で表します。"
+        ],
+        "reference": "https://prometheus.io/docs/instrumenting/exposition_formats/"
+      },
+      {
+        "number": 50,
+        "category": "PromQL",
+        "prompt": "複数台の API で同じ境界の従来型ヒストグラムを収集する。全体の直近5分の応答時間の95パーセンタイルを推定する式はどれか。",
+        "choices": [
+          "histogram_quantile(0.95, sum by (le) (rate(api_seconds_bucket[5m])))",
+          "histogram_quantile(0.95, sum(rate(api_seconds_bucket[5m])))",
+          "avg(rate(api_seconds_sum[5m]))",
+          "sum(rate(api_seconds_count[5m]))"
+        ],
+        "correct": 0,
+        "reasons": [
+          "系列ごとに増加率を計算し、境界 le を残して合算した分布から推定します。",
+          "上限を示す le が消え、従来型のバケットを判別できません。",
+          "合計時間の増加率を平均しても分位数は得られません。",
+          "応答の件数を毎秒で表し、時間の分布は分かりません。"
+        ],
+        "reference": "https://prometheus.io/docs/prometheus/latest/querying/functions/"
+      },
+      {
+        "number": 51,
+        "category": "PromQL",
+        "prompt": "支店ごとに現在の使用量 used と容量 capacity が一系列ずつある。支店以外のラベルは異なり、容量は正である。支店コード shop だけで対応付けて使用割合を求める式はどれか。",
+        "choices": [
+          "used / ignoring(shop) capacity",
+          "capacity / on(shop) used",
+          "used / on(shop) capacity",
+          "sum(used) / sum(capacity)"
+        ],
+        "correct": 2,
+        "reasons": [
+          "対応させたい支店ラベルを照合から外しています。",
+          "分子と分母が逆になります。",
+          "shop が一致する左右の系列同士で使用量を容量で割ります。",
+          "全支店をまとめた比率になり、支店別の結果が残りません。"
+        ],
+        "reference": "https://prometheus.io/docs/prometheus/latest/querying/operators/"
+      },
+      {
+        "number": 52,
+        "category": "PromQL",
+        "prompt": "配送地域のラベル area が east または west と完全に一致する系列だけを選びたい。east2 は含めない。",
+        "choices": [
+          "orders{area=\"east,west\"}",
+          "orders{area=~\"east.*\"}",
+          "orders{area!=\"west\"}",
+          "orders{area=~\"east|west\"}"
+        ],
+        "correct": 3,
+        "reasons": [
+          "コンマを含む一つの文字列との完全一致になります。",
+          "east2 も含まれ、west は選ばれません。",
+          "必要な west を除いてしまいます。",
+          "正規表現の選択肢を使います。ラベル照合は値全体に適用されます。"
+        ],
+        "reference": "https://prometheus.io/docs/prometheus/latest/querying/basics/"
+      },
+      {
+        "number": 53,
+        "category": "PromQL",
+        "prompt": "室温のゲージに直近10分で20、22、24の3点だけがある。観測間隔が不均等なとき、avg_over_time の結果はどれか。",
+        "choices": [
+          "24",
+          "22",
+          "66",
+          "観測間隔が不明なので計算できない"
+        ],
+        "correct": 1,
+        "reasons": [
+          "最後の値であり、平均ではありません。",
+          "各サンプルを等しく扱い、合計66を3で割ります。",
+          "サンプルの合計です。",
+          "この関数は観測間隔による時間加重を行いません。"
+        ],
+        "reference": "https://prometheus.io/docs/prometheus/latest/querying/functions/"
+      },
+      {
+        "number": 54,
+        "category": "PromQL",
+        "prompt": "午前中のサンプルが順に2、2、5、5、3のとき、対象をこの5点に限定した changes の結果はどれか。",
+        "choices": [
+          "3",
+          "1",
+          "2",
+          "5"
+        ],
+        "correct": 2,
+        "reasons": [
+          "異なる値の種類数を数えた結果です。",
+          "減少した回数だけではありません。",
+          "2から5、5から3と、直前の観測値から二度変わっています。",
+          "取得した点の総数です。"
+        ],
+        "reference": "https://prometheus.io/docs/prometheus/latest/querying/functions/"
+      },
+      {
+        "number": 55,
+        "category": "計装とエクスポーター",
+        "prompt": "エラーがまだ一度も発生していない新しいサービスで、既知のエラー種別ごとのカウンターを最初からグラフに0と表示したい。",
+        "choices": [
+          "起動時に既知のラベル値の組み合わせを0で初期化する",
+          "最初のエラーが発生するまで系列を作らない",
+          "初回だけ1を加えて系列を作る",
+          "収集間隔を短くするだけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "事象が起こる前から系列が存在し、未発生の0を公開できます。",
+          "発生前は値が0ではなく系列が存在しない状態です。",
+          "実際には起きていない事象を記録してしまいます。",
+          "アプリが公開していない系列は取得できません。"
+        ],
+        "reference": "https://prometheus.io/docs/practices/instrumentation/"
+      },
+      {
+        "number": 56,
+        "category": "計装とエクスポーター",
+        "prompt": "入出庫の通信量を同一のメトリクスで方向別に集計する。すべての系列を足しても合計バイト数として意味が通る設計はどれか。",
+        "choices": [
+          "受信はバイト数、送信は件数を同じ名前で記録する",
+          "受信は秒、送信はバイトで記録する",
+          "受信だけメガバイト、送信はバイトで保存する",
+          "転送バイト数に direction ラベルを付け、受信と送信を分ける"
+        ],
+        "correct": 3,
+        "reasons": [
+          "単位が異なり合計に意味がありません。",
+          "所要時間と転送量を合算できません。",
+          "単位を揃えないと単純合算で正しい総量になりません。",
+          "同じ単位、同じ種類の量なので合算しても転送量を表せます。"
+        ],
+        "reference": "https://prometheus.io/docs/practices/naming/"
+      },
+      {
+        "number": 57,
+        "category": "アラートとダッシュボード",
+        "prompt": "通知経路の同じ階層に、支店担当と全社当番の順で条件が並ぶ。両方に一致する通知を最初の一致で止めず、次の経路でも評価したい。",
+        "choices": [
+          "全社当番の経路だけで continue を true にする",
+          "支店担当の group_wait を短くする",
+          "両方の repeat_interval を揃える",
+          "支店担当の経路で continue を true にする"
+        ],
+        "correct": 3,
+        "reasons": [
+          "最初の一致で止まると二番目の設定は評価されません。",
+          "通知までの待ち時間が変わるだけです。",
+          "再通知間隔を揃えても経路の探索方法は変わりません。",
+          "一致後も後続の兄弟経路を評価できます。"
+        ],
+        "reference": "https://prometheus.io/docs/alerting/latest/configuration/"
+      },
+      {
+        "number": 58,
+        "category": "アラートとダッシュボード",
+        "prompt": "一つの通知グループで初回通知が済んだ後、新しい端末のアラートが同じグループに加わった。グループの変化を次に通知する周期はどれか。",
+        "choices": [
+          "group_wait",
+          "group_interval",
+          "repeat_interval",
+          "resolve_timeout"
+        ],
+        "correct": 1,
+        "reasons": [
+          "新しいグループの初回通知を待つ時間です。",
+          "既に通知したグループの変化を次に確認する間隔です。",
+          "内容が変わらない場合の再通知に関係します。",
+          "終了時刻がないアラートの解消判定に関する設定です。"
+        ],
+        "reference": "https://prometheus.io/docs/alerting/latest/configuration/"
+      },
+      {
+        "number": 59,
+        "category": "アラートとダッシュボード",
+        "prompt": "既に発火したアラートが、短いデータ欠落ですぐに解消扱いになることを防ぎたい。条件が最後に成立した後も一定時間だけ発火状態を維持する指定はどれか。",
+        "choices": [
+          "for",
+          "annotations",
+          "keep_firing_for",
+          "labels"
+        ],
+        "correct": 2,
+        "reasons": [
+          "最初に発火するまでの継続時間です。",
+          "説明や関連リンクを記載する欄です。",
+          "条件が消えた直後も指定時間は発火状態を保てます。",
+          "識別や振り分けに用いる情報です。"
+        ],
+        "reference": "https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/"
+      },
+      {
+        "number": 60,
+        "category": "アラートとダッシュボード",
+        "prompt": "ダッシュボードに「昨日の9時から10時まで、1分間隔で計算した直近5分間の毎秒注文数」を折れ線で示したい。どの問い合わせ方が合うか。",
+        "choices": [
+          "rate(orders_total[5m]) を開始・終了時刻と1分のステップを指定して範囲クエリで評価する",
+          "10時に一度だけ rate(orders_total[5m]) を評価する",
+          "累積値 orders_total を1分間隔で表示する",
+          "rate(orders_total[1h]) を1分間隔で評価する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "各評価時点で過去5分の増加率を求め、時間順に並べられます。",
+          "最後の評価時点の結果しか得られません。",
+          "累計の推移であり毎秒の注文数にはなりません。",
+          "平均を計算する窓が5分ではなく1時間になります。"
+        ],
+        "reference": "https://prometheus.io/docs/prometheus/latest/querying/basics/"
       }
     ]
   }
