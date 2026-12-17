@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "比較箇所を増やさなければ、どこで消えたかを特定できません。"
         ],
         "reference": "https://opentelemetry.io/docs/collector/troubleshooting/"
+      },
+      {
+        "number": 61,
+        "category": "OpenTelemetry APIとSDK",
+        "prompt": "並行して動く子スパンがまだ処理中に、親スパン側で End を呼んだ。子スパンの終了処理について正しい説明はどれか。",
+        "choices": [
+          "親の End で全子スパンも終了する",
+          "子スパンには親と同じ終了時刻が必ず入る",
+          "すべての子スパンが終了するまで親の End が待機する",
+          "子スパンは自身の処理が終わったときに個別に終了する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "親の終了は子の終了操作を兼ねません。",
+          "子の終了時刻は独立しており、親より遅くなり得ます。",
+          "親スパンの終了は子の完了を待ち合わせる仕組みではありません。",
+          "親子関係と終了の管理は別で、各スパンの担当が終了処理を行います。"
+        ],
+        "reference": "https://opentelemetry.io/docs/specs/otel/trace/api/"
+      },
+      {
+        "number": 62,
+        "category": "オブザーバビリティの基礎",
+        "prompt": "同じ在庫サービスの複製が同時に3台動いている。論理的なサービス名を共通にしたまま、どの実行個体が遅いかを区別する標準属性はどれか。",
+        "choices": [
+          "service.version",
+          "service.instance.id",
+          "service.name",
+          "service.namespace"
+        ],
+        "correct": 1,
+        "reasons": [
+          "同じ版を使う3台の区別にはなりません。",
+          "同一サービスで並行して動く個々のインスタンスを識別できます。",
+          "複製間で共有する論理的な名前です。",
+          "サービス群の名前を区別するための属性で、個体の識別子ではありません。"
+        ],
+        "reference": "https://opentelemetry.io/docs/specs/semconv/resource/service/"
+      },
+      {
+        "number": 63,
+        "category": "オブザーバビリティの基礎",
+        "prompt": "同じ版の受注サービスを検証環境と本番環境に配置した。サービス名と版を共通にしたまま、データを環境別に分類する標準属性はどれか。",
+        "choices": [
+          "deployment.environment.name",
+          "service.version",
+          "service.name",
+          "http.request.method"
+        ],
+        "correct": 0,
+        "reasons": [
+          "デプロイした環境を production や staging などの名前で表せます。",
+          "ソフトウェアの版が同じなら区別できません。",
+          "同じ論理サービスの名前を維持する要件に合いません。",
+          "HTTP の操作種別であり、配置環境は示しません。"
+        ],
+        "reference": "https://opentelemetry.io/docs/specs/semconv/resource/deployment-environment/"
+      },
+      {
+        "number": 64,
+        "category": "オブザーバビリティの基礎",
+        "prompt": "独立した1万件のトレースを、それぞれ等しい10%の確率で無作為に抽出する。残る件数について最も適切な見込みはどれか。",
+        "choices": [
+          "必ず1000件ちょうどになる",
+          "遅い順に1000件が選ばれる",
+          "期待値は1000件で、実際の件数は変動する",
+          "必ず10件に1件の順番で選ばれる"
+        ],
+        "correct": 2,
+        "reasons": [
+          "確率による抽出は固定件数の割り当てではありません。",
+          "所要時間に基づいて選ぶ条件はありません。",
+          "1万件に0.1を掛けた値が期待値です。抽出のたびに同じ件数になる保証はありません。",
+          "無作為抽出では特定の順番は保証されません。"
+        ],
+        "reference": "https://opentelemetry.io/docs/concepts/sampling/"
+      },
+      {
+        "number": 65,
+        "category": "OpenTelemetry APIとSDK",
+        "prompt": "決済照会のスパンを開始した。計装コードがステータスを明示的に設定しておらず、自動設定もない。初期状態のステータスコードはどれか。",
+        "choices": [
+          "Ok",
+          "Unset",
+          "Error",
+          "CLIENT"
+        ],
+        "correct": 1,
+        "reasons": [
+          "明示的に成功を示す値で、初期値ではありません。",
+          "初期値で、正常と明示する Ok とは区別されます。",
+          "失敗と判定された場合に使う値です。",
+          "呼び出し側を表すスパンの種類です。"
+        ],
+        "reference": "https://opentelemetry.io/docs/specs/otel/trace/api/"
+      },
+      {
+        "number": 66,
+        "category": "OpenTelemetry APIとSDK",
+        "prompt": "一つのスパンで配送方法が仮決定から確定へ変わった。同じ属性キーに仮の値、次に確定値を設定した。上限による破棄がなく、両方とも終了前なら属性はどうなるか。",
+        "choices": [
+          "仮の値だけが残る",
+          "履歴が自動で二つのイベントになる",
+          "スパンが二つに分かれる",
+          "最後の確定値が残る"
+        ],
+        "correct": 3,
+        "reasons": [
+          "最初に設定した値が固定されるわけではありません。",
+          "変更履歴として残すにはイベントなどを別に記録します。",
+          "属性の更新だけでは新しいスパンは始まりません。",
+          "同じキーへの再設定は以前の値を上書きします。"
+        ],
+        "reference": "https://opentelemetry.io/docs/specs/otel/trace/api/"
+      },
+      {
+        "number": 67,
+        "category": "OpenTelemetry APIとSDK",
+        "prompt": "トレース SDK のサンプラーが RECORD_ONLY を返した。記録の有無とサンプリング済みフラグの組み合わせはどれか。",
+        "choices": [
+          "記録せずフラグも立てない",
+          "記録してフラグも立てる",
+          "記録するが Sampled フラグは立てない",
+          "記録せずフラグだけ立てる"
+        ],
+        "correct": 2,
+        "reasons": [
+          "これは DROP に対応します。",
+          "これは RECORD_AND_SAMPLE に対応します。",
+          "スパンに情報を記録する判断と、サンプリング済みの印は区別されます。",
+          "RECORD_ONLY は記録を有効にします。"
+        ],
+        "reference": "https://opentelemetry.io/docs/specs/otel/trace/sdk/"
+      },
+      {
+        "number": 68,
+        "category": "OpenTelemetry APIとSDK",
+        "prompt": "集計処理のスパンを作る。担当部署の属性をヘッドサンプラーの判断材料に使いたい。属性値が開始時に分かっている場合、いつ渡すか。",
+        "choices": [
+          "開始直後に属性を後付けする",
+          "スパンの作成時に初期属性として渡す",
+          "スパン終了の直前にイベントとして加える",
+          "送信時に Collector で属性を足す"
+        ],
+        "correct": 1,
+        "reasons": [
+          "そのスパンの開始時の判断は既に済んでいます。",
+          "作成時に行うサンプリングの判断に利用できます。",
+          "開始時の判断には間に合いません。",
+          "SDK の開始時の判断よりも後の段階です。"
+        ],
+        "reference": "https://opentelemetry.io/docs/specs/otel/trace/sdk/"
+      },
+      {
+        "number": 69,
+        "category": "OpenTelemetry APIとSDK",
+        "prompt": "一つの処理から二つの並行処理を始める。一方だけに追加情報を持たせ、元の Context をもう一方で引き続き使いたい。OpenTelemetry の Context の性質に沿う方法はどれか。",
+        "choices": [
+          "値を設定して得た新しい Context を一方にだけ渡す",
+          "元の Context の中身を直接書き換える",
+          "両方に追加後の Context を渡す",
+          "プロセス全体の共通設定に値を追加する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "Context は不変で、値の追加から新しい Context が得られます。",
+          "元の内容をその場で変更する前提が不変性に反します。",
+          "もう一方にも新しい値が見える構成になります。",
+          "対象の処理だけに値を限定できません。"
+        ],
+        "reference": "https://opentelemetry.io/docs/specs/otel/context/"
+      },
+      {
+        "number": 70,
+        "category": "OpenTelemetry APIとSDK",
+        "prompt": "外部機器の読み取り関数が、起動後の累積通過人数を返す。数値は再起動まで減らず、収集のたびに関数から絶対値を読み取る。単調増加する合計として記録する計器はどれか。",
+        "choices": [
+          "ObservableCounter",
+          "同期 Counter に毎回累積値を加える",
+          "Histogram に累積値を記録する",
+          "ObservableGauge"
+        ],
+        "correct": 0,
+        "reasons": [
+          "コールバックで累積値を観測し、単調増加する合計として扱います。",
+          "過去の通過分を繰り返し加算してしまいます。",
+          "読み取った値の分布になり、通過人数の合計を表しません。",
+          "現在値は取得できますが、単調増加する合計という性質を示しません。"
+        ],
+        "reference": "https://opentelemetry.io/docs/specs/otel/metrics/api/"
+      },
+      {
+        "number": 71,
+        "category": "OpenTelemetry APIとSDK",
+        "prompt": "メトリクス SDK 内で一定間隔ごとに集計結果を収集し、プッシュ型の Exporter へ渡したい。どれがこの定期収集を担当するか。",
+        "choices": [
+          "Meter",
+          "View",
+          "PeriodicExportingMetricReader",
+          "BatchSpanProcessor"
+        ],
+        "correct": 2,
+        "reasons": [
+          "計器を作る窓口で、定期収集を実行する役割ではありません。",
+          "どの集計方法や属性を使うかを調整します。",
+          "設定した間隔でメトリクスを収集して出力処理へ渡します。",
+          "トレースのスパンをまとめる処理です。"
+        ],
+        "reference": "https://opentelemetry.io/docs/specs/otel/metrics/sdk/"
+      },
+      {
+        "number": 72,
+        "category": "OpenTelemetry APIとSDK",
+        "prompt": "在庫調整のログの主要な内容が、品目と変更数を持つ構造化されたオブジェクトである。文字列に変換せず、主たるログ本文として格納する標準フィールドはどれか。",
+        "choices": [
+          "SeverityNumber",
+          "SpanId",
+          "ObservedTimestamp",
+          "Body"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ログの重要度を表す数値です。",
+          "関連するスパンを識別します。",
+          "収集側がログを観測した時刻です。",
+          "文字列だけでなく構造化された値も本文として扱えます。"
+        ],
+        "reference": "https://opentelemetry.io/docs/specs/otel/logs/data-model/"
+      },
+      {
+        "number": 73,
+        "category": "OpenTelemetry APIとSDK",
+        "prompt": "メッセージキューで注文を非同期に処理する。投入側は処理の完了を待たず、後で別の処理がメッセージを取り出して実行する。投入と処理の役割を表すスパンの種類はどれか。",
+        "choices": [
+          "CLIENT と SERVER",
+          "PRODUCER と CONSUMER",
+          "両方とも INTERNAL",
+          "両方とも CONSUMER"
+        ],
+        "correct": 1,
+        "reasons": [
+          "要求側が応答を待つ同期的な呼び出しの表現に向きます。",
+          "後続処理を開始させる側と、メッセージを処理する側を表します。",
+          "プロセスをまたぐメッセージの役割を区別できません。",
+          "投入する側と処理する側の違いが表れません。"
+        ],
+        "reference": "https://opentelemetry.io/docs/specs/otel/trace/api/"
+      },
+      {
+        "number": 74,
+        "category": "OpenTelemetry Collector",
+        "prompt": "Collector でトレースを受け取り、そこから作成した件数メトリクスを別のメトリクス経路へ渡したい。対応するコンポーネントが使える場合、二つの経路を接続する役割はどれか。",
+        "choices": [
+          "通常のバッチ処理だけ",
+          "稼働確認用の拡張だけ",
+          "Connector",
+          "アプリの Resource 属性だけ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "送信単位をまとめるだけで、別のシグナル経路を作りません。",
+          "Collector の状態を確認する機能で、データを別経路へ渡しません。",
+          "一方の経路の出力と、もう一方の経路の入力を兼ね、対応する変換を行えます。",
+          "発生元の情報であり、経路の接続処理は行いません。"
+        ],
+        "reference": "https://opentelemetry.io/docs/collector/configuration/"
+      },
+      {
+        "number": 75,
+        "category": "OpenTelemetry Collector",
+        "prompt": "Collector で共通の受信設定を別ファイルに分けた。ファイルプロバイダーを利用して設定の一部としてローカルの receivers.yaml を読み込む表記はどれか。",
+        "choices": [
+          "${file:receivers.yaml}",
+          "${env:RECEIVERS}",
+          "# receivers.yaml",
+          "receivers.yaml という文字列だけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "file プロバイダーを明示し、指定ファイルの内容を参照します。",
+          "env は環境変数の参照です。",
+          "コメントなので読み込みは行われません。",
+          "単に名前を書いてもファイルの内容には展開されません。"
+        ],
+        "reference": "https://opentelemetry.io/docs/collector/configuration/"
+      },
+      {
+        "number": 76,
+        "category": "OpenTelemetry Collector",
+        "prompt": "Prometheus Receiver を持つ Collector を3台に増やした。全台に同じ取得先一覧を設定したため、各対象に3台から取得要求が届く。重複収集を防ぎつつ負荷を分散するにはどうするか。",
+        "choices": [
+          "全台で取得間隔だけを短くする",
+          "全台の送信キューを大きくする",
+          "出力先の名前を全台で統一する",
+          "Target Allocator などで対象を各 Collector に分担させる"
+        ],
+        "correct": 3,
+        "reasons": [
+          "同じ対象への要求がさらに増えます。",
+          "取得先の重複は解消しません。",
+          "収集先への要求は送信先の名前では変わりません。",
+          "どのインスタンスがどの対象を取得するかを割り当てられます。"
+        ],
+        "reference": "https://opentelemetry.io/docs/collector/scaling/"
+      },
+      {
+        "number": 77,
+        "category": "OpenTelemetry Collector",
+        "prompt": "各ノードでローカルのデータを集め、共通の変換規則は中央の Collector 群で管理したい。役割分担として最も適切な構成はどれか。",
+        "choices": [
+          "各アプリの中だけで変換し保存先に直送する",
+          "各ノードのエージェントだけで変換して直接保存する",
+          "全ノードの収集をやめて中央ノードのローカルデータだけを読む",
+          "ノード上のエージェントから中央のゲートウェイへ送る"
+        ],
+        "correct": 3,
+        "reasons": [
+          "中央の Collector 群で共通処理を管理できません。",
+          "中央で変換を集約する要件が満たせません。",
+          "ほかのノードのローカルデータが収集対象から外れます。",
+          "発生元に近い収集と、共通の処理を行う集約層を分けられます。"
+        ],
+        "reference": "https://opentelemetry.io/docs/collector/deployment/"
+      },
+      {
+        "number": 78,
+        "category": "OpenTelemetry Collector",
+        "prompt": "二つの拠点間で長時間のネットワーク断に備えたい。Collector のローカルキューだけに依存せず、送受信側を分離した永続的な中継層を用意できる。どの構成が合うか。",
+        "choices": [
+          "送信側のメモリーだけを追加する",
+          "永続化を設定したメッセージキューを拠点間の経路に挟む",
+          "再試行を無効にして直送する",
+          "すべての送信先の名前を同じにする"
+        ],
+        "correct": 1,
+        "reasons": [
+          "独立した永続的な中継層にはなりません。",
+          "受け渡しを分離でき、保存容量や保持期間の範囲で後から処理できます。",
+          "通信断の間にデータを保つための層がありません。",
+          "識別名をそろえても未送信データは保持されません。"
+        ],
+        "reference": "https://opentelemetry.io/docs/collector/resiliency/"
+      },
+      {
+        "number": 79,
+        "category": "パイプラインの保守とデバッグ",
+        "prompt": "Collector を別の配布版へ移したところ、起動時に指定した Processor の種類が不明だと表示された。設定の書式は同じである。最初に照合するのはどれか。",
+        "choices": [
+          "アプリが生成したスパン数",
+          "送信先の時系列データの保存日数",
+          "移行先の配布版に含まれるコンポーネントと設定の種類名",
+          "ログの発生時刻と収集時刻の差"
+        ],
+        "correct": 2,
+        "reasons": [
+          "起動時のコンポーネント認識には関係しません。",
+          "保存側の期間設定は Collector に処理機能を追加しません。",
+          "配布版により組み込み済みの種類が異なるため、対応の有無と名前を確認します。",
+          "時刻差から利用可能な Processor の種類は分かりません。"
+        ],
+        "reference": "https://opentelemetry.io/docs/collector/troubleshooting/"
+      },
+      {
+        "number": 80,
+        "category": "パイプラインの保守とデバッグ",
+        "prompt": "計装ライブラリの更新で標準属性の名前が変わり、旧名を使う集計から一部のデータが漏れた。新旧データがそれぞれ対応するテレメトリースキーマを明示している。変換規則の確認に最も役立つものはどれか。",
+        "choices": [
+          "Schema URL が示すバージョンとスキーマの変更定義",
+          "スパンの開始時刻だけ",
+          "各スパンの処理時間だけ",
+          "トレースのサンプリング率だけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "どの規約に基づくデータかを確認し、定義された属性名の変更を追えます。",
+          "更新時期は推測できても属性名の対応は分かりません。",
+          "処理時間は属性の命名規則を表しません。",
+          "記録する割合を変えても属性の新旧対応は分かりません。"
+        ],
+        "reference": "https://opentelemetry.io/docs/specs/otel/schemas/"
       }
     ]
   }
