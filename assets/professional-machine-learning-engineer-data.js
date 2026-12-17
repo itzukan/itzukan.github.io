@@ -1520,6 +1520,386 @@ window.itzukanIpaEditions = {
           "高得点の誤報が残る場合があります。"
         ],
         "reference": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+      },
+      {
+        "number": 81,
+        "category": "モデルの開発と学習",
+        "prompt": "検証損失が最小だったエポックのモデルだけを学習中にファイルへ残したい。後のエポックで悪化しても上書きしない設定は？",
+        "choices": [
+          "CSVLoggerで損失を記録",
+          "ModelCheckpointでval_lossを監視し、最小化とsave_best_onlyを指定",
+          "毎エポック同じパスに無条件で保存",
+          "ReduceLROnPlateauで学習率を調整"
+        ],
+        "correct": 1,
+        "reasons": [
+          "損失の履歴からモデル自体は復元できません。",
+          "監視値が改善した場合だけ保存します。",
+          "最後の状態が最良とは限りません。",
+          "学習率の調整だけではモデルは保存されません。"
+        ],
+        "reference": "https://www.tensorflow.org/api_docs/python/tf/keras/callbacks/ModelCheckpoint"
+      },
+      {
+        "number": 82,
+        "category": "ローコードAIソリューションの設計",
+        "prompt": "店舗の電力使用量を学習したBigQuery MLのK-meansモデルがあります。新しい観測値が普段のまとまりから外れるか、異常フラグで確認する関数は？",
+        "choices": [
+          "ML.RECOMMEND",
+          "ML.FEATURE_INFO",
+          "ML.DETECT_ANOMALIES",
+          "ML.FORECAST"
+        ],
+        "correct": 2,
+        "reasons": [
+          "利用者と商品の組の評価を推定します。",
+          "学習列の統計を示します。",
+          "クラスタ中心との距離をもとに異常か判定できます。",
+          "時系列の将来値を予測します。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-detect-anomalies"
+      },
+      {
+        "number": 83,
+        "category": "ローコードAIソリューションの設計",
+        "prompt": "書店が購入履歴で行列分解モデルを作りました。BigQuery内で会員ごとに候補の本の推定評価を得たいときは？",
+        "choices": [
+          "ML.CONFUSION_MATRIX",
+          "ML.EVALUATE",
+          "ML.FEATURE_INFO",
+          "ML.RECOMMEND"
+        ],
+        "correct": 3,
+        "reasons": [
+          "分類の実績と予測を集計します。",
+          "モデル全体の評価指標を求めます。",
+          "入力の統計であり推薦順位は得られません。",
+          "行列分解モデルで会員と本の組を評価できます。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-recommend"
+      },
+      {
+        "number": 84,
+        "category": "ローコードAIソリューションの設計",
+        "prompt": "日次の来客数をARIMA_PLUSで学習しました。ML.FORECASTで翌日から7日分を返すため、予測する時点の数を指定する引数は？",
+        "choices": [
+          "horizon",
+          "confidence_level",
+          "予測値に掛ける係数",
+          "結果の並べ替え方向"
+        ],
+        "correct": 0,
+        "reasons": [
+          "日単位の系列なら7で7日先までを指定できます。",
+          "予測区間の信頼水準を指定します。",
+          "値の大きさを変えても日数は変わりません。",
+          "表示順を決めるだけです。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-forecast"
+      },
+      {
+        "number": 85,
+        "category": "データとモデルの共同管理",
+        "prompt": "配達時間の予測で実際の到着時刻は学習時だけ必要です。TFDVで本番入力に到着時刻がないことだけを許容するには？",
+        "choices": [
+          "全環境から到着時刻の検査を外す",
+          "配信時に架空の到着時刻を入れる",
+          "到着時刻を配信環境の対象外にする",
+          "本番入力の検証を止める"
+        ],
+        "correct": 2,
+        "reasons": [
+          "学習時の欠損も見逃します。",
+          "未確定の値を作る必要はありません。",
+          "環境ごとに必須項目を区別できます。",
+          "他の必須項目も確認できなくなります。"
+        ],
+        "reference": "https://www.tensorflow.org/tfx/data_validation/get_started"
+      },
+      {
+        "number": 86,
+        "category": "データとモデルの共同管理",
+        "prompt": "共有データのスキーマをTFDVで推定しました。初日の標本には平日の注文しかなく、曜日の許容値に土日がありません。定義を確定する前に何をしますか？",
+        "choices": [
+          "土日を月曜日に置換する",
+          "同じ初日分を複製して推定する",
+          "曜日の許容値を毎回無条件に上書きする",
+          "業務上の曜日一覧と照合し土日を追加する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "曜日の意味が変わります。",
+          "土日の例は増えません。",
+          "入力ミスまで許容しかねません。",
+          "標本にない正当な値も定義に含められます。"
+        ],
+        "reference": "https://www.tensorflow.org/tfx/data_validation/get_started"
+      },
+      {
+        "number": 87,
+        "category": "データとモデルの共同管理",
+        "prompt": "同じテストセットの点数を見ながら半年間モデルを選んできました。次の版の汎化性能を公平に報告する方法は？",
+        "choices": [
+          "同じテスト表の行順だけ変える",
+          "選定に使っていない代表的な標本で最終評価する",
+          "学習精度を報告する",
+          "過去最高のテスト点を使う"
+        ],
+        "correct": 1,
+        "reasons": [
+          "選定に使った例は残ります。",
+          "過去の選定が結果に及ぼす影響を抑えます。",
+          "未知の例での性能を測れません。",
+          "今回の版の独立した評価ではありません。"
+        ],
+        "reference": "https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets"
+      },
+      {
+        "number": 88,
+        "category": "モデルの開発と学習",
+        "prompt": "TensorFlowのmixed_float16で、層の計算を軽くしながら重み更新の精度を保つ標準的な組み合わせは？",
+        "choices": [
+          "計算はfloat16、変数はfloat32",
+          "計算も変数もfloat16",
+          "計算はfloat32、変数はfloat16",
+          "計算も変数もfloat64"
+        ],
+        "correct": 0,
+        "reasons": [
+          "低精度の演算と高精度の変数保持を併用します。",
+          "変数を高精度で残せません。",
+          "通常の役割が逆です。",
+          "半精度演算を利用しません。"
+        ],
+        "reference": "https://www.tensorflow.org/guide/mixed_precision"
+      },
+      {
+        "number": 89,
+        "category": "モデルの開発と学習",
+        "prompt": "float16で勾配が小さすぎてゼロになりやすい学習で、損失スケーリングは何をしますか？",
+        "choices": [
+          "学習率を毎回ゼロにする",
+          "損失を拡大し、更新前に勾配の倍率を戻す",
+          "ラベルを整数に丸める",
+          "勾配をさらに小さくしてから半精度にする"
+        ],
+        "correct": 1,
+        "reasons": [
+          "重みの更新が止まります。",
+          "逆伝播で小さな値を表現しやすくします。",
+          "勾配の表現範囲を改善できません。",
+          "ゼロになりやすくなります。"
+        ],
+        "reference": "https://www.tensorflow.org/guide/mixed_precision"
+      },
+      {
+        "number": 90,
+        "category": "モデルの開発と学習",
+        "prompt": "複数マシンで同じKerasモデルの複製を動かし、各ステップで勾配を同期したい。TensorFlowのどの方式が合いますか？",
+        "choices": [
+          "MultiWorkerMirroredStrategy",
+          "単一マシンのMirroredStrategy",
+          "OneDeviceStrategy",
+          "モデルを別々に学習して最後に比較"
+        ],
+        "correct": 0,
+        "reasons": [
+          "複数ワーカーで同期学習します。",
+          "マシンをまたぐ要件を満たしません。",
+          "一つのデバイスを使います。",
+          "各ステップで更新を共有しません。"
+        ],
+        "reference": "https://www.tensorflow.org/tutorials/distribute/multi_worker_with_keras"
+      },
+      {
+        "number": 91,
+        "category": "モデルの開発と学習",
+        "prompt": "Kerasで学習を後日再開します。独自層のないモデルで、構造・重み・オプティマイザの状態を一つに保存する方法は？",
+        "choices": [
+          "構造のJSONだけ保存する",
+          "学習曲線を画像で保存する",
+          "検証用の予測値を保存する",
+          "モデル全体を.keras形式で保存する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "学習済みの重みが含まれません。",
+          "内部の変数を復元できません。",
+          "出力から更新状態は復元できません。",
+          "構成と学習済み状態をまとめて保存できます。"
+        ],
+        "reference": "https://www.tensorflow.org/guide/keras/serialization_and_saving"
+      },
+      {
+        "number": 92,
+        "category": "推論の提供とスケーリング",
+        "prompt": "オンライン推論の専用リソースでminReplicaCountは6、requiredReplicaCountは3です。正常なレプリカが3台になった時点の配備は？",
+        "choices": [
+          "3台で準備を終了する",
+          "6台まで成功と判定しない",
+          "成功と判定し、6台まで準備を続ける",
+          "3台を超えると配備に失敗する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "最小構成は6台のままです。",
+          "成功条件を3台に変更しています。",
+          "成功判定の台数と最小構成を分けています。",
+          "成功条件は台数の上限ではありません。"
+        ],
+        "reference": "https://docs.cloud.google.com/vertex-ai/docs/predictions/autoscaling"
+      },
+      {
+        "number": 93,
+        "category": "推論の提供とスケーリング",
+        "prompt": "カスタムモデルのオンライン推論で1台にGPUが2個必要です。最大6台、現在2台のとき、この配備がリージョンの割り当てから予約するGPU数は？",
+        "choices": [
+          "12個",
+          "4個",
+          "6個",
+          "8個"
+        ],
+        "correct": 0,
+        "reasons": [
+          "最大6台分に各2個を掛けます。",
+          "現在稼働している台数分です。",
+          "1台あたりのGPU数を掛けていません。",
+          "追加可能な4台分だけを数えています。"
+        ],
+        "reference": "https://docs.cloud.google.com/vertex-ai/docs/predictions/autoscaling"
+      },
+      {
+        "number": 94,
+        "category": "推論の提供とスケーリング",
+        "prompt": "専用GPUを使うオンライン推論でCPU使用率20%、GPU使用率90%が続き、台数上限に余裕があります。既定の自動調整が増設に向かう理由は？",
+        "choices": [
+          "両者の平均が60%を超えるため",
+          "CPUが60%を超えるため",
+          "高い方のGPU使用率が目標を超えるため",
+          "常に上限台数まで増設するため"
+        ],
+        "correct": 2,
+        "reasons": [
+          "平均は55%で、判定にも平均を使いません。",
+          "CPUは20%です。",
+          "既定ではCPUとGPUの高い方を目標60%に近づけます。",
+          "負荷に応じて台数を調整します。"
+        ],
+        "reference": "https://docs.cloud.google.com/vertex-ai/docs/predictions/autoscaling"
+      },
+      {
+        "number": 95,
+        "category": "推論の提供とスケーリング",
+        "prompt": "バッチ推論で専用リソースのstartingReplicaCountを3、maxReplicaCountを9にしました。処理中に9台へ自動増設されない理由は？",
+        "choices": [
+          "最大台数が開始台数の倍数だから",
+          "バッチ推論では開始台数を使用し最大台数を無視する",
+          "入力が3件ずつに制限されるから",
+          "開始台数と最大台数を足して12台になるから"
+        ],
+        "correct": 1,
+        "reasons": [
+          "倍数かどうかは条件ではありません。",
+          "オンライン推論と異なり自動で台数を増減しません。",
+          "台数は入力件数の制限ではありません。",
+          "二つの値を合算しません。"
+        ],
+        "reference": "https://docs.cloud.google.com/vertex-ai/docs/predictions/autoscaling"
+      },
+      {
+        "number": 96,
+        "category": "MLパイプラインの自動化",
+        "prompt": "TFXでExampleGenの取り込みが完了しました。後続のSchemaGenに渡す列ごとの統計を作る部品は？",
+        "choices": [
+          "SchemaGen",
+          "Trainer",
+          "Evaluator",
+          "StatisticsGen"
+        ],
+        "correct": 3,
+        "reasons": [
+          "統計を受けてスキーマを推定します。",
+          "モデルを学習します。",
+          "学習後のモデルを評価します。",
+          "取り込んだ例から統計を計算します。"
+        ],
+        "reference": "https://www.tensorflow.org/tfx/guide/understanding_tfx_pipelines"
+      },
+      {
+        "number": 97,
+        "category": "MLパイプラインの自動化",
+        "prompt": "TFXで学習前に、今週の統計を承認済みスキーマと照合して異常を検出します。どの部品を置きますか？",
+        "choices": [
+          "ExampleGen",
+          "ExampleValidator",
+          "Trainer",
+          "Evaluator"
+        ],
+        "correct": 1,
+        "reasons": [
+          "データの取り込みを担当します。",
+          "統計とスキーマを使ってデータの異常を検出します。",
+          "学習を実行する部品です。",
+          "モデル性能を評価する部品です。"
+        ],
+        "reference": "https://www.tensorflow.org/tfx/guide/understanding_tfx_pipelines"
+      },
+      {
+        "number": 98,
+        "category": "MLパイプラインの自動化",
+        "prompt": "TFXで生の金額を正規化する処理を定義し、学習と配信で同じ変換を再利用したい。変換グラフを作る部品は？",
+        "choices": [
+          "StatisticsGen",
+          "SchemaGen",
+          "ExampleGen",
+          "Transform"
+        ],
+        "correct": 3,
+        "reasons": [
+          "分布を集計しても変換グラフは作りません。",
+          "データの構造を推定します。",
+          "学習例を取り込みます。",
+          "特徴量変換をグラフとして出力します。"
+        ],
+        "reference": "https://www.tensorflow.org/tfx/guide/understanding_tfx_pipelines"
+      },
+      {
+        "number": 99,
+        "category": "AIの運用監視",
+        "prompt": "昨日と今日で決済方法の構成比が現金60%・カード40%から現金45%・カード55%に変わりました。カテゴリ別の比率差の絶対値の最大を取るL∞距離は？",
+        "choices": [
+          "0.15",
+          "0.30",
+          "0",
+          "0.55"
+        ],
+        "correct": 0,
+        "reasons": [
+          "両方とも差の絶対値は0.15なので最大も0.15です。",
+          "二つの絶対差を合計した値です。",
+          "符号付きの差を足すと相殺されます。",
+          "今日のカード比率そのものです。"
+        ],
+        "reference": "https://www.tensorflow.org/tfx/data_validation/get_started"
+      },
+      {
+        "number": 100,
+        "category": "AIの運用監視",
+        "prompt": "推薦モデルのオフライン評価は安定していますが、商品一覧の改修後にクリック率が下がりました。モデル変更と画面変更の影響を分ける比較は？",
+        "choices": [
+          "旧画面と旧モデルを新画面と新モデルに比較する",
+          "新画面を常連だけに見せる",
+          "同じモデルを使い、利用者を無作為に旧画面と新画面へ分ける",
+          "新画面での学習損失だけを調べる"
+        ],
+        "correct": 2,
+        "reasons": [
+          "二つの要因が同時に変わります。",
+          "利用者層の違いが混ざります。",
+          "画面だけを変えるとその影響を評価できます。",
+          "画面による実際のクリックの差を測れません。"
+        ],
+        "reference": "https://developers.google.com/machine-learning/guides/rules-of-ml"
       }
     ]
   }
