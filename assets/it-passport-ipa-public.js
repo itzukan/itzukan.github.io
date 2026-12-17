@@ -2573,19 +2573,41 @@
   const sources = [...document.querySelectorAll('[data-dojo-source]')];
   const boundaries = { "-2": [35, 55], "-1": [35, 56], 0: [35, 56], 1: [35, 55], 2: [35, 55], 3: [35, 55], 4: [35, 54], 5: [35, 55], 6: [35, 55], 7: [35, 55], 8: [34, 54] };
 
-  function showSource() {
-    if (!materials) return;
-    const ipa = location.hash === '#ipa-public';
-    panel.hidden = !ipa;
-    materials.hidden = ipa;
+  const hasSourcePicker = materials && ['ipa', 'materials'].every(source =>
+    sources.some(link => link.dataset.dojoSource === source));
+  if (hasSourcePicker) {
+    const sourceKey = 'itzukan.' + panel.dataset.publicSeries + '.question-source.v1';
+    const topicMode = new URLSearchParams(location.search).has('topic');
+    const readSource = () => {
+      try { return localStorage.getItem(sourceKey) === 'materials' ? 'materials' : 'ipa'; }
+      catch { return 'ipa'; }
+    };
+
     for (const link of sources) {
-      const active = link.dataset.dojoSource === (ipa ? 'ipa' : 'materials');
-      if (active) link.setAttribute('aria-current', 'true');
-      else link.removeAttribute('aria-current');
+      link.addEventListener('click', event => {
+        if (event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        const source = link.dataset.dojoSource;
+        if (source !== 'ipa' && source !== 'materials') return;
+        try { localStorage.setItem(sourceKey, source); } catch { /* Storage can be disabled. */ }
+        showSource(source);
+      });
+    }
+    window.addEventListener('hashchange', () => showSource());
+    showSource();
+
+    function showSource(source) {
+      const initialSource = location.hash === '#ipa-public' ? 'ipa'
+        : location.hash || topicMode ? 'materials' : readSource();
+      const ipa = (source ?? initialSource) === 'ipa';
+      panel.hidden = !ipa;
+      materials.hidden = ipa;
+      for (const link of sources) {
+        const active = link.dataset.dojoSource === (ipa ? 'ipa' : 'materials');
+        if (active) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      }
     }
   }
-  window.addEventListener('hashchange', showSource);
-  showSource();
 
   // IT図鑑による分類。年度と公式問番号で対応付ける。
   const subfields = ["企業活動","法務","経営戦略マネジメント","技術戦略マネジメント","ビジネスインダストリ","システム戦略","システム企画","システム開発技術","ソフトウェア開発管理技術","プロジェクトマネジメント","サービスマネジメント","システム監査","基礎理論","アルゴリズムとプログラミング","コンピュータ構成要素","システム構成要素","ソフトウェア","ハードウェア","情報デザイン","情報メディア","データベース","ネットワーク","セキュリティ"];
