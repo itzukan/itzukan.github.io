@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "ルール名による優先順位ではありません。"
         ],
         "reference": "https://docs.cloud.google.com/firewall/docs/firewalls"
+      },
+      {
+        "number": 61,
+        "category": "VPCの設計と計画",
+        "prompt": "二つのVPCをピアリングする設計で、接続後の通信ルール管理についてチーム間で合意すべきことは？",
+        "choices": [
+          "片方のルールが自動で複製される",
+          "両側の設定をそれぞれ確認し必要な通信だけを許可する",
+          "名前が同じルールだけが同期する",
+          "接続後はルール管理が不要になる"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ピアリングはファイアウォールルールを交換しません。",
+          "経路の共有と通信許可は別であり、各VPCの管理方針に沿った確認が必要です。",
+          "名前をそろえても同期されません。",
+          "接続後も各VPCのルールが適用されます。"
+        ],
+        "reference": "https://docs.cloud.google.com/vpc/docs/vpc-peering"
+      },
+      {
+        "number": 62,
+        "category": "VPCの設計と計画",
+        "prompt": "VMの主内部IPv4と追加のエイリアスIPを計画します。通常のサブネットのセカンダリIPv4範囲を使えるのはどれですか？",
+        "choices": [
+          "エイリアスIP",
+          "VMの主内部IPv4",
+          "外部公開用のIPv4",
+          "グローバル外部転送ルールのIP"
+        ],
+        "correct": 0,
+        "reasons": [
+          "セカンダリ範囲はエイリアスIPの割り当てに使えます。",
+          "主アドレスはプライマリ範囲から取得します。",
+          "サブネット内部の追加範囲とは別です。",
+          "リージョン内のセカンダリ範囲からは取得しません。"
+        ],
+        "reference": "https://docs.cloud.google.com/vpc/docs/subnets"
+      },
+      {
+        "number": 63,
+        "category": "VPCの設計と計画",
+        "prompt": "複数のネットワークインターフェースがあるVMで、OSの経路設定は初期状態です。直接接続されたサブネット以外に向かう通常のデフォルト経路はどれに対応しますか？",
+        "choices": [
+          "最後に追加したインターフェース",
+          "すべてのインターフェースを順番に使用",
+          "最も空き帯域が多いもの",
+          "nic0"
+        ],
+        "correct": 3,
+        "reasons": [
+          "追加順に既定経路が移るわけではありません。",
+          "自動的に均等分散する設定ではありません。",
+          "帯域を測って既定経路を選ぶ仕組みではありません。",
+          "既定経路は最初のインターフェースに関連付けられます。"
+        ],
+        "reference": "https://docs.cloud.google.com/vpc/docs/multiple-interfaces-concepts"
+      },
+      {
+        "number": 64,
+        "category": "VPCの設計と計画",
+        "prompt": "Private Service Connectで公開されたサービスを利用します。利用側が独自URLや高度なトラフィック制御をロードバランサで提供したい場合、適した形は？",
+        "choices": [
+          "単独のエンドポイントだけ",
+          "Private Service Connectバックエンド",
+          "提供側から接続を開始するインターフェース",
+          "DNSのTTL変更だけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "直接接続だけでは指定したロードバランサ機能を提供できません。",
+          "利用側のロードバランサの機能を組み合わせられます。",
+          "想定している接続方向が逆です。",
+          "配信制御の仕組みは追加されません。"
+        ],
+        "reference": "https://docs.cloud.google.com/vpc/docs/private-service-connect"
+      },
+      {
+        "number": 65,
+        "category": "VPCの設計と計画",
+        "prompt": "世界各地の利用者向けに、費用の最小化よりもGoogleのグローバルネットワークを活用した通信性能を重視します。Network Service Tiersの選択は？",
+        "choices": [
+          "Standard Tier",
+          "Cloud StorageのStandard",
+          "Premium Tier",
+          "VMのマシンタイプだけを変更"
+        ],
+        "correct": 2,
+        "reasons": [
+          "コストを重視する選択です。",
+          "データの保管クラスです。",
+          "Googleのネットワークを広く利用し性能を重視する選択です。",
+          "インターネットとの通信経路の階層は変わりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/network-tiers/docs/overview"
+      },
+      {
+        "number": 66,
+        "category": "VPCの実装",
+        "prompt": "東京リージョンの内部ロードバランサで提供するサービスをPrivate Service Connectで公開します。提供側の専用サブネットはどこに作りますか？",
+        "choices": [
+          "大阪リージョンだけ",
+          "ロードバランサと同じ東京リージョン",
+          "利用者の所在地ごとに海外だけ",
+          "グローバルなサブネットを一つ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "提供側のロードバランサと地域が一致しません。",
+          "公開するサービスのロードバランサと同じ地域に専用範囲を設けます。",
+          "利用者の所在地では決まりません。",
+          "サブネットはリージョン単位です。"
+        ],
+        "reference": "https://docs.cloud.google.com/vpc/docs/configure-private-service-connect-producer"
+      },
+      {
+        "number": 67,
+        "category": "VPCの実装",
+        "prompt": "同じ宛先への通信でも、送信元のIP範囲によって通過させる社内の検査経路を分けたい。VPCで送信元も経路選択条件に使える機能は？",
+        "choices": [
+          "ポリシーベースのルート",
+          "宛先だけを指定した通常の静的ルート",
+          "DNSの別名レコード",
+          "VPCフローログ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "送信元や宛先などを条件に転送先を指定できます。",
+          "同じ宛先の通信を送信元で分けられません。",
+          "名前の対応を設定する機能です。",
+          "通信を記録しても転送経路は決めません。"
+        ],
+        "reference": "https://docs.cloud.google.com/vpc/docs/policy-based-routes"
+      },
+      {
+        "number": 68,
+        "category": "VPCの実装",
+        "prompt": "GKEで同じ名前の問い合わせが多数のPodから繰り返し発生します。DNS応答を各ノードの近くに保持し、上流への問い合わせを減らすには？",
+        "choices": [
+          "Podのログ保持期間を延ばす",
+          "DNSのTTLを常にゼロにする",
+          "PodのIP範囲だけ拡張する",
+          "NodeLocal DNSCache"
+        ],
+        "correct": 3,
+        "reasons": [
+          "DNS応答は保存されません。",
+          "応答を再利用しにくくなります。",
+          "名前解決の負荷対策にはなりません。",
+          "各ノードでキャッシュを利用できます。"
+        ],
+        "reference": "https://docs.cloud.google.com/kubernetes-engine/docs/how-to/nodelocal-dns-cache"
+      },
+      {
+        "number": 69,
+        "category": "VPCの実装",
+        "prompt": "移行期間中、同じVMのネットワークインターフェースでIPv4とIPv6を併用します。対応するサブネットとインターフェースで使う構成は？",
+        "choices": [
+          "デュアルスタック",
+          "IPv4のみ",
+          "IPv6のみ",
+          "IPv4のセカンダリ範囲だけ追加"
+        ],
+        "correct": 0,
+        "reasons": [
+          "両方のIPバージョンを同時に利用できます。",
+          "IPv6アドレスを持てません。",
+          "IPv4アドレスを同じインターフェースに持てません。",
+          "IPv6を使える設定にはなりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/vpc/docs/ipv6-support"
+      },
+      {
+        "number": 70,
+        "category": "マネージドネットワークサービス",
+        "prompt": "HTTPでアクセスした利用者のブラウザにHTTPSのURLへ移動してもらいたい。外部アプリケーションロードバランサのHTTP側で行う処理は？",
+        "choices": [
+          "バックエンドとの接続だけHTTPSにする",
+          "HTTPSへのリダイレクトを返す",
+          "証明書を登録するだけ",
+          "DNSで同じIPを再回答する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ブラウザと入口の間はHTTPのままです。",
+          "ブラウザに新しいURLへの再要求を促せます。",
+          "HTTPの要求に移動先を通知できません。",
+          "通信方式は切り替わりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/load-balancing/docs/https/setting-up-http-https-redirect"
+      },
+      {
+        "number": 71,
+        "category": "マネージドネットワークサービス",
+        "prompt": "Cloud DNSで二つの配信先に対し、DNS応答をおおむね3対1の比率で振り分けたい。適したポリシーは？",
+        "choices": [
+          "地理的位置だけで選択",
+          "障害時だけ予備へ切り替え",
+          "重み付きラウンドロビン",
+          "TTLだけ短縮"
+        ],
+        "correct": 2,
+        "reasons": [
+          "地域による選択であり比率の指定ではありません。",
+          "平常時の比率を指定する方式ではありません。",
+          "応答の比率を重みで調整します。キャッシュのため実リクエスト比は一致するとは限りません。",
+          "二つの応答の重みは設定されません。"
+        ],
+        "reference": "https://docs.cloud.google.com/dns/docs/routing-policies-overview"
+      },
+      {
+        "number": 72,
+        "category": "マネージドネットワークサービス",
+        "prompt": "Cloud Runサービスを外部アプリケーションロードバランサのバックエンドとして登録します。VMを直接指定せず、サービスを参照するグループは？",
+        "choices": [
+          "ゾーンNEGのVMのIPとポート",
+          "マネージドインスタンスグループ",
+          "Cloud DNSのレコードセット",
+          "サーバーレスNEG"
+        ],
+        "correct": 3,
+        "reasons": [
+          "VM上のエンドポイントを直接指定する方式です。",
+          "VM群を管理するためのものです。",
+          "名前解決に使う情報です。",
+          "Cloud Runなどのサービスをバックエンドとして参照できます。"
+        ],
+        "reference": "https://docs.cloud.google.com/load-balancing/docs/negs"
+      },
+      {
+        "number": 73,
+        "category": "ハイブリッドとマルチクラウド接続",
+        "prompt": "同じ都市圏でDedicated Interconnectの接続を二重化します。一方のエッジ可用性ドメイン全体の停止に備え、接続拠点の表で何を確認しますか？",
+        "choices": [
+          "接続の表示名が違うことだけ",
+          "同じ回線上のVLAN番号が違うことだけ",
+          "二つの接続が異なるエッジ可用性ドメインを使うこと",
+          "両方の回線の速度が同じことだけ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "名前から設備の独立性は分かりません。",
+          "物理回線の障害は共通です。",
+          "一つのドメインに共通する障害の影響を分けられます。",
+          "容量と障害範囲は別です。"
+        ],
+        "reference": "https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/choosing-colocation-facilities"
+      },
+      {
+        "number": 74,
+        "category": "ハイブリッドとマルチクラウド接続",
+        "prompt": "対向ルーターから広告されない拠点側の特定プレフィックスを、合意済みのBGPセッションに関連付けてCloud Router側に明示的に登録したい。使う設定は？",
+        "choices": [
+          "カスタム学習ルート",
+          "カスタム広告ルート",
+          "DNS転送先",
+          "ロードバランサの重み"
+        ],
+        "correct": 0,
+        "reasons": [
+          "対向側から受け取る経路を補う形で指定できます。",
+          "こちらから相手に通知する方向です。",
+          "名前解決の問い合わせ先です。",
+          "バックエンドへの配分に関する設定です。"
+        ],
+        "reference": "https://docs.cloud.google.com/network-connectivity/docs/router/concepts/learned-routes"
+      },
+      {
+        "number": 75,
+        "category": "ハイブリッドとマルチクラウド接続",
+        "prompt": "Cloud Router全体に設定した広告内容を、今後の変更も含めて新しいBGPセッションに引き継がせたい。セッション側で選ぶモードは？",
+        "choices": [
+          "カスタム広告で現在値だけ複製する",
+          "特定の範囲だけを個別に広告する",
+          "カスタム学習ルートを指定する",
+          "デフォルト広告モード"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ルーター側を変更しても自動追従しません。",
+          "セッション独自の設定になります。",
+          "受け取る方向の経路に関する設定です。",
+          "ルーター側の広告設定に従います。"
+        ],
+        "reference": "https://docs.cloud.google.com/network-connectivity/docs/router/concepts/advertised-routes"
+      },
+      {
+        "number": 76,
+        "category": "ネットワークの運用と監視",
+        "prompt": "定期棚卸しで、長期間使用されていない可能性のあるファイアウォールルールを見つけ、担当者と必要性を再確認します。どの機能を使いますか？",
+        "choices": [
+          "Cloud CDNのキャッシュ統計",
+          "DNSゾーンの一覧",
+          "Firewall Insights",
+          "Cloud Routerの広告一覧"
+        ],
+        "correct": 2,
+        "reasons": [
+          "配信内容の再利用状況です。",
+          "ルールの利用状況は分かりません。",
+          "利用状況から見直し候補を探せます。季節業務なども確認して判断します。",
+          "経路の通知内容だけでは判断できません。"
+        ],
+        "reference": "https://docs.cloud.google.com/network-intelligence-center/docs/firewall-insights/concepts/overview"
+      },
+      {
+        "number": 77,
+        "category": "ネットワークの運用と監視",
+        "prompt": "VPCフローログを基に、大きな転送量を占める送信元と宛先を期間別に集計し、会話単位で比較したい。対象の機能は？",
+        "choices": [
+          "Cloud DNSのゾーン管理",
+          "Cloud RouterのBGP状態",
+          "証明書の有効期限一覧",
+          "Flow Analyzer"
+        ],
+        "correct": 3,
+        "reasons": [
+          "名前の対応を管理する画面です。",
+          "経路交換の状態だけでは転送量を比較できません。",
+          "通信量の記録ではありません。",
+          "フローログを集計して通信の傾向や上位の組み合わせを調べられます。"
+        ],
+        "reference": "https://docs.cloud.google.com/network-intelligence-center/docs/flow-analyzer/overview"
+      },
+      {
+        "number": 78,
+        "category": "ネットワークの運用と監視",
+        "prompt": "Connectivity Testsで構成分析の結果は到達可能でしたが、実際の通信状態も調べたい。対応する接続パターンで追加される分析は？",
+        "choices": [
+          "請求先アカウントの照合",
+          "構成図の保存だけ",
+          "ライブデータプレーン分析",
+          "DNSレコードの有効期限確認だけ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "実通信の確認にはなりません。",
+          "保存しても通信は検証されません。",
+          "実際にテストパケットを送って接続状態を確認します。",
+          "実際の転送経路の検証には足りません。"
+        ],
+        "reference": "https://docs.cloud.google.com/network-intelligence-center/docs/connectivity-tests/concepts/overview"
+      },
+      {
+        "number": 79,
+        "category": "ネットワークセキュリティ",
+        "prompt": "公開サイトの通常のリクエスト傾向を学習し、アプリケーション層で異常なトラフィックを検知して保護ルールの候補を得たい。Cloud Armorのどの機能が適切ですか？",
+        "choices": [
+          "Adaptive Protection",
+          "Cloud CDNのキャッシュ無効化",
+          "Cloud NATのポート割り当て",
+          "DNSピアリング"
+        ],
+        "correct": 0,
+        "reasons": [
+          "トラフィックの特徴を分析し、異常の通知や対策候補を提供します。",
+          "古い配信内容を取り除く操作です。",
+          "外向き通信の変換に使います。",
+          "名前解決の連携に使います。"
+        ],
+        "reference": "https://docs.cloud.google.com/armor/docs/adaptive-protection-overview"
+      },
+      {
+        "number": 80,
+        "category": "ネットワークセキュリティ",
+        "prompt": "社内のクラウド業務環境から外部のWebサービスへ向かうHTTPとHTTPS通信を、許可する宛先のポリシーで一元管理したい。マネージドな送信プロキシは？",
+        "choices": [
+          "Cloud NATだけ",
+          "Secure Web Proxy",
+          "外部向けサイトのCloud Armorポリシー",
+          "Cloud DNSの問い合わせログだけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "アドレス変換だけではWebプロキシの制御になりません。",
+          "外向きWeb通信にポリシーを適用できます。",
+          "公開サービスが受ける要求を保護する用途です。",
+          "記録するだけでは通信を制御できません。"
+        ],
+        "reference": "https://docs.cloud.google.com/secure-web-proxy/docs/overview"
       }
     ]
   }
