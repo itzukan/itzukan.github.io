@@ -760,6 +760,386 @@ window.itzukanIpaEditions = {
           "候補外の記述を制限できない。"
         ],
         "reference": "https://backstage.io/docs/features/software-templates/input-examples/"
+      },
+      {
+        "number": 41,
+        "category": "Backstage Software Catalog",
+        "prompt": "社内の監視プラグインが、サービスごとに異なるダッシュボードIDを専用のキーで読み取る。分類用タグと区別して、この連携情報を記録する欄はどれか。",
+        "choices": [
+          "metadata.tags",
+          "metadata.annotations",
+          "spec.lifecycle",
+          "metadata.title"
+        ],
+        "correct": 1,
+        "reasons": [
+          "タグは分類に使う文字列の一覧だ。",
+          "連携先が利用する情報をキーと値の組で記録できる。",
+          "開発中や本番運用中などの段階を表す。",
+          "人が読むための表示名だ。"
+        ],
+        "reference": "https://backstage.io/docs/features/software-catalog/descriptor-format"
+      },
+      {
+        "number": 42,
+        "category": "Backstage Development Workflow",
+        "prompt": "月次の保守で、複数のBackstageパッケージを同じリリース系列にそろえて更新したい。専用のCLI機能はどれか。",
+        "choices": [
+          "yarn new",
+          "yarn start",
+          "yarn test",
+          "versions:bump"
+        ],
+        "correct": 3,
+        "reasons": [
+          "新規のひな型を生成する。",
+          "開発環境を起動する。",
+          "テストを実行する。",
+          "関連する依存パッケージをリリースに合わせて更新する。"
+        ],
+        "reference": "https://backstage.io/docs/getting-started/keeping-backstage-updated/"
+      },
+      {
+        "number": 43,
+        "category": "Backstage Development Workflow",
+        "prompt": "検証環境で承認された特定のリリースに合わせたい。versions:bumpで更新先を固定する指定はどれか。",
+        "choices": [
+          "--release に対象の版を渡す",
+          "更新先を省略する",
+          "--release に next を渡す",
+          "実行日を記録するだけにする"
+        ],
+        "correct": 0,
+        "reasons": [
+          "検証したリリースを明示できる。",
+          "標準では最新のmain系列が選ばれる。",
+          "先行版の系列を追うため固定にならない。",
+          "作業記録だけでは更新先を指定できない。"
+        ],
+        "reference": "https://backstage.io/docs/getting-started/keeping-backstage-updated/"
+      },
+      {
+        "number": 44,
+        "category": "Backstage Development Workflow",
+        "prompt": "テンプレートの開発中に、この環境に登録されたアクションの一覧を確認したい。標準の確認先はどこか。",
+        "choices": [
+          "/catalog",
+          "/docs",
+          "/create/actions",
+          "/search"
+        ],
+        "correct": 2,
+        "reasons": [
+          "登録済みのソフトウェアなどを探す画面だ。",
+          "技術文書を閲覧する入口だ。",
+          "実際に登録されたアクションを一覧できる。",
+          "複数の情報源を検索する画面だ。"
+        ],
+        "reference": "https://backstage.io/docs/features/software-templates/builtin-actions/"
+      },
+      {
+        "number": 45,
+        "category": "Backstage Development Workflow",
+        "prompt": "既存プラグインが提供する拡張点に、社内用の処理を追加したい。プラグイン本体と分けて開発する単位はどれか。",
+        "choices": [
+          "カタログのグループ",
+          "バックエンドモジュール",
+          "設定スキーマ",
+          "フロントエンドのテーマ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "組織のまとまりを表す。",
+          "対象のプラグインに機能を追加できる。",
+          "構成値の型を定義する。",
+          "表示の配色などを指定する。"
+        ],
+        "reference": "https://backstage.io/docs/backend-system/architecture/index/"
+      },
+      {
+        "number": 46,
+        "category": "Backstage Infrastructure",
+        "prompt": "二つの異なるバックエンドプラグインの拡張点を使いたい。モジュールをどう分けるか。",
+        "choices": [
+          "一つのモジュールから両方を直接拡張する",
+          "対象プラグインごとにモジュールを分ける",
+          "対象と切り離した別サーバーにモジュールだけ置く",
+          "利用者ごとに同じモジュールを複製する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "対象が二つになるため制約に合わない。",
+          "一つのモジュールが利用できる拡張点は一つのプラグインに属する。",
+          "拡張対象と一緒に配備する必要がある。",
+          "利用者の区分では対象プラグインを分離できない。"
+        ],
+        "reference": "https://backstage.io/docs/backend-system/architecture/index/"
+      },
+      {
+        "number": 47,
+        "category": "Backstage Infrastructure",
+        "prompt": "バックエンド用プラグインのパッケージを導入した。起動時に明示的に組み込む構成で、開始前に行うことはどれか。",
+        "choices": [
+          "ナビゲーションにリンクを追加する",
+          "担当グループを変更する",
+          "backend.add で機能を登録する",
+          "文書を再生成する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "入口だけではサーバー機能は登録されない。",
+          "台帳上の担当が変わるだけだ。",
+          "開始時に読み込む機能として組み込める。",
+          "更新されるのは閲覧資料だ。"
+        ],
+        "reference": "https://backstage.io/docs/backend-system/building-backends/index/"
+      },
+      {
+        "number": 48,
+        "category": "Backstage Infrastructure",
+        "prompt": "配備先ごとに異なる案内文を一つのテキストファイルから文字列として読みたい。JSONやYAMLとして解釈しない指定はどれか。",
+        "choices": [
+          "$file",
+          "$include",
+          "$env",
+          "metadata.links"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ファイルの内容を文字列として取り込む。",
+          "構造化した設定を読み込む用途だ。",
+          "環境変数から値を読む。",
+          "カタログで関連先を案内する欄だ。"
+        ],
+        "reference": "https://backstage.io/docs/conf/writing/"
+      },
+      {
+        "number": 49,
+        "category": "Backstage Infrastructure",
+        "prompt": "共有のJSONファイルから画面設定の一部分だけを取り込みたい。対象のキーを指定できる構成はどれか。",
+        "choices": [
+          "$file にファイル名だけを渡す",
+          "$env にファイル名を渡す",
+          "ファイルの場所を通常の文字列として書く",
+          "$include の参照先に # とキーのパスを付ける"
+        ],
+        "correct": 3,
+        "reasons": [
+          "全文が文字列になる。",
+          "その名前の環境変数を参照する。",
+          "場所の文字列が値になり、中身は読み込まれない。",
+          "構造化ファイルの部分を選択できる。"
+        ],
+        "reference": "https://backstage.io/docs/conf/writing/"
+      },
+      {
+        "number": 50,
+        "category": "Backstage Software Catalog",
+        "prompt": "同名のサービスが複数ある。種類がComponent、名前空間がeast、名前がshopの完全な参照はどれか。",
+        "choices": [
+          "component:shop/east",
+          "east:component/shop",
+          "component:east/shop",
+          "component:shop"
+        ],
+        "correct": 2,
+        "reasons": [
+          "名前と名前空間が逆だ。",
+          "eastが種類として扱われる。",
+          "種類、名前空間、名前の順で指定する。",
+          "名前空間が省略され、eastを明示できない。"
+        ],
+        "reference": "https://backstage.io/docs/features/software-catalog/references/"
+      },
+      {
+        "number": 51,
+        "category": "Backstage Software Catalog",
+        "prompt": "共通基盤チームが管理する固定URLの記述ファイルを、環境構築時から必ずカタログの取込元にしたい。何を設定するか。",
+        "choices": [
+          "catalog.locations",
+          "metadata.links",
+          "spec.owner",
+          "metadata.tags"
+        ],
+        "correct": 0,
+        "reasons": [
+          "静的な取込元を構成ファイルで指定できる。",
+          "閲覧用のリンクを付ける欄だ。",
+          "責任を持つ担当を指定する。",
+          "検索や分類に使うラベルを付ける。"
+        ],
+        "reference": "https://backstage.io/docs/features/software-catalog/configuration/"
+      },
+      {
+        "number": 52,
+        "category": "Backstage Software Catalog",
+        "prompt": "記述ファイルの移動で取込元を失った項目を、整理担当が調査するまで残したい。孤立した項目に対してどの扱いを選ぶか。",
+        "choices": [
+          "自動削除して検索索引だけを更新する",
+          "表示名だけを変更する",
+          "担当者だけを変更する",
+          "自動削除を止めて保持する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "調べたい項目が台帳からなくなる。",
+          "孤立時の処理は変わらない。",
+          "担当者を付けても取込元の関係は復元されない。",
+          "参照元を失った後も項目を確認できる。"
+        ],
+        "reference": "https://backstage.io/docs/features/software-catalog/configuration/"
+      },
+      {
+        "number": 53,
+        "category": "Customizing Backstage",
+        "prompt": "新規サービスの作成時に、担当チームをカタログから選ばせたい。専用の入力フィールドはどれか。",
+        "choices": [
+          "RepoUrlPicker",
+          "OwnerPicker",
+          "textarea",
+          "password"
+        ],
+        "correct": 1,
+        "reasons": [
+          "リポジトリの場所を選ぶ。",
+          "所有者候補のエンティティを選択できる。",
+          "自由記述で候補を参照しない。",
+          "伏せ字での入力に使う。"
+        ],
+        "reference": "https://backstage.io/docs/features/software-templates/writing-templates/"
+      },
+      {
+        "number": 54,
+        "category": "Customizing Backstage",
+        "prompt": "プロジェクト作成フォームでGitホストや組織名、リポジトリ名をまとめて指定させたい。何を使うか。",
+        "choices": [
+          "RepoUrlPicker",
+          "OwnerPicker",
+          "metadata.name",
+          "spec.type"
+        ],
+        "correct": 0,
+        "reasons": [
+          "リポジトリの作成先を構成する値を入力できる。",
+          "カタログ上の所有者を選ぶ。",
+          "テンプレート自体の識別名だ。",
+          "生成するソフトウェアの種類を示す。"
+        ],
+        "reference": "https://backstage.io/docs/features/software-templates/writing-templates/"
+      },
+      {
+        "number": 55,
+        "category": "Customizing Backstage",
+        "prompt": "入力されたサービス名をひな型に埋め込み、作業領域にファイルを生成したい。どのアクションを使うか。",
+        "choices": [
+          "publish:github",
+          "catalog:register",
+          "debug:log",
+          "fetch:template"
+        ],
+        "correct": 3,
+        "reasons": [
+          "用意したファイルをGitHubへ公開する段階だ。",
+          "記述ファイルをカタログに登録する。",
+          "メッセージを記録する。",
+          "ひな型を取得し、渡された値で展開する。"
+        ],
+        "reference": "https://backstage.io/docs/features/software-templates/writing-templates/"
+      },
+      {
+        "number": 56,
+        "category": "Customizing Backstage",
+        "prompt": "作成済みのリポジトリにある記述ファイルを使い、生成したサービスを台帳に載せたい。最後に使うアクションはどれか。",
+        "choices": [
+          "fetch:template",
+          "catalog:register",
+          "publish:github",
+          "debug:log"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ひな型の展開を行う。",
+          "記述ファイルの場所をカタログに登録する。",
+          "GitHubに成果物を配置する。",
+          "経過を記録するだけだ。"
+        ],
+        "reference": "https://backstage.io/docs/features/software-templates/writing-templates/"
+      },
+      {
+        "number": 57,
+        "category": "Customizing Backstage",
+        "prompt": "テンプレートの後続処理で、先に実行した公開ステップの出力を参照したい。表示名を変えても参照できるよう、どの値を固定するか。",
+        "choices": [
+          "ステップのname",
+          "テンプレートのタイトル",
+          "ステップのid",
+          "フォームの説明文"
+        ],
+        "correct": 2,
+        "reasons": [
+          "利用者向けの説明名だ。",
+          "作成画面に表示する名称だ。",
+          "出力の参照に使う識別子だ。",
+          "入力者への案内で処理を識別しない。"
+        ],
+        "reference": "https://backstage.io/docs/features/software-templates/writing-templates/"
+      },
+      {
+        "number": 58,
+        "category": "Customizing Backstage",
+        "prompt": "カタログの記述ファイルと同じディレクトリにmkdocs.ymlがある。TechDocsの参照先に使う相対指定はどれか。",
+        "choices": [
+          "dir:.",
+          "dir:..",
+          "dir:./docs",
+          "dir:./site"
+        ],
+        "correct": 0,
+        "reasons": [
+          "記述ファイルがあるディレクトリを指す。",
+          "一つ上の階層を指す。",
+          "docsという子ディレクトリを指す。",
+          "siteという子ディレクトリを指す。"
+        ],
+        "reference": "https://backstage.io/docs/features/techdocs/how-to-guides/"
+      },
+      {
+        "number": 59,
+        "category": "Customizing Backstage",
+        "prompt": "テンプレートのフォームで、初めて使う人に入力例を案内したい。値は未入力のまま、欄内に薄いヒントを出す指定はどれか。",
+        "choices": [
+          "default",
+          "required",
+          "title",
+          "ui:placeholder"
+        ],
+        "correct": 3,
+        "reasons": [
+          "初期値そのものが入る。",
+          "入力を必須にする指定だ。",
+          "項目名を表示する。",
+          "値を設定せず入力の手がかりを表示する。"
+        ],
+        "reference": "https://backstage.io/docs/features/software-templates/input-examples/"
+      },
+      {
+        "number": 60,
+        "category": "Customizing Backstage",
+        "prompt": "ひな型に渡す値として、フォームで入力したnameを読みたい。式の中でどの参照を使うか。",
+        "choices": [
+          "steps.name",
+          "metadata.name",
+          "parameters.name",
+          "spec.owner"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ステップ側を起点にするため入力値を指さない。",
+          "テンプレートの識別名と混同している。",
+          "フォームから渡されたnameを参照する。",
+          "テンプレートの担当を示す欄だ。"
+        ],
+        "reference": "https://backstage.io/docs/features/software-templates/writing-templates/"
       }
     ]
   }
