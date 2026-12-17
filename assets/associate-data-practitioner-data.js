@@ -760,6 +760,386 @@ window.itzukanIpaEditions = {
           "対応する2リージョンを組にして一つのバケットで扱えます。"
         ],
         "reference": "https://docs.cloud.google.com/storage/docs/locations"
+      },
+      {
+        "number": 41,
+        "category": "データ分析",
+        "prompt": "BigQueryの売上表は注文日で日別に分割済みです。1日分でも数百GBあり、毎回、特定の日と1店舗の店舗IDを条件に明細を調べます。日別の分割を維持して、同じ日の中で読み取るブロックを減らす設計は？",
+        "choices": [
+          "検索結果を店舗IDの昇順で表示する",
+          "日別パーティション内を店舗IDでクラスタリングする",
+          "抽出した明細を最後に10行だけ表示する",
+          "店舗IDの列名を短くする"
+        ],
+        "correct": 1,
+        "reasons": [
+          "出力の並び順だけでは格納時のブロック配置を指定できません。",
+          "店舗IDに基づいてブロックが整理され、条件に合わないブロックを読み飛ばせる場合があります。",
+          "結果の件数を絞るだけでは、条件に合う明細を探すための読み取り量は制御できません。",
+          "列名の長さは店舗ごとのデータ配置を変えません。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/clustered-tables"
+      },
+      {
+        "number": 42,
+        "category": "データ準備と取り込み",
+        "prompt": "商品CSVの先頭2行は作成日時と列見出しです。列の順番と型は指定済みです。BigQueryで3行目から商品として取り込む設定は？",
+        "choices": [
+          "不正レコードの許容数を2にする",
+          "列の区切り文字を変える",
+          "先頭のスキップ行数を2にする",
+          "先頭の1行だけを飛ばす"
+        ],
+        "correct": 2,
+        "reasons": [
+          "エラーの許容数では行の位置を指定できません。",
+          "列の境界が変わり、商品行も正しく読めなくなります。",
+          "データの前にある2行を除外できます。",
+          "列見出しが商品として残ります。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-csv"
+      },
+      {
+        "number": 43,
+        "category": "データ準備と取り込み",
+        "prompt": "入荷日の文字列「04/05/2026」は日・月・年の順です。BigQueryで5月4日を表すDATE値に変換する方法は？",
+        "choices": [
+          "PARSE_DATEで形式を%d/%m/%Yにする",
+          "PARSE_DATEで%m/%d/%Yを使う",
+          "FORMAT_DATEで表示を変える",
+          "EXTRACTで月を取り出す"
+        ],
+        "correct": 0,
+        "reasons": [
+          "日、月、4桁の年の順で解釈します。",
+          "4月5日と解釈されます。",
+          "日付から文字列を作る逆方向の処理です。",
+          "月だけでは日付全体を作れません。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/date_functions"
+      },
+      {
+        "number": 44,
+        "category": "データ準備と取り込み",
+        "prompt": "配送先がNULLなら会員住所、それもNULLなら店舗住所を使います。空文字は登録されません。BigQueryでこの優先順位を反映するのは？",
+        "choices": [
+          "店舗住所から逆順にCOALESCEに渡す",
+          "配送先と店舗住所だけをIFNULLに渡す",
+          "3列を連結する",
+          "配送先、会員住所、店舗住所の順にCOALESCEに渡す"
+        ],
+        "correct": 3,
+        "reasons": [
+          "店舗住所があれば配送先より優先されます。",
+          "会員住所がある場合も飛ばします。",
+          "複数の住所を一つにしてしまいます。",
+          "左から最初のNULLでない住所を採用します。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/conditional_expressions"
+      },
+      {
+        "number": 45,
+        "category": "データ準備と取り込み",
+        "prompt": "既存のBigQuery注文表に、来月から一部の注文だけで使う紹介コードを単一の文字列として追加します。既存行の値は不明のままにするには？",
+        "choices": [
+          "必須のSTRING列を直接追加する",
+          "NULLABLEのSTRING列を追加する",
+          "REPEATEDのSTRING列を追加する",
+          "注文番号の列名を変更する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "既存表の最上位に必須列は直接追加できません。",
+          "既存行はNULLとなり、新しい注文も未入力にできます。",
+          "複数値を扱う配列になり、単一値の要件と異なります。",
+          "注文番号と紹介コードを別々に保持できません。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/managing-table-schemas"
+      },
+      {
+        "number": 46,
+        "category": "データ準備と取り込み",
+        "prompt": "取引先のParquetファイルをCloud Storageに置いたまま、BigQueryから一時的にSQLで調べたい。データ本体を複製しない方法は？",
+        "choices": [
+          "ネイティブ表にロードする",
+          "別バケットにコピーする",
+          "表をParquetにエクスポートする",
+          "ファイルを参照する外部テーブルを作る"
+        ],
+        "correct": 3,
+        "reasons": [
+          "BigQuery側にも実データを格納します。",
+          "複製が生じ、SQLの参照先も別途必要です。",
+          "既存表からファイルを書き出す処理です。",
+          "外部のファイルを直接クエリの対象にできます。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/external-tables"
+      },
+      {
+        "number": 47,
+        "category": "データ準備と取り込み",
+        "prompt": "注文1行に商品IDの配列があり、同じIDが2回入ることもあります。配列の要素ごとに注文番号を付けた行を作り、空配列は除きたい。BigQueryでの処理は？",
+        "choices": [
+          "ARRAY_LENGTHを求める",
+          "最初の要素だけを取得する",
+          "注文行とその配列のUNNEST結果をCROSS JOINする",
+          "展開後に注文番号と商品IDの重複を消す"
+        ],
+        "correct": 2,
+        "reasons": [
+          "要素数だけが得られます。",
+          "2個目以降の商品を失います。",
+          "要素の数だけ注文番号を伴う行ができ、空配列からは行が出ません。",
+          "同じ商品が複数回入った記録をまとめてしまいます。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/arrays"
+      },
+      {
+        "number": 48,
+        "category": "データ分析",
+        "prompt": "東店と西店の販売表は列順も型も同じです。同じ金額・商品・日時でも別の販売として全行を縦にまとめたい。使うのは？",
+        "choices": [
+          "UNION DISTINCT",
+          "UNION ALL",
+          "INTERSECT DISTINCT",
+          "CROSS JOIN"
+        ],
+        "correct": 1,
+        "reasons": [
+          "完全に一致する行が一つになります。",
+          "同じ値の行も残して縦に追加します。",
+          "両店に共通する行だけが残ります。",
+          "両店の行の組合せができ、売上件数が変わります。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax"
+      },
+      {
+        "number": 49,
+        "category": "データ分析",
+        "prompt": "アンケート3件の点数が5、NULL、1でした。未回答は平均の分母から外し、回答件数も併記します。BigQueryで正しい組合せは？",
+        "choices": [
+          "AVG(点数)とCOUNT(点数)で3点、2件",
+          "AVG(点数)とCOUNT(*)で3点、2件",
+          "NULLを0にして平均し2点、3件",
+          "合計を全行数で割って2点、2件"
+        ],
+        "correct": 0,
+        "reasons": [
+          "どちらもNULLの点数を除きます。",
+          "COUNT(*)は未回答の行を含めて3件です。",
+          "未回答を0点の回答として扱っています。",
+          "回答数が2件でも平均の分母に3を使っています。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions"
+      },
+      {
+        "number": 50,
+        "category": "データ分析",
+        "prompt": "購買頻度と平均購入額の近い会員を4群に分けます。正解のグループを示す列はありません。BigQuery MLで適する方法は？",
+        "choices": [
+          "既知の会員区分を目的変数とする分類",
+          "クラスタ数4のK平均法",
+          "購入額を予測する線形回帰",
+          "月別売上の時系列予測"
+        ],
+        "correct": 1,
+        "reasons": [
+          "学習に使う会員区分がありません。",
+          "正解ラベルがなくても特徴の近さで分類できます。",
+          "連続値の予測で、会員を4群には分けません。",
+          "将来の売上が対象で、会員間の類似性は扱いません。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/kmeans-tutorial"
+      },
+      {
+        "number": 51,
+        "category": "データ分析",
+        "prompt": "店舗責任者が朝一番に昨日の売上総額を大きな数字で確認し、その下に前日比を添えたい。ダッシュボードの部品は？",
+        "choices": [
+          "金額分布のヒストグラム",
+          "商品別の構成比を示す円グラフ",
+          "店舗住所の地図",
+          "比較期間を設定したスコアカード"
+        ],
+        "correct": 3,
+        "reasons": [
+          "金額帯ごとの頻度を見るグラフです。",
+          "全体に占める割合が中心です。",
+          "地理的な分布を示す部品です。",
+          "代表値と比較期間からの変化を一緒に表示できます。"
+        ],
+        "reference": "https://docs.cloud.google.com/looker/docs/studio/scorecard-reference"
+      },
+      {
+        "number": 52,
+        "category": "パイプライン管理",
+        "prompt": "Dataformで日次の在庫表を作ります。残数が負の行を削除せず、1件でもあれば品質検査を失敗にするには？",
+        "choices": [
+          "残数が0以上という行条件のアサーションを設ける",
+          "残数列をNOT NULLだけで検査する",
+          "商品番号の一意性だけを検査する",
+          "負の行を出力から除く"
+        ],
+        "correct": 0,
+        "reasons": [
+          "条件を満たさない行が見つかると検査が失敗します。",
+          "負の値もNULLではありません。",
+          "番号の重複と負の残数は別の問題です。",
+          "原因調査に必要な行まで消してしまいます。"
+        ],
+        "reference": "https://docs.cloud.google.com/dataform/docs/assertions"
+      },
+      {
+        "number": 53,
+        "category": "パイプライン管理",
+        "prompt": "Pub/Subの購読で、集計処理を更新する直前の確認応答の状態を保存しました。修正後、その時点の未処理分から再配信を受けたい。保存したスナップショットは有効です。何を使いますか？",
+        "choices": [
+          "確認応答期限を延ばす",
+          "配信の並び順を指定する",
+          "購読を保存済みスナップショットにシークする",
+          "新しい空のトピックを作る"
+        ],
+        "correct": 2,
+        "reasons": [
+          "処理中の待ち時間を変えても過去の状態には戻りません。",
+          "順序の設定は確認応答の履歴を戻しません。",
+          "その時点の確認応答状態を復元できます。再処理時は重複にも備えます。",
+          "元のメッセージは自動移行されません。"
+        ],
+        "reference": "https://docs.cloud.google.com/pubsub/docs/replay-overview"
+      },
+      {
+        "number": 54,
+        "category": "パイプライン管理",
+        "prompt": "Cloud StorageのテキストをBigQueryに取り込むDataflow処理で、要件に合うGoogle提供のひな形があります。パイプライン本体を開発せず実行する方法は？",
+        "choices": [
+          "提供テンプレートに入出力などのパラメータを設定する",
+          "Apache Beamで全処理を新規開発する",
+          "実行済みジョブのログだけを保存する",
+          "BigQueryの出力表だけ作る"
+        ],
+        "correct": 0,
+        "reasons": [
+          "既成の処理を利用し、環境ごとの値を指定できます。",
+          "独自の実装が必要です。",
+          "実行記録を残してもデータは移動しません。",
+          "格納先だけでは読み込み処理が始まりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/dataflow/docs/guides/templates/provided-templates"
+      },
+      {
+        "number": 55,
+        "category": "パイプライン管理",
+        "prompt": "社内で使っているApache AirflowのDAGを活かし、複数サービスの処理順や再試行を管理したい。Airflow基盤の保守負担を抑える選択は？",
+        "choices": [
+          "Compute Engineに自前でAirflowを構築",
+          "Cloud Schedulerに時刻だけを登録",
+          "Google CloudのマネージドAirflow環境",
+          "Pub/Subに完了通知だけを保存"
+        ],
+        "correct": 2,
+        "reasons": [
+          "DAGは使えますが基盤の保守が残ります。",
+          "時刻の指定だけでは既存DAGを実行管理できません。",
+          "既存のDAGを軸に依存関係を管理し、基盤運用を委ねられます。",
+          "通知だけではタスクの依存関係を制御できません。"
+        ],
+        "reference": "https://docs.cloud.google.com/composer/docs/composer-3/composer-overview"
+      },
+      {
+        "number": 56,
+        "category": "データ管理",
+        "prompt": "共有バケットのアクセス管理をIAMに統一し、各ファイルのACLによる個別管理を廃止したい。必要な権限をIAMへ移した後の設定は？",
+        "choices": [
+          "公開アクセスの防止だけを設定する",
+          "均一なバケットレベルのアクセスを有効にする",
+          "デフォルトのストレージクラスを変更する",
+          "オブジェクトの世代管理を有効にする"
+        ],
+        "correct": 1,
+        "reasons": [
+          "一般公開を制限しても個別ACLの仕組みは残ります。",
+          "オブジェクトACLを無効にし、IAMで権限を管理します。",
+          "保管方式の変更です。",
+          "旧世代の保存と権限の統一は別です。"
+        ],
+        "reference": "https://docs.cloud.google.com/storage/docs/uniform-bucket-level-access"
+      },
+      {
+        "number": 57,
+        "category": "データ管理",
+        "prompt": "Cloud Storageで削除操作は可能にしつつ、誤って削除したオブジェクトを7日間は復元できるようにしたい。削除前から設定する機能は？",
+        "choices": [
+          "作成から7日間の削除を禁じる保持ポリシー",
+          "7日後に削除するライフサイクルルール",
+          "別ゾーンへの冗長化だけ",
+          "保持期間7日のソフトデリート"
+        ],
+        "correct": 3,
+        "reasons": [
+          "削除後の復元期間を指定する機能ではありません。",
+          "自動削除の時期を決める設定です。",
+          "通常の削除操作も反映されます。",
+          "削除後も指定期間は復元できます。"
+        ],
+        "reference": "https://docs.cloud.google.com/storage/docs/soft-delete"
+      },
+      {
+        "number": 58,
+        "category": "データ管理",
+        "prompt": "BigQueryの月末確定表を90日後にも当時の状態で参照したい。元表は毎日更新し、確定版は読み取り専用にしたい。どうしますか？",
+        "choices": [
+          "元表をそのまま参照する論理ビューを作る",
+          "90日後にタイムトラベルだけを使う",
+          "月末時点でテーブルスナップショットを作り90日を超えて保持",
+          "元表の有効期限だけを延ばす"
+        ],
+        "correct": 2,
+        "reasons": [
+          "実行時の元表の内容が反映されます。",
+          "標準の参照可能期間を超えます。",
+          "元表が更新されても特定時点の状態を読み取り専用で残せます。",
+          "表の存続期間を延ばしても更新前の状態は固定されません。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/table-snapshots-intro"
+      },
+      {
+        "number": 59,
+        "category": "データ管理",
+        "prompt": "Cloud Storageの保存規則を検討中です。設定を確定すると、後から保持期間を短縮したり規則を削除したりできなくなるため、事前承認が特に必要な操作は？",
+        "choices": [
+          "バケットに管理用ラベルを追加する",
+          "オブジェクト一覧を名前順で表示する",
+          "利用状況のレポートを閲覧する",
+          "バケットの保持ポリシーをロックする"
+        ],
+        "correct": 3,
+        "reasons": [
+          "分類用の情報で保持規則は固定されません。",
+          "表示順だけが変わります。",
+          "閲覧では保存設定は変わりません。",
+          "ロックは不可逆で、期間の延長は可能でも短縮や解除はできません。"
+        ],
+        "reference": "https://docs.cloud.google.com/storage/docs/bucket-lock"
+      },
+      {
+        "number": 60,
+        "category": "データ管理",
+        "prompt": "BigQueryのデータセット内で、列ごとの型とNULLを許すかどうかを一覧化したい。業務データを読まずに調べる参照先は？",
+        "choices": [
+          "INFORMATION_SCHEMA.COLUMNS",
+          "INFORMATION_SCHEMA.TABLES",
+          "クエリのジョブ履歴",
+          "各表の先頭10行"
+        ],
+        "correct": 0,
+        "reasons": [
+          "列単位でデータ型やNULL許可の情報を取得できます。",
+          "表単位の情報が中心で、列ごとの行ではありません。",
+          "実行記録であり、現在の全列の定義ではありません。",
+          "業務データを読むうえ、NULLがない標本でも許可設定は判定できません。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/information-schema-columns"
       }
     ]
   }
