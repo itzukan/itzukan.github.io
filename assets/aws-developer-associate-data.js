@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "実行資源の設定で、トレースの選択規則ではありません。"
         ],
         "reference": "https://docs.aws.amazon.com/xray/latest/devguide/xray-console-sampling.html"
+      },
+      {
+        "number": 61,
+        "category": "デプロイ",
+        "prompt": "S3への画像登録をきっかけに動く関数をテストします。実際の画像をアップロードせず、まずイベント形式に合うサンプルJSONだけを用意する AWS SAM CLI の機能は？",
+        "choices": [
+          "sam build",
+          "sam local generate-event",
+          "sam validate",
+          "sam deploy"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ビルド用の資材を作成します。",
+          "対応サービスのイベント例を生成でき、テスト用の値に調整して利用できます。",
+          "テンプレートの検証用で、関数に渡すイベントを生成しません。",
+          "クラウドへの配布用で、ローカルの入力例を用意する目的とは異なります。"
+        ],
+        "reference": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-local-generate-event.html"
+      },
+      {
+        "number": 62,
+        "category": "AWS サービスによる開発",
+        "prompt": "DynamoDB の UpdateItem が成功した直後、注文の更新していない属性も含めて、今回の更新結果を追加の読み取りなしで返したいです。ReturnValues の指定は？",
+        "choices": [
+          "UPDATED_NEW",
+          "ALL_OLD",
+          "ALL_NEW",
+          "NONE"
+        ],
+        "correct": 2,
+        "reasons": [
+          "変更された属性の新しい値だけです。",
+          "更新前の全属性です。",
+          "更新後の項目全体が応答に含まれます。",
+          "属性値は返されません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateItem.html"
+      },
+      {
+        "number": 63,
+        "category": "AWS サービスによる開発",
+        "prompt": "在庫数が注文数以上のときだけ、DynamoDB の同じ項目から注文数を差し引きます。複数の注文が同時に来ても在庫を負にしない方法は？",
+        "choices": [
+          "事前に読み取ってから無条件で減算する",
+          "減算後の値を画面でゼロ以上に表示する",
+          "在庫属性の存在だけを条件にする",
+          "在庫の下限条件と減算を一つの条件付き更新にする"
+        ],
+        "correct": 3,
+        "reasons": [
+          "読み取り後に別の注文が在庫を減らせます。",
+          "保存された負の値は直りません。",
+          "存在しても数量が足りるとは限りません。",
+          "更新時点の値で条件を判定し、足りなければ更新を行いません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html"
+      },
+      {
+        "number": 64,
+        "category": "AWS サービスによる開発",
+        "prompt": "Step Functions で、注文ごとに配送費の計算とポイントの計算を同時に進めます。二つは決まった別の処理で、両方の成功後に合計を作ります。適した状態は？",
+        "choices": [
+          "Parallel",
+          "Choice",
+          "Wait",
+          "Succeed"
+        ],
+        "correct": 0,
+        "reasons": [
+          "異なる分岐を並行実行し、両方の結果を受けて先へ進めます。",
+          "条件に合う分岐を選ぶため、両方の実行にはなりません。",
+          "時間を空けるだけで計算は行いません。",
+          "処理を成功として終了します。"
+        ],
+        "reference": "https://docs.aws.amazon.com/step-functions/latest/dg/state-parallel.html"
+      },
+      {
+        "number": 65,
+        "category": "AWS サービスによる開発",
+        "prompt": "標準ワークフローで、予約ごとに異なる通知予定時刻まで待ちます。JSONPath の入力に日時が入っている場合、Wait で参照するフィールドは？",
+        "choices": [
+          "SecondsPath",
+          "Timestamp に固定日時を記入",
+          "Seconds に固定秒数を記入",
+          "TimestampPath"
+        ],
+        "correct": 3,
+        "reasons": [
+          "入力から相対的な秒数を読みます。",
+          "予約ごとに入力の日時を取り出せません。",
+          "開始時刻から一定時間しか待てません。",
+          "入力に含まれる絶対日時を待機の終了時刻に使えます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/step-functions/latest/dg/state-wait.html"
+      },
+      {
+        "number": 66,
+        "category": "AWS サービスによる開発",
+        "prompt": "同じ S3 オブジェクトキーの作成・削除通知を索引に反映します。通知の到着順が前後したとき、どちらのイベントが後かを判定する情報は？",
+        "choices": [
+          "通知を受信した順番",
+          "同じキーの sequencer を桁数をそろえて比較する",
+          "オブジェクトのサイズ",
+          "イベント名のアルファベット順"
+        ],
+        "correct": 1,
+        "reasons": [
+          "発生順と配信順は一致するとは限りません。",
+          "同じキーでは大きい16進値が後のイベントです。異なるキー同士の順序には使えません。",
+          "更新後に小さくなることもあります。",
+          "操作の種類は発生順を示しません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-content-structure.html"
+      },
+      {
+        "number": 67,
+        "category": "AWS サービスによる開発",
+        "prompt": "Kinesis Data Streams で、シャード構成が一定の間、同じ計測器の記録を同じシャードへ送ります。明示的なハッシュキーを使わない場合の決め方は？",
+        "choices": [
+          "毎回ランダムなキーにする",
+          "記録ごとに異なる時刻をキーにする",
+          "計測器IDを毎回パーティションキーにする",
+          "本文中にIDを入れ、キーは毎回変える"
+        ],
+        "correct": 2,
+        "reasons": [
+          "同じ計測器でも振り分け先が変わり得ます。",
+          "同じ計測器のキーを固定できません。",
+          "同じ値は同じハッシュ値になり、同じシャードへ対応します。",
+          "振り分けは本文のIDから自動では決まりません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html"
+      },
+      {
+        "number": 68,
+        "category": "AWS サービスによる開発",
+        "prompt": "API Gateway の REST API で Lambda プロキシ統合を使います。HTTP 201 と注文番号のJSONを返す場合、通常のテキスト応答で正しい形式は？",
+        "choices": [
+          "statusCode に201、body にJSONを文字列化して設定",
+          "注文番号のオブジェクトだけを返す",
+          "body にオブジェクトをそのまま入れる",
+          "headers に201という名前を追加するだけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "統合が期待するステータスと文字列の本文を返せます。",
+          "REST API のプロキシ応答に必要な形式を満たしません。",
+          "この形式では本文は文字列で渡します。",
+          "HTTPステータスは statusCode で指定します。"
+        ],
+        "reference": "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-lambda-proxy-integrations.html"
+      },
+      {
+        "number": 69,
+        "category": "セキュリティ",
+        "prompt": "AWS STS から取得した有効な一時認証情報をSDKに明示して使います。アクセスキーIDとシークレットアクセスキーに加え、同じ応答から渡すものは？",
+        "choices": [
+          "セッショントークン",
+          "アカウントの表示名",
+          "ロールの説明文",
+          "有効期限の時刻だけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "一時認証情報の組の一部で、対応するトークンが必要です。",
+          "認証情報の一部ではありません。",
+          "ロールの用途を示す情報で、セッションを証明しません。",
+          "更新判断には使えてもトークンの代用にはなりません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_use-resources.html"
+      },
+      {
+        "number": 70,
+        "category": "セキュリティ",
+        "prompt": "S3 バケットポリシーの Principal に、開発部の IAM ユーザーグループを直接指定しようとしています。設計をどう直しますか？",
+        "choices": [
+          "グループのARNをそのまま Principal にする",
+          "グループの表示名だけを Principal にする",
+          "アカウント全体を指定すれば開発部だけになると考える",
+          "グループにアイデンティティベースのポリシーを付けてメンバーへ許可する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "IAM ユーザーグループは指定できません。",
+          "名前に変更してもグループを主体にはできません。",
+          "アカウントの指定だけでは部署を限定できません。",
+          "同一アカウントでほかの制限がなければグループ経由で許可できます。グループ自体はプリンシパルではありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.html"
+      },
+      {
+        "number": 71,
+        "category": "セキュリティ",
+        "prompt": "配布するファイルの署名を AWS KMS で作り、取引先が公開鍵でオフライン検証します。用途に合う鍵は？",
+        "choices": [
+          "暗号化と復号専用の対称鍵",
+          "署名と検証用の非対称鍵",
+          "暗号化と復号専用のRSA鍵",
+          "HMAC鍵"
+        ],
+        "correct": 1,
+        "reasons": [
+          "検証用に公開できる鍵のペアがありません。",
+          "秘密鍵をKMS内に保ち、対応する公開鍵を相手に渡せます。",
+          "非対称でも指定された鍵用途が署名ではありません。",
+          "検証にも共通の秘密が必要で、公開鍵方式ではありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/kms/latest/developerguide/symm-asymm-choose-key-spec.html"
+      },
+      {
+        "number": 72,
+        "category": "セキュリティ",
+        "prompt": "Secrets Manager で業務アプリの認証情報を管理します。古い認証情報の長期利用を減らすため、外部の接続先と保管値について何を計画しますか？",
+        "choices": [
+          "暗号化に使う鍵だけを更新する",
+          "保管値だけを新しい値にする",
+          "接続先の認証情報と保管値を連動して定期更新し、接続を検証する",
+          "シークレットのタグだけを変更する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "保管されたパスワードそのものは変わりません。",
+          "接続先が新しい値を受け入れなければ失敗します。",
+          "対象システムが受け入れる値と取得できる値をそろえて更新します。",
+          "分類情報を変えても認証情報は更新されません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/best-practices.html"
+      },
+      {
+        "number": 73,
+        "category": "セキュリティ",
+        "prompt": "ZIP形式の Lambda 関数で、承認された署名元による有効な署名がない配布パッケージを拒否します。適切なコード署名設定は？",
+        "choices": [
+          "Warn だけを使う",
+          "許可する署名プロファイルを指定し、Enforce を選ぶ",
+          "ZIPのファイル名に担当者名を入れる",
+          "関数の予約済み同時実行数を設定する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "警告だけでは未承認の署名元を理由に常に拒否することはできません。",
+          "署名の検証で未承認のパッケージのデプロイを止められます。",
+          "ファイル名は署名元の証明ではありません。",
+          "実行数と配布物の検証は別です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-codesigning.html"
+      },
+      {
+        "number": 74,
+        "category": "デプロイ",
+        "prompt": "CloudFormation で、本番時だけリソースの任意プロパティを設定し、開発時にはプロパティ自体を省きます。Fn::If の開発側で使うのは？",
+        "choices": [
+          "AWS::NoValue を Ref で参照",
+          "空文字列を指定",
+          "AWS::Region を参照",
+          "文字列の false を指定"
+        ],
+        "correct": 0,
+        "reasons": [
+          "条件に応じて対象のプロパティを取り除けます。",
+          "空の値が指定されるため、省略とは限りません。",
+          "リージョン名が値として渡されます。",
+          "文字列を渡してもプロパティは消えません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/intrinsic-function-reference-conditions.html"
+      },
+      {
+        "number": 75,
+        "category": "デプロイ",
+        "prompt": "CodeBuild で単体テストの JUnit XML を生成しました。失敗したテストをビルドのテストレポートで確認するには、buildspec のどこで結果ファイルを指定しますか？",
+        "choices": [
+          "cache",
+          "artifacts だけ",
+          "env",
+          "reports"
+        ],
+        "correct": 3,
+        "reasons": [
+          "次のビルドで再利用する資材の保存用です。",
+          "ファイルを配布できてもテストレポートの取り込み設定にはなりません。",
+          "環境変数を渡す場所で、結果を集計しません。",
+          "レポートグループに対し、読み込むテスト結果を指定します。"
+        ],
+        "reference": "https://docs.aws.amazon.com/codebuild/latest/userguide/test-reporting.html"
+      },
+      {
+        "number": 76,
+        "category": "デプロイ",
+        "prompt": "CodeDeploy で新しいリビジョンの配布が失敗し、直前の成功版への自動ロールバックが始まりました。デプロイ履歴で何が見えますか？",
+        "choices": [
+          "失敗した履歴が削除される",
+          "古い成功時のデプロイIDが再利用される",
+          "以前の成功版を使う新しいデプロイID",
+          "すべての配布履歴が初期化される"
+        ],
+        "correct": 2,
+        "reasons": [
+          "失敗したデプロイの記録は残ります。",
+          "同じリビジョンでも配布の実行は別です。",
+          "ロールバックも過去のリビジョンを配布する新しいデプロイです。",
+          "過去の履歴を消す処理ではありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployments-rollback-and-redeploy.html"
+      },
+      {
+        "number": 77,
+        "category": "デプロイ",
+        "prompt": "API Gateway の同じ REST API 定義を検証用と本番用に分け、統合先のHTTPホスト名だけを切り替えます。秘密情報は含みません。適切な設定は？",
+        "choices": [
+          "APIの説明文にホスト名を列挙",
+          "リクエスト数の上限を別にする",
+          "レスポンスのキャッシュ時間を別にする",
+          "統合先URLでステージ変数を参照し、各ステージに対応するホスト名を設定"
+        ],
+        "correct": 3,
+        "reasons": [
+          "説明文から接続先は切り替わりません。",
+          "呼び出し頻度を変えても接続先は同じです。",
+          "応答の再利用期間は統合先を決めません。",
+          "ステージごとに異なる値を使って接続先を選べます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/apigateway/latest/developerguide/stage-variables.html"
+      },
+      {
+        "number": 78,
+        "category": "トラブルシューティングと最適化",
+        "prompt": "CloudWatch に注文1件ごとに購入金額を1データポイントとして送っています。返品はなく、同じ期間の売上総額を出す統計値は？",
+        "choices": [
+          "Sum",
+          "SampleCount",
+          "Average",
+          "Maximum"
+        ],
+        "correct": 0,
+        "reasons": [
+          "各データポイントの金額を合計します。",
+          "送信されたサンプル数で、この場合は注文件数です。",
+          "1注文当たりの平均金額です。",
+          "最大の1注文の金額です。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Statistics-definitions.html"
+      },
+      {
+        "number": 79,
+        "category": "トラブルシューティングと最適化",
+        "prompt": "新しい Lambda 関数でカスタムのロググループを指定していません。必要な書き込み権限があり、実行後に CloudWatch Logs で標準の出力先を探す場合は？",
+        "choices": [
+          "リクエストIDと同名のロググループ",
+          "/aws/lambda/関数名",
+          "実行ロール名だけのロググループ",
+          "リージョン名だけのロググループ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "リクエストIDは呼び出しを識別する情報です。",
+          "標準では関数名を含むこのロググループに出力します。",
+          "ロールは権限を決めますが、標準のグループ名ではありません。",
+          "標準の名前には関数名が使われます。"
+        ],
+        "reference": "https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs-loggroups.html"
+      },
+      {
+        "number": 80,
+        "category": "トラブルシューティングと最適化",
+        "prompt": "DynamoDB の GetItem で大きな商品説明を除き、商品名だけを返したいです。ProjectionExpression を指定した場合の効果は？",
+        "choices": [
+          "返した属性のバイト数だけで読み取り容量が決まる",
+          "保存された商品説明も削除される",
+          "応答の転送量は減らせるが、同じ項目の読み取り容量は変わらない",
+          "テーブルに商品名の索引が自動作成される"
+        ],
+        "correct": 2,
+        "reasons": [
+          "応答サイズによる計算ではありません。",
+          "読み取り時の属性指定で保存内容は変わりません。",
+          "取得する属性を選べますが、容量は返却前の項目サイズに基づきます。",
+          "応答に含める属性の指定で、索引を作る操作ではありません。"
+        ],
+        "reference": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ProjectionExpressions.html"
       }
     ]
   }
