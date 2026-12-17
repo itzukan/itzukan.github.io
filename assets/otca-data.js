@@ -760,6 +760,386 @@ window.itzukanIpaEditions = {
           "数値の集計間隔はトレースの親子関係を決めません。"
         ],
         "reference": "https://opentelemetry.io/docs/concepts/context-propagation/"
+      },
+      {
+        "number": 41,
+        "category": "OpenTelemetry APIとSDK",
+        "prompt": "短時間の処理が終わると実行環境が一時停止される。再利用する TracerProvider は終了させず、すでに終了したスパンの保留中の出力を、停止前にできるだけ進めたい。どの操作が適切か。",
+        "choices": [
+          "ForceFlush",
+          "Shutdown",
+          "新しいルートスパンの開始",
+          "サービス名の変更"
+        ],
+        "correct": 0,
+        "reasons": [
+          "保留中の処理を速やかに進めるよう要求します。タイムアウトや送信失敗はあり得ます。",
+          "プロバイダーの終了処理なので、再利用する前提に合いません。",
+          "新しい計測区間を作っても、既存の送信待ちを解消する要求にはなりません。",
+          "発生元の識別に使う設定で、送信を促す処理ではありません。"
+        ],
+        "reference": "https://opentelemetry.io/docs/specs/otel/trace/sdk/"
+      },
+      {
+        "number": 42,
+        "category": "オブザーバビリティの基礎",
+        "prompt": "座席予約の品質目標を「対象の予約要求の99%以上が成功すること」と決めた。目標の達成度を測る SLI として最も直接的な値はどれか。",
+        "choices": [
+          "目標として決めた99%",
+          "サーバーの台数",
+          "担当者の人数",
+          "対象期間に成功した予約要求の割合"
+        ],
+        "correct": 3,
+        "reasons": [
+          "これは目指す水準で、実際に測った値とは異なります。",
+          "台数から予約の成否は判断できません。",
+          "運営体制の規模であり、利用者が得た結果は示しません。",
+          "実際に利用者の要求が成功した割合を目標値と比較できます。"
+        ],
+        "reference": "https://opentelemetry.io/docs/concepts/observability-primer/"
+      },
+      {
+        "number": 43,
+        "category": "オブザーバビリティの基礎",
+        "prompt": "通販の注文処理のトレースで、受付スパンから在庫確認と配送見積もりの二つの子スパンが同時に開始された。二つとも同じ時刻に始まり、それぞれ200ミリ秒と300ミリ秒で終了した。両方の開始から最後の終了までの経過時間はどれか。",
+        "choices": [
+          "500ミリ秒",
+          "300ミリ秒",
+          "250ミリ秒",
+          "100ミリ秒"
+        ],
+        "correct": 1,
+        "reasons": [
+          "二つを順番に実行した場合の合計です。",
+          "同時に始まったので、長い方が終わった時点で両方が完了します。",
+          "各処理時間の平均は経過時間とは異なります。",
+          "二つの終了時刻の差だけを計算しています。"
+        ],
+        "reference": "https://opentelemetry.io/docs/concepts/signals/traces/"
+      },
+      {
+        "number": 44,
+        "category": "オブザーバビリティの基礎",
+        "prompt": "商品番号だけが異なる /items/123 と /items/456 を同じ経路として観測したい。フレームワークが一致したテンプレート /items/{id} を提供する場合、http.route には何を入れるか。",
+        "choices": [
+          "毎回の実際のパス",
+          "商品番号だけ",
+          "/items/{id}",
+          "HTTP の応答コード"
+        ],
+        "correct": 2,
+        "reasons": [
+          "番号ごとに異なる値になり、経路の種類を表せません。",
+          "経路の構造が失われ、番号の数だけ値が増えます。",
+          "一致した経路のテンプレートを使えば、商品番号ごとに値が増えるのを防げます。",
+          "処理結果を表す値で、経路ではありません。"
+        ],
+        "reference": "https://opentelemetry.io/docs/specs/semconv/registry/attributes/http/"
+      },
+      {
+        "number": 45,
+        "category": "オブザーバビリティの基礎",
+        "prompt": "ソースコードを変更できない既存アプリで、対応済みの HTTP ライブラリの呼び出しをまず観測したい。実行環境へのエージェント導入と再起動は可能である。",
+        "choices": [
+          "対応言語のゼロコード計装を導入する",
+          "業務関数の中に手作業でスパンを追加する",
+          "未計装のまま Collector の出力先だけを増やす",
+          "ログの保存期間だけを延ばす"
+        ],
+        "correct": 0,
+        "reasons": [
+          "対応ライブラリを自動で計装できます。独自の業務処理まで自動で記録されるとは限りません。",
+          "ソースコードの変更が必要です。",
+          "アプリ側で生成されていない呼び出し情報は増えません。",
+          "既存ログの保管期間を変えても HTTP の計装は追加されません。"
+        ],
+        "reference": "https://opentelemetry.io/docs/concepts/instrumentation/zero-code/"
+      },
+      {
+        "number": 46,
+        "category": "OpenTelemetry APIとSDK",
+        "prompt": "店舗端末で10時に発生したログを収集システムが10時3分に初めて観測した。時計は同期済みで、元の発生時刻も分かる。ログデータモデルの時刻の対応はどれか。",
+        "choices": [
+          "Timestamp は10時3分、ObservedTimestamp は10時",
+          "両方とも10時3分",
+          "両方とも10時",
+          "Timestamp は10時、ObservedTimestamp は10時3分"
+        ],
+        "correct": 3,
+        "reasons": [
+          "二つの時刻の役割が逆です。",
+          "既知の発生時刻を失います。",
+          "収集側が遅れて観測した情報を表現できません。",
+          "出来事が発生した時刻と、収集側が観測した時刻を区別します。"
+        ],
+        "reference": "https://opentelemetry.io/docs/specs/otel/logs/data-model/"
+      },
+      {
+        "number": 47,
+        "category": "OpenTelemetry APIとSDK",
+        "prompt": "二つのシステムが警告を WARN と WARNING という別の文字列で出す。元の表記を残しつつ共通の尺度で重大さを比較したい。",
+        "choices": [
+          "SeverityNumber に元の文字列を入れる",
+          "TraceId に警告の文字列を入れる",
+          "SeverityText に元の文字列、SeverityNumber に対応する共通の数値を入れる",
+          "ObservedTimestamp の値を重大さに応じて変える"
+        ],
+        "correct": 2,
+        "reasons": [
+          "SeverityNumber は数値を格納する欄です。",
+          "トレースとの関連を表す識別子であり、重要度を表しません。",
+          "元の表現と正規化した重要度を同時に保持できます。",
+          "観測時刻の意味が失われ、重大さの比較にも使えません。"
+        ],
+        "reference": "https://opentelemetry.io/docs/specs/otel/logs/data-model/"
+      },
+      {
+        "number": 48,
+        "category": "OpenTelemetry APIとSDK",
+        "prompt": "診断用の属性を計算する処理が重い。現在のスパンが属性などを記録しない場合は計算を省きたい。計算直前に確認する API はどれか。",
+        "choices": [
+          "スパン名の文字数",
+          "IsRecording",
+          "トレース ID が存在するかだけ",
+          "サービスのバージョン"
+        ],
+        "correct": 1,
+        "reasons": [
+          "名前の長さと記録状態に対応関係はありません。",
+          "スパンが情報を記録しているか確認し、不要な属性の計算を避けられます。",
+          "記録しないスパンでも有効なコンテキストを持つ場合があります。",
+          "配布版の情報だけでは個別のスパンの記録状態を判断できません。"
+        ],
+        "reference": "https://opentelemetry.io/docs/specs/otel/trace/api/"
+      },
+      {
+        "number": 49,
+        "category": "OpenTelemetry APIとSDK",
+        "prompt": "終了したスパンを一件ずつ直ちに Exporter に渡す処理を、複数件まとめて渡す方式に切り替えたい。トレース SDK のどの構成要素を使うか。",
+        "choices": [
+          "BatchSpanProcessor",
+          "SimpleSpanProcessor",
+          "Sampler",
+          "ID Generator"
+        ],
+        "correct": 0,
+        "reasons": [
+          "終了したスパンをキューに入れ、件数や時間などに応じてまとめて渡します。",
+          "終了したスパンを個別に渡す方式です。",
+          "どのスパンを記録するかを判断し、送信単位は決めません。",
+          "識別子を生成する役割です。"
+        ],
+        "reference": "https://opentelemetry.io/docs/specs/otel/trace/sdk/"
+      },
+      {
+        "number": 50,
+        "category": "OpenTelemetry APIとSDK",
+        "prompt": "親スパンがある通常の呼び出しでは親のサンプリング判断に従い、親のない要求だけ別の確率で選びたい。SDK のどの構成が適切か。",
+        "choices": [
+          "すべてに AlwaysOn を指定する",
+          "すべてに AlwaysOff を指定する",
+          "親を見ずに各スパンで独立に抽選する",
+          "ParentBased にルート用の比率サンプラーを指定する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "親が選ばれていない場合も記録対象とします。",
+          "親が選ばれている場合も記録しません。",
+          "親子の採否が一致するとは限りません。",
+          "既定の親ありの判断を利用し、ルートの判断を委ねられます。"
+        ],
+        "reference": "https://opentelemetry.io/docs/specs/otel/trace/sdk/"
+      },
+      {
+        "number": 51,
+        "category": "OpenTelemetry APIとSDK",
+        "prompt": "共通ライブラリが記録するメトリクスに、支店と端末の属性がある。呼び出し側のコードを変えずに、SDK で集計に残す属性を支店だけにしたい。",
+        "choices": [
+          "トレースのサンプリング率を下げる",
+          "ログの重要度を変更する",
+          "対象の計器に一致する View で属性キーを選ぶ",
+          "サービス名だけを変更する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "スパンの採否とメトリクスの集計キーは別です。",
+          "ログの分類はメトリクスの属性を変更しません。",
+          "メトリクスの出力ストリームに残す属性を SDK で指定できます。",
+          "発生元の名前を変えても端末属性は残ります。"
+        ],
+        "reference": "https://opentelemetry.io/docs/specs/otel/metrics/sdk/"
+      },
+      {
+        "number": 52,
+        "category": "OpenTelemetry APIとSDK",
+        "prompt": "起動時に0だった累積カウンターが、10時に120、10時5分に155になった。リセットも欠測もない。10時から10時5分のデルタとして出力する値はどれか。",
+        "choices": [
+          "155",
+          "35",
+          "120",
+          "7"
+        ],
+        "correct": 1,
+        "reasons": [
+          "起動時からの累積値です。",
+          "区間内の増加分なので155から120を引きます。",
+          "区間の開始時にあった累積値です。",
+          "1分当たりの平均増加量であり、区間の増加量そのものではありません。"
+        ],
+        "reference": "https://opentelemetry.io/docs/specs/otel/metrics/data-model/"
+      },
+      {
+        "number": 53,
+        "category": "OpenTelemetry APIとSDK",
+        "prompt": "応答時間の分布で極端に遅い一件を見つけた。対応するトレースが保存されている場合に、観測値の例からトレースへ移る手掛かりを持たせたい。",
+        "choices": [
+          "全要求の ID を通常の集計属性に追加する",
+          "計器の単位を秒からミリ秒にする",
+          "合計値だけを保存する",
+          "トレース ID などを持つ Exemplar を記録する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "要求ごとに系列が分かれ、少数の観測例を添える目的に合いません。",
+          "表示する数値の尺度を変えても関連先は分かりません。",
+          "個々の観測に対応するトレースの情報が残りません。",
+          "集計に含まれる個別の観測例を関連する処理に結び付けられます。"
+        ],
+        "reference": "https://opentelemetry.io/docs/specs/otel/metrics/data-model/"
+      },
+      {
+        "number": 54,
+        "category": "OpenTelemetry Collector",
+        "prompt": "検証環境と本番環境で同じ Collector 設定ファイルを使い、送信先のホスト名だけ環境変数 BACKEND_HOST から読みたい。設定値として使う参照表記はどれか。",
+        "choices": [
+          "${env:BACKEND_HOST}",
+          "BACKEND_HOST という通常の文字列",
+          "# BACKEND_HOST",
+          "service.name"
+        ],
+        "correct": 0,
+        "reasons": [
+          "env プロバイダーを使って環境変数の値を展開する表記です。",
+          "文字列のままでは環境変数を参照する指定になりません。",
+          "YAML のコメントとして扱われます。",
+          "テレメトリーの発生元を識別する属性名です。"
+        ],
+        "reference": "https://opentelemetry.io/docs/collector/configuration/"
+      },
+      {
+        "number": 55,
+        "category": "OpenTelemetry Collector",
+        "prompt": "Collector の受信、処理、出力で異なる担当者が設定を管理する。一つの Collector プロセスで複数の設定ファイルを統合して読み込む方法はどれか。",
+        "choices": [
+          "同じフォルダーに置くだけですべての YAML を自動で統合させる",
+          "起動時に複数の設定元をそれぞれ --config で指定する",
+          "ファイルごとに別々の Collector プロセスを起動する",
+          "ファイル名を Exporter の名前にする"
+        ],
+        "correct": 1,
+        "reasons": [
+          "読み込む設定元を指定する必要があります。",
+          "Collector は複数の設定元を読み、一つの構成に統合できます。",
+          "一つのプロセスの構成に統合する要件を満たしません。",
+          "コンポーネントの識別名は設定ファイルの読み込み指定ではありません。"
+        ],
+        "reference": "https://opentelemetry.io/docs/collector/configuration/"
+      },
+      {
+        "number": 56,
+        "category": "OpenTelemetry Collector",
+        "prompt": "一時的に保存先へ接続できない間、送信を待っているデータがある。Collector の再起動後にも待機データを保持したい。永続ディスクが使える場合の改善はどれか。",
+        "choices": [
+          "メモリー上のキューだけを大きくする",
+          "再試行の間隔だけを短くする",
+          "対応する送信キューで file_storage を使い、永続領域を指定する",
+          "送信先の名前だけを短くする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "再起動するとメモリー上の内容は失われます。",
+          "再試行の頻度を変えてもデータは永続化されません。",
+          "ディスクに記録すればプロセス再起動後にも再送できる可能性があります。容量管理も必要です。",
+          "待機データの保存場所は変わりません。"
+        ],
+        "reference": "https://opentelemetry.io/docs/collector/resiliency/"
+      },
+      {
+        "number": 57,
+        "category": "OpenTelemetry Collector",
+        "prompt": "保存先の一時的な停止中に送信を再試行している。流入が続く一方、送信キューの容量も再試行期間も有限である。運用上、どの見込みが適切か。",
+        "choices": [
+          "再試行を有効にすれば必ず全件届く",
+          "保存先が停止すると受信済みデータは直ちにすべて消える",
+          "流入が増えるとキューの容量も必ず自動拡張される",
+          "停止が長引くと未送信データが失われ得る"
+        ],
+        "correct": 3,
+        "reasons": [
+          "有限の保持条件があるため、無条件の配信保証はありません。",
+          "キューと再試行で一時的な停止を吸収できる場合があります。",
+          "設定された上限を超えて無制限に拡張される想定はできません。",
+          "キューの満杯や再試行期限切れに備え、容量と失敗状況を監視します。"
+        ],
+        "reference": "https://opentelemetry.io/docs/collector/resiliency/"
+      },
+      {
+        "number": 58,
+        "category": "OpenTelemetry Collector",
+        "prompt": "同じ Receiver を二つのパイプラインで共有している。片方の同期的な処理が長時間戻らなくなった。もう片方の受信にも遅れが出る理由はどれか。",
+        "choices": [
+          "共有 Receiver からの同期的な引き渡しが一方で止まり得るため",
+          "異なる経路では同じ Receiver を参照できないため",
+          "別の経路では必ず別プロセスが起動するため",
+          "すべての経路に同じ Exporter が必須だから"
+        ],
+        "correct": 0,
+        "reasons": [
+          "パイプラインが別でも、共有する受信処理を通じて待ちが伝わる場合があります。",
+          "一つの Receiver を複数の経路で参照できます。",
+          "一つの Collector 内で複数の経路を構成できます。",
+          "送信先は経路ごとに選べます。"
+        ],
+        "reference": "https://opentelemetry.io/docs/collector/architecture/"
+      },
+      {
+        "number": 59,
+        "category": "パイプラインの保守とデバッグ",
+        "prompt": "アプリは OTLP/HTTP でトレースを送っている。テスト環境の Collector は OTLP/gRPC だけを有効にしており、接続先ホストには到達できる。最初に見直す組み合わせはどれか。",
+        "choices": [
+          "スパンの表示色と画面の並び順",
+          "アプリのバージョン属性とサービス名",
+          "送信側と受信側のプロトコル、および対応するエンドポイント",
+          "保存済みトレースの保持期間と件数"
+        ],
+        "correct": 2,
+        "reasons": [
+          "表示を調整しても通信方式の違いは解消されません。",
+          "識別情報が正しくても、受信側が未対応の方式では通信できません。",
+          "同じ OTLP でも通信方式と受け口が合っている必要があります。",
+          "受信より後の設定なので、受け口の不一致を解消できません。"
+        ],
+        "reference": "https://opentelemetry.io/docs/collector/troubleshooting/"
+      },
+      {
+        "number": 60,
+        "category": "パイプラインの保守とデバッグ",
+        "prompt": "架空のログを使った検証で、受信直後の確認経路には全件届くが、フィルターを通る経路では警告ログだけが消える。両方とも同じ受信元を使う。次にどこを比較するか。",
+        "choices": [
+          "送信元が起動しているかだけを調べる",
+          "フィルターの除外条件と、その前後の警告ログの有無",
+          "全ログの保持期間だけを延ばす",
+          "テストの実行回数だけを増やす"
+        ],
+        "correct": 1,
+        "reasons": [
+          "受信直後には警告も届いており、経路間の差を説明できません。",
+          "特定の処理段階で条件に一致した記録が除かれていないかを切り分けられます。",
+          "経路の途中で除外された記録は保存期間を変えても戻りません。",
+          "比較箇所を増やさなければ、どこで消えたかを特定できません。"
+        ],
+        "reference": "https://opentelemetry.io/docs/collector/troubleshooting/"
       }
     ]
   }
