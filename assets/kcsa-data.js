@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "実際の設定や動作が分からない。"
         ],
         "reference": "https://kubernetes.io/docs/concepts/security/pod-security-admission/"
+      },
+      {
+        "number": 61,
+        "category": "クラウドネイティブセキュリティの概要",
+        "prompt": "経理の月末集計が資源を使いすぎて別部署の処理が遅れる。共有基盤のどの課題か。",
+        "choices": [
+          "認証情報の期限切れ",
+          "一部の利用者による資源の占有",
+          "署名者の確認不足",
+          "監査ログの保存期間不足"
+        ],
+        "correct": 1,
+        "reasons": [
+          "処理量に伴う資源の競合を説明しない。",
+          "共有資源の競合が他の利用者に影響している。",
+          "配布元の信頼に関する問題だ。",
+          "過去の調査に影響する問題だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/security/multi-tenancy/"
+      },
+      {
+        "number": 62,
+        "category": "クラウドネイティブセキュリティの概要",
+        "prompt": "二つの部署を名前空間で分けた。これだけでは部署別に独立しないものはどれか。",
+        "choices": [
+          "部署ごとのConfigMap",
+          "部署ごとのSecret",
+          "部署ごとのServiceAccount",
+          "クラスタ全体で扱うNode"
+        ],
+        "correct": 3,
+        "reasons": [
+          "名前空間ごとに管理できる。",
+          "名前空間に属する。",
+          "名前空間単位の実行主体だ。",
+          "Nodeは名前空間に所属しない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/security/multi-tenancy/"
+      },
+      {
+        "number": 63,
+        "category": "クラウドネイティブセキュリティの概要",
+        "prompt": "異なる顧客の処理が同じノードのカーネルを共有しないことが要件だ。配置設計で何を分けるか。",
+        "choices": [
+          "顧客別の専用ノード群",
+          "ログの出力先だけ",
+          "名前空間の名称だけ",
+          "コンテナの表示名だけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "異なる顧客の処理を同じノードに置かずに済む。",
+          "実行場所は変わらない。",
+          "配置先の分離は保証されない。",
+          "同じカーネルで動き得る。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/security/multi-tenancy/"
+      },
+      {
+        "number": 64,
+        "category": "クラスタ構成要素の保護",
+        "prompt": "KMSによるエンベロープ暗号化で、保存するデータと鍵をそれぞれ何で保護するか。",
+        "choices": [
+          "署名だけでデータを秘匿する",
+          "証明書の期限でデータを保護する",
+          "データ鍵でデータを暗号化し、鍵暗号化鍵でデータ鍵を保護する",
+          "データ鍵の名前だけを暗号化する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "署名だけでは内容を隠せない。",
+          "有効期間は暗号化処理ではない。",
+          "データと鍵の保護を階層化する。",
+          "鍵本体の保護にならない。"
+        ],
+        "reference": "https://kubernetes.io/docs/tasks/administer-cluster/kms-provider/"
+      },
+      {
+        "number": 65,
+        "category": "クラスタ構成要素の保護",
+        "prompt": "保存時暗号化を新設した。過去に作成して更新していないSecretまで保護できたと判断する前に、何を確かめるか。",
+        "choices": [
+          "新規1件の保存に成功したかだけ",
+          "稼働するPodの数だけ",
+          "既存データの暗号化移行が完了したか",
+          "Secretの名前の長さだけ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "過去の保存状態は分からない。",
+          "保存形式を示さない。",
+          "設定後の新規書き込みだけでは過去のデータを証明できない。",
+          "暗号化の有無とは無関係だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/"
+      },
+      {
+        "number": 66,
+        "category": "クラスタ構成要素の保護",
+        "prompt": "鍵の更新後、旧鍵を廃止する前の確認として最も重要なのはどれか。",
+        "choices": [
+          "旧鍵を必要とするデータと復旧用コピーの有無",
+          "新しい鍵の名前が短いか",
+          "新しい鍵の登録日時だけ",
+          "新規保存の処理時間だけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "読み出しや復旧に必要な鍵を失わないためだ。",
+          "復旧可能性とは関係しない。",
+          "既存データの移行は判断できない。",
+          "旧鍵への依存は分からない。"
+        ],
+        "reference": "https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/"
+      },
+      {
+        "number": 67,
+        "category": "クラスタ構成要素の保護",
+        "prompt": "監査イベントをまとめて外部へ非同期配送し、要求ごとの送信待ちを減らしたい。Webhookのどの方式か。",
+        "choices": [
+          "blocking",
+          "Metadata",
+          "ResponseComplete",
+          "batch"
+        ],
+        "correct": 3,
+        "reasons": [
+          "個々の処理で待ち合わせる。",
+          "記録内容のレベルだ。",
+          "要求処理の段階だ。",
+          "イベントを蓄えてまとめて処理する。"
+        ],
+        "reference": "https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/"
+      },
+      {
+        "number": 68,
+        "category": "クラスタ構成要素の保護",
+        "prompt": "申請が集中した時間だけ外部の監査記録に欠落がある。非同期配送でまず確認する容量はどれか。",
+        "choices": [
+          "イメージの圧縮後容量",
+          "配送待ちイベントのバッファ容量",
+          "担当者のメール容量",
+          "Pod名の文字数上限"
+        ],
+        "correct": 1,
+        "reasons": [
+          "監査の待ち行列ではない。",
+          "到着が処理を上回り容量を超えると欠落し得る。",
+          "監査の配送先とは別だ。",
+          "イベントを蓄える容量を表さない。"
+        ],
+        "reference": "https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/"
+      },
+      {
+        "number": 69,
+        "category": "Kubernetesセキュリティの基礎",
+        "prompt": "Linux上で、業務コンテナが利用するシステムコールの種類を制限したい。どの仕組みを検討するか。",
+        "choices": [
+          "seccomp",
+          "ResourceQuota",
+          "NetworkPolicy",
+          "RoleBinding"
+        ],
+        "correct": 0,
+        "reasons": [
+          "システムコールを制限する機能だ。",
+          "資源の総量を制限する。",
+          "ネットワーク通信を制御する。",
+          "APIの権限を割り当てる。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/security/linux-kernel-security-constraints/"
+      },
+      {
+        "number": 70,
+        "category": "Kubernetesセキュリティの基礎",
+        "prompt": "Linuxでプロセスやファイルにセキュリティラベルを付け、ラベルに基づくアクセス制御を行いたい。どれが適するか。",
+        "choices": [
+          "DNS",
+          "LimitRange",
+          "Service",
+          "SELinux"
+        ],
+        "correct": 3,
+        "reasons": [
+          "名前を解決する。",
+          "資源量の範囲を定める。",
+          "通信先を提供する。",
+          "主体や対象のセキュリティラベルを使う。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/security/linux-kernel-security-constraints/"
+      },
+      {
+        "number": 71,
+        "category": "Kubernetesセキュリティの基礎",
+        "prompt": "新しいLinuxノード群でも既存のAppArmorプロファイルを使いたい。移行前に確認する前提はどれか。",
+        "choices": [
+          "ノード名が以前と同じ",
+          "ノード側で機能が有効で必要なプロファイルが利用可能",
+          "名前空間に説明文がある",
+          "Podの複製が偶数"
+        ],
+        "correct": 1,
+        "reasons": [
+          "名称だけで機能は決まらない。",
+          "実行先が保護機能に対応している必要がある。",
+          "カーネルの状態は変わらない。",
+          "保護機能の前提ではない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/security/linux-kernel-security-constraints/"
+      },
+      {
+        "number": 72,
+        "category": "Kubernetesセキュリティの基礎",
+        "prompt": "開発チームがCPU上限を書き忘れても、新規コンテナに部署の標準上限を設定したい。何を使うか。",
+        "choices": [
+          "ResourceQuotaの合計上限だけ",
+          "Podの表示ラベル",
+          "LimitRangeの既定上限",
+          "監査ログの保持日数"
+        ],
+        "correct": 2,
+        "reasons": [
+          "個別の既定値を補う仕組みではない。",
+          "資源量を設定しない。",
+          "未指定のコンテナに既定値を適用できる。",
+          "実行時の上限に関係しない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/policy/limit-range/"
+      },
+      {
+        "number": 73,
+        "category": "Kubernetesセキュリティの基礎",
+        "prompt": "部署で1コンテナのメモリ上限を最大2Giと定めた。4Giを指定した新規申請をLimitRangeで審査するとどうなるか。",
+        "choices": [
+          "常に2Giに書き換えられる",
+          "2個のコンテナに分割される",
+          "制約違反で拒否される",
+          "翌月から制限される"
+        ],
+        "correct": 2,
+        "reasons": [
+          "最大値は自動切り詰めではない。",
+          "資源制約は構成を分割しない。",
+          "明示された値が許容範囲を超える。",
+          "新規申請時に検査される。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/policy/limit-range/"
+      },
+      {
+        "number": 74,
+        "category": "Kubernetesの脅威モデル",
+        "prompt": "外部の監査画面に最新の記録がまだ見えない。非同期配送を利用している場合の初動はどれか。",
+        "choices": [
+          "操作がなかったと断定する",
+          "配送の遅延や失敗を調べて対象時間を照合する",
+          "利用者のミスと断定する",
+          "過去の集計値で空欄を埋める"
+        ],
+        "correct": 1,
+        "reasons": [
+          "配送中の可能性がある。",
+          "未到着と操作自体がなかった場合を区別できる。",
+          "主体を示す根拠がない。",
+          "事実に基づく記録にならない。"
+        ],
+        "reference": "https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/"
+      },
+      {
+        "number": 75,
+        "category": "Kubernetesの脅威モデル",
+        "prompt": "共用基盤で部署間の影響を評価する。CPUの利用上限を決めても、別途通信制御が必要な理由はどれか。",
+        "choices": [
+          "CPU上限が宛先を決めるから",
+          "通信規則でCPU上限が決まるから",
+          "部署名だけで全通信が分離されるから",
+          "資源の使用量と通信できる相手は別の条件だから"
+        ],
+        "correct": 3,
+        "reasons": [
+          "CPU量は通信先を指定しない。",
+          "通信の制御は資源割当ではない。",
+          "名前だけで通信制御は保証されない。",
+          "上限設定だけでは通信経路を限定できない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/security/multi-tenancy/"
+      },
+      {
+        "number": 76,
+        "category": "Kubernetesの脅威モデル",
+        "prompt": "運用点検で、個人向けのSecret閲覧権限は限定されていた。継続的に変更を受け取れる主体も把握するには、どの操作権限を点検するか。",
+        "choices": [
+          "watch",
+          "get",
+          "create",
+          "delete"
+        ],
+        "correct": 0,
+        "reasons": [
+          "変更の通知を継続して受ける操作だ。",
+          "個別の取得に使う。",
+          "新規作成の操作だ。",
+          "削除の操作だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/security/secrets-good-practices/"
+      },
+      {
+        "number": 77,
+        "category": "プラットフォームの保護",
+        "prompt": "社内の送信制御を見直す。許可済みの接続への応答パケットは、標準NetworkPolicyではどう扱われるか。",
+        "choices": [
+          "全て新しい独立接続になる",
+          "常に拒否される",
+          "逆方向の新規接続も全て許可される",
+          "その接続の応答として許可される"
+        ],
+        "correct": 3,
+        "reasons": [
+          "元の接続への応答と新規通信は異なる。",
+          "許可済みの通信には応答できる。",
+          "応答の許可は独立した接続に及ばない。",
+          "許可された接続の戻り通信も認められる。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/network-policies/"
+      },
+      {
+        "number": 78,
+        "category": "プラットフォームの保護",
+        "prompt": "各テナントが独自にクラスタ全体のリソースを管理したい。名前空間による分離より管理負担は増えても、制御面を分けたい。候補はどれか。",
+        "choices": [
+          "共有画面の色分け",
+          "個別のCPU上限だけ",
+          "テナントごとの仮想コントロールプレーン",
+          "ログの出力形式統一"
+        ],
+        "correct": 2,
+        "reasons": [
+          "管理対象は分離されない。",
+          "資源量しか制約しない。",
+          "名前空間に属さないリソースの管理を分けられる。",
+          "管理権限の分離にはならない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/security/multi-tenancy/"
+      },
+      {
+        "number": 79,
+        "category": "コンプライアンスとセキュリティフレームワーク",
+        "prompt": "本番ではBaselineを強制し、次に採用予定のRestrictedとの差を監査したい。どの設計が合うか。",
+        "choices": [
+          "強制と監査で異なる水準を指定する",
+          "両方ともBaselineだけを指定する",
+          "両方ともRestrictedを指定する",
+          "注意事項を文書に記すだけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "モードごとに水準を選べる。",
+          "次の基準との差が分からない。",
+          "強制する水準まで変わる。",
+          "監査結果が残らない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/security/pod-security-admission/"
+      },
+      {
+        "number": 80,
+        "category": "コンプライアンスとセキュリティフレームワーク",
+        "prompt": "長時間続く監視要求で、応答ヘッダーは送信済みだが本文は送信中だ。この時点を示す監査段階はどれか。",
+        "choices": [
+          "ResponseComplete",
+          "ResponseStarted",
+          "RequestReceived",
+          "Panic"
+        ],
+        "correct": 1,
+        "reasons": [
+          "本文の送信完了を指す。",
+          "長時間の要求で応答開始を記録する。",
+          "要求を受け取った時点だ。",
+          "異常時の段階だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/"
       }
     ]
   }
