@@ -1520,6 +1520,386 @@ window.itzukanIpaEditions = {
           "実行時の性能も結果も確認できません。"
         ],
         "reference": "https://learn.microsoft.com/en-us/fabric/data-engineering/native-execution-engine-overview"
+      },
+      {
+        "number": 81,
+        "category": "データ基盤の実装と管理",
+        "prompt": "Fabric Data Factoryで在庫表を読み取る処理が一時的な接続エラーで失敗します。この処理だけ、失敗後に毎回同じ時間を空けてやり直したい。どの設定を使う？",
+        "choices": [
+          "パイプラインの起動スケジュールを短くする",
+          "対象アクティビティの再試行を有効にして固定間隔を設定する",
+          "対象アクティビティのタイムアウトだけ延ばす",
+          "ForEachの同時実行数を増やす"
+        ],
+        "correct": 1,
+        "reasons": [
+          "パイプライン全体が新たに起動し、成功した処理も対象になります。",
+          "失敗した処理の再試行までの待ち時間を一定にできます。",
+          "1回の実行で待てる時間が延びても、失敗後の再試行は設定されません。",
+          "並列に進める件数と失敗時の待ち時間は別の設定です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-factory/activity-retries"
+      },
+      {
+        "number": 82,
+        "category": "データ基盤の実装と管理",
+        "prompt": "開発で使うノートブックをテスト段階に配置するとき、テスト専用の既定レイクハウスに接続させたい。配置パイプラインのどのルールを使う？",
+        "choices": [
+          "データソースルール",
+          "パラメータールール",
+          "実行スケジュール",
+          "既定のレイクハウスルール"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ノートブックの既定レイクハウスを指定するルールではありません。",
+          "ノートブックのこの設定には対応しません。",
+          "接続先ではなく実行日時を決めます。",
+          "配置先でノートブックに接続する既定のレイクハウスを選べます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/create-rules"
+      },
+      {
+        "number": 83,
+        "category": "データ基盤の実装と管理",
+        "prompt": "Fabric Warehouseの同じ売上表を東西の支店が参照する。各担当者に自分の支店の明細行だけを返し、列構成は共通にするには？",
+        "choices": [
+          "行レベルのセキュリティ",
+          "列レベルのセキュリティ",
+          "動的データマスク",
+          "支店順の並べ替え"
+        ],
+        "correct": 0,
+        "reasons": [
+          "利用者に応じて返す行を制限できます。",
+          "列の参照を制限しても支店ごとの行には分かれません。",
+          "値の表示を変えても行自体は残ります。",
+          "表示順が変わるだけです。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-warehouse/row-level-security"
+      },
+      {
+        "number": 84,
+        "category": "データ基盤の実装と管理",
+        "prompt": "Fabric Warehouseの原価表で、分析担当者に全商品の品番と販売価格を公開し、仕入原価の列には読み取り権限を付けたくない。表の列ごとに制御する機能は？",
+        "choices": [
+          "行レベルのセキュリティ",
+          "データ型の変更",
+          "列レベルのセキュリティ",
+          "レポートの列幅設定"
+        ],
+        "correct": 2,
+        "reasons": [
+          "特定の列だけの権限を分ける仕組みではありません。",
+          "値の形式を変えても参照権限は変わりません。",
+          "選択した列に対する参照権限を管理できます。",
+          "画面上の表示だけを変えます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-warehouse/column-level-security"
+      },
+      {
+        "number": 85,
+        "category": "データ基盤の実装と管理",
+        "prompt": "全社の共通コードを管理する商品台帳を、組織の中核データの正式な参照元と明示したい。該当機能が有効で、担当者に権限がある。Fabricのどの推奨区分が最も具体的？",
+        "choices": [
+          "昇格済み",
+          "認定済み",
+          "マスターデータ",
+          "お気に入り"
+        ],
+        "correct": 2,
+        "reasons": [
+          "共有価値を示せますがマスターとしての位置付けまでは表しません。",
+          "品質基準を満たすことを示す一般的な区分です。",
+          "組織の中核となるデータの正式な参照元を示す区分です。",
+          "個人が見つけやすくするための登録です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/admin/endorsement-master-data-enable"
+      },
+      {
+        "number": 86,
+        "category": "データ基盤の実装と管理",
+        "prompt": "パイプラインの入力で当月と前月のファイル名を受け取る。当月の値がnullなら前月の値を使い、両方ともnullなら固定の予備名を使いたい。値は空文字にならない。どの関数が適切？",
+        "choices": [
+          "coalesce",
+          "concat",
+          "length",
+          "equals"
+        ],
+        "correct": 0,
+        "reasons": [
+          "候補を順番に調べ、最初のnullでない値を返します。",
+          "複数の文字列を連結します。",
+          "文字数や要素数を返します。",
+          "二つの値が等しいかを判定します。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-factory/parameters"
+      },
+      {
+        "number": 87,
+        "category": "データの取り込みと変換",
+        "prompt": "来店履歴の店舗列は東京、大阪、東京の順です。KQLのmake_setでこの列をまとめた配列について保証されることは？",
+        "choices": [
+          "先頭は必ず東京で2要素",
+          "東京と大阪が各1回入り、順序は保証されない",
+          "東京が2回、大阪が1回入る",
+          "数値の2だけが返る"
+        ],
+        "correct": 1,
+        "reasons": [
+          "最初に観測した順とは限りません。",
+          "異なる値を集合として集めるので並び順は未定義です。",
+          "同じ値は重複して残りません。",
+          "結果は種類数ではなく配列です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/kusto/query/make-set-aggregation-function?view=azure-data-explorer"
+      },
+      {
+        "number": 88,
+        "category": "データの取り込みと変換",
+        "prompt": "検品記録は合格、不合格、不合格、保留の4行。KQLで結果が「不合格」と一致する条件をcountifに与える。戻り値は？",
+        "choices": [
+          "1",
+          "3",
+          "4",
+          "2"
+        ],
+        "correct": 3,
+        "reasons": [
+          "同じ文字列でも行ごとに数えます。",
+          "保留は不合格と一致しません。",
+          "すべての行を数える場合の値です。",
+          "条件が真の行は不合格の2行です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/kusto/query/aggregation-functions"
+      },
+      {
+        "number": 89,
+        "category": "データの取り込みと変換",
+        "prompt": "Eventhouseで大量の会計明細の左表に、小さな店舗台帳の右表から地域を付けたい。KQLのlookupが想定する配置は？",
+        "choices": [
+          "左に大きな明細、右に小さな台帳",
+          "左に小さな台帳、右に大きな明細",
+          "左右に同じ明細表",
+          "左右を同じ行数にそろえる"
+        ],
+        "correct": 0,
+        "reasons": [
+          "lookupは小さな右側を配布して参照する想定です。",
+          "右側の配布量が大きくなります。",
+          "台帳の地域が得られません。",
+          "参照表と明細で件数を合わせる必要はありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/kusto/query/lookup-operator"
+      },
+      {
+        "number": 90,
+        "category": "データの取り込みと変換",
+        "prompt": "Eventhouseの入力に数量、単価、商品、店舗の4列がある。元の全列を残し、数量と単価から金額列を追加するKQLの演算子は？",
+        "choices": [
+          "where",
+          "extend",
+          "sort",
+          "take"
+        ],
+        "correct": 1,
+        "reasons": [
+          "条件で行を絞ります。",
+          "既存列を残しながら新しい計算列を加えます。",
+          "行を並べ替えます。",
+          "返す行数を制限します。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/kusto/query/extend-operator"
+      },
+      {
+        "number": 91,
+        "category": "データの取り込みと変換",
+        "prompt": "センサー表には20列あるが、KQLの出力は端末IDと測定時刻の2列だけにし、測定時刻には短い別名を付けたい。1演算子で指定するなら？",
+        "choices": [
+          "extend",
+          "distinctで全列を指定",
+          "order by",
+          "project"
+        ],
+        "correct": 3,
+        "reasons": [
+          "別名の列を追加しても残りの元列が残ります。",
+          "行の重複を除いても出力は20列のままです。",
+          "列の選択ではなく行の順序を指定します。",
+          "残す列と出力列名を同時に指定できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/kusto/query/project-operator"
+      },
+      {
+        "number": 92,
+        "category": "データの取り込みと変換",
+        "prompt": "今朝の異常イベントは0件。KQLのsummarizeでグループ化列を指定せず、countで件数を集計する。どの結果になる？",
+        "choices": [
+          "0行",
+          "1行が返り、件数は1",
+          "1行が返り、件数は0",
+          "すべての店舗について0件の行"
+        ],
+        "correct": 2,
+        "reasons": [
+          "グループ化列がある場合の空入力と混同しています。",
+          "結果の行数と入力件数は異なります。",
+          "グループ指定なしの集計は入力が空でも件数の既定値を返します。",
+          "店舗の一覧は与えられていません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/kusto/query/summarize-operator"
+      },
+      {
+        "number": 93,
+        "category": "データの取り込みと変換",
+        "prompt": "同じ商品に赤、赤、青の3件の注文がある。KQLで重複も残して色を一つの配列に集約したい。順序は問わない。どの集計関数を使う？",
+        "choices": [
+          "make_set",
+          "count",
+          "take_any",
+          "make_list"
+        ],
+        "correct": 3,
+        "reasons": [
+          "同じ赤は1個にまとまります。",
+          "件数が返り色の一覧にはなりません。",
+          "代表の値だけでは3件の内訳が残りません。",
+          "各行の値を集めるため赤が2個残ります。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/kusto/query/summarize-operator"
+      },
+      {
+        "number": 94,
+        "category": "監視と最適化",
+        "prompt": "Fabric Warehouseで短い処理でも繰り返し実行されるSQLを探したい。Query Insightsのどのビューから調べる？",
+        "choices": [
+          "long_running_queries",
+          "exec_sessions_history",
+          "frequently_run_queries",
+          "外部APIの呼び出し統計"
+        ],
+        "correct": 2,
+        "reasons": [
+          "長時間かかる処理が主な対象です。",
+          "接続セッションの履歴を扱います。",
+          "実行頻度の高いクエリを調べるための集計です。",
+          "外部呼び出しを伴わないSQLの頻度は把握できません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-warehouse/query-insights"
+      },
+      {
+        "number": 95,
+        "category": "監視と最適化",
+        "prompt": "Fabric Warehouseの性能を毎四半期振り返りたい。Query Insightsの直近の履歴だけでは、四半期初日の実行記録を期末に確認できない。何を準備する？",
+        "choices": [
+          "期末に初めて履歴を抽出する",
+          "30日の履歴期間を過ぎる前に必要な記録を定期保存する",
+          "クエリのタイムアウトを延ばす",
+          "期末に同じSQLを再実行する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "初日の記録は保持期間を過ぎています。",
+          "標準の履歴期間を超えて比較するための記録を残せます。",
+          "実行時間の上限と履歴の保存期間は別です。",
+          "当時の負荷や所要時間は再現できません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-warehouse/query-insights"
+      },
+      {
+        "number": 96,
+        "category": "監視と最適化",
+        "prompt": "別クラウドに置く変更の少ないファイルを、対応するOneLake外部ショートカットから毎日繰り返し読む。転送費を抑えるために検討する機能は？",
+        "choices": [
+          "ショートカットのキャッシュ",
+          "読み取り頻度を倍にする",
+          "ショートカットの表示名を短縮する",
+          "ジョブの再試行回数だけ増やす"
+        ],
+        "correct": 0,
+        "reasons": [
+          "取得済みのデータを再利用し、外部からの再転送を減らせます。",
+          "再利用の仕組みを導入しなければ転送が増え得ます。",
+          "参照元からの取得量は変わりません。",
+          "正常時の転送量は減りません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcuts"
+      },
+      {
+        "number": 97,
+        "category": "監視と最適化",
+        "prompt": "一つのコピーアクティビティで多数のファイルを転送中。読み書きの両側に余裕があり、パイプライン全体を複製せずに同時に処理する量を調整したい。最初に比較する設定は？",
+        "choices": [
+          "失敗後の待ち時間",
+          "列名のマッピング",
+          "コピー内の並列度",
+          "起動曜日"
+        ],
+        "correct": 2,
+        "reasons": [
+          "正常な転送の並列度には関係しません。",
+          "転送元と転送先の列を対応付けます。",
+          "一つのコピー処理で同時に読み書きする数を変え、転送速度を比較できます。",
+          "開始日は変わりますが単一実行の並列度は変わりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-factory/copy-activity-performance-and-scalability-guide"
+      },
+      {
+        "number": 98,
+        "category": "監視と最適化",
+        "prompt": "Sparkの売上集計で、一つの仮の店舗コードに全行の95％が集中する。そのコードをキーに分割すると特定タスクだけが長く残る。主な原因は？",
+        "choices": [
+          "全タスクの処理量が均等",
+          "データの偏り",
+          "パイプラインの開始時刻",
+          "表示列の別名"
+        ],
+        "correct": 1,
+        "reasons": [
+          "一部だけに負荷が集中する観測と合いません。",
+          "特定キーのデータが一部のパーティションに集中しています。",
+          "同じステージ内の処理量の差を説明できません。",
+          "キーごとの行数分布には影響しません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-engineering/spark-best-practices-development-monitoring"
+      },
+      {
+        "number": 99,
+        "category": "監視と最適化",
+        "prompt": "Warehouseで500列ある表から、月次画面に必要な列は5列だけ。全行全列をクライアントに送ってから対象月を抽出している。返却データ量を減らす改善は？",
+        "choices": [
+          "Warehouse側で対象月に絞り必要な5列を選ぶ",
+          "全件受信後に列を非表示にする",
+          "全列のまま日付順に並べる",
+          "画面の表示倍率を下げる"
+        ],
+        "correct": 0,
+        "reasons": [
+          "送信前に行と列の両方を減らせます。",
+          "受信した量は減りません。",
+          "並び順だけでは件数は変わりません。",
+          "取得する行や列は変わりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-warehouse/guidelines-warehouse-performance"
+      },
+      {
+        "number": 100,
+        "category": "監視と最適化",
+        "prompt": "複数のワークスペースにあるFabricパイプラインの実行状況を横断的に見て、失敗した実行の詳細に進みたい。最初に開く場所は？",
+        "choices": [
+          "単一のコピーの列マッピング",
+          "Lakehouseのテーブル一覧",
+          "一つのノートブックのセル出力",
+          "監視ハブ"
+        ],
+        "correct": 3,
+        "reasons": [
+          "転送列の設定画面です。",
+          "テーブルを参照する場所で、実行履歴の横断表示ではありません。",
+          "その処理に関する出力に限られます。",
+          "閲覧できる複数の項目の実行履歴や状態をまとめて確認できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/fabric/data-factory/monitor-pipeline-runs"
       }
     ]
   }
