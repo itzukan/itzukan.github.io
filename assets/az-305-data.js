@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "イメージの保存先で、アプリの実行基盤ではありません。"
         ],
         "reference": "https://learn.microsoft.com/en-us/azure/aks/what-is-aks"
+      },
+      {
+        "number": 61,
+        "category": "インフラストラクチャの設計",
+        "prompt": "画像変換の待ち行列に依頼がたまります。各依頼は独立しており、空いている処理サーバーのどれか1台が受け取れば十分です。負荷に応じて処理側を増やせる構成は？",
+        "choices": [
+          "全サーバーへ同じ依頼をそれぞれ配信する",
+          "共通のキューから複数のワーカーが競合して受け取る",
+          "処理は常に1台に固定する",
+          "すべての画像を同じ順番で直列処理する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "全台で同じ画像を処理すると作業が重複します。",
+          "空いたワーカーが次の依頼を処理できます。再配信に備え、同じ依頼を再処理しても結果が重複しない設計にします。",
+          "ワーカーの台数を増やせません。",
+          "不要な順序制約により並列化できません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/architecture/patterns/competing-consumers"
+      },
+      {
+        "number": 62,
+        "category": "インフラストラクチャの設計",
+        "prompt": "配送会社のAPIが長時間停止しています。復旧の兆しを少数の試行で確認しながら、失敗が続く間は新しい呼び出しをすぐに断る設計は？",
+        "choices": [
+          "固定間隔の再試行",
+          "負荷分散",
+          "キャッシュのみ",
+          "サーキットブレーカー"
+        ],
+        "correct": 3,
+        "reasons": [
+          "個々の依頼が繰り返し呼び出し、障害時の負荷が増えます。",
+          "送信先が一つしかなく、失敗の蓄積に基づく停止もありません。",
+          "過去の値を再利用できますが、障害の状態を管理しません。",
+          "失敗が続くと回路を開き、待機後に限定的な試行で復旧を判断します。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker"
+      },
+      {
+        "number": 63,
+        "category": "インフラストラクチャの設計",
+        "prompt": "大容量の検査画像がメッセージの上限を超えます。画像は分割せず、必要な処理だけが後から取得するには？",
+        "choices": [
+          "画像をストレージに置き、参照用のIDだけを送る",
+          "画像を文字列に変換して送る",
+          "画像全体を各購読者に配る",
+          "キューの保持期間を延ばす"
+        ],
+        "correct": 0,
+        "reasons": [
+          "Claim Checkでは本文と通知を分離します。受信側は権限の範囲で取得します。",
+          "文字列化でサイズが上限以下になる保証はありません。",
+          "配信先を増やしてもサイズ制限は残ります。",
+          "変わるのは期限で、1件の容量ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/architecture/patterns/claim-check"
+      },
+      {
+        "number": 64,
+        "category": "インフラストラクチャの設計",
+        "prompt": "複数言語の既存アプリを改修できません。各アプリのすぐ隣で外向き通信を代理し、接続の再試行を共通化する構成は？",
+        "choices": [
+          "言語別にライブラリを組み込む",
+          "受信用の負荷分散だけを導入",
+          "各アプリにローカルプロキシを併設",
+          "DNSの有効期間を短縮"
+        ],
+        "correct": 2,
+        "reasons": [
+          "各アプリの変更が必要です。",
+          "外部への呼び出しは代理しません。",
+          "Ambassadorは外部接続の処理をアプリから分離します。",
+          "アドレスの更新頻度が変わるだけです。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/architecture/patterns/ambassador"
+      },
+      {
+        "number": 65,
+        "category": "インフラストラクチャの設計",
+        "prompt": "移動中の端末で、注文・在庫・配送の3サービスから最新値を取得します。端末との往復を1回にまとめる方法は？",
+        "choices": [
+          "端末から3件を並列に要求",
+          "ゲートウェイで3件を取得して応答を合成",
+          "ゲートウェイで1サービスだけ選択",
+          "端末に前日の結果を保存"
+        ],
+        "correct": 1,
+        "reasons": [
+          "待ち時間は重ねられても要求は3件です。",
+          "端末側の通信を1往復にし、内部で各サービスを呼び出します。",
+          "他の2件の情報を返せません。",
+          "最新値を取得できません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-aggregation"
+      },
+      {
+        "number": 66,
+        "category": "インフラストラクチャの設計",
+        "prompt": "受注システムを機能単位で半年かけて刷新します。利用者のURLは維持し、移行済み機能だけ新システムへ流すには？",
+        "choices": [
+          "入口で機能別に新旧へ振り分ける",
+          "全機能を一斉に切り替える",
+          "全要求を無作為に半分ずつ配る",
+          "利用者に新URLを配る"
+        ],
+        "correct": 0,
+        "reasons": [
+          "Strangler Figでは旧処理を段階的に置き換えます。",
+          "機能単位で移行できません。",
+          "未完成の機能にも要求が届きます。",
+          "既存の入口を維持できません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig"
+      },
+      {
+        "number": 67,
+        "category": "インフラストラクチャの設計",
+        "prompt": "集計の遅延で共通の接続プールが枯渇し、会計処理まで止まります。利用可能な接続枠を会計用に確保するには？",
+        "choices": [
+          "共通プールだけを拡大",
+          "集計のタイムアウトを延長",
+          "集計の並列度を上げる",
+          "用途ごとに上限のある別プールを設ける"
+        ],
+        "correct": 3,
+        "reasons": [
+          "集計が全枠を消費する余地が残ります。",
+          "接続をより長く占有します。",
+          "共通接続の競合が増え得ます。",
+          "隔壁パターンで集計による枠の使い切りを会計から隔離します。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead"
+      },
+      {
+        "number": 68,
+        "category": "ID・ガバナンス・監視の設計",
+        "prompt": "許可地域外のストレージ作成要求を、作成前にポリシーで拒否します。適用する効果は？",
+        "choices": [
+          "Audit",
+          "Disabled",
+          "Deny",
+          "Append"
+        ],
+        "correct": 2,
+        "reasons": [
+          "記録は残しますが作成を止めません。",
+          "ルールの評価が無効になります。",
+          "条件に合う非準拠の要求を拒否します。",
+          "属性を追加する用途で、地域を判定して明示的に拒否する効果ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-deny"
+      },
+      {
+        "number": 69,
+        "category": "ID・ガバナンス・監視の設計",
+        "prompt": "既存リソースで不足する部門タグを修復タスクで補い、新規作成時にも同じタグを自動設定します。Azure Policyの効果は？",
+        "choices": [
+          "Modify",
+          "Append",
+          "Deny",
+          "Audit"
+        ],
+        "correct": 0,
+        "reasons": [
+          "タグを変更でき、既存分には適切な権限で修復タスクを使えます。",
+          "要求時の追加だけでは既存分の修復を扱えません。",
+          "拒否するだけでタグを補いません。",
+          "不足を検出しても値は設定しません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-modify"
+      },
+      {
+        "number": 70,
+        "category": "ID・ガバナンス・監視の設計",
+        "prompt": "管理操作でVMのサイズ変更は許可したまま、誤ってVMを削除するのを防ぎます。担当者はロックを管理しません。適切なロックは？",
+        "choices": [
+          "VMにReadOnly",
+          "VMにCanNotDelete",
+          "別のリソースグループにCanNotDelete",
+          "VMのディスクだけにReadOnly"
+        ],
+        "correct": 1,
+        "reasons": [
+          "サイズ変更も制限します。",
+          "管理面の更新を許しつつ削除を防ぎます。",
+          "対象VMには継承されません。",
+          "VM本体を対象にした削除防止になりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources"
+      },
+      {
+        "number": 71,
+        "category": "ID・ガバナンス・監視の設計",
+        "prompt": "複数のAzure Monitorアラートで同じ当番の通知先を使います。当番交代時に1か所で宛先を更新するには？",
+        "choices": [
+          "共通のメトリックしきい値を設定",
+          "診断設定を共有",
+          "各ルールに専用グループを作る",
+          "共通のアクショングループを参照"
+        ],
+        "correct": 3,
+        "reasons": [
+          "発報条件をそろえても宛先は管理できません。",
+          "ログの転送先と当番の通知先は別です。",
+          "交代時に複数の変更が必要です。",
+          "通知先を定義し、複数ルールで再利用できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/action-groups"
+      },
+      {
+        "number": 72,
+        "category": "ID・ガバナンス・監視の設計",
+        "prompt": "Azure Monitor Agentを使うVM群で、収集対象のイベントと送信先を一括定義します。VMに関連付けるものは？",
+        "choices": [
+          "アクショングループ",
+          "ブック",
+          "データ収集ルール（DCR）",
+          "アラート処理ルール"
+        ],
+        "correct": 2,
+        "reasons": [
+          "通知時の処理をまとめるものです。",
+          "取得済みデータを可視化します。",
+          "収集するデータと送信先を定義して関連付けます。",
+          "発生したアラートへの処理を調整します。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/data-collection-rule-overview"
+      },
+      {
+        "number": 73,
+        "category": "データストレージの設計",
+        "prompt": "数年間保存する写真を年に数回だけ閲覧します。復元待ちは許されません。標準のブロックBlobでオンラインのまま、読み取り料金より保管単価の低さを優先する層は？",
+        "choices": [
+          "ホット",
+          "コールド",
+          "クール",
+          "アーカイブ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "頻繁に読み出すデータ向けです。",
+          "オンラインの3層で保管単価が最も低く、読み取り単価は高めです。",
+          "オンラインですがコールドより保管単価が高めです。",
+          "読み出す前にオンライン層への復元が必要です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blob-storage-tiers"
+      },
+      {
+        "number": 74,
+        "category": "データストレージの設計",
+        "prompt": "更新から90日を過ぎたログだけを自動でクール層に移します。独自の定期プログラムを保守せずに済む方法は？",
+        "choices": [
+          "アカウントの既定層をクールに変更",
+          "削除の論理保持を90日にする",
+          "Blobライフサイクル管理のルール",
+          "ストレージの冗長性を変更"
+        ],
+        "correct": 2,
+        "reasons": [
+          "個々の更新からの日数を判定できません。",
+          "削除後の復元期間で、移動条件ではありません。",
+          "最終更新からの日数を条件に層を変更できます。",
+          "複製方法を変えてもアクセス層は移りません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-overview"
+      },
+      {
+        "number": 75,
+        "category": "データストレージの設計",
+        "prompt": "Cosmos DBで、別の利用者による更新も含め、読み取りの遅れに時間またはバージョン数で上限を設けたい。常に最新までは求めません。上限を指定する整合性は？",
+        "choices": [
+          "有界整合性制約（Bounded staleness）",
+          "セッション",
+          "一貫性のあるプレフィックス",
+          "最終的な整合性"
+        ],
+        "correct": 0,
+        "reasons": [
+          "書き込みからの遅れを時間や更新数で制限できます。",
+          "同一セッションの保証が中心で、全員の遅れの上限は指定できません。",
+          "書き込み順序を守りますが遅れの上限は指定しません。",
+          "収束までの遅れに指定の上限がありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels"
+      },
+      {
+        "number": 76,
+        "category": "データストレージの設計",
+        "prompt": "Cosmos DBで売上年月だけをパーティションキーにすると書き込みが当月に集中します。店舗数は多く負荷は均等で、照会は必ず店舗と年月を指定します。店舗ごとに月単位で分散するキーは？",
+        "choices": [
+          "年月だけ",
+          "全店共通の会社コード",
+          "毎回異なる乱数",
+          "店舗IDと年月を結合した値"
+        ],
+        "correct": 3,
+        "reasons": [
+          "当月への集中が続きます。",
+          "すべて同じ値になります。",
+          "分散しても店舗と年月から照会先を特定できません。",
+          "当月でも店舗ごとに分かれ、照会時にキーを特定できます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/cosmos-db/partitioning-overview"
+      },
+      {
+        "number": 77,
+        "category": "事業継続の設計",
+        "prompt": "単一リージョン内でゾーン障害に備え、Blobを複数ゾーンに同期複製します。別リージョンには複製できません。どの冗長性を選びますか？",
+        "choices": [
+          "LRS",
+          "GRS",
+          "ZRS",
+          "GZRS"
+        ],
+        "correct": 2,
+        "reasons": [
+          "単一の物理拠点内で複製します。",
+          "別リージョンにも複製します。",
+          "同じリージョンの複数ゾーンに同期複製します。",
+          "ゾーンに加えて別リージョンにも複製します。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy"
+      },
+      {
+        "number": 78,
+        "category": "事業継続の設計",
+        "prompt": "プライマリはゾーン冗長とし、障害時にはアカウントの切り替えを待たずに別リージョンのBlobを読みたい。多少古い値は許容します。どれを選びますか？",
+        "choices": [
+          "GZRS",
+          "RA-GRS",
+          "ZRS",
+          "RA-GZRS"
+        ],
+        "correct": 3,
+        "reasons": [
+          "切り替え前のセカンダリ読み取りがありません。",
+          "セカンダリは読めますがプライマリはゾーン冗長ではありません。",
+          "別リージョンのコピーがありません。",
+          "ゾーン冗長と非同期の地域間複製に加え、セカンダリを直接読めます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy"
+      },
+      {
+        "number": 79,
+        "category": "事業継続の設計",
+        "prompt": "Site Recoveryで本番VMを動かしたまま復旧訓練をします。本番ネットワークと通信せずに復旧先で起動を確かめるには？",
+        "choices": [
+          "計画フェールオーバーで本番を移す",
+          "隔離した仮想ネットワークにテストフェールオーバー",
+          "本番と同じネットワークにテスト用VMを接続",
+          "レプリケーションの状態だけを見る"
+        ],
+        "correct": 1,
+        "reasons": [
+          "本番の切り替えが発生します。",
+          "本番の稼働を保ち、独立した環境で確認できます。",
+          "訓練環境の通信を分離できません。",
+          "実際の起動は確認できません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-test-failover-to-azure"
+      },
+      {
+        "number": 80,
+        "category": "事業継続の設計",
+        "prompt": "ストレージアカウント内でコンテナー全体を誤って削除しました。同じ名前は再利用していません。削除から7日間、コンテナー単位で戻せるよう事前に有効にするのは？",
+        "choices": [
+          "コンテナーの論理的な削除",
+          "Blobの論理的な削除だけ",
+          "Blobのバージョン管理だけ",
+          "ゾーン冗長化だけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "指定した保持期間中は削除したコンテナーを復元できます。",
+          "コンテナー自体の削除に対応するには別の保護が必要です。",
+          "個別の版を残すだけではコンテナーを復元できません。",
+          "正規の削除も複製されるため元に戻せません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/azure/storage/blobs/soft-delete-container-overview"
       }
     ]
   }
