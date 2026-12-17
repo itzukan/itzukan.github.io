@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "可視化だけでは調整処理は行われません。"
         ],
         "reference": "https://kubernetes.io/docs/concepts/architecture/controller/"
+      },
+      {
+        "number": 61,
+        "category": "Kubernetesの基礎",
+        "prompt": "定期集計の保守中、実行中の Job はそのまま完了させ、CronJob の定義を残して次回以降の起動を一時停止したい。どの設定が適切か。",
+        "choices": [
+          "suspend を true にする",
+          "concurrencyPolicy を Forbid にする",
+          "successfulJobsHistoryLimit を0にする",
+          "concurrencyPolicy を Replace にする"
+        ],
+        "correct": 0,
+        "reasons": [
+          "新たな起動を止めます。開始済みの Job には影響しません。解除時は未実行分の扱いも確認します。",
+          "前の実行が終われば次の予定で起動できます。",
+          "成功済みの履歴保持数を変えるだけです。",
+          "前の実行が続いている場合に新しい実行で置き換えます。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/"
+      },
+      {
+        "number": 62,
+        "category": "Kubernetesの基礎",
+        "prompt": "チームで複数のマニフェストをレビューする。対象が Deployment か Service かを直接示すフィールドはどれか。",
+        "choices": [
+          "apiVersion",
+          "metadata.name",
+          "metadata.namespace",
+          "kind"
+        ],
+        "correct": 3,
+        "reasons": [
+          "利用する API のグループやバージョンを表します。",
+          "個々のオブジェクトの名前です。",
+          "所属先の名前空間を表します。",
+          "作成するオブジェクトの種類を表します。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/overview/working-with-objects/kubernetes-objects/"
+      },
+      {
+        "number": 63,
+        "category": "Kubernetesの基礎",
+        "prompt": "在庫アプリのうち環境が本番または検証である Pod を選ぶ。app は stock、env は prod または test とする。正しいラベルセレクターはどれか。",
+        "choices": [
+          "app=stock,env=prod,env=test",
+          "app=stock,env in (prod,test)",
+          "app in (stock,prod,test)",
+          "app=stock,env"
+        ],
+        "correct": 1,
+        "reasons": [
+          "同じキーに二つの異なる値を同時に要求しています。",
+          "コンマで二条件を同時に課し、in で環境の候補をまとめます。",
+          "環境の値を app の候補に含めてしまっています。",
+          "env の存在しか確認せず、開発環境も該当し得ます。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/"
+      },
+      {
+        "number": 64,
+        "category": "Kubernetesの基礎",
+        "prompt": "開発部と営業部の Namespace を分けた。次のうち Namespace を指定しても部門ごとに分割して管理できない、クラスター全体に属するリソースはどれか。",
+        "choices": [
+          "Service",
+          "ConfigMap",
+          "Node",
+          "Job"
+        ],
+        "correct": 2,
+        "reasons": [
+          "サービス名は Namespace ごとに管理できます。",
+          "設定を保持する名前空間内のリソースです。",
+          "ワーカーノードのオブジェクトは Namespace に属しません。",
+          "バッチ処理を管理する Job も Namespace に属します。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/"
+      },
+      {
+        "number": 65,
+        "category": "Kubernetesの基礎",
+        "prompt": "ある Pod を直接所有する ReplicaSet の名前と UID を調べたい。ラベルが似た別の ReplicaSet もある。Pod のどこを見るか。",
+        "choices": [
+          "metadata.ownerReferences",
+          "metadata.labels",
+          "spec.nodeName",
+          "status.podIP"
+        ],
+        "correct": 0,
+        "reasons": [
+          "所有者への参照には種類、名前、UID などが含まれます。",
+          "グループ選択の情報であり、所有関係そのものは示しません。",
+          "配置されたノードの名前です。",
+          "通信に使うアドレスで、所有者の情報ではありません。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/overview/working-with-objects/owners-dependents/"
+      },
+      {
+        "number": 66,
+        "category": "Kubernetesの基礎",
+        "prompt": "外部資源の後片付けが必要なオブジェクトで削除要求が受理された。deletionTimestamp が付き、finalizers に項目が残っている。通常の流れはどれか。",
+        "choices": [
+          "削除要求が拒否されたと判断する",
+          "残った項目をバックアップ一覧として扱う",
+          "同じ名前で直ちに新規作成する",
+          "担当コントローラーが後処理を終え、該当項目を外すのを待つ"
+        ],
+        "correct": 3,
+        "reasons": [
+          "削除時刻の付与は削除処理が開始されたことを示します。",
+          "削除前に必要な処理を識別するキーです。",
+          "元のオブジェクトが存在している間は同じ種類とスコープで名前が競合します。",
+          "必要な処理が完了し、すべての項目がなくなるまで最終削除は保留されます。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/overview/working-with-objects/finalizers/"
+      },
+      {
+        "number": 67,
+        "category": "Kubernetesの基礎",
+        "prompt": "手動作成した単発 Job の成功または失敗が確定してから、約1時間後に自動削除の対象にしたい。どの指定が合うか。",
+        "choices": [
+          "activeDeadlineSeconds を3600にする",
+          "backoffLimit を1にする",
+          "ttlSecondsAfterFinished を3600にする",
+          "successfulJobsHistoryLimit を1にする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "実行時間に上限を設ける設定です。",
+          "失敗時の再試行回数に関係します。",
+          "完了または失敗後から秒数を数え、期限後に削除対象となります。",
+          "CronJob が残す成功済み Job の個数に関する設定です。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/ttlafterfinished/"
+      },
+      {
+        "number": 68,
+        "category": "Kubernetesの基礎",
+        "prompt": "Linux ノードのコンテナに CPU 上限を設定した。処理待ちが増え、上限を超えて CPU を使おうとした場合、通常どのように制御されるか。",
+        "choices": [
+          "上限到達だけで必ず強制終了される",
+          "CPU の利用時間が制限される",
+          "予約した CPU 量が自動的に増える",
+          "必ず別のノードへ移される"
+        ],
+        "correct": 1,
+        "reasons": [
+          "CPU の超過は通常、処理時間の制限で制御します。",
+          "スロットリングによって使える CPU 時間が抑えられます。",
+          "上限に達してもリクエスト値自体は変わりません。",
+          "CPU 上限の適用はノードの再配置を意味しません。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/"
+      },
+      {
+        "number": 69,
+        "category": "Kubernetesの基礎",
+        "prompt": "研修用 Pod は全コンテナと Pod 自体に CPU・メモリーの要求量も上限もなく、既定値の補完もない。割り当てられる QoS クラスはどれか。",
+        "choices": [
+          "BestEffort",
+          "Guaranteed",
+          "Burstable",
+          "PriorityClass"
+        ],
+        "correct": 0,
+        "reasons": [
+          "CPU とメモリーの要求量や上限がどちらも設定されていません。",
+          "必要な資源の要求量と上限を明示して一致させるなどの条件があります。",
+          "少なくとも一部の CPU またはメモリー設定があり、Guaranteed にならない場合の区分です。",
+          "スケジューリングの優先度を表し、QoS の区分ではありません。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/"
+      },
+      {
+        "number": 70,
+        "category": "コンテナオーケストレーション",
+        "prompt": "社内 DNS に登録された外部システムのホスト名を、クラスター内の Service 名から CNAME で参照したい。通信の中継は不要である。",
+        "choices": [
+          "NodePort",
+          "LoadBalancer",
+          "通常の ClusterIP",
+          "ExternalName"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ノードのポートでサービスを公開する方式です。",
+          "外部ロードバランサーとの連携に使います。",
+          "通常は仮想 IP を割り当て、指定した外部名への別名にはなりません。",
+          "DNS の別名として外部ホスト名を返し、プロキシ処理は行いません。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/service/"
+      },
+      {
+        "number": 71,
+        "category": "コンテナオーケストレーション",
+        "prompt": "対応するクラウド環境で TCP サービスのために外部ロードバランサーを自動手配したい。Service の type には何を指定するか。",
+        "choices": [
+          "NodePort",
+          "ExternalName",
+          "LoadBalancer",
+          "ClusterIP"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ノード上にポートを確保しますが、外部ロードバランサーの作成を要求しません。",
+          "別の DNS 名を返すための種類です。",
+          "対応する連携機能がクラウド側のロードバランサーを用意します。",
+          "基本的にクラスター内の仮想 IP を提供します。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/service/"
+      },
+      {
+        "number": 72,
+        "category": "コンテナオーケストレーション",
+        "prompt": "対応する CSI ドライバーで、同じノード上の別 Pod を含めて同時に一つの Pod だけにボリュームの読み書きを許したい。適切なアクセスモードはどれか。",
+        "choices": [
+          "ReadWriteOnce",
+          "ReadWriteOncePod",
+          "ReadOnlyMany",
+          "ReadWriteMany"
+        ],
+        "correct": 1,
+        "reasons": [
+          "一つのノードに制限しますが、そのノードの複数 Pod が利用できる場合があります。",
+          "クラスター内で一つの Pod にマウントを制限します。",
+          "複数ノードからの読み取り用で、書き込み要件に合いません。",
+          "複数ノードからの読み書きを許すモードです。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/"
+      },
+      {
+        "number": 73,
+        "category": "コンテナオーケストレーション",
+        "prompt": "画像処理 Pod は高速ノードを優先するが、空きがなければ標準ノードでも動かしたい。ノードのラベルを使い、必須条件にせず配置の評価に加える方法はどれか。",
+        "choices": [
+          "ノードアフィニティの required 条件",
+          "高速ノードだけを選ぶ nodeSelector",
+          "特定の高速ノードを nodeName で指定",
+          "ノードアフィニティの preferred 条件"
+        ],
+        "correct": 3,
+        "reasons": [
+          "条件に一致しないノードは候補から外れます。",
+          "ラベルの一致が必須になります。",
+          "配置先を直接指定するため代替候補を選べません。",
+          "一致するノードを加点し、一致しなくても候補に残せます。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/"
+      },
+      {
+        "number": 74,
+        "category": "コンテナオーケストレーション",
+        "prompt": "証明書を通常の Secret ボリュームでマウントしている。subPath は使わず、アプリは起動時にだけ証明書を読み込む。Secret の更新後に考慮する点はどれか。",
+        "choices": [
+          "ファイルへの反映を確認し、アプリにも新しい内容を読み込ませる",
+          "Secret の更新で Pod は必ず自動再作成される",
+          "保存と同時に全プロセスのメモリーも書き換わる",
+          "通常のマウントではファイルも更新されない"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ボリュームは遅れて更新される場合があり、読み込み済みのデータはアプリ側で更新が必要です。",
+          "標準の Secret 更新だけでは Pod の再作成は保証されません。",
+          "ファイルの更新とアプリ内の状態は別です。",
+          "通常の Secret ボリュームには変更が最終的に反映されます。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/configuration/secret/"
+      },
+      {
+        "number": 75,
+        "category": "クラウドネイティブアプリケーションの配信",
+        "prompt": "Deployment のイメージと環境変数を別々の更新で変更する。最初の変更だけの状態でロールアウトを開始させず、両方の変更をまとめて反映したい。",
+        "choices": [
+          "履歴保持数を1にする",
+          "ロールアウトを一時停止し、両方の変更後に再開する",
+          "maxSurge を0にする",
+          "minReadySeconds を増やす"
+        ],
+        "correct": 1,
+        "reasons": [
+          "履歴数の制限では変更の反映時期をまとめられません。",
+          "停止中のテンプレート変更をまとめて再開時に反映できます。",
+          "更新中の追加 Pod 数を制限しますが、更新開始は止まりません。",
+          "利用可能になる判定を遅らせても最初の更新が始まります。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+      },
+      {
+        "number": 76,
+        "category": "クラウドネイティブアプリケーションの配信",
+        "prompt": "希望数10の Deployment で RollingUpdate を使う。maxUnavailable が25%、maxSurge も25%のとき、それぞれの設定値を個数に換算するとどうなるか。",
+        "choices": [
+          "利用不可は3個、追加は2個",
+          "利用不可も追加も2個",
+          "利用不可は2個、追加は3個",
+          "利用不可も追加も3個"
+        ],
+        "correct": 2,
+        "reasons": [
+          "端数の丸め方が逆です。",
+          "追加できる数には切り上げを使います。",
+          "10の25%は2.5で、利用不可は切り捨て、追加は切り上げます。",
+          "利用不可の数には切り捨てを使います。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+      },
+      {
+        "number": 77,
+        "category": "クラウドネイティブアプリケーションの配信",
+        "prompt": "社内の非公開レジストリからイメージを取得する。Pod と同じ Namespace に取得用の Secret が用意されている。Pod の仕様で直接参照する欄はどれか。",
+        "choices": [
+          "imagePullPolicy",
+          "envFrom",
+          "volumeMounts",
+          "imagePullSecrets"
+        ],
+        "correct": 3,
+        "reasons": [
+          "取得を試みる条件を決める設定です。",
+          "起動するコンテナの環境変数を設定します。",
+          "コンテナ内でボリュームを参照する位置を指定します。",
+          "イメージ取得時に利用する認証情報を名前で指定します。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/containers/images/"
+      },
+      {
+        "number": 78,
+        "category": "クラウドネイティブアーキテクチャ",
+        "prompt": "クラウドごとに異なる API との連携を Kubernetes の共通部分から分離する。クラウド側でノードの存在を確認するなどの処理を担当する構成要素はどれか。",
+        "choices": [
+          "cloud-controller-manager",
+          "kube-scheduler",
+          "etcd",
+          "CoreDNS"
+        ],
+        "correct": 0,
+        "reasons": [
+          "クラウド事業者に依存する制御処理を分離します。",
+          "未配置の Pod の実行先を選びます。",
+          "クラスターの状態を保存します。",
+          "クラスター内の名前解決を提供します。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/architecture/cloud-controller/"
+      },
+      {
+        "number": 79,
+        "category": "クラウドネイティブアーキテクチャ",
+        "prompt": "社内で Report という新しい種類を Kubernetes API に追加し、登録された内容に応じてレポートを自動生成したい。独自の API サーバーを用意しない場合、適切な組み合わせはどれか。",
+        "choices": [
+          "CustomResourceDefinition だけ",
+          "ConfigMap とラベル",
+          "CustomResourceDefinition と専用コントローラー",
+          "Namespace と ResourceQuota"
+        ],
+        "correct": 2,
+        "reasons": [
+          "種類は登録できますが、レポート生成の処理は実装されません。",
+          "設定と分類情報を持てますが、新しい API の種類は追加されません。",
+          "新しい種類を定義し、専用の制御処理で申請内容を実現します。",
+          "所属と利用枠を管理する組み合わせです。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/"
+      },
+      {
+        "number": 80,
+        "category": "クラウドネイティブアーキテクチャ",
+        "prompt": "多数のノードの稼働確認で、各 kubelet が kube-node-lease 名前空間で定期的に更新する軽量なオブジェクトはどれか。",
+        "choices": [
+          "Event",
+          "Lease",
+          "EndpointSlice",
+          "PriorityClass"
+        ],
+        "correct": 1,
+        "reasons": [
+          "状態変化などの出来事を報告するもので、定期更新する稼働確認用オブジェクトではありません。",
+          "ノードごとに更新時刻を記録し、ハートビートとして使います。",
+          "サービスの接続先をまとめます。",
+          "Pod の優先度を定義します。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/architecture/leases/"
       }
     ]
   }
