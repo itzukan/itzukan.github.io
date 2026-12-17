@@ -760,6 +760,386 @@ window.itzukanIpaEditions = {
           "対象VPCに名前解決を委ねる設定ではありません。"
         ],
         "reference": "https://docs.cloud.google.com/dns/docs/zones/zones-overview"
+      },
+      {
+        "number": 41,
+        "category": "ネットワークセキュリティ",
+        "prompt": "Public NATを使うVMごとに外部接続数が大きく変動します。VMごとに最小値と最大値を決め、必要に応じて割り当てるポート数を増減する方式は？",
+        "choices": [
+          "静的ポート割り当て",
+          "動的ポート割り当て",
+          "外部IPの手動指定だけ",
+          "フローログの集計間隔変更"
+        ],
+        "correct": 1,
+        "reasons": [
+          "VMの需要に応じた増減には向きません。",
+          "設定した範囲内で使用状況に合わせて割り当てを調整します。",
+          "送信元IPの指定とポート割り当て方式は別です。",
+          "記録の粒度は変わりますがポート数は調整されません。"
+        ],
+        "reference": "https://docs.cloud.google.com/nat/docs/ports-and-addresses"
+      },
+      {
+        "number": 42,
+        "category": "VPCの設計と計画",
+        "prompt": "リージョン外部アプリケーションロードバランサに必要なプロキシ専用サブネットを計画します。この範囲のIPを使うのは誰ですか？",
+        "choices": [
+          "Googleが管理するリージョン内のプロキシ",
+          "サイトを訪問する一般利用者",
+          "バックエンドの業務VM",
+          "公開DNSの利用者"
+        ],
+        "correct": 0,
+        "reasons": [
+          "バックエンドに接続するプロキシ用の範囲です。",
+          "利用者にこの内部IPを配る仕組みではありません。",
+          "通常のVMはプロキシ専用範囲とは別に配置します。",
+          "名前解決を行う端末のアドレスとは無関係です。"
+        ],
+        "reference": "https://docs.cloud.google.com/vpc/docs/subnets"
+      },
+      {
+        "number": 43,
+        "category": "VPCの設計と計画",
+        "prompt": "自動モードのVPCをカスタムモードへ切り替える計画です。将来の切り戻しについて正しい説明は？",
+        "choices": [
+          "翌日には自動モードに戻せる",
+          "サブネットを一つ削除すれば戻せる",
+          "動的ルーティングをグローバルにすれば戻せる",
+          "同じVPCを自動モードに戻すことはできない"
+        ],
+        "correct": 3,
+        "reasons": [
+          "時間経過で逆変換が可能にはなりません。",
+          "サブネット数は逆変換の条件ではありません。",
+          "経路の扱いを変えても作成モードは戻りません。",
+          "自動からカスタムへの変更は一方向です。"
+        ],
+        "reference": "https://docs.cloud.google.com/vpc/docs/vpc"
+      },
+      {
+        "number": 44,
+        "category": "VPCの設計と計画",
+        "prompt": "Private Services Accessで接続済みのVPCに、別部署のVPCを通常のピアリングで追加します。別部署からも同じ提供側の内部IPに自動で届くと考えてよいですか？",
+        "choices": [
+          "はい。同じ請求先なら届く",
+          "いいえ。提供側との接続を含む中継は自動では成立しない",
+          "はい。宛先の名前が解決できれば届く",
+          "はい。同じリージョンなら届く"
+        ],
+        "correct": 1,
+        "reasons": [
+          "請求先の一致は通信経路を作りません。",
+          "Private Services Accessはピアリングに基づき、別のピアリングを経由した推移的な接続は提供しません。",
+          "名前解決とネットワークの到達性は別です。",
+          "リージョンの一致だけでは中継されません。"
+        ],
+        "reference": "https://docs.cloud.google.com/vpc/docs/private-services-access"
+      },
+      {
+        "number": 45,
+        "category": "VPCの設計と計画",
+        "prompt": "GKEでPod用に/20を確保し、各ノードに重複しない/24を一つずつ割り当てます。他の制限を除き、この範囲を何ノード分に分割できますか？",
+        "choices": [
+          "4ノード",
+          "8ノード",
+          "16ノード",
+          "256ノード"
+        ],
+        "correct": 2,
+        "reasons": [
+          "長さの差をそのまま個数にしています。",
+          "これは差が3の場合です。",
+          "プレフィックス長の差が4なので2の4乗個に分割できます。",
+          "256は一つの/24に含まれるアドレス数です。"
+        ],
+        "reference": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/alias-ips"
+      },
+      {
+        "number": 46,
+        "category": "VPCの実装",
+        "prompt": "ピアリングしたVPCで、Bにある共有可能なカスタム静的ルートをA側に取り込みます。両側で対応する設定は？",
+        "choices": [
+          "Aでエクスポート、Bでインポート",
+          "Bでエクスポート、Aでインポート",
+          "両側でインポートだけ",
+          "両側でエクスポートだけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "必要な向きと逆です。",
+          "経路を提供する側と受け取る側で方向をそろえます。",
+          "Bが経路を提供しません。",
+          "Aが経路を取り込みません。"
+        ],
+        "reference": "https://docs.cloud.google.com/vpc/docs/vpc-peering"
+      },
+      {
+        "number": 47,
+        "category": "VPCの実装",
+        "prompt": "社内サーバーを来月作り直しても同じ内部IPv4を再利用したい。現在の一時的な内部IPを変更せずに確保するには？",
+        "choices": [
+          "現在のエフェメラル内部IPを静的内部IPへ昇格する",
+          "IPを予約せずにVMを削除してから考える",
+          "別の外部IPを予約する",
+          "VMの表示名を記録するだけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "使用中の値を維持したまま予約できます。",
+          "解放された値を再取得できる保証がありません。",
+          "内部アドレスの維持にはなりません。",
+          "名前を控えてもIPは予約されません。"
+        ],
+        "reference": "https://docs.cloud.google.com/vpc/docs/reserve-static-internal-ip-address"
+      },
+      {
+        "number": 48,
+        "category": "VPCの実装",
+        "prompt": "IPv4のカスタムモードVPCを新設し、VMを作る前にネットワークだけを準備します。リージョンごとのアドレス範囲を後日決めたい場合、可能な進め方は？",
+        "choices": [
+          "全リージョンのサブネットを先に作る必要がある",
+          "最初に必ず自動モードで作る",
+          "VMの作成が済むまでVPCは作れない",
+          "サブネットなしでVPCを作り、必要になった時点でサブネットを追加する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "使用しない地域まで作成する必要はありません。",
+          "最初からカスタムモードを選べます。",
+          "VPCはVMとは独立して作成できます。",
+          "カスタムモードではサブネットの作成時期を選べます。"
+        ],
+        "reference": "https://docs.cloud.google.com/vpc/docs/using-vpc"
+      },
+      {
+        "number": 49,
+        "category": "VPCの実装",
+        "prompt": "Serverless VPC Accessコネクタを新設します。既存のサブネットを明示的に指定する場合、適切なプライマリIPv4範囲と用途は？",
+        "choices": [
+          "コネクタ専用の/28",
+          "VMと共有する/28",
+          "コネクタ専用の/24",
+          "複数のコネクタで一つの/28を共有"
+        ],
+        "correct": 0,
+        "reasons": [
+          "各コネクタに他のリソースと共有しない/28が必要です。",
+          "長さが合っていても専用ではありません。",
+          "広い範囲を指定するのではなく/28が必要です。",
+          "コネクタごとに専用の範囲が必要です。"
+        ],
+        "reference": "https://docs.cloud.google.com/vpc/docs/configure-serverless-vpc-access"
+      },
+      {
+        "number": 50,
+        "category": "マネージドネットワークサービス",
+        "prompt": "世界各地から一つの公開IPでHTTPSを受け付け、複数リージョンのバックエンドへ振り分けます。グローバルな外部アプリケーションロードバランサで公開IPとポートを指定するのは？",
+        "choices": [
+          "URLマップ",
+          "グローバル転送ルール",
+          "ヘルスチェック",
+          "バックエンドサービスのタイムアウト"
+        ],
+        "correct": 1,
+        "reasons": [
+          "HTTPの内容から転送先を選びます。",
+          "フロントエンドのIPとポートを指定し、対象プロキシに結び付けます。",
+          "バックエンドの状態を確認します。",
+          "処理待ち時間を設定します。"
+        ],
+        "reference": "https://docs.cloud.google.com/load-balancing/docs/https"
+      },
+      {
+        "number": 51,
+        "category": "マネージドネットワークサービス",
+        "prompt": "オンプレミスの社内DNSから、接続済みVPCで利用できる限定公開の名前を問い合わせたい。Cloud DNS側で受け口を用意する機能は？",
+        "choices": [
+          "アウトバウンドサーバーポリシー",
+          "公開ゾーンへの移行",
+          "インバウンドサーバーポリシー",
+          "DNSクエリのログ記録だけ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "VPC側から代替DNSへ問い合わせる向きです。",
+          "名前を社内に限定する条件が失われます。",
+          "社内DNSの転送先にできる受信エントリポイントを用意します。",
+          "問い合わせの受け口は作られません。"
+        ],
+        "reference": "https://docs.cloud.google.com/dns/docs/server-policies-overview"
+      },
+      {
+        "number": 52,
+        "category": "マネージドネットワークサービス",
+        "prompt": "Cloud CDNで、配信元が有効なキャッシュ指示を付けた成功応答だけをキャッシュ対象としたい。選ぶモードは？",
+        "choices": [
+          "CACHE_ALL_STATIC",
+          "FORCE_CACHE_ALL",
+          "CDNを無効にする",
+          "USE_ORIGIN_HEADERS"
+        ],
+        "correct": 3,
+        "reasons": [
+          "明示的な指示がない静的コンテンツも対象になり得ます。",
+          "配信元の指示を必須とする運用に合いません。",
+          "キャッシュしたい応答も対象外になります。",
+          "配信元の有効なキャッシュヘッダーを必要とします。"
+        ],
+        "reference": "https://docs.cloud.google.com/cdn/docs/caching"
+      },
+      {
+        "number": 53,
+        "category": "ハイブリッドとマルチクラウド接続",
+        "prompt": "拠点ルーターがBGPで社内のプレフィックスをCloud Routerに通知しました。Google Cloud側でその情報を使って生成するものは？",
+        "choices": [
+          "サブネット",
+          "DNSのAレコード",
+          "動的ルート",
+          "外部IPアドレス"
+        ],
+        "correct": 2,
+        "reasons": [
+          "経路を学習してもVPC内に同じアドレス範囲を作りません。",
+          "プレフィックスの通知はホスト名の登録ではありません。",
+          "BGPで学習した経路情報をVPCの転送に利用できます。",
+          "経路の受信はIPの予約ではありません。"
+        ],
+        "reference": "https://docs.cloud.google.com/network-connectivity/docs/router/concepts/overview"
+      },
+      {
+        "number": 54,
+        "category": "ハイブリッドとマルチクラウド接続",
+        "prompt": "既存のCloud Interconnect経由で拠点とVPCを結んでいます。この経路上でIPsecによる暗号化を追加したい。適した構成は？",
+        "choices": [
+          "HA VPN over Cloud Interconnect",
+          "VLANアタッチメントの名前変更",
+          "BGPで広告する範囲の追加",
+          "回線容量の増加だけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "Interconnectの接続上にIPsecトンネルを構成できます。",
+          "暗号化の方式は変わりません。",
+          "通知する宛先が増えるだけです。",
+          "帯域を増やしても暗号化は追加されません。"
+        ],
+        "reference": "https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/ha-vpn-interconnect"
+      },
+      {
+        "number": 55,
+        "category": "ハイブリッドとマルチクラウド接続",
+        "prompt": "Google Cloudと別のクラウド事業者のネットワークを専用の物理接続で結び、自社拠点経由の転送を減らしたい。対応拠点で選べるサービスは？",
+        "choices": [
+          "VPCネットワークピアリング",
+          "Cloud CDN",
+          "Cloud Routerだけ",
+          "Cross-Cloud Interconnect"
+        ],
+        "correct": 3,
+        "reasons": [
+          "Google CloudのVPC間の接続に使います。",
+          "コンテンツ配信用です。",
+          "経路交換の設定だけでは物理接続はできません。",
+          "Google Cloudと別のクラウドのネットワーク間を直接接続できます。"
+        ],
+        "reference": "https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/cci-overview"
+      },
+      {
+        "number": 56,
+        "category": "ハイブリッドとマルチクラウド接続",
+        "prompt": "Cloud Interconnectの対応するBGPセッションで対向ルーターとの転送経路の障害を早く検知したい。双方で対応を確認したうえで併用する仕組みは？",
+        "choices": [
+          "DNSのTTL短縮",
+          "VLANの帯域増加",
+          "BFD",
+          "キャッシュの無効化"
+        ],
+        "correct": 2,
+        "reasons": [
+          "名前解決結果の有効期間が変わります。",
+          "障害検出用の信号は追加されません。",
+          "双方向の疎通状態を短い間隔で確認し、障害検出を速めます。",
+          "配信データの更新に使う操作です。"
+        ],
+        "reference": "https://docs.cloud.google.com/network-connectivity/docs/router/concepts/bfd"
+      },
+      {
+        "number": 57,
+        "category": "ネットワークの運用と監視",
+        "prompt": "Cloud DNSでクエリログを有効にしました。同じ名前に繰り返し問い合わせたのに、記録数が試行数より少なくなりました。既定の挙動として考えられる理由は？",
+        "choices": [
+          "成功した応答はすべて記録されない",
+          "名前ごとに永久に1件だけ記録される",
+          "ログ件数の差は必ず通信断を意味する",
+          "キャッシュから返した応答は通常記録されない"
+        ],
+        "correct": 3,
+        "reasons": [
+          "正常な問い合わせも記録されます。",
+          "キャッシュの有効期間などにより再び記録され得ます。",
+          "キャッシュの影響だけでも件数に差が生じ得ます。",
+          "同じ名前への試行が毎回ログになるとは限りません。"
+        ],
+        "reference": "https://docs.cloud.google.com/dns/docs/monitoring"
+      },
+      {
+        "number": 58,
+        "category": "ネットワークの運用と監視",
+        "prompt": "Cloud NATで利用できるポートがなくパケットが破棄された記録を集めます。正常な新規接続の記録は不要です。選ぶログフィルタは？",
+        "choices": [
+          "変換のみ",
+          "変換とエラーの両方",
+          "エラーのみ",
+          "ログ無効"
+        ],
+        "correct": 2,
+        "reasons": [
+          "正常な接続を記録する側です。",
+          "不要な新規接続の記録も含まれます。",
+          "ポート不足による破棄を記録し、新規接続の変換記録を省けます。",
+          "必要な破棄記録も取れません。"
+        ],
+        "reference": "https://docs.cloud.google.com/nat/docs/monitoring"
+      },
+      {
+        "number": 59,
+        "category": "ネットワークセキュリティ",
+        "prompt": "Cloud Armorの新しいルールを本番に適用する前に、正規利用者のリクエストまで対象にならないか、動作を変えずに確認したい。どの機能を使いますか？",
+        "choices": [
+          "ルールのプレビュー",
+          "直ちに拒否を強制する",
+          "ルールを削除して監視する",
+          "DNSのTTLを延長する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ルールを強制せずに一致状況を確認できます。",
+          "対象の利用者に影響が出ます。",
+          "そのルールの一致状況を評価できません。",
+          "リクエストの評価方法は変わりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/armor/docs/security-policy-overview"
+      },
+      {
+        "number": 60,
+        "category": "ネットワークセキュリティ",
+        "prompt": "同じ受信通信に対して、同じ優先度のVPCファイアウォールルールで許可と拒否が一致しました。他のルールがない場合に適用されるのは？",
+        "choices": [
+          "許可",
+          "拒否",
+          "先に作ったルール",
+          "ルール名の辞書順で先のもの"
+        ],
+        "correct": 1,
+        "reasons": [
+          "許可が必ず先に評価されるわけではありません。",
+          "同じ優先度で競合する場合は拒否が優先されます。",
+          "作成日時では決まりません。",
+          "ルール名による優先順位ではありません。"
+        ],
+        "reference": "https://docs.cloud.google.com/firewall/docs/firewalls"
       }
     ]
   }
