@@ -1520,6 +1520,386 @@ window.itzukanIpaEditions = {
           "アプリ稼働中の在庫状態を表しません。"
         ],
         "reference": "https://docs.cloud.google.com/logging/docs/logs-based-metrics"
+      },
+      {
+        "number": 81,
+        "category": "デプロイのためのアプリケーション構成",
+        "prompt": "Cloud Runジョブのタスクのタイムアウトは10分です。最初の試行は8分後に失敗し、再試行が始まりました。時間制限の扱いは？",
+        "choices": [
+          "最初の試行の残り2分だけ使える",
+          "再試行にも最大10分が適用される",
+          "再試行には制限がない",
+          "初回分も含めて再試行だけで20分使える"
+        ],
+        "correct": 1,
+        "reasons": [
+          "最初の試行と時間枠を共有しません。",
+          "タスクの各試行に個別に上限が適用されます。",
+          "再試行にも同じ制限があります。",
+          "試行ごとの制限を合算して使うことはできません。"
+        ],
+        "reference": "https://docs.cloud.google.com/run/docs/configuring/task-timeout"
+      },
+      {
+        "number": 82,
+        "category": "クラウドネイティブなアプリケーションの設計",
+        "prompt": "Cloud Storageで誤って削除したオブジェクトを、削除後の一定期間だけ復元できるようにしたい。削除自体は許可する場合に適した機能は？",
+        "choices": [
+          "ソフトデリート",
+          "保持ポリシーのロックだけ",
+          "キャッシュの期限延長",
+          "ストレージクラスの変更"
+        ],
+        "correct": 0,
+        "reasons": [
+          "保持期間内なら削除したオブジェクトを復元できます。",
+          "期間中の削除を制限する仕組みです。",
+          "配信用のコピーは復元用の保管を保証しません。",
+          "保管の区分を変えても削除後の復元期間は設定されません。"
+        ],
+        "reference": "https://docs.cloud.google.com/storage/docs/soft-delete"
+      },
+      {
+        "number": 83,
+        "category": "クラウドネイティブなアプリケーションの設計",
+        "prompt": "Cloud Storageの権限管理をIAMに統一し、オブジェクトごとのACLを使わない方針です。既存の権限を移行した後に有効にする機能は？",
+        "choices": [
+          "オブジェクトの世代管理",
+          "保持ポリシー",
+          "アクセスログの保存",
+          "均一なバケットレベルのアクセス"
+        ],
+        "correct": 3,
+        "reasons": [
+          "更新履歴を扱う機能です。",
+          "削除や置換の制限に使います。",
+          "操作の記録だけではACLは無効になりません。",
+          "ACLを無効にしてIAMでアクセスを管理します。"
+        ],
+        "reference": "https://docs.cloud.google.com/storage/docs/uniform-bucket-level-access"
+      },
+      {
+        "number": 84,
+        "category": "クラウドネイティブなアプリケーションの設計",
+        "prompt": "教材動画は公開直後によく見られますが、その後の再生頻度は作品ごとに異なります。アクセス状況に応じてCloud Storageの保管クラスを自動調整する機能は？",
+        "choices": [
+          "作成から30日で一律に変更するルール",
+          "Autoclass",
+          "バケットの既定クラスだけを変更",
+          "CDNの有効期限だけを変更"
+        ],
+        "correct": 1,
+        "reasons": [
+          "作品ごとの閲覧状況を反映しません。",
+          "オブジェクトのアクセスパターンに応じてクラスを変更します。",
+          "既存動画の利用頻度を追跡しません。",
+          "配信キャッシュの期間と元動画の保管クラスは別です。"
+        ],
+        "reference": "https://docs.cloud.google.com/storage/docs/autoclass"
+      },
+      {
+        "number": 85,
+        "category": "クラウドネイティブなアプリケーションの設計",
+        "prompt": "Firestoreに短時間で大量の受付記録を書き込みます。近い文書IDへの書き込み集中を抑え、受付順は別フィールドで扱う設計は？",
+        "choices": [
+          "ゼロ埋めした連番をIDにする",
+          "同じ日付の後に連番を付ける",
+          "自動生成IDを使う",
+          "全件で一つの文書だけを更新する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "連続した値は近い範囲に並びます。",
+          "同じ日の新規IDが近くに集まります。",
+          "IDが分散し、連番の文書IDによる集中を抑えられます。",
+          "同じ文書で競合が起きやすくなります。"
+        ],
+        "reference": "https://docs.cloud.google.com/firestore/native/docs/best-practices"
+      },
+      {
+        "number": 86,
+        "category": "クラウドネイティブなアプリケーションの設計",
+        "prompt": "Spannerの顧客表は顧客IDが主キーです。メールアドレスで1件を探す処理で全表走査を減らし、主キーは維持したい。追加するものは？",
+        "choices": [
+          "顧客IDだけの追加インデックス",
+          "メールアドレスを先頭にしたセカンダリインデックス",
+          "バックアップの世代数",
+          "結果の表示件数の上限だけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "メールアドレスで絞る経路になりません。",
+          "主キー以外の検索経路を用意できます。",
+          "復旧用の設定です。",
+          "該当行を見つけるまでの走査は残り得ます。"
+        ],
+        "reference": "https://docs.cloud.google.com/spanner/docs/secondary-indexes"
+      },
+      {
+        "number": 87,
+        "category": "クラウドネイティブなアプリケーションの設計",
+        "prompt": "Cloud CDNで公開カタログを配信します。URLのlangで本文が変わり、utm_sourceは集計用で本文に影響しません。言語の混在と不要なキャッシュ分割を両方防ぐには？",
+        "choices": [
+          "キャッシュキーにlangだけを含める",
+          "両方を除外する",
+          "両方を含める",
+          "utm_sourceだけを含める"
+        ],
+        "correct": 0,
+        "reasons": [
+          "言語別に分けつつ流入元が違う同じ内容を共有できます。",
+          "異なる言語が同じキーになります。",
+          "流入元ごとに同じ内容が分かれます。",
+          "言語を区別できず流入元で分割されます。"
+        ],
+        "reference": "https://docs.cloud.google.com/cdn/docs/using-cache-keys"
+      },
+      {
+        "number": 88,
+        "category": "アプリケーションのビルドとテスト",
+        "prompt": "新入社員全員に、指定したIDEと依存ライブラリを備えた個別のクラウド開発環境を共通構成から配りたい。適したサービスは？",
+        "choices": [
+          "Cloud Build",
+          "Artifact Registry",
+          "Cloud Deploy",
+          "Cloud Workstations"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ビルド実行用で、個別の対話型開発環境の管理が目的ではありません。",
+          "成果物を管理します。",
+          "リリースの配信を管理します。",
+          "構成を管理し、開発者ごとの環境を用意できます。"
+        ],
+        "reference": "https://docs.cloud.google.com/workstations/docs/overview"
+      },
+      {
+        "number": 89,
+        "category": "アプリケーションのビルドとテスト",
+        "prompt": "出先のPCにツールをインストールせず、ブラウザでGoogle Cloud CLIが用意されたターミナルを開いて開発用プロジェクトを確認したい。何を使いますか？",
+        "choices": [
+          "Cloud Shell",
+          "Cloud Trace",
+          "Cloud Storageの一覧",
+          "ビルドのログ画面"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ブラウザから利用できるコマンドライン環境です。",
+          "要求の処理経路を調べます。",
+          "オブジェクトの管理画面です。",
+          "実行履歴は読めますが対話型シェルではありません。"
+        ],
+        "reference": "https://docs.cloud.google.com/shell/docs/overview"
+      },
+      {
+        "number": 90,
+        "category": "アプリケーションのビルドとテスト",
+        "prompt": "同じCloud Build内でイメージを作り、Artifact Registryに保存してからCloud Runに配備します。新しいイメージを参照できる順番は？",
+        "choices": [
+          "プッシュ→ビルド→配備",
+          "ビルド→プッシュ→配備",
+          "配備→ビルド→プッシュ",
+          "ビルド→配備→初回プッシュ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "生成前に新しいイメージを送れません。",
+          "配備時には対象イメージが保存先に存在します。",
+          "配備時に新しいイメージがありません。",
+          "配備時にはビルド環境内にしかありません。"
+        ],
+        "reference": "https://docs.cloud.google.com/build/docs/configuring-builds/build-test-deploy-artifacts"
+      },
+      {
+        "number": 91,
+        "category": "アプリケーションのビルドとテスト",
+        "prompt": "Artifact Registryのタグは付け替え可能です。テストで合格したイメージと完全に同じ内容を後で取得するため、リポジトリ名とともに記録する識別子は？",
+        "choices": [
+          "latestタグだけ",
+          "ビルドした曜日",
+          "ダイジェスト",
+          "保存先のリージョンだけ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "別のイメージを指すことがあります。",
+          "同じ曜日に複数の成果物があり得ます。",
+          "イメージの内容を特定できます。",
+          "場所だけではイメージの版を区別できません。"
+        ],
+        "reference": "https://docs.cloud.google.com/artifact-registry/docs/docker/names"
+      },
+      {
+        "number": 92,
+        "category": "アプリケーションのビルドとテスト",
+        "prompt": "Cloud Buildのログをチームが作成したCloud Storageバケットに直接保存したい。ビルド構成で保存先のURIを指定する項目は？",
+        "choices": [
+          "images",
+          "queueTtl",
+          "waitFor",
+          "logsBucket"
+        ],
+        "correct": 3,
+        "reasons": [
+          "送信するコンテナイメージを指定します。",
+          "開始待ちの有効期間を指定します。",
+          "ステップの依存関係を指定します。",
+          "ログの書き込み先バケットを指定します。"
+        ],
+        "reference": "https://docs.cloud.google.com/build/docs/securing-builds/store-manage-build-logs"
+      },
+      {
+        "number": 93,
+        "category": "デプロイのためのアプリケーション構成",
+        "prompt": "Cloud Runサービスが画像変換中にメモリ上限を超えます。画像1枚分の一時データが大きく、同時処理数を増やすと使用量も増えます。見積もりの出発点は？",
+        "choices": [
+          "常駐分だけを数える",
+          "1日分の全画像サイズを合計する",
+          "常駐分に1要求の追加分と同時処理数の積を加える",
+          "一時データ量を同時処理数で割る"
+        ],
+        "correct": 2,
+        "reasons": [
+          "変換中の一時領域が抜けます。",
+          "同時に保持しない画像まで含みます。",
+          "同時に保持する一時領域を考慮し、実測で調整できます。",
+          "並行処理に伴う増加を逆に見積もっています。"
+        ],
+        "reference": "https://docs.cloud.google.com/run/docs/configuring/services/memory-limits"
+      },
+      {
+        "number": 94,
+        "category": "デプロイのためのアプリケーション構成",
+        "prompt": "Cloud Runサービスから同じリージョンのVPC内にあるプライベートIPへ接続します。専用コネクタの管理を省きたい場合は？",
+        "choices": [
+          "Direct VPC egress",
+          "受信元の制限だけを変更する",
+          "Serverless VPC Accessコネクタを新設する",
+          "サービスのURLを変更する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "コネクタを介さずにVPCへ送信できます。",
+          "外向きの経路は作られません。",
+          "接続はできますがコネクタの管理が必要です。",
+          "呼び出し先へのネットワーク経路は変わりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/run/docs/configuring/vpc-direct-vpc"
+      },
+      {
+        "number": 95,
+        "category": "デプロイのためのアプリケーション構成",
+        "prompt": "Cloud Runで既存のVPCコネクタを使用しています。プライベート宛てに加え、一般の外部宛ての通信もVPCの出口で管理します。必要な経路設定が整った後に選ぶ送信範囲は？",
+        "choices": [
+          "プライベート範囲だけを経由させる",
+          "コネクタを外し既定の送信に戻す",
+          "受信を内部限定にするだけ",
+          "すべてのトラフィックをコネクタ経由にする"
+        ],
+        "correct": 3,
+        "reasons": [
+          "一般の外部宛てが対象外になります。",
+          "既存のVPC出口を使う指定がなくなります。",
+          "送信経路の指定ではありません。",
+          "外部宛てもVPC側に送れます。"
+        ],
+        "reference": "https://docs.cloud.google.com/run/docs/configuring/vpc-connectors"
+      },
+      {
+        "number": 96,
+        "category": "デプロイのためのアプリケーション構成",
+        "prompt": "Cloud Runの公開サイトで外部からのアクセスを外部アプリケーションロードバランサ経由に限定し、内部からの呼び出しも許可します。適切な上り設定は？",
+        "choices": [
+          "内部のみ",
+          "すべて",
+          "内部とCloud Load Balancing",
+          "送信をVPC経由にするだけ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "外部ロードバランサからの公開アクセスが要件を満たしません。",
+          "外部からの直接の受信経路も許容します。",
+          "内部と外部ロードバランサ経由の受信を許可する区分です。",
+          "受信経路は制限されません。"
+        ],
+        "reference": "https://docs.cloud.google.com/run/docs/securing/ingress"
+      },
+      {
+        "number": 97,
+        "category": "Google Cloudサービスとの連携",
+        "prompt": "Pub/Subの購読先が一時的に混雑しています。否定応答したメッセージの即時再配信を減らし、再試行の間隔を徐々に広げるには？",
+        "choices": [
+          "メッセージの保持期間を延ばすだけ",
+          "順序キーを統一する",
+          "即時再配信を選ぶ",
+          "購読の再試行ポリシーに指数バックオフを設定"
+        ],
+        "correct": 3,
+        "reasons": [
+          "保存期間は再試行間隔ではありません。",
+          "配信順に関する指定です。",
+          "待ち時間を広げる目的に反します。",
+          "再配信の待ち時間をメッセージごとに調整できます。"
+        ],
+        "reference": "https://docs.cloud.google.com/pubsub/docs/subscription-retry-policy"
+      },
+      {
+        "number": 98,
+        "category": "Google Cloudサービスとの連携",
+        "prompt": "センサーからPub/Subに届く記録を、変換せずCloud Storageのファイルにまとめたい。独自の購読アプリを稼働させずに済む方法は？",
+        "choices": [
+          "BigQueryサブスクリプションだけ",
+          "プル購読を作って受信処理を置かない",
+          "Cloud Storageサブスクリプション",
+          "トピックの保持期間を延ばすだけ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "出力先がテーブルです。",
+          "ファイルに書き出す利用者がいません。",
+          "指定したバケットにメッセージをまとめて書き出せます。",
+          "バケットに転送されません。"
+        ],
+        "reference": "https://docs.cloud.google.com/pubsub/docs/create-cloudstorage-subscription"
+      },
+      {
+        "number": 99,
+        "category": "Google Cloudサービスとの連携",
+        "prompt": "Cloud Loggingに今後届く注文サービスのエラーログだけをBigQueryへ送り、SQLで分析します。どの設定を使いますか？",
+        "choices": [
+          "条件と宛先データセットを指定したログシンク",
+          "ログエクスプローラの検索条件を保存するだけ",
+          "ログベースの件数指標だけを作る",
+          "トレースの表示期間を変更する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "条件に一致する新しいログを転送できます。",
+          "再検索はできますが転送されません。",
+          "個々のログ本文がデータセットに入りません。",
+          "ログの宛先は変わりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/logging/docs/export"
+      },
+      {
+        "number": 100,
+        "category": "Google Cloudサービスとの連携",
+        "prompt": "同じCloud Storageバケットに保存した同一ストレージクラスのCSV断片10個を、指定順で一つにつなげます。改行は調整済みで、手元にダウンロードしたくありません。どの操作が適切ですか？",
+        "choices": [
+          "各断片を同じ名前に順次コピーする",
+          "Composeで順に結合する",
+          "一覧の並びを変更するだけ",
+          "各断片のメタデータに同じ値を付ける"
+        ],
+        "correct": 1,
+        "reasons": [
+          "後のコピーが前の内容を置き換えます。",
+          "バケット内のオブジェクトを指定順に連結できます。",
+          "一つのオブジェクトにはなりません。",
+          "共通の属性だけでは内容を連結できません。"
+        ],
+        "reference": "https://docs.cloud.google.com/storage/docs/composite-objects"
       }
     ]
   }
