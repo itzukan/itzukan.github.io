@@ -380,6 +380,386 @@ window.itzukanIpaEditions = {
           "自然な文章でも重要な事実が抜けることがあります。"
         ],
         "reference": "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf#page=5"
+      },
+      {
+        "number": 21,
+        "category": "生成AIの基礎",
+        "prompt": "家具店が自社撮影した椅子の写真と、カメラがゆっくり近づくという指示から、社内検討用の短い動画を作りたい。動画生成を目的とするモデルは？",
+        "choices": [
+          "Imagen",
+          "Veo",
+          "Text-to-Speech",
+          "Speech-to-Text"
+        ],
+        "correct": 1,
+        "reasons": [
+          "静止画像の生成や編集向けです。",
+          "画像や文章を基に動画を生成できます。商品形状が実物と合うかは担当者が確認します。",
+          "原稿から読み上げ音声を作るサービスです。",
+          "発話を文字に変換するサービスです。"
+        ],
+        "reference": "https://cloud.google.com/vertex-ai/generative-ai/docs/video/overview"
+      },
+      {
+        "number": 22,
+        "category": "生成AIの基礎",
+        "prompt": "研究チームが利用条件を確認した上で、Googleの公開されたモデルの重みを取得し、自社の検証機で文章生成を評価したい。どのモデル群が候補ですか？",
+        "choices": [
+          "Veo",
+          "Imagen",
+          "Cloud Translation",
+          "Gemma"
+        ],
+        "correct": 3,
+        "reasons": [
+          "動画生成向けで、文章生成の検証とは目的が異なります。",
+          "画像生成や編集が主な用途です。",
+          "翻訳サービスで、文章生成モデルの重みを取得する選択ではありません。",
+          "重みが公開されたモデル群で、対応する環境に配置して評価できます。"
+        ],
+        "reference": "https://ai.google.dev/gemma/docs"
+      },
+      {
+        "number": 23,
+        "category": "生成AIの基礎",
+        "prompt": "店舗の案内端末で使うモデルを選びます。品質の合格点は90点、応答時間は2秒以内です。両方を満たす中で1件あたりの費用が最も安いのは？",
+        "choices": [
+          "95点、2.5秒、1円",
+          "92点、1.8秒、2円",
+          "88点、1秒、0.5円",
+          "96点、1.5秒、3円"
+        ],
+        "correct": 1,
+        "reasons": [
+          "応答時間が上限を超えています。",
+          "品質と時間を満たし、合格したもう一つの候補より1円安くなります。",
+          "安くても品質の基準に届きません。",
+          "両基準を満たしますが、より安い候補があります。"
+        ],
+        "reference": "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf#page=1"
+      },
+      {
+        "number": 24,
+        "category": "生成AIの基礎",
+        "prompt": "修理受付のAIが、必要に応じてマニュアル検索と在庫照会を使い分けます。目的に沿って次に使うツールを選び、結果を見て作業を続ける部分は？",
+        "choices": [
+          "データセンター",
+          "マニュアルの保管場所",
+          "エージェント",
+          "受付フォームの入力欄"
+        ],
+        "correct": 2,
+        "reasons": [
+          "計算や保存の物理基盤です。",
+          "情報源であり、次の作業を選ぶ役割はありません。",
+          "目標に合わせてツールの呼び出しや結果の利用を調整します。",
+          "利用者の依頼を受け取る画面部品です。"
+        ],
+        "reference": "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf#page=2"
+      },
+      {
+        "number": 25,
+        "category": "生成AIの基礎",
+        "prompt": "食品会社が学習用に集めた商品説明を点検すると、同じ説明が重複し、容量がグラムとキログラムで混在していました。学習前のどの工程で直しますか？",
+        "choices": [
+          "データ準備",
+          "データの取り込みだけ",
+          "モデルのデプロイ",
+          "運用中の応答速度の監視"
+        ],
+        "correct": 0,
+        "reasons": [
+          "重複の除去や単位の統一は学習に使える状態に整える作業です。",
+          "集めるだけでは単位の混在は残ります。",
+          "学習したモデルを利用できる環境に配置する工程です。",
+          "稼働後の性能を見る作業で、学習用データの修正とは目的が違います。"
+        ],
+        "reference": "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf#page=1"
+      },
+      {
+        "number": 26,
+        "category": "生成AIの基礎",
+        "prompt": "展示会の案内文をAIに作らせると、実在しない受賞歴がもっともらしく書かれました。生成AIのどの限界が表れていますか？",
+        "choices": [
+          "処理の遅延",
+          "入力形式の不一致",
+          "ハルシネーション",
+          "サービス停止"
+        ],
+        "correct": 2,
+        "reasons": [
+          "応答までの時間の問題です。",
+          "入力が受理されないことと、架空の事実が出力されることは別です。",
+          "事実に基づかない内容が自然な文章で生成されています。受賞記録との照合が必要です。",
+          "この例では回答自体は返っています。"
+        ],
+        "reference": "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf#page=1"
+      },
+      {
+        "number": 27,
+        "category": "Google Cloudの生成AIサービス",
+        "prompt": "大規模なモデル学習に使う計算基盤を検討しています。Googleが機械学習の行列演算などを高速化する目的で設計した専用プロセッサは？",
+        "choices": [
+          "汎用CPU",
+          "Cloud Storage",
+          "Gemma",
+          "TPU"
+        ],
+        "correct": 3,
+        "reasons": [
+          "幅広い処理を扱う汎用の演算装置です。",
+          "データを保管するサービスです。",
+          "計算装置上で動作するモデル群です。",
+          "機械学習向けに設計された専用の演算装置です。"
+        ],
+        "reference": "https://cloud.google.com/tpu/docs/intro-to-tpu"
+      },
+      {
+        "number": 28,
+        "category": "Google Cloudの生成AIサービス",
+        "prompt": "美容院の予約窓口で、利用者と自動で対話し、足りない日時や店舗を聞き返してから予約内容を確認します。対話の流れを設計できるサービスは？",
+        "choices": [
+          "Conversational Agents（Dialogflow CX）",
+          "Agent Assist",
+          "Conversational Insights",
+          "Cloud Translation"
+        ],
+        "correct": 0,
+        "reasons": [
+          "会話の状態を管理し、必要な項目を順に確認できます。",
+          "人が応対する際の候補提示が中心です。",
+          "蓄積した会話の分析向けです。",
+          "翻訳だけでは予約に必要な項目を管理できません。"
+        ],
+        "reference": "https://cloud.google.com/dialogflow/cx/docs/concept/agent"
+      },
+      {
+        "number": 29,
+        "category": "Google Cloudの生成AIサービス",
+        "prompt": "海外支店からの問い合わせに回答する前に、届いた文章を原文と並べて日本語で確認したい。文章の言語変換に特化したAPIは？",
+        "choices": [
+          "Speech-to-Text",
+          "Cloud Translation",
+          "Text-to-Speech",
+          "Imagen"
+        ],
+        "correct": 1,
+        "reasons": [
+          "音声を文字に変換します。",
+          "入力テキストを指定した言語に翻訳できます。",
+          "文章を読み上げる音声を作ります。",
+          "画像の生成や編集に使います。"
+        ],
+        "reference": "https://cloud.google.com/translate/docs/overview"
+      },
+      {
+        "number": 30,
+        "category": "Google Cloudの生成AIサービス",
+        "prompt": "経理担当が、仕入先ごとに書式の違う請求書PDFから請求書番号・日付・合計額を項目別に抽出し、担当者の確認画面へ渡したい。請求書向けの処理機能を持つサービスは？",
+        "choices": [
+          "Document AI",
+          "Cloud Storage",
+          "Cloud Translation",
+          "Cloud Monitoring"
+        ],
+        "correct": 0,
+        "reasons": [
+          "請求書用のプロセッサで項目を構造化して取り出せます。",
+          "PDFを保管できますが項目は抽出しません。",
+          "言語を変換しても請求項目ごとの値には分かれません。",
+          "システムの状態を監視するサービスです。"
+        ],
+        "reference": "https://cloud.google.com/document-ai/docs/overview"
+      },
+      {
+        "number": 31,
+        "category": "Google Cloudの生成AIサービス",
+        "prompt": "社内の研修案内エージェントが参照するPDFや録音ファイルを、元の形式のままオブジェクトとしてまとめて保管します。どのサービスが適切ですか？",
+        "choices": [
+          "Model Garden",
+          "Agent Assist",
+          "Cloud Storage",
+          "Cloud TPU"
+        ],
+        "correct": 2,
+        "reasons": [
+          "モデルを比較・選択する場です。",
+          "担当者の応対を支援します。",
+          "バケットにさまざまな形式のファイルを保管できます。検索や要約は別に構成します。",
+          "学習や推論の計算を高速化する装置です。"
+        ],
+        "reference": "https://cloud.google.com/storage/docs/introduction"
+      },
+      {
+        "number": 32,
+        "category": "Google Cloudの生成AIサービス",
+        "prompt": "社内エージェント用に、承認済みの商品コードを受け取ると送料を計算する既存のコンテナがあります。サーバーを直接管理せず、リクエストに応じて動くHTTPサービスとして提供するには？",
+        "choices": [
+          "Cloud Runのジョブ",
+          "Cloud Storageのバケット",
+          "BigQueryのテーブル",
+          "Cloud Runのサービス"
+        ],
+        "correct": 3,
+        "reasons": [
+          "処理を実行して終了する形式で、HTTP要求を受け続けるサービスとは異なります。",
+          "コンテナの処理を実行しません。",
+          "集計用のデータを格納できますが、既存コンテナは動かせません。",
+          "コンテナをHTTPリクエストに応答する形で実行できます。"
+        ],
+        "reference": "https://docs.cloud.google.com/run/docs/overview/what-is-cloud-run"
+      },
+      {
+        "number": 33,
+        "category": "Google Cloudの生成AIサービス",
+        "prompt": "総務と営業の担当者が、許可された複数の社内情報源を横断して自然文で資料を探したい。既存の閲覧権限を反映できるコネクタを検証済みです。中心となる機能は？",
+        "choices": [
+          "一般公開Webの検索だけ",
+          "Gemini Enterpriseの社内横断検索",
+          "音声ファイルの文字起こしだけ",
+          "モデルの学習速度の計測"
+        ],
+        "correct": 1,
+        "reasons": [
+          "非公開の社内資料は対象に含まれません。",
+          "接続した業務データを対象に検索できます。公開前には権限別の結果も確認します。",
+          "音声を文にしても複数の情報源を横断して探せません。",
+          "検索先を接続する機能ではありません。"
+        ],
+        "reference": "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf#page=3"
+      },
+      {
+        "number": 34,
+        "category": "生成AIの出力改善",
+        "prompt": "商品説明を「初めて買う人に難しい言葉がないか」という視点で点検します。役割を指定するロールプロンプティングの例は？",
+        "choices": [
+          "結果を5行以内にしてください",
+          "変更箇所を表で返してください",
+          "初心者向けの編集者として、専門用語を指摘してください",
+          "商品名は元の表記を保ってください"
+        ],
+        "correct": 2,
+        "reasons": [
+          "長さの指定で、役割は示していません。",
+          "出力形式だけを指定しています。",
+          "立場を指定して、点検時の視点を伝えています。",
+          "保持する項目の指定で、担当する役割ではありません。"
+        ],
+        "reference": "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf#page=4"
+      },
+      {
+        "number": 35,
+        "category": "生成AIの出力改善",
+        "prompt": "アンケートから改善提案を作るとき、担当者が分類結果を検査してから次の処理に渡したい。プロンプトチェーンに当たる進め方は？",
+        "choices": [
+          "最初に意見を分類し、確認済みの分類結果を次の指示に渡して改善案を作る",
+          "同じ指示を独立に3回実行する",
+          "全処理を1回で実行し最後だけ確認する",
+          "出力の文字数だけを増やす"
+        ],
+        "correct": 0,
+        "reasons": [
+          "段階を分け、前段の出力を次の入力にしています。",
+          "前の結果を次の処理に渡していません。",
+          "分類後の確認を挟めません。",
+          "処理の段階は分かれません。"
+        ],
+        "reference": "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf#page=4"
+      },
+      {
+        "number": 36,
+        "category": "生成AIの出力改善",
+        "prompt": "自社店舗の案内に、契約した気象情報会社の当日予報を根拠として使います。この予報はどの種類の情報源ですか？",
+        "choices": [
+          "自社で計測した一次データ",
+          "モデルの学習時の知識",
+          "回答文の書式指定",
+          "契約先が提供する第三者データ"
+        ],
+        "correct": 3,
+        "reasons": [
+          "自社が直接観測した値ではありません。",
+          "当日に取得する予報を過去の学習内容だけで知ることはできません。",
+          "書式は根拠となる観測情報を含みません。",
+          "自社外の提供者が作成したデータを契約に沿って利用します。"
+        ],
+        "reference": "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf#page=4"
+      },
+      {
+        "number": 37,
+        "category": "生成AIの出力改善",
+        "prompt": "問い合わせ回答を作る検索拡張生成（RAG）で、最新の製品マニュアルが検索結果の候補に全く出ません。まずどの部分を点検しますか？",
+        "choices": [
+          "回答文の敬語の程度",
+          "最新版の取り込み状況と検索で取得した文書",
+          "回答の最大文字数だけ",
+          "回答を表示するフォント"
+        ],
+        "correct": 1,
+        "reasons": [
+          "文体を変えても検索候補は更新されません。",
+          "回答生成の前に必要な根拠が届いているかを切り分けられます。",
+          "取得していない文書を追加できません。",
+          "表示の変更は検索対象に影響しません。"
+        ],
+        "reference": "https://cloud.google.com/vertex-ai/generative-ai/docs/grounding/overview"
+      },
+      {
+        "number": 38,
+        "category": "生成AIの業務導入",
+        "prompt": "相談記録の氏名を利用者番号に置き換えました。管理部門には番号と氏名の対応表が残っています。AIの評価用に使う前に、どう扱うのが適切ですか？",
+        "choices": [
+          "対応表と組み合わせると本人を識別できるため、仮名化された情報として管理する",
+          "完全に匿名化されたと判断する",
+          "架空の合成データとみなす",
+          "番号化だけで利用目的の確認も完了したとみなす"
+        ],
+        "correct": 0,
+        "reasons": [
+          "識別の可能性が残るので、対応表の分離や利用範囲の確認が必要です。",
+          "対応表から本人をたどれます。",
+          "元の記録は実際の相談に基づきます。",
+          "加工方法と利用目的の確認は別の作業です。"
+        ],
+        "reference": "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf#page=5"
+      },
+      {
+        "number": 39,
+        "category": "生成AIの業務導入",
+        "prompt": "返金額を提案するAIを試験導入します。誤った提案が出たときに判断の経緯を追え、責任の所在が分かる運用は？",
+        "choices": [
+          "承認者を定めず提案金額だけ記録する",
+          "月間の利用件数だけ保管する",
+          "AIの文章が丁寧なら確認済みとする",
+          "担当者が根拠と金額を確認し、承認者と判断理由を必要な範囲で記録する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "誰が何を確認したか分かりません。",
+          "個別の判断理由は追えません。",
+          "丁寧さは金額の根拠になりません。",
+          "最終判断の担当と、後で検証できる記録が残ります。"
+        ],
+        "reference": "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf#page=5"
+      },
+      {
+        "number": 40,
+        "category": "生成AIの業務導入",
+        "prompt": "社内FAQの回答案作成に月4万円のAIを導入します。月1000件、1件あたりの作業が確認込みで3分短縮され、1時間の作業価値は2000円です。ほかの費用と品質の変化を考えない場合、月の時間削減効果から利用料を引いた額は？",
+        "choices": [
+          "10万円",
+          "14万円",
+          "6万円",
+          "4万円"
+        ],
+        "correct": 2,
+        "reasons": [
+          "短縮時間の価値だけで利用料を引いていません。",
+          "利用料を効果に足しています。",
+          "3000分は50時間です。10万円相当から4万円を差し引きます。",
+          "これは利用料そのものです。"
+        ],
+        "reference": "https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf#page=5"
       }
     ]
   }
