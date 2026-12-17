@@ -380,6 +380,386 @@ window.itzukanIpaEditions = {
           "誰に付与されたか分からない。"
         ],
         "reference": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/"
+      },
+      {
+        "number": 21,
+        "category": "クラウドネイティブセキュリティの概要",
+        "prompt": "新しい外部サービスを採用する設計会議で、信頼の前提が変わる場所を明確にしたい。何を図に書き込むか。",
+        "choices": [
+          "サーバーの購入価格",
+          "管理主体の境界とそこを通る情報",
+          "画面の表示順",
+          "担当者の勤務日"
+        ],
+        "correct": 1,
+        "reasons": [
+          "費用は信頼境界を示さない。",
+          "どこで信頼の前提を見直すか分かる。",
+          "利用者の操作順だけでは管理主体が分からない。",
+          "勤務表は情報経路を示さない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/security/cloud-native-security/"
+      },
+      {
+        "number": 22,
+        "category": "クラウドネイティブセキュリティの概要",
+        "prompt": "依存部品の更新通知を受けた。担当者の経験に依存せず継続的に対応できる運用はどれか。",
+        "choices": [
+          "通知の総数だけを月報に載せる",
+          "導入時の一覧を毎年そのまま使う",
+          "配布物の名前だけを確認する",
+          "利用版を把握し影響確認と更新試験の担当を決める"
+        ],
+        "correct": 3,
+        "reasons": [
+          "使用中の版への影響が分からない。",
+          "変更後の構成とずれる。",
+          "同名の異なる版を区別できない。",
+          "通知を実際の利用状況に結び付けて対応できる。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/security/cloud-native-security/"
+      },
+      {
+        "number": 23,
+        "category": "クラウドネイティブセキュリティの概要",
+        "prompt": "本番用イメージに開発用の補助ツールが多数残っている。保守対象を減らす設計はどれか。",
+        "choices": [
+          "実行に必要な部品だけを含める",
+          "ファイル名を短くする",
+          "イメージを圧縮する",
+          "全チームの道具を一つにまとめる"
+        ],
+        "correct": 0,
+        "reasons": [
+          "不要な部品の点検や更新を減らせる。",
+          "含まれる部品は変わらない。",
+          "転送量が減っても部品は残る。",
+          "用途ごとの不要な部品が増える。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/security/security-checklist/"
+      },
+      {
+        "number": 24,
+        "category": "クラスタ構成要素の保護",
+        "prompt": "APIサーバーの監査対象を広げる。処理中の要求ごとに監査用の情報を保持するため、特に確認する資源はどれか。",
+        "choices": [
+          "アプリの画像容量",
+          "利用者の画面解像度",
+          "APIサーバーのメモリ",
+          "DNSの登録件数"
+        ],
+        "correct": 2,
+        "reasons": [
+          "監査処理の一時情報を置く場所ではない。",
+          "サーバーの処理量を示さない。",
+          "要求の文脈を保持する分の消費が増える。",
+          "名前解決の情報量だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/"
+      },
+      {
+        "number": 25,
+        "category": "クラスタ構成要素の保護",
+        "prompt": "通常のAPI要求について、応答本体の送信が終わった段階を監査記録で区別したい。どの段階か。",
+        "choices": [
+          "RequestReceived",
+          "ResponseStarted",
+          "ResponseComplete",
+          "Panic"
+        ],
+        "correct": 2,
+        "reasons": [
+          "要求を受け取った時点だ。",
+          "長時間続く要求で応答を開始した段階だ。",
+          "応答の送信完了を表す。",
+          "異常が起きた段階だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/"
+      },
+      {
+        "number": 26,
+        "category": "クラスタ構成要素の保護",
+        "prompt": "クラスタの保存領域にあるSecretを保護したい。通信の暗号化に加えて、どの設定を点検するか。",
+        "choices": [
+          "保存時の暗号化",
+          "ログの表示順",
+          "証明書の表示名",
+          "Podの再起動回数"
+        ],
+        "correct": 0,
+        "reasons": [
+          "保存された内容の保護に直接関係する。",
+          "保存データの形式は変わらない。",
+          "保存内容を暗号化する機能ではない。",
+          "稼働履歴から暗号化は判断できない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/security/secrets-good-practices/"
+      },
+      {
+        "number": 27,
+        "category": "クラスタ構成要素の保護",
+        "prompt": "APIサーバーの監査イベントを、外部の承認済み集約先へ直接HTTP経由で送る。適した監査バックエンドはどれか。",
+        "choices": [
+          "ログファイル出力だけ",
+          "スケジューラー",
+          "CoreDNS",
+          "Webhook"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ファイルへの記録だけでは直接配送しない。",
+          "配置を判断する。",
+          "名前解決を行う。",
+          "指定した外部の受信先へイベントを送れる。"
+        ],
+        "reference": "https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/"
+      },
+      {
+        "number": 28,
+        "category": "Kubernetesセキュリティの基礎",
+        "prompt": "営業と経理の別々の名前空間に同名のServiceAccountがある。権限台帳ではどう識別するか。",
+        "choices": [
+          "名前だけで一つにまとめる",
+          "名前空間と名前を組にする",
+          "Podの再起動回数で区別する",
+          "作成日だけで区別する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "同名の別主体が混ざる。",
+          "名前空間ごとに別の主体として存在する。",
+          "実行主体の識別子ではない。",
+          "同日に複数作成できる。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/security/service-accounts/"
+      },
+      {
+        "number": 29,
+        "category": "Kubernetesセキュリティの基礎",
+        "prompt": "ServiceAccountを指定しなかった通常のPodについて、割り当てられた主体を確認する。標準動作ではどれか。",
+        "choices": [
+          "同じ名前空間のdefault",
+          "作成した社員の個人ID",
+          "全クラスタで一つの共通ID",
+          "Podと同名の新規ID"
+        ],
+        "correct": 0,
+        "reasons": [
+          "明示しない場合に割り当てられる。",
+          "作成者と実行主体は別だ。",
+          "既定の主体は名前空間ごとにある。",
+          "名前から自動作成されるわけではない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/security/service-accounts/"
+      },
+      {
+        "number": 30,
+        "category": "Kubernetesセキュリティの基礎",
+        "prompt": "二つの部署で同じ閲覧権限の定義を再利用し、付与は部署ごとの名前空間に限定したい。どうするか。",
+        "choices": [
+          "全体に一つのClusterRoleBindingで付与する",
+          "ClusterRoleだけを作る",
+          "部署名のラベルだけ付ける",
+          "共通のClusterRoleを各RoleBindingから参照する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "他の名前空間にも範囲が広がる。",
+          "主体への割り当てがない。",
+          "ラベルは権限の付与にならない。",
+          "権限定義を共有しながら付与範囲を限定できる。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/"
+      },
+      {
+        "number": 31,
+        "category": "Kubernetesセキュリティの基礎",
+        "prompt": "帳票を生成するPodはKubernetes APIを利用しない。不要な認証情報を渡さない既定値として何が適切か。",
+        "choices": [
+          "期限を長くする",
+          "トークンの自動マウントを無効にする",
+          "共通のトークンを追加する",
+          "Pod名を変える"
+        ],
+        "correct": 1,
+        "reasons": [
+          "不要な配布自体は残る。",
+          "不要な資格情報をPodに持たせずに済む。",
+          "不要な資格情報が増える。",
+          "マウントの設定は変わらない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/security/security-checklist/"
+      },
+      {
+        "number": 32,
+        "category": "Kubernetesセキュリティの基礎",
+        "prompt": "Linuxの一般業務用Podでホストのプロセス空間を共有する必要はない。Baselineに沿うレビュー判断はどれか。",
+        "choices": [
+          "読み取り中心なら共有してよい",
+          "短時間なら共有してよい",
+          "ホストのPID名前空間を共有しない",
+          "台数が少なければ共有してよい"
+        ],
+        "correct": 2,
+        "reasons": [
+          "業務の種類だけで制限は変わらない。",
+          "時間による条件ではない。",
+          "ホストとの名前空間共有は制限対象だ。",
+          "台数は共有可否の基準ではない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/security/pod-security-standards/"
+      },
+      {
+        "number": 33,
+        "category": "Kubernetesの脅威モデル",
+        "prompt": "業務ログに誤って秘密情報が記録された可能性がある。調査中の二次拡散を防ぐ共有方法はどれか。",
+        "choices": [
+          "原本を全社向けに添付する",
+          "秘密値を報告の件名に書く",
+          "原本の閲覧を限定し報告には伏せた情報を使う",
+          "原本を複数の共有場所に複製する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "閲覧者が増える。",
+          "一覧表示にも値が残る。",
+          "調査資料を保全しつつ共有範囲を絞れる。",
+          "管理するコピーが増える。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/security/secrets-good-practices/"
+      },
+      {
+        "number": 34,
+        "category": "Kubernetesの脅威モデル",
+        "prompt": "長期間有効な固定トークンの管理負担を減らしたい。Podで使う認証情報の見直し案はどれか。",
+        "choices": [
+          "固定値を全環境で共有する",
+          "有効期限のあるPodに紐づくトークンを使う",
+          "固定値の名前だけ定期変更する",
+          "無期限の予備を増やす"
+        ],
+        "correct": 1,
+        "reasons": [
+          "影響範囲が広がる。",
+          "利用期間と対象を限定できる。",
+          "値の有効期間は変わらない。",
+          "管理対象が増える。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/security/security-checklist/"
+      },
+      {
+        "number": 35,
+        "category": "Kubernetesの脅威モデル",
+        "prompt": "設定の担当者は通常の設定値を読めるが、認証情報を見る必要はない。情報の混在を防ぐ分け方はどれか。",
+        "choices": [
+          "両方を同じConfigMapにする",
+          "同じファイル内で見出しだけ分ける",
+          "値の並び順を変える",
+          "通常値をConfigMap、認証情報を制限したSecretにする"
+        ],
+        "correct": 3,
+        "reasons": [
+          "通常値の閲覧者にも見えてしまう。",
+          "閲覧の境界にならない。",
+          "アクセス範囲は変わらない。",
+          "閲覧範囲を別々に設定できる。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/security/secrets-good-practices/"
+      },
+      {
+        "number": 36,
+        "category": "プラットフォームの保護",
+        "prompt": "受付Podに入る通信と、受付Podから外へ出る通信を別々に審査する。後者を表す用語はどれか。",
+        "choices": [
+          "Egress",
+          "Ingress",
+          "Namespace",
+          "Replica"
+        ],
+        "correct": 0,
+        "reasons": [
+          "対象Podから出る方向だ。",
+          "対象Podに入る方向だ。",
+          "管理上の区分だ。",
+          "複製された稼働単位を表す。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/network-policies/"
+      },
+      {
+        "number": 37,
+        "category": "プラットフォームの保護",
+        "prompt": "同じ宛先の同じポートで、HTTPのパスごとに利用可否を変えたい。標準NetworkPolicyだけで十分か。",
+        "choices": [
+          "ポート番号だけで区別できる",
+          "宛先IPだけで区別できる",
+          "Pod数で区別できる",
+          "HTTPを解釈する別の制御も必要"
+        ],
+        "correct": 3,
+        "reasons": [
+          "同一ポートを使っている。",
+          "宛先も共通だ。",
+          "複製数はパスを示さない。",
+          "標準の対象は主にIPやポートで、パスを判別しない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/network-policies/"
+      },
+      {
+        "number": 38,
+        "category": "プラットフォームの保護",
+        "prompt": "開発チームにPodの制約水準を説明する。BaselineとRestrictedの関係はどれか。",
+        "choices": [
+          "両方は同じ内容だ",
+          "Baselineの方が常に厳しい",
+          "RestrictedはBaselineに追加の制約を設ける",
+          "選ぶと監査ログの保持日数が決まる"
+        ],
+        "correct": 2,
+        "reasons": [
+          "制約の厳しさが異なる。",
+          "関係が逆だ。",
+          "基本の制約に加え強化策も求める。",
+          "Podの構成に関する水準だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/security/pod-security-standards/"
+      },
+      {
+        "number": 39,
+        "category": "コンプライアンスとセキュリティフレームワーク",
+        "prompt": "監査基準でリソース変更の要求本文を記録し、応答本文は含めないと定めた。適切なレベルはどれか。",
+        "choices": [
+          "Request",
+          "Metadata",
+          "RequestResponse",
+          "None"
+        ],
+        "correct": 0,
+        "reasons": [
+          "要求の本文まで記録する。",
+          "要求本文を含まない。",
+          "応答本文まで含む。",
+          "記録が残らない。"
+        ],
+        "reference": "https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/"
+      },
+      {
+        "number": 40,
+        "category": "コンプライアンスとセキュリティフレームワーク",
+        "prompt": "監査方針の見直しで、一つの要求が複数の規則に該当した。どの規則で記録レベルが決まるか。",
+        "choices": [
+          "最後に一致した規則",
+          "最初に一致した規則",
+          "最も詳細な規則",
+          "規則名の文字順で最初のもの"
+        ],
+        "correct": 1,
+        "reasons": [
+          "後の一致で上書きしない。",
+          "上から順に調べ、最初の一致で決まる。",
+          "詳しさで自動選択しない。",
+          "定義された順序が重要だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/"
       }
     ]
   }
