@@ -1520,6 +1520,386 @@ window.itzukanIpaEditions = {
           "接続先の選び方とプロトコルの選択は異なる。"
         ],
         "reference": "https://istio.io/latest/docs/ops/configuration/traffic-management/protocol-selection/"
+      },
+      {
+        "number": 81,
+        "category": "Istio の応用",
+        "prompt": "CPU 上限を設定した Pod でサイドカーのワーカースレッド数を自動決定したい。ノードの全コアを使う指定と区別するため、ProxyConfig の concurrency はどうするか。",
+        "choices": [
+          "0 を明示する",
+          "1 を明示する",
+          "未設定にする",
+          "ノードのコア数を固定値で指定する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "0 はマシンの全コアを使う指定だ。",
+          "1 はスレッド数を一つに固定する。",
+          "未設定の場合は CPU 上限に基づき自動決定される。",
+          "固定値は Pod の CPU 上限に連動しない。"
+        ],
+        "reference": "https://istio.io/latest/docs/reference/config/networking/proxy-config/"
+      },
+      {
+        "number": 82,
+        "category": "Istio の基礎",
+        "prompt": "社内の注文 API の Service で appProtocol は未指定だ。ポート名で HTTP と明示し、用途を示す orders も残したい。Istio の命名規則に合うのはどれか。",
+        "choices": [
+          "http-orders",
+          "orders-http",
+          "tcp-orders",
+          "orders"
+        ],
+        "correct": 0,
+        "reasons": [
+          "プロトコル名の後にハイフンと任意の識別名を置ける。",
+          "先頭の orders はプロトコル名ではない。",
+          "TCP を指定しており HTTP の明示にはならない。",
+          "用途だけではプロトコルを明示できない。"
+        ],
+        "reference": "https://istio.io/latest/docs/ops/configuration/traffic-management/protocol-selection/"
+      },
+      {
+        "number": 83,
+        "category": "可観測性",
+        "prompt": "写真投稿サービスで、利用者から送られる HTTP 本文のサイズ分布を調べたい。応答の大きさや処理時間と切り分けるには、どの標準指標を選ぶか。",
+        "choices": [
+          "istio_response_bytes",
+          "istio_request_duration_milliseconds",
+          "istio_requests_total",
+          "istio_request_bytes"
+        ],
+        "correct": 3,
+        "reasons": [
+          "サーバーが返す本文の大きさを測る。",
+          "処理時間をミリ秒で測る。",
+          "要求件数を数えても一件ごとの大きさの分布は得られない。",
+          "HTTP 要求本文の大きさを分布として記録する。"
+        ],
+        "reference": "https://istio.io/latest/docs/reference/config/metrics/"
+      },
+      {
+        "number": 84,
+        "category": "トラフィック管理",
+        "prompt": "予約サービスのサイドカーについて、どのアドレスとポートで通信を受け付ける設定が入ったかを確認したい。proxy-config で最初に見る一覧はどれか。",
+        "choices": [
+          "routes",
+          "listeners",
+          "clusters",
+          "endpoints"
+        ],
+        "correct": 1,
+        "reasons": [
+          "要求に応じた転送ルールを示す。",
+          "待ち受けアドレスやポートを確認できる。",
+          "上流の接続先グループを示す。",
+          "上流の個々の接続先を示す。"
+        ],
+        "reference": "https://istio.io/latest/docs/ops/diagnostic-tools/proxy-cmd/"
+      },
+      {
+        "number": 85,
+        "category": "Istio の基礎",
+        "prompt": "運用チームが本番導入を決める前に、今後の Istio に向けて開発中の実験的な機能を隔離した検証環境で試したい。用途に合うプロファイルはどれか。",
+        "choices": [
+          "minimal",
+          "empty",
+          "remote",
+          "preview"
+        ],
+        "correct": 3,
+        "reasons": [
+          "制御プレーンだけを導入する構成だ。",
+          "コンポーネントを選択しない状態から始める。",
+          "別のクラスタにある制御プレーンを使う構成だ。",
+          "実験的な機能を評価するために用意されている。"
+        ],
+        "reference": "https://istio.io/latest/docs/setup/additional-setup/config-profiles/"
+      },
+      {
+        "number": 86,
+        "category": "Istio の基礎",
+        "prompt": "サイドカーで実際に接続候補になっている個々の上流サーバーの IP とポートを照合したい。proxy-config のどの一覧が適切か。",
+        "choices": [
+          "listeners",
+          "endpoints",
+          "routes",
+          "clusters"
+        ],
+        "correct": 1,
+        "reasons": [
+          "プロキシの待ち受け側の設定だ。",
+          "個々の接続先のアドレスを確認できる。",
+          "要求を振り分ける規則を示す。",
+          "上流のグループ単位の構成が中心だ。"
+        ],
+        "reference": "https://istio.io/latest/docs/ops/diagnostic-tools/proxy-cmd/"
+      },
+      {
+        "number": 87,
+        "category": "Istio の基礎",
+        "prompt": "配送チームの Pod だけに Sidecar リソースの構成を適用する。同じ名前空間に他チームの Pod もある。対象の Pod ラベルを条件として指定する項目はどれか。",
+        "choices": [
+          "egress.hosts",
+          "metadata.name",
+          "workloadSelector",
+          "ingress.port"
+        ],
+        "correct": 2,
+        "reasons": [
+          "プロキシに取り込む宛先の範囲を扱う。",
+          "設定自体の名前であり対象 Pod は選ばない。",
+          "この構成を使うワークロードをラベルで選ぶ。",
+          "受信ポートを定義する。所属チームの識別には使わない。"
+        ],
+        "reference": "https://istio.io/latest/docs/reference/config/networking/sidecar/"
+      },
+      {
+        "number": 88,
+        "category": "Istio の基礎",
+        "prompt": "設定変更の後、proxy-status の経路の欄が SYNCED になった。この表示だけで確認できたことはどれか。",
+        "choices": [
+          "Envoy が Istiod から最後に送られた経路設定に応答した",
+          "注文処理の結果がすべて正しい",
+          "全接続先の応答時間が目標内にある",
+          "今後も設定変更が発生しない"
+        ],
+        "correct": 0,
+        "reasons": [
+          "その種別の最新設定について受領確認が返った状態だ。",
+          "業務の正しさは別途テストが要る。",
+          "遅延の測定結果は含まれない。",
+          "現時点の確認状態であり将来の変更を制限しない。"
+        ],
+        "reference": "https://istio.io/latest/docs/ops/diagnostic-tools/proxy-cmd/"
+      },
+      {
+        "number": 89,
+        "category": "トラフィック管理",
+        "prompt": "社内案内サイトの VirtualService で /Guide と /guide を同じ経路で扱う。ignoreUriCase が適用される URI の一致方式はどれか。",
+        "choices": [
+          "完全一致と前方一致",
+          "正規表現だけ",
+          "前方一致だけ",
+          "すべての一致方式"
+        ],
+        "correct": 0,
+        "reasons": [
+          "この二方式で文字の大小を区別せずに判定できる。",
+          "正規表現にはこの指定が適用されない。",
+          "完全一致にも適用される。",
+          "正規表現を含めて一律には適用されない。"
+        ],
+        "reference": "https://istio.io/latest/docs/reference/config/networking/virtual-service/"
+      },
+      {
+        "number": 90,
+        "category": "トラフィック管理",
+        "prompt": "同一地域で稼働する二つの仮想マシンを同条件の接続先として登録する。一方の処理能力が高いので、WorkloadEntry に相対的な負荷分散の比率を持たせたい。何を調整するか。",
+        "choices": [
+          "address",
+          "ports",
+          "weight",
+          "locality"
+        ],
+        "correct": 2,
+        "reasons": [
+          "接続先の場所を指定する。",
+          "サービスのポート名と実際の番号を対応付ける。",
+          "値の大きい接続先に比例して多くの通信を割り当てるための重みだ。",
+          "地理的な配置を示す。同じ地域内の能力比は表さない。"
+        ],
+        "reference": "https://istio.io/latest/docs/reference/config/networking/workload-entry/"
+      },
+      {
+        "number": 91,
+        "category": "トラフィック管理",
+        "prompt": "起動直後の新しいバックエンドはキャッシュが温まるまで処理能力が低い。対応するラウンドロビン方式で、新規接続先が受け持つ割合を徐々に増やしたい。どの設定を使うか。",
+        "choices": [
+          "idleTimeout",
+          "connectTimeout",
+          "maxRequestsPerConnection",
+          "warmup"
+        ],
+        "correct": 3,
+        "reasons": [
+          "使われていない接続の維持時間だ。",
+          "接続が確立するまでの待ち時間だ。",
+          "接続一本で処理する要求数を制限する。",
+          "新規エンドポイントへの負荷を指定期間で段階的に増やせる。"
+        ],
+        "reference": "https://istio.io/latest/docs/reference/config/networking/destination-rule/"
+      },
+      {
+        "number": 92,
+        "category": "セキュリティ",
+        "prompt": "一つの AuthorizationPolicy の同じ操作条件に、メソッドは GET と HEAD、パスは /catalog を指定した。この条件に一致する要求はどれか。",
+        "choices": [
+          "POST /catalog",
+          "HEAD /catalog",
+          "GET /orders",
+          "HEAD /catalog/detail"
+        ],
+        "correct": 1,
+        "reasons": [
+          "パスは合うがメソッドが対象外だ。",
+          "メソッドはいずれかに一致し、パスの条件も満たす。",
+          "メソッドは合うがパスが違う。",
+          "完全一致のパスに下位のパスは含まれない。"
+        ],
+        "reference": "https://istio.io/latest/docs/reference/config/security/authorization-policy/"
+      },
+      {
+        "number": 93,
+        "category": "セキュリティ",
+        "prompt": "公開用の社内マニュアルで /manual/ 以下だけを読み取り対象とする。Istio の AuthorizationPolicy で末尾に * を置く文字列の前方一致を使う場合、どの指定が合うか。",
+        "choices": [
+          "/manual*",
+          "/manual/",
+          "/manual/*",
+          "*/manual/"
+        ],
+        "correct": 2,
+        "reasons": [
+          "/manuals などにも一致し、指定より広い。",
+          "完全一致なので配下の文書名を含められない。",
+          "末尾のスラッシュまでを共通の先頭部分として扱える。",
+          "先頭に記号を置くと後方一致になる。"
+        ],
+        "reference": "https://istio.io/latest/docs/reference/config/security/authorization-policy/"
+      },
+      {
+        "number": 94,
+        "category": "セキュリティ",
+        "prompt": "経理 API の認可で、検証済み JWT の発行者と利用者を組み合わせた主体を監査資料に記載する。request.auth.principal が使うクレームの組はどれか。",
+        "choices": [
+          "aud と exp",
+          "iss と sub",
+          "iat と exp",
+          "iss と aud"
+        ],
+        "correct": 1,
+        "reasons": [
+          "対象者と有効期限を示す。",
+          "発行者と主体を組み合わせて識別する。",
+          "発行時刻と有効期限であり利用者を識別しない。",
+          "発行者と受け手では利用者の主体が含まれない。"
+        ],
+        "reference": "https://istio.io/latest/docs/reference/config/security/conditions/"
+      },
+      {
+        "number": 95,
+        "category": "セキュリティ",
+        "prompt": "社内の通信保護状況を棚卸ししたところ、一部のサイドカーで受信時のモードが PERMISSIVE だった。監査報告として適切な説明はどれか。",
+        "choices": [
+          "すべての通信で相互 TLS が必須だと報告する",
+          "すべての通信が平文だと報告する",
+          "全利用者の JWT が検証済みだと報告する",
+          "平文と相互 TLS の両方を受け付けるため実際の利用状況も調べる"
+        ],
+        "correct": 3,
+        "reasons": [
+          "このモードは相互 TLS だけに限定しない。",
+          "相互 TLS の接続も受け付ける。",
+          "接続の認証方式から要求の JWT 検証は判断できない。",
+          "受信可能な方式と実際に選ばれた方式は分けて確認する。"
+        ],
+        "reference": "https://istio.io/latest/docs/reference/config/security/peer_authentication/"
+      },
+      {
+        "number": 96,
+        "category": "可観測性",
+        "prompt": "複数の環境で生成する分散トレースに、運用担当が管理する環境名を追加して検索しやすくしたい。Telemetry のトレース設定で何を使うか。",
+        "choices": [
+          "customTags",
+          "randomSamplingPercentage",
+          "disableSpanReporting",
+          "メトリクスの tagOverrides"
+        ],
+        "correct": 0,
+        "reasons": [
+          "生成するスパンに独自のタグを追加できる。",
+          "採取する割合を決める。",
+          "スパンの報告有無を調整する。",
+          "時系列指標のタグを変更する設定だ。"
+        ],
+        "reference": "https://istio.io/latest/docs/reference/config/telemetry/"
+      },
+      {
+        "number": 97,
+        "category": "可観測性",
+        "prompt": "あるワークロードで Telemetry の disableSpanReporting を true にしたとき、トレースの文脈を下流に伝える処理にはどう影響するか。",
+        "choices": [
+          "下流への文脈の伝達も必ず止まる",
+          "スパンの報告は止まるが、この指定自体は文脈の伝達を変えない",
+          "下流への要求が必ず全件採取される",
+          "他のワークロードも含めて全トレースが削除される"
+        ],
+        "correct": 1,
+        "reasons": [
+          "この項目は伝達を停止する指定ではない。",
+          "スパンの報告と文脈の伝達は別々に扱われる。",
+          "採取率を変更する項目ではない。",
+          "対象外の記録や保存済みデータは削除しない。"
+        ],
+        "reference": "https://istio.io/latest/docs/reference/config/telemetry/"
+      },
+      {
+        "number": 98,
+        "category": "可観測性",
+        "prompt": "社内ポータルのアクセスログを、設定した条件に一致する要求に絞りたい。Telemetry のどの部分で記録対象の条件を表すか。",
+        "choices": [
+          "accessLogging の filter",
+          "tracing の customTags",
+          "メトリクスのタグ設定",
+          "トレースのランダム採取率"
+        ],
+        "correct": 0,
+        "reasons": [
+          "アクセスログの出力条件を式で指定できる。",
+          "スパンに属性を加える。",
+          "時系列の分類を変える。",
+          "アクセスログの条件判定には使われない。"
+        ],
+        "reference": "https://istio.io/latest/docs/reference/config/telemetry/"
+      },
+      {
+        "number": 99,
+        "category": "Istio の応用",
+        "prompt": "サイドカーの ProxyConfig で、アプリ本体とは別にプロキシのプロセスに環境変数を追加したい。どの項目を使うか。",
+        "choices": [
+          "concurrency",
+          "selector",
+          "image",
+          "environmentVariables"
+        ],
+        "correct": 3,
+        "reasons": [
+          "プロキシのワーカースレッド数を扱う。",
+          "構成を適用するワークロードを絞る。",
+          "用いるプロキシイメージの設定だ。",
+          "プロキシ用に追加する環境変数を指定できる。"
+        ],
+        "reference": "https://istio.io/latest/docs/reference/config/networking/proxy-config/"
+      },
+      {
+        "number": 100,
+        "category": "Istio の応用",
+        "prompt": "アンビエント環境で、クライアントは Service の仮想 IP に接続した。Service には waypoint の関連付けがなく、選ばれた Pod にだけ直接の Pod 宛て通信用 waypoint がある。この要求の扱いはどれか。",
+        "choices": [
+          "必ず Pod 用の waypoint を通る",
+          "Service 用の waypoint が自動生成される",
+          "Pod 用の waypoint は経由しない",
+          "すべての名前空間の waypoint を通る"
+        ],
+        "correct": 2,
+        "reasons": [
+          "最終的な Pod だけで経由先を決めるわけではない。",
+          "要求の到着は waypoint の作成指示ではない。",
+          "元の宛先は Service であり、最終的に選ばれた Pod 用の関連付けには切り替わらない。",
+          "無関係な名前空間の設定は経路に追加されない。"
+        ],
+        "reference": "https://istio.io/latest/docs/ambient/usage/waypoint/"
       }
     ]
   }
