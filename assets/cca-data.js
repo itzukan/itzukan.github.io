@@ -760,6 +760,386 @@ window.itzukanIpaEditions = {
           "HTTP の転送規則を指定します。"
         ],
         "reference": "https://docs.cilium.io/en/stable/network/bgp-control-plane/bgp-control-plane-configuration/"
+      },
+      {
+        "number": 41,
+        "category": "サービスメッシュ",
+        "prompt": "社内ポータルの Cilium Ingress には有効な証明書を設定済み。旧ブックマークから HTTP で訪れた人を、この Ingress に限って HTTPS へ自動で案内したい。どの機能を使うか。",
+        "choices": [
+          "ロードバランサーの共用",
+          "HTTPS リダイレクトの強制",
+          "Hubble のサービスマップ",
+          "Pod のアドレスプール拡張"
+        ],
+        "correct": 1,
+        "reasons": [
+          "共用はロードバランサーを複数の Ingress で使う設定です。",
+          "Ingress 単位で HTTPS への転送を有効にし、旧 URL からの利用者を案内できます。",
+          "通信を観測する機能で、ブラウザーの接続先は変更しません。",
+          "Pod のアドレス数を増やしても HTTP の転送は有効になりません。"
+        ],
+        "reference": "https://docs.cilium.io/en/stable/network/servicemesh/ingress/"
+      },
+      {
+        "number": 42,
+        "category": "アーキテクチャ",
+        "prompt": "Kubernetes ホストスコープの IPAM で、IPv4 の PodCIDR を必須にした。新規ノードで Agent が範囲の割り当てを待っている。最初に確認する情報はどれか。",
+        "choices": [
+          "Service の公開ポート",
+          "Ingress の証明書",
+          "Hubble UI の表示言語",
+          "Kubernetes の Node に割り当てられた PodCIDR"
+        ],
+        "correct": 3,
+        "reasons": [
+          "サービスの受付番号からは割り当て範囲が分かりません。",
+          "HTTPS の設定でありアドレスの供給元ではありません。",
+          "観測画面の設定は割り当てに影響しません。",
+          "この方式ではノードの情報から Pod 用の範囲を取得します。"
+        ],
+        "reference": "https://docs.cilium.io/en/stable/network/concepts/ipam/kubernetes/"
+      },
+      {
+        "number": 43,
+        "category": "アーキテクチャ",
+        "prompt": "マルチプール IPAM で、一つのプールに Pod と名前空間の両方のセレクターを設定した。自動選択でこのプールの割り当て条件を満たすのはどれか。",
+        "choices": [
+          "Pod と所属する名前空間が両方とも条件に一致する",
+          "Pod だけ一致し名前空間は不一致",
+          "名前空間だけ一致し Pod は不一致",
+          "ノードの名前だけが一致する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "二つのセレクターを指定した場合は両方の一致が必要です。",
+          "名前空間の条件を満たしていません。",
+          "Pod の条件も必要です。",
+          "ノード名はこの二条件の代わりにはなりません。"
+        ],
+        "reference": "https://docs.cilium.io/en/stable/network/concepts/ipam/multi-pool/"
+      },
+      {
+        "number": 44,
+        "category": "アーキテクチャ",
+        "prompt": "社内サービスは ClusterIP のまま利用し、kube-proxy の役割を Cilium に移す構成を検討している。Service の負荷分散を担う機能はどれか。",
+        "choices": [
+          "Hubble の通信記録",
+          "クラスタプール IPAM",
+          "Cilium の eBPF による kube-proxy 代替機能",
+          "証明書の自動更新"
+        ],
+        "correct": 2,
+        "reasons": [
+          "転送結果の観測が役割です。",
+          "Pod 用のアドレス範囲を割り当てます。",
+          "ClusterIP などの Service を処理できます。",
+          "証明書の期限を管理する機能です。"
+        ],
+        "reference": "https://docs.cilium.io/en/stable/network/kubernetes/kubeproxy-free/"
+      },
+      {
+        "number": 45,
+        "category": "アーキテクチャ",
+        "prompt": "基盤上でトンネル方式を維持しながら、VXLAN 以外に Cilium の公式ルーティング資料が挙げているカプセル化方式を検討する。該当するのはどれか。",
+        "choices": [
+          "BGP",
+          "Geneve",
+          "ネイティブルーティング",
+          "IPAM"
+        ],
+        "correct": 1,
+        "reasons": [
+          "経路情報を交換するプロトコルです。",
+          "ノード間のパケットを包んで転送する方式です。",
+          "この構成はトンネルで包まずに転送します。",
+          "アドレスの割り当てを管理します。"
+        ],
+        "reference": "https://docs.cilium.io/en/stable/network/concepts/routing/"
+      },
+      {
+        "number": 46,
+        "category": "ネットワークポリシー",
+        "prompt": "同じ名前空間の取込処理と帳票処理に、別々の Kubernetes サービスアカウントを割り当てている。取込処理からだけ受信するため、既存の実行主体の違いをそのまま使う選択条件はどれか。",
+        "choices": [
+          "送信元の名前空間だけ",
+          "宛先のポートだけ",
+          "送信元のレプリカ数",
+          "送信元 Pod のサービスアカウント"
+        ],
+        "correct": 3,
+        "reasons": [
+          "二つの処理が同じ名前空間にあります。",
+          "同じポートを使う送信元同士を区別できません。",
+          "台数は処理の実行主体を表しません。",
+          "Cilium では Pod のサービスアカウントに基づいて通信方針を定義できます。"
+        ],
+        "reference": "https://docs.cilium.io/en/stable/security/policy/kubernetes/"
+      },
+      {
+        "number": 47,
+        "category": "ネットワークポリシー",
+        "prompt": "社内のクラスタ外にある旧式の機器群には Kubernetes のラベルがない。宛先は専用の固定 IP 範囲で管理され、クラスタのノードや Pod は含まない。送信先をこの範囲に絞る方法はどれか。",
+        "choices": [
+          "送信元 Pod のラベルだけを指定する",
+          "すべての外部宛てを一括で許可する",
+          "宛先の CIDR を条件にする",
+          "宛先 Pod の名前空間を指定する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "対象アプリを選べても宛先は限定できません。",
+          "専用範囲の外まで対象になります。",
+          "外部機器の連続したアドレス範囲を表せます。",
+          "機器は Kubernetes の名前空間に属していません。"
+        ],
+        "reference": "https://docs.cilium.io/en/stable/security/policy/layer3/"
+      },
+      {
+        "number": 48,
+        "category": "ネットワークポリシー",
+        "prompt": "受注 Pod から集計先に開始する新規通信だけを制御したい。受注 Pod を適用対象にするとき、どちら向きのルールで集計先を指定するか。",
+        "choices": [
+          "Ingress の送信元条件",
+          "Egress の宛先条件",
+          "受注 Pod の選択条件だけ",
+          "集計先の表示名だけを変更する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "受注 Pod に入る通信を対象にします。",
+          "受注 Pod を出ていく新規通信を対象にできます。",
+          "どの Pod に適用するかしか決まりません。",
+          "名前を変えても通信条件にはなりません。"
+        ],
+        "reference": "https://docs.cilium.io/en/stable/security/policy/intro/"
+      },
+      {
+        "number": 49,
+        "category": "ネットワークポリシー",
+        "prompt": "社内の運用ツールから Kubernetes API サーバーへの通信を、Cilium が用意する専用のエンティティで表したい。どれを使うか。",
+        "choices": [
+          "kube-apiserver",
+          "world",
+          "host",
+          "cluster"
+        ],
+        "correct": 0,
+        "reasons": [
+          "API サーバーを指す専用の識別子です。",
+          "クラスタ外を広く表し、対象を限定できません。",
+          "ローカルホストを表し、API サーバー専用ではありません。",
+          "クラスタ全体を含み、目的より広い条件です。"
+        ],
+        "reference": "https://docs.cilium.io/en/stable/security/policy/layer3/"
+      },
+      {
+        "number": 50,
+        "category": "サービスメッシュ",
+        "prompt": "Gateway の設定は受理された。さらに Envoy に設定が反映されたことを Gateway の状態から確認したい。どの条件を見るか。",
+        "choices": [
+          "Programmed",
+          "Accepted",
+          "リスナーの ResolvedRefs",
+          "バックエンド Pod の Ready"
+        ],
+        "correct": 0,
+        "reasons": [
+          "構成がデータプレーンに反映されたかを示します。",
+          "設定の受理を示しますが反映の完了とは別です。",
+          "参照先の解決状態を表します。",
+          "アプリの準備状態だけでは Gateway への反映は分かりません。"
+        ],
+        "reference": "https://docs.cilium.io/en/stable/network/servicemesh/gateway-api/gateway-api/"
+      },
+      {
+        "number": 51,
+        "category": "サービスメッシュ",
+        "prompt": "Cilium Ingress で特定の帳票サイトだけ、バックエンドへの HTTP 要求を待つ時間を明示したい。どの設定を選ぶか。",
+        "choices": [
+          "force-https",
+          "loadbalancer-mode",
+          "Ingress の request-timeout",
+          "Pod の終了猶予時間"
+        ],
+        "correct": 2,
+        "reasons": [
+          "HTTPS へ転送する方針です。",
+          "ロードバランサーの共用方式を選びます。",
+          "バックエンドへの HTTP 要求の制限時間を秒で指定します。",
+          "Pod の停止処理のための時間です。"
+        ],
+        "reference": "https://docs.cilium.io/en/stable/network/servicemesh/ingress/"
+      },
+      {
+        "number": 52,
+        "category": "ネットワークの可観測性",
+        "prompt": "週ごとの DNS 問い合わせ件数の推移をダッシュボードに出したい。個別の通信を毎回数え直さず、Hubble の集計値を使う構成はどれか。",
+        "choices": [
+          "現在のサービスマップを一度だけ保存する",
+          "Pod のメモリ使用量だけを保存する",
+          "現在の Service 一覧を数える",
+          "DNS メトリクスを有効にして Prometheus で継続収集する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "過去の件数の推移は得られません。",
+          "DNS の問い合わせ数を直接示しません。",
+          "接続先の定義数と問い合わせ件数は異なります。",
+          "時系列の集計値として保存し期間を比較できます。"
+        ],
+        "reference": "https://docs.cilium.io/en/stable/observability/metrics/"
+      },
+      {
+        "number": 53,
+        "category": "ネットワークの可観測性",
+        "prompt": "Hubble のメトリクスを送信元の名前空間ごとに集計したい。名前空間の数は少ないが Pod は毎日入れ替わる。不要な時系列を増やさず集計に必要な情報を残す設計はどれか。",
+        "choices": [
+          "送信元の全 Pod 名と IP もラベルにする",
+          "送信元の名前空間をラベルにする",
+          "宛先の名前空間だけをラベルにする",
+          "送信元の情報をすべて省く"
+        ],
+        "correct": 1,
+        "reasons": [
+          "入れ替えのたびに不要な組み合わせが増えます。",
+          "目的と同じ単位でまとめられます。",
+          "送信元の区別ができません。",
+          "必要な集計軸まで失われます。"
+        ],
+        "reference": "https://docs.cilium.io/en/stable/observability/metrics/"
+      },
+      {
+        "number": 54,
+        "category": "インストールと構成",
+        "prompt": "Helm で Cilium のチャートを別バージョンへ更新する。旧版の設定値を引き継ぐ際の適切な準備はどれか。",
+        "choices": [
+          "版が変わっても常に旧設定の自動再利用だけに頼る",
+          "リリース名だけから以前の全設定を推測する",
+          "以前の設定値を保存し、新版の変更点と照合して移す",
+          "旧設定を記録せず全項目を既定値に戻す"
+        ],
+        "correct": 2,
+        "reasons": [
+          "公式資料は版が変わる場合の無条件の再利用を推奨していません。",
+          "実際に上書きした値を特定できません。",
+          "版による既定値や設定項目の違いを確認できます。",
+          "必要な環境固有の値も失われます。"
+        ],
+        "reference": "https://docs.cilium.io/en/stable/operations/upgrade/"
+      },
+      {
+        "number": 55,
+        "category": "インストールと構成",
+        "prompt": "導入後、特定ノードの Agent が管理している割り当て済みアドレスや内部コントローラーの状態を詳しく知りたい。どの情報が適切か。",
+        "choices": [
+          "対象 Agent の詳細ステータス",
+          "チャートの配布元一覧",
+          "アプリの HTTP 応答時間だけ",
+          "クラスタ名の一覧"
+        ],
+        "correct": 0,
+        "reasons": [
+          "IPAM の割り当て状況やコントローラーの状態を確認できます。",
+          "取得元だけでは現在の割り当ては分かりません。",
+          "Agent 内部の状態を直接示しません。",
+          "個別ノードの情報がありません。"
+        ],
+        "reference": "https://docs.cilium.io/en/stable/operations/troubleshooting/"
+      },
+      {
+        "number": 56,
+        "category": "クラスタメッシュ",
+        "prompt": "ネイティブルーティングを使う二つのクラスタを Cluster Mesh で連携する。それぞれの Pod のアドレス範囲が異なるとき、各クラスタのネイティブルーティング用 CIDR はどこまで含めるか。",
+        "choices": [
+          "自クラスタの Pod の範囲だけ",
+          "相手クラスタの Service IP だけ",
+          "管理端末の IP だけ",
+          "参加する全クラスタの Pod の範囲"
+        ],
+        "correct": 3,
+        "reasons": [
+          "相手クラスタの範囲が抜けます。",
+          "Pod 間通信に使うアドレス範囲を含められません。",
+          "管理者の接続元と Pod の経路は別です。",
+          "他拠点の Pod 宛ても対象となるように設計します。"
+        ],
+        "reference": "https://docs.cilium.io/en/stable/network/clustermesh/setup/index.html"
+      },
+      {
+        "number": 57,
+        "category": "クラスタメッシュ",
+        "prompt": "Cluster Mesh の規模を拡大する。各クラスタの maxConnectedClusters の値について、公式の前提に沿う方針はどれか。",
+        "choices": [
+          "クラスタ ID と同じ値を個別に使う",
+          "各拠点の Pod 数に合わせて異なる値にする",
+          "各ノードの CPU 数にそろえる",
+          "参加クラスタすべてで同じ値を使う"
+        ],
+        "correct": 3,
+        "reasons": [
+          "個別に区別する ID と共通の上限は別です。",
+          "Pod 数で個別に決める値ではありません。",
+          "計算資源と接続クラスタ数の上限は異なります。",
+          "メッシュ内で共通の上限設定が求められます。"
+        ],
+        "reference": "https://docs.cilium.io/en/stable/network/clustermesh/setup/index.html"
+      },
+      {
+        "number": 58,
+        "category": "eBPF",
+        "prompt": "管理プロセスの再起動をまたいで、同じ BPF マップをファイルシステム上の名前で再参照したい。ノード自体は再起動しない。どの仕組みが該当するか。",
+        "choices": [
+          "JIT コンパイル",
+          "BPF ファイルシステムへのピン留め",
+          "Pod 名の固定",
+          "メトリクスの表示期間の延長"
+        ],
+        "correct": 1,
+        "reasons": [
+          "命令の実行方式を変えるもので参照を保存しません。",
+          "パスを通してオブジェクトへの参照を維持できます。",
+          "Pod 名だけではカーネル内のオブジェクトを保持できません。",
+          "過去の表示期間を変えてもマップは保持されません。"
+        ],
+        "reference": "https://docs.cilium.io/en/stable/reference-guides/bpf/architecture/"
+      },
+      {
+        "number": 59,
+        "category": "eBPF",
+        "prompt": "eBPF の処理を複数のプログラムに分ける。あるプログラムから別のプログラムに直接実行を引き渡す仕組みはどれか。",
+        "choices": [
+          "マップのピン留め",
+          "ベリファイアによる検査",
+          "テールコール",
+          "通信の件数集計"
+        ],
+        "correct": 2,
+        "reasons": [
+          "オブジェクトへの参照を保持する仕組みです。",
+          "実行前に安全性を検査する役割です。",
+          "別の BPF プログラムへ実行を移します。",
+          "観測結果を集計しても実行先は変わりません。"
+        ],
+        "reference": "https://docs.cilium.io/en/stable/reference-guides/bpf/architecture/"
+      },
+      {
+        "number": 60,
+        "category": "BGPと外部ネットワーク",
+        "prompt": "外部ルーターに接続する指定ラックのノードだけに CiliumBGPClusterConfig を適用したい。ラック情報はノードのラベルで管理している。どの項目を使うか。",
+        "choices": [
+          "nodeSelector",
+          "ピアのアドレス",
+          "広報する Service の選択条件",
+          "Pod の名前空間"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ラベル条件で BGP 構成を適用するノードを選べます。",
+          "接続先を示し、適用元ノードは選びません。",
+          "対象サービスを選ぶ条件で、ノードの指定ではありません。",
+          "ラックを示すノードラベルとは異なります。"
+        ],
+        "reference": "https://docs.cilium.io/en/stable/network/bgp-control-plane/bgp-control-plane-configuration/"
       }
     ]
   }
