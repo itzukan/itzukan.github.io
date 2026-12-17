@@ -760,6 +760,386 @@ window.itzukanIpaEditions = {
           "アプリの認証結果はフローログから判断できません。"
         ],
         "reference": "https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-records-examples.html"
+      },
+      {
+        "number": 41,
+        "category": "セキュリティとコンプライアンス",
+        "prompt": "小売会社が、店舗用のAWSアカウントに複数のAWS Configルールと対応する修復アクションを一組で配布したい。AWS Configのどの機能を使うか。",
+        "choices": [
+          "設定アグリゲーター",
+          "コンフォーマンスパック",
+          "設定レコーダー",
+          "配信チャネル"
+        ],
+        "correct": 1,
+        "reasons": [
+          "アグリゲーターは複数のアカウントやリージョンから設定と準拠状況を集約する。",
+          "ルールと修復アクションをまとめて一つの単位として展開できる。",
+          "レコーダーは対象リソースの設定変更を記録する。",
+          "配信チャネルは設定履歴などの配信先を指定する。"
+        ],
+        "reference": "https://docs.aws.amazon.com/config/latest/developerguide/conformance-packs.html"
+      },
+      {
+        "number": 42,
+        "category": "監視・ログ・分析・修復・性能最適化",
+        "prompt": "深夜は利用者がいない予約サイトで、検索から空席表示までを定期的に試し、画面の異常を検知したい。どれを使うか。",
+        "choices": [
+          "CloudWatch RUM",
+          "ALB のアクセスログ",
+          "CloudWatch Synthetics のカナリア",
+          "EC2 のステータスチェック"
+        ],
+        "correct": 2,
+        "reasons": [
+          "実際の利用者のブラウザーから情報を集めるため、無人時の操作を生成できない。",
+          "届いたリクエストの記録であり、検索操作は実行しない。",
+          "利用者の操作をスクリプトで模擬し、定期的に画面を確認できる。",
+          "インスタンスの状態だけでは検索結果の表示を確認できない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries.html"
+      },
+      {
+        "number": 43,
+        "category": "監視・ログ・分析・修復・性能最適化",
+        "prompt": "注文処理のログが CloudWatch Logs に届いている。今後、決まったエラー文字列を含む行を1行につき1件としてグラフ化したい。何を設定するか。",
+        "choices": [
+          "ログの保持期間",
+          "ロググループのタグ",
+          "メトリクスの表示単位",
+          "一致時の値が1のメトリクスフィルター"
+        ],
+        "correct": 3,
+        "reasons": [
+          "保存する日数を指定しても行数は集計されない。",
+          "分類用の情報で、行の内容を判定しない。",
+          "単位を変えても元のログから数値は生成されない。",
+          "一致するイベントごとに1を記録し、期間の合計で件数が分かる。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntaxForMetricFilters.html"
+      },
+      {
+        "number": 44,
+        "category": "監視・ログ・分析・修復・性能最適化",
+        "prompt": "アクセスログの店舗IDは数万種類ある。リクエスト数の上位店舗を継続的に把握したい。店舗別のカスタムメトリクスを個別に作らずに済むのはどれか。",
+        "choices": [
+          "CloudWatch Contributor Insights",
+          "全店合計の単一アラーム",
+          "ログの暗号化",
+          "サービス全体の平均応答時間"
+        ],
+        "correct": 0,
+        "reasons": [
+          "店舗IDをキーにログを集計し、件数の多い順に寄与元を確認できる。",
+          "合計からは店舗ごとの順位を取り出せない。",
+          "保存時の保護であり順位を計算しない。",
+          "件数の内訳も店舗IDも含まれない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/ContributorInsights.html"
+      },
+      {
+        "number": 45,
+        "category": "監視・ログ・分析・修復・性能最適化",
+        "prompt": "工場の端末から毎秒送る待ち行列の長さを、CloudWatch で直近の1秒ごとの値として確認したい。カスタムメトリクスの設定はどれか。",
+        "choices": [
+          "標準解像度のまま毎秒送る",
+          "グラフの横幅を広げる",
+          "単位を Seconds にする",
+          "StorageResolution を1にする"
+        ],
+        "correct": 3,
+        "reasons": [
+          "送信頻度を増やしても標準解像度の粒度は1分である。",
+          "表示領域は保存時の解像度に影響しない。",
+          "測定値の意味を示す指定であり、記録間隔ではない。",
+          "高解像度として発行すると秒単位のデータを扱える。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/publishingMetrics.html"
+      },
+      {
+        "number": 46,
+        "category": "信頼性と事業継続",
+        "prompt": "S3 のライブレプリケーションを今日有効にした。昨日までの写真も同じルールに従って複製したい。元の写真を再アップロードしない場合はどうするか。",
+        "choices": [
+          "ライブレプリケーションのまま待つ",
+          "S3 バッチレプリケーションを実行する",
+          "ライフサイクルで低頻度アクセスへ移す",
+          "S3 Inventory の一覧を作るだけにする"
+        ],
+        "correct": 1,
+        "reasons": [
+          "有効化前からある写真は自動的に遡って複製されない。",
+          "既存オブジェクトを対象にまとめて複製できる。",
+          "保存クラスの変更であり別バケットにコピーしない。",
+          "対象の把握には使えるが、一覧作成だけでは複製されない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html"
+      },
+      {
+        "number": 47,
+        "category": "信頼性と事業継続",
+        "prompt": "開発用の EBS スナップショットを誤って削除しても、7日間は元のスナップショットを復元できるようにしたい。削除前に何を用意するか。",
+        "choices": [
+          "高速スナップショット復元",
+          "EC2 の終了保護",
+          "Recycle Bin の保持ルール",
+          "EBS のデフォルト暗号化"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ボリューム作成時の性能を高める機能で、削除済みデータを保持しない。",
+          "インスタンスの終了を防ぐ設定で、スナップショットの削除には適用されない。",
+          "対象と保持期間を事前に指定すると、期間内に削除を取り消せる。",
+          "新規データの暗号化を管理するが、削除後の保持期間は設けない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/ebs/latest/userguide/recycle-bin.html"
+      },
+      {
+        "number": 48,
+        "category": "信頼性と事業継続",
+        "prompt": "暗号化されていない RDS の手動 DB スナップショットを残したまま、同じリージョンに暗号化済みの復旧用スナップショットを作りたい。どの方法が適切か。",
+        "choices": [
+          "コピー時に KMS キーを指定する",
+          "元のスナップショットを改名する",
+          "自動バックアップ期間を延ばす",
+          "コピー後に暗号化済みというタグを付ける"
+        ],
+        "correct": 0,
+        "reasons": [
+          "暗号化してコピーでき、元のスナップショットも残る。",
+          "名前を変更しても暗号化状態は変化しない。",
+          "保持期間は既存の手動スナップショットの暗号化に影響しない。",
+          "タグは管理用の情報であり、データを暗号化しない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CopySnapshot.html"
+      },
+      {
+        "number": 49,
+        "category": "信頼性と事業継続",
+        "prompt": "AWS Backup で午前1時の予定から2時間以内に開始できなかったジョブはキャンセルしたい。実行に要する時間とは別にどの値を120分にするか。",
+        "choices": [
+          "StartWindowMinutes",
+          "CompletionWindowMinutes",
+          "DeleteAfterDays",
+          "MoveToColdStorageAfterDays"
+        ],
+        "correct": 0,
+        "reasons": [
+          "予定時刻から開始を待てる時間を分単位で定める。",
+          "開始した処理が完了するまでの制限に使う。",
+          "復旧ポイントを削除するまでの日数を表す。",
+          "低コストの保管先へ移すまでの日数を指定する。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-backup/latest/APIReference/API_BackupRule.html"
+      },
+      {
+        "number": 50,
+        "category": "デプロイ・プロビジョニング・自動化",
+        "prompt": "CloudFormation の更新で、既存DBが置換される可能性を承認前に確認したい。まだ変更は反映しない。どれが適切か。",
+        "choices": [
+          "テンプレートの構文だけを検証する",
+          "過去のスタックイベントだけを見る",
+          "ドリフトを検出する",
+          "変更セットを作成して置換の欄を見る"
+        ],
+        "correct": 3,
+        "reasons": [
+          "構文が正しくても既存リソースへの影響は分からない。",
+          "前回の処理記録には今回の変更案が含まれない。",
+          "現在の実体と期待する構成との差を調べるもので、次の更新の予測ではない。",
+          "実行前に追加・変更・削除や置換の見込みを確認できる。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html"
+      },
+      {
+        "number": 51,
+        "category": "デプロイ・プロビジョニング・自動化",
+        "prompt": "同一スタック内でアプリは通常どおり更新し、特定のDBだけは CloudFormation の更新操作による置換を禁止したい。何を使うか。",
+        "choices": [
+          "スタックの終了保護",
+          "スタックポリシーで対象の Update:Replace を拒否する",
+          "変更セットの説明欄",
+          "リソースへの保護用タグの追加だけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "スタック全体の削除を防ぐ機能で、更新中の置換を制御しない。",
+          "他の必要な更新を許可しながら、論理IDを指定して置換を制限できる。",
+          "意図の共有には使えるが置換を強制的に制限しない。",
+          "タグ自体はスタックの更新可否を決定しない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/protect-stack-resources.html"
+      },
+      {
+        "number": 52,
+        "category": "デプロイ・プロビジョニング・自動化",
+        "prompt": "アプリは Parameter Store で同じパラメータの stable ラベルを指定して設定を取得する。第8版から第7版に次回取得時の参照先を戻したい。新しい版は作らない。",
+        "choices": [
+          "両方の版に stable を同時に付ける",
+          "第7版に別名のラベルを付ける",
+          "stable を第7版に移す",
+          "第7版の値で上書き保存する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "同一パラメータで一つのラベルは同時に二つの版を指せない。",
+          "アプリは stable を指定するため別名を参照しない。",
+          "同じパラメータ内でラベルの参照先を既存の別バージョンに移せる。",
+          "新しいバージョンが作られ、既存版を指定する条件に合わない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/systems-manager/latest/APIReference/API_LabelParameterVersion.html"
+      },
+      {
+        "number": 53,
+        "category": "デプロイ・プロビジョニング・自動化",
+        "prompt": "平日9時に受注が急増し、EC2 の起動には約10分かかる。需要が発生する前の8時40分に毎平日、Auto Scaling グループの希望容量を増やしたい。",
+        "choices": [
+          "CPUが上昇した後のステップスケーリング",
+          "定期的なスケジュールに基づくスケーリング",
+          "インスタンスの更新",
+          "ヘルスチェック猶予期間の延長"
+        ],
+        "correct": 1,
+        "reasons": [
+          "負荷発生後の対応となり事前の増強には遅い。",
+          "曜日と時刻を決めて事前に容量を変更できる。",
+          "既存インスタンスの入れ替えが目的で、平日の容量を指定しない。",
+          "起動後の判定を遅らせても予定時刻に台数は増えない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scheduled-scaling.html"
+      },
+      {
+        "number": 54,
+        "category": "セキュリティとコンプライアンス",
+        "prompt": "AWS KMS で作成した対称暗号化用のカスタマーマネージドキーを自動ローテーションする。過去の暗号文とキーIDはどうなるか。",
+        "choices": [
+          "キーIDは維持され、以前の鍵素材で暗号化したデータも復号できる",
+          "毎回キーIDが変わる",
+          "以前の鍵素材はすぐ消える",
+          "保存済みデータがすべて自動で再暗号化される"
+        ],
+        "correct": 0,
+        "reasons": [
+          "KMS は以前の鍵素材を保持し、復号時に対応するものを使う。",
+          "同じ論理キーの内部で鍵素材が更新される。",
+          "既存の暗号文を復号できるよう古い鍵素材は保持される。",
+          "鍵素材の更新だけでは既存の暗号文を書き換えない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html"
+      },
+      {
+        "number": 55,
+        "category": "セキュリティとコンプライアンス",
+        "prompt": "DBのパスワードを定期更新する。Secrets Manager のシークレットと実際のDBで値がずれないために、ローテーションで必要な処理は何か。",
+        "choices": [
+          "保存値だけを新しくする",
+          "DBだけを更新する",
+          "暗号化用の KMS キーだけを更新する",
+          "保存値と接続先DBの認証情報をともに更新する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "DBが新しいパスワードを受け付けない。",
+          "アプリが取得する保存値が古いまま残る。",
+          "保存時の暗号化を管理してもDBのパスワードは変わらない。",
+          "両方の値を連携して更新すると新しい値で接続できる。"
+        ],
+        "reference": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html"
+      },
+      {
+        "number": 56,
+        "category": "セキュリティとコンプライアンス",
+        "prompt": "DNS 検証で発行した ACM のパブリック証明書を ALB で継続利用する。自動更新のために公開DNSで維持すべきものは何か。",
+        "choices": [
+          "ALB 向けの A レコードだけ",
+          "メール配送用の MX レコードだけ",
+          "各対象ドメインの検証用 CNAME",
+          "プライベートゾーン内だけの検証用 CNAME"
+        ],
+        "correct": 2,
+        "reasons": [
+          "利用者の接続先は示せるがドメイン検証用の値を代替しない。",
+          "メールの配送先はDNS検証に使われない。",
+          "ACM は更新時も公開DNSから検証レコードを確認する。",
+          "公開DNSから確認できず更新条件を満たさない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/acm/latest/userguide/dns-renewal-validation.html"
+      },
+      {
+        "number": 57,
+        "category": "ネットワークとコンテンツ配信",
+        "prompt": "プライベートサブネットの EC2 から同一リージョンの S3 へアクセスする。NAT を使わず、ルートテーブルに S3 宛ての経路を追加する方式はどれか。",
+        "choices": [
+          "S3 インターフェイスエンドポイント",
+          "VPC ピアリングだけ",
+          "インターネットゲートウェイだけ",
+          "S3 ゲートウェイエンドポイント"
+        ],
+        "correct": 3,
+        "reasons": [
+          "プライベートIPを持つネットワークインターフェイスを使う方式で、指定の経路追加方式とは異なる。",
+          "別のVPCと接続する機能で S3 への専用経路は作られない。",
+          "パブリックIPv4のない端末に対してアドレス変換付きの送信経路にはならない。",
+          "関連付けたルートテーブルに S3 のプレフィックスリスト宛ての経路が入る。"
+        ],
+        "reference": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html"
+      },
+      {
+        "number": 58,
+        "category": "ネットワークとコンテンツ配信",
+        "prompt": "VPC のアプリから社内ドメインだけをオンプレミスのDNSサーバーに問い合わせたい。ネットワーク接続は確立済み。Route 53 Resolver の構成はどれか。",
+        "choices": [
+          "アウトバウンドエンドポイントと対象ドメインの転送ルール",
+          "インバウンドエンドポイントだけ",
+          "公開ホストゾーンの作成だけ",
+          "DNSクエリログの有効化だけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "VPCから社内DNSへ送る方向で、該当する名前の問い合わせだけを転送する。",
+          "社内側からVPCへ問い合わせる逆方向に使う。",
+          "社内DNSへの条件付き転送は設定されない。",
+          "問い合わせを記録しても転送先は変わらない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-forwarding-outbound-queries.html"
+      },
+      {
+        "number": 59,
+        "category": "ネットワークとコンテンツ配信",
+        "prompt": "CloudFront で古い HTTP の商品ページへの GET を受けたとき、ブラウザーに同じページの HTTPS での再要求を促したい。何を選ぶか。",
+        "choices": [
+          "ビューワー側で HTTPS のみ許可",
+          "ビューワープロトコルポリシーで HTTP を HTTPS にリダイレクト",
+          "オリジン側だけ HTTPS を指定",
+          "キャッシュの最小 TTL を0にする"
+        ],
+        "correct": 1,
+        "reasons": [
+          "HTTP は拒否され、転送先を案内しない。",
+          "HTTP の GET に転送先を返し、ブラウザーが HTTPS で要求し直せる。",
+          "CloudFront と配信元の区間のみを制御する。",
+          "保持時間の調整では通信方式を変更できない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-https-viewers-to-cloudfront.html"
+      },
+      {
+        "number": 60,
+        "category": "ネットワークとコンテンツ配信",
+        "prompt": "ALB 配下でターゲットを登録解除するとき、処理中の長い要求が終わるまで待てる時間を調整したい。どの属性を見直すか。",
+        "choices": [
+          "ヘルスチェック間隔",
+          "スロースタート期間",
+          "登録解除の遅延",
+          "スティッキーセッションの有効期間"
+        ],
+        "correct": 2,
+        "reasons": [
+          "正常性を調べる頻度であり、登録解除時の待ち時間ではない。",
+          "新たに正常になったターゲットへ徐々に負荷を移す期間である。",
+          "登録解除中に進行中の要求を完了させるための待ち時間を制御する。",
+          "同じ利用者を同じターゲットに振り分ける設定で、解除時の猶予とは異なる。"
+        ],
+        "reference": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html"
       }
     ]
   }
