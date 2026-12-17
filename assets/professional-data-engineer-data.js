@@ -1520,6 +1520,386 @@ window.itzukanIpaEditions = {
           "同じ店舗の処理を並列化しつつ合計を保てます。"
         ],
         "reference": "https://docs.cloud.google.com/dataflow/docs/guides/troubleshoot-bottlenecks"
+      },
+      {
+        "number": 81,
+        "category": "分析用データの準備",
+        "prompt": "BigQuery で同じ列名と型を持つ2拠点の売上結果を縦に連結します。列の順序が違っても列名で自動的に対応付け、同じ値の取引も省かずに残す演算子は？",
+        "choices": [
+          "UNION DISTINCT BY NAME",
+          "UNION ALL BY NAME",
+          "UNION ALL",
+          "INTERSECT DISTINCT BY NAME"
+        ],
+        "correct": 1,
+        "reasons": [
+          "列名で対応しますが重複行を取り除きます。",
+          "BY NAME で列名を照合し、ALL で重複を含む全行を残します。",
+          "既定では列の位置で対応するため、順序が違うと別の列が対応します。",
+          "共通する行だけを重複を除いて返します。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax"
+      },
+      {
+        "number": 82,
+        "category": "データ処理システムの設計",
+        "prompt": "取引明細への直接のアクセスを許可せず、利用者が指定した支店の集計値だけを BigQuery の関数から返します。関数は管理者が管理します。呼び出し元に元表の閲覧権限を配らない方法は？",
+        "choices": [
+          "元表の閲覧者に全員を追加する",
+          "利用者に明細をコピーする",
+          "関数の引数名を変更するだけ",
+          "元データセットで対象のルーティンを承認する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "明細の直接参照も可能になります。",
+          "集計前の情報を渡してしまいます。",
+          "引数の名称はアクセス権を変更しません。",
+          "承認されたルーティンを通じて必要な結果を返せます。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/authorized-routines"
+      },
+      {
+        "number": 83,
+        "category": "データ処理システムの設計",
+        "prompt": "単一リージョンの東京に BigQuery のデータセットを新設します。Cloud Storage から頻繁に一括読み込みを行う際、ロケーションの違いによる転送費を避ける最も明確な配置は？",
+        "choices": [
+          "バケットも東京の同じ単一リージョンにする",
+          "大阪の単一リージョンに置く",
+          "米国のバケットに置く",
+          "場所を問わずプロジェクト名を統一する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "読み込み元と保存先の場所が一致します。",
+          "同じ国内でも別のリージョンです。",
+          "大陸をまたぐ転送になります。",
+          "プロジェクト名で物理的な配置は変わりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/locations"
+      },
+      {
+        "number": 84,
+        "category": "データ処理システムの設計",
+        "prompt": "BigQuery の対応する通常表で、変更履歴を事前に有効にしました。取得できる時間範囲内で、新規追加だけでなく更新や削除された行も確認するには？",
+        "choices": [
+          "APPENDS 関数だけ",
+          "現在の表の件数だけを取得",
+          "CHANGES 関数",
+          "最終更新時刻だけを確認"
+        ],
+        "correct": 2,
+        "reasons": [
+          "追加行の確認に向き、削除履歴を網羅しません。",
+          "削除した行の内容が分かりません。",
+          "指定区間の変更の種類と行を取得できます。",
+          "どの行が変わったか判別できません。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/change-history"
+      },
+      {
+        "number": 85,
+        "category": "データ処理システムの設計",
+        "prompt": "BigQuery に追記されるセンサー値から、条件に一致した新着行を継続して Pub/Sub に送りたい。対応環境で一つの SQL を長時間動かし、定期的な再実行を避ける方法は？",
+        "choices": [
+          "論理ビューを作るだけ",
+          "毎晩一度だけ集計する",
+          "継続的クエリを使って結果をエクスポート",
+          "クエリ結果を手動で保存する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "新着行を自動配信しません。",
+          "夜まで配信が遅れます。",
+          "新たに届くデータを継続処理できます。",
+          "常時処理にはなりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/continuous-queries-introduction"
+      },
+      {
+        "number": 86,
+        "category": "データの取り込みと処理",
+        "prompt": "Avro の long 型に timestamp-micros が付いています。BigQuery の読み込み時に整数のままではなく時刻として扱いたい。確認する設定は？",
+        "choices": [
+          "Avro の論理型の使用を有効にする",
+          "CSV の区切り文字を変更する",
+          "テーブルの有効期限を指定する",
+          "列名を timestamp にするだけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "対応する論理型を TIMESTAMP として取り込めます。",
+          "Avro には適用されません。",
+          "保存期間は型に影響しません。",
+          "列名から論理型は決まりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-avro"
+      },
+      {
+        "number": 87,
+        "category": "データの取り込みと処理",
+        "prompt": "既存の BigQuery 表に新しい任意項目を加えたファイルを追記します。既存行の追加項目は NULL で構いません。対応するロードジョブで列の追加を許可する設定は？",
+        "choices": [
+          "ALLOW_FIELD_RELAXATION だけ",
+          "ALLOW_FIELD_ADDITION",
+          "未定義の項目を無視する",
+          "WRITE_TRUNCATE で全体を置換"
+        ],
+        "correct": 1,
+        "reasons": [
+          "既存の必須列を任意に変更する設定です。",
+          "新しい NULLABLE 列をスキーマに追加できます。",
+          "新しい列の値が保存されません。",
+          "既存行を残す条件に反します。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/managing-table-schemas"
+      },
+      {
+        "number": 88,
+        "category": "データの取り込みと処理",
+        "prompt": "受信側は外部からの HTTP リクエストを受け付けません。アプリ自身が処理可能な量に合わせて Pub/Sub からメッセージを取得します。適切な方式は？",
+        "choices": [
+          "プッシュ購読",
+          "BigQuery 購読",
+          "Cloud Storage 購読",
+          "プル購読"
+        ],
+        "correct": 3,
+        "reasons": [
+          "配信先の HTTP エンドポイントが必要です。",
+          "表への直接書き込みでアプリが取得量を制御する方式ではありません。",
+          "ファイルへの保存が目的です。",
+          "受信アプリ側から取得を開始できます。"
+        ],
+        "reference": "https://docs.cloud.google.com/pubsub/docs/subscriber"
+      },
+      {
+        "number": 89,
+        "category": "データの取り込みと処理",
+        "prompt": "Pub/Sub のイベントを BigQuery へ書き込む前に、既存の JavaScript 関数で各メッセージを整形したい。対応する既製の Dataflow テンプレートで失敗行も分けるには？",
+        "choices": [
+          "Pub/Sub to BigQuery で変換関数とエラー出力先を設定",
+          "BigQuery の表説明に関数名を書く",
+          "購読の確認応答期限だけを変更",
+          "出力表のクラスタ列だけを変更"
+        ],
+        "correct": 0,
+        "reasons": [
+          "正常な行と処理できない行を分けられます。",
+          "変換は実行されません。",
+          "入力内容はそのままです。",
+          "書き込み前の整形にはなりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/dataflow/docs/guides/templates/provided/pubsub-to-bigquery"
+      },
+      {
+        "number": 90,
+        "category": "データの取り込みと処理",
+        "prompt": "BigQuery から数十 GB の表を Cloud Storage に抽出します。単一ファイルへのエクスポート上限を超えている場合、出力先をどう指定しますか？",
+        "choices": [
+          "固定のファイル名を一つだけ指定",
+          "オブジェクト名にワイルドカードを含める",
+          "バケット名にワイルドカードを含める",
+          "抽出する行数を少なくする"
+        ],
+        "correct": 1,
+        "reasons": [
+          "単一ファイルの上限に抵触します。",
+          "出力を複数ファイルに分割できます。",
+          "分割するのはバケットではなくオブジェクトです。",
+          "必要な行を全て出力できません。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/exporting-data"
+      },
+      {
+        "number": 91,
+        "category": "データの保存",
+        "prompt": "Bigtable で同じ利用者の二つの値を必ず同時に更新します。複数行の取引を追加せず、一度の行変更で不可分に更新できる設計は？",
+        "choices": [
+          "利用者ごとに別々の2行を用意する",
+          "二つの表に分ける",
+          "更新の間に待ち時間を入れる",
+          "同じ行の別の列に格納する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "単一行の保証は複数行に及びません。",
+          "表をまたぐ一括更新にはなりません。",
+          "片方だけ更新された状態が生じます。",
+          "一つの行への変更をまとめて不可分に適用できます。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigtable/docs/overview"
+      },
+      {
+        "number": 92,
+        "category": "データの保存",
+        "prompt": "Cloud Storage でバージョニングが有効です。同じオブジェクト名で請求書を上書きした後、旧版も保持されています。旧版だけを正確に取得する指定は？",
+        "choices": [
+          "オブジェクト名だけで最新版を取得",
+          "作成者のメールアドレスだけ",
+          "バケット名、オブジェクト名、旧版の世代番号",
+          "バケットの保存クラスだけ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "上書き後の内容になります。",
+          "複数の版を区別できません。",
+          "世代番号で特定の版を識別できます。",
+          "保存クラスは版の識別子ではありません。"
+        ],
+        "reference": "https://docs.cloud.google.com/storage/docs/object-versioning"
+      },
+      {
+        "number": 93,
+        "category": "データの保存",
+        "prompt": "BigQuery で整数の店舗番号を0以上1000未満とし、100刻みの整数範囲パーティションを作ります。店舗番号299が入る区間は？",
+        "choices": [
+          "100以上200未満",
+          "300以上400未満",
+          "範囲外の区画",
+          "200以上300未満"
+        ],
+        "correct": 3,
+        "reasons": [
+          "299は上限を超えています。",
+          "299は開始値に達していません。",
+          "299は指定範囲の内側です。",
+          "開始値を含み次の境界は含めません。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/creating-column-partitions"
+      },
+      {
+        "number": 94,
+        "category": "データの保存",
+        "prompt": "監査のために Cloud Storage のファイルを BigQuery の外部テーブルから参照しています。監査担当者がこの外部テーブルの定義だけを削除したとき、元ファイルはどうなりますか？",
+        "choices": [
+          "全ファイルが同時に削除される",
+          "自動で BigQuery の通常表に変わる",
+          "元のバケットに残る",
+          "全て Archive に移る"
+        ],
+        "correct": 2,
+        "reasons": [
+          "定義の削除はファイルの削除ではありません。",
+          "別途読み込みが必要です。",
+          "参照定義と外部の実データは別に管理されます。",
+          "保存クラスを変更する操作は行っていません。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/external-tables"
+      },
+      {
+        "number": 95,
+        "category": "分析用データの準備",
+        "prompt": "今月の全営業日だけを対象に、店舗ごとに日付昇順で、今月の最終営業日の売上を全行に表示します。各店舗の各日に1行あります。LAST_VALUE の窓をどう指定しますか？",
+        "choices": [
+          "店舗別に先頭から現在行までにする",
+          "店舗別に先頭から最終行までを明示する",
+          "店舗を分けず全体の最終行までにする",
+          "店舗別に現在行だけを含める"
+        ],
+        "correct": 1,
+        "reasons": [
+          "各日の値で窓が終わります。",
+          "現在行より後にある月末の値も参照できます。",
+          "ほかの店舗の値が混ざります。",
+          "その日の値しか参照できません。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/navigation_functions"
+      },
+      {
+        "number": 96,
+        "category": "分析用データの準備",
+        "prompt": "BigQuery で不良数を検品数で割ります。検品数ゼロの行も残し、率を計算できない場合は NULL にしたい。適した式は？",
+        "choices": [
+          "SAFE_DIVIDE(不良数, 検品数)",
+          "検品数がゼロの行を除く",
+          "分母がゼロなら1に変更する",
+          "計算不能な率を全て0に置き換える"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ゼロ除算でエラーになる場合に NULL を返します。",
+          "行を残す要件に反します。",
+          "実際には測定していない率が出ます。",
+          "未検品と不良ゼロを区別できません。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/mathematical_functions"
+      },
+      {
+        "number": 97,
+        "category": "運用と自動化",
+        "prompt": "BigQuery のジョブ履歴で、複数ステートメントのスクリプト親ジョブと子ジョブが両方表示されます。単独クエリも含めてスロット時間を二重計上しない集計方法は？",
+        "choices": [
+          "親と子を全て合算",
+          "子ジョブだけを集計",
+          "SCRIPT の親行を除き子ジョブと単独クエリを集計",
+          "同じスロット時間の行を一つにまとめる"
+        ],
+        "correct": 2,
+        "reasons": [
+          "子の使用量が重複します。",
+          "単独クエリが漏れます。",
+          "親には子の使用量が含まれるため重複を避けられます。",
+          "別のジョブでも偶然同じ値になります。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/information-schema-jobs"
+      },
+      {
+        "number": 98,
+        "category": "運用と自動化",
+        "prompt": "BigQuery のある表を先週どの主体が読み取ったか調べます。対象の監査ログは保存済みです。まず探す記録は？",
+        "choices": [
+          "現在の IAM 閲覧者一覧",
+          "データアクセス監査ログの TableDataRead",
+          "表の作成日時",
+          "課金された合計バイト数"
+        ],
+        "correct": 1,
+        "reasons": [
+          "権限を持つことと利用実績は別です。",
+          "対象表の読み取りイベントと呼び出し元を照合できます。",
+          "読み取り主体は分かりません。",
+          "誰が読んだかは識別できません。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/reference/auditlogs"
+      },
+      {
+        "number": 99,
+        "category": "運用と自動化",
+        "prompt": "Pub/Sub の未処理件数は少ないのに、一部の注文が長く放置されている可能性があります。確認応答のない最古の注文が何秒待っているかを知る指標は？",
+        "choices": [
+          "最古の未確認メッセージの経過時間",
+          "未確認メッセージの総数",
+          "新規発行の毎秒件数",
+          "平均メッセージサイズ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "長時間残る1件にも気付けます。",
+          "件数だけでは待ち時間が分かりません。",
+          "入力速度を示します。",
+          "データ量と経過時間は別です。"
+        ],
+        "reference": "https://docs.cloud.google.com/pubsub/docs/monitoring"
+      },
+      {
+        "number": 100,
+        "category": "運用と自動化",
+        "prompt": "Dataflow の並列化できるバッチで、入力規模によって必要な計算能力が変わります。ワーカー数を負荷に合わせて自動調整し、台数の上限も設けたい。適切な設定は？",
+        "choices": [
+          "大きなマシンを1台に固定",
+          "ジョブ名を規模別に分ける",
+          "ログの保存期間を短くする",
+          "水平オートスケーリングと最大ワーカー数"
+        ],
+        "correct": 3,
+        "reasons": [
+          "台数の自動調整ができません。",
+          "名称だけでは計算資源は変わりません。",
+          "ワーカーの上限は設定されません。",
+          "需要に応じて設定した上限内でワーカー台数を調整できます。"
+        ],
+        "reference": "https://docs.cloud.google.com/dataflow/docs/horizontal-autoscaling"
       }
     ]
   }
