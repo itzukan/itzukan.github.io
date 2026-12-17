@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "平均を計算する窓が5分ではなく1時間になります。"
         ],
         "reference": "https://prometheus.io/docs/prometheus/latest/querying/basics/"
+      },
+      {
+        "number": 61,
+        "category": "PromQL",
+        "prompt": "予測値 remaining_items が支店ごとに -3、0、8 になった。元データを変えず、ダッシュボード上で負の値だけを0に置き換え、全支店を残す式はどれか。",
+        "choices": [
+          "remaining_items >= 0",
+          "abs(remaining_items)",
+          "clamp_max(remaining_items, 0)",
+          "clamp_min(remaining_items, 0)"
+        ],
+        "correct": 3,
+        "reasons": [
+          "条件に合わない系列が消えます。",
+          "-3 は3になり0にはなりません。",
+          "上限が0になり、8が0になります。",
+          "下限を0にするので結果は0、0、8です。"
+        ],
+        "reference": "https://prometheus.io/docs/prometheus/latest/querying/functions/"
+      },
+      {
+        "number": 62,
+        "category": "オブザーバビリティの概念",
+        "prompt": "印刷サーバーの作業スレッドは最大8本である。処理能力が足りず、仕事が開始待ちになっている状況を最も直接示す組み合わせはどれか。",
+        "choices": [
+          "8本すべてが稼働し、待ちは常に0件",
+          "8本すべてが稼働し、待ち行列が伸び続ける",
+          "完了件数の累計が増え続ける",
+          "最大数の設定が8本のまま変わらない"
+        ],
+        "correct": 1,
+        "reasons": [
+          "稼働率は高くても、仕事の滞留は確認できません。",
+          "稼働枠を使い切り、未着手の仕事が積み上がっています。",
+          "正常に処理できているときも増加します。",
+          "設定値だけでは使用状況は分かりません。"
+        ],
+        "reference": "https://prometheus.io/docs/practices/instrumentation/"
+      },
+      {
+        "number": 63,
+        "category": "オブザーバビリティの概念",
+        "prompt": "図書検索の目標は「対象の検索の95%以上が0.3秒以内に完了」である。1時間で対象が2000件、0.3秒以内が1910件だった。目標に対する判断はどれか。",
+        "choices": [
+          "95.5%なので達成した",
+          "4.5%なので未達だった",
+          "90件超過したため必ず未達だった",
+          "平均時間が分からないため判定できない"
+        ],
+        "correct": 0,
+        "reasons": [
+          "1910を2000で割ると0.955で、目標値以上です。",
+          "4.5%は時間を超過した側の割合です。",
+          "目標は全件ではなく95%以上です。",
+          "指定した時間以内に完了した件数の割合で判定できます。"
+        ],
+        "reference": "https://prometheus.io/docs/practices/histograms/"
+      },
+      {
+        "number": 64,
+        "category": "オブザーバビリティの概念",
+        "prompt": "商品検索の利用者側では応答が遅いが、サーバー内で記録した処理時間は短い。利用者側の待ち時間とのずれを継続的に把握するにはどうするか。",
+        "choices": [
+          "サーバーの処理時間だけをより細かい単位に変える",
+          "検索結果の件数だけを記録する",
+          "クライアント側でも要求開始から応答までを計測し、サーバー側と比較する",
+          "サーバーの稼働日数だけで判断する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "測定区間の外にある待ち時間は含まれません。",
+          "返却件数は経過時間を表しません。",
+          "通信やサーバー到着前の待ちを含む時間と内部処理の違いを調べられます。",
+          "長く稼働していても応答が速いとは限りません。"
+        ],
+        "reference": "https://prometheus.io/docs/practices/instrumentation/"
+      },
+      {
+        "number": 65,
+        "category": "Prometheusの基礎",
+        "prompt": "収集対象が自分のメトリクスに job=\"worker\" を付けている。収集設定の job は east で、honor_labels は既定の false とする。ほかに衝突がないとき保存されるラベルはどれか。",
+        "choices": [
+          "job=\"worker\" だけ",
+          "job=\"east\" と exported_job=\"worker\"",
+          "job=\"east\" だけ",
+          "job=\"worker\" と exported_job=\"east\""
+        ],
+        "correct": 1,
+        "reasons": [
+          "公開側を優先するのは honor_labels が true の場合です。",
+          "収集側のラベルを使い、衝突した公開側のラベルは名前を変えて保持します。",
+          "衝突した値は単に捨てられるわけではありません。",
+          "名前を変える側が逆です。"
+        ],
+        "reference": "https://prometheus.io/docs/prometheus/latest/configuration/configuration/"
+      },
+      {
+        "number": 66,
+        "category": "Prometheusの基礎",
+        "prompt": "ある収集先に sample_limit を1000と設定した。取り込み前のメトリクスのラベル処理を終えても、今回のサンプル数は1001だった。結果はどうなるか。",
+        "choices": [
+          "先頭の1000件だけが必ず採用される",
+          "余った1件だけが次回に回される",
+          "収集間隔が自動的に2倍になる",
+          "その回の収集全体が失敗として扱われる"
+        ],
+        "correct": 3,
+        "reasons": [
+          "件数の上限は切り詰めて保存する指定ではありません。",
+          "未処理分を次回へ持ち越す仕組みではありません。",
+          "件数制限は収集の頻度を変更しません。",
+          "処理後の件数が設定上限を超えると、その収集は失敗になります。"
+        ],
+        "reference": "https://prometheus.io/docs/prometheus/latest/configuration/configuration/"
+      },
+      {
+        "number": 67,
+        "category": "Prometheusの基礎",
+        "prompt": "ローカルの時系列データに保持期間30日と保持サイズ上限を同時に設定した。容量の条件に先に達する運用で、保持期間をどう見積もるべきか。",
+        "choices": [
+          "必ず30日分が残る",
+          "両方の条件を超えるまで削除されない",
+          "30日より短くなる可能性がある",
+          "古いデータが自動的に外部へ移される"
+        ],
+        "correct": 2,
+        "reasons": [
+          "時間の指定は最低保存期間を保証しません。",
+          "二つの条件がそろうのを待つ方式ではありません。",
+          "先に成立した条件が効くため、サイズの制限で古いブロックが削除され得ます。",
+          "保持の制限だけでは外部保存先は作られません。"
+        ],
+        "reference": "https://prometheus.io/docs/prometheus/latest/storage/"
+      },
+      {
+        "number": 68,
+        "category": "Prometheusの基礎",
+        "prompt": "各地域の Prometheus には店舗別の詳細を残し、本部の Prometheus には地域別の集計済み系列だけを集めたい。階層型の構成に適した方法はどれか。",
+        "choices": [
+          "全店舗のすべての指標を本部でも直接取得する",
+          "本部から各地域の /federate で必要な系列を選んで取得する",
+          "各地域の通知を同じ宛先へ送る",
+          "本部の保存期間だけを延ばす"
+        ],
+        "correct": 1,
+        "reasons": [
+          "本部に集計済み系列だけを置く要件を満たしません。",
+          "地域で記録した集計結果を上位のサーバーに選択的に集められます。",
+          "通知先を統一しても本部に時系列は保存されません。",
+          "保持する日数を変えても地域からデータは届きません。"
+        ],
+        "reference": "https://prometheus.io/docs/prometheus/latest/federation/"
+      },
+      {
+        "number": 69,
+        "category": "PromQL",
+        "prompt": "12時ちょうどに room_temp[5m] を評価する。サンプルが11時55分、11時58分、12時ちょうどの3点だけにある。範囲に含まれるのはどれか。",
+        "choices": [
+          "11時58分と12時",
+          "11時55分と11時58分",
+          "3点すべて",
+          "11時58分だけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "範囲の左端は含まず、評価時刻である右端は含みます。",
+          "含める境界が逆です。",
+          "開始境界の11時55分は除外されます。",
+          "終了境界の12時も含まれます。"
+        ],
+        "reference": "https://prometheus.io/docs/prometheus/latest/querying/basics/"
+      },
+      {
+        "number": 70,
+        "category": "PromQL",
+        "prompt": "稼働予定の店舗を表す expected と、直近で報告のあった店舗だけを表す reported がある。shop ラベルで照合し、予定にあるのに報告のない系列だけを残す式はどれか。",
+        "choices": [
+          "expected unless on(shop) reported",
+          "expected and on(shop) reported",
+          "expected or on(shop) reported",
+          "reported unless on(shop) expected"
+        ],
+        "correct": 0,
+        "reasons": [
+          "左側にあって右側に一致しない系列を残します。",
+          "両方にある店舗を残します。",
+          "少なくとも片方にある店舗をまとめます。",
+          "予定にない報告を探す逆向きの式です。"
+        ],
+        "reference": "https://prometheus.io/docs/prometheus/latest/querying/operators/"
+      },
+      {
+        "number": 71,
+        "category": "PromQL",
+        "prompt": "短い負荷の変動をグラフで追うため、カウンター hits_total の直近5分にある最後の2点だけから毎秒の増加率を求めたい。",
+        "choices": [
+          "rate(hits_total[5m])",
+          "idelta(hits_total[5m])",
+          "irate(hits_total[5m])",
+          "increase(hits_total[5m])"
+        ],
+        "correct": 2,
+        "reasons": [
+          "範囲全体に対する平均増加率を求めます。",
+          "最後の2点の差であり、毎秒への換算は行いません。",
+          "末尾の2点を使い、カウンターのリセットを考慮した毎秒の増加率を返します。",
+          "区間全体の増加量を返します。"
+        ],
+        "reference": "https://prometheus.io/docs/prometheus/latest/querying/functions/"
+      },
+      {
+        "number": 72,
+        "category": "PromQL",
+        "prompt": "機器ごとの測定値が直近15分に一度でも届けば、その機器の系列に値1を返したい。観測値が0でも受信とみなす。どの式が合うか。",
+        "choices": [
+          "count_over_time(sensor_value[15m])",
+          "max_over_time(sensor_value[15m])",
+          "absent_over_time(sensor_value[15m])",
+          "present_over_time(sensor_value[15m])"
+        ],
+        "correct": 3,
+        "reasons": [
+          "受信が複数回なら1より大きくなります。",
+          "最大の観測値であり、0だけなら0です。",
+          "入力にサンプルがない場合を調べる関数です。",
+          "範囲内にサンプルが存在する各系列に1を返します。"
+        ],
+        "reference": "https://prometheus.io/docs/prometheus/latest/querying/functions/"
+      },
+      {
+        "number": 73,
+        "category": "PromQL",
+        "prompt": "配送時間の秒数を表すゲージ delay_seconds に値2、9、4の3点がある。last_over_time でこの範囲を評価すると何が返るか。",
+        "choices": [
+          "9",
+          "4",
+          "3",
+          "5"
+        ],
+        "correct": 1,
+        "reasons": [
+          "最大値であり、最新の値ではありません。",
+          "時間順で最後にある観測値を選びます。",
+          "範囲内のサンプル数です。",
+          "3点の平均値です。"
+        ],
+        "reference": "https://prometheus.io/docs/prometheus/latest/querying/operators/"
+      },
+      {
+        "number": 74,
+        "category": "計装とエクスポーター",
+        "prompt": "社内の注文処理では、失敗した回数しか記録していない。注文量が変動しても失敗率を比較できるようにするには、何を追加するか。",
+        "choices": [
+          "失敗した要求の最大処理時間",
+          "担当サーバーの台数",
+          "同じ対象範囲で成功と失敗を含む試行総数",
+          "最後に失敗した時刻"
+        ],
+        "correct": 2,
+        "reasons": [
+          "失敗時の遅さは分かりますが、試行の総数は分かりません。",
+          "一台当たりの失敗数と試行当たりの失敗率は異なります。",
+          "同じ期間の失敗数を全試行数で割るための分母が得られます。",
+          "新しさは分かっても割合は計算できません。"
+        ],
+        "reference": "https://prometheus.io/docs/practices/instrumentation/"
+      },
+      {
+        "number": 75,
+        "category": "計装とエクスポーター",
+        "prompt": "夜間集計の最終成功からの経過時間を表示したい。アプリ側で毎秒増やす更新処理が止まっても、照会時に正しい経過時間を計算できる設計はどれか。",
+        "choices": [
+          "成功した時点の Unix 秒をゲージに保存する",
+          "成功後の秒数を毎秒1ずつ増やす",
+          "集計処理の実行秒数を保存する",
+          "成功回数だけを保存する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "成功時刻が保持されていれば、照会時に現在時刻との差を求められます。",
+          "増加処理が停止すると値が古いままになります。",
+          "処理の長さと成功した時刻は異なります。",
+          "合計回数から最後の成功時刻は分かりません。"
+        ],
+        "reference": "https://prometheus.io/docs/practices/instrumentation/"
+      },
+      {
+        "number": 76,
+        "category": "計装とエクスポーター",
+        "prompt": "従来型ヒストグラムで、応答時間が0.25秒以下だった件数を補間せずに集計したい。計装時にどのようなバケット境界を用意するか。",
+        "choices": [
+          "0.2秒と0.3秒だけで0.25秒を挟む",
+          "上限が0.24秒の境界までしか設けない",
+          "正の無限大の境界だけにする",
+          "上限が0.25秒の境界を含める"
+        ],
+        "correct": 3,
+        "reasons": [
+          "二つの境界の間でどう分布したかは分かりません。",
+          "0.24秒を超えて0.25秒以下の観測を区別できません。",
+          "全観測数しか分かりません。",
+          "その累積バケットを使えば、しきい値以下の観測を直接数えられます。"
+        ],
+        "reference": "https://prometheus.io/docs/practices/histograms/"
+      },
+      {
+        "number": 77,
+        "category": "計装とエクスポーター",
+        "prompt": "短命な集計から Pushgateway に結果を送る際、実行ごとの識別子でグループを増やし続けた。古い実行の結果も収集され続ける原因はどれか。",
+        "choices": [
+          "送信元の終了と同時に必ず削除される",
+          "収集に成功すると必ず一度で消える",
+          "グラフの期間が自動で延長される",
+          "送信元が終了しても保存済みのグループは自動では消えない"
+        ],
+        "correct": 3,
+        "reasons": [
+          "送信元と保存済みメトリクスの寿命は連動しません。",
+          "取得は読み取りであり、結果を消費して取り除く方式ではありません。",
+          "表示期間はゲートウェイが公開する系列を変更しません。",
+          "安定したグループキーの利用や不要なグループの削除管理が必要です。"
+        ],
+        "reference": "https://prometheus.io/docs/practices/pushing/"
+      },
+      {
+        "number": 78,
+        "category": "アラートとダッシュボード",
+        "prompt": "Alertmanager の最上位の経路に共通の通知先を指定し、子経路には店舗ごとの条件を設定した。どの子経路にも一致しないアラートは、ほかの抑制条件がなければどこで扱われるか。",
+        "choices": [
+          "必ず最初の子経路",
+          "最上位の経路の共通通知先",
+          "すべての子経路",
+          "通知先なしとして破棄"
+        ],
+        "correct": 1,
+        "reasons": [
+          "先頭でも条件に一致する必要があります。",
+          "子に一致しなければ現在の経路で処理されます。",
+          "条件に一致しない子には一斉配信されません。",
+          "親の経路に通知先があります。"
+        ],
+        "reference": "https://prometheus.io/docs/alerting/latest/configuration/"
+      },
+      {
+        "number": 79,
+        "category": "アラートとダッシュボード",
+        "prompt": "アラートルールの条件は成立したが、指定した継続時間にはまだ達していない。Prometheus の ALERTS 系列で、この状態を表す alertstate の値はどれか。",
+        "choices": [
+          "firing",
+          "silenced",
+          "pending",
+          "resolved"
+        ],
+        "correct": 2,
+        "reasons": [
+          "継続条件を満たして発火した段階です。",
+          "通知の抑制に関する概念で、ルールの待機状態ではありません。",
+          "条件が成立して発火を待っている段階です。",
+          "条件が解消された場合を指し、成立中の待機とは異なります。"
+        ],
+        "reference": "https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/"
+      },
+      {
+        "number": 80,
+        "category": "アラートとダッシュボード",
+        "prompt": "監視基盤の停止で、障害時に通知が届かない事態を検知したい。監視対象から担当者の通知経路までをまとめて点検する考え方はどれか。",
+        "choices": [
+          "定期的な確認用信号が通知経路を通って届くことを独立した仕組みで確認する",
+          "監視サーバー自身の CPU だけを記録する",
+          "通知先の設定ファイルが存在するかだけを見る",
+          "ダッシュボードの色を変更する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "経路の途中で信号が止まれば、外側から未着を検知できます。",
+          "そのサーバーが止まると自身の記録だけでは通知できません。",
+          "実際に通知が配信されるかまでは分かりません。",
+          "経路が動いているかを検査できません。"
+        ],
+        "reference": "https://prometheus.io/docs/practices/alerting/"
       }
     ]
   }
