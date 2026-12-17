@@ -1520,6 +1520,386 @@ window.itzukanIpaEditions = {
           "過去のクエリごとの処理量は分かりません。"
         ],
         "reference": "https://docs.cloud.google.com/bigquery/docs/information-schema-jobs"
+      },
+      {
+        "number": 81,
+        "category": "データ準備と取り込み",
+        "prompt": "BigQuery の売上表には店舗ごとに1行あり、1月、2月、3月の売上が別々の列に入っています。欠損値はありません。店舗ごとに3行の「店舗・月・売上」に整える専用の演算子は？",
+        "choices": [
+          "PIVOT",
+          "UNPIVOT",
+          "DISTINCT",
+          "ORDER BY"
+        ],
+        "correct": 1,
+        "reasons": [
+          "行の値を複数の列に広げる逆向きの操作です。",
+          "月別の列を行に変換し、列名に対応する月と売上額を対にできます。",
+          "重複する行を取り除く操作です。",
+          "行の順番を変えても列の構成は変わりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#unpivot_operator"
+      },
+      {
+        "number": 82,
+        "category": "データ準備と取り込み",
+        "prompt": "BigQuery で商品コード「A-20-B」から、すべてのハイフンだけを取り除いて「A20B」にしたい。使う処理は？",
+        "choices": [
+          "TRIM で両端のハイフンを除去",
+          "LEFT で先頭4文字を取得",
+          "LOWER で小文字化",
+          "REPLACE でハイフンを空文字に置換"
+        ],
+        "correct": 3,
+        "reasons": [
+          "途中の記号は残ります。",
+          "A-20 になり末尾の B が失われます。",
+          "文字の大小が変わるだけです。",
+          "途中にあるものも含めて全て置き換えます。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/string_functions"
+      },
+      {
+        "number": 83,
+        "category": "データ準備と取り込み",
+        "prompt": "返品データの空欄は空文字で、未入力を示す NULL に統一したい。理由が書いてある行はそのまま残します。BigQuery で使う式は？",
+        "choices": [
+          "NULLIF(理由, '')",
+          "IFNULL(理由, '')",
+          "理由 IS NULL",
+          "LENGTH(理由)"
+        ],
+        "correct": 0,
+        "reasons": [
+          "空文字と一致した場合だけ NULL を返します。",
+          "逆に NULL を空文字にします。",
+          "真偽値になり理由の本文が残りません。",
+          "文字数になり本文を失います。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/conditional_expressions"
+      },
+      {
+        "number": 84,
+        "category": "データ準備と取り込み",
+        "prompt": "仕入先から届くファイルはタブ区切りで、商品名にカンマを含みます。BigQuery の CSV 取り込みで列を正しく分ける設定は？",
+        "choices": [
+          "区切り文字をカンマにする",
+          "先頭行を1行飛ばす",
+          "フィールド区切り文字をタブにする",
+          "引用符の設定だけを外す"
+        ],
+        "correct": 2,
+        "reasons": [
+          "商品名の途中が境界になります。",
+          "見出しを除いても区切りは変わりません。",
+          "実際の列境界だけで分割できます。",
+          "タブを区切り文字として指定できていません。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-csv"
+      },
+      {
+        "number": 85,
+        "category": "データ準備と取り込み",
+        "prompt": "BigQuery で文字列「1,250.75」を小数部まで正確な NUMERIC に変えたい。桁区切りを含む文字列をそのまま受け取れる関数は？",
+        "choices": [
+          "CAST で INT64 に変換",
+          "FORMAT",
+          "PARSE_NUMERIC",
+          "PARSE_DATE"
+        ],
+        "correct": 2,
+        "reasons": [
+          "整数型では小数部を保持できません。",
+          "書式を指定して文字列を作る処理です。",
+          "整数部に桁区切りのカンマを含む文字列を解析できます。",
+          "日付として解析する関数です。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/conversion_functions"
+      },
+      {
+        "number": 86,
+        "category": "データ準備と取り込み",
+        "prompt": "売上日が DATE 型で、毎月の集計キーも DATE 型にします。2026年5月のどの日も5月1日にそろえる式は？",
+        "choices": [
+          "DATE_TRUNC(売上日, MONTH)",
+          "EXTRACT(MONTH FROM 売上日)",
+          "LAST_DAY(売上日)",
+          "DATE_TRUNC(売上日, YEAR)"
+        ],
+        "correct": 0,
+        "reasons": [
+          "その月の初日にそろえ、年も保持します。",
+          "月番号だけになり年が消えます。",
+          "月末の5月31日になります。",
+          "年初の1月1日になります。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/date_functions"
+      },
+      {
+        "number": 87,
+        "category": "データ分析",
+        "prompt": "注文1件につき1行の表で、配送状態が順に「済」「未」「済」、最後の1行は NULL です。BigQuery の COUNTIF(配送状態 = '済') はいくつ？",
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 1,
+        "reasons": [
+          "同じ状態でも別々の行を数えます。",
+          "条件が真になる2行だけを数えます。",
+          "未配送の行は真になりません。",
+          "全行を数えるのは COUNT(*) です。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions"
+      },
+      {
+        "number": 88,
+        "category": "データ分析",
+        "prompt": "日付順に1日1行で売上が10、20、60と続きます。ウィンドウ関数の AVG で直前1行から現在行までを対象とすると、3日目の値は？",
+        "choices": [
+          "30",
+          "60",
+          "80",
+          "40"
+        ],
+        "correct": 3,
+        "reasons": [
+          "3日分すべての平均です。",
+          "当日だけの値です。",
+          "対象2日分の合計で、平均ではありません。",
+          "2日目と3日目の合計80を2で割ります。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls"
+      },
+      {
+        "number": 89,
+        "category": "データ分析",
+        "prompt": "BigQuery で会員ごとに購入額の高い順に ROW_NUMBER を付けました。同じ SELECT 内でこの計算結果を使い、各会員の上位2行だけに絞る句は？",
+        "choices": [
+          "QUALIFY",
+          "WHERE",
+          "LIMIT 2",
+          "ORDER BY"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ウィンドウ関数の結果で行を絞れます。",
+          "行番号の計算より前に評価されます。",
+          "全会員合わせて2行になります。",
+          "並び替えるだけで行数は変わりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax"
+      },
+      {
+        "number": 90,
+        "category": "データ分析",
+        "prompt": "BigQuery ML で返品を陽性とします。実際の返品50件中40件を検出し、返品と予測したのは計100件でした。再現率は？",
+        "choices": [
+          "40%",
+          "80%",
+          "20%",
+          "60%"
+        ],
+        "correct": 1,
+        "reasons": [
+          "予測した100件を分母にする適合率です。",
+          "実際の返品50件を分母にして40件を割ります。",
+          "見逃した10件の割合です。",
+          "返品と予測した中で外れた割合です。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-evaluate"
+      },
+      {
+        "number": 91,
+        "category": "データ分析",
+        "prompt": "BigQuery ML で日別来客数の ARIMA_PLUS モデルを学習済みです。翌週7日分の予測値と予測区間を表で取り出す関数は？",
+        "choices": [
+          "ML.EVALUATE",
+          "ML.TRAINING_INFO",
+          "ML.FEATURE_INFO",
+          "ML.FORECAST"
+        ],
+        "correct": 3,
+        "reasons": [
+          "モデルの評価指標を確認します。",
+          "学習過程の情報を返します。",
+          "入力特徴量の統計を確認します。",
+          "予測期間を7にして日別の予測値と区間を取得できます。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-forecast"
+      },
+      {
+        "number": 92,
+        "category": "パイプライン管理",
+        "prompt": "Dataform で顧客表を更新するたび、会員番号に NULL があれば検査を失敗させたい。重複は許します。使う組み込みの検査は？",
+        "choices": [
+          "uniqueKey",
+          "行数が1以上かの確認",
+          "nonNull",
+          "番号の昇順ソート"
+        ],
+        "correct": 2,
+        "reasons": [
+          "重複も違反になるので条件が違います。",
+          "行があっても番号が欠ける場合があります。",
+          "指定列の NULL を検出できます。",
+          "並び替えても検査は失敗しません。"
+        ],
+        "reference": "https://docs.cloud.google.com/dataform/docs/assertions"
+      },
+      {
+        "number": 93,
+        "category": "パイプライン管理",
+        "prompt": "日次の BigQuery スケジュール クエリを翌月に再実行します。処理した日ではなく、元の予定日時を UTC の TIMESTAMP として取得するパラメータは？",
+        "choices": [
+          "@run_date",
+          "CURRENT_TIMESTAMP()",
+          "CURRENT_DATE()",
+          "@run_time"
+        ],
+        "correct": 3,
+        "reasons": [
+          "日付だけで時刻を保持しません。",
+          "実際にクエリを開始した時刻です。",
+          "実際の処理日であり時刻も含みません。",
+          "実行予定時刻を表すため、遅れて処理しても予定時刻を参照できます。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/scheduling-queries"
+      },
+      {
+        "number": 94,
+        "category": "パイプライン管理",
+        "prompt": "Pub/Sub の注文メッセージには属性 region があり、本文には金額が入っています。新規の関西用サブスクリプションで配信前に直接絞れる条件は？",
+        "choices": [
+          "本文の金額が1万円以上",
+          "本文の合計金額が昨日より多い",
+          "属性 region が関西と一致",
+          "顧客台帳の住所が大阪府"
+        ],
+        "correct": 2,
+        "reasons": [
+          "本文の値はこのフィルタから参照できません。",
+          "本文の読み取りと期間集計が必要です。",
+          "サブスクリプションのフィルタはメッセージ属性を参照できます。",
+          "外部台帳との照合は行いません。"
+        ],
+        "reference": "https://docs.cloud.google.com/pubsub/docs/subscription-message-filter"
+      },
+      {
+        "number": 95,
+        "category": "パイプライン管理",
+        "prompt": "Dataflow のストリーミング処理で、最も長く処理を待っているデータが何秒遅れているか知りたい。まず見る指標は？",
+        "choices": [
+          "ワーカー数",
+          "システム レイテンシ",
+          "毎秒の出力件数",
+          "CPU 使用率"
+        ],
+        "correct": 1,
+        "reasons": [
+          "処理資源の数で待ち時間ではありません。",
+          "処理中や待機中の要素がどれだけ長く滞留しているかを示します。",
+          "処理量が同じでも滞留時間は変わります。",
+          "計算負荷から最長の遅れは直接読めません。"
+        ],
+        "reference": "https://docs.cloud.google.com/dataflow/docs/guides/using-monitoring-intf"
+      },
+      {
+        "number": 96,
+        "category": "データ管理",
+        "prompt": "BigQuery のデータセットに部門コードをキーと値で付け、管理画面で部門別に絞りたい。権限は変えません。何を使いますか？",
+        "choices": [
+          "ラベル",
+          "パーティション",
+          "クラスタリング",
+          "行アクセスポリシー"
+        ],
+        "correct": 0,
+        "reasons": [
+          "管理用のキーと値でリソースを分類できます。",
+          "テーブル内部のデータを分割します。",
+          "列の値に基づきデータを整理します。",
+          "閲覧できる行の制御に使います。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/labels-intro"
+      },
+      {
+        "number": 97,
+        "category": "データ管理",
+        "prompt": "BigQuery の既存の売上表に「返品分は翌日反映」と利用者向けの注記を残します。表の詳細から読めて、行や列を増やさない方法は？",
+        "choices": [
+          "注記用に1行追加する",
+          "注記列を追加する",
+          "テーブルの説明を更新する",
+          "自分のクエリにコメントを書く"
+        ],
+        "correct": 2,
+        "reasons": [
+          "売上件数の集計に混入します。",
+          "スキーマの変更が必要です。",
+          "表の用途や注意点をメタデータとして残せます。",
+          "表の詳細を見ても共有されません。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/managing-tables"
+      },
+      {
+        "number": 98,
+        "category": "データ管理",
+        "prompt": "Cloud Storage に分析用ファイルを置きます。保存地域は東京リージョンだけと指定されています。適切なロケーションは？",
+        "choices": [
+          "東京と大阪のデュアルリージョン",
+          "東京の単一リージョン asia-northeast1",
+          "ASIA マルチリージョン",
+          "大阪の単一リージョン asia-northeast2"
+        ],
+        "correct": 1,
+        "reasons": [
+          "大阪にも保存されます。",
+          "指定された地域内に保存できます。",
+          "東京だけに限定できません。",
+          "指定先が異なります。"
+        ],
+        "reference": "https://docs.cloud.google.com/storage/docs/locations"
+      },
+      {
+        "number": 99,
+        "category": "データ管理",
+        "prompt": "BigQuery で担当者は売上列を読めますが、原価列は許可された経理担当だけが読めるようにします。同じ表の列単位で制御するには？",
+        "choices": [
+          "原価列にポリシータグを付けて列レベルのアクセス制御を有効化",
+          "原価列の説明に社外秘と記載",
+          "日付で行を制限",
+          "原価でクラスタリング"
+        ],
+        "correct": 0,
+        "reasons": [
+          "表の読み取り権限に加え対象列の権限を確認できます。",
+          "注意書きだけでは閲覧を制限できません。",
+          "同じ行の売上と原価を区別できません。",
+          "データ配置が変わるだけです。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/column-level-security-intro"
+      },
+      {
+        "number": 100,
+        "category": "データ管理",
+        "prompt": "BigQuery の作業用データセットで、今後作る表は個別指定がない限り作成から14日で削除したい。既存表の期限は変えません。設定は？",
+        "choices": [
+          "すべての既存表に14日の期限を設定",
+          "日別パーティションの期限を14日にする",
+          "データセット全体を14日後に削除",
+          "データセットの既定のテーブル有効期限を14日にする"
+        ],
+        "correct": 3,
+        "reasons": [
+          "変更対象が逆です。",
+          "表そのものの期限ではなく、非分割表にも使えません。",
+          "既存表まで削除され、各表の作成日も考慮できません。",
+          "新しい表に適用され、既存表の期限は変わりません。"
+        ],
+        "reference": "https://docs.cloud.google.com/bigquery/docs/managing-datasets"
       }
     ]
   }
