@@ -1520,6 +1520,386 @@ window.itzukanIpaEditions = {
           "Pod の優先度を定義します。"
         ],
         "reference": "https://kubernetes.io/docs/concepts/architecture/leases/"
+      },
+      {
+        "number": 81,
+        "category": "Kubernetesの基礎",
+        "prompt": "同じテンプレートから起動する複数の Pod で、各アプリのログに自身の Pod 名を付けたい。アプリから API サーバーを呼び出さず、起動時の環境変数に名前を渡す仕組みはどれか。",
+        "choices": [
+          "全 Pod 共通の ConfigMap に固定値を書く",
+          "Service のポートを参照する",
+          "Downward API で metadata.name を参照する",
+          "イメージのタグを読み取る"
+        ],
+        "correct": 2,
+        "reasons": [
+          "同じ固定値ではレプリカごとの名前を表せません。",
+          "ポートは接続先の番号です。",
+          "fieldRef で自身の Pod 名を環境変数に渡せます。",
+          "同じイメージから起動した Pod は同じタグを使えます。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/pods/downward-api/"
+      },
+      {
+        "number": 82,
+        "category": "Kubernetesの基礎",
+        "prompt": "新しい店名を ConfigMap に保存したが、環境変数として読み込んだ既存の Pod では表示が古い。設定を起動時に読むアプリで、新しい値を反映するにはどうするか。",
+        "choices": [
+          "DNS の更新を待つ",
+          "Service のポートを変える",
+          "ファイルの再同期だけを待つ",
+          "対象の Pod を新しく起動し直す"
+        ],
+        "correct": 3,
+        "reasons": [
+          "名前解決の変更は環境変数に影響しません。",
+          "通信先の設定は店名の読み込みとは無関係です。",
+          "環境変数はマウントしたファイルと異なり自動更新されません。",
+          "新しい Pod の起動時に更新済みの値が環境変数に渡されます。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/configuration/configmap/"
+      },
+      {
+        "number": 83,
+        "category": "コンテナオーケストレーション",
+        "prompt": "社内の予約 Service には名前付きの TCP ポートがある。クライアントが DNS から接続先のホスト名とポート番号をまとめて取得するにはどのレコードを使うか。",
+        "choices": [
+          "SRV",
+          "A",
+          "AAAA",
+          "CNAME"
+        ],
+        "correct": 0,
+        "reasons": [
+          "名前付きポートのサービス情報として接続先とポート番号が得られます。",
+          "IPv4 アドレスを返し、ポート番号は含みません。",
+          "IPv6 アドレスを返し、ポート番号は含みません。",
+          "別名と正式名の対応を示し、ポート番号は指定しません。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/"
+      },
+      {
+        "number": 84,
+        "category": "クラウドネイティブアプリケーションの配信",
+        "prompt": "店舗ごとのノードで動く DaemonSet のテンプレートを変更した。更新方式が OnDelete で、既存 Pod は正常に動き続けている。テンプレート変更だけで何が起きるか。",
+        "choices": [
+          "全 Pod が同時に入れ替わる",
+          "既存 Pod は残り、置き換え時に新版が使われる",
+          "各ノードで順に自動更新される",
+          "稼働中のコンテナのイメージだけが即時に変わる"
+        ],
+        "correct": 1,
+        "reasons": [
+          "テンプレート変更だけで一斉に削除されません。",
+          "OnDelete では既存 Pod の削除後に作られる代替 Pod に変更が反映されます。",
+          "自動で段階的に更新するのは RollingUpdate です。",
+          "稼働中のプロセスが新しいイメージに切り替わるわけではありません。"
+        ],
+        "reference": "https://kubernetes.io/docs/tasks/manage-daemon/update-daemon-set/"
+      },
+      {
+        "number": 85,
+        "category": "Kubernetesの基礎",
+        "prompt": "棚卸しのたびに新しい Job を API から個別に作成する。名前に stock- という接頭辞を付け、後ろの文字列はサーバーに生成させたい。どう指定するか。",
+        "choices": [
+          "name を常に stock にする",
+          "ラベルに stock- を設定する",
+          "Namespace の名前を stock にする",
+          "name を省き generateName に stock- を指定する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "同じ名前の Job が残っていると新規作成が競合します。",
+          "ラベルは名前を生成する指定ではありません。",
+          "所属先を変えても Job の名前に接頭辞は付きません。",
+          "指定した接頭辞にサーバーが接尾辞を付けて名前を生成します。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/overview/working-with-objects/names/"
+      },
+      {
+        "number": 86,
+        "category": "Kubernetesの基礎",
+        "prompt": "新しいクラスターで、Kubernetes のシステムが作るオブジェクト用に用意されている標準の Namespace を確認したい。どれか。",
+        "choices": [
+          "kube-system",
+          "default",
+          "kube-node-lease",
+          "kube-public"
+        ],
+        "correct": 0,
+        "reasons": [
+          "システム用オブジェクトのための名前空間です。",
+          "別の名前空間を指定しない利用者向けの初期の所属先です。",
+          "ノードの稼働確認に使う Lease を収めます。",
+          "クラスターで公開する情報などを置く用途が想定されています。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/"
+      },
+      {
+        "number": 87,
+        "category": "Kubernetesの基礎",
+        "prompt": "一つの Pod で、常駐する二つの通常コンテナが CPU をそれぞれ 250m と 0.5 要求する。ほかのコンテナも追加負荷もない。CPU リクエストの合計はどれか。",
+        "choices": [
+          "250.5m",
+          "750m",
+          "500m",
+          "1250m"
+        ],
+        "correct": 1,
+        "reasons": [
+          "0.5 CPU を 0.5m として加えています。",
+          "CPU の 0.5 は 500m です。250m を加えると 750m になります。",
+          "大きい方だけでなく、同時に動く二つの要求量を合計します。",
+          "250m に 1 CPU を加えた値で、二つ目の要求量を過大に見積もっています。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/"
+      },
+      {
+        "number": 88,
+        "category": "Kubernetesの基礎",
+        "prompt": "既定の OrderedReady を使う StatefulSet を0から3レプリカへ拡張した。最初の Pod は Running だが Ready になっていない。次の Pod の作成はどうなるか。",
+        "choices": [
+          "Running だけで次の Pod が作られる",
+          "残りの二つも直ちに並行作成される",
+          "最初の Pod が Ready になるまで待つ",
+          "最初の Pod が正常終了するまで待つ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "起動していても準備完了条件が満たされていません。",
+          "並行作成は Parallel の場合の挙動です。",
+          "通常の順序付き作成では、先行する Pod の稼働と準備完了が必要です。",
+          "常駐処理の準備完了とバッチ処理の終了は別です。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/"
+      },
+      {
+        "number": 89,
+        "category": "Kubernetesの基礎",
+        "prompt": "地域別の集計を一つの Job で4分割する。各 Pod が0から3までの担当番号で入力を選び、すべての番号で成功したら完了させたい。",
+        "choices": [
+          "NonIndexed で成功数だけを4にする",
+          "parallelism を4にするだけ",
+          "completions を4にして Indexed を使う",
+          "backoffLimit を4にするだけ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "どの担当番号が完了したかを区別できません。",
+          "並列度を決めても担当番号ごとの完了条件は定義されません。",
+          "各完了インデックスに対して成功を追跡できます。再試行に備えて処理の重複には配慮します。",
+          "再試行の制限であり、入力の分割数ではありません。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/job/"
+      },
+      {
+        "number": 90,
+        "category": "Kubernetesの基礎",
+        "prompt": "通常の Pod 終了時に、アプリが処理中の注文を書き終えるための猶予を既定より長くしたい。Pod のどの指定を見直すか。",
+        "choices": [
+          "initialDelaySeconds",
+          "periodSeconds",
+          "activeDeadlineSeconds",
+          "terminationGracePeriodSeconds"
+        ],
+        "correct": 3,
+        "reasons": [
+          "コンテナ起動後、プローブを始めるまでの待ち時間です。",
+          "プローブの実行間隔です。",
+          "処理を実行できる期限で、終了処理専用の猶予ではありません。",
+          "正常に終了するための猶予を秒単位で設定します。処理の成功自体は保証しません。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/"
+      },
+      {
+        "number": 91,
+        "category": "Kubernetesの基礎",
+        "prompt": "集計 Job でログ転送用コンテナをアプリより先に起動し、アプリと並行して動かしたい。転送処理の常駐で Job の完了を妨げないネイティブサイドカーの指定はどれか。",
+        "choices": [
+          "initContainers 内の転送役に restartPolicy の Always を指定",
+          "通常の初期化コンテナとして常駐させる",
+          "通常のアプリコンテナとして終了せず動かす",
+          "Job の Pod 全体に Always を指定"
+        ],
+        "correct": 0,
+        "reasons": [
+          "再起動可能な初期化コンテナとして動き、主処理終了後の Job 完了を妨げません。",
+          "通常の初期化コンテナは終了しないと次の段階へ進めません。",
+          "常駐する通常コンテナが残れば Pod の正常終了を待ち続けます。",
+          "Job の Pod 全体に許される再起動方針は Never または OnFailure です。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/"
+      },
+      {
+        "number": 92,
+        "category": "コンテナオーケストレーション",
+        "prompt": "一つのアプリが、同じ Namespace の ConfigMap の設定と Secret の証明書を一つのマウント先で別ファイルとして読む。コピー処理を追加せず、複数の入力元を一つにまとめるボリュームはどれか。",
+        "choices": [
+          "emptyDir",
+          "projected",
+          "hostPath",
+          "downwardAPI 単独"
+        ],
+        "correct": 1,
+        "reasons": [
+          "初期状態は空で、指定した二つの入力元を自動で集めません。",
+          "複数の対応する入力元を一つのディレクトリに投影できます。",
+          "特定のノード上のパスを参照するものです。",
+          "Pod の情報を渡す用途で、指定した二種類のオブジェクトはまとめられません。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/storage/volumes/"
+      },
+      {
+        "number": 93,
+        "category": "コンテナオーケストレーション",
+        "prompt": "ゾーンごとに利用可能なディスクが異なる。対応するプロビジョナーで、利用する Pod の配置条件を考慮してからディスクを作成したい。StorageClass の volumeBindingMode はどれか。",
+        "choices": [
+          "Immediate",
+          "WaitForFirstConsumer",
+          "Retain",
+          "ReadWriteOnce"
+        ],
+        "correct": 1,
+        "reasons": [
+          "要求時点で処理するため、将来の Pod の配置条件を考慮できない場合があります。",
+          "利用する Pod が現れるまでバインドや動的な作成を遅らせます。",
+          "使用後のボリュームの回収方針です。",
+          "マウントのアクセスモードであり、作成時期の指定ではありません。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/storage/storage-classes/"
+      },
+      {
+        "number": 94,
+        "category": "コンテナオーケストレーション",
+        "prompt": "同じ送信元 IP から Service に来る通信を、一定時間、可能な範囲で同じバックエンド Pod に振り分けたい。どの設定が直接対応するか。",
+        "choices": [
+          "sessionAffinity を ClientIP にする",
+          "sessionAffinity を None にする",
+          "targetPort に名前を使う",
+          "Service のセレクターにアプリ名を指定するだけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "クライアント IP に基づいて接続先を選びます。Pod 障害時まで固定する保証はありません。",
+          "送信元に基づく固定を無効にします。",
+          "宛先ポートの指定方法を変えても振り分けの固定にはなりません。",
+          "候補の Pod は絞れますが、複数候補の中から送信元別に固定できません。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/service/"
+      },
+      {
+        "number": 95,
+        "category": "コンテナオーケストレーション",
+        "prompt": "保守対象のノードには通常のアプリ Pod が稼働中で、該当する toleration はない。新規配置を抑え、既存の対象 Pod も退避させるテイントの効果はどれか。",
+        "choices": [
+          "NoSchedule",
+          "PreferNoSchedule",
+          "NoExecute に対して無期限の toleration を全 Pod に付ける",
+          "NoExecute"
+        ],
+        "correct": 3,
+        "reasons": [
+          "新規のスケジューリングを制限しますが、既存 Pod の退避までは行いません。",
+          "配置をできるだけ避ける緩やかな条件です。",
+          "対象 Pod がテイントを許容するため、この理由では退避しません。",
+          "許容しない既存 Pod を退避対象にし、新たな配置も制限します。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/"
+      },
+      {
+        "number": 96,
+        "category": "コンテナオーケストレーション",
+        "prompt": "急ぎの集計 Pod を待ち行列で優先したいが、実行中の低優先度 Pod を追い出してまでは配置したくない。どの設計が合うか。",
+        "choices": [
+          "高い優先度で PreemptLowerPriority を使う",
+          "通常より低い優先度にする",
+          "高い優先度の PriorityClass で preemptionPolicy を Never にする",
+          "CPU の要求量だけを増やす"
+        ],
+        "correct": 2,
+        "reasons": [
+          "低優先度 Pod の先取りが可能になります。",
+          "待ち行列で優先する目的に反します。",
+          "待ち行列では優先されますが、空きができるまでほかの Pod を先取りしません。",
+          "必要資源が増えるだけで、待ち行列での優先度は上がりません。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/"
+      },
+      {
+        "number": 97,
+        "category": "クラウドネイティブアプリケーションの配信",
+        "prompt": "Deployment の更新中に Available が True になった。旧版の Pod が一部残っていても成り立つこの条件から、直接読み取れることはどれか。",
+        "choices": [
+          "全 Pod が新版に置き換わった",
+          "旧版の履歴が削除された",
+          "必要最低限の可用性を満たしている",
+          "すべての利用者の要求が成功した"
+        ],
+        "correct": 2,
+        "reasons": [
+          "旧版が可用性に寄与している場合もあり、更新完了には別の確認が必要です。",
+          "履歴保持数を表す条件ではありません。",
+          "更新戦略を踏まえた最低限の利用可能数を確保しています。",
+          "利用可能数だけでは個々のリクエストの結果は分かりません。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+      },
+      {
+        "number": 98,
+        "category": "クラウドネイティブアプリケーションの配信",
+        "prompt": "通し番号が0〜4の StatefulSet で RollingUpdate の partition を3にしてテンプレートを更新した。正常に更新が進んだ後、新版になる番号はどれか。",
+        "choices": [
+          "0と1と2",
+          "4だけ",
+          "0から4のすべて",
+          "3と4"
+        ],
+        "correct": 3,
+        "reasons": [
+          "境界未満の Pod は旧版を維持します。",
+          "境界と同じ3も対象に含みます。",
+          "境界を設けているため、一部の Pod に更新が限定されます。",
+          "指定した境界以上の番号が更新対象です。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/"
+      },
+      {
+        "number": 99,
+        "category": "クラウドネイティブアーキテクチャ",
+        "prompt": "繁忙期に Pod の希望数を増やしたところ、CPU の要求量を満たせるノードがなく、複数の Pod が配置待ちになった。対応環境で計算資源を自動的に追加する仕組みはどれか。",
+        "choices": [
+          "HorizontalPodAutoscaler だけ",
+          "ノードのオートスケーリング",
+          "Service の負荷分散",
+          "PodDisruptionBudget"
+        ],
+        "correct": 1,
+        "reasons": [
+          "Pod 数を調整する機能で、ノードを増やす役割はありません。",
+          "配置できない Pod の要求に応じてノードを追加できます。基盤の上限などには依存します。",
+          "稼働先に通信を分けますが、計算資源は増えません。",
+          "計画的な退避を制限する仕組みです。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/cluster-administration/node-autoscaling/"
+      },
+      {
+        "number": 100,
+        "category": "クラウドネイティブアーキテクチャ",
+        "prompt": "所有者を削除する際、依存オブジェクトを連動して削除せず残す方針を選びたい。Kubernetes でこの扱いを表す用語はどれか。",
+        "choices": [
+          "Orphan",
+          "Foreground",
+          "Background",
+          "Retain のボリューム回収ポリシー"
+        ],
+        "correct": 0,
+        "reasons": [
+          "依存オブジェクトを残し、削除する所有者との関係を切り離します。",
+          "削除をブロックする依存オブジェクトの処理を待つ連鎖削除です。",
+          "所有者の削除後に依存オブジェクトの削除が進む方式です。",
+          "ストレージの回収方針であり、一般の所有関係の削除方式ではありません。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/architecture/garbage-collection/"
       }
     ]
   }
