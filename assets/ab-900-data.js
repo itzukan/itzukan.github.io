@@ -1520,6 +1520,386 @@ window.itzukanIpaEditions = {
           "集計単位を変えても契約方式は変わりません。"
         ],
         "reference": "https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-licensing"
+      },
+      {
+        "number": 81,
+        "category": "Microsoft 365サービスの基本機能と管理対象",
+        "prompt": "複数の拠点で同じ時間帯からTeamsの会議に参加できないという連絡がありました。Microsoftが把握している自社向けの障害と復旧状況を確認するには、Microsoft 365管理センターのどこを開く？",
+        "choices": [
+          "メッセージセンター",
+          "アクティブなユーザー",
+          "サービス正常性",
+          "利用状況レポート"
+        ],
+        "correct": 2,
+        "reasons": [
+          "機能変更の予定や事前対応の確認に使います。",
+          "個々の利用者のアカウントやライセンスを管理する場所です。",
+          "組織に影響する既知のインシデントや最新の対応状況を確認できます。",
+          "サービスの利用傾向を振り返るための情報で、現在の復旧状況を示す画面ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/view-service-health?view=o365-worldwide"
+      },
+      {
+        "number": 82,
+        "category": "Microsoft 365サービスの基本機能と管理対象",
+        "prompt": "総務のメンバーにまとめて社内リソースの利用権限を付けたい。メール配信や共同作業用サイトは不要です。権限管理を主目的とするグループは？",
+        "choices": [
+          "配布グループ",
+          "共有メールボックス",
+          "Microsoft 365グループ",
+          "セキュリティグループ"
+        ],
+        "correct": 3,
+        "reasons": [
+          "メールの一斉配信が目的です。",
+          "代表アドレスでの対応に使います。",
+          "共同作業用のサイトやメールボックスなども用意されます。",
+          "メンバーにリソースのアクセス権をまとめて割り当てる用途です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/microsoft-365/admin/create-groups/compare-groups"
+      },
+      {
+        "number": 83,
+        "category": "Microsoft 365サービスの基本機能と管理対象",
+        "prompt": "担当者は既に代表メールボックスを開けます。返信の差出人には担当者名を併記せず、代表アドレスだけを表示したい。追加する送信権限は？",
+        "choices": [
+          "Send As",
+          "Send on Behalf",
+          "Full Access",
+          "予定表の閲覧権限"
+        ],
+        "correct": 0,
+        "reasons": [
+          "代表メールボックス自身が送信したように表示します。",
+          "担当者が代理送信したことが差出人に表示されます。",
+          "内容を管理できますが、この権限だけでは送信できません。",
+          "メールの差出人は変更できません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/exchange/recipients-in-exchange-online/manage-permissions-for-recipients"
+      },
+      {
+        "number": 84,
+        "category": "Microsoft 365サービスの基本機能と管理対象",
+        "prompt": "部長のメールボックスを秘書が整理する。メールを開いてフォルダーを管理できればよく、送信は部長自身が行う。送信権限を含まない委任は？",
+        "choices": [
+          "Send Asだけ",
+          "Full Accessだけ",
+          "Send on Behalfだけ",
+          "Full AccessとSend As"
+        ],
+        "correct": 1,
+        "reasons": [
+          "差出人として送信する権限で、内容の整理はできません。",
+          "メールボックスを開き内容を管理できますが、送信権限は別に設定します。",
+          "代理送信のための権限です。",
+          "整理に不要な送信権限も付与します。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/exchange/recipients-in-exchange-online/manage-permissions-for-recipients"
+      },
+      {
+        "number": 85,
+        "category": "Microsoft 365サービスの基本機能と管理対象",
+        "prompt": "社内で開発したアプリのリダイレクトURIを管理する。テナントごとの利用者割り当てではなく、アプリの登録定義を編集する画面は？",
+        "choices": [
+          "エンタープライズアプリケーションのユーザー割り当て",
+          "Teamsの会議ポリシー",
+          "Microsoft Entraのアプリの登録",
+          "Exchangeのメールフロールール"
+        ],
+        "correct": 2,
+        "reasons": [
+          "テナント内での利用者を扱います。",
+          "会議中に使える機能を管理します。",
+          "アプリケーションオブジェクトの認証設定を管理します。",
+          "メールの取り扱いを決めます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals"
+      },
+      {
+        "number": 86,
+        "category": "Microsoft 365サービスの基本機能と管理対象",
+        "prompt": "研修担当者が開催するTeams会議で録画機能の利用可否を管理したい。管理者が確認するポリシーの種類は？",
+        "choices": [
+          "会議ポリシー",
+          "メッセージングポリシー",
+          "チャネルポリシー",
+          "アプリのセットアップポリシー"
+        ],
+        "correct": 0,
+        "reasons": [
+          "会議の録画などの機能を管理します。",
+          "チャットなどの機能が主な対象です。",
+          "チャネルの作成や共有などを管理します。",
+          "アプリのピン留めなどを扱います。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/microsoftteams/meeting-policies-overview"
+      },
+      {
+        "number": 87,
+        "category": "Microsoft 365サービスの基本機能と管理対象",
+        "prompt": "全社向けニュースを掲載するSharePointコミュニケーションサイトで権限設定も含めたサイト管理を任せる。既定グループのうちどれが適切？",
+        "choices": [
+          "メンバー",
+          "所有者",
+          "閲覧者",
+          "配布グループ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "通常はコンテンツの編集が中心です。",
+          "サイトのフルコントロールを持ち、アクセス許可などを管理できます。",
+          "ニュースを読むための権限です。",
+          "サイトの既定の管理グループではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/sharepoint/sharing-permissions-modern-experience"
+      },
+      {
+        "number": 88,
+        "category": "データ保護とガバナンス",
+        "prompt": "SharePointの移行直後、既存の閲覧権限は維持したまま、対象サイトが組織全体の検索やCopilotで見つかる範囲を一時的に抑えたい。どの機能が合う？",
+        "choices": [
+          "サイトの全閲覧権限を削除する",
+          "保持ポリシー",
+          "監査ログの検索",
+          "制限付きコンテンツ検出（Restricted Content Discovery）"
+        ],
+        "correct": 3,
+        "reasons": [
+          "従来どおり閲覧できる条件を満たしません。",
+          "保存や削除の期間を管理します。",
+          "過去の活動を調べても検出範囲は変わりません。",
+          "発見される範囲を抑え、既存のアクセス許可自体は変更しません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/sharepoint/restricted-content-discovery"
+      },
+      {
+        "number": 89,
+        "category": "データ保護とガバナンス",
+        "prompt": "管理者が共有範囲の広いSharePointサイトを特定した。業務上必要な共有かどうかを、各サイトの所有者にレポートを基に点検してもらいたい。使う機能は？",
+        "choices": [
+          "サイトアクセスレビュー",
+          "サイトの使用容量の確認",
+          "バージョン履歴",
+          "アプリの利用状況レポート"
+        ],
+        "correct": 0,
+        "reasons": [
+          "データアクセスガバナンスのレポートを基に所有者へ確認を依頼できます。",
+          "共有相手が適切かは判断できません。",
+          "ファイルの変更履歴でありレビュー依頼ではありません。",
+          "利用頻度とファイル共有の妥当性は別です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/sharepoint/site-access-review"
+      },
+      {
+        "number": 90,
+        "category": "データ保護とガバナンス",
+        "prompt": "Purviewのコンプライアンスマネージャーで改善措置を選んだ。実施責任を明確にし、対応状況をその措置にひも付けたい。次の操作は？",
+        "choices": [
+          "評価スコアを画像で保存する",
+          "改善措置に所有者を割り当てる",
+          "秘密度ラベルを新設する",
+          "監査記録の期間を絞る"
+        ],
+        "correct": 1,
+        "reasons": [
+          "担当者の割り当てにはなりません。",
+          "誰が対策を実施するかをその項目に記録できます。",
+          "文書分類と改善作業の分担は別です。",
+          "過去の操作を調べる機能です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/purview/compliance-manager-improvement-actions"
+      },
+      {
+        "number": 91,
+        "category": "データ保護とガバナンス",
+        "prompt": "機密情報の種類ごとに、該当するファイルがどのSharePointサイトに何件あるかを調べたい。必要な権限は付与済み。Purviewのどの画面を使う？",
+        "choices": [
+          "アクティビティエクスプローラー",
+          "コンプライアンスマネージャー",
+          "監査検索",
+          "コンテンツエクスプローラー"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ラベル変更などの活動を追う画面です。",
+          "規制への対応と改善措置を扱います。",
+          "操作履歴を調べるための機能です。",
+          "分類された項目の件数や場所をたどれます。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/purview/data-classification-content-explorer"
+      },
+      {
+        "number": 92,
+        "category": "データ保護とガバナンス",
+        "prompt": "研修記録を作成から3年間は保存し、期間終了後は自動削除したい。他の保持設定や保留はない。どの設定が要件を満たす？",
+        "choices": [
+          "3年間の保持だけを指定する",
+          "3年後の削除だけを指定する",
+          "3年間保持してから削除する",
+          "無期限に保持する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "期間後に残っている原本の自動削除を指定していません。",
+          "途中で削除された場合の3年間の保全を保証しません。",
+          "保存期間中の保全と期間終了後の削除を組み合わせます。",
+          "期間後の削除に合いません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/purview/retention"
+      },
+      {
+        "number": 93,
+        "category": "データ保護とガバナンス",
+        "prompt": "保持ポリシーの対象にしたSharePoint文書を、編集権限のある担当者が更新できました。保存義務を守る仕組みとして正しい説明は？",
+        "choices": [
+          "編集できたら必ず保持設定の失敗",
+          "保持中は必ず閲覧も禁止される",
+          "編集した瞬間に保持期間が必ず終わる",
+          "利用者が編集できても保持対象のコピーは保全され得る"
+        ],
+        "correct": 3,
+        "reasons": [
+          "編集可能なことだけでは失敗と判断できません。",
+          "閲覧の可否はアクセス許可で決まります。",
+          "保持の条件はポリシーで定めます。",
+          "保持は通常の編集を一律に禁止する仕組みではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/purview/retention"
+      },
+      {
+        "number": 94,
+        "category": "データ保護とガバナンス",
+        "prompt": "DLPで顧客番号を含むファイルを検出した際、社外共有の場合だけ制限したい。社内共有も一律に止めないためにルールで組み合わせる条件は？",
+        "choices": [
+          "顧客番号の検出だけ",
+          "組織外への共有だけ",
+          "顧客番号の検出と組織外への共有の両方",
+          "ファイルの作成日だけ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "社内だけの文書も対象になり得ます。",
+          "顧客番号を含まない資料も対象になります。",
+          "内容と共有範囲がそろう場合に対象を絞れます。",
+          "内容も共有先も判別できません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/purview/dlp-policy-reference"
+      },
+      {
+        "number": 95,
+        "category": "Copilotとエージェントの管理",
+        "prompt": "Agent Builderで作成した社内FAQの管理をもう1人に任せたい。質問への利用に加え、指示の編集や共有先の管理も担当してもらう。どの方法が合う？",
+        "choices": [
+          "チャット専用で共有する",
+          "Can editで共同所有者にする",
+          "FAQの元文書だけを編集可能にする",
+          "プロンプト例だけ送る"
+        ],
+        "correct": 1,
+        "reasons": [
+          "質問には使えても管理はできません。",
+          "エージェントの編集や共有を管理できます。",
+          "文書とエージェントの管理権限は別です。",
+          "利用例を渡しても所有者にはなりません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/plugins/agent-builder-share-manage-agents"
+      },
+      {
+        "number": 96,
+        "category": "Copilotとエージェントの管理",
+        "prompt": "Agent Builderでチャット用に共有されたエージェントを利用できるが、作成画面の「マイエージェント」には見当たらない。なぜ？",
+        "choices": [
+          "その一覧は自分が所有または編集できるものが対象だから",
+          "チャットの回数が足りないから",
+          "同名のファイルを保存していないから",
+          "毎月1日にしか一覧が更新されないから"
+        ],
+        "correct": 0,
+        "reasons": [
+          "チャットだけの共有では管理用の一覧に入りません。",
+          "使用回数で編集権限は付きません。",
+          "手元のファイル名で一覧は決まりません。",
+          "表示対象を決めるのは所有や編集権限です。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/plugins/agent-builder-share-manage-agents"
+      },
+      {
+        "number": 97,
+        "category": "Copilotとエージェントの管理",
+        "prompt": "Agent Builderの共同所有者が、共有済みの旧版エージェント自体を削除しようとしています。削除前に周知すべき影響は？",
+        "choices": [
+          "削除した本人だけが使えなくなる",
+          "共有先には必ずコピーが残る",
+          "他の所有者や共有先の利用者もそのエージェントを使えなくなる",
+          "他の所有者に自動で移管される"
+        ],
+        "correct": 2,
+        "reasons": [
+          "エージェント本体を削除するため他の利用者にも影響します。",
+          "共有だけでは独立した複製は作られません。",
+          "削除は本人の一覧から取り除くだけの操作ではありません。",
+          "削除は所有権の移管ではありません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/plugins/agent-builder-share-manage-agents"
+      },
+      {
+        "number": 98,
+        "category": "Copilotとエージェントの管理",
+        "prompt": "Copilot利用状況レポートで、同じ期間の有効ユーザーは120人、アクティブユーザーは72人、組織の全従業員は300人です。アクティブユーザー率は？",
+        "choices": [
+          "24％",
+          "60％",
+          "40％",
+          "72％"
+        ],
+        "correct": 1,
+        "reasons": [
+          "全従業員を分母にした割合です。",
+          "有効ユーザー120人のうち72人が利用したので60％です。",
+          "有効ユーザーのうち利用していない人の割合です。",
+          "人数の72をそのまま百分率にはできません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage"
+      },
+      {
+        "number": 99,
+        "category": "Copilotとエージェントの管理",
+        "prompt": "研修当日だけWordでのCopilot利用が増え、その後は元に戻ったのかを調べたい。利用状況レポートでどの表示を使う？",
+        "choices": [
+          "傾向表示でWordを選び、研修前後の日別の利用を比べる",
+          "期間全体の全アプリ合計だけを見る",
+          "研修最終日のライセンス数を調べる",
+          "研修期間の全社平均プロンプト数だけを見る"
+        ],
+        "correct": 0,
+        "reasons": [
+          "アプリを絞った日別の推移なら、一時的な増加とその後の継続を区別できます。",
+          "集計期間内のどの日に増えたか分かりません。",
+          "利用可能な人数と実際の利用は異なります。",
+          "全社平均だけではWordの日別の変化を判断できません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage"
+      },
+      {
+        "number": 100,
+        "category": "Copilotとエージェントの管理",
+        "prompt": "Agent 365のエージェント詳細とMicrosoft 365 Copilotのエージェント利用状況レポートで、同じ期間でも活動件数に差がある。集計前に何を確認する？",
+        "choices": [
+          "大きい方を必ず採用する",
+          "二つの件数をそのまま加算する",
+          "差をすべて未割り当てライセンス数とする",
+          "対象となる利用場所と活動の定義"
+        ],
+        "correct": 3,
+        "reasons": [
+          "対象外の活動が含まれるか判断できません。",
+          "共通する活動を重複して数えるおそれがあります。",
+          "活動の件数とライセンス数は別の指標です。",
+          "それぞれが計測する範囲が違うため、同じ期間でも一致するとは限りません。"
+        ],
+        "reference": "https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-details"
       }
     ]
   }
