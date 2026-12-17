@@ -317,9 +317,12 @@ class Lesson(HTMLParser):
     def handle_starttag(self, tag, attrs):
         fields = dict(attrs)
         if tag == 'h1' and not self.title:
-            self.reading_title = True
+            if fields.get('data-card-title'):
+                self.title.append(fields['data-card-title'])
+            else:
+                self.reading_title = True
         if tag == 'meta' and fields.get('name') == 'description':
-            self.description = fields.get('content', '')
+            self.description = fields.get('data-card-description') or fields.get('content', '')
         if tag in ('body', 'main'):
             self.material_id = fields.get('data-material-id') or fields.get('data-feedback-material') or self.material_id
 
