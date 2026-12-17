@@ -760,6 +760,386 @@ window.itzukanIpaEditions = {
           "オブジェクトの版は残るが読み取り履歴は残らない。"
         ],
         "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/enable-cloudtrail-logging-for-s3.html"
+      },
+      {
+        "number": 41,
+        "category": "データの取り込みと変換",
+        "prompt": "取引先から届く CSV の形式が変わった。Redshift の COPY でファイルを解析し、列の変換エラーを実際のテーブルに行を追加する前に調べたい。どの指定を使うか。",
+        "choices": [
+          "NOLOAD",
+          "MAXERROR",
+          "MANIFEST",
+          "COMPUPDATE"
+        ],
+        "correct": 0,
+        "reasons": [
+          "NOLOAD はファイルを解析してエラーを調べ、行はロードしない。",
+          "許容するエラー数を指定するため、正常な行はロードされ得る。",
+          "対象ファイルの一覧を指定するもので、読み込みを検査だけに限定しない。",
+          "圧縮エンコードの自動更新に関する設定であり、データの追加を止めない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/redshift/latest/dg/copy-parameters-data-load.html"
+      },
+      {
+        "number": 42,
+        "category": "データの取り込みと変換",
+        "prompt": "Kinesis Data Streams への送信がタイムアウトし、同じ注文イベントを再送した。両方が受理されても売上を二重計上しないための設計はどれか。",
+        "choices": [
+          "受理されたレコードのシーケンス番号だけで判定する",
+          "再送でも同じイベントIDを使い、保存先でそのIDによる重複登録を防ぐ",
+          "再送のたびにイベントIDを作り直す",
+          "ストリームの保持期間を延ばす"
+        ],
+        "correct": 1,
+        "reasons": [
+          "再送が別レコードとして受理されると異なる番号が付く。",
+          "同一の業務イベントを識別でき、登録済みなら加算を繰り返さずに済む。",
+          "同一の注文イベントとして照合できなくなる。",
+          "記録の保存期間は変わるが重複は解消されない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/streams/latest/dev/kinesis-record-processor-duplicates.html"
+      },
+      {
+        "number": 43,
+        "category": "データの取り込みと変換",
+        "prompt": "Glue の DynamicFrame で、金額列に数値の 120 と文字列の「120」が混在している。全件が整数に変換可能で、Choice 型を整数にそろえてから集計したい。",
+        "choices": [
+          "rename_field で列名を統一する",
+          "select_fields で金額だけを選ぶ",
+          "repartition で区画数を増やす",
+          "resolveChoice で対象列の変換先を整数に指定する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "列の名前を変えても値の型は変わらない。",
+          "列を選択しても型の混在は残る。",
+          "処理の分散方法を変えるだけで金額の型を統一しない。",
+          "複数の候補型を持つ列の扱いを決め、同じ型へ変換できる。"
+        ],
+        "reference": "https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-crawler-pyspark-extensions-dynamic-frame.html"
+      },
+      {
+        "number": 44,
+        "category": "データの取り込みと変換",
+        "prompt": "Redshift の複数スライスを使って S3 の大きな gzip 圧縮CSVを並列ロードしたい。ファイルは事前に作り直せる。どの準備が適切か。",
+        "choices": [
+          "一つの巨大な gzip ファイルにまとめる",
+          "同じデータを複数ファイルに丸ごと複製して読む",
+          "圧縮前にほぼ同じ大きさに分け、個別に gzip 圧縮した複数ファイルを一つの COPY で読む",
+          "分割後のファイルを一つずつ順番に別の COPY で読む"
+        ],
+        "correct": 2,
+        "reasons": [
+          "この形式では単一ファイルを複数に分割して並列に読み込めない。",
+          "処理対象が重複し、同じ行が複数回入る。",
+          "独立した圧縮ファイルを複数のスライスで並行して処理できる。",
+          "複数ファイルを同時に処理できる機会を失う。"
+        ],
+        "reference": "https://docs.aws.amazon.com/redshift/latest/dg/c_best-practices-use-multiple-files.html"
+      },
+      {
+        "number": 45,
+        "category": "データの取り込みと変換",
+        "prompt": "Step Functions の Choice で注文の種別を判定する。どの条件にも一致しないデータは必ず確認用の処理へ送りたい。何を指定するか。",
+        "choices": [
+          "Default に確認用ステートを指定する",
+          "最後に書いた条件の Next だけを確認用にする",
+          "条件の評価順だけを逆にする",
+          "条件に一致しないと自動で次の定義に進むと考え省略する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "すべての条件が不成立でも遷移先を確保できる。",
+          "最後の条件が偽ならその遷移先には進まない。",
+          "全条件が偽なら順序を変えても一致しない。",
+          "該当条件も既定の遷移先もない場合は実行が失敗する。"
+        ],
+        "reference": "https://docs.aws.amazon.com/step-functions/latest/dg/state-choice.html"
+      },
+      {
+        "number": 46,
+        "category": "データの取り込みと変換",
+        "prompt": "Amazon Data Firehose から S3 に配信する前に、店舗固有のコードを共通コードへ置換したい。独自の変換ロジックを配信処理の中で実行するにはどれを使うか。",
+        "choices": [
+          "S3 の出力先プレフィックスだけを変更する",
+          "圧縮方式を変更する",
+          "Firehose のデータ変換で Lambda を呼び出す",
+          "バッファ間隔を調整する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "保存場所は変わるが本文のコードは置き換わらない。",
+          "圧縮を解くと元の値に戻るため業務コードは変換されない。",
+          "配信前に関数がレコードを加工し、変換結果を Firehose に返せる。",
+          "配信をまとめる時間を変えてもレコードの値は同じである。"
+        ],
+        "reference": "https://docs.aws.amazon.com/firehose/latest/dev/data-transformation.html"
+      },
+      {
+        "number": 47,
+        "category": "データストア管理",
+        "prompt": "Athena で200列ある取引データのうち、主に3列だけを集計する。行の絞り込み条件がなくても不要な列の読み取りを減らせる保存方式はどれか。",
+        "choices": [
+          "CSV の列の順序だけを変える",
+          "Parquet などの列指向形式",
+          "同じCSVを別のバケットへ移す",
+          "JSON の各行を長くする"
+        ],
+        "correct": 1,
+        "reasons": [
+          "行単位のテキストのままなので不要な列の読み込みを避けにくい。",
+          "列ごとにデータを格納し、必要な列を選んで読み取れる。",
+          "配置先を変えるだけでは格納形式が変わらない。",
+          "行の長さを変えても列ごとに独立した格納にはならない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/athena/latest/ug/columnar-storage.html"
+      },
+      {
+        "number": 48,
+        "category": "データストア管理",
+        "prompt": "空の Redshift テーブルへの初回ロードで、入力データを分析して列ごとに圧縮エンコードを自動選択したい。COPY のどの指定が目的に合うか。",
+        "choices": [
+          "COMPUPDATE OFF",
+          "GZIP",
+          "NOLOAD",
+          "COMPUPDATE ON"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ロード時の自動圧縮分析を行わない指定である。",
+          "入力ファイルを解凍するための指定で、表の列の圧縮方式とは別である。",
+          "ファイルを検査するだけで初回ロードを実行しない。",
+          "空の表に対し入力サンプルを分析して圧縮方式を選択する。"
+        ],
+        "reference": "https://docs.aws.amazon.com/redshift/latest/dg/c_best-practices-use-auto-compression.html"
+      },
+      {
+        "number": 49,
+        "category": "データストア管理",
+        "prompt": "DynamoDB で数万台の端末がほぼ同頻度で測定値を送る。端末別の時系列検索を行い、書き込みの集中を避けたい。ソートキーを測定日時とするとパーティションキーはどれがよいか。",
+        "choices": [
+          "端末ID",
+          "全台共通の会社名",
+          "測定日の年月",
+          "国内と海外の2区分"
+        ],
+        "correct": 0,
+        "reasons": [
+          "多数の値へ書き込みを分散し、端末単位の検索もできる。",
+          "すべての書き込みが一つのキーに集中する。",
+          "同時期の書き込みが同じ月に集中する。",
+          "キーの種類が少なく、多数の端末を十分に分散しにくい。"
+        ],
+        "reference": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html"
+      },
+      {
+        "number": 50,
+        "category": "データストア管理",
+        "prompt": "S3 に保管した大量の画像について、キーとサイズ、ストレージクラスを毎週ファイルで受け取りたい。自前で一覧取得を繰り返さない方法はどれか。",
+        "choices": [
+          "S3 イベント通知だけを有効にする",
+          "S3 の合計保存容量を監視する",
+          "アクセスログを集計する",
+          "S3 Inventory を週次で設定する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "新たな操作の通知だけでは変更のない既存画像も含む一覧にならない。",
+          "合計値から個別のキーやサイズは分からない。",
+          "アクセスされなかった画像が一覧から漏れる可能性がある。",
+          "対象のオブジェクトと選択したメタデータを定期レポートとして受け取れる。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-inventory.html"
+      },
+      {
+        "number": 51,
+        "category": "データストア管理",
+        "prompt": "承認済みの Glue Data Catalog の列定義を維持したい。クローラーで既存表の型の変化を検出しても、自動更新せず記録だけにする設定はどれか。",
+        "choices": [
+          "UpdateBehavior を UPDATE_IN_DATABASE にする",
+          "スケジュールを完全に停止する",
+          "SchemaChangePolicy の UpdateBehavior を LOG にする",
+          "出力先データベース名だけを変更する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "検出した変更をカタログに反映する設定になる。",
+          "検出そのものが行われず変更を記録できない。",
+          "既存定義を自動更新せず変更をログに残せる。",
+          "管理対象の既存表に対する更新方針は指定されない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/glue/latest/dg/crawler-schema-changes-prevent.html"
+      },
+      {
+        "number": 52,
+        "category": "データストア管理",
+        "prompt": "Athena で使う Iceberg テーブルに小さなデータファイルが増え、読み取り時のファイル処理が負担になった。表の内容を保ち、ファイルを大きくまとめたい。",
+        "choices": [
+          "OPTIMIZE でデータを BIN_PACK 方式で書き直す",
+          "SELECT に LIMIT を加える",
+          "列名だけを変更する",
+          "過去のスナップショットを参照する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "小さなデータファイルを統合し、読み取り対象のファイル数を減らせる。",
+          "返す行数を制限するだけで保存済みファイルは統合されない。",
+          "スキーマ上の名前を変えても物理ファイルはまとまらない。",
+          "古い版を読むだけで現在のファイル配置は変わらない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/athena/latest/ug/optimize-statement.html"
+      },
+      {
+        "number": 53,
+        "category": "データ運用とサポート",
+        "prompt": "Redshift の表で大量の行を削除した。自動処理を待たずに削除済み行の領域を回収し、今回は再ソートを省きたい。どの操作を選ぶか。",
+        "choices": [
+          "VACUUM SORT ONLY",
+          "VACUUM DELETE ONLY",
+          "ANALYZE",
+          "VACUUM FULL"
+        ],
+        "correct": 1,
+        "reasons": [
+          "並べ替えを行う指定で、削除済み領域の回収が目的ではない。",
+          "削除済みの行が占める領域を回収し、ソート処理は行わない。",
+          "統計情報を更新しても削除済み領域は回収しない。",
+          "領域回収に加え、必要に応じてソートも行うため今回の条件から外れる。"
+        ],
+        "reference": "https://docs.aws.amazon.com/redshift/latest/dg/r_VACUUM_command.html"
+      },
+      {
+        "number": 54,
+        "category": "データ運用とサポート",
+        "prompt": "Athena で大規模な結合クエリを実行する前に、データを実際にスキャンせず実行計画を確認したい。何を使うか。",
+        "choices": [
+          "EXPLAIN ANALYZE",
+          "通常の SELECT を最後まで実行する",
+          "結果のダウンロード",
+          "EXPLAIN"
+        ],
+        "correct": 3,
+        "reasons": [
+          "実行時の統計を得るために対象のクエリを実際に実行する。",
+          "結果の取得には実データの読み取りが発生する。",
+          "実行済みの結果を取得する操作で事前の計画確認には使えない。",
+          "対象のクエリを実行せずに計画を確認できる。"
+        ],
+        "reference": "https://docs.aws.amazon.com/athena/latest/ug/query-plans.html"
+      },
+      {
+        "number": 55,
+        "category": "データ運用とサポート",
+        "prompt": "プロビジョンドモードの Kinesis Data Streams で一つのシャードの書き込み容量が不足した。多数の異なるキーに負荷が均等に分かれている。該当範囲を二つに分けて容量を増やす操作はどれか。",
+        "choices": [
+          "隣接シャードの結合",
+          "シャードの分割",
+          "保持期間の延長",
+          "読み取り側の拡張ファンアウト"
+        ],
+        "correct": 1,
+        "reasons": [
+          "シャード数を減らすため容量を増やす目的に合わない。",
+          "元のハッシュキー範囲を分けて複数のシャードに負荷を分散できる。",
+          "履歴を残す期間は変わるが書き込み容量は増えない。",
+          "コンシューマーの読み取り帯域に関する機能である。"
+        ],
+        "reference": "https://docs.aws.amazon.com/streams/latest/dev/kinesis-using-sdk-java-resharding-strategies.html"
+      },
+      {
+        "number": 56,
+        "category": "データ運用とサポート",
+        "prompt": "Glue 内でクローラーの成功後に整形ジョブを開始し、さらにその成功後に集計ジョブを実行する。処理全体を一つの実行単位として追跡したい。",
+        "choices": [
+          "各処理に5分間隔の独立した時刻指定を行う",
+          "ジョブ名に連番を付ける",
+          "Glue ワークフローと条件付きトリガー",
+          "三つの処理に同じタグを付ける"
+        ],
+        "correct": 2,
+        "reasons": [
+          "前の処理が遅れたり失敗したりしても後続が始まり得る。",
+          "名称の順番では実行の依存関係は設定されない。",
+          "ジョブとクローラーの依存関係を定義して一連の進行状況を確認できる。",
+          "分類には使えるが前処理の成功を判定して起動しない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/glue/latest/dg/workflows_overview.html"
+      },
+      {
+        "number": 57,
+        "category": "データセキュリティとガバナンス",
+        "prompt": "Redshift の同じ売上表を複数の地域担当者が利用する。担当者には全列を見せるが、担当地区に一致する行だけをデータベース側で返したい。",
+        "choices": [
+          "行レベルセキュリティのポリシーを適用する",
+          "列単位の参照権限だけを使う",
+          "地域名の表示だけをマスクする",
+          "集計用のソートキーを地区にする"
+        ],
+        "correct": 0,
+        "reasons": [
+          "利用者に応じた条件でアクセス可能な行を絞れる。",
+          "列の選別だけでは同じ列に含まれる他地区の行を除外できない。",
+          "他地区の金額などは残るため行の制限にならない。",
+          "並び順は閲覧権限を制御しない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/redshift/latest/dg/t_rls.html"
+      },
+      {
+        "number": 58,
+        "category": "データセキュリティとガバナンス",
+        "prompt": "Athena の分析チームで、クライアント側の指定にかかわらず、クエリ結果の出力先と暗号化を統一したい。S3 に結果を保存する構成で何を設定するか。",
+        "choices": [
+          "各端末で既定値を案内するだけにする",
+          "クエリ履歴の表示期間をそろえる",
+          "ワークグループで結果設定を指定し、クライアント側設定の上書きを有効にする",
+          "入力テーブルの場所だけを変更する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "端末で異なる設定が指定されたときに統一を強制できない。",
+          "履歴の表示は結果の保存先に影響しない。",
+          "ワークグループの結果保存先や暗号化設定を優先できる。",
+          "入力の場所とクエリ結果の保存先は独立している。"
+        ],
+        "reference": "https://docs.aws.amazon.com/athena/latest/ug/workgroups-settings-override.html"
+      },
+      {
+        "number": 59,
+        "category": "データセキュリティとガバナンス",
+        "prompt": "S3 の監査ファイルについて、指定した保持期限までは管理者も対象バージョンを完全削除できず、保持期間も短縮できないようにする。どの設定が適切か。",
+        "choices": [
+          "ガバナンスモード",
+          "バージョニングだけ",
+          "ライフサイクルの有効期限だけ",
+          "S3 Object Lock のコンプライアンスモード"
+        ],
+        "correct": 3,
+        "reasons": [
+          "特別な権限がある場合の例外を許すため、例外を認めない要件に合わない。",
+          "履歴の保存はできるが、特定の版を期限まで保護する設定ではない。",
+          "将来の削除時期を定めても期限前の削除禁止にはならない。",
+          "保持期間中は対象バージョンの完全削除や保持期限の短縮ができない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
+      },
+      {
+        "number": 60,
+        "category": "データセキュリティとガバナンス",
+        "prompt": "大きな集計ファイルをアプリ内で暗号化する。AWS KMS でデータキーを生成して使った後、復号に備えてファイルの暗号文と一緒に保管するものはどれか。",
+        "choices": [
+          "平文のデータキー",
+          "KMS キーで暗号化されたデータキー",
+          "データキーのハッシュ値だけ",
+          "KMS キーの識別子だけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "暗号文と鍵が同時に読める状態になり保護の目的を損なう。",
+          "権限のある処理が後でデータキーを復号できる。平文のデータキーは使用後に破棄する。",
+          "ハッシュ値から復号に必要な元の鍵は復元できない。",
+          "どの鍵で保護したかは分かっても生成したデータキー自体は取り戻せない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/kms/latest/developerguide/data-keys.html"
       }
     ]
   }
