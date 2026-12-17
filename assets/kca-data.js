@@ -1520,6 +1520,386 @@ window.itzukanIpaEditions = {
           "CLIでの変数の入力元だ。"
         ],
         "reference": "https://kyverno.io/docs/policy-reports/"
+      },
+      {
+        "number": 81,
+        "category": "導入・設定・アップグレード",
+        "prompt": "Kyvernoの自動更新直後に、証明書用Secretに新しい証明書と有効期限前の旧証明書が同居していた。どう読むか。",
+        "choices": [
+          "更新が失敗した証拠だ",
+          "更新中に有効な旧証明書も保持される",
+          "二つの部署が同時に申請した証拠だ",
+          "旧証明書の期限が延長された"
+        ],
+        "correct": 1,
+        "reasons": [
+          "同居だけで失敗とは判断できない。",
+          "更新時は有効な証明書を残して新しい証明書を追加する。",
+          "証明書数と部署数は対応しない。",
+          "新しい証明書の追加で旧証明書の期限は変わらない。"
+        ],
+        "reference": "https://kyverno.io/docs/installation/customization/"
+      },
+      {
+        "number": 82,
+        "category": "Kyverno CLI",
+        "prompt": "手元のサンプルでkyverno applyのレポート生成を指定済みだ。後続の集計処理がJSONだけを受け付ける場合に追加する指定はどれか。",
+        "choices": [
+          "--table",
+          "--output-format yaml",
+          "--detailed-results",
+          "--output-format json"
+        ],
+        "correct": 3,
+        "reasons": [
+          "表形式の表示を指定する。",
+          "YAMLを選ぶため入力要件と合わない。",
+          "結果の詳しさを変える指定だ。",
+          "ポリシーレポートの形式をJSONに指定できる。"
+        ],
+        "reference": "https://kyverno.io/docs/kyverno-cli/reference/kyverno_apply/"
+      },
+      {
+        "number": 83,
+        "category": "ポリシーの作成",
+        "prompt": "部署名と連絡先のどちらか一方だけを記入する申請で、両方記入も両方空欄も不合格にしたい。入力済みかを示す二つの真偽値をどう比較するか。",
+        "choices": [
+          "二つの値が異なる",
+          "二つの値が等しい",
+          "少なくとも一つが真",
+          "両方が真"
+        ],
+        "correct": 0,
+        "reasons": [
+          "一方が真、他方が偽の場合だけ合格となる。",
+          "両方記入と両方空欄を許可してしまう。",
+          "両方記入も合格になる。",
+          "両方記入しか合格にならない。"
+        ],
+        "reference": "https://kyverno.io/docs/policy-types/validating-policy/"
+      },
+      {
+        "number": 84,
+        "category": "Kyvernoの基礎",
+        "prompt": "手元の規則単体の検査は済んだ。次に検証クラスタで申請から結果確認までを通して試す。公式の比較表でE2Eテストに挙げられるものはどれか。",
+        "choices": [
+          "Helm",
+          "CEL",
+          "Chainsaw",
+          "PolicyReport"
+        ],
+        "correct": 2,
+        "reasons": [
+          "主に導入や更新を管理する。",
+          "条件を表現する言語だ。",
+          "複数の処理を通した動作確認に使う。",
+          "評価結果を記録するリソースだ。"
+        ],
+        "reference": "https://kyverno.io/docs/policy-types/validating-policy/"
+      },
+      {
+        "number": 85,
+        "category": "Kyvernoの基礎",
+        "prompt": "部署コードの許可一覧を別のKubernetesリソースで一元管理する。各規則に一覧を転記せずに判定するための機能はどれか。",
+        "choices": [
+          "監査注釈",
+          "結果の集計",
+          "エラー文の整形",
+          "外部データの参照"
+        ],
+        "correct": 3,
+        "reasons": [
+          "判定の補足を記録する。",
+          "すでに出た結果をまとめる。",
+          "利用者への伝え方を変える。",
+          "別リソースから判定材料を取得できる。"
+        ],
+        "reference": "https://kyverno.io/docs/policy-types/validating-policy/"
+      },
+      {
+        "number": 86,
+        "category": "Kyvernoの基礎",
+        "prompt": "定期点検と、既存リソースへの変更処理を別々に監視する。前者の間隔を調べる対象はどれか。",
+        "choices": [
+          "Reports Controller",
+          "Background Controller",
+          "Cleanup Controller",
+          "スケジューラー"
+        ],
+        "correct": 0,
+        "reasons": [
+          "保存済みの構成の定期評価を担当する。",
+          "既存リソースの変更や生成を処理する。",
+          "期限に基づく整理などを行う。",
+          "Podの配置を決める。"
+        ],
+        "reference": "https://kyverno.io/docs/policy-reports/"
+      },
+      {
+        "number": 87,
+        "category": "Kyvernoの基礎",
+        "prompt": "構成図で、Kubernetesから判定の依頼が届く向きを示したい。Webhookの呼び出し元はどれか。",
+        "choices": [
+          "申請者のブラウザー",
+          "APIサーバー",
+          "レポート閲覧画面",
+          "配置先のコンテナ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "申請者がWebhookを直接呼ぶ構成ではない。",
+          "受付処理中にWebhookを呼ぶ。",
+          "判定後の情報を表示する。",
+          "起動前の構成も判定対象になる。"
+        ],
+        "reference": "https://kyverno.io/docs/installation/installation/"
+      },
+      {
+        "number": 88,
+        "category": "導入・設定・アップグレード",
+        "prompt": "導入候補のHelmチャートの最低バージョン条件を満たした。これだけでKubernetesとの組み合わせが公式サポート対象だと言えるか。",
+        "choices": [
+          "条件を満たせば全て対象だ",
+          "サポート表も別に確認する",
+          "チャート番号と同じ版だけ対象だ",
+          "導入後の合格数で決める"
+        ],
+        "correct": 1,
+        "reasons": [
+          "導入条件だけでは判断できない。",
+          "インストールの制約と動作サポートの範囲は区別する。",
+          "別製品の版番号を一致させる必要はない。",
+          "ポリシーの判定はサポート範囲を示さない。"
+        ],
+        "reference": "https://kyverno.io/docs/installation/installation/"
+      },
+      {
+        "number": 89,
+        "category": "導入・設定・アップグレード",
+        "prompt": "YAMLマニフェストで導入した環境の更新計画を審査する。公式手順を踏まえた前提はどれか。",
+        "choices": [
+          "直接更新を前提にせず再導入を計画する",
+          "新版の上書きが常に保証される",
+          "CLIだけ更新すれば本体も変わる",
+          "設定の再読込で新版になる"
+        ],
+        "correct": 0,
+        "reasons": [
+          "YAML方式は旧版からの直接更新がサポートされない。",
+          "直接更新の保証はない。",
+          "本体は別に配備されている。",
+          "アプリ本体の版は変わらない。"
+        ],
+        "reference": "https://kyverno.io/docs/installation/upgrading/"
+      },
+      {
+        "number": 90,
+        "category": "導入・設定・アップグレード",
+        "prompt": "監査対象の種類を追加した。対象を読み取り、一覧化し、変更を監視するためにReports Controllerに必要な操作の組はどれか。",
+        "choices": [
+          "get、list、create",
+          "list、watch、update",
+          "get、watch、patch",
+          "get、list、watch"
+        ],
+        "correct": 3,
+        "reasons": [
+          "作成は変更監視の代わりにならない。",
+          "個別取得が欠け、更新は不要だ。",
+          "一覧取得が欠け、部分変更は不要だ。",
+          "個別取得、一覧取得、変更監視に対応する。"
+        ],
+        "reference": "https://kyverno.io/docs/policy-reports/"
+      },
+      {
+        "number": 91,
+        "category": "Kyverno CLI",
+        "prompt": "レビュー中のブランチにあるテストをkyverno testで実行する。既定ブランチと区別して対象を指定するオプションはどれか。",
+        "choices": [
+          "--file-name",
+          "--output-format",
+          "--git-branch",
+          "--detailed-results"
+        ],
+        "correct": 2,
+        "reasons": [
+          "定義ファイル名の指定だ。",
+          "結果の表示形式を選ぶ。",
+          "取得するブランチを選ぶ。",
+          "結果を詳しく表示する。"
+        ],
+        "reference": "https://kyverno.io/docs/kyverno-cli/reference/kyverno_test/"
+      },
+      {
+        "number": 92,
+        "category": "ポリシーの適用",
+        "prompt": "保存済みの構成も検査する規則を改訂した。定期実行以外でバックグラウンド評価の契機になり得るのはどれか。",
+        "choices": [
+          "担当者の画面拡大",
+          "手元の未保存の編集",
+          "結果一覧の並べ替え",
+          "ポリシー自体の変更"
+        ],
+        "correct": 3,
+        "reasons": [
+          "表示倍率は構成に影響しない。",
+          "クラスタに届いていない。",
+          "表示順の変更は評価を要求しない。",
+          "規則の作成や変更を契機にした評価にも対応する。"
+        ],
+        "reference": "https://kyverno.io/docs/policy-types/validating-policy/"
+      },
+      {
+        "number": 93,
+        "category": "ポリシーの適用",
+        "prompt": "受付時の結果と定期点検の結果を一つの仕組みで確認したい。標準のレポートが扱えるのはどれか。",
+        "choices": [
+          "両方の評価結果",
+          "受付時だけ",
+          "定期点検だけ",
+          "手元のテストだけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "受付処理とバックグラウンド評価の両方を報告できる。",
+          "定期点検の結果も含められる。",
+          "受付時の評価も報告できる。",
+          "クラスタ側の評価結果を扱う仕組みだ。"
+        ],
+        "reference": "https://kyverno.io/docs/policy-reports/"
+      },
+      {
+        "number": 94,
+        "category": "ポリシーの作成",
+        "prompt": "生成処理で複数の原本をラベルで選びたい。単一の名前を指定して取得する方法と区別すると、どの関数が合うか。",
+        "choices": [
+          "resource.Get",
+          "size",
+          "resource.List",
+          "has"
+        ],
+        "correct": 2,
+        "reasons": [
+          "識別した単一のリソースを取得する。",
+          "要素数を調べる。",
+          "条件に合うリソースの集合を取得する。",
+          "項目の有無を調べる。"
+        ],
+        "reference": "https://kyverno.io/docs/policy-types/generating-policy/"
+      },
+      {
+        "number": 95,
+        "category": "ポリシーの作成",
+        "prompt": "利用区分を小文字の「team-」で始める。途中に同じ文字列があるだけでは不合格だ。CELのどの判定が適切か。",
+        "choices": [
+          "endsWith",
+          "startsWith",
+          "contains",
+          "size"
+        ],
+        "correct": 1,
+        "reasons": [
+          "末尾を検査する。",
+          "文字列の先頭を検査する。",
+          "途中の一致も認める。",
+          "長さだけでは先頭の内容は分からない。"
+        ],
+        "reference": "https://kyverno.io/docs/policy-types/validating-policy/"
+      },
+      {
+        "number": 96,
+        "category": "ポリシーの作成",
+        "prompt": "3個のコンテナ全てに担当ラベルの代わりとなる所定の環境変数が必要だ。各コンテナの確認結果が真・偽・真の場合、規則はどう判定するか。",
+        "choices": [
+          "全件一致を要求して不合格",
+          "一つでも真なら合格",
+          "多数決で合格",
+          "先頭だけで合格"
+        ],
+        "correct": 0,
+        "reasons": [
+          "一つでも欠ければ条件を満たさない。",
+          "残りの未設定を検出できない。",
+          "全件必須という条件に合わない。",
+          "2個目以降を検査できない。"
+        ],
+        "reference": "https://kyverno.io/docs/policy-types/validating-policy/"
+      },
+      {
+        "number": 97,
+        "category": "ポリシーの作成",
+        "prompt": "2種類の申請にそれぞれ異なる最低台数がある。通常は2台、繁忙期は5台が最低だ。繁忙期の4台を正しく判定する設計はどれか。",
+        "choices": [
+          "両方の下限の小さい方で合格にする",
+          "区分で下限を選び5台未満を不合格にする",
+          "どちらか一方を満たせば合格にする",
+          "二つの平均を下限として合格にする"
+        ],
+        "correct": 1,
+        "reasons": [
+          "通常期の下限しか効かない。",
+          "繁忙期の基準を使うため4台は不足だ。",
+          "繁忙期にも2台で足りてしまう。",
+          "平均は定めた下限と異なる。"
+        ],
+        "reference": "https://kyverno.io/docs/policy-types/validating-policy/"
+      },
+      {
+        "number": 98,
+        "category": "ポリシーの作成",
+        "prompt": "申請時にログ区分が未設定なら、開発用は短期、本番用は長期とする。区分の補完処理で最も重要な比較テストはどれか。",
+        "choices": [
+          "開発用の同じ申請を2回試す",
+          "両方とも区分を指定する",
+          "環境を固定し名前だけ変える",
+          "環境だけ変えた未設定の2件を比べる"
+        ],
+        "correct": 3,
+        "reasons": [
+          "本番側の分岐が未確認だ。",
+          "補完する条件にならない。",
+          "環境による違いを検査できない。",
+          "環境に応じた補完の分岐を直接確認できる。"
+        ],
+        "reference": "https://kyverno.io/docs/policy-types/mutating-policy/"
+      },
+      {
+        "number": 99,
+        "category": "ポリシーの管理",
+        "prompt": "一つのPodに異なる3規則が適用され、2件が不適合だった。この例で違反のあるPod数と不適合の判定数を順に示すとどれか。",
+        "choices": [
+          "2個、2件",
+          "1個、3件",
+          "1個、2件",
+          "3個、1件"
+        ],
+        "correct": 2,
+        "reasons": [
+          "同じ対象を二重に数えている。",
+          "適用された全件が違反ではない。",
+          "一つの対象に複数の判定がある。",
+          "規則数と対象数を混同している。"
+        ],
+        "reference": "https://kyverno.io/docs/policy-reports/"
+      },
+      {
+        "number": 100,
+        "category": "ポリシーの管理",
+        "prompt": "監査機能を変更した後、保存対象に警告結果が含まれるかを点検したい。機能の種類ではなく結果の種類を指定する設定はどれか。",
+        "choices": [
+          "--enableReporting",
+          "--openreportsEnabled",
+          "--allowedResults",
+          "--table"
+        ],
+        "correct": 2,
+        "reasons": [
+          "報告する機能を選ぶ。",
+          "レポートのAPI形式に関係する。",
+          "保存する判定区分にwarnがあるか確認できる。",
+          "CLIの表示形式を変える。"
+        ],
+        "reference": "https://kyverno.io/docs/policy-reports/"
       }
     ]
   }
