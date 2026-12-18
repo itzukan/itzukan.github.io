@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "二つの版を比較し差分を作る。"
         ],
         "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 61,
+        "category": "キャパシティプランニング",
+        "prompt": "仮想マシンの処理が遅い時間に、ハイパーバイザーが別の仮想CPUを動かしていたために、この仮想CPUが実行を待った時間の割合をmpstatで調べたい。どの列を見るか。",
+        "choices": [
+          "%idle",
+          "%steal",
+          "%usr",
+          "%iowait"
+        ],
+        "correct": 1,
+        "reasons": [
+          "未処理のディスクI/Oがなくアイドルだった時間の割合である。",
+          "ハイパーバイザーが別の仮想CPUを処理する間に待たされた時間の割合である。",
+          "ユーザー空間で通常優先度の処理を実行した時間の割合である。",
+          "未処理のディスクI/Oがある状態でアイドルだった時間の割合である。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man1/mpstat.1.html"
+      },
+      {
+        "number": 62,
+        "category": "Linuxカーネル",
+        "prompt": "自社向けLinuxカーネルのモジュールをコンパイルし終えた。構築したモジュールを導入先のモジュール用ディレクトリに配置するmakeターゲットはどれか。",
+        "choices": [
+          "modules_install",
+          "modules",
+          "menuconfig",
+          "bzImage"
+        ],
+        "correct": 0,
+        "reasons": [
+          "構築済みモジュールを導入先へ配置する。",
+          "モジュールを構築する段階である。",
+          "設定項目を対話的に選ぶ。",
+          "圧縮カーネルイメージの構築に使う。"
+        ],
+        "reference": "https://docs.kernel.org/kbuild/modules.html"
+      },
+      {
+        "number": 63,
+        "category": "システムの起動",
+        "prompt": "朝の点検で、起動後に失敗状態のまま残っているsystemdユニットを種類を問わず一覧にしたい。",
+        "choices": [
+          "systemctl list-jobs",
+          "systemctl list-timers",
+          "systemctl get-default",
+          "systemctl --failed"
+        ],
+        "correct": 3,
+        "reasons": [
+          "進行中や待機中のジョブが対象になる。",
+          "タイマーの予定や実績が対象になる。",
+          "既定ターゲットを表示する。",
+          "現在failed状態のユニットに絞って表示する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man1/systemctl.1.html"
+      },
+      {
+        "number": 64,
+        "category": "ファイルシステムとデバイス",
+        "prompt": "autofsの間接マップで起点が /資料、キーが sales である。利用者がこのキーの共有領域を参照するパスはどれか。",
+        "choices": [
+          "/sales",
+          "/資料/sales",
+          "/sales/資料",
+          "/etc/auto.master/sales"
+        ],
+        "correct": 1,
+        "reasons": [
+          "起点のディレクトリが含まれていない。",
+          "間接マップでは起点の下にキーを連ねる。",
+          "起点とキーの順序が逆である。",
+          "親マップの設定ファイルは参照用のディレクトリではない。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man5/auto.master.5.html"
+      },
+      {
+        "number": 65,
+        "category": "キャパシティプランニング",
+        "prompt": "昨日の昼休みに処理が遅れた。sysstatがCPU統計を収集しており、昨日の日次ファイルもある。保存された時間帯別のCPU使用率を読み出すにはどれが適切か。",
+        "choices": [
+          "uname のリリースを調べる",
+          "sar の -u と -f で日次ファイルを指定する",
+          "現在のtopの先頭画面を見る",
+          "free の合計欄を見る"
+        ],
+        "correct": 1,
+        "reasons": [
+          "カーネルの版から過去のCPU使用率は分からない。",
+          "-uでCPU統計を選び、-fで収集済みデータを読める。",
+          "現在の負荷が中心で昨日の履歴は復元できない。",
+          "現在のメモリ容量を示す。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man1/sar.1.html"
+      },
+      {
+        "number": 66,
+        "category": "キャパシティプランニング",
+        "prompt": "LinuxでCPU使用率が低い時間にもロードアベレージが高い。ディスク処理の待ちが多いという観測と両立する理由はどれか。",
+        "choices": [
+          "ロードアベレージはCPU使用率の百分率である",
+          "ログイン中の人数だけを平均する",
+          "メモリ使用量をGB単位で示す",
+          "割り込み不能な待ち状態のタスクも集計される"
+        ],
+        "correct": 3,
+        "reasons": [
+          "処理対象のタスク数に基づく平均である。",
+          "利用者数とタスクの状態は別に集計される。",
+          "メモリ容量を示す指標ではない。",
+          "実行可能なタスクに加えてディスクI/Oなどを待つD状態も含み得る。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man1/uptime.1.html"
+      },
+      {
+        "number": 67,
+        "category": "Linuxカーネル",
+        "prompt": "カーネルの同じソースから複数構成をビルドする。ソースとは別の出力ディレクトリをmakeの引数で明示する指定はどれか。",
+        "choices": [
+          "O=",
+          "ARCH=",
+          "CROSS_COMPILE=",
+          "V="
+        ],
+        "correct": 0,
+        "reasons": [
+          "設定や生成物を置く出力先を指定する。",
+          "対象アーキテクチャを選ぶ。",
+          "クロス開発ツールの接頭辞などを選ぶ。",
+          "ビルド時の表示の詳しさを調整する。"
+        ],
+        "reference": "https://docs.kernel.org/kbuild/kbuild.html"
+      },
+      {
+        "number": 68,
+        "category": "Linuxカーネル",
+        "prompt": "運用台帳にカーネルパラメーターの現在値だけを転記する。sysctlに項目名を渡し、出力から項目名を省く指定はどれか。",
+        "choices": [
+          "-a",
+          "-e",
+          "-n",
+          "-N"
+        ],
+        "correct": 2,
+        "reasons": [
+          "利用可能な項目をまとめて列挙する。",
+          "不明なキーに関するエラーを抑える指定である。",
+          "値だけを表示する。",
+          "値を省いて名前だけを表示する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/sysctl.8.html"
+      },
+      {
+        "number": 69,
+        "category": "システムの起動",
+        "prompt": "systemdの集計サービスを起動するとき、補助サービスも起動対象に加えたい。補助側が起動に失敗しても集計側を動かせる弱い依存関係はどれか。",
+        "choices": [
+          "Wants=",
+          "After=",
+          "Before=",
+          "Conflicts="
+        ],
+        "correct": 0,
+        "reasons": [
+          "相手の起動も要求するが、失敗だけを理由に自分の起動を止めない。",
+          "順序を指定するだけで相手を起動対象に加えない。",
+          "相手より先という順序だけを指定する。",
+          "同時に稼働させない関係を表す。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man1/systemctl.1.html"
+      },
+      {
+        "number": 70,
+        "category": "システムの起動",
+        "prompt": "起動時の障害調査で、サービスの現在の稼働状態と、自動起動用に有効化されているかを別々に確認したい。順にどのsystemctlサブコマンドを使うか。",
+        "choices": [
+          "get-default と list-timers",
+          "is-active と is-enabled",
+          "is-enabled と is-active",
+          "is-failed と list-jobs"
+        ],
+        "correct": 1,
+        "reasons": [
+          "既定ターゲットとタイマーの情報が対象になる。",
+          "前者が現在の活動状態、後者が有効化状態を調べる。",
+          "調べる順番が逆である。",
+          "失敗状態と進行中のジョブだけでは両方を判定できない。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man1/systemctl.1.html"
+      },
+      {
+        "number": 71,
+        "category": "ファイルシステムとデバイス",
+        "prompt": "保守計画のレビューで、util-linuxのfsckがどの検査プログラムを呼ぶ予定かを、実際の検査を始めずに表示したい。",
+        "choices": [
+          "-T",
+          "-s",
+          "-N",
+          "-V"
+        ],
+        "correct": 2,
+        "reasons": [
+          "起動時のタイトルを省く。",
+          "検査を直列化するが実行は行う。",
+          "実行予定の処理を表示するだけで検査を実行しない。",
+          "詳細表示を有効にするが検査の実行は止めない。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/fsck.8.html"
+      },
+      {
+        "number": 72,
+        "category": "ファイルシステムとデバイス",
+        "prompt": "既存のディレクトリを別のディレクトリでもマウントとして見せたい。ファイルの複製は不要で、配下の別マウントは含めない。",
+        "choices": [
+          "再帰的なバインドマウント",
+          "シンボリックリンク",
+          "ディレクトリのコピー",
+          "通常のバインドマウント"
+        ],
+        "correct": 3,
+        "reasons": [
+          "配下の別マウントも対象に含める。",
+          "パスの参照を作るがマウントにはならない。",
+          "別の実体を作るため変更が共有されない。",
+          "指定した場所を別の位置にも接続し、配下の別マウントは複製しない。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 73,
+        "category": "高度なストレージ管理",
+        "prompt": "稼働中のLinuxソフトウェアRAIDについて、アレイ本体を指定して構成メンバーごとの役割と現在の状態を確認するmdadmの操作はどれか。",
+        "choices": [
+          "--examine",
+          "--help",
+          "--version",
+          "--detail"
+        ],
+        "correct": 3,
+        "reasons": [
+          "個々の構成デバイス上のメタデータを調べる。",
+          "使用方法を表示する。",
+          "管理ツール自体の版を表示する。",
+          "稼働中のアレイを対象に詳細を表示する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/mdadm.8.html"
+      },
+      {
+        "number": 74,
+        "category": "高度なストレージ管理",
+        "prompt": "LVMで1物理エクステントが4 MiBのグループから、通常のリニア論理ボリュームに768エクステントを割り当てた。容量は何GiBか。",
+        "choices": [
+          "4 GiB",
+          "12 GiB",
+          "3 GiB",
+          "0.75 GiB"
+        ],
+        "correct": 2,
+        "reasons": [
+          "その容量には1024エクステント必要になる。",
+          "3072 MiBに再度4を掛けている。",
+          "4 MiBの768個分は3072 MiBで、1024で割ると3になる。",
+          "エクステントを1 MiBとして計算している。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/lvm.8.html"
+      },
+      {
+        "number": 75,
+        "category": "高度なストレージ管理",
+        "prompt": "LVMの構成変更前にvgcfgbackupで保存したものを確認する。このファイルだけでは復元できず、別途バックアップすべきものはどれか。",
+        "choices": [
+          "論理ボリュームのセグメント配置",
+          "論理ボリュームに保存された顧客帳票の本文",
+          "ボリュームグループの名称",
+          "物理ボリュームの識別子"
+        ],
+        "correct": 1,
+        "reasons": [
+          "領域の対応関係は構成メタデータに含まれる。",
+          "保存対象はLVMの構成情報であり、ファイルの中身は含まれない。",
+          "グループを識別する構成情報に含まれる。",
+          "グループを構成する情報として記録される。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/vgcfgbackup.8.html"
+      },
+      {
+        "number": 76,
+        "category": "ネットワーク構成",
+        "prompt": "端末に新しく設定されたIPv6アドレスにtentativeという表示がある。ネットワーク管理者が把握すべき状態はどれか。",
+        "choices": [
+          "重複アドレス検出がまだ完了していない",
+          "重複検出に失敗したことが確定した",
+          "優先期間だけが終了した",
+          "物理リンクの速度が確定した"
+        ],
+        "correct": 0,
+        "reasons": [
+          "同じアドレスが使われていないか確認中の段階である。",
+          "失敗の確定はdadfailedで区別される。",
+          "優先期間終了はdeprecatedで示される。",
+          "アドレスの状態はリンク速度を示さない。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/ip-address.8.html"
+      },
+      {
+        "number": 77,
+        "category": "ネットワーク構成",
+        "prompt": "自社の集計サーバーで現在のソケット利用状況を把握する。個々の接続先の列挙をせず、プロトコル別の件数などの要約を得るssの指定はどれか。",
+        "choices": [
+          "-t",
+          "-u",
+          "-s",
+          "-n"
+        ],
+        "correct": 2,
+        "reasons": [
+          "TCPに絞るが件数の要約指定ではない。",
+          "UDPを対象にする指定である。",
+          "ソケット統計のサマリーを表示する。",
+          "名前解決をせず数値で表示する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/ss.8.html"
+      },
+      {
+        "number": 78,
+        "category": "ネットワーク構成",
+        "prompt": "同じLANにある端末でIPv4の接続設定を検算する。192.168.10.78/26 が属するサブネットのネットワークアドレスはどれか。",
+        "choices": [
+          "192.168.10.64",
+          "192.168.10.0",
+          "192.168.10.127",
+          "192.168.10.128"
+        ],
+        "correct": 0,
+        "reasons": [
+          "64個単位で区切るため78は64から127までの区間に入る。",
+          "最初の区間は63までである。",
+          "該当区間のブロードキャストアドレスである。",
+          "次の区間の先頭である。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 79,
+        "category": "システム保守",
+        "prompt": "配布した資料のバックアップに、内容だけでなく所有者や権限、時刻も残したい。権限と保存先が対応している場合、rsyncの基本的なアーカイブモードを選ぶ短い指定はどれか。",
+        "choices": [
+          "-r",
+          "-t",
+          "-v",
+          "-a"
+        ],
+        "correct": 3,
+        "reasons": [
+          "再帰転送だけでは属性の保持を一括指定できない。",
+          "更新時刻だけを保持する指定である。",
+          "処理内容の表示を詳しくする。",
+          "再帰転送に加えて権限、所有者、グループ、更新時刻などの保持をまとめて指定する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man1/rsync.1.html"
+      },
+      {
+        "number": 80,
+        "category": "システム保守",
+        "prompt": "1本の磁気テープに複数のバックアップを順に書き込む。LinuxのSCSIテープドライバーで、デバイスを閉じても自動的には巻き戻さない、最初の装置の標準的な名前はどれか。",
+        "choices": [
+          "/dev/sda",
+          "/dev/st0",
+          "/dev/nst0",
+          "/dev/nst1"
+        ],
+        "correct": 2,
+        "reasons": [
+          "通常はディスク用でありテープ装置ではない。",
+          "閉じたときに自動で巻き戻す。",
+          "先頭のnは自動巻き戻しを行わない装置を表す。",
+          "自動巻き戻しはしないが2台目を指す。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man4/st.4.html"
       }
     ]
   }
