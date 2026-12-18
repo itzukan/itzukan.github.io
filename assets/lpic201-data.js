@@ -380,6 +380,386 @@ window.itzukanIpaEditions = {
           "変更されていないファイルの基点がない。"
         ],
         "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 21,
+        "category": "高度なストレージ管理",
+        "prompt": "SSD上のファイルシステムで、削除後に未使用となった領域を定期的に装置へ通知したい。ファイルシステムと装置がdiscardに対応している場合、どのツールがこの目的に合うか。",
+        "choices": [
+          "blkid",
+          "sync",
+          "fstrim",
+          "findmnt"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ファイルシステムの識別情報を調べる。",
+          "保留中の書き込みの反映を要求する。",
+          "マウント中のファイルシステムで未使用の範囲についてdiscardを要求する。",
+          "マウント先や関連する情報を調べる。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/fstrim.8.html"
+      },
+      {
+        "number": 22,
+        "category": "キャパシティプランニング",
+        "prompt": "集計サーバーでfreeの出力を見ている。回収可能なキャッシュなども考慮し、スワップを使わず新しい処理に回せるメモリの概算を見る列はどれか。",
+        "choices": [
+          "available",
+          "free",
+          "total",
+          "shared"
+        ],
+        "correct": 0,
+        "reasons": [
+          "新たなアプリがスワップなしで使える量を推定する。",
+          "現在未使用のメモリだけを示す。",
+          "使用中の分も含む総量である。",
+          "主にtmpfsなどで共有されている量を示す。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man1/free.1.html"
+      },
+      {
+        "number": 23,
+        "category": "キャパシティプランニング",
+        "prompt": "朝の業務開始直後にCPUの混雑を調べる。vmstatのうち実行中または実行可能でCPUを待つプロセスの数を示す列はどれか。",
+        "choices": [
+          "b",
+          "cs",
+          "id",
+          "r"
+        ],
+        "correct": 3,
+        "reasons": [
+          "I/O完了待ちなどでブロックされた数を示す。",
+          "単位時間あたりのコンテキスト切り替え回数である。",
+          "CPUのアイドル時間の割合を示す。",
+          "実行可能なプロセスの数を示す。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/vmstat.8.html"
+      },
+      {
+        "number": 24,
+        "category": "Linuxカーネル",
+        "prompt": "新しいカーネル用のモジュールを配置した後、モジュール間の依存関係を集計してmodules.depなどの索引を生成するツールはどれか。",
+        "choices": [
+          "uname",
+          "depmod",
+          "modinfo",
+          "lsmod"
+        ],
+        "correct": 1,
+        "reasons": [
+          "実行中のシステムの情報を表示する。",
+          "モジュールを調べて依存関係のファイルを生成する。",
+          "指定モジュールの情報を表示する。",
+          "読み込み済みモジュールを列挙する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/depmod.8.html"
+      },
+      {
+        "number": 25,
+        "category": "Linuxカーネル",
+        "prompt": "Linuxカーネルのソースツリーに既存の .config を移した。以前の選択を引き継ぎ、新たに追加された設定項目について対話的に答えたい。makeのターゲットはどれか。",
+        "choices": [
+          "modules_install",
+          "oldconfig",
+          "olddefconfig",
+          "menuconfig"
+        ],
+        "correct": 1,
+        "reasons": [
+          "構築済みのモジュールを配置する。",
+          "既存の設定を基に新しい項目を問い合わせる。",
+          "新しい項目には既定値を採用し対話を省く。",
+          "設定全体をメニューで編集するもので、新項目を順次質問する方式ではない。"
+        ],
+        "reference": "https://docs.kernel.org/kbuild/kconfig.html"
+      },
+      {
+        "number": 26,
+        "category": "Linuxカーネル",
+        "prompt": "稼働中のLinuxで、カーネル設定の名前と現在値を対応付けて確認したい。sysctlが通常参照する仮想ファイルの階層はどれか。",
+        "choices": [
+          "/boot/",
+          "/lib/modules/",
+          "/proc/sys/",
+          "/etc/sysctl.d/"
+        ],
+        "correct": 2,
+        "reasons": [
+          "起動に使うイメージなどを置く。",
+          "リリースごとのモジュールファイルを収める。",
+          "実行時のカーネルパラメーターを公開する。",
+          "読み込み用の設定断片を置くため、現在値と一致するとは限らない。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 27,
+        "category": "システムの起動",
+        "prompt": "systemdの保守で、配布元の設定に管理者が上書きや追加を行った箇所をまとめて棚卸ししたい。",
+        "choices": [
+          "systemd-delta",
+          "systemctl list-jobs",
+          "systemctl get-default",
+          "journalctl --list-boots"
+        ],
+        "correct": 0,
+        "reasons": [
+          "異なる優先順位の設定ディレクトリ間の差異を調べられる。",
+          "現在のジョブを表示する。",
+          "既定の起動ターゲットを示す。",
+          "記録に残る起動回を列挙する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man1/systemd-delta.1.html"
+      },
+      {
+        "number": 28,
+        "category": "システムの起動",
+        "prompt": "サービスのユニットファイルを手動で更新した。サービス本体の再起動は別途計画し、まずsystemdの管理プロセスにユニット定義を読み直させたい。",
+        "choices": [
+          "systemctl reload とサービス名",
+          "systemctl status とサービス名",
+          "systemctl is-enabled とサービス名",
+          "systemctl daemon-reload"
+        ],
+        "correct": 3,
+        "reasons": [
+          "サービス自身に設定の再読込を依頼する操作である。",
+          "状態を表示する。",
+          "自動起動に関する有効化状態を調べる。",
+          "ユニットファイルを再読込し依存関係を再構成する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man1/systemctl.1.html"
+      },
+      {
+        "number": 29,
+        "category": "システムの起動",
+        "prompt": "保守中の起動トラブルを調べる。systemdで、基本システムとローカルファイルシステムを用意し、通常の複数利用者向けサービスを起動せずに保守シェルを提供する標準ターゲットはどれか。",
+        "choices": [
+          "emergency.target",
+          "multi-user.target",
+          "graphical.target",
+          "rescue.target"
+        ],
+        "correct": 3,
+        "reasons": [
+          "最小限のシェル環境で通常のマウントを引き込まない。",
+          "複数利用者向けの通常サービスを起動する。",
+          "通常サービスに加えてグラフィカルなログインを用意する。",
+          "基本サービスとマウントを伴う単一利用者向けの保守環境である。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man7/systemd.special.7.html"
+      },
+      {
+        "number": 30,
+        "category": "ファイルシステムとデバイス",
+        "prompt": "日報の保存先ディレクトリがどのマウントに含まれるか確認したい。ディレクトリ自体はマウントポイントとは限らない。findmntでパスを渡す指定はどれか。",
+        "choices": [
+          "--options",
+          "--target",
+          "--source",
+          "--types"
+        ],
+        "correct": 1,
+        "reasons": [
+          "マウントオプションで絞り込む。",
+          "パスを含むファイルシステムを検索する。",
+          "マウント元のデバイスなどを指定する。",
+          "ファイルシステムの種類で絞り込む。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/findmnt.8.html"
+      },
+      {
+        "number": 31,
+        "category": "ファイルシステムとデバイス",
+        "prompt": "保守台帳にext4のファイルシステム情報を転記する。tune2fsの一覧で最後に整合性検査を行った日時を示す項目はどれか。",
+        "choices": [
+          "Mount count",
+          "Check interval",
+          "Last checked",
+          "Last mount time"
+        ],
+        "correct": 2,
+        "reasons": [
+          "マウント回数であり日時ではない。",
+          "検査の間隔であり実施日時ではない。",
+          "最後に検査した時刻を記録する。",
+          "最後にマウントした時刻である。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/tune2fs.8.html"
+      },
+      {
+        "number": 32,
+        "category": "ファイルシステムとデバイス",
+        "prompt": "社内資料のディスクを参照専用にするため、通常のマウント時にファイルシステム経由の書き込みを許可しない指定を選ぶ。どれが該当するか。",
+        "choices": [
+          "ro",
+          "rw",
+          "noauto",
+          "sync"
+        ],
+        "correct": 0,
+        "reasons": [
+          "読み取り専用でマウントする。",
+          "読み書きを許可する。",
+          "一括マウントの対象にするかを制御する。",
+          "書き込みを同期的に扱う指定であり書き込み自体は許可する。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 33,
+        "category": "高度なストレージ管理",
+        "prompt": "同容量の4台を使い、予備ディスクなしでRAID 5を構成する。各2 TBで管理領域を無視した場合、データに使える容量は合計いくらか。",
+        "choices": [
+          "4 TB",
+          "2 TB",
+          "6 TB",
+          "8 TB"
+        ],
+        "correct": 2,
+        "reasons": [
+          "2台分を差し引いておりRAID 6に相当する。",
+          "1台分だけでは3台分のデータ領域を数えられない。",
+          "分散パリティに1台分を使うため3台分になる。",
+          "パリティ分を差し引いていない。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 34,
+        "category": "高度なストレージ管理",
+        "prompt": "LVMの論理ボリュームに格納された業務データを移行する。どの物理デバイス上に各セグメントがあるか一覧で確認したい。",
+        "choices": [
+          "vgs -o vg_free",
+          "pvs -o pv_size",
+          "df -h",
+          "lvs -o +devices"
+        ],
+        "correct": 3,
+        "reasons": [
+          "グループの空き容量だけを表示する。",
+          "物理ボリュームのサイズだけを表示する。",
+          "ファイルシステムの容量を表示する。",
+          "論理ボリュームの表示に配置先デバイスの列を加える。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/lvs.8.html"
+      },
+      {
+        "number": 35,
+        "category": "高度なストレージ管理",
+        "prompt": "従来型のLVMスナップショットで、作成後に元のデータの更新が続いている。スナップショットの失効を防ぐため特に監視すべきものはどれか。",
+        "choices": [
+          "変更前のブロックを保持する領域の使用率",
+          "元のマウント先のファイル数だけ",
+          "ホストの稼働時間だけ",
+          "元のディスクの回転数だけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "差分領域を使い切るとスナップショットを維持できなくなる。",
+          "既存ファイルの上書きでも差分は増える。",
+          "経過時間と変更量は一致しない。",
+          "変更前データの保存余力を示さない。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/lvcreate.8.html"
+      },
+      {
+        "number": 36,
+        "category": "ネットワーク構成",
+        "prompt": "複数の回線を持つ社内サーバーで、特定の宛先への送信にカーネルが選ぶ出力インターフェースを、実際にパケットを送らず確認したい。",
+        "choices": [
+          "ip neigh show",
+          "ip route get に宛先を指定する",
+          "ip link show",
+          "ip addr show"
+        ],
+        "correct": 1,
+        "reasons": [
+          "近隣機器の情報を表示する。",
+          "指定した宛先について経路選択の結果を表示する。",
+          "リンクの属性を表示するが宛先別の選択は行わない。",
+          "割り当てられたアドレスを表示する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/ip-route.8.html"
+      },
+      {
+        "number": 37,
+        "category": "ネットワーク構成",
+        "prompt": "同一LAN内の管理対象機器について、Linuxの近隣キャッシュでSTALEと表示された。どの解釈が適切か。",
+        "choices": [
+          "対応情報は有効だが最近の到達確認がない",
+          "物理アドレスをまだ取得できていない",
+          "到達確認の試行が失敗に終わった",
+          "管理者が固定した永久エントリである"
+        ],
+        "correct": 0,
+        "reasons": [
+          "必要に応じて再確認される状態であり直ちに障害とは言えない。",
+          "解決途中はINCOMPLETEで表される。",
+          "その状態はFAILEDで表される。",
+          "固定された状態はPERMANENTである。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/ip-neighbour.8.html"
+      },
+      {
+        "number": 38,
+        "category": "ネットワーク構成",
+        "prompt": "社内機器の二つの回線に同じ宛先プレフィックスへのIPv4経路がある。同じ経路表で、どちらも利用可能、メトリックが100と300でほかの条件は同じ。通常はどの経路が選ばれるか。",
+        "choices": [
+          "両方とも無効になる",
+          "100の経路",
+          "300の経路",
+          "必ず交互に選ばれる"
+        ],
+        "correct": 1,
+        "reasons": [
+          "同じ宛先でも優先度を変えて登録できる。",
+          "同じ長さの経路では小さいメトリックが優先される。",
+          "数値が大きいほど優先という規則ではない。",
+          "異なるメトリックの登録だけでは等コスト分散にならない。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/ip-route.8.html"
+      },
+      {
+        "number": 39,
+        "category": "システム保守",
+        "prompt": "一般的なAutoconfを使う配布ソースで、コンパイラや必要なライブラリの有無を調べ、Makefile.inから環境に合ったMakefileを生成する段階はどれか。",
+        "choices": [
+          "make install",
+          "make clean",
+          "tarでの展開",
+          "configure"
+        ],
+        "correct": 3,
+        "reasons": [
+          "構築済みの成果物を配置する段階である。",
+          "ビルドで生じたファイルを整理する。",
+          "配布物を取り出すだけで環境に合わせた検査はしない。",
+          "対象環境の検査結果を反映してビルド用ファイルを作る。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 40,
+        "category": "システム保守",
+        "prompt": "予定保守の開始時刻を、これからログインする人にログイン成功後のメッセージとして伝えたい。標準の静的なMOTDを表示する構成で、案内を置くファイルはどれか。",
+        "choices": [
+          "/etc/hostname",
+          "/etc/shells",
+          "/etc/motd",
+          "/etc/issue"
+        ],
+        "correct": 2,
+        "reasons": [
+          "機器のホスト名を記録する。",
+          "ログインシェルの一覧を置く。",
+          "ログイン後の利用者向けメッセージを置く。",
+          "通常はローカルのログイン前に表示する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man5/motd.5.html"
       }
     ]
   }
