@@ -114,6 +114,120 @@ window.itzukanIpaEditions = {
           "日付だけでは適用される許諾条件は分からない。"
         ],
         "reference": "https://linuc.org/linuc1/range/101.html"
+      },
+      {
+        "number": 7,
+        "category": "1.01.3 デスクトップ環境",
+        "prompt": "Waylandを使うLinuxデスクトップに移行した。X11向けに作られた既存の帳票アプリを、Waylandのセッションを維持したまま表示するための互換機能はどれか。",
+        "choices": [
+          "GDM",
+          "KDE Plasma",
+          "XWayland",
+          "SDDM"
+        ],
+        "correct": 2,
+        "reasons": [
+          "グラフィカルなログインを管理するディスプレイマネージャーである。",
+          "デスクトップ環境の名称であり、X11互換機能自体の名前ではない。",
+          "Wayland環境でXサーバーとして動作し、X11アプリのウィンドウを表示できる。",
+          "ログイン画面やセッション選択を提供するディスプレイマネージャーである。"
+        ],
+        "reference": "https://linuc.org/linuc1/range/101.html"
+      },
+      {
+        "number": 8,
+        "category": "1.02.1 ブートプロセス",
+        "prompt": "systemdを使う端末で、次回の通常起動時に既定となるターゲットの名前を設定変更なしで確認したい。どれを使うか。",
+        "choices": [
+          "systemctl is-active",
+          "systemctl is-enabled",
+          "systemctl list-timers",
+          "systemctl get-default"
+        ],
+        "correct": 3,
+        "reasons": [
+          "指定したユニットが現在活動中かを調べる。",
+          "指定したユニットの有効化状態を調べる。",
+          "タイマーの実行予定を一覧表示する。",
+          "既定の起動先を示すdefault.targetの参照先を表示する。"
+        ],
+        "reference": "https://linuc.org/linuc1/range/101.html"
+      },
+      {
+        "number": 9,
+        "category": "1.03.3 リンク",
+        "prompt": "同一ファイルシステム内の通常ファイルに別名を付けたい。元の名前を変更しても別名から同じinodeを参照でき、編集結果も共有できる方法はどれか。",
+        "choices": [
+          "ハードリンクを作る",
+          "元のパスへのシンボリックリンクを作る",
+          "ファイルをコピーする",
+          "アーカイブに格納する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "別のディレクトリエントリから同じinodeを直接参照する。",
+          "パスで参照するので元の名前を変えると参照先が見つからなくなる。",
+          "別のinodeを持つ独立したファイルになり編集は共有されない。",
+          "格納時点の内容を保存するので以後の変更は反映されない。"
+        ],
+        "reference": "https://linuc.org/linuc1/range/101.html"
+      },
+      {
+        "number": 10,
+        "category": "1.04.2 テキスト処理",
+        "prompt": "日報の各行に部署名が一つずつ並ぶ。同じ部署名が離れた行にも現れるとき、部署名の一覧を並べ替えて重複を一つにまとめる処理はどれか。",
+        "choices": [
+          "uniq | sort",
+          "sort | wc -l",
+          "sort | uniq",
+          "sort | head"
+        ],
+        "correct": 2,
+        "reasons": [
+          "先に隣り合う重複だけを除くので、離れていた重複は残る。",
+          "行数を出力するため部署名の一覧を得られない。",
+          "先に同じ行を隣接させるので、各部署名を一行ずつ残せる。",
+          "先頭部分だけを取り出すため重複も残り得る。"
+        ],
+        "reference": "https://linuc.org/linuc1/range/101.html"
+      },
+      {
+        "number": 11,
+        "category": "1.05.2 RPM系パッケージ管理",
+        "prompt": "RPM系端末で新しいツールを導入する。設定済みのリポジトリから不足する依存パッケージも取得して導入するための高水準の管理ツールはどれか。",
+        "choices": [
+          "rpm",
+          "dnf",
+          "dpkg",
+          "tar"
+        ],
+        "correct": 1,
+        "reasons": [
+          "個別のRPMを扱い依存関係は検査するが、不足分をリポジトリから自動取得しない。",
+          "リポジトリの情報を基に依存関係を解決し必要なパッケージを取得する。",
+          "Debian形式のパッケージを扱う。",
+          "複数ファイルをまとめたり展開したりするが依存関係は解決しない。"
+        ],
+        "reference": "https://linuc.org/linuc1/range/101.html"
+      },
+      {
+        "number": 12,
+        "category": "1.06.1 ハードウェア",
+        "prompt": "増設したPCI Express接続のネットワークカードについて、OSが認識したPCI機器の一覧で製造元と機種を照合したい。どれを使うか。",
+        "choices": [
+          "lsusb",
+          "lsblk",
+          "lscpu",
+          "lspci"
+        ],
+        "correct": 3,
+        "reasons": [
+          "USBバス上の機器を列挙する。",
+          "ディスクなどのブロックデバイスを列挙する。",
+          "CPUの構成やアーキテクチャを表示する。",
+          "PCIバス上の機器と識別情報を表示できる。"
+        ],
+        "reference": "https://linuc.org/linuc1/range/101.html"
       }
     ]
   }
