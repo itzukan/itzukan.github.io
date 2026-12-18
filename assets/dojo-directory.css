@@ -26,12 +26,24 @@
 .series-main .series-group { margin-top: .65rem; }
 .series-main .series-group h2:has(button) { margin: 0; padding: 0; border: none; }
 .dojo-category {
-  display: grid; grid-template-columns: minmax(0,1fr) auto auto;
+  display: grid; grid-template-columns: auto minmax(0,1fr) auto auto;
   gap: .6rem; align-items: center; width: 100%; text-align: left; cursor: pointer;
   color: var(--display-ink,#eef5ff); background: var(--display-surface,#132036);
   border: 1px solid var(--display-border,#344a66); border-radius: .85rem;
   padding: .9rem 1rem; font: inherit; font-size: 1.05rem; line-height: 1.45;
 }
+.dojo-icon {
+  width: 32px; height: 32px; padding: 5px; box-sizing: border-box;
+  border-radius: 9px; color: var(--icon-night, #91dcff);
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+:root[data-display-theme="light"] .dojo-icon { color: var(--icon-day, #12579a); }
+#aws-group, #lpi-group { --icon-day: #924800; --icon-night: #ffc16e; }
+#google-cloud-group, #linuc-group { --icon-day: #006c56; --icon-night: #71e3bd; }
+#github-group, #hashicorp-group { --icon-day: #60459e; --icon-night: #cbb1ff; }
+#lf-group, #other-group { --icon-day: #973865; --icon-night: #ffa9ca; }
 .dojo-category small { font-weight: 600; font-size: .85rem; color: var(--display-link,#8beaf6); }
 .dojo-category::after { content: ''; width: .48rem; height: .48rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
 .dojo-category[aria-expanded=true]::after { transform: translateY(2px) rotate(225deg); }
@@ -42,5 +54,6 @@
   .series-main .dojo-gate::before { width: 52%; }
   .series-main .dojo-gate { margin: 12px 0 16px; }
   #dojo-last { max-width: 57%; font-size: .92rem; }
-  .dojo-category { padding: .8rem .75rem; font-size: 1rem; }
+  .dojo-icon { width: 28px; height: 28px; padding: 4px; }
+  .dojo-category { gap: .45rem; padding: .7rem .65rem; font-size: 1rem; }
 }
