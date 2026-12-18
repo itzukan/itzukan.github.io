@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "ローカルのマニュアルを配置する。"
         ],
         "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 61,
+        "category": "システムアーキテクチャ",
+        "prompt": "起動直後にカーネルが出力した機器の認識メッセージを、リングバッファから確認したい。どれを使うか。",
+        "choices": [
+          "lsmod",
+          "uname",
+          "dmesg",
+          "lsusb"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ロード済みモジュールを一覧にする。",
+          "カーネル名や版などを示す。",
+          "カーネルのメッセージを読める。",
+          "USB機器の一覧を示す。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man1/dmesg.1.html"
+      },
+      {
+        "number": 62,
+        "category": "システムアーキテクチャ",
+        "prompt": "保守台帳にCPUのモデル名を転記する。procfsで直接確認できるファイルはどれか。",
+        "choices": [
+          "/proc/cmdline",
+          "/proc/cpuinfo",
+          "/proc/meminfo",
+          "/proc/interrupts"
+        ],
+        "correct": 1,
+        "reasons": [
+          "起動時のカーネル引数を示す。",
+          "プロセッサの情報が並ぶ。",
+          "メモリの使用状況を示す。",
+          "割り込みの集計を示す。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 63,
+        "category": "システムアーキテクチャ",
+        "prompt": "systemdのサーバーで保守のため停止を予定している。ログイン中の利用者全員に端末で事前連絡だけを行うにはどれを使うか。",
+        "choices": [
+          "who",
+          "uptime",
+          "logger",
+          "wall"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ログイン中の利用者を表示する。",
+          "稼働時間などを表示する。",
+          "システムログにメッセージを送る。",
+          "メッセージを受信可能な各端末に一斉通知する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man1/wall.1.html"
+      },
+      {
+        "number": 64,
+        "category": "Linuxのインストールとパッケージ管理",
+        "prompt": "GRUB 2で更新時に設定を再生成する環境。起動メニューの待ち時間などの既定値を管理するファイルはどれか。",
+        "choices": [
+          "/etc/default/grub",
+          "/boot/grub/grub.cfg",
+          "/etc/fstab",
+          "/etc/ld.so.conf"
+        ],
+        "correct": 0,
+        "reasons": [
+          "生成時に参照する変数を置く。",
+          "この構成では生成結果を置く。",
+          "ファイルシステムのマウント設定を置く。",
+          "共有ライブラリの探索先を指定する。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 65,
+        "category": "Linuxのインストールとパッケージ管理",
+        "prompt": "信頼できる自社ビルドの動的リンク実行ファイルについて、必要な共有ライブラリがどのパスに解決されるか確認したい。",
+        "choices": [
+          "lsmod",
+          "ldd",
+          "file",
+          "which"
+        ],
+        "correct": 1,
+        "reasons": [
+          "カーネルモジュールを列挙する。",
+          "依存する共有オブジェクトと解決結果を示す。",
+          "形式は識別できるが依存先一覧は示さない。",
+          "コマンド本体の探索に使う。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man1/ldd.1.html"
+      },
+      {
+        "number": 66,
+        "category": "Linuxのインストールとパッケージ管理",
+        "prompt": "Debian系でインストール前の手元のdebファイルを調査する。含まれるファイルの一覧を導入せず表示する操作はどれか。",
+        "choices": [
+          "dpkg-deb --contents",
+          "dpkg-deb --info",
+          "dpkg --list",
+          "apt-get update"
+        ],
+        "correct": 0,
+        "reasons": [
+          "アーカイブ内のパスなどを列挙する。",
+          "パッケージの制御情報を示す。",
+          "ローカルの管理情報からパッケージを列挙する。",
+          "配布元から索引を更新する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man1/dpkg-deb.1.html"
+      },
+      {
+        "number": 67,
+        "category": "Linuxのインストールとパッケージ管理",
+        "prompt": "仮想マシンの設計で、起動ディスクとは別に作業用の一時ディスクがある。インスタンスを破棄すると一時ディスクも消える場合、置き場所として適切なものはどれか。",
+        "choices": [
+          "長期保存する監査記録の原本",
+          "次の環境に引き継ぐ唯一の設定ファイル",
+          "再生成できるビルド中間物",
+          "唯一の顧客台帳"
+        ],
+        "correct": 2,
+        "reasons": [
+          "必要な保存期間を満たせない。",
+          "破棄後に引き継げない。",
+          "消えてもソースから作り直せる。",
+          "消失後に再構築できない。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 68,
+        "category": "GNUとUnixのコマンド",
+        "prompt": "同じ商品名が連続して並ぶよう整列した一覧で、同じ行をまとめ、出現回数を添えたい。",
+        "choices": [
+          "sort -u",
+          "wc -l",
+          "uniq -u",
+          "uniq -c"
+        ],
+        "correct": 3,
+        "reasons": [
+          "重複をまとめるが回数は付かない。",
+          "ファイル全体の改行数を返す。",
+          "一度だけ現れる行に絞る。",
+          "隣接する同一行を数えて表示する。"
+        ],
+        "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+      },
+      {
+        "number": 69,
+        "category": "GNUとUnixのコマンド",
+        "prompt": "集計途中のログに追記される新しい行を、端末で継続して読みたい。ファイルの切り替えはない。",
+        "choices": [
+          "tail -n 10",
+          "head -n 10",
+          "cat -n",
+          "tail -f"
+        ],
+        "correct": 3,
+        "reasons": [
+          "最後の10行を表示して終了する。",
+          "先頭10行を表示する。",
+          "行番号を付けるが通常ファイルの末尾で終了する。",
+          "末尾を表示し追記を待つ。"
+        ],
+        "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+      },
+      {
+        "number": 70,
+        "category": "GNUとUnixのコマンド",
+        "prompt": "タブ区切りの名簿から第2列と第4列だけを、各行の順序を保って取り出すにはどれが適切か。",
+        "choices": [
+          "cut -f 2,4",
+          "cut -c 2,4",
+          "cut -f 2-4",
+          "cut -f 4-"
+        ],
+        "correct": 0,
+        "reasons": [
+          "標準の区切りはタブで指定フィールドを選べる。",
+          "フィールドではなく文字位置を指定する。",
+          "第3列も含む。",
+          "第4列以降を選び第2列を含まない。"
+        ],
+        "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+      },
+      {
+        "number": 71,
+        "category": "GNUとUnixのコマンド",
+        "prompt": "Bashで直前に実行した単独のコマンドが正常終了したか判定する。参照する特殊パラメータはどれか。",
+        "choices": [
+          "$!",
+          "$?",
+          "$$",
+          "$#"
+        ],
+        "correct": 1,
+        "reasons": [
+          "直近のバックグラウンドジョブのプロセスIDを表す。",
+          "直前の終了ステータスを表す。",
+          "シェルのプロセスIDを表す。",
+          "位置パラメータの個数を表す。"
+        ],
+        "reference": "https://www.gnu.org/software/bash/manual/bash.html"
+      },
+      {
+        "number": 72,
+        "category": "GNUとUnixのコマンド",
+        "prompt": "毎月の集計結果を既存の通常ファイルの末尾へ足したい。Bashで標準出力を追記する記号はどれか。",
+        "choices": [
+          "<",
+          "2>>",
+          ">>",
+          ">"
+        ],
+        "correct": 2,
+        "reasons": [
+          "標準入力をファイルから読む。",
+          "標準エラー出力だけを追記する。",
+          "既存内容を残して末尾へ書く。",
+          "通常は既存内容を切り詰める。"
+        ],
+        "reference": "https://www.gnu.org/software/bash/manual/bash.html"
+      },
+      {
+        "number": 73,
+        "category": "GNUとUnixのコマンド",
+        "prompt": "Bashで短い名前が別名、組み込み、外部コマンドのどれとして解釈されるか調べたい。",
+        "choices": [
+          "type",
+          "pwd",
+          "history",
+          "env"
+        ],
+        "correct": 0,
+        "reasons": [
+          "シェルが名前をどう解釈するか表示する。",
+          "現在の作業ディレクトリを示す。",
+          "過去の実行履歴を表示する。",
+          "引数なしでは環境変数を表示する。"
+        ],
+        "reference": "https://www.gnu.org/software/bash/manual/bash.html"
+      },
+      {
+        "number": 74,
+        "category": "GNUとUnixのコマンド",
+        "prompt": "圧縮済みのgzipファイルを残したまま展開結果を標準出力で別の集計処理に渡したい。",
+        "choices": [
+          "gzip -t",
+          "gzip -c",
+          "zcat",
+          "gzip -l"
+        ],
+        "correct": 2,
+        "reasons": [
+          "整合性を検査し内容は出力しない。",
+          "圧縮する方向で標準出力へ送る。",
+          "展開した内容を標準出力へ送る。",
+          "圧縮前後のサイズなどを表示する。"
+        ],
+        "reference": "https://www.gnu.org/software/gzip/manual/gzip.html"
+      },
+      {
+        "number": 75,
+        "category": "GNUとUnixのコマンド",
+        "prompt": "viの通常モードで、長い設定資料の最終行へ行番号を数えず直接移動したい。",
+        "choices": [
+          "0",
+          "$",
+          "w",
+          "G"
+        ],
+        "correct": 3,
+        "reasons": [
+          "現在行の先頭へ移る。",
+          "現在行の末尾へ移る。",
+          "次の単語の先頭へ進む。",
+          "行番号なしなら最終行へ移る。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 76,
+        "category": "デバイスとファイルシステム",
+        "prompt": "大量の小さな帳票を保存する環境で、容量には余裕があるのに新規ファイルを作れない。ext4で残りのinode数を確認するにはどれか。",
+        "choices": [
+          "ls -i",
+          "df -i",
+          "df -h",
+          "du -s"
+        ],
+        "correct": 1,
+        "reasons": [
+          "個々のファイルのinode番号を表示する。",
+          "ファイルシステムごとのinode使用数と空き数を表示する。",
+          "容量を読みやすい単位で表示する。",
+          "対象ツリーの使用量を集計する。"
+        ],
+        "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+      },
+      {
+        "number": 77,
+        "category": "デバイスとファイルシステム",
+        "prompt": "共有資料の通常ファイルに所有者は読み書き、グループは読み取り、その他は権限なしとする。特殊ビットなしの数値モードはどれか。",
+        "choices": [
+          "600",
+          "660",
+          "644",
+          "640"
+        ],
+        "correct": 3,
+        "reasons": [
+          "グループも読めない。",
+          "グループにも書き込みを許す。",
+          "その他にも読み取りを許す。",
+          "読み書きが6、読み取りが4、権限なしが0になる。"
+        ],
+        "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+      },
+      {
+        "number": 78,
+        "category": "デバイスとファイルシステム",
+        "prompt": "チームの資料ディレクトリで、通常の権限ビットのうち、既知の名前をたどって配下のファイルへ進むために必要なものはどれか。",
+        "choices": [
+          "資料ファイルの実行権限",
+          "ディレクトリの実行権限",
+          "ディレクトリの読み取り権限だけ",
+          "ディレクトリの書き込み権限だけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ファイルの実行と親の通過は別の判断になる。",
+          "ディレクトリでは検索して通過する権限を意味する。",
+          "名前の一覧取得に関わるが通過には足りない。",
+          "項目の変更に関わるが通過には足りない。"
+        ],
+        "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+      },
+      {
+        "number": 79,
+        "category": "デバイスとファイルシステム",
+        "prompt": "FHSに沿って、再起動をまたいで保持することを想定した一時ファイルを置く。永久保存は不要な場合の標準的な場所はどれか。",
+        "choices": [
+          "/run",
+          "/usr/share",
+          "/var/tmp",
+          "/tmp"
+        ],
+        "correct": 2,
+        "reasons": [
+          "起動ごとに用意する実行時情報向け。",
+          "アーキテクチャに依存しない共有データ向け。",
+          "再起動後も残す一時データ向けで定期清掃はあり得る。",
+          "再起動後の保持は期待できない。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 80,
+        "category": "デバイスとファイルシステム",
+        "prompt": "バックアップ対象を選ぶため、あるディレクトリ配下のディスク使用量を合計一行で読みやすく表示したい。GNU環境でどれを使うか。",
+        "choices": [
+          "du -sh",
+          "df -h",
+          "ls -ld",
+          "du -ah"
+        ],
+        "correct": 0,
+        "reasons": [
+          "配下を集計して単位付きの合計だけを表示する。",
+          "マウント先全体の容量を示す。",
+          "ディレクトリ自身の情報だけを示す。",
+          "配下の各ファイルの使用量も表示する。"
+        ],
+        "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
       }
     ]
   }
