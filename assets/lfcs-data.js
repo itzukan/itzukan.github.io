@@ -760,6 +760,386 @@ window.itzukanIpaEditions = {
           "ディレクトリへの書き込みまで与えるため過剰だ。"
         ],
         "reference": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_basic_system_settings/managing-file-system-permissions_configuring-basic-system-settings"
+      },
+      {
+        "number": 41,
+        "category": "運用と配備",
+        "prompt": "夜間処理に使ったDockerコンテナは終了後も削除せず残している。稼働中と停止中をまとめて一覧にするには、docker container ls に何を付けるか。",
+        "choices": [
+          "--quiet",
+          "--all",
+          "--size",
+          "--no-trunc"
+        ],
+        "correct": 1,
+        "reasons": [
+          "表示をIDだけに絞る。",
+          "停止済みも含めて表示する。",
+          "容量に関する列を加える。",
+          "長い情報の省略をやめる。"
+        ],
+        "reference": "https://docs.docker.com/reference/cli/docker/container/ls/"
+      },
+      {
+        "number": 42,
+        "category": "運用と配備",
+        "prompt": "定時報告にDockerコンテナのCPUやメモリの使用状況を一度だけ記録したい。docker stats のどの指定なら連続表示を続けずに済むか。",
+        "choices": [
+          "--all",
+          "--no-trunc",
+          "--format",
+          "--no-stream"
+        ],
+        "correct": 3,
+        "reasons": [
+          "表示対象に停止済みも含める。",
+          "出力の省略を抑える。",
+          "出力の書式を指定する。",
+          "最初の統計を表示して終了する。"
+        ],
+        "reference": "https://docs.docker.com/reference/cli/docker/container/stats/"
+      },
+      {
+        "number": 43,
+        "category": "運用と配備",
+        "prompt": "libvirtで管理する仮想マシンが実行中か一時停止中か、状態だけを直接表示したい。virshのどの操作が適切か。",
+        "choices": [
+          "domstate",
+          "domuuid",
+          "domblklist",
+          "domiflist"
+        ],
+        "correct": 0,
+        "reasons": [
+          "指定した仮想マシンの状態を返す。",
+          "固有識別子を表示する。",
+          "接続したブロックデバイスを一覧にする。",
+          "仮想ネットワークインターフェースを一覧にする。"
+        ],
+        "reference": "https://libvirt.org/manpages/virsh.html"
+      },
+      {
+        "number": 44,
+        "category": "運用と配備",
+        "prompt": "全支店の端末が午前6時に同時に集計を始めるため、受け付け側に負荷が集中する。systemdタイマーに毎回ランダムな遅延を加える項目はどれか。",
+        "choices": [
+          "AccuracySec",
+          "Persistent",
+          "RandomizedDelaySec",
+          "OnBootSec"
+        ],
+        "correct": 2,
+        "reasons": [
+          "起動をまとめるための許容幅で、均等な分散を目的としない。",
+          "停止中に過ぎた予定を補う。",
+          "設定した範囲で開始を分散できる。",
+          "起動からの経過時間を指定する。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/systemd.timer.html"
+      },
+      {
+        "number": 45,
+        "category": "運用と配備",
+        "prompt": "画像処理サービスが同時に開けるファイル記述子の上限を点検したい。systemdのサービス定義で対応する項目はどれか。",
+        "choices": [
+          "LimitFSIZE",
+          "LimitCPU",
+          "LimitNOFILE",
+          "LimitCORE"
+        ],
+        "correct": 2,
+        "reasons": [
+          "作成できるファイルのサイズに関わる。",
+          "CPU時間に関わる。",
+          "プロセスが開けるファイル記述子数を制限する。",
+          "コアダンプのサイズに関わる。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html"
+      },
+      {
+        "number": 46,
+        "category": "ネットワーク",
+        "prompt": "systemd-networkdとsystemd-timesyncdを使う拠点で、接続ごとに社内の時刻サーバーを指定したい。.networkのNetworkセクションで使う項目はどれか。",
+        "choices": [
+          "DNS",
+          "Domains",
+          "Gateway",
+          "NTP"
+        ],
+        "correct": 3,
+        "reasons": [
+          "名前解決用サーバーを指定する。",
+          "名前検索や問い合わせの振り分けに使う。",
+          "別ネットワークへの中継先を指定する。",
+          "そのリンクで利用する時刻サーバーを指定する。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/systemd.network.html"
+      },
+      {
+        "number": 47,
+        "category": "ネットワーク",
+        "prompt": "二本の物理回線を一つのbondとして管理し、通常は一本だけを使って障害時に待機側へ切り替えたい。どのモードが合うか。",
+        "choices": [
+          "active-backup",
+          "balance-rr",
+          "broadcast",
+          "balance-xor"
+        ],
+        "correct": 0,
+        "reasons": [
+          "一つの回線を稼働させ、利用不能になったときに別の回線へ移る。",
+          "送信を順番に振り分ける。",
+          "全回線に同じ内容を送る。",
+          "ハッシュに基づいて送信回線を選ぶ。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/systemd.netdev.html"
+      },
+      {
+        "number": 48,
+        "category": "ネットワーク",
+        "prompt": "systemd-resolvedを使う社内端末で、短い名前printerからprinter.example.orgも検索したい。Domainsに設定する値はどれか。",
+        "choices": [
+          "~example.org",
+          "example.org",
+          "~.",
+          "example.net"
+        ],
+        "correct": 1,
+        "reasons": [
+          "チルダ付きは問い合わせの振り分け専用だ。",
+          "検索ドメインとして短い名前を補える。",
+          "ルートドメインへの振り分け指定だ。",
+          "補われるドメインが違う。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/systemd.network.html"
+      },
+      {
+        "number": 49,
+        "category": "ネットワーク",
+        "prompt": "社内のWebサイト名に登録されたIPv6アドレスだけをresolvectl queryのレコード型指定で調べたい。どれを指定するか。",
+        "choices": [
+          "A",
+          "MX",
+          "NS",
+          "AAAA"
+        ],
+        "correct": 3,
+        "reasons": [
+          "IPv4アドレスを格納する。",
+          "メールの配送先を示す。",
+          "そのゾーンのネームサーバーを示す。",
+          "IPv6アドレスを格納する型だ。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/resolvectl.html"
+      },
+      {
+        "number": 50,
+        "category": "ネットワーク",
+        "prompt": "systemd-resolvedを使い、特定のドメインに一致しない通常のDNS問い合わせに、そのリンクのDNSサーバーを使うかを明示したい。.networkで見る項目はどれか。",
+        "choices": [
+          "DNSDefaultRoute",
+          "Gateway",
+          "Address",
+          "NTP"
+        ],
+        "correct": 0,
+        "reasons": [
+          "どの振り分け用ドメインにも該当しない問い合わせに使うかを決める。",
+          "IPパケットの中継先を指定する。",
+          "端末側のIPアドレスを設定する。",
+          "時刻同期先を指定する。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/systemd.network.html"
+      },
+      {
+        "number": 51,
+        "category": "ストレージ",
+        "prompt": "請求書の出力先ディレクトリがどのファイルシステム上にあるかを調べたい。ディレクトリ自体はマウントポイントとは限らない。findmntでパスを渡す指定はどれか。",
+        "choices": [
+          "--source",
+          "--types",
+          "--target",
+          "--output"
+        ],
+        "correct": 2,
+        "reasons": [
+          "マウント元のデバイスなどを指定する。",
+          "ファイルシステムの種類から絞る。",
+          "指定したパスを含むファイルシステムを調べる。",
+          "表示する列を選ぶ。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/findmnt.8.html"
+      },
+      {
+        "number": 52,
+        "category": "ストレージ",
+        "prompt": "引き継いだディスクについて、ファイルシステムの種類、ラベル、UUIDをまとめて確認したい。lsblkでファイルシステム情報用の表示を選ぶ指定はどれか。",
+        "choices": [
+          "--bytes",
+          "--fs",
+          "--paths",
+          "--noheadings"
+        ],
+        "correct": 1,
+        "reasons": [
+          "容量の表示単位をバイトにする。",
+          "種類やラベル、UUIDなどを一覧にする。",
+          "デバイス名をフルパスで表示する。",
+          "列の見出しを省略する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/lsblk.8.html"
+      },
+      {
+        "number": 53,
+        "category": "ストレージ",
+        "prompt": "更新前の論理ボリュームの状態を、更新後もある時点の参照用として残したい。独立したバックアップは別に確保してある。LVMのどの機能が適切か。",
+        "choices": [
+          "ストライピング",
+          "スナップショット",
+          "ボリュームグループの拡張",
+          "論理ボリュームの名前変更"
+        ],
+        "correct": 1,
+        "reasons": [
+          "データを複数の領域へ分散する。",
+          "作成時点の内容を参照できる。",
+          "割り当てに使える総容量を増やす。",
+          "識別名を変えても過去の内容は残らない。"
+        ],
+        "reference": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_and_managing_logical_volumes/index"
+      },
+      {
+        "number": 54,
+        "category": "ストレージ",
+        "prompt": "機器台帳用にlsblkでディスクの容量を取得する。丸められた人間向けの単位ではなく、バイト単位の値を出す指定はどれか。",
+        "choices": [
+          "--json",
+          "--list",
+          "--bytes",
+          "--noheadings"
+        ],
+        "correct": 2,
+        "reasons": [
+          "出力形式をJSONにするだけで単位は決めない。",
+          "ツリーではなく一覧で表示する。",
+          "サイズをバイト数で表示する。",
+          "ヘッダーを非表示にする。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/lsblk.8.html"
+      },
+      {
+        "number": 55,
+        "category": "基本コマンド",
+        "prompt": "保管中の公開証明書の有効期間を点検する。openssl x509で開始日時と終了日時の両方を表示する指定はどれか。",
+        "choices": [
+          "-dates",
+          "-enddate",
+          "-issuer",
+          "-serial"
+        ],
+        "correct": 0,
+        "reasons": [
+          "notBeforeとnotAfterの両方を表示する。",
+          "終了日時だけを表示する。",
+          "発行者を表示する。",
+          "証明書のシリアル番号を表示する。"
+        ],
+        "reference": "https://docs.openssl.org/3.0/man1/openssl-x509/"
+      },
+      {
+        "number": 56,
+        "category": "基本コマンド",
+        "prompt": "ログがディスクをどの程度使っているかを調査する。journalctlで使用中とアーカイブ済みのジャーナルファイルの総使用量を表示する指定はどれか。",
+        "choices": [
+          "--list-boots",
+          "--lines",
+          "--follow",
+          "--disk-usage"
+        ],
+        "correct": 3,
+        "reasons": [
+          "起動ごとの履歴を一覧にする。",
+          "表示する記録の件数を指定する。",
+          "追加される記録を追う。",
+          "ジャーナルファイルが占める容量を合計する。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/journalctl.html"
+      },
+      {
+        "number": 57,
+        "category": "基本コマンド",
+        "prompt": "設定変更のコミットIDが分かっている。通常の単一親コミットについて、メッセージと変更内容を一緒に確認したい。IDを渡す基本操作はどれか。",
+        "choices": [
+          "git show",
+          "git status",
+          "git branch --list",
+          "git tag --list"
+        ],
+        "correct": 0,
+        "reasons": [
+          "指定コミットの説明と差分を表示する。",
+          "現在の作業ツリーなどの状態を示す。",
+          "ブランチ名を一覧にする。",
+          "タグ名を一覧にする。"
+        ],
+        "reference": "https://git-scm.com/docs/git-show"
+      },
+      {
+        "number": 58,
+        "category": "基本コマンド",
+        "prompt": "複数の設定ファイルがあるサービスについて、元のユニットファイルと追加設定ファイルの内容を続けて読みたい。systemctlのどの操作が適切か。",
+        "choices": [
+          "is-enabled",
+          "list-jobs",
+          "is-active",
+          "cat"
+        ],
+        "correct": 3,
+        "reasons": [
+          "有効化の状態を確認する。",
+          "進行中のジョブを一覧にする。",
+          "現在の稼働状態を判定する。",
+          "ディスク上の本体と追加設定を表示する。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/systemctl.html"
+      },
+      {
+        "number": 59,
+        "category": "ユーザーとグループ",
+        "prompt": "通常ファイル作成時の要求モードが666、umaskが027で、親ディレクトリに既定ACLはない。作成直後の権限はどれか。",
+        "choices": [
+          "660",
+          "640",
+          "644",
+          "750"
+        ],
+        "correct": 1,
+        "reasons": [
+          "グループの書き込みを除く指定が反映されていない。",
+          "所有者は読み書き、グループは読み取り、その他は権限なしになる。",
+          "その他の読み取りが残っている。",
+          "要求していない実行権限は追加されない。"
+        ],
+        "reference": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_basic_system_settings/managing-file-system-permissions_configuring-basic-system-settings"
+      },
+      {
+        "number": 60,
+        "category": "ユーザーとグループ",
+        "prompt": "チーム共有ディレクトリで、新しいファイルの所有グループを作成プロセスの実効グループIDではなく親ディレクトリのグループに揃えたい。Linuxの通常のグループ継承で使う特殊ビットはどれか。",
+        "choices": [
+          "スティッキービット",
+          "所有者の実行ビット",
+          "ディレクトリのsetgid",
+          "グループの書き込みビット"
+        ],
+        "correct": 2,
+        "reasons": [
+          "共有ディレクトリでの削除などを制限する。",
+          "所有者がディレクトリをたどる権限だ。",
+          "配下で新規作成するファイルに親の所有グループを継承させる。",
+          "書き込みを許すだけでグループ継承は決めない。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man7/inode.7.html"
       }
     ]
   }
