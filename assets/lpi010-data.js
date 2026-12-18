@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "先頭の6が示す所有者の権限だ。"
         ],
         "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+      },
+      {
+        "number": 61,
+        "category": "Linuxとオープンソース",
+        "prompt": "学校で使うLinux端末のアプリを、配布元が用意した一覧から選んで更新する。パッケージとその管理情報を提供する場所の名称はどれか。",
+        "choices": [
+          "ホームディレクトリ",
+          "リポジトリ",
+          "シェル",
+          "カーネル"
+        ],
+        "correct": 1,
+        "reasons": [
+          "個人の設定や文書を置く場所だ。",
+          "配布するパッケージや索引をまとめて提供する。",
+          "入力したコマンドを解釈する。",
+          "機器やメモリーなどの資源を管理する。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
+      },
+      {
+        "number": 62,
+        "category": "Linuxとオープンソース",
+        "prompt": "研究室でパスワード方式のサービスを複数使う。サービスごとに長く異なる値を生成し、保管して使い分けるための専用ツールはどれか。",
+        "choices": [
+          "ターミナルエミュレーター",
+          "ファイル圧縮ソフト",
+          "パッケージ管理ツール",
+          "パスワードマネージャー"
+        ],
+        "correct": 3,
+        "reasons": [
+          "文字端末の操作環境を提供する。",
+          "ファイルの容量を減らすことが主な用途だ。",
+          "ソフトウェアの導入や更新を管理する。",
+          "個別のパスワードの生成と保管を支援する。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
+      },
+      {
+        "number": 63,
+        "category": "Linuxとオープンソース",
+        "prompt": "出先の端末で、画面を文字だけで表示する環境から設定ファイルを編集したい。端末で使えるテキストエディターはどれか。",
+        "choices": [
+          "grep",
+          "tar",
+          "nano",
+          "less"
+        ],
+        "correct": 2,
+        "reasons": [
+          "条件に一致する行を検索する。",
+          "複数のファイルをまとめる。",
+          "端末内で文書を開き編集して保存できる。",
+          "文書をページ単位で閲覧する。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
+      },
+      {
+        "number": 64,
+        "category": "コマンドライン基礎",
+        "prompt": "複数の学年別フォルダーが何階層にも分かれている。起点を一つ指定し、その下で名前が名簿.csvのファイルだけを探したい。どのコマンドに名前の条件を渡すか。",
+        "choices": [
+          "find",
+          "pwd",
+          "wc",
+          "cut"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ディレクトリをたどり名前などの条件で絞れる。",
+          "現在の作業場所を表示する。",
+          "行数や文字数などを数える。",
+          "行の一部分を取り出す。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
+      },
+      {
+        "number": 65,
+        "category": "コマンドライン基礎",
+        "prompt": "GNU lsでバックアップ先の階層を点検する。サブディレクトリの中身もさらに下まで再帰的に表示するオプションはどれか。",
+        "choices": [
+          "-t",
+          "-l",
+          "-R",
+          "-r"
+        ],
+        "correct": 2,
+        "reasons": [
+          "更新時刻を基準に並べる。",
+          "権限などを含む長い形式で表示する。",
+          "各サブディレクトリに入って一覧を表示する。",
+          "表示の並び順を逆にする。"
+        ],
+        "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+      },
+      {
+        "number": 66,
+        "category": "コマンドライン基礎",
+        "prompt": "Bashで変数 NAME の値が空白を含む East Hall だった。外部コマンドに値全体を一つの引数として渡す書き方はどれか。",
+        "choices": [
+          "NAME",
+          "\"$NAME\"",
+          "'$NAME'",
+          "East Hall"
+        ],
+        "correct": 1,
+        "reasons": [
+          "変数の値は展開されない。",
+          "二重引用符の中で値を展開し、空白での分割を防ぐ。",
+          "変数名とドル記号がそのまま渡る。",
+          "引用符がないので二つの引数になる。"
+        ],
+        "reference": "https://www.gnu.org/software/bash/manual/bash.html"
+      },
+      {
+        "number": 67,
+        "category": "コマンドライン基礎",
+        "prompt": "書類整理で空になったディレクトリだけを削除したい。中にファイルが残っている場合は失敗する専用コマンドはどれか。",
+        "choices": [
+          "rmdir",
+          "mkdir",
+          "touch",
+          "mv"
+        ],
+        "correct": 0,
+        "reasons": [
+          "空のディレクトリが対象なので中身が残ると削除できない。",
+          "ディレクトリを作る。",
+          "ファイルの時刻を更新する。",
+          "名前や場所を変更する。"
+        ],
+        "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+      },
+      {
+        "number": 68,
+        "category": "コマンドライン基礎",
+        "prompt": "Bashで現在の場所にある実行可能な集計プログラム report を、PATHの検索順に依存せず相対パスで指定したい。",
+        "choices": [
+          "/report",
+          "report",
+          "../report",
+          "./report"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ルート直下を指定する絶対パスだ。",
+          "名前だけではコマンドの検索規則に従う。",
+          "親ディレクトリのプログラムを指す。",
+          "先頭のドットが現在のディレクトリを示す。"
+        ],
+        "reference": "https://www.gnu.org/software/bash/manual/bash.html"
+      },
+      {
+        "number": 69,
+        "category": "データ処理",
+        "prompt": "他部署から届いたZIP形式の教材を、Linuxの端末で元のファイルに展開したい。ZIP展開用のコマンドはどれか。",
+        "choices": [
+          "unzip",
+          "gzip",
+          "bzip2",
+          "xz"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ZIP内のファイルを取り出せる。",
+          "主にgzip形式の圧縮を行う。",
+          "主にbzip2形式の圧縮を行う。",
+          "主にxz形式の圧縮を行う。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
+      },
+      {
+        "number": 70,
+        "category": "データ処理",
+        "prompt": "英字の大文字と小文字を区別せずに、ログから notice を含む行を探したい。GNU grepのどの指定を加えるか。",
+        "choices": [
+          "-v",
+          "-c",
+          "-i",
+          "-n"
+        ],
+        "correct": 2,
+        "reasons": [
+          "一致しない行を選ぶ。",
+          "選ばれた行の数を表示する。",
+          "大文字と小文字の違いを無視する。",
+          "一致した行の番号を添える。"
+        ],
+        "reference": "https://www.gnu.org/software/grep/manual/grep.html"
+      },
+      {
+        "number": 71,
+        "category": "データ処理",
+        "prompt": "Bashで引数を渡さずに日報スクリプトを起動した。スクリプト名を除いた引数の個数を確認する特殊パラメーターはどれか。",
+        "choices": [
+          "$0",
+          "$1",
+          "$?",
+          "$#"
+        ],
+        "correct": 3,
+        "reasons": [
+          "スクリプトの名前を示す。",
+          "最初の引数の値を表す。",
+          "直前の処理の終了ステータスを表す。",
+          "位置パラメーターの個数で、今回は0だ。"
+        ],
+        "reference": "https://www.gnu.org/software/bash/manual/bash.html"
+      },
+      {
+        "number": 72,
+        "category": "データ処理",
+        "prompt": "Bashで集計結果を受け取るプログラムが標準入力を読む仕様になっている。保存済みの売上ファイルを標準入力に結び付ける記号はどれか。",
+        "choices": [
+          "2>",
+          "<",
+          ">",
+          ">>"
+        ],
+        "correct": 1,
+        "reasons": [
+          "標準エラー出力の送り先を指定する。",
+          "指定したファイルから入力を読む。",
+          "標準出力の書き込み先を指定する。",
+          "標準出力をファイル末尾に追加する。"
+        ],
+        "reference": "https://www.gnu.org/software/bash/manual/bash.html"
+      },
+      {
+        "number": 73,
+        "category": "Linuxシステム管理基礎",
+        "prompt": "Linuxで機器のドライバーを必要なときにカーネルへ読み込める部品として提供する。何と呼ぶか。",
+        "choices": [
+          "ブートローダー",
+          "カーネルモジュール",
+          "シェル変数",
+          "デバイスファイル"
+        ],
+        "correct": 1,
+        "reasons": [
+          "OSの起動時にカーネルを読み込む。",
+          "動作中のカーネルに機能を追加できる単位だ。",
+          "シェルで名前と値を対応付ける。",
+          "機器にアクセスする窓口で、ドライバーのコードではない。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
+      },
+      {
+        "number": 74,
+        "category": "Linuxシステム管理基礎",
+        "prompt": "systemdのジャーナルから、日報用の report.service に関係するログだけを抽出したい。journalctlに渡す指定はどれか。",
+        "choices": [
+          "-u report.service",
+          "-b",
+          "-k",
+          "-n 20"
+        ],
+        "correct": 0,
+        "reasons": [
+          "指定したユニットに関係する記録を選ぶ。",
+          "起動単位で選び、他のサービスも含む。",
+          "カーネルのメッセージに絞る。",
+          "件数を制限するだけでサービスを区別しない。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/journalctl.html"
+      },
+      {
+        "number": 75,
+        "category": "Linuxシステム管理基礎",
+        "prompt": "Linux端末のDNS設定を読んでいる。従来のリゾルバー設定で nameserver 行に問い合わせ先を記すファイルはどれか。",
+        "choices": [
+          "/etc/hosts",
+          "/etc/passwd",
+          "/etc/group",
+          "/etc/resolv.conf"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ホスト名とアドレスの対応を直接記録する。",
+          "利用者の基本情報を管理する。",
+          "グループを定義する。",
+          "DNSの問い合わせ先などを記述する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man5/resolv.conf.5.html"
+      },
+      {
+        "number": 76,
+        "category": "Linuxシステム管理基礎",
+        "prompt": "1台のPCでホストOSを動かしたまま、独立したカーネルを持つ別のLinuxを研修用に起動したい。どの仕組みを選ぶか。",
+        "choices": [
+          "同じOSの別ユーザー",
+          "端末の別タブ",
+          "仮想マシン",
+          "デュアルブート"
+        ],
+        "correct": 2,
+        "reasons": [
+          "利用者が違ってもカーネルは共通だ。",
+          "操作画面を増やすだけでOSは増えない。",
+          "仮想ハードウェア上でゲストOSを起動できる。",
+          "通常は起動時にどちらか一方を選ぶ。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
+      },
+      {
+        "number": 77,
+        "category": "セキュリティと権限",
+        "prompt": "プロジェクトの共用グループをローカルに新設する。利用者アカウントは作らずグループだけを登録するためのコマンドはどれか。",
+        "choices": [
+          "useradd",
+          "groups",
+          "chown",
+          "groupadd"
+        ],
+        "correct": 3,
+        "reasons": [
+          "利用者アカウントの作成が目的だ。",
+          "所属グループを表示する。",
+          "ファイルの所有者などを変更する。",
+          "グループを新たに定義する。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
+      },
+      {
+        "number": 78,
+        "category": "セキュリティと権限",
+        "prompt": "共有資料の一覧でシンボリックリンクの参照先を確認したい。GNU lsでリンク自体を長い形式で表示したとき、名前の後ろの矢印に続くのは何か。",
+        "choices": [
+          "ファイルの使用容量",
+          "最終閲覧日時",
+          "リンクに記録された参照先のパス",
+          "リンク作成者の氏名"
+        ],
+        "correct": 2,
+        "reasons": [
+          "サイズ欄と参照先は異なる。",
+          "矢印の後ろは時刻の欄ではない。",
+          "リンクが指す文字列を表示する。",
+          "所有者情報は別の欄にある。"
+        ],
+        "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+      },
+      {
+        "number": 79,
+        "category": "セキュリティと権限",
+        "prompt": "会社の規則で許可された一つの管理作業を自分のアカウントから行う。設定された許可規則に従って個別のコマンドを別の利用者として実行する仕組みはどれか。",
+        "choices": [
+          "w",
+          "sudo",
+          "id",
+          "passwd"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ログイン中の利用者の状況を示す。",
+          "規則で許可された範囲の操作を委任できる。",
+          "識別番号やグループ情報を表示する。",
+          "パスワードを管理する。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
+      },
+      {
+        "number": 80,
+        "category": "セキュリティと権限",
+        "prompt": "作業中の一時ファイルを再起動後にも使う予定がある。標準的なLinuxのディレクトリの用途として、再起動をまたぐ一時データ向けなのはどれか。",
+        "choices": [
+          "/var/tmp",
+          "/tmp",
+          "/boot",
+          "/dev"
+        ],
+        "correct": 0,
+        "reasons": [
+          "再起動後も残す用途だが、期限による整理はあり得る。",
+          "再起動をまたいで残ることを前提にできない。",
+          "起動に必要なファイルを置く。",
+          "機器を表す特殊ファイルを置く。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
       }
     ]
   }
