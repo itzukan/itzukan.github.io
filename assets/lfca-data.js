@@ -380,6 +380,386 @@ window.itzukanIpaEditions = {
           "名称だけでは必要な表示を満たさない。"
         ],
         "reference": "https://choosealicense.com/licenses/mit/"
+      },
+      {
+        "number": 21,
+        "category": "Linux基礎",
+        "prompt": "端末で現在の場所が /home/aya だ。ここから相対パスで reports に移動する。通常のディレクトリだけで構成されている場合、移動後の場所はどこか。",
+        "choices": [
+          "/reports",
+          "/home/aya/reports",
+          "/home/reports",
+          "/home/aya"
+        ],
+        "correct": 1,
+        "reasons": [
+          "先頭にスラッシュがあるとルートが起点になる。",
+          "相対パスは現在の場所を起点にする。",
+          "一度親へ上がった場合の場所だ。",
+          "移動前の場所だ。"
+        ],
+        "reference": "https://documentation.ubuntu.com/desktop/en/latest/tutorial/the-linux-command-line-for-beginners/"
+      },
+      {
+        "number": 22,
+        "category": "Linux基礎",
+        "prompt": "ファイル名を変えずに残しつつ、資料を整理するための空のディレクトリを一つ新設したい。使うコマンドはどれか。",
+        "choices": [
+          "cd",
+          "ls",
+          "cat",
+          "mkdir"
+        ],
+        "correct": 3,
+        "reasons": [
+          "作業場所を変更する。",
+          "中身を一覧にする。",
+          "ファイルの内容を出力する。",
+          "指定した名前でディレクトリを作る。"
+        ],
+        "reference": "https://documentation.ubuntu.com/desktop/en/latest/tutorial/the-linux-command-line-for-beginners/"
+      },
+      {
+        "number": 23,
+        "category": "Linux基礎",
+        "prompt": "売上一覧を作るコマンドの標準出力を、次の集計コマンドの標準入力へ直接渡したい。シェルのどの記号でつなぐか。",
+        "choices": [
+          "縦棒のパイプ（|）",
+          "セミコロン（;）",
+          "スラッシュ（/）",
+          "アスタリスク（*）"
+        ],
+        "correct": 0,
+        "reasons": [
+          "左の出力を右の入力へつなぐ。",
+          "順番に実行するだけで出力は渡さない。",
+          "パスの区切りに使う。",
+          "ファイル名のパターンなどに使う。"
+        ],
+        "reference": "https://documentation.ubuntu.com/desktop/en/latest/tutorial/the-linux-command-line-for-beginners/"
+      },
+      {
+        "number": 24,
+        "category": "Linux基礎",
+        "prompt": "設定用のディレクトリで、先頭がドットのファイルも含めて一覧にしたい。lsにどれを付けるか。",
+        "choices": [
+          "-l",
+          "-t",
+          "-a",
+          "-r"
+        ],
+        "correct": 2,
+        "reasons": [
+          "詳細な形式に変えるだけだ。",
+          "更新時刻で並べる。",
+          "通常は省略されるドットで始まる名前も表示する。",
+          "並び順を反転する。"
+        ],
+        "reference": "https://documentation.ubuntu.com/desktop/en/latest/tutorial/the-linux-command-line-for-beginners/"
+      },
+      {
+        "number": 25,
+        "category": "システム管理基礎",
+        "prompt": "サーバーの起動後に、失敗状態になっているsystemdユニットをまとめて点検したい。どの指定が適切か。",
+        "choices": [
+          "systemctl list-timers",
+          "systemctl list-jobs",
+          "systemctl --failed",
+          "systemctl get-default"
+        ],
+        "correct": 2,
+        "reasons": [
+          "タイマーの時刻を調べる。",
+          "処理中や待機中のジョブを調べる。",
+          "失敗状態に絞った一覧を表示する。",
+          "既定の起動ターゲットを表示する。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/systemctl.html"
+      },
+      {
+        "number": 26,
+        "category": "システム管理基礎",
+        "prompt": "二つの拠点で同じ瞬間に記録したログがちょうど9時間ずれて見える。片方はUTC、もう片方は現地時刻の表示かもしれない。timedatectlで最初に比較する項目はどれか。",
+        "choices": [
+          "NTP service",
+          "System clock synchronized",
+          "RTC in local TZ",
+          "Time zone"
+        ],
+        "correct": 3,
+        "reasons": [
+          "同期サービスの稼働状況で表示地域は分からない。",
+          "同期済みでも表示する地域は異なり得る。",
+          "ハードウェア時計の扱いで、地域名そのものではない。",
+          "現地時刻の表示に使われる地域設定を確認できる。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/timedatectl.html"
+      },
+      {
+        "number": 27,
+        "category": "システム管理基礎",
+        "prompt": "毎週月曜日の朝に集計サービスを起動したい。systemdで時刻を管理するユニットと実処理を担うユニットの組み合わせはどれか。",
+        "choices": [
+          "timerで予定を管理しserviceで集計する",
+          "serviceで予定を管理しtimerで集計する",
+          "mountで予定を管理しswapで集計する",
+          "targetだけで曜日を指定する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "起動のタイミングと実行する処理を分けられる。",
+          "二つの役割が逆だ。",
+          "どちらも記憶領域に関係する。",
+          "targetはユニットをまとめるためのものだ。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/systemd.timer.html"
+      },
+      {
+        "number": 28,
+        "category": "システム管理基礎",
+        "prompt": "社内端末の経路表でdefaultと記された経路がある。通常の単一の経路表で、これが使われるのはどんな場合か。",
+        "choices": [
+          "宛先に完全一致する専用経路があるとき",
+          "宛先にもっと具体的な一致がないとき",
+          "名前解決で名前が見つからないとき",
+          "ファイルの保存先が未指定のとき"
+        ],
+        "correct": 1,
+        "reasons": [
+          "その場合は専用経路が優先される。",
+          "より長いプレフィックスに一致しない宛先を受け持つ。",
+          "経路表はホスト名の登録を調べない。",
+          "ネットワークの経路と保存先は別だ。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/ip-route.8.html"
+      },
+      {
+        "number": 29,
+        "category": "クラウド基礎",
+        "prompt": "昼休みだけ注文が増える。負荷の指標に応じてEC2の稼働台数を増減し、閑散時には減らしたい。何を使うか。",
+        "choices": [
+          "負荷分散だけ",
+          "予算の通知だけ",
+          "オブジェクトの版管理",
+          "EC2 Auto Scaling"
+        ],
+        "correct": 3,
+        "reasons": [
+          "既存の受付先へ振り分けるだけでは台数は増えない。",
+          "通知だけでは処理能力は変わらない。",
+          "ファイルの履歴を保持する機能だ。",
+          "グループの台数を需要に応じて調整できる。"
+        ],
+        "reference": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
+      },
+      {
+        "number": 30,
+        "category": "クラウド基礎",
+        "prompt": "受付用サーバーは既に3台ある。利用者には一つの入口を案内し、正常なサーバーへ要求を配りたい。何を用意するか。",
+        "choices": [
+          "ロードバランサー",
+          "仮想ディスク",
+          "費用レポート",
+          "バックアップ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "正常性を確認して稼働中の宛先へ振り分けられる。",
+          "データを保存する領域だ。",
+          "利用額の分析に使う。",
+          "復旧用のデータを残すが要求は配らない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html"
+      },
+      {
+        "number": 31,
+        "category": "クラウド基礎",
+        "prompt": "商品写真をバケットに保管し、アプリからキーを指定して画像単位で取り出す。どのストレージ方式が合うか。",
+        "choices": [
+          "ブロックストレージ",
+          "共有ファイルシステム",
+          "オブジェクトストレージ",
+          "プロセス内メモリ"
+        ],
+        "correct": 2,
+        "reasons": [
+          "仮想ディスクのようにブロック単位で扱う。",
+          "ディレクトリとファイルをたどって扱う。",
+          "S3ではバケット内のオブジェクトをキーで識別する。",
+          "処理終了後も残す保管先には向かない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+      },
+      {
+        "number": 32,
+        "category": "クラウド基礎",
+        "prompt": "先月のAWS費用が前月より増えた。過去の実績をサービス別にまとめ、増加の大きいサービスを見つけたい。どれが適切か。",
+        "choices": [
+          "予算超過のメールだけ",
+          "AWS Cost Explorer",
+          "EC2の台数だけ",
+          "S3のファイル数だけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "通知だけではサービス別の増減を比較できない。",
+          "期間やサービスで費用を集計して推移を比較できる。",
+          "他サービスの料金を含めて調べられない。",
+          "ファイル数だけで全体の利用料金は分からない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/cost-management/latest/userguide/cost-explorer-what-is.html"
+      },
+      {
+        "number": 33,
+        "category": "セキュリティ基礎",
+        "prompt": "保管中のデータと送信中のデータを区別して点検する。S3のサーバー側暗号化が直接保護するものはどれか。",
+        "choices": [
+          "端末とS3の間の通信経路",
+          "保存されたオブジェクトの内容",
+          "利用者の本人確認",
+          "誤更新前の版の保持"
+        ],
+        "correct": 1,
+        "reasons": [
+          "通信中の保護にはHTTPSなどを使う。",
+          "サービス側でデータを暗号化して保管する。",
+          "認証の仕組みが担当する。",
+          "履歴を残す機能はバージョニングだ。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html"
+      },
+      {
+        "number": 34,
+        "category": "セキュリティ基礎",
+        "prompt": "EC2上の集計アプリが、許可された保存先だけにアクセスする。固定のアクセスキーをアプリ内に保存せず必要な権限を渡すにはどうするか。",
+        "choices": [
+          "担当者の個人アカウントを共有する",
+          "全サービスを管理できるロールを割り当てる",
+          "必要な操作に絞ったIAMロールを割り当てる",
+          "保存先の名称だけ変更する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "人の作業とアプリの処理を区別しづらい。",
+          "集計に必要な範囲を超える。",
+          "一時的な認証情報でアプリに必要な権限を渡せる。",
+          "名前を変えても権限は付与されない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+      },
+      {
+        "number": 35,
+        "category": "セキュリティ基礎",
+        "prompt": "AWSでアプリ用サーバーからデータベースへの接続を管理する。データベース側のセキュリティグループで、必要な通信だけを許可する設計はどれか。",
+        "choices": [
+          "接続元をアプリ用グループ、宛先ポートを必要な番号に限定",
+          "接続元だけを限定して全ポートを許可",
+          "ポートだけを限定して全接続元を許可",
+          "受信許可を一つも設けない"
+        ],
+        "correct": 0,
+        "reasons": [
+          "同じVPC内で通信元と用途の両方を絞れる。",
+          "不要な用途まで許す。",
+          "アプリ以外も接続元に含む。",
+          "必要な新規接続も受け付けられない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
+      },
+      {
+        "number": 36,
+        "category": "DevOps基礎",
+        "prompt": "Dockerで日報アプリのコンテナを作り直しても、生成した帳票を同じホストで引き続き使いたい。Dockerが管理する保存領域を選ぶならどれか。",
+        "choices": [
+          "コンテナの書き込み層だけ",
+          "プロセス内の変数",
+          "一時的なメモリ上の領域",
+          "名前付きボリューム"
+        ],
+        "correct": 3,
+        "reasons": [
+          "コンテナの削除とともに失われる。",
+          "プロセスの終了で失われる。",
+          "停止をまたぐ保管には向かない。",
+          "コンテナと別の寿命を持ち、作り直した後も取り付けられる。"
+        ],
+        "reference": "https://docs.docker.com/engine/storage/volumes/"
+      },
+      {
+        "number": 37,
+        "category": "DevOps基礎",
+        "prompt": "作業用ブランチで帳票の修正が終わった。GitHubで統合前の差分について、行単位でレビューを依頼したい。何を作るか。",
+        "choices": [
+          "プルリクエスト",
+          "リリースタグ",
+          "作業用ディレクトリ",
+          "マイルストーン"
+        ],
+        "correct": 0,
+        "reasons": [
+          "変更案を示し、差分へのコメントや承認を集められる。",
+          "特定の版を識別する目印だ。",
+          "ファイルの置き場所でレビューの場にはならない。",
+          "関連する作業のまとまりを追跡する。"
+        ],
+        "reference": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests"
+      },
+      {
+        "number": 38,
+        "category": "DevOps基礎",
+        "prompt": "公開前の注文画面を、利用者の注文や売上に影響を与えずに本番に近い条件で確認したい。どこに配備するか。",
+        "choices": [
+          "実注文を受け付ける本番環境",
+          "ソースコードの保管場所だけ",
+          "課題管理画面",
+          "テストデータと検証用の接続先を使うステージング環境"
+        ],
+        "correct": 3,
+        "reasons": [
+          "確認操作が実データに影響し得る。",
+          "動作中のサービスを確認できない。",
+          "作業状況を追う場所でアプリの実行環境ではない。",
+          "本番から分離して配備後の確認ができる。"
+        ],
+        "reference": "https://docs.github.com/en/actions/concepts/workflows-and-actions/deployment-environments"
+      },
+      {
+        "number": 39,
+        "category": "アプリケーションと開発支援",
+        "prompt": "来月のリリースに向けて、複数のIssueとプルリクエストをまとめ、期限と進捗を追いたい。GitHubのどの機能が合うか。",
+        "choices": [
+          "単一のコミットID",
+          "マイルストーン",
+          "行コメント",
+          "個人の通知設定"
+        ],
+        "correct": 1,
+        "reasons": [
+          "一件の変更履歴を識別する。",
+          "複数の作業を同じ達成目標に関連付けられる。",
+          "差分の特定箇所について議論する。",
+          "受け取る連絡を調整する。"
+        ],
+        "reference": "https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/about-milestones"
+      },
+      {
+        "number": 40,
+        "category": "セキュリティ基礎",
+        "prompt": "毎晩のバックアップから実際に資料を戻せるか確認したい。業務中のデータを変えずに、復旧の可否を最も直接確認する方法はどれか。",
+        "choices": [
+          "保存件数を数える",
+          "完了メールだけを確認する",
+          "隔離した検証先に復元して内容を照合する",
+          "保管費用を調べる"
+        ],
+        "correct": 2,
+        "reasons": [
+          "件数だけでは読み出せるか分からない。",
+          "保存処理の成功と復元の成否は別に確認する。",
+          "元の資料を保ったまま復元処理とデータの利用可否を確かめられる。",
+          "料金は復元の成功を示さない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/aws-backup/latest/devguide/restore-testing.html"
       }
     ]
   }
