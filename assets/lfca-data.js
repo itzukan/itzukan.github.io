@@ -1520,6 +1520,386 @@ window.itzukanIpaEditions = {
           "特定の変更を識別する。"
         ],
         "reference": "https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/managing-labels"
+      },
+      {
+        "number": 81,
+        "category": "Linux基礎",
+        "prompt": "大きな名簿の先頭5行だけを見て、列名とデータの並びを確認したい。使うものはどれか。",
+        "choices": [
+          "wc -l",
+          "sort",
+          "head -n 5",
+          "tail -n 5"
+        ],
+        "correct": 2,
+        "reasons": [
+          "改行数を数える。",
+          "行を並べ替えるので元の順を確認できない。",
+          "先頭から指定行数を表示する。",
+          "末尾の5行を表示する。"
+        ],
+        "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+      },
+      {
+        "number": 82,
+        "category": "Linux基礎",
+        "prompt": "1行に1件、末尾にも改行のある受付記録で件数を知りたい。wc のどの指定を使うか。",
+        "choices": [
+          "-l",
+          "-w",
+          "-c",
+          "-m"
+        ],
+        "correct": 0,
+        "reasons": [
+          "改行数がこの記録の件数に一致する。",
+          "単語数なので空白を含む行では件数とずれる。",
+          "バイト数を数える。",
+          "文字数を数える。"
+        ],
+        "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+      },
+      {
+        "number": 83,
+        "category": "Linux基礎",
+        "prompt": "商品名が1行ずつ入った一覧で、同じ名前が離れた行にもある。全体で重複を除き、並べ替えて表示するにはどれか。",
+        "choices": [
+          "tac",
+          "sort -u",
+          "uniq",
+          "sort -r"
+        ],
+        "correct": 1,
+        "reasons": [
+          "行の順序を逆にするだけだ。",
+          "並べ替えた上で同じ行を一つにまとめる。",
+          "連続した重複だけをまとめる。",
+          "逆順に並べるが重複は残る。"
+        ],
+        "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+      },
+      {
+        "number": 84,
+        "category": "Linux基礎",
+        "prompt": "毎月の報告書に、別の場所から「最新」という名前で参照できるリンクを付けたい。リンク先のパスを記録する形式はどれか。",
+        "choices": [
+          "ハードリンク",
+          "通常のコピー",
+          "ディレクトリ",
+          "シンボリックリンク"
+        ],
+        "correct": 3,
+        "reasons": [
+          "同じファイルに別名を付け、パスを記録しない。",
+          "内容を別のファイルに複製する。",
+          "名前とファイルの対応を管理する入れ物だ。",
+          "参照先のパスを保持する。"
+        ],
+        "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+      },
+      {
+        "number": 85,
+        "category": "システム管理基礎",
+        "prompt": "データ領域全体の空き容量は把握できた。今度は報告書ディレクトリ配下だけのディスク使用量を合計で見たい。",
+        "choices": [
+          "wc -c",
+          "du -s",
+          "df",
+          "ls -d"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ファイルのバイト数を数え、階層を集計しない。",
+          "指定した階層の使用量を合計する。",
+          "ファイルシステム単位の容量を示す。",
+          "対象ディレクトリ自体の名前を表示する。"
+        ],
+        "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+      },
+      {
+        "number": 86,
+        "category": "システム管理基礎",
+        "prompt": "容量表示には空きがあるのに小さなファイルを多数保存できない。ext4でファイル管理に必要なinodeの残数を調べるにはどれか。",
+        "choices": [
+          "du -h",
+          "ls -i",
+          "df -i",
+          "df -h"
+        ],
+        "correct": 2,
+        "reasons": [
+          "指定したファイル群の使用量を示す。",
+          "個々のinode番号を示すが残数は分からない。",
+          "使用中と空きのinode数を表示する。",
+          "容量を読みやすい単位で示す。"
+        ],
+        "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+      },
+      {
+        "number": 87,
+        "category": "システム管理基礎",
+        "prompt": "定期点検で、あるサービスが今動作中の状態かだけをsystemctlで判定したい。どのサブコマンドを選ぶか。",
+        "choices": [
+          "is-enabled",
+          "cat",
+          "list-unit-files",
+          "is-active"
+        ],
+        "correct": 3,
+        "reasons": [
+          "自動起動などの有効化状態を判定する。",
+          "ユニットの定義を表示する。",
+          "ユニットファイルと有効化状態を一覧にする。",
+          "現在の稼働状態を判定する。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/systemctl.html"
+      },
+      {
+        "number": 88,
+        "category": "システム管理基礎",
+        "prompt": "管理者がサービスのユニットファイルを編集した。サービス自体を再起動せず、systemdにユニット定義を読み直させる操作はどれか。",
+        "choices": [
+          "daemon-reload",
+          "reload",
+          "restart",
+          "status"
+        ],
+        "correct": 0,
+        "reasons": [
+          "マネージャーが定義を読み直す。",
+          "対象サービスに自身の設定を再読込させる。",
+          "サービスを再起動する。",
+          "現在の状態を表示する。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/systemctl.html"
+      },
+      {
+        "number": 89,
+        "category": "クラウド基礎",
+        "prompt": "開発チームは自作アプリを配備するが、実行基盤やOSの保守は提供者に任せたい。最も近いサービスモデルはどれか。",
+        "choices": [
+          "IaaS",
+          "SaaS",
+          "オンプレミスでの自主管理",
+          "PaaS"
+        ],
+        "correct": 3,
+        "reasons": [
+          "通常は利用者がゲストOSを管理する。",
+          "完成したソフトウェアを利用する形だ。",
+          "機器やOSの保守も自組織で担う。",
+          "基盤の管理を任せ、アプリの開発と配備に集中できる。"
+        ],
+        "reference": "https://aws.amazon.com/types-of-cloud-computing/"
+      },
+      {
+        "number": 90,
+        "category": "クラウド基礎",
+        "prompt": "営業部は提供元が更新する完成済みの顧客管理アプリを契約し、ブラウザーで使う。利用形態はどれか。",
+        "choices": [
+          "自社サーバーへの導入",
+          "SaaS",
+          "PaaS",
+          "IaaS"
+        ],
+        "correct": 1,
+        "reasons": [
+          "自社でアプリを導入し更新する形だ。",
+          "完成済みのアプリをサービスとして利用する。",
+          "アプリを配備するための基盤が中心だ。",
+          "仮想サーバーなどの基盤を借りる。"
+        ],
+        "reference": "https://aws.amazon.com/types-of-cloud-computing/"
+      },
+      {
+        "number": 91,
+        "category": "クラウド基礎",
+        "prompt": "工場内の既存システムとパブリッククラウドの分析環境を接続し、一体で運用する。どの構成に当たるか。",
+        "choices": [
+          "ハイブリッド構成",
+          "クラウドのみの構成",
+          "オンプレミスのみの構成",
+          "複数のパブリッククラウドの併用"
+        ],
+        "correct": 0,
+        "reasons": [
+          "自社環境とクラウドを連携する。",
+          "工場内の既存環境を含んでいない。",
+          "外部のクラウド分析環境を含まない。",
+          "複数のクラウド提供者を使う条件はない。"
+        ],
+        "reference": "https://aws.amazon.com/types-of-cloud-computing/"
+      },
+      {
+        "number": 92,
+        "category": "クラウド基礎",
+        "prompt": "年に数回の短い集計で、機器を先に買う代わりに使った計算資源の量に応じて支払いたい。どの方式か。",
+        "choices": [
+          "機器の買い切り",
+          "利用者数による月額制",
+          "従量課金",
+          "年間固定料金"
+        ],
+        "correct": 2,
+        "reasons": [
+          "利用前に購入費がかかる。",
+          "計算資源の消費量とは課金の単位が異なる。",
+          "利用量が料金の基準になる。",
+          "利用量が少なくても固定額を支払う。"
+        ],
+        "reference": "https://aws.amazon.com/pricing/"
+      },
+      {
+        "number": 93,
+        "category": "セキュリティ基礎",
+        "prompt": "共有資料の通常ファイルで、所有者の権限を保ち、グループにだけ読み取りを追加したい。chmodの指定はどれか。",
+        "choices": [
+          "g+r",
+          "u+r",
+          "g+w",
+          "o+r"
+        ],
+        "correct": 0,
+        "reasons": [
+          "グループの読み取りを追加する。",
+          "所有者が対象だ。",
+          "書き込みを追加する。",
+          "その他の利用者が対象だ。"
+        ],
+        "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+      },
+      {
+        "number": 94,
+        "category": "セキュリティ基礎",
+        "prompt": "共同作業ディレクトリで、グループに名前の一覧を読む権限はある。既知の名前の資料に到達するために、ディレクトリ側で別途必要な権限はどれか。通常のモードビットで考える。",
+        "choices": [
+          "書き込み権限（w）",
+          "読み取り権限（r）だけ",
+          "資料の実行権限",
+          "検索権限（x）"
+        ],
+        "correct": 3,
+        "reasons": [
+          "項目の作成や削除に関係する。",
+          "名前を一覧できても経由する権限は別だ。",
+          "資料をプログラムとして実行するための権限だ。",
+          "ディレクトリを経由して中の名前を参照するために必要だ。"
+        ],
+        "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+      },
+      {
+        "number": 95,
+        "category": "セキュリティ基礎",
+        "prompt": "提供元が信頼できる経路で公開したSHA-256値と、受け取った配布物の内容が一致するか確認したい。照合する値はどれか。",
+        "choices": [
+          "更新日時",
+          "ファイルサイズ",
+          "配布物から計算したSHA-256値",
+          "ファイル名"
+        ],
+        "correct": 2,
+        "reasons": [
+          "時刻は内容の要約ではない。",
+          "同じ長さでも内容は異なり得る。",
+          "同じ方式の要約値を比較して内容の一致を確かめる。",
+          "同名でも内容が違う場合がある。"
+        ],
+        "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+      },
+      {
+        "number": 96,
+        "category": "DevOps基礎",
+        "prompt": "Gitで複数のファイルを編集した。次のコミットに含める変更を選んでステージに置く操作はどれか。",
+        "choices": [
+          "git push",
+          "git add",
+          "git log",
+          "git status"
+        ],
+        "correct": 1,
+        "reasons": [
+          "リモート側の参照を更新する。",
+          "選んだ内容をインデックスに登録する。",
+          "既存のコミット履歴を表示する。",
+          "変更状態を確認する。"
+        ],
+        "reference": "https://git-scm.com/docs/git"
+      },
+      {
+        "number": 97,
+        "category": "DevOps基礎",
+        "prompt": "ステージに登録済みの変更だけを直前のコミットと比較したい。登録後の追加編集は含めない。どれを使うか。",
+        "choices": [
+          "git diff",
+          "git log",
+          "git branch",
+          "git diff --cached"
+        ],
+        "correct": 3,
+        "reasons": [
+          "引数なしでは作業ツリーとインデックスを比較する。",
+          "既存のコミット履歴をたどる。",
+          "引数なしではブランチを一覧にする。",
+          "インデックスとHEADの差を示す。"
+        ],
+        "reference": "https://git-scm.com/docs/git-diff"
+      },
+      {
+        "number": 98,
+        "category": "DevOps基礎",
+        "prompt": "新しい作業を始める前に、現在のブランチで過去の変更理由をコミットメッセージから時系列でたどりたい。",
+        "choices": [
+          "git log",
+          "git status",
+          "git remote",
+          "git diff"
+        ],
+        "correct": 0,
+        "reasons": [
+          "現在のコミットから履歴をたどってメッセージを表示する。",
+          "現在の変更状況を示す。",
+          "登録された接続先を一覧にする。",
+          "既定では未登録の差分を示す。"
+        ],
+        "reference": "https://git-scm.com/docs/git"
+      },
+      {
+        "number": 99,
+        "category": "アプリケーションと開発支援",
+        "prompt": "問い合わせをIssueに登録した。分類や期限とは別に、対応を担当する人を明示したい。どの欄を使うか。",
+        "choices": [
+          "Title",
+          "Assignees",
+          "Labels",
+          "Milestone"
+        ],
+        "correct": 1,
+        "reasons": [
+          "作業の要点を表す。",
+          "対応責任を持つ担当者を指定する。",
+          "種類などを分類する。",
+          "節目ごとに進捗をまとめる。"
+        ],
+        "reference": "https://docs.github.com/en/issues/tracking-your-work-with-issues/about-issues"
+      },
+      {
+        "number": 100,
+        "category": "アプリケーションと開発支援",
+        "prompt": "請求画面の実装は料金仕様の決定を待つ必要がある。二つのIssueの間で先に終える必要のある作業を明示するにはどれか。",
+        "choices": [
+          "共通の担当者",
+          "同一のマイルストーン",
+          "依存関係",
+          "共通ラベル"
+        ],
+        "correct": 2,
+        "reasons": [
+          "責任者が同じでも前後関係は決まらない。",
+          "同じ節目にまとめても依存する方向は示せない。",
+          "どの作業が別の作業の完了を待つか示せる。",
+          "同じ分類にしても順序は示せない。"
+        ],
+        "reference": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-issue-dependencies"
       }
     ]
   }
