@@ -1,3 +1,12 @@
+// Focus alone can leave a partially visible question in place on mobile.
+window.focusDojoQuestion = (heading, prompt) => {
+  heading.focus({ preventScroll: true });
+  requestAnimationFrame(() => {
+    if (document.activeElement !== heading || !prompt.getClientRects().length) return;
+    prompt.scrollIntoView({ block: 'start', behavior: 'instant' });
+  });
+};
+
 (() => {
   const panel = document.querySelector('#ipa-public');
   const start = panel.querySelector('#ipa-start');
@@ -2869,7 +2878,7 @@
       return button;
     }));
     if (answers.length > index) showAnswer(answers[index], false);
-    prompt.focus();
+    window.focusDojoQuestion(prompt, prompt);
 
     function showAnswer(position, focus) {
       const correct = position === question.correct;

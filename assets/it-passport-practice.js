@@ -479,7 +479,7 @@
     get('source').href = question.path;
     get('source').textContent = question.title + 'の教材ページを開く';
     get('source').hidden = false;
-    get('progress').focus();
+    window.focusDojoQuestion(get('progress'), get('prompt'));
     if (answers[index] !== undefined) showAnswer(answers[index]);
   }
 
