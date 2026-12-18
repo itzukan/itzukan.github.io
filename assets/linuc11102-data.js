@@ -114,6 +114,120 @@ window.itzukanIpaEditions = {
           "メモリの内容は仮想マシンの終了を越えて残らない。"
         ],
         "reference": "https://linuc.org/linuc1/range/102.html"
+      },
+      {
+        "number": 7,
+        "category": "1.08.1 シェル環境",
+        "prompt": "Bashで値を設定した通常のシェル変数を、これから起動する集計プログラムにも同名の環境変数として渡したい。どの組み込みコマンドを使うか。",
+        "choices": [
+          "echo",
+          "export",
+          "unset",
+          "alias"
+        ],
+        "correct": 1,
+        "reasons": [
+          "値を標準出力に表示するだけで継承の指定はしない。",
+          "変数をエクスポート対象にして子プロセスの環境に含める。",
+          "変数の定義を取り除く。",
+          "コマンド名に対する置き換えを定義する。"
+        ],
+        "reference": "https://linuc.org/linuc1/range/102.html"
+      },
+      {
+        "number": 8,
+        "category": "1.09.4 ファイル転送",
+        "prompt": "SSH接続を許可された社内サーバーへ日報を一度だけ送る。コピー元と宛先を引数に指定してSSH経由でファイルをコピーする専用コマンドはどれか。",
+        "choices": [
+          "scp",
+          "ssh-keygen",
+          "dig",
+          "ping"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ローカルとリモートのパスを指定しSSH接続上でコピーできる。",
+          "SSHの鍵の作成や管理に使う。",
+          "DNSにレコードを問い合わせる。",
+          "応答の有無や往復時間を調べる。"
+        ],
+        "reference": "https://linuc.org/linuc1/range/102.html"
+      },
+      {
+        "number": 9,
+        "category": "1.10.2 ジョブスケジューリング",
+        "prompt": "systemdのタイマーで日次処理を管理している。有効なタイマーについて次回と前回の起動時刻をまとめて点検したい。どれが適切か。",
+        "choices": [
+          "crontab -l",
+          "systemctl get-default",
+          "journalctl -b",
+          "systemctl list-timers"
+        ],
+        "correct": 3,
+        "reasons": [
+          "利用者のcron登録を表示する。",
+          "既定の起動ターゲットを調べる。",
+          "今回の起動中のログを表示するが次回予定の一覧は得られない。",
+          "読み込まれたタイマーの次回予定と前回の作動時刻を一覧で確認できる。"
+        ],
+        "reference": "https://linuc.org/linuc1/range/102.html"
+      },
+      {
+        "number": 10,
+        "category": "1.11.1 時刻同期",
+        "prompt": "chronydを使う端末で、同期候補ごとの到達状況や現在選択中の時刻源を一覧で調べたい。どれを使うか。",
+        "choices": [
+          "date",
+          "hwclock --show",
+          "chronyc sources",
+          "timedatectl list-timezones"
+        ],
+        "correct": 2,
+        "reasons": [
+          "現在のシステム日時を表示できるが同期候補は列挙しない。",
+          "ハードウェア時計を読み取る。",
+          "各時刻源の選択状態と到達状況をchronydから取得する。",
+          "設定可能なタイムゾーンの一覧を出す。"
+        ],
+        "reference": "https://linuc.org/linuc1/range/102.html"
+      },
+      {
+        "number": 11,
+        "category": "1.13.1 コンテナの基礎",
+        "prompt": "昨日の集計用コンテナが停止済みか確認したい。削除されていないコンテナを、終了したものも含めて一覧にする操作はどれか。",
+        "choices": [
+          "docker container ls -a",
+          "docker container ls",
+          "docker image ls",
+          "docker volume ls"
+        ],
+        "correct": 0,
+        "reasons": [
+          "全状態を対象とし、終了したコンテナの状態も表示する。",
+          "既定では実行中のコンテナだけを表示する。",
+          "起動元のイメージの一覧であり、個々の実行状態は分からない。",
+          "データを保持するボリュームを列挙する。"
+        ],
+        "reference": "https://linuc.org/linuc1/range/102.html"
+      },
+      {
+        "number": 12,
+        "category": "1.13.2 クラウド環境",
+        "prompt": "社内規程で顧客データの保存先はバックアップも含め国内に限られる。クラウドのリージョン選定でこの条件を直接確認できる情報はどれか。",
+        "choices": [
+          "管理画面の表示言語",
+          "本体と複製先のリージョンの所在地",
+          "利用料金の請求通貨",
+          "利用端末からの応答時間"
+        ],
+        "correct": 1,
+        "reasons": [
+          "日本語表示を選べてもデータの保管場所は決まらない。",
+          "すべての保存先が国内という条件を満たすか照合できる。",
+          "円建てで支払えても保管場所を示すものではない。",
+          "通信経路などにも左右され、複製先の所在地までは分からない。"
+        ],
+        "reference": "https://linuc.org/linuc1/range/102.html"
       }
     ]
   }
