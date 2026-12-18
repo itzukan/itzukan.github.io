@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "稼働状況の出力先などを指定する。"
         ],
         "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 61,
+        "category": "DNSサーバー",
+        "prompt": "BINDで管理する社内ゾーンについて、通常の名前解決は社内端末に提供しつつ、ゾーン転送を受けられる相手は指定したセカンダリDNSだけに限定したい。転送先の許可範囲を定める項目はどれか。",
+        "choices": [
+          "allow-query",
+          "allow-transfer",
+          "allow-update",
+          "allow-recursion"
+        ],
+        "correct": 1,
+        "reasons": [
+          "通常のDNS問い合わせを受け付ける相手を定める。",
+          "ゾーン転送を許可する相手を指定し、通常の問い合わせとは別に管理できる。",
+          "動的更新を許可する相手を定める。",
+          "再帰的な名前解決を利用できる相手を定める。"
+        ],
+        "reference": "https://bind9.readthedocs.io/en/stable/reference.html#namedconf-statement-allow-transfer"
+      },
+      {
+        "number": 62,
+        "category": "DNSサーバー",
+        "prompt": "社内の権威DNSでゾーンを更新した。定期確認の時刻を待たず、セカンダリに更新の確認を促すDNSの仕組みはどれか。",
+        "choices": [
+          "AXFR",
+          "NOTIFY",
+          "IXFR",
+          "PTR"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ゾーン全体を転送する方式で、更新を知らせる通知ではない。",
+          "変更の通知を受けた側が更新の必要性を確認する。",
+          "変更分を転送する方式である。",
+          "アドレスから名前を引く際に用いるレコードである。"
+        ],
+        "reference": "https://bind9.readthedocs.io/en/stable/reference.html"
+      },
+      {
+        "number": 63,
+        "category": "DNSサーバー",
+        "prompt": "BINDで複数のゾーンを管理している。個別のゾーンデータを検査する前に、named.conf自体の文法を標準の専用ツールで点検したい。どれを選ぶか。",
+        "choices": [
+          "named-checkzone",
+          "dig",
+          "named-checkconf",
+          "rndc status"
+        ],
+        "correct": 2,
+        "reasons": [
+          "個別ゾーンのデータを検査する。",
+          "DNSサーバーの応答を確認する。",
+          "設定ファイルの構文を解析する。",
+          "稼働中のサーバーの状態を表示する。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 64,
+        "category": "Webサービス",
+        "prompt": "Apacheで新しいサイトを追加した。起動前に、どの仮想ホストがどのアドレスやポートに割り当てられたかを解析結果から確認するにはどれを使うか。",
+        "choices": [
+          "apachectl -M",
+          "apachectl -v",
+          "apachectl -l",
+          "apachectl -S"
+        ],
+        "correct": 3,
+        "reasons": [
+          "読み込まれるモジュールを表示する。",
+          "サーバーのバージョンを表示する。",
+          "コンパイル時に組み込まれたモジュールを表示する。",
+          "解析した仮想ホストの対応関係を表示する。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 65,
+        "category": "Webサービス",
+        "prompt": "Apacheの複数サイトで同じ設定断片を使う。必須の共通ファイルを読み込み、ファイル名を直接指定してそのファイルがなければ設定エラーにしたい。選ぶ指令はどれか。",
+        "choices": [
+          "Include",
+          "IncludeOptional",
+          "Alias",
+          "ServerRoot"
+        ],
+        "correct": 0,
+        "reasons": [
+          "指定した必須ファイルを設定の一部として取り込む。",
+          "対象が存在しなくても無視できるため欠落に気付きにくい。",
+          "URLと実ファイルの場所を対応付ける。",
+          "設定などの基点となるディレクトリを指定する。"
+        ],
+        "reference": "https://httpd.apache.org/docs/2.4/mod/core.html#include"
+      },
+      {
+        "number": 66,
+        "category": "Webサービス",
+        "prompt": "Squid 6で社員用の送信元ネットワークを名前付きのaclとして定義した。HTTP要求をその条件で許可するか拒否するかを順に判定する行はどれか。",
+        "choices": [
+          "http_access",
+          "acl",
+          "cache_dir",
+          "visible_hostname"
+        ],
+        "correct": 0,
+        "reasons": [
+          "定義済みの条件に基づき要求の可否を決める。",
+          "条件に名前を付けるだけで許可や拒否は決めない。",
+          "保存領域を指定する。",
+          "外部に表示するプロキシ名を指定する。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 67,
+        "category": "Webサービス",
+        "prompt": "Nginxのリバースプロキシで、上流に送るHTTP要求のヘッダーを、運用チームが決めた値に設定したい。どの指令が該当するか。",
+        "choices": [
+          "add_header",
+          "proxy_read_timeout",
+          "proxy_buffer_size",
+          "proxy_set_header"
+        ],
+        "correct": 3,
+        "reasons": [
+          "クライアントに返す応答ヘッダーを追加する。",
+          "上流からの読み取り間隔に対する制限を定める。",
+          "上流の応答の先頭部分を読むバッファーを定める。",
+          "上流への要求ヘッダーを設定する。"
+        ],
+        "reference": "https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_set_header"
+      },
+      {
+        "number": 68,
+        "category": "ファイル共有",
+        "prompt": "Sambaの部門共有で、ログイン済みの利用者のうち指定グループだけが接続できるようにしたい。ファイル権限も別途適切に設定する。共有定義で使う項目はどれか。",
+        "choices": [
+          "browseable",
+          "comment",
+          "valid users",
+          "create mask"
+        ],
+        "correct": 2,
+        "reasons": [
+          "共有一覧に載せるかを決める。",
+          "共有の説明文を設定する。",
+          "共有への接続を許す利用者やグループを指定する。",
+          "新規ファイルの許可ビットを制限する。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 69,
+        "category": "ファイル共有",
+        "prompt": "Sambaの既存共有に対し、Linux端末から正規の利用者として接続し、対話形式でディレクトリの移動やファイルの取得を行いたい。マウントせずに使える専用クライアントはどれか。",
+        "choices": [
+          "mount.cifs",
+          "smbclient",
+          "smbstatus",
+          "smbd"
+        ],
+        "correct": 1,
+        "reasons": [
+          "共有をローカルのディレクトリにマウントする。",
+          "対話式のファイル操作を提供する。",
+          "サーバー側の接続状態を確認する。",
+          "ファイル共有を提供するデーモンである。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 70,
+        "category": "ファイル共有",
+        "prompt": "NFSの公開設定で、クライアントのUID 0によるアクセスをサーバー側で匿名ユーザーに対応付け、通常の利用者のUIDは維持したい。どれを明示するか。",
+        "choices": [
+          "all_squash",
+          "sync",
+          "root_squash",
+          "ro"
+        ],
+        "correct": 2,
+        "reasons": [
+          "一般利用者も含めて匿名IDに対応付ける。",
+          "書き込みに応答するタイミングを定める。",
+          "クライアントの特権IDを匿名IDへ対応付ける。",
+          "書き込みを禁止するがIDの対応付けは定めない。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 71,
+        "category": "ネットワーククライアント管理",
+        "prompt": "ISC DHCPで利用者から、現在どの端末にいつまでアドレスを貸し出しているか問い合わせがあった。サーバーが記録した貸出履歴と有効期限を確認するファイルはどれか。",
+        "choices": [
+          "dhcpd.conf",
+          "dhclient.conf",
+          "resolv.conf",
+          "dhcpd.leases"
+        ],
+        "correct": 3,
+        "reasons": [
+          "貸出範囲や配布条件を定義する。",
+          "端末側のDHCPクライアントを設定する。",
+          "名前解決先などを設定する。",
+          "リースの開始や終了などの情報を保存する。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 72,
+        "category": "ネットワーククライアント管理",
+        "prompt": "OpenLDAPのldapsearchで部署ごとに検索を分ける。検索を始めるエントリの識別名を指定するオプションはどれか。",
+        "choices": [
+          "-s",
+          "-b",
+          "-D",
+          "-H"
+        ],
+        "correct": 1,
+        "reasons": [
+          "基点からどの階層まで探すかを指定する。",
+          "検索の基点となるDNを指定する。",
+          "接続時の認証に使うDNを指定する。",
+          "接続先のLDAP URIを指定する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man1/ldapsearch.1.html"
+      },
+      {
+        "number": 73,
+        "category": "ネットワーククライアント管理",
+        "prompt": "PAMを通じて、ログインした利用者のプロセス数や開けるファイル数に運用基準を適用する。limits.confを読み込むモジュールはどれか。",
+        "choices": [
+          "pam_limits",
+          "pam_env",
+          "pam_motd",
+          "pam_unix"
+        ],
+        "correct": 0,
+        "reasons": [
+          "セッションに資源の上限を設定する。",
+          "環境変数を設定する。",
+          "ログイン時のお知らせを表示する。",
+          "標準的なUnixの利用者情報による認証などを担う。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 74,
+        "category": "メールサービス",
+        "prompt": "Postfixが別のメールサーバーへ送信する側として動くときのTLS方針を確認したい。接続を受ける側の設定と区別して選ぶ項目はどれか。",
+        "choices": [
+          "smtpd_tls_security_level",
+          "mydestination",
+          "alias_maps",
+          "smtp_tls_security_level"
+        ],
+        "correct": 3,
+        "reasons": [
+          "SMTPサーバーとして受ける側のTLS方針を定める。",
+          "自サーバーが最終配送するドメインを定める。",
+          "ローカル配送の別名検索表を定める。",
+          "SMTPクライアントとして送る側のTLS方針を定める。"
+        ],
+        "reference": "https://www.postfix.org/postconf.5.html#smtp_tls_security_level"
+      },
+      {
+        "number": 75,
+        "category": "メールサービス",
+        "prompt": "Dovecotで休暇中の自動返信を用意する。同じ送信者への返信間隔も管理できるSieveの拡張はどれか。",
+        "choices": [
+          "fileinto",
+          "copy",
+          "vacation",
+          "imap4flags"
+        ],
+        "correct": 2,
+        "reasons": [
+          "指定フォルダーへメールを保存する。",
+          "転送や振り分け時に元のメールを残す動作を補う。",
+          "不在通知と同じ相手への再通知間隔を扱う。",
+          "既読などのフラグを操作する。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 76,
+        "category": "メールサービス",
+        "prompt": "Dovecotの設定を複数のファイルに分けた。読み込んだ設定のうち既定値と異なる項目をまとめて確認するにはどれを使うか。",
+        "choices": [
+          "doveconf -n",
+          "doveconf -d",
+          "doveadm who",
+          "postconf -n"
+        ],
+        "correct": 0,
+        "reasons": [
+          "既定値から変更された設定を表示する。",
+          "既定の設定を表示する。",
+          "接続している利用者の情報を表示する。",
+          "Postfix側の設定を表示する。"
+        ],
+        "reference": "https://doc.dovecot.org/main/core/man/doveconf.1.html"
+      },
+      {
+        "number": 77,
+        "category": "システムセキュリティ",
+        "prompt": "Linuxルーターの経路表に宛先と一致する/24と/16の経路があり、どちらも利用可能である。同じ表で通常の宛先検索をするとき最初に優先する基準はどれか。",
+        "choices": [
+          "一致する範囲が広い方",
+          "一致するプレフィックスが長い方",
+          "登録日時が古い方",
+          "常にmetricが小さい方"
+        ],
+        "correct": 1,
+        "reasons": [
+          "/16はより多くの宛先を含むが具体性が低い。",
+          "より具体的な範囲を示す/24が優先される。",
+          "登録日時は最長一致の基準ではない。",
+          "異なる長さの経路では先に最長一致を適用する。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 78,
+        "category": "システムセキュリティ",
+        "prompt": "既存のvsftpdサービスで、通常のファイル転送が回線を占有しないようにしたい。ローカル利用者の転送速度をバイト毎秒で制限する項目はどれか。",
+        "choices": [
+          "max_clients",
+          "idle_session_timeout",
+          "anon_max_rate",
+          "local_max_rate"
+        ],
+        "correct": 3,
+        "reasons": [
+          "同時に接続できるクライアント数を制限する。",
+          "操作のない時間に上限を設ける。",
+          "匿名利用者の転送速度を制限する。",
+          "ローカル利用者の転送速度に上限を設ける。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 79,
+        "category": "システムセキュリティ",
+        "prompt": "保守先ごとにOpenSSHクライアントの設定を分けている。接続を開始する前に、対象ホストについて設定を評価した結果を表示するオプションはどれか。",
+        "choices": [
+          "-V",
+          "-Q",
+          "-G",
+          "-p"
+        ],
+        "correct": 2,
+        "reasons": [
+          "クライアントのバージョンを表示する。",
+          "サポートされる方式などを一覧にする。",
+          "HostやMatchを評価した設定を出力して終了する。",
+          "接続に使うポートを指定する。"
+        ],
+        "reference": "https://man.openbsd.org/ssh.1"
+      },
+      {
+        "number": 80,
+        "category": "システムセキュリティ",
+        "prompt": "OpenVPNの運用担当者が、マルチクライアント構成で現在の接続利用者と経路の一覧を定期的にファイルに書き出したい。どの設定が適切か。",
+        "choices": [
+          "status",
+          "verb",
+          "keepalive",
+          "dev"
+        ],
+        "correct": 0,
+        "reasons": [
+          "接続状況や経路表のスナップショットを出力する。",
+          "ログの詳しさを調整する。",
+          "相手の生存確認を設定する。",
+          "使用する仮想ネットワークデバイスを指定する。"
+        ],
+        "reference": "https://openvpn.net/community-docs/community-articles/openvpn-2-6-manual.html"
       }
     ]
   }
