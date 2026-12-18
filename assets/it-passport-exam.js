@@ -547,6 +547,7 @@ window.createItPassportExam = ({ count = 100, canOpenExam = () => true, series =
     const id = batchMode ? batch?.queue[0] : state?.round[current]?.[0];
     const draft = batchMode ? batch?.draft : state?.review?.draft;
     if (!id || draft == null) return;
+    window.itzukanDojoAnswered?.();
     const question = bank.get(id);
     const correct = question.answer === draft;
     const removed = correct && clearQuestion(id);
@@ -709,6 +710,7 @@ window.createItPassportExam = ({ count = 100, canOpenExam = () => true, series =
   });
   get('exam-question').addEventListener('change', event => {
     state.answers[state.index] = event.target.value;
+    window.itzukanDojoAnswered?.();
     save();
     updateProgress();
   });

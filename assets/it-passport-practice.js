@@ -707,6 +707,7 @@
     const selected = new FormData(form).get('answer');
     if (selected === null) return;
     answers.push(selected);
+    window.itzukanDojoAnswered?.();
     draft = null;
     const question = questions[index];
     if (selected === question.answer) topicReview?.cleared.add(question.id);
