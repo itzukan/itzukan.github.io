@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "結果の表示順を指定する。"
         ],
         "reference": "https://www.postgresql.org/docs/current/queries-table-expressions.html"
+      },
+      {
+        "number": 61,
+        "category": "Web開発基礎",
+        "prompt": "複数の開発者が同じWebサイトを更新する。過去の版と現在の差分を調べ、変更者や変更理由をコミット単位で追いたい。何を使うか。",
+        "choices": [
+          "Webブラウザー",
+          "スタイルシート",
+          "バージョン管理システム",
+          "コンパイラー"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ページの表示や動作確認に使う。",
+          "文字の色や配置などを定義する。",
+          "変更内容と作成者、メッセージを履歴として記録できる。",
+          "コードを別の形式に変換する役割だ。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-030-objectives/"
+      },
+      {
+        "number": 62,
+        "category": "Web開発基礎",
+        "prompt": "地域の広報担当者がHTMLを直接編集せず、管理画面で記事の下書きや公開を行いたい。こうした機能をまとめた仕組みはどれか。",
+        "choices": [
+          "DNS",
+          "TLS",
+          "IDE",
+          "CMS"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ドメイン名に対応する情報を提供する。",
+          "通信を保護する。",
+          "プログラムの編集やデバッグを支援する。",
+          "記事などのコンテンツを作成し管理できる。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-030-objectives/"
+      },
+      {
+        "number": 63,
+        "category": "Web開発基礎",
+        "prompt": "共同編集アプリで、接続後はブラウザーとサーバーがそれぞれ任意のタイミングで同じ接続上にメッセージを送る。これに適した双方向通信の仕組みはどれか。",
+        "choices": [
+          "HTTPリダイレクト",
+          "WebSocket",
+          "定期的なHTTPポーリング",
+          "静的HTMLの配信"
+        ],
+        "correct": 1,
+        "reasons": [
+          "別の場所へアクセスするように案内する。",
+          "一つの接続で両側からメッセージを送れる。",
+          "ブラウザーが繰り返し問い合わせて更新を受け取る。",
+          "文書を渡すだけでは更新を送り合えない。"
+        ],
+        "reference": "https://www.rfc-editor.org/rfc/rfc6455.html"
+      },
+      {
+        "number": 64,
+        "category": "HTML",
+        "prompt": "日本語のページをUTF-8で保存した。文書内で文字エンコーディングを宣言するためにmeta要素に指定する属性はどれか。",
+        "choices": [
+          "charset",
+          "lang",
+          "class",
+          "title"
+        ],
+        "correct": 0,
+        "reasons": [
+          "文書の文字エンコーディングを示す。",
+          "内容の言語を表し、文字の符号化は決めない。",
+          "要素の分類に使う。",
+          "補足情報を提供するための属性だ。"
+        ],
+        "reference": "https://html.spec.whatwg.org/multipage/"
+      },
+      {
+        "number": 65,
+        "category": "HTML",
+        "prompt": "注意書きの中で、特に重要な語句であることをHTMLの意味として示したい。見た目だけの変更に頼らず重要性を表す要素はどれか。",
+        "choices": [
+          "br",
+          "strong",
+          "span",
+          "small"
+        ],
+        "correct": 1,
+        "reasons": [
+          "改行を表す。",
+          "内容の重要性や重大性を表す。",
+          "それ自体に特別な意味を持たない汎用の範囲だ。",
+          "注釈などの細則を表す。"
+        ],
+        "reference": "https://html.spec.whatwg.org/multipage/"
+      },
+      {
+        "number": 66,
+        "category": "HTML",
+        "prompt": "学校の案内ページの一部に、埋め込みが許可された別のHTML文書を独立した閲覧領域として表示したい。どの要素が適するか。",
+        "choices": [
+          "iframe",
+          "a",
+          "img",
+          "section"
+        ],
+        "correct": 0,
+        "reasons": [
+          "現在のページ内に別の文書を表示できる。",
+          "通常はリンク先への移動に使う。",
+          "画像を表示するための要素だ。",
+          "同じ文書内の一つの節を表す。"
+        ],
+        "reference": "https://html.spec.whatwg.org/multipage/"
+      },
+      {
+        "number": 67,
+        "category": "HTML",
+        "prompt": "写真付きの応募フォームをHTML標準のPOST送信で実装する。選択したファイルの中身と説明文を一緒に送るためのenctypeはどれか。",
+        "choices": [
+          "application/x-www-form-urlencoded",
+          "text/plain",
+          "image/png",
+          "multipart/form-data"
+        ],
+        "correct": 3,
+        "reasons": [
+          "通常の項目を符号化する形式で、ファイル本体の送信には向かない。",
+          "項目を平文で表し、ファイル本体を含む形式ではない。",
+          "画像自体の種類であり、フォーム全体の送信形式ではない。",
+          "複数の部分に分けてファイルと文字列を送れる。"
+        ],
+        "reference": "https://html.spec.whatwg.org/multipage/"
+      },
+      {
+        "number": 68,
+        "category": "CSS",
+        "prompt": "同じ段落にIDとクラスがある。同じ作成者・レイヤーで通常の文字色指定が競合し、インライン指定はない。詳細度が最も高いセレクターはどれか。",
+        "choices": [
+          ".note",
+          "p",
+          "#intro",
+          "p.note"
+        ],
+        "correct": 2,
+        "reasons": [
+          "クラス一つの指定だ。",
+          "要素名だけの指定だ。",
+          "IDセレクターはここにあるクラスや要素だけの指定より詳細度が高い。",
+          "要素とクラスを組み合わせてもID指定には届かない。"
+        ],
+        "reference": "https://www.w3.org/TR/selectors-4/"
+      },
+      {
+        "number": 69,
+        "category": "CSS",
+        "prompt": "画面をスクロールしても常にビューポートの右下に案内ボタンを表示したい。基準を変える祖先要素はなく、右端と下端からの距離を指定する。positionの値はどれか。",
+        "choices": [
+          "fixed",
+          "static",
+          "relative",
+          "absolute"
+        ],
+        "correct": 0,
+        "reasons": [
+          "この条件ではビューポートを基準に位置が固定される。",
+          "通常の配置に従い、右端や下端の指定は効かない。",
+          "通常の位置からずらすためページとともに移動する。",
+          "文書側の包含ブロックを基準に配置されスクロールに追従しない。"
+        ],
+        "reference": "https://www.w3.org/TR/css-position-3/"
+      },
+      {
+        "number": 70,
+        "category": "CSS",
+        "prompt": "フィルターで対象外になった商品カードを非表示にし、空いた場所に次の商品を詰めたい。カードのボックスを生成しないCSS指定はどれか。",
+        "choices": [
+          "visibility: hidden",
+          "opacity: 0",
+          "color: transparent",
+          "display: none"
+        ],
+        "correct": 3,
+        "reasons": [
+          "見えなくなるが元の領域は残る。",
+          "透明になっても配置は残る。",
+          "文字色だけが透明になりカードは残る。",
+          "レイアウト上のボックスがなくなり場所を取らない。"
+        ],
+        "reference": "https://www.w3.org/TR/css-display-3/"
+      },
+      {
+        "number": 71,
+        "category": "CSS",
+        "prompt": "見出しの文字サイズや書体の種類を変えず、太さを指定したい。どのCSSプロパティを使うか。",
+        "choices": [
+          "font-family",
+          "font-style",
+          "font-weight",
+          "font-size"
+        ],
+        "correct": 2,
+        "reasons": [
+          "使用するフォントの種類を指定する。",
+          "斜体などのスタイルを指定する。",
+          "文字の太さを指定する。",
+          "文字の大きさを決める。"
+        ],
+        "reference": "https://www.w3.org/TR/css-fonts-4/"
+      },
+      {
+        "number": 72,
+        "category": "JavaScript",
+        "prompt": "JavaScriptで商品が販売中かどうかをtrueまたはfalseの二値で保存する。この値の型はどれか。",
+        "choices": [
+          "symbol",
+          "boolean",
+          "number",
+          "string"
+        ],
+        "correct": 1,
+        "reasons": [
+          "一意の識別に使える値を表す。",
+          "真偽を表す二つの値を持つ。",
+          "数値を扱い、真偽値とは別の型だ。",
+          "文字列を表す。"
+        ],
+        "reference": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Guide"
+      },
+      {
+        "number": 73,
+        "category": "JavaScript",
+        "prompt": "JavaScriptでブロック内だけに必要な計算用変数をletで宣言した。同名の外側の変数はない。ブロックの外から同じ名前で直接参照できない理由はどれか。",
+        "choices": [
+          "数値を保存したため",
+          "再代入したため",
+          "変数名が短いため",
+          "letの有効範囲が宣言したブロックに限られる"
+        ],
+        "correct": 3,
+        "reasons": [
+          "値の型で変数の有効範囲は決まらない。",
+          "値の更新は有効範囲を変えない。",
+          "名前の長さと有効範囲は関係しない。",
+          "ブロックの外にはその名前の変数が定義されない。"
+        ],
+        "reference": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Guide"
+      },
+      {
+        "number": 74,
+        "category": "JavaScript",
+        "prompt": "配送料を計算するJavaScript関数が、重さと距離の二つの仮引数を持つ。既定値の指定がなく、呼び出し側が重さだけを渡した場合、関数に入った直後の距離の値はどれか。",
+        "choices": [
+          "空文字列",
+          "undefined",
+          "0",
+          "重さと同じ値"
+        ],
+        "correct": 1,
+        "reasons": [
+          "未指定の引数は文字列に変換されない。",
+          "渡されなかった仮引数は既定値の指定がなければこの値になる。",
+          "数値用の引数でも自動で0にはならない。",
+          "最初の引数が繰り返し割り当てられることはない。"
+        ],
+        "reference": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Guide"
+      },
+      {
+        "number": 75,
+        "category": "JavaScript",
+        "prompt": "JavaScriptの関数で単価を最初の引数、数量を二つ目の引数として受け取る。単価から10円引いた後に数量を掛ける場合、単価100円で3個なら戻り値はいくらか。",
+        "choices": [
+          "270円",
+          "290円",
+          "300円",
+          "90円"
+        ],
+        "correct": 0,
+        "reasons": [
+          "1個90円になり、3個で270円だ。",
+          "総額から一度だけ10円を引いた値だ。",
+          "値引きを反映していない。",
+          "1個分の値引き後の価格だ。"
+        ],
+        "reference": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Guide"
+      },
+      {
+        "number": 76,
+        "category": "JavaScript",
+        "prompt": "画面内で一意のIDを持つ合計欄を取得したい。CSSセレクターに変換せず、IDの値そのものを引数として渡すdocumentのメソッドはどれか。",
+        "choices": [
+          "getElementsByClassName",
+          "getElementsByTagName",
+          "getElementById",
+          "querySelector"
+        ],
+        "correct": 2,
+        "reasons": [
+          "クラス名を基に要素を探す。",
+          "HTMLの要素名を基に探す。",
+          "IDの文字列で一つの要素を取得する。",
+          "CSSセレクターとして解釈するのでID指定には先頭の記号が必要だ。"
+        ],
+        "reference": "https://developer.mozilla.org/ja/docs/Web/API/Document/getElementById"
+      },
+      {
+        "number": 77,
+        "category": "Node.jsとSQL",
+        "prompt": "Expressの一覧ページで、並び順がURLのクエリとして渡される。経路の一部やリクエスト本文とは分けて、クエリを取得するプロパティはどれか。",
+        "choices": [
+          "req.path",
+          "req.query",
+          "req.method",
+          "req.body"
+        ],
+        "correct": 1,
+        "reasons": [
+          "クエリを含まないパス部分を表す。",
+          "URLのクエリ部分を解析した値を扱う。",
+          "HTTPメソッドを示す。",
+          "リクエスト本文を解析した値を扱う。"
+        ],
+        "reference": "https://expressjs.com/en/5x/api.html"
+      },
+      {
+        "number": 78,
+        "category": "Node.jsとSQL",
+        "prompt": "ExpressでEJSを使い、サーバー側で商品名や価格を差し込んで商品ページを作る。EJSが担当する処理はどれか。",
+        "choices": [
+          "HTTPの待ち受けを開始する",
+          "パッケージをインストールする",
+          "テンプレートとデータからHTMLを組み立てる",
+          "データベースの表を設計する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "サーバーが担当する。",
+          "npmなどのパッケージ管理ツールが担当する。",
+          "決まったページ構造に商品ごとの値を反映できる。",
+          "表の定義はデータベース側の処理だ。"
+        ],
+        "reference": "https://ejs.co/"
+      },
+      {
+        "number": 79,
+        "category": "Node.jsとSQL",
+        "prompt": "商品表に新しく入荷した商品の行を追加したい。既存商品の行は変更しない。どのSQL文を選ぶか。",
+        "choices": [
+          "UPDATE",
+          "SELECT",
+          "CREATE TABLE",
+          "INSERT"
+        ],
+        "correct": 3,
+        "reasons": [
+          "登録済みの行の値を変更する。",
+          "行を読み取る。",
+          "新しい表の構造を定義する。",
+          "既存の表に新しい行を登録する。"
+        ],
+        "reference": "https://www.postgresql.org/docs/current/sql-insert.html"
+      },
+      {
+        "number": 80,
+        "category": "Node.jsとSQL",
+        "prompt": "商品一覧を価格の安い順に表示する。価格は欠損のない数値である。SQLのORDER BYで価格列の後に明示する昇順の指定はどれか。",
+        "choices": [
+          "ASC",
+          "DESC",
+          "DISTINCT",
+          "LIMIT"
+        ],
+        "correct": 0,
+        "reasons": [
+          "小さい価格から大きい価格へ順に並べる。",
+          "高い価格から順に並べる。",
+          "重複した結果行をまとめるための指定だ。",
+          "取得行数を制限するための句だ。"
+        ],
+        "reference": "https://www.postgresql.org/docs/current/queries-order.html"
       }
     ]
   }
