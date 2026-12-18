@@ -380,6 +380,386 @@ window.itzukanIpaEditions = {
           "アカウントの基本情報を記録するファイルだ。"
         ],
         "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
+      },
+      {
+        "number": 21,
+        "category": "コマンドライン基礎",
+        "prompt": "出張先でネットが使えない。導入済みパッケージのREADMEや設定例を探す一般的な場所はどこか。",
+        "choices": [
+          "/usr/share/doc/",
+          "/dev/",
+          "/var/log/",
+          "/boot/"
+        ],
+        "correct": 0,
+        "reasons": [
+          "パッケージごとの文書や例が置かれることがある。",
+          "機器を表すファイルを置く。",
+          "運用中のログを保存する。",
+          "起動に使うファイルを置く。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
+      },
+      {
+        "number": 22,
+        "category": "データ処理",
+        "prompt": "Bashで売上ファイルが通常ファイルとして存在する場合だけ集計したい。test のどの条件を使うか。",
+        "choices": [
+          "-d",
+          "-f",
+          "-s",
+          "-e"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ディレクトリかどうかを調べる。",
+          "通常ファイルであれば空でも真になる。",
+          "サイズが正かを調べるので空のファイルを除いてしまう。",
+          "存在だけを調べるのでディレクトリも含む。"
+        ],
+        "reference": "https://www.gnu.org/software/bash/manual/bash.html"
+      },
+      {
+        "number": 23,
+        "category": "Linuxシステム管理基礎",
+        "prompt": "研修資料で、IPv4の経路と分けてIPv6の経路表だけを表示したい。どの指定が適切か。",
+        "choices": [
+          "ip -4 route show",
+          "ip -6 addr show",
+          "ip -6 route show",
+          "ip link show"
+        ],
+        "correct": 2,
+        "reasons": [
+          "IPv4の経路を表示する。",
+          "IPv6アドレスの割り当てを見る。",
+          "対象をIPv6に限定し経路表を表示する。",
+          "インターフェースのリンク情報を表示する。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
+      },
+      {
+        "number": 24,
+        "category": "Linuxとオープンソース",
+        "prompt": "自作の教材写真に、作者名の表示などを条件として再利用できることを示したい。作品向けのライセンスはどれか。",
+        "choices": [
+          "GPL",
+          "BSDライセンス",
+          "パブリックドメイン",
+          "CC BY"
+        ],
+        "correct": 3,
+        "reasons": [
+          "主にプログラムの利用や再配布に関するライセンスだ。",
+          "主にソフトウェア向けの許諾条件だ。",
+          "著作権の保護を受けない状態を指し、表示を条件とするライセンス名ではない。",
+          "条件に従いクレジットを示すことで作品の共有や翻案ができる。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
+      },
+      {
+        "number": 25,
+        "category": "Linuxとオープンソース",
+        "prompt": "学校のロゴを拡大しても輪郭が滑らかになるよう、図形をベクター形式で編集したい。適したアプリはどれか。",
+        "choices": [
+          "Jitsi",
+          "Inkscape",
+          "GIMP",
+          "Firefox"
+        ],
+        "correct": 1,
+        "reasons": [
+          "オンライン会議に使う。",
+          "線や図形をベクターとして編集できる。",
+          "主に画素で構成される画像を編集する。",
+          "Webページの閲覧が中心だ。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
+      },
+      {
+        "number": 26,
+        "category": "Linuxとオープンソース",
+        "prompt": "印刷アプリがOSを通じてメモリーの割り当てを受ける。LinuxでメモリーやCPU時間を管理する中核はどれか。",
+        "choices": [
+          "シェル",
+          "テキストエディター",
+          "パッケージ管理ツール",
+          "カーネル"
+        ],
+        "correct": 3,
+        "reasons": [
+          "入力したコマンドを解釈する。",
+          "文書や設定ファイルを編集する。",
+          "ソフトウェアの導入や更新を扱う。",
+          "ハードウェア資源を管理しプログラムに提供する。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
+      },
+      {
+        "number": 27,
+        "category": "コマンドライン基礎",
+        "prompt": "Bashで同じ名前の機能が組み込みコマンドか外部ファイルかを、実行する前に調べたい。何を使うか。",
+        "choices": [
+          "type",
+          "echo",
+          "pwd",
+          "history"
+        ],
+        "correct": 0,
+        "reasons": [
+          "シェルが名前をどう解釈するか表示する。",
+          "引数の文字列を出力する。",
+          "作業ディレクトリを示す。",
+          "過去の入力履歴を示す。"
+        ],
+        "reference": "https://www.gnu.org/software/bash/manual/bash.html"
+      },
+      {
+        "number": 28,
+        "category": "コマンドライン基礎",
+        "prompt": "別の作業場所からでも、Bashで自分のホーム直下のnotesを指したい。引用符なしで使う表記はどれか。",
+        "choices": [
+          "/notes",
+          "../notes",
+          "~/notes",
+          "./notes"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ルート直下を指す。",
+          "現在の親ディレクトリが基準になる。",
+          "先頭のチルダが自分のホームに展開される。",
+          "現在の作業場所が基準になる。"
+        ],
+        "reference": "https://www.gnu.org/software/bash/manual/bash.html"
+      },
+      {
+        "number": 29,
+        "category": "コマンドライン基礎",
+        "prompt": "資料フォルダーの中身を列挙せず、フォルダー自身の所有者と権限を長い形式で見たい。GNU lsの指定はどれか。",
+        "choices": [
+          "ls -d 資料",
+          "ls -R 資料",
+          "ls -ld 資料",
+          "ls -l 資料"
+        ],
+        "correct": 2,
+        "reasons": [
+          "名前だけで所有者や権限は示さない。",
+          "下の階層まで再帰的に列挙する。",
+          "長い形式でディレクトリ自体を表示する。",
+          "中の項目を長い形式で表示する。"
+        ],
+        "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+      },
+      {
+        "number": 30,
+        "category": "コマンドライン基礎",
+        "prompt": "Bashで商品コードの末尾が数字1文字のものを選びたい。Cロケールで、品名がitemに続いて数字1文字だけのファイルに一致するパターンはどれか。",
+        "choices": [
+          "item[0-9]",
+          "item?",
+          "item*",
+          "item[09]"
+        ],
+        "correct": 0,
+        "reasons": [
+          "指定範囲内の数字1文字を表す。",
+          "数字以外の1文字にも一致する。",
+          "末尾が空でも複数文字でも一致する。",
+          "0と9だけが対象になる。"
+        ],
+        "reference": "https://www.gnu.org/software/bash/manual/bash.html"
+      },
+      {
+        "number": 31,
+        "category": "データ処理",
+        "prompt": "写真と説明文をディレクトリ構造ごと一つのファイルにまとめた。圧縮を指定せず通常のtar形式で保存した場合、何が行われたか。",
+        "choices": [
+          "必ずgzip圧縮",
+          "画像の解像度変更",
+          "文字コード変換",
+          "アーカイブ化"
+        ],
+        "correct": 3,
+        "reasons": [
+          "tar形式だけではgzipの利用は決まらない。",
+          "ファイルをまとめても画像の画素数は変わらない。",
+          "テキストの符号化を変える処理ではない。",
+          "複数の項目を一つにまとめる処理だ。"
+        ],
+        "reference": "https://www.gnu.org/software/tar/manual/html_node/list.html"
+      },
+      {
+        "number": 32,
+        "category": "データ処理",
+        "prompt": "商品一覧から、colorとcolourの両方に一致するようgrep -Eでuだけを省略可能にしたい。どれか。",
+        "choices": [
+          "color?",
+          "colou?r",
+          "colou+r",
+          "colo.r"
+        ],
+        "correct": 1,
+        "reasons": [
+          "省略できるのは末尾のrになる。",
+          "直前のuが0回または1回現れる。",
+          "uが少なくとも1回必要だ。",
+          "任意の1文字が必要でcolorには一致しない。"
+        ],
+        "reference": "https://www.gnu.org/software/grep/manual/grep.html"
+      },
+      {
+        "number": 33,
+        "category": "データ処理",
+        "prompt": "集計スクリプトの先頭行にある #!/bin/bash は、Linuxでこのファイルを直接実行するとき何を指定するか。",
+        "choices": [
+          "解釈に使うプログラム",
+          "集計結果の保存先",
+          "作業ディレクトリ",
+          "実行予定時刻"
+        ],
+        "correct": 0,
+        "reasons": [
+          "この場合はBashに処理を渡す。",
+          "出力先を設定する記法ではない。",
+          "現在位置の変更は行わない。",
+          "時刻や繰り返しの設定は含まれない。"
+        ],
+        "reference": "https://www.gnu.org/software/bash/manual/bash.html"
+      },
+      {
+        "number": 34,
+        "category": "Linuxシステム管理基礎",
+        "prompt": "新しい機器を接続した際、カーネルのリングバッファに記録された認識メッセージを閲覧権限のある担当者が確認したい。",
+        "choices": [
+          "free",
+          "ip route show",
+          "dmesg",
+          "ps"
+        ],
+        "correct": 2,
+        "reasons": [
+          "メモリーの使用状況を示す。",
+          "経路表を表示する。",
+          "カーネルのリングバッファを表示する。",
+          "プロセスの一覧を表示する。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
+      },
+      {
+        "number": 35,
+        "category": "Linuxシステム管理基礎",
+        "prompt": "文書編集中に電源を切ると、未保存の内容が失われる。実行中のアプリが主な作業領域として使う揮発性の部品はどれか。",
+        "choices": [
+          "ネットワークカード",
+          "RAM",
+          "SSD",
+          "光学ディスク"
+        ],
+        "correct": 1,
+        "reasons": [
+          "通信を担う部品だ。",
+          "通常は電源が切れると内容が失われる主記憶だ。",
+          "保存したデータを電源なしで保持する。",
+          "記録した情報を保持する媒体だ。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
+      },
+      {
+        "number": 36,
+        "category": "Linuxシステム管理基礎",
+        "prompt": "研修PCでホスト名とIPアドレスの静的な対応を直接記録しているローカルファイルはどれか。",
+        "choices": [
+          "/etc/resolv.conf",
+          "/etc/group",
+          "/etc/fstab",
+          "/etc/hosts"
+        ],
+        "correct": 3,
+        "reasons": [
+          "問い合わせ先のDNSサーバーなどを指定する。",
+          "ローカルグループの情報を記録する。",
+          "ファイルシステムのマウント情報を記録する。",
+          "アドレスとホスト名を行ごとに対応付ける。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
+      },
+      {
+        "number": 37,
+        "category": "セキュリティと権限",
+        "prompt": "共用端末で、現在ログインしている利用者と各セッションで実行中の作業を一覧にしたい。どれか。",
+        "choices": [
+          "last",
+          "id",
+          "passwd",
+          "w"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ログインやログアウトの履歴が中心だ。",
+          "指定した利用者などの識別情報を示す。",
+          "パスワードの管理に使う。",
+          "ログイン中の利用者と作業の情報を表示する。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
+      },
+      {
+        "number": 38,
+        "category": "セキュリティと権限",
+        "prompt": "担当者の交代で、管理者が文書ファイルの所有ユーザーだけを変更する。目的に合うコマンドはどれか。",
+        "choices": [
+          "chown",
+          "chgrp",
+          "chmod",
+          "groups"
+        ],
+        "correct": 0,
+        "reasons": [
+          "新しい所有者名だけを指定して所有ユーザーを変えられる。",
+          "所有グループを変更する。",
+          "アクセス許可のモードを変更する。",
+          "利用者の所属グループを表示する。"
+        ],
+        "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+      },
+      {
+        "number": 39,
+        "category": "セキュリティと権限",
+        "prompt": "複数の利用者が書き込める一時ディレクトリで、一般利用者同士が他人のファイルを誤って削除したり改名したりするのを制限する仕組みはどれか。",
+        "choices": [
+          "隠しファイルの命名",
+          "スティッキービット",
+          "読み取り権限",
+          "グループ名"
+        ],
+        "correct": 1,
+        "reasons": [
+          "通常の一覧での見え方が変わるだけだ。",
+          "削除や改名をファイル所有者やディレクトリ所有者などに制限する。",
+          "ディレクトリでは名前の一覧取得に関係する。",
+          "名前だけでは所有者別に削除を制限できない。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
+      },
+      {
+        "number": 40,
+        "category": "セキュリティと権限",
+        "prompt": "許可されたサーバーへ日報を1件送る。SSHを利用し、転送元と転送先を指定してコピーする専用コマンドはどれか。",
+        "choices": [
+          "cp",
+          "mv",
+          "scp",
+          "ssh-keygen"
+        ],
+        "correct": 2,
+        "reasons": [
+          "通常のローカルパス間のコピーで、単体ではSSH接続しない。",
+          "ファイルの移動や名前変更に使う。",
+          "ローカルとリモートの間でファイルをコピーできる。",
+          "認証用の鍵の作成や管理を担う。"
+        ],
+        "reference": "https://www.openssh.com/manual.html"
       }
     ]
   }
