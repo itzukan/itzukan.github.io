@@ -760,6 +760,386 @@ window.itzukanIpaEditions = {
           "設定値の延長は行わない。"
         ],
         "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+      },
+      {
+        "number": 41,
+        "category": "クラスタ構成・導入・設定",
+        "prompt": "開発と検証で同名のService「orders」を一つずつ持ちたい。同一クラスタで名前の衝突を防ぐ区切りはどれか。",
+        "choices": [
+          "ノード",
+          "名前空間",
+          "ラベル",
+          "ポート番号"
+        ],
+        "correct": 1,
+        "reasons": [
+          "配置先はService名の範囲を決めない。",
+          "Service名は名前空間ごとに管理される。",
+          "分類に使う値で同名登録は許可されない。",
+          "通信先を区別しても名前は重複する。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/"
+      },
+      {
+        "number": 42,
+        "category": "クラスタ構成・導入・設定",
+        "prompt": "チーム全体で申請できるCPU要求量の合計を、一つの名前空間内で制限したい。何を用いるか。",
+        "choices": [
+          "PodのCPU上限",
+          "ReplicaSet",
+          "PriorityClass",
+          "ResourceQuota"
+        ],
+        "correct": 3,
+        "reasons": [
+          "個々の実行時の上限でチーム合計ではない。",
+          "Podの個数を維持する。",
+          "配置の優先順位を表す。",
+          "requests.cpuの合計に上限を設定できる。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/policy/resource-quotas/"
+      },
+      {
+        "number": 43,
+        "category": "クラスタ構成・導入・設定",
+        "prompt": "複数チームが共通の閲覧権限定義を使う。各チームには自分の名前空間内のPodだけを見せたい。どの組み合わせにするか。",
+        "choices": [
+          "共通のClusterRoleと各名前空間のRoleBinding",
+          "共通のClusterRoleと全員へのClusterRoleBinding",
+          "共通のClusterRoleだけ",
+          "別の名前空間にあるRoleを直接参照するRoleBinding"
+        ],
+        "correct": 0,
+        "reasons": [
+          "権限定義を共有しながら付与範囲を各区画に絞れる。",
+          "全名前空間に付与が及ぶ。",
+          "定義だけでは主体と結び付かない。",
+          "Role参照は同一名前空間に限られる。"
+        ],
+        "reference": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/"
+      },
+      {
+        "number": 44,
+        "category": "クラスタ構成・導入・設定",
+        "prompt": "ノードの保守前に既存Podをそのまま稼働させ、通常のスケジューラーによる新規配置だけを止めたい。何を選ぶか。",
+        "choices": [
+          "ノードをドレインする",
+          "Serviceの公開を止める",
+          "ノードをスケジュール不可にする",
+          "Deploymentの更新を一時停止する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "既存Podの退避も進める。",
+          "通信の変更で配置を抑止できない。",
+          "既存Podを退避せず新規の通常配置を止める。",
+          "他のワークロードの配置まで止まらない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/architecture/nodes/"
+      },
+      {
+        "number": 45,
+        "category": "クラスタ構成・導入・設定",
+        "prompt": "クラスタ資産を名前空間ごとに集計する。名前空間に属さず、クラスタ単位で別に数える対象はどれか。",
+        "choices": [
+          "Pod",
+          "ConfigMap",
+          "Node",
+          "Service"
+        ],
+        "correct": 2,
+        "reasons": [
+          "一つの名前空間に属する。",
+          "名前空間内の設定データだ。",
+          "ノードはクラスタ全体のリソースだ。",
+          "名前空間ごとに作成する。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/"
+      },
+      {
+        "number": 46,
+        "category": "ワークロードとスケジューリング",
+        "prompt": "レプリカを作り直しても各メンバーの通し番号と専用の永続領域の対応を維持したい。どれを選ぶか。",
+        "choices": [
+          "Deploymentだけ",
+          "DaemonSetだけ",
+          "CronJobだけ",
+          "StatefulSetとボリューム要求テンプレート"
+        ],
+        "correct": 3,
+        "reasons": [
+          "個々のレプリカに固定番号を与えない。",
+          "配置単位は対象ノードだ。",
+          "時刻に合わせたジョブ起動に使う。",
+          "安定した識別子ごとに専用の要求を用意できる。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/"
+      },
+      {
+        "number": 47,
+        "category": "ワークロードとスケジューリング",
+        "prompt": "毎時の集計で前回分が続いていれば、同じCronJobの今回分を見送りたい。実行中の処理は最後まで続ける。どの設定か。",
+        "choices": [
+          "Forbid",
+          "Replace",
+          "Allow",
+          "suspendを常時有効にする"
+        ],
+        "correct": 0,
+        "reasons": [
+          "前回と重なる新規実行を見送る。",
+          "実行中の処理を新しい処理に置き換える。",
+          "同時実行を認める。",
+          "前回が完了していても起動しなくなる。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/"
+      },
+      {
+        "number": 48,
+        "category": "ワークロードとスケジューリング",
+        "prompt": "高速ディスクのノードを優先し、空きがなければ通常ディスクでも処理を続けたい。どの配置条件が合うか。",
+        "choices": [
+          "ノードアフィニティの必須条件",
+          "ノードアフィニティの優先条件",
+          "高速ディスク限定のnodeSelector",
+          "高速ノード名の固定指定"
+        ],
+        "correct": 1,
+        "reasons": [
+          "不一致のノードが候補から外れる。",
+          "一致する候補を加点し、不一致も候補に残せる。",
+          "指定ラベルとの一致が必須になる。",
+          "一台に固定され代替先を選べない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/"
+      },
+      {
+        "number": 49,
+        "category": "サービスとネットワーク",
+        "prompt": "利用側の接続先を80番に固定したまま、新旧Podで8080番と8081番が混在する。両世代が待受ポートに同じ名前を付けた。Serviceはどう指定するか。",
+        "choices": [
+          "targetPortを8080に固定",
+          "targetPortを8081に固定",
+          "targetPortを省略してportを80にする",
+          "targetPortに共通のポート名を指定"
+        ],
+        "correct": 3,
+        "reasons": [
+          "8081の世代に届かない。",
+          "8080の世代に届かない。",
+          "既定では80番に転送される。",
+          "各Podで名前に対応する番号を使える。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/service/"
+      },
+      {
+        "number": 50,
+        "category": "サービスとネットワーク",
+        "prompt": "Ingressでパス /shop と /shop/cart は対象にし、/shopping は対象外にしたい。パス /shop に選ぶ標準の照合方式はどれか。",
+        "choices": [
+          "Prefix",
+          "Exact",
+          "ImplementationSpecific",
+          "パス / のPrefix"
+        ],
+        "correct": 0,
+        "reasons": [
+          "スラッシュで区切った要素ごとに前方一致する。",
+          "下位のcartが対象外になる。",
+          "コントローラー依存で標準の一致条件を保証しない。",
+          "shoppingも範囲に含む。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/ingress/"
+      },
+      {
+        "number": 51,
+        "category": "サービスとネットワーク",
+        "prompt": "クラスタ内だけの通常のClusterIPから、各ノードの同じ割当ポートを入口にする方式へ変更する。外部ロードバランサーの作成は求めない。どのService種別か。",
+        "choices": [
+          "ClusterIP",
+          "ExternalName",
+          "NodePort",
+          "LoadBalancer"
+        ],
+        "correct": 2,
+        "reasons": [
+          "仮想IPだけではノードのポートを確保しない。",
+          "DNSの別名を提供する。",
+          "ノード共通のポートを割り当てる。",
+          "外部の負荷分散装置との連携を要求する。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/service/"
+      },
+      {
+        "number": 52,
+        "category": "サービスとネットワーク",
+        "prompt": "短時間の連続リクエストを送信元IPごとに同じバックエンドPodへ寄せたい。ServiceのsessionAffinityに何を設定するか。",
+        "choices": [
+          "None",
+          "ClientIP",
+          "TCP",
+          "ClusterIP"
+        ],
+        "correct": 1,
+        "reasons": [
+          "接続先の固定を求めない。",
+          "クライアントIPを基に転送先の維持を図る。",
+          "通信プロトコルの指定だ。",
+          "Serviceの種別で固定条件ではない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/service/"
+      },
+      {
+        "number": 53,
+        "category": "ストレージ",
+        "prompt": "静的に用意した未使用PVは容量10Giが一つだけ。クラスとアクセスモードが一致する12GiのPVCを作った。動的確保はない。どうなるか。",
+        "choices": [
+          "10Giで自動的に契約する",
+          "条件を満たすPVが現れるまで待つ",
+          "差分の2Giだけ別に要求する",
+          "既存PVが直ちに12Giになる"
+        ],
+        "correct": 1,
+        "reasons": [
+          "要求を自動で縮小しない。",
+          "要求容量以上の領域が必要だ。",
+          "一つの要求を複数のPVに分割しない。",
+          "要求だけで静的PVは拡張されない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/"
+      },
+      {
+        "number": 54,
+        "category": "ストレージ",
+        "prompt": "計算用Podからファイルシステムを介さず、対応ストレージを生のブロックデバイスとして使う。PVとPVCのvolumeModeはどれか。",
+        "choices": [
+          "Filesystem",
+          "ReadWriteMany",
+          "Block",
+          "Retain"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ファイルシステムとしてマウントする。",
+          "複数ノードからの利用に関するアクセスモードだ。",
+          "デバイスとして直接提供する方式だ。",
+          "解放後の回収方針だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/"
+      },
+      {
+        "number": 55,
+        "category": "トラブルシューティング",
+        "prompt": "ノードの空きディスク容量やinode不足を疑っている。ノード状態のどの条件がTrueか調べるか。",
+        "choices": [
+          "DiskPressure",
+          "MemoryPressure",
+          "PIDPressure",
+          "NetworkUnavailable"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ディスク資源の逼迫を示す。",
+          "メモリの余裕に関する条件だ。",
+          "プロセスIDの不足を示す。",
+          "ネットワークが正しく構成されていない状態だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/architecture/nodes/"
+      },
+      {
+        "number": 56,
+        "category": "トラブルシューティング",
+        "prompt": "配備直後のPodがImagePullBackOffで待機している。アプリの起動処理を調べる前に何を確認するか。",
+        "choices": [
+          "起動後のHTTP応答時間",
+          "Serviceの公開番号",
+          "アプリの終了コード",
+          "イメージ参照と取得失敗のイベント"
+        ],
+        "correct": 3,
+        "reasons": [
+          "まだアプリを開始できていない。",
+          "イメージ取得先を決める値ではない。",
+          "今回の起動前の取得失敗は説明できない。",
+          "イメージを取得できず間隔を延ばして再試行中だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/containers/images/"
+      },
+      {
+        "number": 57,
+        "category": "トラブルシューティング",
+        "prompt": "通常の初期化コンテナが二つある。最初が完了し、二つ目の処理が続いていて本体が始まらない。どの判断が妥当か。",
+        "choices": [
+          "二つ目の正常終了を待つ",
+          "最初が終われば必ず本体が始まる",
+          "本体と二つ目は必ず並行する",
+          "本体の準備確認の成功を先に待つ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "通常の初期化処理は順番に完了してから本体が始まる。",
+          "後続の初期化も必要だ。",
+          "通常の初期化では並行しない。",
+          "未起動の本体では検査できない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/pods/init-containers/"
+      },
+      {
+        "number": 58,
+        "category": "トラブルシューティング",
+        "prompt": "CPU上限を設けた処理で負荷が高い時間だけ応答が遅くなる。再起動はなく、CPU使用量は上限付近で横ばいだ。確認する価値が高い現象はどれか。",
+        "choices": [
+          "メモリ不足による強制終了",
+          "イメージ取得の再試行",
+          "永続領域の割り当て待ち",
+          "CPUのスロットリング"
+        ],
+        "correct": 3,
+        "reasons": [
+          "終了や再起動の記録がない。",
+          "すでに稼働中の処理の遅延とは段階が異なる。",
+          "CPU上限付近での実行時間制限を説明しない。",
+          "上限を守るためCPUの実行時間が制限され得る。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/"
+      },
+      {
+        "number": 59,
+        "category": "トラブルシューティング",
+        "prompt": "HTTPの生存確認が失敗している。アプリのログで検査先が404を返すと分かった。まず何を照合するか。",
+        "choices": [
+          "PVCの容量",
+          "検査のパスとアプリの提供パス",
+          "ノードの台数",
+          "成功判定に必要な連続回数だけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "応答先のパスを指定する情報ではない。",
+          "404は成功範囲の200以上400未満に入らない。",
+          "台数を増やしても誤ったパスは直らない。",
+          "404自体が成功にならない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/pods/probes/"
+      },
+      {
+        "number": 60,
+        "category": "トラブルシューティング",
+        "prompt": "Ingressの定義は保存できたが、導入直後のクラスタで経路が構成されない。定義を実際の通信設定へ反映する仕組みとして何を確認するか。",
+        "choices": [
+          "CronJobの実行履歴",
+          "Podの初期化順序",
+          "対象クラスを担当するIngressコントローラー",
+          "StorageClassの既定値"
+        ],
+        "correct": 2,
+        "reasons": [
+          "定期処理の履歴で経路を反映しない。",
+          "Pod内部の起動順を決める。",
+          "リソースを作るだけでは経路は実装されない。",
+          "永続領域の確保に使う。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/ingress/"
       }
     ]
   }
