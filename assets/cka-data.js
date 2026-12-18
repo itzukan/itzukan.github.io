@@ -1520,6 +1520,386 @@ window.itzukanIpaEditions = {
           "時間制限は再試行回数が残っていても優先される。"
         ],
         "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/job/"
+      },
+      {
+        "number": 81,
+        "category": "クラスタ構成・導入・設定",
+        "prompt": "棚卸し中、あるPodを直接管理するReplicaSetを確認したい。似たラベルのPodが複数あるとき、管理元を記録する欄はどれか。",
+        "choices": [
+          "spec.nodeName",
+          "metadata.namespace",
+          "metadata.ownerReferences",
+          "status.podIP"
+        ],
+        "correct": 2,
+        "reasons": [
+          "実行先のノードを表す。",
+          "所属する区画だけが分かる。",
+          "所有元の種類や名前、UIDを参照できる。",
+          "通信先のアドレスだ。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/overview/working-with-objects/owners-dependents/"
+      },
+      {
+        "number": 82,
+        "category": "クラスタ構成・導入・設定",
+        "prompt": "同じ名前空間でPodを削除し、同名で作り直した。台帳で新旧のオブジェクトを確実に区別する値はどれか。",
+        "choices": [
+          "UID",
+          "名前",
+          "名前空間",
+          "コンテナイメージ名"
+        ],
+        "correct": 0,
+        "reasons": [
+          "新たに作成されたオブジェクトには別の識別子が付く。",
+          "今回は同じ名前を再利用している。",
+          "新旧で同じ区画だ。",
+          "同じイメージで作り直すこともある。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/overview/working-with-objects/names/"
+      },
+      {
+        "number": 83,
+        "category": "クラスタ構成・導入・設定",
+        "prompt": "注文処理のPodが増え、要求資源を満たす配置先が足りない。対応環境でワーカーノードの台数を自動調整する仕組みはどれか。",
+        "choices": [
+          "Horizontal Pod Autoscaler",
+          "ResourceQuota",
+          "スケジューラー単体",
+          "ノードのオートスケーリング"
+        ],
+        "correct": 3,
+        "reasons": [
+          "調整対象はワークロードのレプリカ数だ。",
+          "名前空間で利用できる総量を制限する。",
+          "既存の配置候補から選ぶ役割だ。",
+          "配置できないPodの要求などを基にノードを追加できる。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/cluster-administration/cluster-autoscaling/"
+      },
+      {
+        "number": 84,
+        "category": "クラスタ構成・導入・設定",
+        "prompt": "社内データベースの希望状態をカスタムリソースに書いた。状態を監視し、製品固有の保守処理も自動化する設計はどれか。",
+        "choices": [
+          "型の登録だけ",
+          "Operatorパターン",
+          "Serviceの追加だけ",
+          "ConfigMapの作成だけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "型の登録だけでは保守処理は動かない。",
+          "専用コントローラーで運用知識を処理に組み込む。",
+          "接続先を提供する機能だ。",
+          "設定値の保存だけでは状態を調整しない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/extend-kubernetes/operator/"
+      },
+      {
+        "number": 85,
+        "category": "クラスタ構成・導入・設定",
+        "prompt": "同じ名前空間にordersというServiceがある。名前の一意性だけを考えた場合、追加で作成できるのはどれか。",
+        "choices": [
+          "別ポートの同名Service",
+          "ordersというDeployment",
+          "異なるラベルの同名Service",
+          "異なるセレクターの同名Service"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ポートは名前の一意性に関係しない。",
+          "リソースの種類が異なるので同名でも区別できる。",
+          "ラベルを変えても同じ種類と名前だ。",
+          "対象Podを変えても名前は重複する。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/overview/working-with-objects/names/"
+      },
+      {
+        "number": 86,
+        "category": "ワークロードとスケジューリング",
+        "prompt": "現在のレプリカ数が3、平均CPU使用率が要求量の80%、目標が50%だ。全Podが安定稼働し、欠測や上下限などの補正がない場合、HPAの基本式による希望数は何個か。",
+        "choices": [
+          "4個",
+          "3個",
+          "2個",
+          "5個"
+        ],
+        "correct": 3,
+        "reasons": [
+          "小数部分を切り捨てている。",
+          "使用率が目標を上回る差を反映していない。",
+          "使用率と目標の比を逆にしている。",
+          "3×80÷50は4.8で、切り上げて5になる。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/"
+      },
+      {
+        "number": 87,
+        "category": "ワークロードとスケジューリング",
+        "prompt": "既定のOrderedReadyで、開始番号0のStatefulSetを3個から1個に減らす。最初に終了対象になるPodはどれか。",
+        "choices": [
+          "db-2",
+          "db-0",
+          "db-1",
+          "3個すべて同時"
+        ],
+        "correct": 0,
+        "reasons": [
+          "縮小時は大きい番号から順に終了する。",
+          "最後に残す最小番号だ。",
+          "db-2の終了後に対象となる。",
+          "順序を守る設定で、1個は維持する。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/"
+      },
+      {
+        "number": 88,
+        "category": "ワークロードとスケジューリング",
+        "prompt": "旧版と新版のPodを同時に動かせない。Deploymentの通常のバージョン更新で停止時間を許容し、旧版を終了してから新版を作る戦略はどれか。",
+        "choices": [
+          "RollingUpdateの標準設定",
+          "履歴の保存数をゼロにする",
+          "Recreate",
+          "更新を一時停止する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "新旧の混在が起こり得る。",
+          "古いReplicaSetの保管数を変える設定だ。",
+          "更新時に旧Podを停止してから新Podを作る。",
+          "新版の配備も進まなくなる。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+      },
+      {
+        "number": 89,
+        "category": "サービスとネットワーク",
+        "prompt": "ServiceのinternalTrafficPolicyがLocalで、利用側ノードに準備済みの宛先Podがない。他ノードには正常な宛先がある。クラスタ内のその利用側からはどう見えるか。",
+        "choices": [
+          "最も近い別ノードに転送される",
+          "全ノードの宛先へ均等に転送される",
+          "宛先Podが自動で移動する",
+          "利用可能な宛先がない"
+        ],
+        "correct": 3,
+        "reasons": [
+          "近いノードを優先するだけの設定ではない。",
+          "ローカル限定の条件を満たさない。",
+          "転送設定は配置を変更しない。",
+          "同じノード上の宛先だけが対象になる。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/service/"
+      },
+      {
+        "number": 90,
+        "category": "サービスとネットワーク",
+        "prompt": "同じホストのIngressで、Prefixの /shop と /shop/books が別のServiceを指す。/shop/books/42 に適用されるのはどれか。",
+        "choices": [
+          "/shop の規則",
+          "既定のバックエンド",
+          "/shop/books の規則",
+          "両方に同じ要求を複製"
+        ],
+        "correct": 2,
+        "reasons": [
+          "一致するが、より長い一致がある。",
+          "一致する規則が存在する。",
+          "一致するパスのうち長い方が優先される。",
+          "標準のパス選択は複製機能ではない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/ingress/"
+      },
+      {
+        "number": 91,
+        "category": "サービスとネットワーク",
+        "prompt": "受信が制限されたPodに、経理からの受信を許すポリシーと、物流からの受信を許すポリシーが適用された。他の制限はなく両方とも同じ対象ポートを許す。受信できるのはどこからか。",
+        "choices": [
+          "経理と物流の両方",
+          "後で作成した方だけ",
+          "先に作成した方だけ",
+          "どちらも不可"
+        ],
+        "correct": 0,
+        "reasons": [
+          "標準のNetworkPolicyでは許可範囲が合算される。",
+          "作成順で上書きしない。",
+          "後から追加された許可も有効だ。",
+          "二つの許可の共通部分だけを取る方式ではない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/network-policies/"
+      },
+      {
+        "number": 92,
+        "category": "サービスとネットワーク",
+        "prompt": "Ingressのホストに *.example.com を指定した。標準のワイルドカードに一致するホスト名はどれか。",
+        "choices": [
+          "example.com",
+          "shop.example.com",
+          "east.shop.example.com",
+          "shop.example.net"
+        ],
+        "correct": 1,
+        "reasons": [
+          "先頭の一階層がない。",
+          "先頭の一階層だけが置き換わる。",
+          "置き換える部分が二階層ある。",
+          "末尾のドメインが異なる。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/ingress/"
+      },
+      {
+        "number": 93,
+        "category": "ストレージ",
+        "prompt": "永続ボリュームの中のreportsディレクトリだけをコンテナの指定先にマウントしたい。volumeMountsのどの項目でボリューム内の相対位置を指定するか。",
+        "choices": [
+          "subPath",
+          "mountPath",
+          "readOnly",
+          "name"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ボリュームのルートからの相対パスを指定する。",
+          "コンテナ側の取り付け先を示す。",
+          "読み取り専用にする指定だ。",
+          "使用するボリュームを識別する。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/storage/volumes/"
+      },
+      {
+        "number": 94,
+        "category": "ストレージ",
+        "prompt": "ある名前空間にBound状態のPVCが一つある。同じ名前空間の二つのPodからその要求を参照中だ。PVとPVCの結び付きはどうなるか。",
+        "choices": [
+          "Podごとに別のPVが自動で増える",
+          "一つのPVが二つのPVCに変わる",
+          "一つのPVCは一つのPVと結び付く",
+          "ノードごとにPVCが複製される"
+        ],
+        "correct": 2,
+        "reasons": [
+          "同じ要求の参照だけでは増えない。",
+          "Podからの参照は要求を分割しない。",
+          "Pod数とは別にPVとPVCは一対一で結び付く。",
+          "配置先によって要求が自動複製される仕組みではない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/"
+      },
+      {
+        "number": 95,
+        "category": "トラブルシューティング",
+        "prompt": "ConfigMapをボリュームとして使い、subPathで設定ファイル一つだけを取り付けている。更新後、十分待ってもファイルが古い。まず疑う仕様はどれか。",
+        "choices": [
+          "ConfigMapは必ず変更不可",
+          "subPathでは更新が自動反映されない",
+          "DNSの有効期限が長い",
+          "Serviceが古いポートを使う"
+        ],
+        "correct": 1,
+        "reasons": [
+          "変更不可にする設定は任意だ。",
+          "通常のディレクトリへの投影とは更新の扱いが異なる。",
+          "ファイルの投影は名前解決とは別だ。",
+          "通信先の設定はファイル内容を変えない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/configuration/configmap/"
+      },
+      {
+        "number": 96,
+        "category": "トラブルシューティング",
+        "prompt": "画面にCrashLoopBackOffと表示された。監視台帳でこの表示をどう解釈すべきか。",
+        "choices": [
+          "Podの正式な最終フェーズだ",
+          "正常な完了を意味する",
+          "必ずメモリ不足が原因だ",
+          "再起動の繰り返しで次の試行を待っている"
+        ],
+        "correct": 3,
+        "reasons": [
+          "この表示自体はPodのフェーズ名ではない。",
+          "成功した処理を示す表示ではない。",
+          "表示だけでは終了原因を特定できない。",
+          "待機間隔が延びている状況で原因は別途調べる。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/"
+      },
+      {
+        "number": 97,
+        "category": "トラブルシューティング",
+        "prompt": "正常終了した集計Jobが、指定した時間を過ぎると関連Podごと一覧から消える。Jobの仕様で最初に確認する項目はどれか。",
+        "choices": [
+          "parallelism",
+          "completions",
+          "backoffLimit",
+          "ttlSecondsAfterFinished"
+        ],
+        "correct": 3,
+        "reasons": [
+          "同時に動かす数の設定だ。",
+          "必要な成功回数を設定する。",
+          "失敗した際の再試行に関わる。",
+          "終了後に自動削除の対象になるまでの時間を表す。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/job/"
+      },
+      {
+        "number": 98,
+        "category": "トラブルシューティング",
+        "prompt": "開発時にlatestタグで作成したPodテンプレートの取得方針はAlwaysになった。後から固定タグへ変更してもAlwaysのままだ。なぜか。",
+        "choices": [
+          "固定タグは必ずAlwaysになる",
+          "作成時に決まった取得方針はタグ変更だけでは再計算されない",
+          "タグに数字があるとAlwaysになる",
+          "ノード数で方針が変わる"
+        ],
+        "correct": 1,
+        "reasons": [
+          "固定タグで新規作成する場合の通常の既定値は異なる。",
+          "変更したい場合は方針も明示して管理する。",
+          "数字の有無は判定条件ではない。",
+          "クラスタの台数による設定ではない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/containers/images/"
+      },
+      {
+        "number": 99,
+        "category": "トラブルシューティング",
+        "prompt": "ノードに保守用テイントを付けた後、それに対応する許容設定のない既存Podも退避対象になった。どの効果がこの動作を説明するか。",
+        "choices": [
+          "NoSchedule",
+          "PreferNoSchedule",
+          "NoExecute",
+          "Equal"
+        ],
+        "correct": 2,
+        "reasons": [
+          "新規配置を制限するが既存Podを追い出さない。",
+          "新規配置で可能な限り避ける指定だ。",
+          "許容しない既存Podの退避にも作用する。",
+          "効果ではなく一致条件の演算子だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/"
+      },
+      {
+        "number": 100,
+        "category": "トラブルシューティング",
+        "prompt": "ノードの物理メモリ容量より、Podの配置に使えるメモリ総量が少ない。システム用の予約などを反映した割り当て可能総量はどこで確認するか。",
+        "choices": [
+          "status.allocatable",
+          "status.capacity",
+          "Podの実使用量の合計",
+          "ノードのReady条件"
+        ],
+        "correct": 0,
+        "reasons": [
+          "通常のPodに割り当てられる資源の総量で、現在の空きとは異なる。",
+          "ノードが持つ資源の総量を示す。",
+          "使用中の量から配置可能総量は直接分からない。",
+          "稼働状態を示し、容量の数値ではない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/architecture/nodes/"
       }
     ]
   }
