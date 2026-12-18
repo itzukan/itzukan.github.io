@@ -760,6 +760,386 @@ window.itzukanIpaEditions = {
           "メモリ上で鍵を管理して署名要求を処理する。"
         ],
         "reference": "https://man.openbsd.org/ssh-agent.1"
+      },
+      {
+        "number": 41,
+        "category": "シェルとシェルスクリプト",
+        "prompt": "Bashで日報のファイル名を組み立てる。日付を出力するコマンドの標準出力を文字列の一部に取り込む仕組みはどれか。",
+        "choices": [
+          "算術式展開",
+          "コマンド置換",
+          "チルダ展開",
+          "パス名展開"
+        ],
+        "correct": 1,
+        "reasons": [
+          "数式を評価して数値を得る。",
+          "コマンドの標準出力から末尾の改行を除いて取り込める。",
+          "ホームディレクトリなどを表すパスに展開する。",
+          "パターンに合うファイル名を列挙する。"
+        ],
+        "reference": "https://www.gnu.org/software/bash/manual/bash.html"
+      },
+      {
+        "number": 42,
+        "category": "シェルとシェルスクリプト",
+        "prompt": "Bashの集計処理で、対話中のシェル変数をこれから起動する子プロセスの環境にも含めたい。どの組み込みコマンドを選ぶか。",
+        "choices": [
+          "unset",
+          "alias",
+          "read",
+          "export"
+        ],
+        "correct": 3,
+        "reasons": [
+          "変数の定義を取り除く。",
+          "コマンドに別名を付ける。",
+          "入力を読み取って変数に代入する。",
+          "変数に環境へ引き継ぐ属性を付ける。"
+        ],
+        "reference": "https://www.gnu.org/software/bash/manual/bash.html"
+      },
+      {
+        "number": 43,
+        "category": "シェルとシェルスクリプト",
+        "prompt": "帳票の受け渡しを自動化する。Bashのtestで対象が通常ファイルであることを判定する条件はどれか。",
+        "choices": [
+          "-s",
+          "-e",
+          "-f",
+          "-d"
+        ],
+        "correct": 2,
+        "reasons": [
+          "サイズが正かを調べるため空の通常ファイルも除かれる。",
+          "存在だけを確認しディレクトリでも真になる。",
+          "通常ファイルなら真になる。",
+          "ディレクトリかどうかを調べる。"
+        ],
+        "reference": "https://www.gnu.org/software/bash/manual/bash.html"
+      },
+      {
+        "number": 44,
+        "category": "ユーザーインターフェースとデスクトップ",
+        "prompt": "Xorgで入力機器ごとの設定を複数のファイルに分け、管理者がシステム全体に適用したい。設定断片を置く標準的な場所はどれか。",
+        "choices": [
+          "/etc/X11/xorg.conf.d/",
+          "/etc/X11/xorg.conf",
+          "~/.xsession-errors",
+          "/etc/skel/"
+        ],
+        "correct": 0,
+        "reasons": [
+          "機器ごとの設定を個別のconfファイルとして管理できる。",
+          "単一の設定ファイルで、断片を置くディレクトリではない。",
+          "個人のセッションの診断出力に使われる。",
+          "新規利用者のホームのひな型を置く。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 45,
+        "category": "管理業務",
+        "prompt": "利用者の情報をローカルファイルと組織のディレクトリサービスから取得するLinux端末で、NSSの設定に従い特定の利用者のpasswdエントリを参照したい。",
+        "choices": [
+          "groups",
+          "last",
+          "getent passwd",
+          "who"
+        ],
+        "correct": 2,
+        "reasons": [
+          "所属グループを表示する。",
+          "ログイン履歴を表示する。",
+          "設定された情報源を通じてアカウント情報を取得する。",
+          "現在ログインしている人を表示する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man1/getent.1.html"
+      },
+      {
+        "number": 46,
+        "category": "管理業務",
+        "prompt": "個人のcrontabにある処理を管理者がシステム用の /etc/crontab に移す。通常の5欄の時刻指定とコマンドの間に加える情報はどれか。",
+        "choices": [
+          "曜日",
+          "実行時間の上限",
+          "プロセスID",
+          "実行ユーザー名"
+        ],
+        "correct": 3,
+        "reasons": [
+          "曜日は既に5欄の最後に含まれる。",
+          "標準のシステム用書式にその欄はない。",
+          "起動後に割り当てられるため予約時には指定しない。",
+          "システム用の表では各ジョブを誰として実行するか指定する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man5/crontab.5.html"
+      },
+      {
+        "number": 47,
+        "category": "管理業務",
+        "prompt": "月次報告で、地域別の表示設定を一時的にまとめて統一したい。LANGと個別のLC変数が設定済みの場合、全ロケール区分で最優先される有効な環境変数はどれか。",
+        "choices": [
+          "LC_ALL",
+          "LANG",
+          "LC_NUMERIC",
+          "TZ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "空でない有効な値なら各区分の指定より優先される。",
+          "区分ごとの指定がない場合の既定値になる。",
+          "数値表記だけに関わる。",
+          "タイムゾーンを選ぶ。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man7/locale.7.html"
+      },
+      {
+        "number": 48,
+        "category": "管理業務",
+        "prompt": "登録した一回限りのatジョブについて、実行予定日時とジョブ番号を確認してから引き継ぎたい。自分の予約を列挙するコマンドはどれか。",
+        "choices": [
+          "jobs",
+          "atq",
+          "atrm",
+          "crontab -l"
+        ],
+        "correct": 1,
+        "reasons": [
+          "今のシェルが管理するジョブを示す。",
+          "保留中のジョブの番号や予定時刻を表示する。",
+          "予約を取り消すために使う。",
+          "定期実行の登録内容を表示する。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 49,
+        "category": "重要なシステムサービス",
+        "prompt": "時刻同期の運用点検でchronydの参照候補を比較する。各時刻源の到達状況と、どれが現在選ばれているかを一覧にするにはどれを使うか。",
+        "choices": [
+          "hwclock --show",
+          "chronyc sources",
+          "chronyc tracking",
+          "date -R"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ハードウェア時計の値を読む。",
+          "参照先ごとの状態記号と到達状況が分かる。",
+          "システムの同期状況をまとめて示し候補別の一覧は出さない。",
+          "現在日時をメール用の書式で表示する。"
+        ],
+        "reference": "https://chrony-project.org/doc/4.6/chronyc.html"
+      },
+      {
+        "number": 50,
+        "category": "重要なシステムサービス",
+        "prompt": "日次処理の完了を示す短いメッセージをシェルスクリプトからsyslogへ送る。専用コマンドはどれか。",
+        "choices": [
+          "logger",
+          "journalctl",
+          "logrotate",
+          "wall"
+        ],
+        "correct": 0,
+        "reasons": [
+          "シェルからシステムログに記録を送れる。",
+          "保存されたジャーナルを参照する。",
+          "ログファイルの世代を管理する。",
+          "ログイン中の端末に通知を送る。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man1/logger.1.html"
+      },
+      {
+        "number": 51,
+        "category": "重要なシステムサービス",
+        "prompt": "ローカル配送で利用者ごとの転送を認めているPostfix環境で、一人の利用者がホームに置く標準的なメール転送設定はどれか。",
+        "choices": [
+          "/etc/aliases",
+          "~/.profile",
+          "/etc/hosts",
+          "~/.forward"
+        ],
+        "correct": 3,
+        "reasons": [
+          "システム全体の別名設定である。",
+          "ログイン時のシェル環境を整える。",
+          "ホスト名とアドレスの対応を記録する。",
+          "その利用者宛ての配送先を指定できる。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 52,
+        "category": "重要なシステムサービス",
+        "prompt": "CUPSの印刷先は決まっている。印刷中の文書が完了したか確認するため、まだ完了していないジョブの識別子と所有者を一覧にしたい。",
+        "choices": [
+          "lpstat -v",
+          "lpstat -r",
+          "lpstat -o",
+          "lpstat -d"
+        ],
+        "correct": 2,
+        "reasons": [
+          "印刷先と機器の対応を表示する。",
+          "スケジューラーの稼働状況を表示する。",
+          "既定で未完了の印刷要求を表示する。",
+          "既定の印刷先を表示する。"
+        ],
+        "reference": "https://www.cups.org/doc/man-lpstat.html"
+      },
+      {
+        "number": 53,
+        "category": "ネットワークの基礎",
+        "prompt": "ネットワーク図の凡例を作る。Linuxでサービス名と標準的なポート番号、トランスポートプロトコルの対応を記録したローカルファイルはどれか。",
+        "choices": [
+          "/etc/services",
+          "/etc/hostname",
+          "/etc/hosts",
+          "/etc/resolv.conf"
+        ],
+        "correct": 0,
+        "reasons": [
+          "サービス名とポート番号の対応をプロトコル別に記す。",
+          "自分のホスト名を記す。",
+          "ホスト名とIPアドレスを対応付ける。",
+          "名前解決に用いるサーバーなどを指定する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man5/services.5.html"
+      },
+      {
+        "number": 54,
+        "category": "ネットワークの基礎",
+        "prompt": "社内の会議室端末用にIPv4の /27 を一つ割り当てる。ネットワークアドレスとブロードキャストアドレスを除くと、ゲートウェイを含め最大何個のアドレスを機器に割り当てられるか。",
+        "choices": [
+          "31個",
+          "62個",
+          "30個",
+          "32個"
+        ],
+        "correct": 2,
+        "reasons": [
+          "除外したアドレスが一つ足りない。",
+          "ホスト部が6ビットの /26 の場合に相当する。",
+          "ホスト部5ビットの32個から2個を引く。",
+          "予約される2個を含んだ総数である。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 55,
+        "category": "ネットワークの基礎",
+        "prompt": "systemdを使う端末で、静的ホスト名と一時的なホスト名が異なる。静的ホスト名だけを読み出すにはどれを使うか。",
+        "choices": [
+          "ip addr show",
+          "hostnamectl --static",
+          "hostnamectl --transient",
+          "hostnamectl --pretty"
+        ],
+        "correct": 1,
+        "reasons": [
+          "インターフェースのアドレスを表示する。",
+          "設定済みの静的ホスト名を選んで表示する。",
+          "一時的なホスト名が対象になる。",
+          "人が読むための表示名を対象とする。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/hostnamectl.html"
+      },
+      {
+        "number": 56,
+        "category": "ネットワークの基礎",
+        "prompt": "従来のリゾルバー設定で、短いホスト名を補うドメインの検索リストを指定する /etc/resolv.conf の項目はどれか。",
+        "choices": [
+          "nameserver",
+          "options",
+          "sortlist",
+          "search"
+        ],
+        "correct": 3,
+        "reasons": [
+          "問い合わせるDNSサーバーのアドレスを指定する。",
+          "待ち時間や試行回数などの動作を調整する。",
+          "返されたアドレスの優先順を調整する。",
+          "短い名前の検索時に試すドメインを並べる。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man5/resolv.conf.5.html"
+      },
+      {
+        "number": 57,
+        "category": "ネットワークの基礎",
+        "prompt": "総務端末の通信設計で、同じリンクにあるIPv6機器のリンク層アドレスを調べる役割を担う仕組みはどれか。",
+        "choices": [
+          "ARP",
+          "DNS",
+          "NTP",
+          "近隣探索（NDP）"
+        ],
+        "correct": 3,
+        "reasons": [
+          "IPv4で同様の役割を担う。",
+          "名前とIPアドレスなどを対応付ける。",
+          "機器の時計を同期する。",
+          "ICMPv6の近隣要請と近隣広告でアドレスを解決する。"
+        ],
+        "reference": "https://www.rfc-editor.org/rfc/rfc4861.html"
+      },
+      {
+        "number": 58,
+        "category": "セキュリティ",
+        "prompt": "社内サーバーのアカウント台帳を点検する。シャドウパスワード方式で、ローカル利用者のパスワードハッシュや有効期間を一般の利用者から保護して管理するファイルはどれか。",
+        "choices": [
+          "/etc/shells",
+          "/etc/shadow",
+          "/etc/passwd",
+          "/etc/group"
+        ],
+        "correct": 1,
+        "reasons": [
+          "利用可能なログインシェルを列挙する。",
+          "読み取りを制限して認証情報と期限を管理する。",
+          "利用者名やUIDを持ち、この方式ではハッシュ本体を置かない。",
+          "グループ情報を記録する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man5/shadow.5.html"
+      },
+      {
+        "number": 59,
+        "category": "セキュリティ",
+        "prompt": "保守計画でsystemdのソケット起動を採用したサービスを調査する。接続を待ち受け、必要なときに対応サービスの起動を促すユニット種別はどれか。",
+        "choices": [
+          ".mount",
+          ".target",
+          ".socket",
+          ".timer"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ファイルシステムのマウントを管理する。",
+          "複数ユニットをまとめて起動状態を表す。",
+          "通信の待ち受け口を管理し要求に応じてサービスを起動できる。",
+          "時刻や経過時間を契機にする。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/systemd.socket.html"
+      },
+      {
+        "number": 60,
+        "category": "セキュリティ",
+        "prompt": "取引先の担当者だけが復号できるよう、担当者の鍵を使ってGnuPGで文書を暗号化する。送信者が信頼できる経路で本人との対応を確かめ、宛先として選ぶ鍵はどれか。",
+        "choices": [
+          "受信者の公開鍵",
+          "受信者の秘密鍵",
+          "送信者の公開鍵",
+          "送信者の秘密鍵"
+        ],
+        "correct": 0,
+        "reasons": [
+          "対応する受信者の秘密鍵で復号できるように暗号化する。",
+          "受信者が手元で管理し、送信者には渡さない。",
+          "これを宛先にすると送信者自身の鍵で復号することになる。",
+          "送信者自身が署名する際などに用いる。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
       }
     ]
   }
