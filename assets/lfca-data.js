@@ -760,6 +760,386 @@ window.itzukanIpaEditions = {
           "料金は復元の成功を示さない。"
         ],
         "reference": "https://docs.aws.amazon.com/aws-backup/latest/devguide/restore-testing.html"
+      },
+      {
+        "number": 41,
+        "category": "Linux基礎",
+        "prompt": "端末で「月次 報告」という空白を含む一つのディレクトリへ移動したい。シェルが名前を二つの引数に分けない書き方はどれか。",
+        "choices": [
+          "cd 月次 報告",
+          "cd 月次/報告",
+          "cd 月次報告",
+          "cd \"月次 報告\""
+        ],
+        "correct": 3,
+        "reasons": [
+          "空白が引数の区切りになる。",
+          "二階層のパスになる。",
+          "空白のない別の名前だ。",
+          "引用符で囲むと空白を含めて一つの引数になる。"
+        ],
+        "reference": "https://documentation.ubuntu.com/desktop/en/latest/tutorial/the-linux-command-line-for-beginners/"
+      },
+      {
+        "number": 42,
+        "category": "Linux基礎",
+        "prompt": "作業用ディレクトリにある通常ファイルのうち、ファイル名の末尾が .csv のものを対象にしたい。ドットで始まる名前はない。使うパターンはどれか。",
+        "choices": [
+          "*.csv",
+          "csv*",
+          "*.csv*",
+          "*.txt"
+        ],
+        "correct": 0,
+        "reasons": [
+          "任意の名前の後に .csv が続くものに一致する。",
+          "先頭がcsvの名前を選ぶ。",
+          ".csvの後ろに文字が続く名前も含む。",
+          "末尾が .txt のものを選ぶ。"
+        ],
+        "reference": "https://documentation.ubuntu.com/desktop/en/latest/tutorial/the-linux-command-line-for-beginners/"
+      },
+      {
+        "number": 43,
+        "category": "Linux基礎",
+        "prompt": "日報ファイルを閉じた後、同じディレクトリ内で名前だけ変更したい。変更後の名前はまだ使われていない。どのコマンドを使うか。",
+        "choices": [
+          "cp",
+          "ls",
+          "mv",
+          "mkdir"
+        ],
+        "correct": 2,
+        "reasons": [
+          "元の名前のファイルも残る。",
+          "一覧を表示する。",
+          "同じ場所で新しい名前を指定すると改名できる。",
+          "新しいディレクトリを作成する。"
+        ],
+        "reference": "https://documentation.ubuntu.com/desktop/en/latest/tutorial/the-linux-command-line-for-beginners/"
+      },
+      {
+        "number": 44,
+        "category": "Linux基礎",
+        "prompt": "二つの短いテキストファイルを、指定した順に続けて端末に表示したい。内容を並べ替えずに表示するコマンドはどれか。",
+        "choices": [
+          "sort",
+          "cat",
+          "pwd",
+          "ls"
+        ],
+        "correct": 1,
+        "reasons": [
+          "行を並べ替える。",
+          "引数の順にファイルの内容を標準出力へ送る。",
+          "現在のディレクトリを表示する。",
+          "ファイル名などの情報を表示する。"
+        ],
+        "reference": "https://documentation.ubuntu.com/desktop/en/latest/tutorial/the-linux-command-line-for-beginners/"
+      },
+      {
+        "number": 45,
+        "category": "システム管理基礎",
+        "prompt": "Ubuntuで画像処理ツールの正確なパッケージ名が分からない。パッケージ一覧は更新済みで、インストール前にキーワードで候補を探したい。どの操作か。",
+        "choices": [
+          "apt install",
+          "apt search",
+          "apt update",
+          "apt upgrade"
+        ],
+        "correct": 1,
+        "reasons": [
+          "指定したパッケージの導入を行う。",
+          "名前や説明から候補を検索できる。",
+          "配布元から一覧を更新する。",
+          "導入済みパッケージの更新を行う。"
+        ],
+        "reference": "https://documentation.ubuntu.com/server/how-to/software/package-management/"
+      },
+      {
+        "number": 46,
+        "category": "システム管理基礎",
+        "prompt": "新しいディスクを接続した。変更を加える前に、ディスクとその下のパーティションの親子関係をツリーで見たい。どれを使うか。",
+        "choices": [
+          "ls",
+          "ps",
+          "lsblk",
+          "ip address show"
+        ],
+        "correct": 2,
+        "reasons": [
+          "通常はディレクトリの内容を表示する。",
+          "プロセスを表示する。",
+          "ブロックデバイスを階層で確認できる。",
+          "ネットワークのアドレスを表示する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/lsblk.8.html"
+      },
+      {
+        "number": 47,
+        "category": "システム管理基礎",
+        "prompt": "資料用ディスクは手動で取り付けると使えるが、再起動後には所定の場所で使えない。従来のファイルシステム設定表で、起動時の取り付け先を確認するファイルはどれか。",
+        "choices": [
+          "/etc/fstab",
+          "/etc/hosts",
+          "/etc/passwd",
+          "/etc/hostname"
+        ],
+        "correct": 0,
+        "reasons": [
+          "対象のファイルシステムやマウント先を記録する。",
+          "ホスト名とIPアドレスを対応付ける。",
+          "ローカル利用者の登録情報を記録する。",
+          "端末自身のホスト名を記録する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man5/fstab.5.html"
+      },
+      {
+        "number": 48,
+        "category": "システム管理基礎",
+        "prompt": "異動でチームのメンバーが頻繁に変わる。共有資料のアクセス権を一人ずつ全ファイルに設定し直す手間を減らし、個人の識別も保ちたい。どの管理方法が合うか。",
+        "choices": [
+          "全員で一つのアカウントを使う",
+          "利用者全員に資料を公開する",
+          "個人ごとに資料を複製する",
+          "個人アカウントをチーム用グループに所属させる"
+        ],
+        "correct": 3,
+        "reasons": [
+          "作業した個人の区別が難しくなる。",
+          "チーム外にも範囲が広がる。",
+          "版の管理や更新作業が増える。",
+          "資料側でグループに権限を設定し、所属の変更で管理できる。"
+        ],
+        "reference": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_basic_system_settings/managing-users-and-groups_configuring-basic-system-settings"
+      },
+      {
+        "number": 49,
+        "category": "クラウド基礎",
+        "prompt": "EC2の仮想サーバーで自社が管理するLinuxを使っている。AWSの責任共有モデルで、利用者側が計画する作業はどれか。",
+        "choices": [
+          "データセンターの入館管理",
+          "物理サーバーの部品交換",
+          "ゲストOSの更新",
+          "施設の非常用電源の保守"
+        ],
+        "correct": 2,
+        "reasons": [
+          "施設の物理管理はAWSが担う。",
+          "基盤のハードウェアはAWSが管理する。",
+          "仮想マシン内のOSは利用者側が管理する。",
+          "設備の維持はAWSの範囲だ。"
+        ],
+        "reference": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+      },
+      {
+        "number": 50,
+        "category": "クラウド基礎",
+        "prompt": "注文データをSQLで扱いたい。データベースサーバーの準備や自動バックアップなどの運用負担を減らせるAWSのマネージドサービスはどれか。",
+        "choices": [
+          "Amazon RDS",
+          "Amazon S3",
+          "Amazon EC2に自分でDBを導入",
+          "Amazon CloudFront"
+        ],
+        "correct": 0,
+        "reasons": [
+          "リレーショナルデータベースの管理作業を支援する。",
+          "オブジェクトの保存が主な役割だ。",
+          "DBの導入や保守を自分で担う部分が増える。",
+          "コンテンツ配信を担う。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+      },
+      {
+        "number": 51,
+        "category": "クラウド基礎",
+        "prompt": "海外の利用者に同じ商品画像を配信している。利用者に近い配信拠点に画像をキャッシュして待ち時間を減らすサービスはどれか。",
+        "choices": [
+          "AWS Budgets",
+          "Amazon RDS",
+          "AWS IAM",
+          "Amazon CloudFront"
+        ],
+        "correct": 3,
+        "reasons": [
+          "予算を管理する。",
+          "リレーショナルデータベースを管理する。",
+          "利用主体と権限を管理する。",
+          "エッジ拠点からキャッシュしたコンテンツを配信できる。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+      },
+      {
+        "number": 52,
+        "category": "クラウド基礎",
+        "prompt": "S3に保管する商品画像について、画像本体を変えずに撮影部署名を付加情報としてアップロード時に保存したい。どれを使うか。",
+        "choices": [
+          "Content-Length",
+          "ユーザー定義メタデータ",
+          "Last-Modified",
+          "ストレージクラス"
+        ],
+        "correct": 1,
+        "reasons": [
+          "データの長さを示す。",
+          "利用者が独自のキーと値を付けられる。",
+          "最終更新日時を示す。",
+          "保管方式を選ぶための情報だ。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingMetadata.html"
+      },
+      {
+        "number": 53,
+        "category": "セキュリティ基礎",
+        "prompt": "社内サイトの公開証明書を更新する準備として、証明書を発行した認証局の名前を確認したい。見る項目はどれか。",
+        "choices": [
+          "Issuer",
+          "Subject",
+          "Not After",
+          "Serial Number"
+        ],
+        "correct": 0,
+        "reasons": [
+          "証明書の発行者を示す。",
+          "証明書の対象を示す。",
+          "有効期間の終了を示す。",
+          "同じ発行者が発行した証明書を区別する番号だ。"
+        ],
+        "reference": "https://docs.openssl.org/3.0/man1/openssl-x509/"
+      },
+      {
+        "number": 54,
+        "category": "セキュリティ基礎",
+        "prompt": "Linuxの通常ファイルで、所有者には読み書き、同じグループには読み取り、それ以外には何も許可しない。実行権限も不要なとき、対応する権限表示はどれか。",
+        "choices": [
+          "rw-r--r--",
+          "rw-rw----",
+          "r--r-----",
+          "rw-r-----"
+        ],
+        "correct": 3,
+        "reasons": [
+          "その他にも読み取りを許す。",
+          "グループに書き込みまで許す。",
+          "所有者の書き込みが不足する。",
+          "所有者は読み書き、グループは読み取りのみで、その他は権限なしだ。"
+        ],
+        "reference": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_basic_system_settings/managing-file-system-permissions_configuring-basic-system-settings"
+      },
+      {
+        "number": 55,
+        "category": "DevOps基礎",
+        "prompt": "開発者が交代しても同じ手順でコンテナイメージをビルドしたい。ベースイメージやファイルのコピーなどを記述して管理するものはどれか。",
+        "choices": [
+          "コンテナの実行ログ",
+          "Dockerfile",
+          "ボリューム",
+          "イメージのタグ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "実行時の出力でビルド手順の定義ではない。",
+          "イメージを組み立てる命令を記述する。",
+          "データを保持する領域だ。",
+          "イメージを参照する名前で手順は記述しない。"
+        ],
+        "reference": "https://docs.docker.com/build/concepts/dockerfile/"
+      },
+      {
+        "number": 56,
+        "category": "DevOps基礎",
+        "prompt": "開発用のWebアプリとデータベースを別々のコンテナとして動かす。サービス間のネットワークや保存領域も一つの構成で共有したい。何を使うか。",
+        "choices": [
+          "git status",
+          "単一のイメージタグ",
+          "Docker Compose",
+          "ログファイル"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ファイルの変更状況を確認する。",
+          "一つのイメージの参照だけでは構成全体を表せない。",
+          "複数のサービスやネットワーク、ボリュームをまとめて定義できる。",
+          "実行結果を残すもので配備構成は定義しない。"
+        ],
+        "reference": "https://docs.docker.com/compose/intro/compose-application-model/"
+      },
+      {
+        "number": 57,
+        "category": "DevOps基礎",
+        "prompt": "リリースした時点のコミットにv1.2という目印を付け、次の開発でブランチが進んでもその版を参照したい。Gitの何を使うか。",
+        "choices": [
+          "現在の作業ブランチだけ",
+          "差分表示",
+          "タグ",
+          "作業ツリー"
+        ],
+        "correct": 2,
+        "reasons": [
+          "新しいコミットに伴って参照先が進む。",
+          "変更点を見る機能で目印を保存しない。",
+          "特定の時点を名前で参照できる。",
+          "編集中のファイルは変化する。"
+        ],
+        "reference": "https://git-scm.com/book/en/v2/Git-Basics-Tagging"
+      },
+      {
+        "number": 58,
+        "category": "DevOps基礎",
+        "prompt": "GitHub Actionsでテスト結果のHTMLを、実行環境が終了した後もチームがダウンロードできるようにしたい。保管期間を決めて残す対象はどれか。",
+        "choices": [
+          "ランナーの一時ファイルだけ",
+          "環境変数の名前だけ",
+          "ブランチ名",
+          "ワークフローの成果物"
+        ],
+        "correct": 3,
+        "reasons": [
+          "実行環境の破棄後に取得できる保証がない。",
+          "HTMLファイルの内容は保持されない。",
+          "コードの参照で実行結果の保存先ではない。",
+          "実行中に生成したファイルを保存し、後から取得できる。"
+        ],
+        "reference": "https://docs.github.com/en/actions/using-workflows/storing-workflow-data-as-artifacts"
+      },
+      {
+        "number": 59,
+        "category": "アプリケーションと開発支援",
+        "prompt": "写真の注文受付後、時間のかかる印刷用画像の生成は別の処理に任せたい。混雑時にも依頼をいったん蓄えて順次処理できる仕組みはどれか。",
+        "choices": [
+          "メッセージキュー",
+          "同期処理の完了まで受付画面を待たせる",
+          "DNSの設定変更",
+          "画面の配色変更"
+        ],
+        "correct": 0,
+        "reasons": [
+          "受付側が依頼を入れ、処理側が取り出すことで両者の速度差を吸収できる。",
+          "受付が画像生成の完了に依存する。",
+          "名前解決では処理依頼を蓄えられない。",
+          "処理の分担や順番待ちは変わらない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+      },
+      {
+        "number": 60,
+        "category": "アプリケーションと開発支援",
+        "prompt": "新しい予約機能の開発を、画面、通知、テストの三つの作業に分けたい。大きなIssueとの親子関係を明示し、それぞれ担当者を決めて追跡するにはどうするか。",
+        "choices": [
+          "一つのコメントに担当者名だけ列挙する",
+          "親IssueにサブIssueを追加する",
+          "リリースタグを三つ作る",
+          "親Issueのタイトルだけ変更する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "独立した作業単位として状態を追えない。",
+          "各作業を独立したIssueとして扱い、親との関係も残せる。",
+          "コードの時点を示す機能で作業の親子関係は表せない。",
+          "個別の作業項目は作成されない。"
+        ],
+        "reference": "https://docs.github.com/en/issues/tracking-your-work-with-issues/about-issues"
       }
     ]
   }
