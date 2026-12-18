@@ -380,6 +380,386 @@ window.itzukanIpaEditions = {
           "cloud-initなどに渡す初期化データである。"
         ],
         "reference": "https://www.lpi.org/ja/our-certifications/exam-305-objectives/"
+      },
+      {
+        "number": 21,
+        "category": "コンテナ仮想化",
+        "prompt": "Dockerで稼働中の自社アプリのログを確認する。docker logsで時刻範囲を指定せず、末尾の50行だけを一度表示するにはどのオプションを選ぶか。",
+        "choices": [
+          "--follow",
+          "--since 50m",
+          "--tail 50",
+          "--timestamps"
+        ],
+        "correct": 2,
+        "reasons": [
+          "新しい出力を継続して追跡するため、一度だけの表示には合わない。",
+          "直近50分間を対象にするので行数は決まらない。",
+          "末尾から表示する行数を50行に制限する。",
+          "各行に時刻を付けるが行数は制限しない。"
+        ],
+        "reference": "https://docs.docker.com/reference/cli/docker/container/logs/"
+      },
+      {
+        "number": 22,
+        "category": "仮想マシンの管理",
+        "prompt": "仮想マシンのバックアップ対象を棚卸しする。libvirtの特定ドメインについて、仮想ディスクのターゲット名と接続元ファイルの対応を一覧にするvirshのサブコマンドはどれか。",
+        "choices": [
+          "domblklist",
+          "domiflist",
+          "pool-list",
+          "domstate"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ドメインのブロックデバイスについてターゲットとソースを表示する。",
+          "ネットワークインターフェースの情報を表示する。",
+          "ストレージプールの一覧であり、個々のゲストへの接続関係は示さない。",
+          "仮想マシンの稼働状態を表示する。"
+        ],
+        "reference": "https://www.libvirt.org/manpages/virsh.html#domblklist"
+      },
+      {
+        "number": 23,
+        "category": "コンテナ仮想化",
+        "prompt": "開発用PCの単一のDockerホストで、Webアプリとデータベースの2サービスを一つのYAMLファイルに定義し、まとめて起動・停止したい。クラスタを構築せずに使える専用ツールはどれか。",
+        "choices": [
+          "Dockerfile",
+          "Docker Compose",
+          "Helm",
+          "Docker Swarm"
+        ],
+        "correct": 1,
+        "reasons": [
+          "イメージのビルド手順を記述するファイルである。",
+          "複数サービスの構成を定義し、プロジェクト単位で起動や停止ができる。",
+          "Kubernetes上のアプリをチャートとして管理する。",
+          "複数のサービスをクラスタとして運用するための仕組みである。"
+        ],
+        "reference": "https://docs.docker.com/compose/"
+      },
+      {
+        "number": 24,
+        "category": "仮想マシンのデプロイ",
+        "prompt": "Vagrantで新しい開発用VMを作る。チームで再利用するベースイメージをパッケージにしたものを何と呼ぶか。",
+        "choices": [
+          "Provider",
+          "Provisioner",
+          "Vagrantfile",
+          "Box"
+        ],
+        "correct": 3,
+        "reasons": [
+          "VirtualBoxなど仮想マシンを実際に動かす基盤との連携を担う。",
+          "ゲスト内のソフトウェア導入などを自動化する。",
+          "利用するイメージ名や環境設定を記述するファイルである。",
+          "仮想マシンの作成元として再利用する基本イメージをまとめたものである。"
+        ],
+        "reference": "https://developer.hashicorp.com/vagrant/docs/boxes"
+      },
+      {
+        "number": 25,
+        "category": "仮想マシンの管理",
+        "prompt": "Xenの運用担当者が、ホスト上で動いている各ドメインの名前、ID、メモリ、仮想CPU数を一覧で確認したい。どれを使うか。",
+        "choices": [
+          "xl info",
+          "xl list",
+          "xl dmesg",
+          "xl console"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ホスト全体のCPUやメモリなどの情報を示す。",
+          "ドメインごとに名前やID、割り当て資源、状態を表示する。",
+          "Xenハイパーバイザーのメッセージを表示する。",
+          "指定したドメインのコンソールに接続する。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-305-objectives/"
+      },
+      {
+        "number": 26,
+        "category": "仮想マシンの管理",
+        "prompt": "QEMUのゲストで、従来の物理機器を模倣する方式に比べてディスクやネットワークの入出力の負荷を抑えたい。仮想化を前提に設計されたデバイスと対応するゲストドライバーの組み合わせはどれか。",
+        "choices": [
+          "VNC",
+          "UEFI",
+          "QCOW2",
+          "VirtIO"
+        ],
+        "correct": 3,
+        "reasons": [
+          "遠隔で画面や入力をやり取りする仕組みである。",
+          "OSの起動などに使うファームウェアの仕様である。",
+          "仮想ディスクの格納形式でありネットワーク機器を扱わない。",
+          "仮想環境向けの共通インターフェースでゲストとホストが協調する。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-305-objectives/"
+      },
+      {
+        "number": 27,
+        "category": "仮想マシンの管理",
+        "prompt": "QEMUの仮想マシンをバックアップする際、管理基盤からゲストOSと連携して対応ファイルシステムを一時的に静止し、処理後に再開したい。ゲスト内で要求を受けるものはどれか。",
+        "choices": [
+          "QEMU Guest Agent",
+          "qemu-img",
+          "virsh",
+          "VNCビューアー"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ゲスト内で動きファイルシステムの静止や解除の要求に応じる。",
+          "ディスクイメージを扱うユーティリティである。",
+          "管理側からlibvirtを操作するクライアントである。",
+          "遠隔の画面を表示するクライアントである。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-305-objectives/"
+      },
+      {
+        "number": 28,
+        "category": "仮想マシンの管理",
+        "prompt": "libvirtに永続定義した仮想マシンを、次回以降ホストの起動時に自動で起動したい。対象ドメインに設定するvirshのサブコマンドはどれか。",
+        "choices": [
+          "start",
+          "resume",
+          "autostart",
+          "dominfo"
+        ],
+        "correct": 2,
+        "reasons": [
+          "停止中のドメインをその場で起動する。",
+          "一時停止中の処理を再開する。",
+          "ホスト起動時などにドメインが自動起動するよう設定する。",
+          "ドメインの情報を表示する。"
+        ],
+        "reference": "https://www.libvirt.org/manpages/virsh.html#autostart"
+      },
+      {
+        "number": 29,
+        "category": "仮想マシンの管理",
+        "prompt": "物理LAN上の他の端末と同じレイヤー2のネットワークに仮想マシンを参加させたい。有線の物理NICとゲストの仮想NICを仮想スイッチでつなぐ構成はどれか。",
+        "choices": [
+          "ホストでのNAT接続",
+          "外部接続のない隔離ネットワーク",
+          "物理NICを含むブリッジ接続",
+          "ゲスト内のループバック"
+        ],
+        "correct": 2,
+        "reasons": [
+          "別のアドレス空間からアドレス変換を介して通信する。",
+          "物理LANへ転送する接続がない。",
+          "同じリンク上でEthernetフレームを転送できる。",
+          "ゲスト自身の内部通信に限られる。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-305-objectives/"
+      },
+      {
+        "number": 30,
+        "category": "仮想マシンの管理",
+        "prompt": "libvirtで稼働中の仮想マシンが参照する仮想ディスクについて、読み書きの回数やバイト数を確認したい。virshでブロックデバイスの入出力統計を返すものはどれか。",
+        "choices": [
+          "domblklist",
+          "domifstat",
+          "dommemstat",
+          "domblkstat"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ディスクの接続先やソースを列挙する。",
+          "ネットワークの送受信統計を取得する。",
+          "メモリに関する統計を取得する。",
+          "指定ディスクの読み書きの統計を取得する。"
+        ],
+        "reference": "https://www.libvirt.org/manpages/virsh.html#domblkstat"
+      },
+      {
+        "number": 31,
+        "category": "仮想マシンの管理",
+        "prompt": "研修用VMを共通の読み取り専用ベースイメージから複数作成した。各VMの変更分だけを別のqcow2ファイルに保存している。別ホストへ移す際の注意点はどれか。",
+        "choices": [
+          "差分が参照するベースも用意し参照関係を保つ",
+          "差分ファイルだけを移せば常に完結する",
+          "ベースだけを移せば各自の編集も残る",
+          "同じ容量の空ディスクをベースにする"
+        ],
+        "correct": 0,
+        "reasons": [
+          "未変更部分はベースから読み取るので差分だけでは完結しない。",
+          "差分に未変更部分のデータが含まれるとは限らない。",
+          "個別に書き込んだ内容は差分側にある。",
+          "容量が同じでも元のデータは復元されない。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-305-objectives/"
+      },
+      {
+        "number": 32,
+        "category": "仮想マシンの管理",
+        "prompt": "更新前のVMでスナップショットを取得した。元ディスクと差分は同じストレージ装置上にある。装置全体の故障にも備えるために必要な対策はどれか。",
+        "choices": [
+          "同じ装置で取得間隔だけを短くする",
+          "別の障害領域に復元可能なバックアップを作成し復元を確認する",
+          "同じ装置内で差分の名前を変える",
+          "仮想マシンの構成XMLだけを別途保管する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "復旧時点を細かくしても装置故障の影響は共通である。",
+          "元の装置を失っても必要なデータと構成を取り戻せるか検証できる。",
+          "ファイル名を変えても保存先は変わらない。",
+          "構成だけではディスク内の業務データは戻らない。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-305-objectives/"
+      },
+      {
+        "number": 33,
+        "category": "コンテナ仮想化",
+        "prompt": "Linuxコンテナの設計で、プロセス群が利用できるシステムコールを用途に応じて制限する仕組みを選びたい。どれが直接この役割を担うか。",
+        "choices": [
+          "seccomp",
+          "cgroups",
+          "UTS名前空間",
+          "OverlayFS"
+        ],
+        "correct": 0,
+        "reasons": [
+          "システムコールをフィルターする仕組みである。",
+          "CPUやメモリなどの資源使用量を管理する。",
+          "ホスト名などの見え方を分ける。",
+          "複数のファイルシステム層を重ねる。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-305-objectives/"
+      },
+      {
+        "number": 34,
+        "category": "コンテナ仮想化",
+        "prompt": "従来のLXCツールで、起動に時間のかかるコンテナが指定の状態になった後に次の管理処理へ進みたい。一定秒数を決め打ちせず状態の変化を待つものはどれか。",
+        "choices": [
+          "lxc-info",
+          "lxc-ls",
+          "lxc-console",
+          "lxc-wait"
+        ],
+        "correct": 3,
+        "reasons": [
+          "状態などの情報をその時点で表示する。",
+          "コンテナを一覧にする。",
+          "コンテナのコンソールに接続する。",
+          "対象が指定状態になるまで待機できる。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-305-objectives/"
+      },
+      {
+        "number": 35,
+        "category": "コンテナ仮想化",
+        "prompt": "開発チームがDockerイメージのビルド時間を短縮したい。依存関係の定義は月に一度、アプリのソースは毎日変わる。依存関係の導入にソース本体が不要なら、キャッシュを活用しやすい順序はどれか。",
+        "choices": [
+          "ソース全体をコピーした後で依存関係を導入する",
+          "依存定義だけをコピーし、依存導入後にソースをコピーする",
+          "毎回キャッシュを使わずに依存関係を導入する",
+          "毎回異なる時刻を書き込んだファイルを導入前にコピーする"
+        ],
+        "correct": 1,
+        "reasons": [
+          "日々の変更で導入より前の層が変わる。",
+          "ソースだけが変わる場合は導入までの層を再利用できる。",
+          "既存の導入結果を活用できない。",
+          "内容の変化で後続の処理も再実行されやすい。"
+        ],
+        "reference": "https://docs.docker.com/build/cache/optimize/"
+      },
+      {
+        "number": 36,
+        "category": "コンテナ仮想化",
+        "prompt": "Dockerでビルド用のコンパイラーと実行用の環境を分けたい。最終イメージには生成した実行ファイルと必要なランタイムだけを含める。適した設計はどれか。",
+        "choices": [
+          "ビルド環境をそのまま最終イメージにしてタグを変える",
+          "起動時のコマンドだけを変更する",
+          "複数のFROMで段階を分け、後段へ成果物だけをコピーする",
+          "全ソースを含むイメージの公開ポートだけを変更する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "タグを変えてもコンパイラーは残る。",
+          "実行内容が変わっても格納済みのファイルは変わらない。",
+          "ビルド用の環境を最終段階に丸ごと含めずに済む。",
+          "通信設定はイメージに含めるファイルを選別しない。"
+        ],
+        "reference": "https://docs.docker.com/build/building/multi-stage/"
+      },
+      {
+        "number": 37,
+        "category": "コンテナ仮想化",
+        "prompt": "同じDockerホストの2つのコンテナを、IPアドレスを固定せずコンテナ名で通信させたい。外部DNSや古いリンク機能を使わない場合、適した構成はどれか。",
+        "choices": [
+          "既定のbridgeに接続するだけにする",
+          "同じ名前付きボリュームを接続する",
+          "同じユーザー定義ブリッジネットワークに接続する",
+          "両方をネットワークなしで起動する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "既定のブリッジでは同じ自動名前解決は提供されない。",
+          "ストレージの共有は通信相手の名前を解決しない。",
+          "組み込みの名前解決を利用して相手を名前で指定できる。",
+          "互いに通信するネットワークがない。"
+        ],
+        "reference": "https://docs.docker.com/engine/network/drivers/bridge/"
+      },
+      {
+        "number": 38,
+        "category": "コンテナ仮想化",
+        "prompt": "Kubernetesで同一アプリのPodを3個に保ちつつ、イメージを段階的に更新したい。複製数とローリング更新の方針を宣言する対象はどれか。",
+        "choices": [
+          "Deployment",
+          "Service",
+          "ConfigMap",
+          "Job"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ReplicaSetを管理しながら指定した複製数と更新方針を反映する。",
+          "通信先のPodへの安定した窓口を提供する。",
+          "アプリの設定データを保持する。",
+          "完了するまで実行する処理を管理する。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+      },
+      {
+        "number": 39,
+        "category": "仮想マシンのデプロイ",
+        "prompt": "Packerで同じOSの初期設定を複数のイメージに組み込みたい。ビルド用VMの起動後にパッケージを導入し、ファイルを配置する処理をどの要素に持たせるか。",
+        "choices": [
+          "Builder",
+          "Post-processor",
+          "Variable",
+          "Provisioner"
+        ],
+        "correct": 3,
+        "reasons": [
+          "対象プラットフォームでマシンを起動しイメージを作る基盤を担う。",
+          "ビルドの出力を受けて追加処理を行う。",
+          "テンプレートに渡す値を定義する。",
+          "イメージの作成中にゲスト内の設定作業を行う。"
+        ],
+        "reference": "https://developer.hashicorp.com/packer/docs/provisioners"
+      },
+      {
+        "number": 40,
+        "category": "仮想マシンのデプロイ",
+        "prompt": "Vagrantでホスト側のソースを編集し、同じ変更を開発用VM内からも利用したい。対応するプロバイダーでホストのディレクトリとゲストのパスを対応付ける機能はどれか。",
+        "choices": [
+          "Forwarded Ports",
+          "Synced Folders",
+          "Box",
+          "Provider"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ホストのポートからゲストのサービスへ通信を転送する。",
+          "ホストとゲストの間で作業ディレクトリを共有できる。",
+          "VMの作成元となるイメージを提供する。",
+          "仮想マシンを動かす基盤との連携を担う。"
+        ],
+        "reference": "https://developer.hashicorp.com/vagrant/docs/synced-folders"
       }
     ]
   }
