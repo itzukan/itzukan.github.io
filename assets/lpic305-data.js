@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "ホストとゲストのポートを対応付けて通信を転送する。"
         ],
         "reference": "https://developer.hashicorp.com/vagrant/docs/networking/forwarded_ports"
+      },
+      {
+        "number": 61,
+        "category": "仮想マシンの管理",
+        "prompt": "保守前に、libvirtが管理する特定の仮想マシンにどの時点のスナップショットがあるか確認したい。状態を変更せず名前と作成日時を一覧にするvirshのサブコマンドはどれか。",
+        "choices": [
+          "snapshot-list",
+          "snapshot-current",
+          "domblklist",
+          "pool-list"
+        ],
+        "correct": 0,
+        "reasons": [
+          "指定ドメインのスナップショット名や作成日時、取得時の状態を一覧表示する。",
+          "現在のスナップショットを調べるもので、全履歴は列挙しない。",
+          "仮想ディスクの接続先とソースを一覧にする。",
+          "ストレージプールを列挙する。"
+        ],
+        "reference": "https://www.libvirt.org/manpages/virsh.html#snapshot-list"
+      },
+      {
+        "number": 62,
+        "category": "仮想マシンの管理",
+        "prompt": "複数の仮想ディスクを持つVMを他の仮想化製品へ引き渡す。ディスクだけでなく仮想ハードウェアの構成も記述して配布するための標準形式はどれか。",
+        "choices": [
+          "raw",
+          "qcow2",
+          "VMDK",
+          "OVF"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ディスク内容を直接格納する形式である。",
+          "QEMUで使われる仮想ディスク形式である。",
+          "仮想ディスクの形式でありVM全体の配布仕様ではない。",
+          "仮想システムの構成と関連ファイルをまとめて記述する仕様である。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-305-objectives/"
+      },
+      {
+        "number": 63,
+        "category": "仮想マシンの管理",
+        "prompt": "保管庫にある停止済みの自社VMについて、ゲストを起動せずにOSの種類や版を調べ、結果をXMLで台帳に取り込みたい。どれを使うか。",
+        "choices": [
+          "virt-filesystems",
+          "virt-diff",
+          "virt-inspector",
+          "qemu-img info"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ファイルシステムやパーティションを列挙する。",
+          "二つのディスクのファイル差分を調べる。",
+          "ディスク内のOS情報などを調べXMLで出力する。",
+          "イメージ形式や容量などを表示する。"
+        ],
+        "reference": "https://libguestfs.org/virt-inspector.1.html"
+      },
+      {
+        "number": 64,
+        "category": "仮想マシンの管理",
+        "prompt": "VMのディスクイメージを別形式へ変換した。停止中の変換元と変換先で、ゲストから見えるディスクの内容が一致するかを形式の違いにかかわらず確認したい。qemu-imgのどの機能を使うか。",
+        "choices": [
+          "check",
+          "compare",
+          "info",
+          "measure"
+        ],
+        "correct": 1,
+        "reasons": [
+          "一つの対応イメージの内部整合性を調べる。",
+          "二つのイメージの論理的な内容を比較する。",
+          "形式や容量の一致だけではデータの一致を確認できない。",
+          "変換後に必要となる領域を見積もる。"
+        ],
+        "reference": "https://www.qemu.org/docs/master/tools/qemu-img.html"
+      },
+      {
+        "number": 65,
+        "category": "仮想マシンの管理",
+        "prompt": "libvirtで排他利用する仮想ディスクを複数のVMが同時に書き込み用に開かないようにしたい。ロック用のドライバーとしてlockdを選んだ構成で、資源のロックを管理するデーモンはどれか。",
+        "choices": [
+          "virtlogd",
+          "virtlockd",
+          "dnsmasq",
+          "radvd"
+        ],
+        "correct": 1,
+        "reasons": [
+          "仮想マシンのログを管理する。",
+          "仮想マシンが使う資源のロックを管理する。",
+          "仮想ネットワークでDNSやDHCPなどを提供する。",
+          "IPv6のルーター広告を送る。"
+        ],
+        "reference": "https://libvirt.org/manpages/virtlockd.html"
+      },
+      {
+        "number": 66,
+        "category": "仮想マシンの管理",
+        "prompt": "libvirtの仮想ネットワークで、ゲストに対してIPv4アドレスの自動配布とローカルの名前解決を提供する。標準的な構成で両方を担当するものはどれか。",
+        "choices": [
+          "dnsmasq",
+          "virtlogd",
+          "virtlockd",
+          "qemu-img"
+        ],
+        "correct": 0,
+        "reasons": [
+          "DHCPとDNSの機能を提供できる。",
+          "ゲストのログを扱う。",
+          "資源の排他管理を担う。",
+          "仮想ディスクを操作する。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-305-objectives/"
+      },
+      {
+        "number": 67,
+        "category": "仮想マシンの管理",
+        "prompt": "QEMUで動作するゲストの状態を対話的に確認したい。QEMU自身が提供し、実行中の状態や仮想デバイスについて問い合わせられる管理用インターフェースはどれか。",
+        "choices": [
+          "ゲストのログインシェル",
+          "VNCの画面表示",
+          "仮想ディスクのイメージ",
+          "QEMUモニター"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ゲストOS内の通常操作を行う。",
+          "ゲストのグラフィカルな画面を転送する。",
+          "データの保存先であり対話用の窓口ではない。",
+          "仮想マシンの内部状態などを管理側から確認できる。"
+        ],
+        "reference": "https://www.qemu.org/docs/master/system/monitor.html"
+      },
+      {
+        "number": 68,
+        "category": "仮想マシンの管理",
+        "prompt": "Xenの準仮想化方式で、ゲストOSが仮想化環境を認識してハイパーバイザーに処理を依頼する呼び出しを何というか。",
+        "choices": [
+          "システムコール",
+          "DNSクエリ",
+          "ハイパーコール",
+          "ルーター広告"
+        ],
+        "correct": 2,
+        "reasons": [
+          "通常はアプリからOSカーネルへ処理を要求する。",
+          "名前解決などを要求する。",
+          "ゲストOSからハイパーバイザーへサービスを要求する。",
+          "IPv6ネットワークの情報を通知する。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-305-objectives/"
+      },
+      {
+        "number": 69,
+        "category": "コンテナ仮想化",
+        "prompt": "Linuxコンテナごとに異なるファイルシステムのマウント構成を見せたい。マウントポイントの一覧を分離する機能はどれか。",
+        "choices": [
+          "マウント名前空間",
+          "UTS名前空間",
+          "PID名前空間",
+          "IPC名前空間"
+        ],
+        "correct": 0,
+        "reasons": [
+          "プロセス群ごとに異なるマウント構成を持てる。",
+          "ホスト名などを分離する。",
+          "プロセス番号の見え方を分離する。",
+          "共有メモリやメッセージキューなどを分離する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man7/mount_namespaces.7.html"
+      },
+      {
+        "number": 70,
+        "category": "コンテナ仮想化",
+        "prompt": "コンテナ化した社内アプリに必要な特権操作が一つだけある。プロセスに与える特権を機能単位で分け、必要な範囲だけを許可するLinuxの仕組みはどれか。",
+        "choices": [
+          "cgroups",
+          "OverlayFS",
+          "ケーパビリティ",
+          "PID名前空間"
+        ],
+        "correct": 2,
+        "reasons": [
+          "資源の割り当てや使用量を管理する。",
+          "ファイルシステムの層を重ねる。",
+          "従来の特権を複数の権限単位に分割する。",
+          "プロセス番号を分離する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man7/capabilities.7.html"
+      },
+      {
+        "number": 71,
+        "category": "コンテナ仮想化",
+        "prompt": "LXDで複数の開発チームの環境を管理する。チームごとにインスタンスなどの資源を論理的に分け、チーム単位で使用量に上限を設けたい。どの管理単位を使うか。",
+        "choices": [
+          "プロファイル",
+          "イメージ",
+          "スナップショット",
+          "プロジェクト"
+        ],
+        "correct": 3,
+        "reasons": [
+          "複数のインスタンスに設定を共有するがチーム全体の使用量を合算する単位ではない。",
+          "インスタンスを作る元のデータである。",
+          "ある時点の状態を記録する。",
+          "関連する資源をまとめ、プロジェクト全体に制限を設定できる。"
+        ],
+        "reference": "https://documentation.ubuntu.com/lxd/latest/projects/"
+      },
+      {
+        "number": 72,
+        "category": "コンテナ仮想化",
+        "prompt": "LXDで標準イメージから新しいコンテナを作る。起動前に構成をレビューするため、作成だけを済ませて停止状態にしておきたい。どの操作が合うか。",
+        "choices": [
+          "lxc launch",
+          "lxc init",
+          "lxc start",
+          "lxc list"
+        ],
+        "correct": 1,
+        "reasons": [
+          "作成に続いて起動する。",
+          "インスタンスを作成するが起動しない。",
+          "作成済みのインスタンスを起動する。",
+          "既存インスタンスを一覧表示する。"
+        ],
+        "reference": "https://documentation.ubuntu.com/lxd/latest/reference/manpages/lxc/init/"
+      },
+      {
+        "number": 73,
+        "category": "コンテナ仮想化",
+        "prompt": "Dockerホストの定時報告に稼働中のコンテナのCPU使用率とメモリ消費量を記載する。継続表示せずに一回分の統計を取得する操作はどれか。",
+        "choices": [
+          "docker ps",
+          "docker system df",
+          "docker stats --no-stream",
+          "docker top"
+        ],
+        "correct": 2,
+        "reasons": [
+          "コンテナの状態や名前を一覧にする。",
+          "イメージなどのディスク使用量を表示する。",
+          "使用量の最初の結果を取得して終了する。",
+          "コンテナ内のプロセスを表示する。"
+        ],
+        "reference": "https://docs.docker.com/reference/cli/docker/container/stats/"
+      },
+      {
+        "number": 74,
+        "category": "コンテナ仮想化",
+        "prompt": "Dockerでイメージを更新する前に、コンテナの作成後に書き込み層で追加・変更・削除されたファイルのパスを一覧にしたい。どれを使うか。",
+        "choices": [
+          "docker image history",
+          "docker container logs",
+          "docker volume inspect",
+          "docker container diff"
+        ],
+        "correct": 3,
+        "reasons": [
+          "イメージ構築時の履歴を表示する。",
+          "アプリが出力したログを取得する。",
+          "ボリュームの構成情報を表示する。",
+          "作成時からのファイルの差分を種類別に表示する。"
+        ],
+        "reference": "https://docs.docker.com/reference/cli/docker/container/diff/"
+      },
+      {
+        "number": 75,
+        "category": "コンテナ仮想化",
+        "prompt": "自社のDockerレジストリに登録済みのイメージを夜間に配備先へ取得し、起動は翌朝の作業まで行わない。イメージ取得だけを行う操作はどれか。",
+        "choices": [
+          "docker image push",
+          "docker image pull",
+          "docker container run",
+          "docker image load"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ローカルからレジストリへ送る。",
+          "レジストリからローカルにイメージを取得する。",
+          "コンテナの作成と起動まで行う。",
+          "保存されたアーカイブからイメージを読み込む。"
+        ],
+        "reference": "https://docs.docker.com/reference/cli/docker/image/pull/"
+      },
+      {
+        "number": 76,
+        "category": "コンテナ仮想化",
+        "prompt": "Docker Swarmで日中はサービスのタスクを5個、夜間は2個にしたい。ノード数にかかわらず希望するタスク数を指定できるサービスモードはどれか。",
+        "choices": [
+          "replicated",
+          "global",
+          "global-job",
+          "replicated-job"
+        ],
+        "correct": 0,
+        "reasons": [
+          "指定した数のタスクをクラスタ内に配置する。",
+          "対象ノードごとに一つずつタスクを配置する。",
+          "各対象ノードで完了する処理を実行する。",
+          "完了するタスクの数を管理するため常駐サービスには向かない。"
+        ],
+        "reference": "https://docs.docker.com/engine/swarm/how-swarm-mode-works/services/"
+      },
+      {
+        "number": 77,
+        "category": "仮想マシンのデプロイ",
+        "prompt": "OpenStackでアプリ用VMに接続し、VMの入れ替え後も保持できる独立した永続ブロックボリュームを作成したい。どのサービスを利用するか。",
+        "choices": [
+          "Glance",
+          "Neutron",
+          "Keystone",
+          "Cinder"
+        ],
+        "correct": 3,
+        "reasons": [
+          "起動元などのイメージを管理する。",
+          "ネットワークを管理する。",
+          "利用者の認証やサービスカタログを担当する。",
+          "VMに接続可能なブロックストレージを管理する。"
+        ],
+        "reference": "https://docs.openstack.org/cinder/latest/"
+      },
+      {
+        "number": 78,
+        "category": "仮想マシンのデプロイ",
+        "prompt": "Packerでテンプレートの設定を点検する。必要なプラグインは導入済みで、実際にマシンイメージを構築する前に構文や設定の妥当性を検査したい。どれを使うか。",
+        "choices": [
+          "packer validate",
+          "packer build",
+          "packer fmt",
+          "packer inspect"
+        ],
+        "correct": 0,
+        "reasons": [
+          "テンプレートの構文や設定を検証する。",
+          "イメージの構築を実行する。",
+          "記述形式を整える。",
+          "テンプレートの構成要素を一覧にする。"
+        ],
+        "reference": "https://developer.hashicorp.com/packer/docs/commands/validate"
+      },
+      {
+        "number": 79,
+        "category": "仮想マシンのデプロイ",
+        "prompt": "cloud-initで初回起動時にディストリビューションのリポジトリから指定のソフトを導入したい。cloud-configでインストール対象のパッケージ名を列挙するキーはどれか。",
+        "choices": [
+          "package_update",
+          "packages",
+          "package_upgrade",
+          "mounts"
+        ],
+        "correct": 1,
+        "reasons": [
+          "パッケージ情報を更新するか指定する。",
+          "導入したいパッケージを指定する。",
+          "既存パッケージの更新を制御する。",
+          "マウントするファイルシステムを指定する。"
+        ],
+        "reference": "https://docs.cloud-init.io/en/latest/reference/modules.html"
+      },
+      {
+        "number": 80,
+        "category": "仮想マシンのデプロイ",
+        "prompt": "VagrantでWeb用とデータベース用の2台のVMを一つのプロジェクトにまとめ、別々の名前と設定を持たせたい。Vagrantfileで各マシンを定義するためのものはどれか。",
+        "choices": [
+          "config.vm.box",
+          "config.vm.hostname",
+          "config.vm.define",
+          "config.vm.synced_folder"
+        ],
+        "correct": 2,
+        "reasons": [
+          "使用するベースイメージを指定する。",
+          "ゲストOSのホスト名を設定する。",
+          "名前ごとにマシンの設定を記述できる。",
+          "ホストとゲストの共有フォルダーを設定する。"
+        ],
+        "reference": "https://developer.hashicorp.com/vagrant/docs/multi-machine"
       }
     ]
   }
