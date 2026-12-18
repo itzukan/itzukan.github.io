@@ -1520,6 +1520,386 @@ window.itzukanIpaEditions = {
           "機器を表す特殊ファイルを置く。"
         ],
         "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
+      },
+      {
+        "number": 81,
+        "category": "Linuxとオープンソース",
+        "prompt": "スマートフォンのAndroidと一般的なデスクトップLinuxを比較した。OSの基盤として両者に共通するものはどれか。",
+        "choices": [
+          "同じアプリ配布ストア",
+          "同じデスクトップ画面",
+          "同じパッケージ形式",
+          "Linuxカーネル"
+        ],
+        "correct": 3,
+        "reasons": [
+          "アプリを入手する仕組みは環境によって異なる。",
+          "操作画面はそれぞれの環境で設計される。",
+          "アプリの配布形式まで共通とは限らない。",
+          "AndroidもLinuxカーネルを基にしている。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
+      },
+      {
+        "number": 82,
+        "category": "Linuxとオープンソース",
+        "prompt": "学校で使うソフトの説明に「自由ソフトウェア」とある。ここでいう自由の意味に最も近いものはどれか。",
+        "choices": [
+          "利用・研究・変更・再配布の自由",
+          "販売価格が必ずゼロ",
+          "保守費用がずっと無料",
+          "ライセンス条件が存在しない"
+        ],
+        "correct": 0,
+        "reasons": [
+          "利用者がソフトを扱う権利が中心だ。",
+          "対価を取って配布することもできる。",
+          "保守契約の料金は別の話だ。",
+          "自由を守るために条件を設ける場合もある。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
+      },
+      {
+        "number": 83,
+        "category": "Linuxとオープンソース",
+        "prompt": "町の広報で画像の色補正や写真の一部の切り抜きを画素単位で行う。主にラスター画像を加工するソフトはどれか。",
+        "choices": [
+          "NGINX",
+          "GIMP",
+          "VLC",
+          "Thunderbird"
+        ],
+        "correct": 1,
+        "reasons": [
+          "Web配信などを担う。",
+          "写真などの画素を直接編集する機能を持つ。",
+          "動画や音声の再生が中心だ。",
+          "メールを管理する。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
+      },
+      {
+        "number": 84,
+        "category": "Linuxとオープンソース",
+        "prompt": "部品の棚卸しで、専用の温度計に組み込まれ、測定と表示を担当するLinux搭載機器を分類する。最も適切な分類はどれか。",
+        "choices": [
+          "HPCクラスター",
+          "クラウドインスタンス",
+          "組み込みシステム",
+          "汎用デスクトップPC"
+        ],
+        "correct": 2,
+        "reasons": [
+          "多数の計算資源を連携させる。",
+          "クラウドで提供される計算環境だ。",
+          "製品の一部として特定の役割を担う。",
+          "多様な利用者向け作業を行う機器だ。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
+      },
+      {
+        "number": 85,
+        "category": "コマンドライン基礎",
+        "prompt": "Bashで変数 TEAM に sales を代入する。単独の代入文として正しいものはどれか。",
+        "choices": [
+          "echo TEAM=sales",
+          "TEAM=sales",
+          "TEAM = sales",
+          "TEAM= sales"
+        ],
+        "correct": 1,
+        "reasons": [
+          "文字列を表示するだけだ。",
+          "変数名と値を空白なしで等号につなぐ。",
+          "TEAMがコマンド名として解釈される。",
+          "salesをコマンドとして扱う形になる。"
+        ],
+        "reference": "https://www.gnu.org/software/bash/manual/bash.html"
+      },
+      {
+        "number": 86,
+        "category": "コマンドライン基礎",
+        "prompt": "Bashで cd を実行すると、その後のコマンドの作業場所も変わる。この動作にシェル組み込みのcdが適する理由はどれか。",
+        "choices": [
+          "ホームの設定を毎回書き換えるため",
+          "別の端末の現在位置もそろえるため",
+          "今使っているシェル自身の作業場所を変更できる",
+          "ディレクトリの名前を変更するため"
+        ],
+        "correct": 2,
+        "reasons": [
+          "現在位置とホームは別だ。",
+          "他の端末のシェルは独立している。",
+          "同じシェルが次の入力も処理するため変更が続く。",
+          "移動先の名称は変えない。"
+        ],
+        "reference": "https://www.gnu.org/software/bash/manual/bash.html"
+      },
+      {
+        "number": 87,
+        "category": "コマンドライン基礎",
+        "prompt": "GNU lsで会議資料を更新日時の新しい順に並べたい。既定の名前順から変える指定はどれか。",
+        "choices": [
+          "-t",
+          "-S",
+          "-r",
+          "-a"
+        ],
+        "correct": 0,
+        "reasons": [
+          "既定では最終更新時刻の新しいものから並ぶ。",
+          "ファイルサイズ順になる。",
+          "単独では既定の名前順を逆にする。",
+          "隠しファイルを含める指定だ。"
+        ],
+        "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+      },
+      {
+        "number": 88,
+        "category": "コマンドライン基礎",
+        "prompt": "画像を含むフォルダーをサブフォルダーごと複製する。GNU cpで再帰的にコピーする指定はどれか。",
+        "choices": [
+          "-i",
+          "-v",
+          "-p",
+          "-R"
+        ],
+        "correct": 3,
+        "reasons": [
+          "上書き前の確認を指定する。",
+          "処理したファイル名を表示する。",
+          "時刻などの属性を保存する指定で、再帰の指示ではない。",
+          "ディレクトリをたどって中の項目もコピーする。"
+        ],
+        "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+      },
+      {
+        "number": 89,
+        "category": "コマンドライン基礎",
+        "prompt": "GNUのコマンドで、マニュアル全体を開かずにそのコマンド自身の短い使い方とオプションを表示したい。一般的な長い形式の指定はどれか。",
+        "choices": [
+          "--help",
+          "--version",
+          "--verbose",
+          "--quiet"
+        ],
+        "correct": 0,
+        "reasons": [
+          "コマンドが用意した使用方法を表示する。",
+          "版の情報を表示する。",
+          "実際の処理の詳細を出すための指定だ。",
+          "通常は出力を抑えるために使う。"
+        ],
+        "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+      },
+      {
+        "number": 90,
+        "category": "データ処理",
+        "prompt": "受付順に並ぶ支店名一覧で、連続して同じ支店が登場したときだけ1行にまとめたい。離れて再登場した支店は残す。",
+        "choices": [
+          "sort",
+          "wc -l",
+          "uniq",
+          "sort -u"
+        ],
+        "correct": 2,
+        "reasons": [
+          "並び順が変わり同じ行も残る。",
+          "改行数だけを出力する。",
+          "隣接する同一行だけをまとめる。",
+          "並べ替えて離れた重複も除く。"
+        ],
+        "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+      },
+      {
+        "number": 91,
+        "category": "データ処理",
+        "prompt": "商品一覧から、文字列SALEを含まない行を表示したい。GNU grepで選択を反転するオプションはどれか。",
+        "choices": [
+          "-i",
+          "-n",
+          "-c",
+          "-v"
+        ],
+        "correct": 3,
+        "reasons": [
+          "大文字小文字の区別を変える。",
+          "行番号を付ける。",
+          "選択行の数を出力する。",
+          "パターンに一致しない行を選ぶ。"
+        ],
+        "reference": "https://www.gnu.org/software/grep/manual/grep.html"
+      },
+      {
+        "number": 92,
+        "category": "データ処理",
+        "prompt": "UTF-8環境で改行なしの「春夏」を数えた。GNU wcでバイト数ではなく2という文字数を得る指定はどれか。",
+        "choices": [
+          "-w",
+          "-m",
+          "-c",
+          "-l"
+        ],
+        "correct": 1,
+        "reasons": [
+          "空白で分かれていないので1語になる。",
+          "ロケールに従って文字を数える。",
+          "UTF-8ではこの2文字は合計6バイトだ。",
+          "改行がないので0になる。"
+        ],
+        "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+      },
+      {
+        "number": 93,
+        "category": "データ処理",
+        "prompt": "注文行に品番を含むかを調べる。品番の点を正規表現の任意の1文字として扱わず、A.Bという文字列をそのままGNU grepで検索する指定はどれか。",
+        "choices": [
+          "-i",
+          "-n",
+          "-F",
+          "-E"
+        ],
+        "correct": 2,
+        "reasons": [
+          "英字の大文字と小文字の区別をなくす。",
+          "行番号を付けるだけで検索方法は変わらない。",
+          "パターンを固定文字列として扱う。",
+          "拡張正規表現なので点には特別な意味がある。"
+        ],
+        "reference": "https://www.gnu.org/software/grep/manual/grep.html"
+      },
+      {
+        "number": 94,
+        "category": "Linuxシステム管理基礎",
+        "prompt": "仮想マシンにLinuxを新規導入する。仮想光学ドライブに接続してインストーラーを起動するために配布元から入手するものはどれか。",
+        "choices": [
+          "更新履歴のテキスト",
+          "チェックサム一覧",
+          "パッケージの索引",
+          "起動可能なインストール用ISOイメージ"
+        ],
+        "correct": 3,
+        "reasons": [
+          "変更の説明だけで起動できない。",
+          "ダウンロード内容の照合に使う。",
+          "入手できるソフトの情報をまとめたものだ。",
+          "光学メディアの内容をファイルとして扱える。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
+      },
+      {
+        "number": 95,
+        "category": "Linuxシステム管理基礎",
+        "prompt": "Windowsで作業を続けながら、Microsoftが提供するLinux用サブシステムでUbuntuのシェルを使いたい。機能名はどれか。",
+        "choices": [
+          "SMB",
+          "WSL",
+          "UEFI",
+          "DHCP"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ファイル共有などに使うプロトコルだ。",
+          "Windows環境からLinuxのディストリビューションを利用できる。",
+          "起動などを担うファームウェアの仕様だ。",
+          "ネットワーク設定を配布する。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
+      },
+      {
+        "number": 96,
+        "category": "Linuxシステム管理基礎",
+        "prompt": "Linuxの起動に使うカーネルイメージや初期RAMディスクのファイルを確認する。一般的な配置場所はどれか。",
+        "choices": [
+          "/boot",
+          "/sys",
+          "/home",
+          "/var/log"
+        ],
+        "correct": 0,
+        "reasons": [
+          "起動時に必要なファイルを置く。",
+          "稼働中のカーネルが公開する属性などを示す。",
+          "利用者の個人用領域だ。",
+          "ログが集まる場所だ。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
+      },
+      {
+        "number": 97,
+        "category": "Linuxシステム管理基礎",
+        "prompt": "研修PCで新しい有線LANケーブルを接続した。PC側でEthernetのフレームを送受信するハードウェアはどれか。",
+        "choices": [
+          "光学ドライブ",
+          "ネットワークインターフェースカード",
+          "電源ユニット",
+          "SSD"
+        ],
+        "correct": 1,
+        "reasons": [
+          "光学メディアを読み書きする。",
+          "有線LANへの接続を担い、基板に内蔵される場合もある。",
+          "各部に電力を供給する。",
+          "データを保存する。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
+      },
+      {
+        "number": 98,
+        "category": "セキュリティと権限",
+        "prompt": "運用担当者が標準的なOpenSSHの設定で、自分のアカウントに登録済みのログイン用公開鍵を棚卸しする。接続先で確認する一般的なファイルはどれか。",
+        "choices": [
+          "~/.ssh/known_hosts",
+          "/etc/group",
+          "/etc/hosts",
+          "~/.ssh/authorized_keys"
+        ],
+        "correct": 3,
+        "reasons": [
+          "接続先ホストの識別情報を記録する。",
+          "グループの情報を保持する。",
+          "ホスト名とアドレスを対応付ける。",
+          "そのアカウントへの接続に使える公開鍵を記録する。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
+      },
+      {
+        "number": 99,
+        "category": "セキュリティと権限",
+        "prompt": "研修用の通常ファイルの権限表示が -rwxr-x--- だった。所有者と所有グループの利用者で許可が異なる操作はどれか。通常のモードビットで考える。",
+        "choices": [
+          "書き込み",
+          "読み取り",
+          "実行",
+          "許可の差はない"
+        ],
+        "correct": 0,
+        "reasons": [
+          "所有者の組にだけwが付く。",
+          "両方の組にrがある。",
+          "両方の組にxがある。",
+          "中央の組には書き込みがない。"
+        ],
+        "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+      },
+      {
+        "number": 100,
+        "category": "セキュリティと権限",
+        "prompt": "標準的なLinuxでローカルの利用者名と数値のグループIDの対応を確認している。グループ名、GID、追加メンバーの一覧が並ぶファイルはどれか。",
+        "choices": [
+          "/etc/skel",
+          "/etc/resolv.conf",
+          "/etc/group",
+          "/etc/passwd"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ホームにコピーするひな形のディレクトリだ。",
+          "名前解決の設定を記録する。",
+          "グループ単位の定義とメンバー欄を持つ。",
+          "利用者単位で主グループのIDなどを持つ。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
       }
     ]
   }
