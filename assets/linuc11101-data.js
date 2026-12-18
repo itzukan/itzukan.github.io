@@ -228,6 +228,120 @@ window.itzukanIpaEditions = {
           "PCIバス上の機器と識別情報を表示できる。"
         ],
         "reference": "https://linuc.org/linuc1/range/101.html"
+      },
+      {
+        "number": 13,
+        "category": "1.03.1 ファイルの権限",
+        "correct": 1,
+        "prompt": "新しい通常ファイルの作成要求が0666、umaskが0027で、既定ACLはない。作成直後のモードはどれか。",
+        "choices": [
+          "0666",
+          "0640",
+          "0750",
+          "0600"
+        ],
+        "reasons": [
+          "マスクを反映する前の値。",
+          "所有者は読み書き、グループは読み取りのみ、その他は権限なしとなり0640になる。",
+          "作成要求にない実行権限は追加されない。",
+          "グループの読み取りは残る。"
+        ],
+        "reference": "https://linuc.org/linuc1/range/101.html"
+      },
+      {
+        "number": 14,
+        "category": "1.03.2 アーカイブ",
+        "correct": 3,
+        "prompt": "複数の設定ファイルをディレクトリ構造ごと一つのアーカイブにまとめる。圧縮を必須としない場合の道具はどれか。",
+        "choices": [
+          "gzip",
+          "xz",
+          "gunzip",
+          "tar"
+        ],
+        "reasons": [
+          "圧縮を担当しディレクトリ構造を記録しない。",
+          "データの圧縮に使う。",
+          "gzip形式を展開する。",
+          "ファイル名や階層を含めて格納できる。"
+        ],
+        "reference": "https://linuc.org/linuc1/range/101.html"
+      },
+      {
+        "number": 15,
+        "category": "1.04.4 文字列検索",
+        "correct": 0,
+        "prompt": "集計記録の製品名に含まれるピリオドも普通の一文字として扱い、固定文字列で行を探したい。どれを使うか。",
+        "choices": [
+          "grep -F",
+          "grep -E",
+          "grep -i",
+          "grep -n"
+        ],
+        "reasons": [
+          "パターンを固定文字列として解釈する。",
+          "拡張正規表現として解釈する。",
+          "大文字小文字を区別しなくなる。",
+          "一致行に行番号を付ける。"
+        ],
+        "reference": "https://linuc.org/linuc1/range/101.html"
+      },
+      {
+        "number": 16,
+        "category": "1.04.5 エディタ",
+        "correct": 2,
+        "prompt": "外部エディタを呼び出すツールで、編集に使うプログラムとしてnanoを指定したい。一般にこの用途で参照される環境変数はどれか。",
+        "choices": [
+          "HOME",
+          "LANG",
+          "EDITOR",
+          "PWD"
+        ],
+        "reasons": [
+          "ホームディレクトリを示す。",
+          "言語や地域の既定値を示す。",
+          "編集用プログラムの指定に使う。",
+          "現在の作業ディレクトリを示す。"
+        ],
+        "reference": "https://linuc.org/linuc1/range/101.html"
+      },
+      {
+        "number": 17,
+        "category": "1.06.3 ディスク使用量",
+        "correct": 1,
+        "prompt": "ログ保存先を含むファイルシステム全体の空き容量を知りたい。どれを使うか。",
+        "choices": [
+          "du",
+          "df",
+          "free",
+          "wc"
+        ],
+        "reasons": [
+          "指定したファイルやディレクトリの使用量を集計する。",
+          "対象のファイルシステムの空き容量を示す。",
+          "メモリとスワップの使用状況を示す。",
+          "行数や文字数を数える。"
+        ],
+        "reference": "https://linuc.org/linuc1/range/101.html"
+      },
+      {
+        "number": 18,
+        "category": "1.02.1 サービス管理",
+        "correct": 0,
+        "prompt": "サービスの現在の稼働とは別に、起動時に使う有効化設定を読み取りたい。どれを選ぶか。",
+        "choices": [
+          "systemctl is-enabled",
+          "systemctl is-active",
+          "systemctl list-timers",
+          "journalctl -b"
+        ],
+        "reasons": [
+          "ユニットの有効化状態を調べる。",
+          "現在の活動状態を調べる。",
+          "タイマーの予定を調べる。",
+          "今回の起動のログを読む。"
+        ],
+        "reference": "https://linuc.org/linuc1/range/101.html"
       }
     ]
   }
