@@ -1520,6 +1520,386 @@ window.itzukanIpaEditions = {
           "他の利用者が持つコピーには伝わらない。"
         ],
         "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 81,
+        "category": "シェルとシェルスクリプト",
+        "prompt": "Bashを通常の対話型ログインシェルとして起動する。ホームに読み取り可能な .bash_profile、.bash_login、.profile がそろい、互いを読み込む記述はない。Bashがこの3ファイルから直接読み込むものはどれか。",
+        "choices": [
+          ".profile だけ",
+          ".bash_login だけ",
+          "3ファイルすべて",
+          ".bash_profile だけ"
+        ],
+        "correct": 3,
+        "reasons": [
+          "先に調べる2ファイルがどちらも読めない場合に選ばれる。",
+          "先に調べる .bash_profile が読み取れるため選ばれない。",
+          "最初に見つかった読み取り可能な1ファイルで探索を終える。",
+          "個人用の3候補のうち最初に調べるファイルであり、今回は読み取れる。"
+        ],
+        "reference": "https://www.gnu.org/software/bash/manual/bash.html"
+      },
+      {
+        "number": 82,
+        "category": "シェルとシェルスクリプト",
+        "prompt": "Bashの関数で受け取った引数を別の処理へ渡す。空白を含む支店名も空の引数もそれぞれ一つの引数として維持する展開はどれか。",
+        "choices": [
+          "\"$1\"",
+          "\"$@\"",
+          "\"$*\"",
+          "\"$#\""
+        ],
+        "correct": 1,
+        "reasons": [
+          "最初の引数しか渡せない。",
+          "各位置パラメータを別々の語として保持する。",
+          "区切りで連結した一つの語になる。",
+          "引数の個数になる。"
+        ],
+        "reference": "https://www.gnu.org/software/bash/manual/bash.html"
+      },
+      {
+        "number": 83,
+        "category": "ユーザーインターフェースとデスクトップ",
+        "prompt": "X11で自社の図表アプリを別の計算機で実行し、手元の端末に描画する。Xサーバーとして動作する側はどれか。",
+        "choices": [
+          "画面と入力機器を管理する手元の端末",
+          "描画を要求する図表アプリ",
+          "資料の保存先のファイルサーバー",
+          "名前解決用のDNSサーバー"
+        ],
+        "correct": 0,
+        "reasons": [
+          "描画要求を受け、入力イベントを返す側である。",
+          "要求を送るXクライアントである。",
+          "資料の保管と画面の管理は別の役割である。",
+          "名前とアドレスの対応を提供する。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 84,
+        "category": "ユーザーインターフェースとデスクトップ",
+        "prompt": "仮想デスクトップの設計で、仮想マシンの画面や音声、入力などを複数のチャネルで扱うSimple Protocol for Independent Computing Environmentsの略称はどれか。",
+        "choices": [
+          "VNC",
+          "XDMCP",
+          "SPICE",
+          "RDP"
+        ],
+        "correct": 2,
+        "reasons": [
+          "Virtual Network Computingの略である。",
+          "Xディスプレイマネージャーの制御用である。",
+          "仮想環境向けの画面転送などを扱うプロトコルである。",
+          "Remote Desktop Protocolの略である。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 85,
+        "category": "管理業務",
+        "prompt": "毎週ではなく各月の最終日に集計したい。Vixie cron系で日を31、曜日を金曜に限定したところ、想定より多く起動した。日と曜日の両方を限定するとどう判定されるか。",
+        "choices": [
+          "31日がない月は末日に繰り上げる",
+          "毎月最後の金曜だけ起動する",
+          "日か曜日のどちらかが一致すれば起動する",
+          "31日が金曜の場合だけ起動する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "存在しない日を月末に置き換えない。",
+          "曜日の指定だけでは最終週を選べない。",
+          "31日と毎週金曜の両方が対象になる。",
+          "両方の一致を要求する規則ではない。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man5/crontab.5.html"
+      },
+      {
+        "number": 86,
+        "category": "管理業務",
+        "prompt": "Linuxでタイムゾーンを地域名から選びたい。対話式に地域を選ぶとTZに使える値を表示し、システム全体の時計設定を変更しないツールはどれか。",
+        "choices": [
+          "date",
+          "locale",
+          "hwclock",
+          "tzselect"
+        ],
+        "correct": 3,
+        "reasons": [
+          "日時を表示できるが地域の選択メニューはない。",
+          "言語などの地域設定を表示する。",
+          "機器の時計を扱う。",
+          "質問に沿って地域を絞り、識別名を出力する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/tzselect.8.html"
+      },
+      {
+        "number": 87,
+        "category": "管理業務",
+        "prompt": "保存済みテキストの移行で、ASCIIの範囲だけを含む既存データを同じバイト列で読め、日本語も表現できる符号化方式を選ぶ。",
+        "choices": [
+          "UTF-8",
+          "ASCII",
+          "ISO-8859-1",
+          "UTF-16"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ASCII文字を同じ1バイトで表し、日本語も符号化できる。",
+          "日本語の文字を表現できない。",
+          "西欧言語向けで日本語を網羅しない。",
+          "日本語を扱えるがASCII文字も通常2バイトになる。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man7/utf-8.7.html"
+      },
+      {
+        "number": 88,
+        "category": "管理業務",
+        "prompt": "アカウント一覧で、各利用者の主グループを照合したい。ローカルの /etc/passwd で主グループを直接示す欄はどれか。",
+        "choices": [
+          "第6欄のホーム",
+          "第4欄のGID",
+          "第3欄のUID",
+          "第5欄のコメント"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ホームディレクトリのパスが入る。",
+          "主グループの数値識別子が入る。",
+          "利用者自身の識別子である。",
+          "氏名などを記録する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man5/passwd.5.html"
+      },
+      {
+        "number": 89,
+        "category": "重要なシステムサービス",
+        "prompt": "systemd環境で自社の集計プログラムの標準出力をパイプで受け、直接ジャーナルに送るためのsystemd付属ツールはどれか。",
+        "choices": [
+          "timedatectl",
+          "systemd-cat",
+          "journalctl",
+          "systemctl"
+        ],
+        "correct": 1,
+        "reasons": [
+          "時刻やタイムゾーンを扱う。",
+          "標準入力をジャーナルへ渡せる。",
+          "ジャーナルを読み取る。",
+          "サービスなどのユニットを管理する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man1/systemd-cat.1.html"
+      },
+      {
+        "number": 90,
+        "category": "重要なシステムサービス",
+        "prompt": "rsyslogの従来形式で、重要度の指定をerrとした。等号や除外指定がない場合に対象となるのはどれか。",
+        "choices": [
+          "errとそれより重大なもの",
+          "errだけ",
+          "errより軽いものだけ",
+          "重要度に関係なくすべて"
+        ],
+        "correct": 0,
+        "reasons": [
+          "通常は指定した重大度をしきい値として扱う。",
+          "厳密な一致には別の指定が要る。",
+          "判定の方向が逆である。",
+          "infoやdebugは含まれない。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 91,
+        "category": "重要なシステムサービス",
+        "prompt": "印刷要求を受け付けるCUPSの中心的なスケジューラーの設定を確認したい。標準的な設定ファイルはどれか。",
+        "choices": [
+          "/etc/cups/client.conf",
+          "/etc/aliases",
+          "/etc/chrony.conf",
+          "/etc/cups/cupsd.conf"
+        ],
+        "correct": 3,
+        "reasons": [
+          "クライアント側の接続先などを設定する。",
+          "メールの別名を設定する。",
+          "時刻同期の設定に使われる。",
+          "スケジューラーの動作を設定する。"
+        ],
+        "reference": "https://www.cups.org/doc/man-cupsd.conf.html"
+      },
+      {
+        "number": 92,
+        "category": "重要なシステムサービス",
+        "prompt": "従来のntpdを利用する端末で、同期先を管理する標準的なシステム設定ファイルはどれか。",
+        "choices": [
+          "/etc/chrony.conf",
+          "/etc/timezone",
+          "/etc/ntp.conf",
+          "/etc/localtime"
+        ],
+        "correct": 2,
+        "reasons": [
+          "chronyd用の設定である。",
+          "一部の配布版で地域名を記録する。",
+          "ntpdの参照サーバーなどを設定する。",
+          "ローカル時刻への変換に使う地域情報である。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 93,
+        "category": "ネットワークの基礎",
+        "prompt": "IPv6のアドレスを短く記載するとき、同じアドレス内で連続したゼロの組を表す二重コロンを使える回数は最大何回か。",
+        "choices": [
+          "1回",
+          "0回",
+          "2回",
+          "8回"
+        ],
+        "correct": 0,
+        "reasons": [
+          "省略した組数を一意に復元するため一か所に限る。",
+          "連続したゼロの組は省略できる。",
+          "二か所ではゼロの組数の配分が曖昧になる。",
+          "16ビットの組の数と省略記号の使用回数は異なる。"
+        ],
+        "reference": "https://www.rfc-editor.org/rfc/rfc4291.html"
+      },
+      {
+        "number": 94,
+        "category": "ネットワークの基礎",
+        "prompt": "IPv4の端末が別のネットワークへ通常のルーティングで送信する。宛先に一致する経路が複数あり他の条件は同じ場合、どれを優先するか。",
+        "choices": [
+          "設定時刻が最も新しい経路",
+          "機器名が辞書順で最初の経路",
+          "プレフィックス長が最も長い経路",
+          "常に既定経路"
+        ],
+        "correct": 2,
+        "reasons": [
+          "時刻で一致の具体性は決まらない。",
+          "機器名の並びは経路選択の基準ではない。",
+          "宛先に最も具体的に一致する経路を選ぶ。",
+          "より具体的な一致があればそちらが優先される。"
+        ],
+        "reference": "https://www.rfc-editor.org/rfc/rfc1812.html"
+      },
+      {
+        "number": 95,
+        "category": "ネットワークの基礎",
+        "prompt": "LANの障害記録で、機器から返された宛先到達不能の通知を確認した。IPv4でこの制御メッセージを運ぶものはどれか。",
+        "choices": [
+          "NTP",
+          "ICMP",
+          "DHCP",
+          "ARP"
+        ],
+        "correct": 1,
+        "reasons": [
+          "時刻同期を行う。",
+          "宛先到達不能などの通知を扱う。",
+          "端末へアドレスなどを配布する。",
+          "リンク上でアドレスの対応を解決する。"
+        ],
+        "reference": "https://www.rfc-editor.org/rfc/rfc1812.html"
+      },
+      {
+        "number": 96,
+        "category": "ネットワークの基礎",
+        "prompt": "社内Webサイトの別名をDNSで管理する。ほかのレコードを持たない別名を正式なホスト名に対応付ける種別はどれか。",
+        "choices": [
+          "A",
+          "NS",
+          "MX",
+          "CNAME"
+        ],
+        "correct": 3,
+        "reasons": [
+          "IPv4アドレスを指定する。",
+          "権威サーバーを指定する。",
+          "メールの配送先を指定する。",
+          "別名の参照先を正規名で示す。"
+        ],
+        "reference": "https://www.rfc-editor.org/rfc/rfc1035.html"
+      },
+      {
+        "number": 97,
+        "category": "セキュリティ",
+        "prompt": "自分の端末でSSHエージェントに現在登録している鍵を、秘密鍵の内容を表示せず指紋で確認したい。",
+        "choices": [
+          "ssh -V",
+          "ssh -G と接続先名",
+          "ssh-add -l",
+          "ssh-add -L"
+        ],
+        "correct": 2,
+        "reasons": [
+          "クライアントのバージョンを表示する。",
+          "対象ホストのクライアント設定を表示する。",
+          "エージェントが保持する鍵の指紋を列挙する。",
+          "指紋一覧ではなく公開鍵を出力する。"
+        ],
+        "reference": "https://man.openbsd.org/ssh-add.1"
+      },
+      {
+        "number": 98,
+        "category": "セキュリティ",
+        "prompt": "管理者がsudoの設定を保守する。編集中の競合を抑え、保存前に構文も検査する専用ツールはどれか。",
+        "choices": [
+          "chage",
+          "visudo",
+          "vipw",
+          "vigr"
+        ],
+        "correct": 1,
+        "reasons": [
+          "パスワードの有効期間を管理する。",
+          "編集をロックし構文を検査する。",
+          "利用者のアカウント情報を編集する。",
+          "グループ情報を編集する。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 99,
+        "category": "セキュリティ",
+        "prompt": "共有端末で保守中の一般利用者にログインを一時的に控えてもらう。pam_nologinが有効で代替パスの指定もない環境で、この目的の案内文を置けるファイルはどれか。",
+        "choices": [
+          "/etc/motd",
+          "/etc/issue",
+          "/etc/shells",
+          "/etc/nologin"
+        ],
+        "correct": 3,
+        "reasons": [
+          "通常はログイン後のお知らせである。",
+          "ログイン前の案内用であり、それだけで保守時の制限は行わない。",
+          "利用できるシェルを列挙する。",
+          "保守中の一般利用者のログインを制限し内容を通知する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/pam_nologin.8.html"
+      },
+      {
+        "number": 100,
+        "category": "セキュリティ",
+        "prompt": "文書と別ファイルで配るOpenPGPの分離署名を検証する。信頼できる署名者の公開鍵と署名ファイルに加えて何が必要か。",
+        "choices": [
+          "署名対象となった元の文書",
+          "署名者の秘密鍵",
+          "受信者の秘密鍵",
+          "文書のファイル名だけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "分離署名に文書本体は含まれず、対応するデータが要る。",
+          "署名の作成に使うため受け手には渡さない。",
+          "暗号化されていない文書の署名確認には必要ない。",
+          "名前だけでは内容が一致するか判定できない。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
       }
     ]
   }
