@@ -1520,6 +1520,386 @@ window.itzukanIpaEditions = {
           "自動巻き戻しはしないが2台目を指す。"
         ],
         "reference": "https://man7.org/linux/man-pages/man4/st.4.html"
+      },
+      {
+        "number": 81,
+        "category": "キャパシティプランニング",
+        "prompt": "月次集計の処理能力を比較する。同じ種類の伝票を旧環境は20分で6000件、新環境は15分で5400件処理した。1分あたりの平均処理件数は旧環境に比べてどう変化したか。",
+        "choices": [
+          "10%減少",
+          "20%増加",
+          "25%増加",
+          "変化なし"
+        ],
+        "correct": 1,
+        "reasons": [
+          "処理した総件数だけを比較しており、所要時間を考慮していない。",
+          "毎分300件から360件に増えたので、増加率は60を300で割った20%になる。",
+          "計測時間の短縮率と単位時間あたりの処理件数の増加率は異なる。",
+          "同じ処理能力なら15分で4500件になる。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 82,
+        "category": "キャパシティプランニング",
+        "prompt": "夜間のディスク負荷を調査する。装置全体の統計に加え、どの集計プロセスが毎秒何KiB読み書きしたかをPIDごとに比較したい。",
+        "choices": [
+          "iostat -x",
+          "mpstat -P ALL",
+          "free -k",
+          "pidstat -d"
+        ],
+        "correct": 3,
+        "reasons": [
+          "装置ごとの詳細な統計が中心でPIDごとの表ではない。",
+          "CPUごとの統計を表示する。",
+          "メモリ量をKiB単位で表示する。",
+          "タスクごとのI/O統計を表示する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man1/pidstat.1.html"
+      },
+      {
+        "number": 83,
+        "category": "Linuxカーネル",
+        "prompt": "配布版のカーネル更新に合わせて、登録済みの外部ドライバーを新しいカーネル向けに自動で再ビルドできるようにしたい。対応する仕組みはどれか。",
+        "choices": [
+          "depmod",
+          "udev",
+          "DKMS",
+          "GRUB"
+        ],
+        "correct": 2,
+        "reasons": [
+          "構築済みのモジュールの依存情報を生成する。",
+          "機器のイベントに応じてデバイスを管理する。",
+          "モジュールのソースとカーネルの版を管理し再構築を支援する。",
+          "起動するカーネルを読み込む。"
+        ],
+        "reference": "https://github.com/dell/dkms"
+      },
+      {
+        "number": 84,
+        "category": "Linuxカーネル",
+        "prompt": "新しいカーネルで起動する端末に、ルート領域へアクセスするためのドライバーを含む初期RAMファイルシステムを用意したい。対応する配布版でそのイメージを生成するツールはどれか。",
+        "choices": [
+          "dracut",
+          "lsinitrd",
+          "modinfo",
+          "efibootmgr"
+        ],
+        "correct": 0,
+        "reasons": [
+          "起動初期に使うプログラムやモジュールをまとめてinitramfsを生成する。",
+          "既存の初期イメージの内容を調べる。",
+          "モジュールの情報を表示する。",
+          "UEFIの起動エントリを管理する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/dracut.8.html"
+      },
+      {
+        "number": 85,
+        "category": "Linuxカーネル",
+        "prompt": "機器の保守で、modprobeが特定のモジュールを読み込むときに使用する既定のパラメーターを設定ファイルに記録したい。modprobe.dのどの指示を使うか。",
+        "choices": [
+          "options",
+          "alias",
+          "softdep",
+          "blacklist"
+        ],
+        "correct": 0,
+        "reasons": [
+          "対象モジュールに渡す引数を指定する。",
+          "別の名前とモジュール名を対応付ける。",
+          "前後で読み込む補助モジュールを指定する。",
+          "モジュール内部の別名による選択を抑えるための指定である。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man5/modprobe.d.5.html"
+      },
+      {
+        "number": 86,
+        "category": "システムの起動",
+        "prompt": "systemdで起動時に一度だけ資料の索引を作る。処理が終了してから後続のユニットへ進むよう、完了を起動の区切りにするサービス種別はどれか。",
+        "choices": [
+          "Type=forking",
+          "Type=oneshot",
+          "Type=simple",
+          "Type=notify"
+        ],
+        "correct": 1,
+        "reasons": [
+          "親プロセスが終了し子が常駐する方式を想定する。",
+          "起動コマンドの終了を待って起動処理を完了する。",
+          "プロセスの開始段階で後続に進めるため集計完了を待たない。",
+          "サービス自身からの準備完了通知を前提とする。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man5/systemd.service.5.html"
+      },
+      {
+        "number": 87,
+        "category": "システムの起動",
+        "prompt": "保守対象のsystemdサービスで、配布元の定義と管理者の追加設定をファイルの出所ごとに読みたい。ディスク上の本体とドロップインの内容を続けて表示するサブコマンドはどれか。",
+        "choices": [
+          "show",
+          "status",
+          "list-dependencies",
+          "cat"
+        ],
+        "correct": 3,
+        "reasons": [
+          "管理プロセスが把握するプロパティを表示する。",
+          "稼働状況と直近のログなどの概要を示す。",
+          "依存するユニットの関係を表示する。",
+          "ユニットを構成するファイルのパスと内容を表示する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man1/systemctl.1.html"
+      },
+      {
+        "number": 88,
+        "category": "システムの起動",
+        "prompt": "起動時に接続されていないことがある補助ディスクを管理する。systemdの /etc/fstab で、通常の自動マウントは試みつつ、失敗しても起動を続けるための指定はどれか。",
+        "choices": [
+          "ro",
+          "_netdev",
+          "nofail",
+          "noauto"
+        ],
+        "correct": 2,
+        "reasons": [
+          "読み取り専用にするだけで失敗時の依存関係は変わらない。",
+          "ネットワークを必要とするマウントとして扱う指定である。",
+          "標準の起動ターゲットから必須のマウントとして扱われなくなる。",
+          "通常の起動時にマウントを試みるという要件を満たさない。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man5/systemd.mount.5.html"
+      },
+      {
+        "number": 89,
+        "category": "ファイルシステムとデバイス",
+        "prompt": "保守時間にアンマウント済みのXFSを点検する。修復は結果を確認してから判断するため、xfs_repairで変更を加えずに問題を報告させる指定を選ぶ。",
+        "choices": [
+          "-f",
+          "-P",
+          "-n",
+          "-v"
+        ],
+        "correct": 2,
+        "reasons": [
+          "対象が通常ファイルのイメージであることを示す。",
+          "先読みを無効にする指定である。",
+          "変更しないモードで検査を行う。",
+          "詳細表示にするが変更を防ぐ指定ではない。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/xfs_repair.8.html"
+      },
+      {
+        "number": 90,
+        "category": "ファイルシステムとデバイス",
+        "prompt": "複製を持つBtrfsで、運用中に保存済みブロックを読み出してチェックサムを検査し、正常な複製があれば不良箇所を補いたい。",
+        "choices": [
+          "scrub",
+          "balance",
+          "subvolume list",
+          "filesystem usage"
+        ],
+        "correct": 0,
+        "reasons": [
+          "データやメタデータを検証し、書き込み可能な構成で正常な複製から修復できる。",
+          "ブロックグループの再配置が目的である。",
+          "サブボリュームを列挙する。",
+          "領域の割り当てや使用量を集計する。"
+        ],
+        "reference": "https://btrfs.readthedocs.io/en/latest/btrfs-scrub.html"
+      },
+      {
+        "number": 91,
+        "category": "ファイルシステムとデバイス",
+        "prompt": "新規に確保した空の専用領域に対してmkswapが正常終了した。この直後に保証されることはどれか。",
+        "choices": [
+          "通常のファイルを置けるようになった",
+          "スワップ領域として使うための管理情報が作られた",
+          "既にページの退避が始まった",
+          "次回起動時の有効化が登録された"
+        ],
+        "correct": 1,
+        "reasons": [
+          "スワップ領域は一般のファイル保存用ではない。",
+          "利用準備の処理で、利用開始は別の操作になる。",
+          "有効化と実際の退避は初期化だけでは起きない。",
+          "永続的な起動設定は別途必要である。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/mkswap.8.html"
+      },
+      {
+        "number": 92,
+        "category": "高度なストレージ管理",
+        "prompt": "LinuxのソフトウェアRAIDで、稼働中のアレイに予備ディスクを用意する。通常のホットスペアの役割はどれか。",
+        "choices": [
+          "平常時からデータ容量を増やす",
+          "削除前のファイルを世代別に残す",
+          "アレイの構成情報だけを置く",
+          "メンバー故障時に再構築先として利用する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "待機中の予備は通常のデータ容量に加算しない。",
+          "世代管理には別のバックアップが必要である。",
+          "予備は構成台帳専用の媒体ではない。",
+          "交換作業を待たずに冗長性の回復を始められる。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/mdadm.8.html"
+      },
+      {
+        "number": 93,
+        "category": "高度なストレージ管理",
+        "prompt": "LVMで通常の論理ボリュームを100 GiBから増やす。lvextendのサイズ指定で、最終サイズを指定せず今より20 GiB増やす表記はどれか。",
+        "choices": [
+          "-l +20",
+          "-L +20G",
+          "-L 20G",
+          "-L +120G"
+        ],
+        "correct": 1,
+        "reasons": [
+          "20エクステントの追加であり20 GiBを直接表していない。",
+          "先頭のプラスにより現在の容量を基準とした追加量になる。",
+          "最終サイズ20 GiBを指定するため現在より小さい。",
+          "現在の容量にさらに120 GiBを加える。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/lvextend.8.html"
+      },
+      {
+        "number": 94,
+        "category": "ネットワーク構成",
+        "prompt": "端末のIPv6設定で、ルーターを越えて転送されないリンクローカルアドレスだけを一覧にしたい。ip -6 addr show に加える条件はどれか。",
+        "choices": [
+          "scope host",
+          "scope global",
+          "deprecated",
+          "scope link"
+        ],
+        "correct": 3,
+        "reasons": [
+          "端末内だけで使うアドレスを選ぶ。",
+          "リンク内に限定されないスコープを選ぶ。",
+          "優先期間が終了した状態を選ぶためスコープとは異なる。",
+          "同一リンクの範囲で使うアドレスを選ぶ。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/ip-address.8.html"
+      },
+      {
+        "number": 95,
+        "category": "ネットワーク構成",
+        "prompt": "保守端末の有線インターフェースで、管理上は有効だが物理層からキャリアが報告されていない。ip linkの表示と整合する組み合わせはどれか。",
+        "choices": [
+          "UPがありLOWER_UPがない",
+          "UPとLOWER_UPが両方ある",
+          "UPがなくLOWER_UPもない",
+          "MTUが1500であることだけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "管理上の有効状態と下位層のリンク状態は別に表される。",
+          "下位層もリンクありと報告している。",
+          "管理上も無効である。",
+          "最大転送単位からリンクの状態は判定できない。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/ip-link.8.html"
+      },
+      {
+        "number": 96,
+        "category": "ネットワーク構成",
+        "prompt": "自社アプリの接続状況を端末内で集計する。ssで名前やサービス名へ変換せず、アドレスとポート番号を数値のまま比較するにはどの指定を選ぶか。",
+        "choices": [
+          "-4",
+          "-t",
+          "-n",
+          "-s"
+        ],
+        "correct": 2,
+        "reasons": [
+          "IPv4に限定するだけで数値表示を指定しない。",
+          "TCPを対象にするがポートの表記は指定しない。",
+          "名前の解決を行わず数値表示にする。",
+          "ソケットの要約統計を出す。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/ss.8.html"
+      },
+      {
+        "number": 97,
+        "category": "ネットワーク構成",
+        "prompt": "IPv6の近隣キャッシュを点検している。隣接機器のリンク層アドレスの解決を開始したが、まだ結果を得ていない状態を表すものはどれか。",
+        "choices": [
+          "REACHABLE",
+          "STALE",
+          "PERMANENT",
+          "INCOMPLETE"
+        ],
+        "correct": 3,
+        "reasons": [
+          "到達可能であることを最近確認した状態である。",
+          "対応情報は残っているが最近の到達確認がない。",
+          "管理者が固定したエントリを示す。",
+          "解決処理が進行中で対応情報が未確定である。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/ip-neighbour.8.html"
+      },
+      {
+        "number": 98,
+        "category": "ネットワーク構成",
+        "prompt": "別々の経路表を使うサーバーで、主経路表だけを見ても構成を把握できない。ip route show にどの指定を加えると全経路表が対象になるか。",
+        "choices": [
+          "table local",
+          "table 100",
+          "table all",
+          "table main"
+        ],
+        "correct": 2,
+        "reasons": [
+          "自端末宛てなどのローカル経路表に限定する。",
+          "番号100の経路表だけを指定する。",
+          "特定の表だけに限定せず各表の経路を表示する。",
+          "主経路表に限定する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/ip-route.8.html"
+      },
+      {
+        "number": 99,
+        "category": "システム保守",
+        "prompt": "資料をrsyncでバックアップする前に、転送先を変更せず同期予定の内容を確認したい。詳細表示と併用する指定はどれか。",
+        "choices": [
+          "--checksum",
+          "--dry-run",
+          "--progress",
+          "--stats"
+        ],
+        "correct": 1,
+        "reasons": [
+          "変更の判定方法を変えるが実際の更新は止めない。",
+          "転送を模擬して実際の更新を行わない。",
+          "進捗を表示するだけで更新は行われる。",
+          "統計を表示するだけで模擬実行にはならない。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man1/rsync.1.html"
+      },
+      {
+        "number": 100,
+        "category": "システム保守",
+        "prompt": "自社ビルドの実行ファイルをGNU installで所定の場所へコピーする。配置先ファイルのアクセス権を数値で明示する指定はどれか。",
+        "choices": [
+          "-m",
+          "-o",
+          "-g",
+          "-p"
+        ],
+        "correct": 0,
+        "reasons": [
+          "配置するファイルのモードを指定する。",
+          "所有者を指定する。",
+          "所有グループを指定する。",
+          "元のアクセス時刻や更新時刻を保持する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man1/install.1.html"
       }
     ]
   }
