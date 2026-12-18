@@ -380,6 +380,386 @@ window.itzukanIpaEditions = {
           "同姓同名の会員を区別できない。"
         ],
         "reference": "https://www.postgresql.org/docs/current/ddl-constraints.html"
+      },
+      {
+        "number": 21,
+        "category": "Web開発基礎",
+        "prompt": "日付の表示形式をそろえるため、既に作られた関数の集まりを複数のアプリから呼び出したい。この部品を何と呼ぶか。",
+        "choices": [
+          "バージョン管理システム",
+          "ライブラリー",
+          "コンパイラー",
+          "エディター"
+        ],
+        "correct": 1,
+        "reasons": [
+          "変更履歴を記録する。",
+          "再利用できる処理をまとめ、必要な機能を呼び出せる。",
+          "ソースコードを別の形式に変換する。",
+          "コードを編集する道具だ。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-030-objectives/"
+      },
+      {
+        "number": 22,
+        "category": "Web開発基礎",
+        "prompt": "商品一覧で絞り込みを変えると、最初に読み込んだHTML文書を保ったまま、必要なデータを取得して画面を切り替える。アプリ全体をこの方式で構成する呼び名はどれか。",
+        "choices": [
+          "CMS",
+          "CSS",
+          "DNS",
+          "SPA"
+        ],
+        "correct": 3,
+        "reasons": [
+          "コンテンツを管理する仕組みで、ページの切り替え方式は決めない。",
+          "表示のスタイルを指定する言語だ。",
+          "ホスト名の解決などを担う。",
+          "単一のページ上で表示内容を動的に更新する。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-030-objectives/"
+      },
+      {
+        "number": 23,
+        "category": "Web開発基礎",
+        "prompt": "小さな応答を返す通信で、回線の転送容量には余裕がある。それでも遠方のサーバーとの往復に時間がかかる。この待ち時間を表す用語はどれか。",
+        "choices": [
+          "レイテンシー",
+          "帯域幅",
+          "ファイルサイズ",
+          "解像度"
+        ],
+        "correct": 0,
+        "reasons": [
+          "通信に伴う遅延を表し、小さな応答でも影響する。",
+          "単位時間に運べるデータ量の上限に関係する。",
+          "データ自体の大きさだ。",
+          "画面や画像の細かさに関する値だ。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-030-objectives/"
+      },
+      {
+        "number": 24,
+        "category": "HTML",
+        "prompt": "日本語で書かれたHTML文書で、読み上げソフトなどに文書全体の主な言語を伝えたい。html要素のどの属性を使うか。",
+        "choices": [
+          "class",
+          "dir",
+          "lang",
+          "id"
+        ],
+        "correct": 2,
+        "reasons": [
+          "要素をグループ分けする。",
+          "文字を並べる方向を指定する。",
+          "文書や要素の内容に使われる言語を指定する。",
+          "特定の要素を識別する。"
+        ],
+        "reference": "https://html.spec.whatwg.org/multipage/"
+      },
+      {
+        "number": 25,
+        "category": "HTML",
+        "prompt": "長い案内ページの先頭から、同じ文書にあるidがfeesの見出しへ移動したい。base要素はない。a要素のhrefに書く値はどれか。",
+        "choices": [
+          ".fees",
+          "/fees",
+          "?fees",
+          "#fees"
+        ],
+        "correct": 3,
+        "reasons": [
+          "CSSではクラスの指定だが、ここでは相対パスになる。",
+          "サイトのルートを基準にしたパスだ。",
+          "クエリを指定しており、文書内の位置を示さない。",
+          "番号記号の後ろに移動先のidを書く。"
+        ],
+        "reference": "https://html.spec.whatwg.org/multipage/"
+      },
+      {
+        "number": 26,
+        "category": "HTML",
+        "prompt": "店舗のロゴを図形として保存し、画面サイズに合わせて拡大しても境界が滑らかに見えるようにしたい。ベクター形式を選ぶならどれか。",
+        "choices": [
+          "PNG",
+          "GIF",
+          "SVG",
+          "JPEG"
+        ],
+        "correct": 2,
+        "reasons": [
+          "透過に対応するが画素で表す形式だ。",
+          "アニメーションも扱えるラスター形式だ。",
+          "線や曲線を図形として記述できる。",
+          "画素の集まりとして写真などを記録する。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-030-objectives/"
+      },
+      {
+        "number": 27,
+        "category": "HTML",
+        "prompt": "問い合わせフォームで複数行の自由記述欄を用意する。改行を含む文章を編集できるHTML要素はどれか。",
+        "choices": [
+          "label",
+          "textarea",
+          "inputのtext型",
+          "select"
+        ],
+        "correct": 1,
+        "reasons": [
+          "入力欄の説明を関連付ける。",
+          "複数行のテキストを入力できる。",
+          "単一行の文字入力に使う。",
+          "用意された項目から選ぶ。"
+        ],
+        "reference": "https://html.spec.whatwg.org/multipage/"
+      },
+      {
+        "number": 28,
+        "category": "CSS",
+        "prompt": "同じスタイルシート内で、同じ優先条件のセレクター .note に対し、先に文字色を青、後に緑と指定した。他に指定がなければ何色か。",
+        "choices": [
+          "緑",
+          "青",
+          "青と緑の中間色",
+          "親要素の文字色"
+        ],
+        "correct": 0,
+        "reasons": [
+          "詳細度などが同じなら後の宣言が優先される。",
+          "先に書いたという理由では優先されない。",
+          "競合した色を混ぜる仕組みではない。",
+          "対象に直接指定された色があるため継承に頼らない。"
+        ],
+        "reference": "https://www.w3.org/TR/css-cascade-5/"
+      },
+      {
+        "number": 29,
+        "category": "CSS",
+        "prompt": "見出しと段落の両方に同じCSSを一つの規則で指定したい。ページ内の全h2と全pを対象にする書き方はどれか。",
+        "choices": [
+          "h2 + p",
+          "h2, p",
+          "h2 p",
+          "h2.p"
+        ],
+        "correct": 1,
+        "reasons": [
+          "h2の直後にある兄弟のpだけを選ぶ。",
+          "カンマで並べると各セレクターの一致対象をまとめられる。",
+          "h2の子孫であるpに限られる。",
+          "pというクラスを持つh2だけを選ぶ。"
+        ],
+        "reference": "https://www.w3.org/TR/selectors-4/"
+      },
+      {
+        "number": 30,
+        "category": "CSS",
+        "prompt": "カードの枠線と中の文字の間を広げ、カードの外側の余白は変えたくない。どのCSSプロパティを調整するか。",
+        "choices": [
+          "padding",
+          "margin",
+          "border-width",
+          "letter-spacing"
+        ],
+        "correct": 0,
+        "reasons": [
+          "内容と枠線の間の余白を決める。",
+          "枠線の外側の余白を決める。",
+          "枠線自体の太さを決める。",
+          "文字同士の間隔を決める。"
+        ],
+        "reference": "https://www.w3.org/TR/css-box-3/"
+      },
+      {
+        "number": 31,
+        "category": "CSS",
+        "prompt": "同じHTMLを使い、表示領域が狭いときだけ2列の一覧を1列に変えたい。CSSの規則を幅に応じて適用する仕組みはどれか。",
+        "choices": [
+          "クラス名の指定",
+          "継承",
+          "疑似クラスのhover",
+          "メディアクエリ"
+        ],
+        "correct": 3,
+        "reasons": [
+          "対象を選べるが、名前だけで幅を判定できない。",
+          "親の値を子が引き継ぐ仕組みだ。",
+          "ポインターの状態に応じるため幅の条件とは異なる。",
+          "表示領域の幅などを条件にできる。"
+        ],
+        "reference": "https://www.w3.org/TR/mediaqueries-4/"
+      },
+      {
+        "number": 32,
+        "category": "JavaScript",
+        "prompt": "JavaScriptで11個の品物を4個ずつ箱に入れる。満杯の箱を作った後の余りを直接求める式はどれか。",
+        "choices": [
+          "11 - 4",
+          "11 * 4",
+          "11 % 4",
+          "11 / 4"
+        ],
+        "correct": 2,
+        "reasons": [
+          "1箱分だけ引いた7になる。",
+          "掛け算なので44になる。",
+          "整数の割り算の余りである3を得る。",
+          "商の2.75を得る。"
+        ],
+        "reference": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Guide"
+      },
+      {
+        "number": 33,
+        "category": "JavaScript",
+        "prompt": "JavaScriptで let total = 8 とした後、total += 3 を一度実行する。totalは数値のままとすると結果はどれか。",
+        "choices": [
+          "8",
+          "83",
+          "11",
+          "3"
+        ],
+        "correct": 2,
+        "reasons": [
+          "加算結果は変数に書き戻される。",
+          "数値同士なので文字列の連結にはならない。",
+          "元の8に3を加えた値を代入する。",
+          "単純代入なら3になる。"
+        ],
+        "reference": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Guide"
+      },
+      {
+        "number": 34,
+        "category": "JavaScript",
+        "prompt": "JavaScriptのforループで、在庫が0の商品は表示せず、次の商品からは処理を続けたい。表示処理の前に使う文はどれか。",
+        "choices": [
+          "else",
+          "continue",
+          "break",
+          "return"
+        ],
+        "correct": 1,
+        "reasons": [
+          "条件分岐の別の処理を示し、単独で次の反復へ移らない。",
+          "今回の残りだけを飛ばして次の反復へ進む。",
+          "ループ自体を抜ける。",
+          "関数内で使うと関数を終了する。"
+        ],
+        "reference": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Guide"
+      },
+      {
+        "number": 35,
+        "category": "JavaScript",
+        "prompt": "JavaScriptのwhileループで、開始前の残数は0、継続条件は残数が0より大きいことだ。本体は何回実行されるか。",
+        "choices": [
+          "0回",
+          "1回",
+          "2回",
+          "無限に続く"
+        ],
+        "correct": 0,
+        "reasons": [
+          "本体に入る前の判定が最初から偽になる。",
+          "whileは最初の1回を保証しない。",
+          "最初の判定で終了するため繰り返さない。",
+          "条件が真のまま続く状況ではない。"
+        ],
+        "reference": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Guide"
+      },
+      {
+        "number": 36,
+        "category": "JavaScript",
+        "prompt": "商品カードが複数ある。CSSセレクターに一致する要素をすべてまとめて取得するdocumentのメソッドはどれか。",
+        "choices": [
+          "querySelector",
+          "getElementById",
+          "createElement",
+          "querySelectorAll"
+        ],
+        "correct": 3,
+        "reasons": [
+          "最初に一致した要素だけを返す。",
+          "idで一つの要素を探す。",
+          "既存の要素を集めず新しく作る。",
+          "一致した全要素を静的なNodeListとして返す。"
+        ],
+        "reference": "https://developer.mozilla.org/ja/docs/Web/API/Document/querySelectorAll"
+      },
+      {
+        "number": 37,
+        "category": "Node.jsとSQL",
+        "prompt": "新しいNode.jsプロジェクトで、名前やバージョンなどの質問に答えてpackage.jsonを作りたい。通常どれを使うか。",
+        "choices": [
+          "npm init",
+          "npm install",
+          "node app.js",
+          "npm test"
+        ],
+        "correct": 0,
+        "reasons": [
+          "対話形式でパッケージの基本情報を設定できる。",
+          "主に依存パッケージを導入する。",
+          "指定したJavaScriptファイルを実行する。",
+          "定義済みのテストを実行する。"
+        ],
+        "reference": "https://docs.npmjs.com/cli/v11/commands/npm-init/"
+      },
+      {
+        "number": 38,
+        "category": "Node.jsとSQL",
+        "prompt": "Expressで商品番号ごとに別のURLを用意する。経路を /items/:id と定義し、/items/42 に対応する番号を取り出す場所はどれか。",
+        "choices": [
+          "req.body.id",
+          "req.method",
+          "req.params.id",
+          "req.query.id"
+        ],
+        "correct": 2,
+        "reasons": [
+          "リクエスト本文の値を参照する。",
+          "GETなどのメソッド名を示す。",
+          "経路の名前付き部分に入った値を参照できる。",
+          "URLのクエリ部分にある値を参照する。"
+        ],
+        "reference": "https://expressjs.com/en/5x/api.html"
+      },
+      {
+        "number": 39,
+        "category": "Node.jsとSQL",
+        "prompt": "売上表から店舗ごとの売上合計を求める。SUMで合計する前に、店舗を基準に行をまとめるSQLの句はどれか。",
+        "choices": [
+          "ORDER BY",
+          "WHERE",
+          "LIMIT",
+          "GROUP BY"
+        ],
+        "correct": 3,
+        "reasons": [
+          "結果を並べ替える。",
+          "集計前の行を条件で絞り込む。",
+          "返す行数を制限する。",
+          "同じ店舗の行ごとに集計できる。"
+        ],
+        "reference": "https://www.postgresql.org/docs/current/queries-table-expressions.html"
+      },
+      {
+        "number": 40,
+        "category": "Node.jsとSQL",
+        "prompt": "商品表で、既に登録済みの商品の価格欄だけを変更したい。対象行は商品番号で指定する。どのSQL文を使うか。",
+        "choices": [
+          "CREATE TABLE",
+          "UPDATE",
+          "INSERT",
+          "SELECT"
+        ],
+        "correct": 1,
+        "reasons": [
+          "新しい表を定義する。",
+          "既存行の指定した列の値を変更する。",
+          "新しい行を追加する。",
+          "データを読み取る。"
+        ],
+        "reference": "https://www.postgresql.org/docs/current/sql-update.html"
       }
     ]
   }
