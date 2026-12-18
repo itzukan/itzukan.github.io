@@ -760,6 +760,386 @@ window.itzukanIpaEditions = {
           "データを読み取る。"
         ],
         "reference": "https://www.postgresql.org/docs/current/sql-update.html"
+      },
+      {
+        "number": 41,
+        "category": "Web開発基礎",
+        "prompt": "通販サイトの送料計算を修正した。過去に正しかった配送条件でも期待した金額になるか、変更のたびに同じ入力と期待値で確かめたい。適した方法はどれか。",
+        "choices": [
+          "ソースコードの整形",
+          "画像の圧縮",
+          "変更履歴の記録",
+          "自動回帰テスト"
+        ],
+        "correct": 3,
+        "reasons": [
+          "読みやすくできるが金額は検証しない。",
+          "転送量を減らしても計算結果は分からない。",
+          "変更点は残るが期待値との比較は行わない。",
+          "既存機能の期待値と実際の結果を繰り返し比較できる。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-030-objectives/"
+      },
+      {
+        "number": 42,
+        "category": "Web開発基礎",
+        "prompt": "移転先を登録していない旧商品ページへの要求に対し、サーバーが該当するページを見つけられないことを伝えるHTTPステータスはどれか。",
+        "choices": [
+          "500",
+          "404",
+          "200",
+          "301"
+        ],
+        "correct": 1,
+        "reasons": [
+          "サーバー内部の予期しない問題を示す。",
+          "対象のリソースが見つからないことを示す。",
+          "要求が成功したことを示す。",
+          "恒久的な移転を示す。"
+        ],
+        "reference": "https://www.rfc-editor.org/rfc/rfc9110.html"
+      },
+      {
+        "number": 43,
+        "category": "Web開発基礎",
+        "prompt": "天気情報の応答本文がJSON形式かHTML形式かを確認したい。応答で表現のメディアタイプを示すHTTPヘッダーはどれか。",
+        "choices": [
+          "Content-Type",
+          "Content-Length",
+          "Content-Encoding",
+          "Location"
+        ],
+        "correct": 0,
+        "reasons": [
+          "本文の形式をメディアタイプで示す。",
+          "内容の長さをオクテット単位で示す。",
+          "圧縮などに用いた符号化を示す。",
+          "転送先などのURIを示す。"
+        ],
+        "reference": "https://www.rfc-editor.org/rfc/rfc9110.html"
+      },
+      {
+        "number": 44,
+        "category": "HTML",
+        "prompt": "各ページの先頭に、トップや商品一覧など主要な移動先をまとめる。ナビゲーションを意味するHTML要素はどれか。",
+        "choices": [
+          "footer",
+          "h2",
+          "nav",
+          "main"
+        ],
+        "correct": 2,
+        "reasons": [
+          "末尾の情報をまとめる。",
+          "見出しの階層を表す。",
+          "主要なリンクを集めた領域だと示せる。",
+          "文書の中心となる内容を示す。"
+        ],
+        "reference": "https://html.spec.whatwg.org/multipage/"
+      },
+      {
+        "number": 45,
+        "category": "HTML",
+        "prompt": "会社案内のh1の下に、h2で「事業内容」と「沿革」がある。「事業内容」の直下に小見出しを追加するならどれが自然か。",
+        "choices": [
+          "h2",
+          "strong",
+          "h3",
+          "h1"
+        ],
+        "correct": 2,
+        "reasons": [
+          "事業内容と同じ階層になる。",
+          "重要性を表すが見出しの階層は作らない。",
+          "h2より一段下の見出しになる。",
+          "ページの大見出しと同じ階層になる。"
+        ],
+        "reference": "https://html.spec.whatwg.org/multipage/"
+      },
+      {
+        "number": 46,
+        "category": "HTML",
+        "prompt": "イベント申込用のHTMLフォームで、送信先のURLをフォーム自体に指定する属性はどれか。",
+        "choices": [
+          "action",
+          "method",
+          "enctype",
+          "id"
+        ],
+        "correct": 0,
+        "reasons": [
+          "フォームデータの送信先を定める。",
+          "GETやPOSTなどの送信方法を定める。",
+          "送信データの符号化形式を指定する。",
+          "文書内で要素を識別する。"
+        ],
+        "reference": "https://html.spec.whatwg.org/multipage/"
+      },
+      {
+        "number": 47,
+        "category": "HTML",
+        "prompt": "フォーム内に説明を開くためのボタンを置く。JavaScriptで動作を付け、押しても既定の送信や初期化が起きないようにする。button要素のtypeはどれか。",
+        "choices": [
+          "submit",
+          "reset",
+          "checkbox",
+          "button"
+        ],
+        "correct": 3,
+        "reasons": [
+          "フォームの送信を行う。",
+          "入力内容を初期値に戻す。",
+          "inputで選択欄を作るための型だ。",
+          "送信も初期化も行わない通常のボタンになる。"
+        ],
+        "reference": "https://html.spec.whatwg.org/multipage/"
+      },
+      {
+        "number": 48,
+        "category": "CSS",
+        "prompt": "同じスタイルを複数ページで共有したい。head内のlink要素で外部CSSを読み込む場合、relの値はどれか。",
+        "choices": [
+          "alternate",
+          "stylesheet",
+          "icon",
+          "canonical"
+        ],
+        "correct": 1,
+        "reasons": [
+          "代替版などの関係を示し、単独では通常のCSS指定にならない。",
+          "指定したファイルをスタイルシートとして関連付ける。",
+          "サイトを表すアイコンを指定する。",
+          "代表となるURLを示す。"
+        ],
+        "reference": "https://html.spec.whatwg.org/multipage/"
+      },
+      {
+        "number": 49,
+        "category": "CSS",
+        "prompt": "メニュー内の項目をフレックスボックスで並べたい。親要素をブロックレベルのフレックスコンテナーにするdisplayの値はどれか。",
+        "choices": [
+          "none",
+          "flex",
+          "block",
+          "inline"
+        ],
+        "correct": 1,
+        "reasons": [
+          "要素のボックス自体を生成しない。",
+          "子要素をフレックスレイアウトで配置する。",
+          "通常のブロックを作り、フレックス配置にはならない。",
+          "通常のインラインボックスになる。"
+        ],
+        "reference": "https://www.w3.org/TR/css-flexbox-1/"
+      },
+      {
+        "number": 50,
+        "category": "CSS",
+        "prompt": "ルート要素の文字サイズが16px、親要素は20pxのとき、子要素の文字サイズに1.5remを指定した。計算値はどれか。",
+        "choices": [
+          "16px",
+          "20px",
+          "24px",
+          "30px"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ルートの値をそのまま使っている。",
+          "親の値をそのまま使っている。",
+          "remはルートの文字サイズが基準なので16の1.5倍になる。",
+          "親の20pxを基準にした値だ。"
+        ],
+        "reference": "https://www.w3.org/TR/css-values-4/"
+      },
+      {
+        "number": 51,
+        "category": "CSS",
+        "prompt": "CSSで親の段落に文字色を指定した。内側のspanには文字色の指定が一切ない。同じ文字色になる仕組みはどれか。",
+        "choices": [
+          "詳細度の比較",
+          "メディアクエリ",
+          "ボックスモデル",
+          "継承"
+        ],
+        "correct": 3,
+        "reasons": [
+          "子を対象とした複数の宣言が競合しているわけではない。",
+          "画面幅などで規則を切り替える。",
+          "寸法や余白を扱う。",
+          "colorは子に指定がないと親の計算値を引き継ぐ。"
+        ],
+        "reference": "https://www.w3.org/TR/css-cascade-5/"
+      },
+      {
+        "number": 52,
+        "category": "JavaScript",
+        "prompt": "JavaScriptで const に配列を代入した。配列を凍結していないとき、同じ配列に要素を追加できる理由はどれか。",
+        "choices": [
+          "変数への再代入が制限され、配列の中身は変更できる",
+          "配列ではconstが無視される",
+          "最初の一度だけ変更できる",
+          "毎回自動で別の配列になる"
+        ],
+        "correct": 0,
+        "reasons": [
+          "変数が参照する配列自体はそのまま使える。",
+          "別の配列への再代入は制限される。",
+          "要素の変更回数を制限する宣言ではない。",
+          "元の配列に追加する操作では同じ配列を使う。"
+        ],
+        "reference": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Guide"
+      },
+      {
+        "number": 53,
+        "category": "JavaScript",
+        "prompt": "JavaScriptのオブジェクトに商品名だけが入っている。継承元にも存在しないpriceプロパティを読み取った結果はどれか。",
+        "choices": [
+          "null",
+          "空文字列",
+          "undefined",
+          "0"
+        ],
+        "correct": 2,
+        "reasons": [
+          "明示的にnullを設定した場合とは異なる。",
+          "文字列の初期値は補われない。",
+          "該当するプロパティがないときの値だ。",
+          "数値の初期値が自動で補われるわけではない。"
+        ],
+        "reference": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Guide"
+      },
+      {
+        "number": 54,
+        "category": "JavaScript",
+        "prompt": "JavaScriptで for ループのカウンターを0から始め、5未満の間、毎回2ずつ増やす。本体でカウンターを変えない場合、実行される回数はどれか。",
+        "choices": [
+          "2回",
+          "4回",
+          "5回",
+          "3回"
+        ],
+        "correct": 3,
+        "reasons": [
+          "初回の0も条件を満たす。",
+          "4回目の6は条件を満たさない。",
+          "1ずつ増やす場合の回数だ。",
+          "0、2、4のとき実行し、6で終了する。"
+        ],
+        "reference": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Guide"
+      },
+      {
+        "number": 55,
+        "category": "JavaScript",
+        "prompt": "JavaScriptのswitch文で配送方法ごとに料金を決める。一致したcaseの処理後、次のcaseに進まずswitchの直後へ移る文はどれか。",
+        "choices": [
+          "break",
+          "return",
+          "default",
+          "continue"
+        ],
+        "correct": 0,
+        "reasons": [
+          "最も内側のswitchを抜けて後続処理に移る。",
+          "関数内なら関数自体を終了する。",
+          "一致するcaseがない場合の開始位置を示す。",
+          "ループの次の反復に進む文だ。"
+        ],
+        "reference": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Guide"
+      },
+      {
+        "number": 56,
+        "category": "JavaScript",
+        "prompt": "画像を切り替えたときに、取得済みのimg要素のalt属性を新しい説明に更新したい。属性名と値を渡すDOMメソッドはどれか。",
+        "choices": [
+          "hasAttribute",
+          "setAttribute",
+          "getAttribute",
+          "removeAttribute"
+        ],
+        "correct": 1,
+        "reasons": [
+          "属性の有無を調べる。",
+          "指定属性の値を設定し、なければ追加する。",
+          "現在の属性値を読み取る。",
+          "属性を取り除く。"
+        ],
+        "reference": "https://developer.mozilla.org/ja/docs/Web/API/Element/setAttribute"
+      },
+      {
+        "number": 57,
+        "category": "Node.jsとSQL",
+        "prompt": "Node.jsを導入済みの端末で、現在のフォルダーにある集計プログラム report.js を直接起動したい。通常の指定はどれか。",
+        "choices": [
+          "node report.js",
+          "npm init",
+          "npm install",
+          "node --version"
+        ],
+        "correct": 0,
+        "reasons": [
+          "Node.jsに実行するファイルを渡す。",
+          "パッケージの初期設定を行う。",
+          "依存パッケージなどを導入する。",
+          "実行環境のバージョンを表示する。"
+        ],
+        "reference": "https://nodejs.org/en/learn/command-line/run-nodejs-scripts-from-the-command-line"
+      },
+      {
+        "number": 58,
+        "category": "Node.jsとSQL",
+        "prompt": "Expressで画像やCSSを、毎回テンプレートで生成せずに指定フォルダーから配信したい。適した組み込みの仕組みはどれか。",
+        "choices": [
+          "express.json",
+          "res.render",
+          "app.listen",
+          "express.static"
+        ],
+        "correct": 3,
+        "reasons": [
+          "JSON形式のリクエスト本文を解析する。",
+          "テンプレートから表示内容を生成する。",
+          "サーバーの待ち受けを開始する。",
+          "指定したディレクトリの静的ファイルを配信する。"
+        ],
+        "reference": "https://expressjs.com/en/starter/static-files.html"
+      },
+      {
+        "number": 59,
+        "category": "Node.jsとSQL",
+        "prompt": "Node.jsのsqlite3で、少数の商品を検索し、該当行をまとめて一つの配列としてコールバックで受け取りたい。Databaseのどのメソッドが適切か。",
+        "choices": [
+          "close",
+          "all",
+          "get",
+          "each"
+        ],
+        "correct": 1,
+        "reasons": [
+          "データベース接続を閉じる。",
+          "結果の全行を配列で受け取れる。",
+          "最初の1行を受け取る。",
+          "行ごとにコールバックが呼ばれる。"
+        ],
+        "reference": "https://github.com/TryGhost/node-sqlite3/wiki/API"
+      },
+      {
+        "number": 60,
+        "category": "Node.jsとSQL",
+        "prompt": "商品表から在庫数が1以上の行だけを選びたい。SELECT文で各行に対する条件を指定する句はどれか。",
+        "choices": [
+          "GROUP BY",
+          "LIMIT",
+          "WHERE",
+          "ORDER BY"
+        ],
+        "correct": 2,
+        "reasons": [
+          "同じ値の行をグループにまとめる。",
+          "結果の行数を制限するが在庫数では判定しない。",
+          "条件を満たす行だけを選べる。",
+          "結果の表示順を指定する。"
+        ],
+        "reference": "https://www.postgresql.org/docs/current/queries-table-expressions.html"
       }
     ]
   }
