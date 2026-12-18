@@ -1520,6 +1520,386 @@ window.itzukanIpaEditions = {
           "継承する権限を記録する項目ではない。"
         ],
         "reference": "https://man7.org/linux/man-pages/man5/acl.5.html"
+      },
+      {
+        "number": 81,
+        "category": "ストレージ",
+        "prompt": "台帳の照合中、blkidの結果にUUIDとPARTUUIDが並んでいた。ファイルシステムを作り直さず、パーティション自体の識別子を記録する。どの欄を選ぶか。",
+        "choices": [
+          "LABEL",
+          "TYPE",
+          "PARTUUID",
+          "UUID"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ファイルシステムに付けた名前だ。",
+          "ファイルシステムの種類を示す。",
+          "パーティション自体の識別子で、内容の識別子とは区別される。",
+          "この表示ではファイルシステム側の識別子だ。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/blkid.8.html"
+      },
+      {
+        "number": 82,
+        "category": "基本コマンド",
+        "prompt": "週報のため、git logで表示するコミットを先頭から最大5件に絞りたい。どの指定を使うか。",
+        "choices": [
+          "--max-count=5",
+          "--skip=5",
+          "--oneline",
+          "--reverse"
+        ],
+        "correct": 0,
+        "reasons": [
+          "表示するコミット数の上限を5件にする。",
+          "最初の5件を飛ばす。",
+          "各コミットを一行にまとめるが件数は制限しない。",
+          "選んだ履歴を逆順で表示する。"
+        ],
+        "reference": "https://git-scm.com/docs/git-log"
+      },
+      {
+        "number": 83,
+        "category": "運用と配備",
+        "prompt": "起動時に一度だけ備品台帳を準備するoneshotサービスが正常終了した。処理を常駐させず、systemd上で起動済みの状態を保つ項目はどれか。",
+        "choices": [
+          "RestartSec",
+          "TimeoutStartSec",
+          "WorkingDirectory",
+          "RemainAfterExit"
+        ],
+        "correct": 3,
+        "reasons": [
+          "再起動までの待機時間を決める。",
+          "起動処理の制限時間を指定する。",
+          "処理を始めるディレクトリを指定する。",
+          "有効にすると、起動処理が成功して全プロセスが終了した後もアクティブとみなす。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html"
+      },
+      {
+        "number": 84,
+        "category": "運用と配備",
+        "prompt": "複数の端末で同じタグのDockerイメージを使っている。手元のイメージ一覧で、取得済みのリポジトリダイジェストも表示する指定はどれか。",
+        "choices": [
+          "--quiet",
+          "--digests",
+          "--all",
+          "--no-trunc"
+        ],
+        "correct": 1,
+        "reasons": [
+          "イメージIDだけを表示する。",
+          "内容の識別に使うダイジェストの列を追加する。",
+          "中間イメージなどにも表示対象を広げる。",
+          "既存の値の省略を抑えるが列は追加しない。"
+        ],
+        "reference": "https://docs.docker.com/reference/cli/docker/image/ls/"
+      },
+      {
+        "number": 85,
+        "category": "運用と配備",
+        "prompt": "管理しているコンテナの設定を定期的に台帳へ転記する。docker container inspectで必要な項目だけをテンプレートで取り出す指定はどれか。",
+        "choices": [
+          "--size",
+          "--tail",
+          "--digests",
+          "--format"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ファイルシステムの容量情報を追加する。",
+          "ログの末尾の行数などを選ぶ指定だ。",
+          "イメージ一覧にダイジェストを表示する指定だ。",
+          "テンプレートで出力項目を選べる。"
+        ],
+        "reference": "https://docs.docker.com/reference/cli/docker/container/inspect/"
+      },
+      {
+        "number": 86,
+        "category": "運用と配備",
+        "prompt": "cgroup v2環境で、集計サービスが一定のメモリ量を超えたら回収を促し、処理を抑制したい。一時的な超過を許す管理目標はどれか。",
+        "choices": [
+          "MemoryHigh",
+          "MemoryMax",
+          "MemoryLow",
+          "CPUWeight"
+        ],
+        "correct": 0,
+        "reasons": [
+          "超過時にメモリ回収の圧力を高める。",
+          "超過を抑える最終的な上限に使う。",
+          "メモリを回収から保護する側の設定だ。",
+          "CPUを競合時に配分する設定だ。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/systemd.resource-control.html"
+      },
+      {
+        "number": 87,
+        "category": "運用と配備",
+        "prompt": "仮想マシンの保守台帳で、仮想ディスクの接続先名とホスト側の保存先の対応を確認したい。virshのどの操作を選ぶか。",
+        "choices": [
+          "domiflist",
+          "domstate",
+          "domblklist",
+          "domuuid"
+        ],
+        "correct": 2,
+        "reasons": [
+          "仮想ネットワークの接続情報を示す。",
+          "仮想マシンの稼働状態を示す。",
+          "対象ドメインのブロックデバイスとそのソースを一覧にする。",
+          "仮想マシンの識別子を示す。"
+        ],
+        "reference": "https://libvirt.org/manpages/virsh.html"
+      },
+      {
+        "number": 88,
+        "category": "ネットワーク",
+        "prompt": "社内ポータルを複数台で運用する。構成が変わらず全台正常の間、同じ接続元IPからの要求を同じ配信先に寄せたい。NGINXのどの指定が合うか。",
+        "choices": [
+          "least_conn",
+          "均等なラウンドロビン",
+          "ip_hash",
+          "重み付きラウンドロビン"
+        ],
+        "correct": 2,
+        "reasons": [
+          "現在の接続数を基に選ぶ。",
+          "順番に振り分けるため同じ配信先を維持しない。",
+          "接続元IPを基に配信先を選ぶ。",
+          "配分比を調整するが接続元には固定しない。"
+        ],
+        "reference": "https://nginx.org/en/docs/http/load_balancing.html"
+      },
+      {
+        "number": 89,
+        "category": "ネットワーク",
+        "prompt": "NGINXのproxy_read_timeoutが60秒だ。上流から20秒ごとにデータを受け取り、応答全体には90秒かかる。他の制限がないとき、この設定だけで途中終了するか。",
+        "choices": [
+          "開始から60秒で必ず終了する",
+          "最初の20秒で終了する",
+          "受信が3回になると終了する",
+          "読み取り間隔が短いので終了しない"
+        ],
+        "correct": 3,
+        "reasons": [
+          "応答全体の所要時間を制限する値ではない。",
+          "20秒は設定した時間より短い。",
+          "回数を制限する設定ではない。",
+          "連続する読み取りの間隔を制限する。"
+        ],
+        "reference": "https://nginx.org/en/docs/http/ngx_http_proxy_module.html"
+      },
+      {
+        "number": 90,
+        "category": "ネットワーク",
+        "prompt": "社内のプリンターに割り当てたIPアドレスから、登録された名前を確認したい。resolvectl queryにアドレスを渡すと、通常どの問い合わせになるか。",
+        "choices": [
+          "名前からIPv4アドレスへの正引き",
+          "アドレスから名前への逆引き",
+          "メール配送先の確認",
+          "時刻サーバーとの同期"
+        ],
+        "correct": 1,
+        "reasons": [
+          "入力にホスト名を使う向きだ。",
+          "アドレスに対応する名前を調べる。",
+          "ドメインのMXレコードに関する調査だ。",
+          "名前解決とは別の処理だ。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/resolvectl.html"
+      },
+      {
+        "number": 91,
+        "category": "ネットワーク",
+        "prompt": "社内サーバーの定時報告で、個々の接続を列挙せずソケットの集計情報だけを確認したい。ssに付ける指定はどれか。",
+        "choices": [
+          "-s",
+          "-n",
+          "-t",
+          "-u"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ソケットの統計概要を表示する。",
+          "サービス名などへの変換を抑えて数値で表示する。",
+          "TCPを表示対象に選ぶ。",
+          "UDPを表示対象に選ぶ。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/ss.8.html"
+      },
+      {
+        "number": 92,
+        "category": "ネットワーク",
+        "prompt": "自社端末で、指定した社内宛先への経路を実際にパケットを送らずカーネルに問い合わせたい。ip routeのどの操作が適切か。",
+        "choices": [
+          "get",
+          "show",
+          "save",
+          "help"
+        ],
+        "correct": 0,
+        "reasons": [
+          "指定した宛先に対する経路選択の結果を返す。",
+          "経路表の登録内容を一覧にする。",
+          "経路表を復元用の形式で出力する。",
+          "操作の書式を表示する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/ip-route.8.html"
+      },
+      {
+        "number": 93,
+        "category": "ストレージ",
+        "prompt": "保守記録のため、現在有効なスワップ領域の名前と使用量を列を選んで表示したい。swaponで使う表示専用の指定はどれか。",
+        "choices": [
+          "--show=NAME,SIZE",
+          "--show=NAME,PRIO",
+          "--show=NAME,USED",
+          "--show=NAME,TYPE"
+        ],
+        "correct": 2,
+        "reasons": [
+          "使用量ではなく全体の容量を示す。",
+          "使用量の代わりに優先度を示す。",
+          "有効な領域について指定列を表示する。",
+          "ファイルかパーティションかなどを示す。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/swapon.8.html"
+      },
+      {
+        "number": 94,
+        "category": "ストレージ",
+        "prompt": "起動時のマウント設定を見直した。実際にマウントする前に、findmntでfstabの書式や利用可能性を検査する指定はどれか。",
+        "choices": [
+          "--fstab",
+          "--json",
+          "--list",
+          "--verify"
+        ],
+        "correct": 3,
+        "reasons": [
+          "情報源を設定表に切り替えるだけだ。",
+          "表示をJSON形式にする。",
+          "階層を使わずに表示する。",
+          "設定表を検査し、問題点を報告する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/findmnt.8.html"
+      },
+      {
+        "number": 95,
+        "category": "ストレージ",
+        "prompt": "新しいSSDの管理台帳で、ブロックデバイスが報告する破棄要求の粒度や最大サイズを調べたい。データの変更を行わないlsblkの表示指定はどれか。",
+        "choices": [
+          "--fs",
+          "--discard",
+          "--paths",
+          "--bytes"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ファイルシステムの種類などを表示する。",
+          "破棄要求に関する対応状況を表示する。",
+          "デバイス名を絶対パスで示す。",
+          "容量の単位をバイトに変える。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/lsblk.8.html"
+      },
+      {
+        "number": 96,
+        "category": "基本コマンド",
+        "prompt": "監視用の集計処理が、journalctlの出力を一行ずつJSONとして読み込む。出力形式にはどれを選ぶか。",
+        "choices": [
+          "json-pretty",
+          "cat",
+          "short",
+          "json"
+        ],
+        "correct": 3,
+        "reasons": [
+          "読みやすく複数行に整形する。",
+          "主にメッセージ本文だけを表示する。",
+          "時刻やホスト名を含む通常のテキスト形式だ。",
+          "一件の記録を一行のJSONで表す。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/journalctl.html"
+      },
+      {
+        "number": 97,
+        "category": "基本コマンド",
+        "prompt": "公開証明書の更新作業で、手元の証明書全体のSHA-256指紋を管理台帳と比較する。openssl x509でどの指定を使うか。",
+        "choices": [
+          "-serial",
+          "-fingerprint -sha256",
+          "-subject",
+          "-dates"
+        ],
+        "correct": 1,
+        "reasons": [
+          "証明書の通し番号を表示する。",
+          "証明書のDER表現から指定した方式で指紋を表示する。",
+          "証明書の主体を表示する。",
+          "有効期間を表示する。"
+        ],
+        "reference": "https://docs.openssl.org/3.0/man1/openssl-x509/"
+      },
+      {
+        "number": 98,
+        "category": "基本コマンド",
+        "prompt": "管理用スクリプトがgit statusの結果を解析する。利用者の色設定などに左右されにくく、形式の安定性が明記された機械処理向けの指定はどれか。",
+        "choices": [
+          "--porcelain=v1",
+          "--long",
+          "--branch",
+          "--ignored"
+        ],
+        "correct": 0,
+        "reasons": [
+          "スクリプト向けに安定した形式で出力する。",
+          "人が読むための詳細な表示だ。",
+          "ブランチ情報を加える。",
+          "無視対象のファイルも表示する。"
+        ],
+        "reference": "https://git-scm.com/docs/git-status"
+      },
+      {
+        "number": 99,
+        "category": "ユーザーとグループ",
+        "prompt": "共有ファイルのACL点検で、マスクによる制限がない項目にも実効権限のコメントを表示したい。getfaclのどの指定を使うか。",
+        "choices": [
+          "--no-effective",
+          "--numeric",
+          "--all-effective",
+          "--omit-header"
+        ],
+        "correct": 2,
+        "reasons": [
+          "実効権限のコメントを抑える。",
+          "ユーザーやグループを数値で表示する。",
+          "実効権限が記載値と同じ場合にもコメントを表示する。",
+          "冒頭のファイル情報などを省く。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man1/getfacl.1.html"
+      },
+      {
+        "number": 100,
+        "category": "ユーザーとグループ",
+        "prompt": "ローカル利用者の登録情報を点検する。標準的な7フィールドのpasswdレコードで、第6フィールドが示すものはどれか。",
+        "choices": [
+          "ログインシェル",
+          "ホームディレクトリ",
+          "ユーザーID",
+          "基本グループID"
+        ],
+        "correct": 1,
+        "reasons": [
+          "通常は最後の第7フィールドだ。",
+          "利用者のホームとなるパスを記録する。",
+          "数値のUIDは第3フィールドだ。",
+          "数値のGIDは第4フィールドだ。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man5/passwd.5.html"
       }
     ]
   }
