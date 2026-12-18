@@ -760,6 +760,386 @@ window.itzukanIpaEditions = {
           "認証用の鍵の作成や管理を担う。"
         ],
         "reference": "https://www.openssh.com/manual.html"
+      },
+      {
+        "number": 41,
+        "category": "Linuxとオープンソース",
+        "prompt": "研究所で多数の計算機を連携させ、一つの大規模な気象シミュレーションを分担させる。最も近い構成はどれか。",
+        "choices": [
+          "単体のノートPC",
+          "デュアルブート",
+          "HPCクラスター",
+          "組み込みシステム"
+        ],
+        "correct": 2,
+        "reasons": [
+          "複数台で処理を分担する構成を表さない。",
+          "起動するOSを選ぶ仕組みだ。",
+          "複数の計算資源を協調させて大規模計算を行う。",
+          "機器に組み込んで特定の機能を担う。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
+      },
+      {
+        "number": 42,
+        "category": "Linuxとオープンソース",
+        "prompt": "社内の資料配信機が、毎晩別の機器に時刻を問い合わせる。この時刻のやり取りで資料配信機が担う役割はどれか。",
+        "choices": [
+          "DNSサーバー",
+          "時刻同期のクライアント",
+          "時刻同期のサーバー",
+          "ルーター"
+        ],
+        "correct": 1,
+        "reasons": [
+          "名前解決の問い合わせに応答する役割だ。",
+          "時刻を要求する側であり、資料配信時とは役割が変わる。",
+          "時刻を返す相手側の役割だ。",
+          "ネットワーク間の転送が役割だ。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
+      },
+      {
+        "number": 43,
+        "category": "Linuxとオープンソース",
+        "prompt": "学校のPC30台で、導入するパッケージと設定の望ましい状態を共通に記述し、繰り返し適用したい。適する道具はどれか。",
+        "choices": [
+          "構成管理ツール",
+          "テキストエディター",
+          "画像編集ソフト",
+          "表計算ソフト"
+        ],
+        "correct": 0,
+        "reasons": [
+          "複数台の設定を定義に沿ってそろえられる。",
+          "定義の編集には使えるが各端末への適用は担わない。",
+          "写真や図を加工する。",
+          "台帳を作れても設定の適用機能を目的としていない。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
+      },
+      {
+        "number": 44,
+        "category": "Linuxとオープンソース",
+        "prompt": "Linuxで複数のWindows端末に共有フォルダーを提供したい。SMBによるファイル共有を担うソフトはどれか。",
+        "choices": [
+          "MariaDB",
+          "Apache HTTP Server",
+          "GIMP",
+          "Samba"
+        ],
+        "correct": 3,
+        "reasons": [
+          "表形式のデータを管理する。",
+          "HTTPでWebコンテンツを配信する。",
+          "画像の編集に使う。",
+          "Windows端末からも使えるSMB共有を提供する。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
+      },
+      {
+        "number": 45,
+        "category": "コマンドライン基礎",
+        "prompt": "Bashの変数 REPORT に値を設定した。今後このシェルから起動する外部プログラムが同じ値を環境変数として受け取れるようにするにはどれか。",
+        "choices": [
+          "echo REPORT",
+          "history",
+          "type REPORT",
+          "export REPORT"
+        ],
+        "correct": 3,
+        "reasons": [
+          "変数名の文字列を表示する。",
+          "過去のコマンドを表示する。",
+          "コマンド名としての解釈を調べる。",
+          "変数を子プロセスの環境に含める。"
+        ],
+        "reference": "https://www.gnu.org/software/bash/manual/bash.html"
+      },
+      {
+        "number": 46,
+        "category": "コマンドライン基礎",
+        "prompt": "Bashで昨日この端末に入力した長い集計コマンドを見返したい。履歴に残っている場合、一覧を表示するにはどれか。",
+        "choices": [
+          "echo",
+          "pwd",
+          "history",
+          "man"
+        ],
+        "correct": 2,
+        "reasons": [
+          "渡した引数を出力する。",
+          "現在の作業場所を表示する。",
+          "シェルが保持する入力履歴を表示する。",
+          "コマンドなどの説明書を読む。"
+        ],
+        "reference": "https://www.gnu.org/software/bash/manual/bash.html"
+      },
+      {
+        "number": 47,
+        "category": "コマンドライン基礎",
+        "prompt": "作業開始の目印として空のファイルを用意する。書き込み可能な場所で、まだ存在しない名前を指定する場合に適したコマンドはどれか。",
+        "choices": [
+          "ls",
+          "touch",
+          "mkdir",
+          "cat"
+        ],
+        "correct": 1,
+        "reasons": [
+          "名前や属性を一覧表示する。",
+          "既定では対象がなければ空のファイルを作る。",
+          "ディレクトリを作成する。",
+          "引数のファイルを読み出す。"
+        ],
+        "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+      },
+      {
+        "number": 48,
+        "category": "コマンドライン基礎",
+        "prompt": "Bashで YEAR=2026 とした。変数の直後に文字列 Q1 を付けて2026Q1と表示したい。変数名の境界が明確な書き方はどれか。",
+        "choices": [
+          "echo ${YEAR}Q1",
+          "echo $YEARQ1",
+          "echo YEARQ1",
+          "echo $YEAR Q1"
+        ],
+        "correct": 0,
+        "reasons": [
+          "波括弧で変数名を区切り、Q1をそのまま続ける。",
+          "YEARQ1という別の変数を参照する。",
+          "ドル記号がないので文字列のままだ。",
+          "二つの引数の間に空白が入る。"
+        ],
+        "reference": "https://www.gnu.org/software/bash/manual/bash.html"
+      },
+      {
+        "number": 49,
+        "category": "データ処理",
+        "prompt": "各行が「店舗,商品,数量」の順で、項目内にカンマがない。商品だけを各行から取り出すにはどれか。",
+        "choices": [
+          "cut -c 2",
+          "cut -d , -f 2",
+          "cut -d , -f 1",
+          "cut -d , -f 3"
+        ],
+        "correct": 1,
+        "reasons": [
+          "各行の2文字目を対象にする指定だ。",
+          "カンマを区切りにして2番目の項目を選ぶ。",
+          "先頭の店舗が選ばれる。",
+          "末尾の数量が選ばれる。"
+        ],
+        "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+      },
+      {
+        "number": 50,
+        "category": "データ処理",
+        "prompt": "引き継いだ記録のファイル名は daily.tar.xz だった。一般的な拡張子の付け方では、tarでまとめた後にどの圧縮形式を使ったと読めるか。",
+        "choices": [
+          "gzip",
+          "bzip2",
+          "ZIP",
+          "xz"
+        ],
+        "correct": 3,
+        "reasons": [
+          "通常は.gzを付ける。",
+          "通常は.bz2を付ける。",
+          "通常は.zipを付ける。",
+          "末尾の.xzがこの形式を示す。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
+      },
+      {
+        "number": 51,
+        "category": "データ処理",
+        "prompt": "集計結果は画面に残し、エラーの出力だけを別ファイルへ送る。Bashで標準エラー出力を表す番号はどれか。",
+        "choices": [
+          "2",
+          "0",
+          "1",
+          "3"
+        ],
+        "correct": 0,
+        "reasons": [
+          "診断メッセージなどを送る標準エラーの番号だ。",
+          "標準入力を表す。",
+          "標準出力を表す。",
+          "標準エラー用に予約された番号ではない。"
+        ],
+        "reference": "https://www.gnu.org/software/bash/manual/bash.html"
+      },
+      {
+        "number": 52,
+        "category": "データ処理",
+        "prompt": "grep -E で A.*Z を使った。文字列AZだけの行が一致したのはなぜか。",
+        "choices": [
+          "星は必ず1文字を消費するから",
+          "最後のZが省略可能だから",
+          "任意の文字の繰り返しが0回でもよいから",
+          "ドットは常に空文字だから"
+        ],
+        "correct": 2,
+        "reasons": [
+          "0回の繰り返しも認められる。",
+          "星は直前のドットに掛かり、Zは必要だ。",
+          "ドットが任意の1文字、星が直前の要素の0回以上の繰り返しを表す。",
+          "ドット単独なら1文字必要だ。"
+        ],
+        "reference": "https://www.gnu.org/software/grep/manual/grep.html"
+      },
+      {
+        "number": 53,
+        "category": "データ処理",
+        "prompt": "Bashで集計モードが文字列dailyと等しい場合にだけ日報を作りたい。testで文字列の一致を判定する演算子はどれか。",
+        "choices": [
+          "=",
+          "-eq",
+          "!=",
+          "-d"
+        ],
+        "correct": 0,
+        "reasons": [
+          "二つの文字列が一致するか比較する。",
+          "整数同士の等しさを判定する。",
+          "文字列が異なるときに真になる。",
+          "指定したパスがディレクトリかを調べる。"
+        ],
+        "reference": "https://www.gnu.org/software/bash/manual/bash.html"
+      },
+      {
+        "number": 54,
+        "category": "Linuxシステム管理基礎",
+        "prompt": "端末の構成表に /dev/nvme0n1p2 とある。末尾のp2は何を表すか。",
+        "choices": [
+          "第2名前空間",
+          "第2パーティション",
+          "2台目のコントローラー",
+          "容量が2TB"
+        ],
+        "correct": 1,
+        "reasons": [
+          "名前空間の番号はこの例ではn1だ。",
+          "名前空間を示すn1の後のp2が区画番号だ。",
+          "コントローラーの番号はnvmeの直後にある。",
+          "名前に容量は含まれない。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
+      },
+      {
+        "number": 55,
+        "category": "Linuxシステム管理基礎",
+        "prompt": "Linuxで稼働中のカーネルが認識するデバイスの属性や階層を、sysfsを通して参照する標準的な場所はどこか。",
+        "choices": [
+          "/var/log",
+          "/home",
+          "/sys",
+          "/boot"
+        ],
+        "correct": 2,
+        "reasons": [
+          "主にログファイルを置く。",
+          "利用者ごとのホームを置く。",
+          "sysfsがデバイスなどの属性を公開する。",
+          "起動に必要なファイルが置かれる。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
+      },
+      {
+        "number": 56,
+        "category": "Linuxシステム管理基礎",
+        "prompt": "研修用プログラムの入力に、読み取るたびに値が0のバイトを返す仮想デバイスを使いたい。どれか。",
+        "choices": [
+          "/dev/null",
+          "/dev/urandom",
+          "/dev/sda",
+          "/dev/zero"
+        ],
+        "correct": 3,
+        "reasons": [
+          "読み取ると直ちに終端を返す。",
+          "疑似乱数のバイト列を返す。",
+          "一般にストレージ装置を表し、決まった値を返す用途ではない。",
+          "要求した分のゼロバイト列を返す。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
+      },
+      {
+        "number": 57,
+        "category": "Linuxシステム管理基礎",
+        "prompt": "研修室のIPv6端末がルーター広告の情報を使い、DHCPv6サーバーからアドレスを借りずに自分のアドレスを構成する。仕組みはどれか。",
+        "choices": [
+          "手動固定設定",
+          "DHCPv4",
+          "SLAAC",
+          "DNS"
+        ],
+        "correct": 2,
+        "reasons": [
+          "管理者がアドレスを直接指定する方式だ。",
+          "IPv4向けの設定配布方式だ。",
+          "ルーター広告のプレフィックスなどから端末自身がアドレスを構成する。",
+          "名前とアドレスの対応などを扱う。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
+      },
+      {
+        "number": 58,
+        "category": "セキュリティと権限",
+        "prompt": "担当者が先週のログインとログアウトの時刻を確認する。従来のwtmpに記録が残る環境で履歴を表示するコマンドはどれか。",
+        "choices": [
+          "last",
+          "w",
+          "id",
+          "groups"
+        ],
+        "correct": 0,
+        "reasons": [
+          "保存されたセッション履歴を読み出す。",
+          "現在ログインしている人と作業を示す。",
+          "ユーザーやグループの識別情報を示す。",
+          "所属グループを示す。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
+      },
+      {
+        "number": 59,
+        "category": "セキュリティと権限",
+        "prompt": "標準的なローカルアカウント管理で、利用者のホームディレクトリとログインシェルの両方が登録されるファイルはどれか。",
+        "choices": [
+          "/etc/group",
+          "/etc/hosts",
+          "/etc/fstab",
+          "/etc/passwd"
+        ],
+        "correct": 3,
+        "reasons": [
+          "グループの定義を記録する。",
+          "名前とIPアドレスの対応を記録する。",
+          "ファイルシステムのマウント情報を記録する。",
+          "利用者ごとの基本属性として両方の欄がある。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-010-objectives/"
+      },
+      {
+        "number": 60,
+        "category": "セキュリティと権限",
+        "prompt": "提出用ファイルのモードが通常の権限ビットで640だった。所有者でも所有グループのメンバーでもない一般利用者に、末尾の0が示す権限はどれか。",
+        "choices": [
+          "実行のみ",
+          "読み書きも実行もできない",
+          "読み取りのみ",
+          "読み書き可能"
+        ],
+        "correct": 1,
+        "reasons": [
+          "実行だけなら末尾は1になる。",
+          "その他の利用者にはどのビットも立っていない。",
+          "中央の4が表す所有グループの権限だ。",
+          "先頭の6が示す所有者の権限だ。"
+        ],
+        "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
       }
     ]
   }
