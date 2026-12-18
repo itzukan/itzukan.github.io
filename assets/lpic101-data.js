@@ -760,6 +760,386 @@ window.itzukanIpaEditions = {
           "索引を検索するため更新時点の情報が使われる。"
         ],
         "reference": "https://www.gnu.org/software/findutils/manual/html_mono/find.html"
+      },
+      {
+        "number": 41,
+        "category": "システムアーキテクチャ",
+        "prompt": "USB機器の接続を検知したLinuxで、カーネルから届く機器のイベントを受け、規則に従ってデバイスの別名などを管理する仕組みはどれか。",
+        "choices": [
+          "D-Bus",
+          "GRUB",
+          "cron",
+          "udev"
+        ],
+        "correct": 3,
+        "reasons": [
+          "アプリケーション間でメッセージをやり取りする仕組みだ。",
+          "OSの起動を担当する。",
+          "時刻に基づいて処理を実行する。",
+          "機器の追加や取り外しに応じて規則を処理する。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 42,
+        "category": "システムアーキテクチャ",
+        "prompt": "UEFIのPCで一般的なLinuxの起動順を確認する。ファームウェアがブートローダーを経由してLinuxを起動する場合、ブートローダーの次に制御を受け取る中核はどれか。",
+        "choices": [
+          "パッケージ管理ツール",
+          "Linuxカーネル",
+          "ログインシェル",
+          "デスクトップ環境"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ソフトウェアの導入などを行う。",
+          "ハードウェアなどを初期化してユーザー空間の起動へ進む。",
+          "利用者がログインしてから動く。",
+          "カーネルや基本サービスの起動後に使う。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 43,
+        "category": "システムアーキテクチャ",
+        "prompt": "systemdの標準ターゲットで、画面上のグラフィカルなログインを必要としない複数利用者向けの通常稼働状態を表すのはどれか。",
+        "choices": [
+          "multi-user.target",
+          "graphical.target",
+          "rescue.target",
+          "emergency.target"
+        ],
+        "correct": 0,
+        "reasons": [
+          "非グラフィカルなマルチユーザー環境を表す。",
+          "グラフィカルなログイン環境も対象にする。",
+          "保守に必要なサービスを中心に起動する。",
+          "最小限の緊急保守環境だ。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 44,
+        "category": "Linuxのインストールとパッケージ管理",
+        "prompt": "LVMで複数の物理ボリュームの容量をまとめ、そこから論理ボリュームへ領域を割り当てたい。容量をまとめる単位はどれか。",
+        "choices": [
+          "ファイルシステムラベル",
+          "論理ボリューム",
+          "ボリュームグループ",
+          "マウントポイント"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ファイルシステムの識別に使う名前だ。",
+          "まとめた領域から切り出して利用する側だ。",
+          "物理ボリュームを束ねて割り当て元になる。",
+          "ファイルシステムを接続する場所だ。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 45,
+        "category": "Linuxのインストールとパッケージ管理",
+        "prompt": "UEFI方式の端末で、ファームウェアが読むEFI起動用ファイルの標準的な置き場所となるパーティションはどれか。",
+        "choices": [
+          "ホーム用パーティション",
+          "ログ用パーティション",
+          "ESP",
+          "スワップ領域"
+        ],
+        "correct": 2,
+        "reasons": [
+          "利用者のファイルを置く。",
+          "運用記録を保存する。",
+          "EFIシステムパーティションに起動用ファイルを配置する。",
+          "メモリーの退避などに使われる。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 46,
+        "category": "Linuxのインストールとパッケージ管理",
+        "prompt": "Debian系で導入済みのパッケージについて、初期設定時の質問にもう一度答えたい。対象がdebconfによる再設定に対応している場合の専用ツールはどれか。",
+        "choices": [
+          "dpkg-reconfigure",
+          "apt-cache",
+          "ldconfig",
+          "dpkg-query"
+        ],
+        "correct": 0,
+        "reasons": [
+          "導入済みパッケージの設定処理を改めて実行する。",
+          "パッケージ情報の照会などに使う。",
+          "共有ライブラリのキャッシュなどを管理する。",
+          "パッケージ管理データベースを照会する。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 47,
+        "category": "Linuxのインストールとパッケージ管理",
+        "prompt": "従来のYUMで、リポジトリごとに分割された拡張子.repoの定義ファイルを点検する。標準的なディレクトリはどれか。",
+        "choices": [
+          "/etc/apt/",
+          "/var/log/",
+          "/usr/bin/",
+          "/etc/yum.repos.d/"
+        ],
+        "correct": 3,
+        "reasons": [
+          "Debian系のAPTの設定場所だ。",
+          "ログの主な保存先だ。",
+          "利用者向けの実行ファイルなどが置かれる。",
+          "個別のリポジトリ設定ファイルが置かれる。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 48,
+        "category": "GNUとUnixのコマンド",
+        "prompt": "行番号を付けて原稿をレビューしたい。GNU nlで、通常の本文部分の空行にも番号を付ける指定はどれか。",
+        "choices": [
+          "-w 4",
+          "-b a",
+          "-b t",
+          "-b n"
+        ],
+        "correct": 1,
+        "reasons": [
+          "行番号欄の幅を指定する。",
+          "本文のすべての行が番号付けの対象になる。",
+          "空でない本文行が対象になる。",
+          "本文に番号を付けない。"
+        ],
+        "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+      },
+      {
+        "number": 49,
+        "category": "GNUとUnixのコマンド",
+        "prompt": "文字化けの調査で、自作のテキストファイルの先頭数バイトを16進数で確認したい。バイト列を数値として表示できるコマンドはどれか。",
+        "choices": [
+          "sort",
+          "od",
+          "wc",
+          "file"
+        ],
+        "correct": 1,
+        "reasons": [
+          "行を並べ替える。",
+          "表示形式を選んでファイルの内容を数値で確認できる。",
+          "バイト数などを集計するが各バイトの値は表示しない。",
+          "ファイルの種類を推定する。"
+        ],
+        "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+      },
+      {
+        "number": 50,
+        "category": "GNUとUnixのコマンド",
+        "prompt": "配布元の確認済みチェックサム一覧に従い、ダウンロードした複数の教材のSHA-256値をまとめて照合したい。sha256sumのどの指定を使うか。",
+        "choices": [
+          "-t",
+          "--version",
+          "-c",
+          "-b"
+        ],
+        "correct": 2,
+        "reasons": [
+          "テキストモードを指定する。",
+          "ツールの版を表示する。",
+          "一覧から期待値とファイル名を読み取って照合する。",
+          "バイナリーモードの指定で、一覧による照合を指示しない。"
+        ],
+        "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+      },
+      {
+        "number": 51,
+        "category": "GNUとUnixのコマンド",
+        "prompt": "長い日報のうち、元のファイルを編集せずに5行目から8行目だけを表示したい。sedで既定の出力を抑え、指定した範囲を表示する組み合わせはどれか。",
+        "choices": [
+          "オプション -n と範囲 5,7p",
+          "オプション -n と指定 8p",
+          "オプションなしで範囲 5,8p",
+          "オプション -n と範囲 5,8p"
+        ],
+        "correct": 3,
+        "reasons": [
+          "8行目が含まれない。",
+          "8行目だけが表示される。",
+          "自動出力も残り、指定行が重複する。",
+          "自動出力を止め、両端を含む4行を表示する。"
+        ],
+        "reference": "https://www.gnu.org/software/sed/manual/sed.html"
+      },
+      {
+        "number": 52,
+        "category": "GNUとUnixのコマンド",
+        "prompt": "月別資料をtarで新たにまとめる。圧縮形式にgzipを使う場合にGNU tarの作成オプションと組み合わせる短い指定はどれか。",
+        "choices": [
+          "-z",
+          "-j",
+          "-J",
+          "-v"
+        ],
+        "correct": 0,
+        "reasons": [
+          "gzipを使って圧縮する。",
+          "bzip2を使う。",
+          "xzを使う。",
+          "処理した項目名などを表示する。"
+        ],
+        "reference": "https://www.gnu.org/software/tar/manual/tar.html"
+      },
+      {
+        "number": 53,
+        "category": "GNUとUnixのコマンド",
+        "prompt": "抽出した商品番号の一覧を標準入力で受け取り、別の集計プログラムのコマンドライン引数にまとめて渡したい。番号は空白を含まない数字だけである。",
+        "choices": [
+          "cat",
+          "wc",
+          "xargs",
+          "tee"
+        ],
+        "correct": 2,
+        "reasons": [
+          "入力を連結して標準出力へ送る。",
+          "入力に含まれる行や単語などを数える。",
+          "入力を引数に組み立て、必要に応じて複数回に分けて実行する。",
+          "入力をファイルや標準出力へ複写する。"
+        ],
+        "reference": "https://www.gnu.org/software/findutils/manual/html_mono/find.html"
+      },
+      {
+        "number": 54,
+        "category": "GNUとUnixのコマンド",
+        "prompt": "Bashで自分の集計処理をバックグラウンド起動した直後、その処理のPIDを記録したい。単一コマンドの直近のバックグラウンド実行を指す特殊パラメーターはどれか。",
+        "choices": [
+          "$$",
+          "$?",
+          "$#",
+          "$!"
+        ],
+        "correct": 3,
+        "reasons": [
+          "シェル自身のプロセスIDを表す。",
+          "直前の処理の終了ステータスを表す。",
+          "位置パラメーターの個数を表す。",
+          "最後にバックグラウンドで実行したジョブのプロセスIDを表す。"
+        ],
+        "reference": "https://www.gnu.org/software/bash/manual/bash.html"
+      },
+      {
+        "number": 55,
+        "category": "GNUとUnixのコマンド",
+        "prompt": "日報から「完了」という文字だけの行を抽出する。前後に別の文字がある行を含めないため、GNU grepで行全体との一致を指定するオプションはどれか。",
+        "choices": [
+          "-x",
+          "-n",
+          "-c",
+          "-v"
+        ],
+        "correct": 0,
+        "reasons": [
+          "パターンが行全体に一致する場合だけ選ぶ。",
+          "行番号を付ける。",
+          "選択された行数を数える。",
+          "一致しない行を選ぶ。"
+        ],
+        "reference": "https://www.gnu.org/software/grep/manual/grep.html"
+      },
+      {
+        "number": 56,
+        "category": "GNUとUnixのコマンド",
+        "prompt": "viの通常モードで、現在位置より後にある用語を前方検索した。同じ方向で次の一致箇所へ進むキーはどれか。",
+        "choices": [
+          "0",
+          "n",
+          "N",
+          "G"
+        ],
+        "correct": 1,
+        "reasons": [
+          "現在行の先頭へ移動する。",
+          "直前の検索と同じ方向で繰り返す。",
+          "前回と逆方向に検索する。",
+          "行番号の指定がなければ最終行へ進む。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 57,
+        "category": "デバイスとファイルシステム",
+        "prompt": "保守計画で、未マウントのext4領域の整合性を調べる専用検査プログラムを選んでいる。ext2、ext3、ext4に対応するものはどれか。",
+        "choices": [
+          "e2fsck",
+          "xfs_repair",
+          "blkid",
+          "du"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ext系ファイルシステムの整合性を検査する。",
+          "XFSを対象とする。",
+          "ブロックデバイスの属性を調べる。",
+          "ファイルやディレクトリの使用量を集計する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/e2fsck.8.html"
+      },
+      {
+        "number": 58,
+        "category": "デバイスとファイルシステム",
+        "prompt": "外付けの資料ディスクを必要なときだけ担当者がマウントする。通常の起動時にmount -aによる一括処理の対象から外すため、fstabのどのオプションを使うか。",
+        "choices": [
+          "ro",
+          "sync",
+          "defaults",
+          "noauto"
+        ],
+        "correct": 3,
+        "reasons": [
+          "読み取り専用にする。",
+          "入出力を同期的に扱う。",
+          "標準的な設定を利用し、自動マウントを除外しない。",
+          "一括マウントの対象に含めない。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/mount.8.html"
+      },
+      {
+        "number": 59,
+        "category": "デバイスとファイルシステム",
+        "prompt": "異なるファイルシステムにある資料を別のディレクトリから参照したい。元の資料の複製を作らず、元のパスが変わると参照できなくなる場合がある方法はどれか。",
+        "choices": [
+          "圧縮アーカイブ",
+          "シンボリックリンク",
+          "ハードリンク",
+          "通常のコピー"
+        ],
+        "correct": 1,
+        "reasons": [
+          "内容をまとめた別のファイルを作る。",
+          "パスを記録するためファイルシステムをまたげる。",
+          "別のファイルシステムのinodeには直接リンクできない。",
+          "独立した複製ができる。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man7/inode.7.html"
+      },
+      {
+        "number": 60,
+        "category": "デバイスとファイルシステム",
+        "prompt": "配布版のパッケージと区別して、管理者がこの端末用に独自に導入した一般利用者向けコマンドを置く。FHSに沿う標準的な場所はどれか。",
+        "choices": [
+          "/etc",
+          "/var/cache",
+          "/usr/local/bin",
+          "/usr/local/share/man"
+        ],
+        "correct": 2,
+        "reasons": [
+          "システムの設定を置く。",
+          "再生成可能なキャッシュなどを置く。",
+          "ローカルに導入した一般コマンドの配置先だ。",
+          "ローカルのマニュアルを配置する。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
       }
     ]
   }
