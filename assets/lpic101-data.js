@@ -380,6 +380,386 @@ window.itzukanIpaEditions = {
           "通常はPATH上の実行ファイルを探す。"
         ],
         "reference": "https://man7.org/linux/man-pages/man1/whereis.1.html"
+      },
+      {
+        "number": 21,
+        "category": "システムアーキテクチャ",
+        "prompt": "機器を接続した後、ドライバーの調査で現在カーネルに読み込まれているモジュールの名前と使用数を一覧にしたい。",
+        "choices": [
+          "uname -r",
+          "lsmod",
+          "lsusb",
+          "lspci"
+        ],
+        "correct": 1,
+        "reasons": [
+          "稼働中のカーネルのリリースを表示する。",
+          "読み込み済みのモジュールと使用数などを表示する。",
+          "USB機器を一覧にする。",
+          "PCI機器を一覧にする。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 22,
+        "category": "システムアーキテクチャ",
+        "prompt": "systemdの永続ジャーナルに前回の起動記録が残っている。前回起動してから次に再起動するまでのログを選ぶ指定はどれか。",
+        "choices": [
+          "journalctl -b 0",
+          "journalctl -n 1",
+          "journalctl -f",
+          "journalctl -b -1"
+        ],
+        "correct": 3,
+        "reasons": [
+          "現在の起動分を示す。",
+          "末尾の1件に絞る。",
+          "追加されるログを追い続ける。",
+          "現在から一つ前の起動を指定する。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 23,
+        "category": "Linuxのインストールとパッケージ管理",
+        "prompt": "共有ライブラリの調査で、動的リンカーのキャッシュに登録されているライブラリ名とパスを変更せずに表示したい。",
+        "choices": [
+          "lsmod",
+          "which ldconfig",
+          "ldconfig -p",
+          "ldd 実行ファイル"
+        ],
+        "correct": 2,
+        "reasons": [
+          "カーネルモジュールを一覧にする。",
+          "コマンドの場所を調べる。",
+          "現在のキャッシュ内容を表示する。",
+          "指定したプログラムの依存関係を調べる。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 24,
+        "category": "Linuxのインストールとパッケージ管理",
+        "prompt": "Debian系でまだ導入していないパッケージの名前と説明を、取得済みの索引からキーワードで検索したい。",
+        "choices": [
+          "apt-cache search",
+          "dpkg -L",
+          "dpkg -S",
+          "apt-cache depends"
+        ],
+        "correct": 0,
+        "reasons": [
+          "キャッシュしたパッケージ情報から名前や説明を探す。",
+          "導入済みパッケージが提供するファイルを一覧にする。",
+          "登録済みのファイルパスから提供元を探す。",
+          "指定したパッケージの依存関係を調べる。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 25,
+        "category": "Linuxのインストールとパッケージ管理",
+        "prompt": "RPM系のシステムで、導入済みのあるパッケージについて、版や説明を含む詳細情報を読みたい。名前に先立って使う指定はどれか。",
+        "choices": [
+          "rpm -qf",
+          "rpm -qa",
+          "rpm -qi",
+          "rpm -ql"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ファイル名からパッケージを探す。",
+          "全導入パッケージを列挙する。",
+          "指定したパッケージの情報を表示する。",
+          "パッケージ内のファイル名を列挙する。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 26,
+        "category": "Linuxのインストールとパッケージ管理",
+        "prompt": "複数の仮想マシンをテンプレートから作る。初回起動時に各マシンのメタデータを使ってホスト名などを設定する仕組みはどれか。",
+        "choices": [
+          "cloud-init",
+          "GRUB",
+          "ldconfig",
+          "tar"
+        ],
+        "correct": 0,
+        "reasons": [
+          "インスタンスごとの情報に基づき初期設定を行う。",
+          "起動するカーネルなどを選ぶ。",
+          "共有ライブラリのキャッシュなどを管理する。",
+          "複数のファイルをまとめる。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 27,
+        "category": "GNUとUnixのコマンド",
+        "prompt": "集計用のコマンドが一時的に使う環境変数を、起動するプログラムに渡したい。現在のシェルに設定を残さず、環境を調整してコマンドを実行する外部ツールはどれか。",
+        "choices": [
+          "which",
+          "env",
+          "pwd",
+          "uname"
+        ],
+        "correct": 1,
+        "reasons": [
+          "実行ファイルの場所を探す。",
+          "指定した環境でプログラムを起動できる。",
+          "現在の作業場所を表示する。",
+          "システム情報を表示する。"
+        ],
+        "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+      },
+      {
+        "number": 28,
+        "category": "GNUとUnixのコマンド",
+        "prompt": "売上個数が1行に一つずつ記録されている。2、10、3を数として小さい順に並べるGNU sortの指定はどれか。",
+        "choices": [
+          "-r",
+          "-u",
+          "-f",
+          "-n"
+        ],
+        "correct": 3,
+        "reasons": [
+          "逆順にするだけでは数値比較にならない。",
+          "同じ値の重複をまとめる。",
+          "英字の大文字と小文字を区別しない。",
+          "数値として比較するので2、3、10の順になる。"
+        ],
+        "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+      },
+      {
+        "number": 29,
+        "category": "GNUとUnixのコマンド",
+        "prompt": "帳票の半角英小文字を対応する大文字に置き換えたい。標準入力の文字を一文字ずつ対応する別の文字に変換する専用コマンドはどれか。",
+        "choices": [
+          "tr",
+          "cut",
+          "paste",
+          "wc"
+        ],
+        "correct": 0,
+        "reasons": [
+          "変換元と変換先の文字集合を対応付ける。",
+          "行から指定した範囲を取り出す。",
+          "複数の入力を行ごとに横に並べる。",
+          "文字数や行数などを集計する。"
+        ],
+        "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+      },
+      {
+        "number": 30,
+        "category": "GNUとUnixのコマンド",
+        "prompt": "findで報告書を整理する。名前の末尾だけでなく、通常ファイルという種類に絞る条件はどれか。",
+        "choices": [
+          "-type d",
+          "-type l",
+          "-type b",
+          "-type f"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ディレクトリを選択する。",
+          "シンボリックリンクを選択する。",
+          "ブロックデバイスを選択する。",
+          "通常ファイルを選択する。"
+        ],
+        "reference": "https://www.gnu.org/software/findutils/manual/html_mono/find.html"
+      },
+      {
+        "number": 31,
+        "category": "GNUとUnixのコマンド",
+        "prompt": "集計プログラムの結果と診断文を分けて扱いたい。Bashの通常のパイプで次のコマンドの標準入力につながるのは、前のコマンドのどの出力か。",
+        "choices": [
+          "終了ステータスだけ",
+          "標準出力だけ",
+          "標準エラー出力だけ",
+          "両方の出力"
+        ],
+        "correct": 1,
+        "reasons": [
+          "終了値は出力データとは別に扱う。",
+          "追加の指定がなければ標準出力が次段に渡る。",
+          "診断用の出力は自動ではパイプにつながらない。",
+          "まとめるには別途指定が必要だ。"
+        ],
+        "reference": "https://www.gnu.org/software/bash/manual/bash.html"
+      },
+      {
+        "number": 32,
+        "category": "GNUとUnixのコマンド",
+        "prompt": "ジョブ制御を使うBashで、自分が中断した対話型エディターの作業を、同じ端末で入力できる状態に戻したい。",
+        "choices": [
+          "jobs",
+          "ps",
+          "fg",
+          "bg"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ジョブの状態を表示するだけだ。",
+          "プロセスの情報を表示する。",
+          "対象のジョブをフォアグラウンドに戻す。",
+          "バックグラウンドで再開するため端末入力に適さない。"
+        ],
+        "reference": "https://www.gnu.org/software/bash/manual/bash.html"
+      },
+      {
+        "number": 33,
+        "category": "GNUとUnixのコマンド",
+        "prompt": "自分が既に実行中の集計処理について、再起動せずにnice値を大きくして他の通常処理にCPUを譲りたい。どのコマンドを使うか。",
+        "choices": [
+          "uptime",
+          "renice",
+          "nice",
+          "time"
+        ],
+        "correct": 1,
+        "reasons": [
+          "稼働時間や負荷の情報を表示する。",
+          "既存プロセスのnice値を変更できる。",
+          "指定したnice値の調整を伴って新たにコマンドを実行する。",
+          "処理にかかる時間などを測る。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man1/renice.1.html"
+      },
+      {
+        "number": 34,
+        "category": "GNUとUnixのコマンド",
+        "prompt": "売上記録から行頭が店舗コードTOKで始まる行だけをgrepで選びたい。基本正規表現で行頭を表す記号はどれか。",
+        "choices": [
+          ".",
+          "*",
+          "^",
+          "$"
+        ],
+        "correct": 2,
+        "reasons": [
+          "通常は任意の1文字に一致する。",
+          "直前の要素の0回以上の繰り返しを表す。",
+          "パターンの先頭に置くと行頭に一致する。",
+          "パターン末尾では行末を表す。"
+        ],
+        "reference": "https://www.gnu.org/software/grep/manual/grep.html"
+      },
+      {
+        "number": 35,
+        "category": "GNUとUnixのコマンド",
+        "prompt": "viの通常モードで、現在の行を変更せずに丸ごとコピーし、後で別の行の下に貼り付けたい。コピーする操作はどれか。",
+        "choices": [
+          "p",
+          "u",
+          "i",
+          "yy"
+        ],
+        "correct": 3,
+        "reasons": [
+          "既に取り込んだ内容を貼り付ける。",
+          "直前の編集を取り消す。",
+          "挿入モードへ切り替える。",
+          "現在の行を行単位でヤンクする。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 36,
+        "category": "デバイスとファイルシステム",
+        "prompt": "新しい大容量ディスクをUEFI環境で利用する。従来のMBRの基本パーティション数の制限に縛られず、多数の区画を定義できるパーティションテーブル形式はどれか。",
+        "choices": [
+          "GPT",
+          "ext4",
+          "XFS",
+          "swap"
+        ],
+        "correct": 0,
+        "reasons": [
+          "多数のパーティションを定義できる現行の形式だ。",
+          "区画内などに作るファイルシステムだ。",
+          "ファイルシステムの一種だ。",
+          "メモリー管理に使う領域の用途を示す。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 37,
+        "category": "デバイスとファイルシステム",
+        "prompt": "ext4の保守計画を立てるため、予約ブロック数や最終検査日時などのスーパーブロック情報を一覧で読みたい。設定を変更しない指定はどれか。",
+        "choices": [
+          "du -s",
+          "ls -i",
+          "tune2fs -l",
+          "df -h"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ディレクトリなどの使用量を合計する。",
+          "ファイルのinode番号を示す。",
+          "対象のファイルシステムの現在の設定や情報を表示する。",
+          "主に使用量と空き容量を読みやすい単位で示す。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/tune2fs.8.html"
+      },
+      {
+        "number": 38,
+        "category": "デバイスとファイルシステム",
+        "prompt": "Linuxで現在のプロセスから見えているマウントの一覧を、起動時の設定ファイルと区別して確認したい。通常参照できるものはどれか。",
+        "choices": [
+          "/proc/cpuinfo",
+          "/proc/self/mounts",
+          "/etc/fstab",
+          "/etc/hosts"
+        ],
+        "correct": 1,
+        "reasons": [
+          "CPUの情報を提供する。",
+          "現在のプロセスが属するマウント名前空間の状態を示す。",
+          "マウントの設定であり現在の状態と一致するとは限らない。",
+          "名前とアドレスの対応を記録する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man5/proc_pid_mounts.5.html"
+      },
+      {
+        "number": 39,
+        "category": "デバイスとファイルシステム",
+        "prompt": "部署の共用ディレクトリで、新規ファイルの所有グループを作成者の主グループにかかわらず親ディレクトリから引き継がせたい。Linuxで親に設定する特殊ビットはどれか。",
+        "choices": [
+          "setgid",
+          "スティッキービット",
+          "所有者の実行ビット",
+          "その他の読み取りビット"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ディレクトリに設定すると新しいファイルが親のグループを継承する。",
+          "共有場所での削除や改名を制限する。",
+          "所有者によるディレクトリの通過などに関係する。",
+          "名前の一覧を読む権限に関係する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man7/inode.7.html"
+      },
+      {
+        "number": 40,
+        "category": "デバイスとファイルシステム",
+        "prompt": "ファイル名の一部を手掛かりに、あらかじめ作成したファイル名データベースから資料を高速に検索したい。直前の追加分は反映されていなくてもよい。",
+        "choices": [
+          "find",
+          "grep",
+          "which",
+          "locate"
+        ],
+        "correct": 3,
+        "reasons": [
+          "通常は指定した階層をその場でたどる。",
+          "主にファイル内の文字列を検索する。",
+          "主にPATHから実行ファイルを探す。",
+          "索引を検索するため更新時点の情報が使われる。"
+        ],
+        "reference": "https://www.gnu.org/software/findutils/manual/html_mono/find.html"
       }
     ]
   }
