@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "個別の作業項目は作成されない。"
         ],
         "reference": "https://docs.github.com/en/issues/tracking-your-work-with-issues/about-issues"
+      },
+      {
+        "number": 61,
+        "category": "Linux基礎",
+        "prompt": "端末で /home/aya/reports にいる。親ディレクトリに一階層だけ移る指定はどれか。",
+        "choices": [
+          "cd .",
+          "cd /",
+          "cd ..",
+          "pwd"
+        ],
+        "correct": 2,
+        "reasons": [
+          "一つのドットは現在の場所だ。",
+          "ルートまで移動する。",
+          "二つのドットは親を表し、今回は /home/aya に移る。",
+          "現在の場所を表示するだけだ。"
+        ],
+        "reference": "https://documentation.ubuntu.com/desktop/en/latest/tutorial/the-linux-command-line-for-beginners/"
+      },
+      {
+        "number": 62,
+        "category": "Linux基礎",
+        "prompt": "日報の末尾に今日の集計結果を追加したい。既存の行を残し、標準出力を同じファイルへ追記する記号はどれか。",
+        "choices": [
+          ">>",
+          ">",
+          "<",
+          "パイプ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ファイル末尾に標準出力を追加する。",
+          "通常は既存の内容を置き換える。",
+          "ファイルを標準入力として使う。",
+          "次のコマンドの入力へ渡す記号だ。"
+        ],
+        "reference": "https://documentation.ubuntu.com/desktop/en/latest/tutorial/the-linux-command-line-for-beginners/"
+      },
+      {
+        "number": 63,
+        "category": "Linux基礎",
+        "prompt": "ある集計処理を起動した親プロセスをたどりたい。子プロセスの情報のうち、親のPIDを記録する欄はどれか。",
+        "choices": [
+          "UID",
+          "TTY",
+          "TIME",
+          "PPID"
+        ],
+        "correct": 3,
+        "reasons": [
+          "利用者の識別番号を表す。",
+          "制御端末の情報を示す。",
+          "消費したCPU時間を表す。",
+          "親プロセスの識別番号を表す。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man1/ps.1.html"
+      },
+      {
+        "number": 64,
+        "category": "Linux基礎",
+        "prompt": "保守記録に、サーバーが前回の起動からどのくらい連続稼働しているかを残したい。どのコマンドが直接役立つか。",
+        "choices": [
+          "date",
+          "uptime",
+          "pwd",
+          "lsblk"
+        ],
+        "correct": 1,
+        "reasons": [
+          "主に現在の日時を表示する。",
+          "起動後の経過時間や平均負荷を表示する。",
+          "現在の作業場所を表示する。",
+          "ブロックデバイスを一覧にする。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man1/uptime.1.html"
+      },
+      {
+        "number": 65,
+        "category": "システム管理基礎",
+        "prompt": "freeで未使用メモリが少なく見える。再利用できるキャッシュなどを考慮し、スワップせずに新しい処理に使えるメモリの推定値を見たい。どの列か。",
+        "choices": [
+          "free",
+          "available",
+          "total",
+          "shared"
+        ],
+        "correct": 1,
+        "reasons": [
+          "完全に未使用の部分だけを表す。",
+          "回収できる領域も考慮した見積もりだ。",
+          "使用中も含む全体の量だ。",
+          "主に共有メモリなどの使用量を示す。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man1/free.1.html"
+      },
+      {
+        "number": 66,
+        "category": "システム管理基礎",
+        "prompt": "帳票の保存に失敗した。保存先 /srv/reports を含むファイルシステムの空き容量を、人が読みやすい単位で調べたい。どれを使うか。",
+        "choices": [
+          "ls /srv/reports",
+          "free -h",
+          "uptime",
+          "df -h /srv/reports"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ファイル名を一覧にするだけだ。",
+          "メモリやスワップの状態を示す。",
+          "稼働時間や平均負荷を表示する。",
+          "指定した場所を含むファイルシステムの使用量や空きを確認できる。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man1/df.1.html"
+      },
+      {
+        "number": 67,
+        "category": "システム管理基礎",
+        "prompt": "再起動後の自動起動を点検する。systemctlでサービスがactiveと分かったが、起動時の有効化設定も別に確認したい。どの操作か。",
+        "choices": [
+          "is-enabled",
+          "is-active",
+          "is-failed",
+          "list-jobs"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ユニットの有効化状態を確認できる。",
+          "現在動いているかを調べる。",
+          "失敗状態かを調べる。",
+          "保留中や処理中のジョブを列挙する。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/systemctl.html"
+      },
+      {
+        "number": 68,
+        "category": "システム管理基礎",
+        "prompt": "朝の障害報告のため、保存済みジャーナルから直近30件だけを一度表示したい。journalctlにどの指定を加えるか。",
+        "choices": [
+          "-f",
+          "-r",
+          "-n 30",
+          "-b"
+        ],
+        "correct": 2,
+        "reasons": [
+          "新たな記録も継続して表示する。",
+          "新しい順に並べるが件数は限定しない。",
+          "末尾の30件を表示する。",
+          "起動単位で絞り、30件とは限らない。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/journalctl.html"
+      },
+      {
+        "number": 69,
+        "category": "クラウド基礎",
+        "prompt": "複数のLinuxサーバーで同じ資料フォルダーを同時にマウントしたい。NFSで使えるAWSのマネージド共有ファイルシステムはどれか。",
+        "choices": [
+          "Amazon EBS",
+          "Amazon S3の通常のバケット",
+          "Amazon RDS",
+          "Amazon EFS"
+        ],
+        "correct": 3,
+        "reasons": [
+          "基本単位はブロックデバイスでNFSサービスではない。",
+          "オブジェクトをキーで扱う。",
+          "リレーショナルデータベースのサービスだ。",
+          "複数の利用元から同じファイルシステムを利用できる。"
+        ],
+        "reference": "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+      },
+      {
+        "number": 70,
+        "category": "クラウド基礎",
+        "prompt": "EC2で使う業務アプリが、OSでファイルシステムを作成できる永続的な仮想ディスクを必要とする。インスタンスの停止と再起動をまたいで使うにはどれか。",
+        "choices": [
+          "インスタンスストア",
+          "プロセスのメモリ",
+          "Amazon EBSボリューム",
+          "Amazon CloudFront"
+        ],
+        "correct": 2,
+        "reasons": [
+          "インスタンスを停止すると内容を維持できない。",
+          "プロセスが終わると内容は残らない。",
+          "EC2に接続する永続ブロックストレージだ。",
+          "コンテンツの配信に使う。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-volumes.html"
+      },
+      {
+        "number": 71,
+        "category": "クラウド基礎",
+        "prompt": "S3の月報は最初の半年によく読まれ、その後はほとんど読まれない。保管を続けながら経過日数に応じて自動で保管クラスを変更したい。何を使うか。",
+        "choices": [
+          "ライフサイクルの移行ルール",
+          "ライフサイクルの有効期限ルール",
+          "バージョニングだけ",
+          "予算通知だけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "対象と時期を決めて別の対応クラスへ移せる。",
+          "対象の削除などに使うため保管継続の目的に合わない。",
+          "版を管理する機能で、経過日数によるクラス変更は指定しない。",
+          "支出を知らせても保管クラスは変わらない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
+      },
+      {
+        "number": 72,
+        "category": "クラウド基礎",
+        "prompt": "同じAWSアカウントで複数部門が計算資源を使っている。対応するリソースに部門名を付け、今後の費用を部門別に集計したい。何を準備するか。",
+        "choices": [
+          "すべての部門で同じ値のタグを使う",
+          "部門タグを付けてコスト配分タグとして有効化",
+          "アカウント全体の予算だけ設定",
+          "起動時刻だけを記録"
+        ],
+        "correct": 1,
+        "reasons": [
+          "値が同じだと部門を区別できない。",
+          "請求情報を共通の分類軸で集計できる。",
+          "予算だけでは費用の所属は分からない。",
+          "時刻は部門を表す情報ではない。"
+        ],
+        "reference": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html"
+      },
+      {
+        "number": 73,
+        "category": "セキュリティ基礎",
+        "prompt": "自社AWS環境で昨日行った設定変更について、操作した主体と時刻を記録済みの管理イベントから調べたい。どれを確認するか。",
+        "choices": [
+          "AWS CloudTrail",
+          "AWS Budgets",
+          "Amazon EFS",
+          "Amazon CloudFront"
+        ],
+        "correct": 0,
+        "reasons": [
+          "API操作などの履歴に主体や時刻が記録される。",
+          "予算の状況を扱う。",
+          "ファイルを共有する仕組みだ。",
+          "コンテンツの配信が主な役割だ。"
+        ],
+        "reference": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+      },
+      {
+        "number": 74,
+        "category": "セキュリティ基礎",
+        "prompt": "業務アプリが使うデータベース接続用の秘密情報をソースコードから分離し、取得権限と定期更新を管理したい。どのサービスが適切か。",
+        "choices": [
+          "Amazon SQS",
+          "Amazon EC2 Auto Scaling",
+          "AWS Secrets Manager",
+          "AWS Cost Explorer"
+        ],
+        "correct": 2,
+        "reasons": [
+          "処理の依頼などを受け渡すキューだ。",
+          "インスタンスの台数を調整する。",
+          "秘密情報をまとめて保管し、アクセス制御やローテーションを設定できる。",
+          "利用費用を分析する。"
+        ],
+        "reference": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+      },
+      {
+        "number": 75,
+        "category": "セキュリティ基礎",
+        "prompt": "社内専用のS3バケットを誤って一般公開しないようにしたい。意図しない公開を抑止する専用の保護設定はどれか。",
+        "choices": [
+          "バージョニング",
+          "S3 Block Public Access",
+          "サーバー側暗号化",
+          "ライフサイクルの移行"
+        ],
+        "correct": 1,
+        "reasons": [
+          "過去の版を保持する。",
+          "公開アクセスにつながる設定を制限する。",
+          "保管中のデータを保護するが公開可否を決めない。",
+          "経過日数などに応じて保管クラスを変更する。"
+        ],
+        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+      },
+      {
+        "number": 76,
+        "category": "セキュリティ基礎",
+        "prompt": "担当者の異動後、以前の部署で必要だった権限が残っていないかを点検する。最小権限を保つ運用はどれか。",
+        "choices": [
+          "権限は追加時だけ確認する",
+          "利用者数だけを数える",
+          "全員に同じ広い権限を付ける",
+          "現担当の業務と付与済み権限を照合し不要分を整理"
+        ],
+        "correct": 3,
+        "reasons": [
+          "役割変更によって不要になった分が残る。",
+          "個々の権限の妥当性は分からない。",
+          "担当ごとの必要範囲を超える。",
+          "業務の変化に合わせて必要な範囲に保てる。"
+        ],
+        "reference": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+      },
+      {
+        "number": 77,
+        "category": "DevOps基礎",
+        "prompt": "新しい開発端末で、既存のGitリポジトリから通常の履歴と作業用コピーを初めて取得したい。どの操作を使うか。",
+        "choices": [
+          "git init",
+          "git status",
+          "git log",
+          "git clone"
+        ],
+        "correct": 3,
+        "reasons": [
+          "新しいリポジトリの初期化だけでは元の履歴を取得しない。",
+          "現在の変更状態を確認する。",
+          "取得済みの履歴を表示する。",
+          "既存リポジトリを複製して作業を始められる。"
+        ],
+        "reference": "https://git-scm.com/docs/git-clone"
+      },
+      {
+        "number": 78,
+        "category": "DevOps基礎",
+        "prompt": "ビルドしたコンテナイメージを登録し、複数の配備先が同じイメージを取得できるようにしたい。配布元になる仕組みはどれか。",
+        "choices": [
+          "Dockerfile",
+          "コンテナレジストリ",
+          "実行中のコンテナ",
+          "データ用ボリューム"
+        ],
+        "correct": 1,
+        "reasons": [
+          "イメージの作成方法を記述する。",
+          "イメージを保管し、配備先から取得できる。",
+          "イメージを基に動いている個々の実行単位だ。",
+          "アプリのデータを保持する領域だ。"
+        ],
+        "reference": "https://docs.docker.com/get-started/docker-overview/"
+      },
+      {
+        "number": 79,
+        "category": "DevOps基礎",
+        "prompt": "GitHub Actionsで毎回同じ依存パッケージを取得する時間を減らしたい。依存関係の定義が変われば新しい内容に切り替える方法はどれか。",
+        "choices": [
+          "毎回異なる実行IDだけをキーにする",
+          "テスト結果だけを保存する",
+          "ロックファイルのハッシュをキーに含めてキャッシュする",
+          "処理の名前だけ変更する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "過去のキーに一致しない。",
+          "依存パッケージの再取得を減らせない。",
+          "定義が同じときに再利用し、変更時にキーを変えられる。",
+          "名前だけではファイルを再利用できない。"
+        ],
+        "reference": "https://docs.github.com/en/actions/concepts/workflows-and-actions/dependency-caching"
+      },
+      {
+        "number": 80,
+        "category": "アプリケーションと開発支援",
+        "prompt": "GitHubの課題を、種類は「不具合」、担当領域は「画面」のように、複数の分類で絞り込めるようにしたい。どの機能を使うか。",
+        "choices": [
+          "ラベル",
+          "担当者",
+          "マイルストーン",
+          "コミットID"
+        ],
+        "correct": 0,
+        "reasons": [
+          "一件の課題に複数の分類を付けて検索できる。",
+          "対応する人を示す。",
+          "リリースなどの目標と進捗をまとめる。",
+          "特定の変更を識別する。"
+        ],
+        "reference": "https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/managing-labels"
       }
     ]
   }
