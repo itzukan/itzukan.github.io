@@ -380,6 +380,386 @@ window.itzukanIpaEditions = {
           "受け手宛てに暗号化した内容の復号などに使う。"
         ],
         "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 21,
+        "category": "シェルとシェルスクリプト",
+        "prompt": "新しい利用者のホームを作成する際に、共通の初期設定ファイルをひな型としてコピーしたい。標準的なひな型ディレクトリはどれか。",
+        "choices": [
+          "/etc/profile.d",
+          "/etc/skel",
+          "/usr/share/doc",
+          "/etc/default"
+        ],
+        "correct": 1,
+        "reasons": [
+          "システム共通の初期化スクリプトを置く場所として使われる。",
+          "新規ホームへ配るファイルやディレクトリを用意できる。",
+          "パッケージの文書を置く。",
+          "各種プログラムの既定設定を置くために使われる。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 22,
+        "category": "管理業務",
+        "prompt": "部署名の変更で、既存のローカルグループのGIDを維持したまま名前だけを変更したい。どのコマンドが適切か。",
+        "choices": [
+          "groupadd",
+          "groups",
+          "groupdel",
+          "groupmod"
+        ],
+        "correct": 3,
+        "reasons": [
+          "別のグループを新設する操作になる。",
+          "利用者が所属するグループを表示する。",
+          "既存のグループを削除する操作になる。",
+          "名前の変更を指定すれば同じGIDのグループを引き続き使える。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 23,
+        "category": "重要なシステムサービス",
+        "prompt": "日報システムのログを週ごとに切り替え、古い世代を圧縮して一定数だけ残したい。どのツールに設定するか。",
+        "choices": [
+          "logrotate",
+          "logger",
+          "journalctl",
+          "mailq"
+        ],
+        "correct": 0,
+        "reasons": [
+          "切り替え周期、保持世代数、圧縮を管理できる。",
+          "ログへメッセージを送るためのもの。",
+          "ジャーナルを参照するが任意のテキストログの世代管理は行わない。",
+          "配送待ちメールを表示する。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 24,
+        "category": "ネットワークの基礎",
+        "prompt": "自社のWebサイトをIPv6にも対応させた。DNSでホスト名に登録したIPv6アドレスを確認する際、digで指定するレコード種別はどれか。",
+        "choices": [
+          "MX",
+          "A",
+          "AAAA",
+          "NS"
+        ],
+        "correct": 2,
+        "reasons": [
+          "メールの配送先を示す。",
+          "IPv4アドレスを表す。",
+          "ホスト名に対応するIPv6アドレスを格納する。",
+          "ゾーンを担当するネームサーバーを示す。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 25,
+        "category": "シェルとシェルスクリプト",
+        "prompt": "Bashで自分の設定ファイルに追加した関数を、今開いているシェルで使いたい。ファイルを現在のシェルで読み込む組み込みコマンドはどれか。",
+        "choices": [
+          "bash",
+          "cat",
+          "export",
+          "source"
+        ],
+        "correct": 3,
+        "reasons": [
+          "別のBashでファイルを実行しても親に関数は残らない。",
+          "内容を表示するだけで定義は読み込まない。",
+          "既存の変数などを子プロセスに渡すための指定である。",
+          "現在のシェルで内容を実行するので関数が残る。"
+        ],
+        "reference": "https://www.gnu.org/software/bash/manual/bash.html"
+      },
+      {
+        "number": 26,
+        "category": "ユーザーインターフェースとデスクトップ",
+        "prompt": "Linuxのデスクトップ環境を比較する。GNOMEやKDE Plasmaと同じく、パネルやウィンドウ管理などをまとめて提供するものはどれか。",
+        "choices": [
+          "VNC",
+          "Xfce",
+          "Wayland",
+          "Xorg"
+        ],
+        "correct": 1,
+        "reasons": [
+          "離れた端末から画面を共有する仕組みである。",
+          "複数の要素で構成されるデスクトップ環境である。",
+          "画面表示に関する通信プロトコルである。",
+          "Xサーバーの実装である。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 27,
+        "category": "管理業務",
+        "prompt": "利用者別のcrontabを運用している。今の利用者が登録した定期処理を編集せず一覧で確認するオプションはどれか。",
+        "choices": [
+          "-r",
+          "-u",
+          "-l",
+          "-e"
+        ],
+        "correct": 2,
+        "reasons": [
+          "登録内容を削除するため閲覧には使わない。",
+          "操作対象の利用者を指定するもので、一覧表示の指定ではない。",
+          "登録済みの内容を標準出力に表示する。",
+          "編集用のエディターを開く。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man1/crontab.1.html"
+      },
+      {
+        "number": 28,
+        "category": "管理業務",
+        "prompt": "東京の社員が海外支店の会議時刻を確認する。システム全体の設定を変えず、起動する日時表示プログラムにだけ現地のタイムゾーンを渡したい。",
+        "choices": [
+          "TZ",
+          "LC_TIME",
+          "LANG",
+          "PATH"
+        ],
+        "correct": 0,
+        "reasons": [
+          "そのプロセスが使うタイムゾーンを指定できる。",
+          "日時の表示形式を選ぶが時差は指定しない。",
+          "言語や地域の既定値を決める。",
+          "実行ファイルを探す場所を列挙する。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 29,
+        "category": "管理業務",
+        "prompt": "古い帳票の文字コードと変換先の文字コードは判明している。テキストを別の文字コードへ変換する専用ツールはどれか。",
+        "choices": [
+          "localedef",
+          "file",
+          "iconv",
+          "locale"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ロケール定義をコンパイルする。",
+          "ファイルの形式などを識別するが変換は行わない。",
+          "変換元と変換先の文字コードを指定して変換できる。",
+          "現在のロケールなどを表示する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man1/iconv.1.html"
+      },
+      {
+        "number": 30,
+        "category": "重要なシステムサービス",
+        "prompt": "社内メールで、窓口宛てのローカルメールを担当者に振り分ける別名表を更新した。従来のSendmail互換環境で別名データベースを再構築するものはどれか。",
+        "choices": [
+          "mailq",
+          "lpstat",
+          "logrotate",
+          "newaliases"
+        ],
+        "correct": 3,
+        "reasons": [
+          "配送待ちのメールを表示する。",
+          "印刷システムの状態を確認する。",
+          "ログの世代交代を管理する。",
+          "編集した別名表を配送時に参照する形式に反映する。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 31,
+        "category": "重要なシステムサービス",
+        "prompt": "rsyslogの振り分け規則で、記録元の種類と重要度を区別したい。mail.info の mail が表すものはどれか。",
+        "choices": [
+          "ファシリティ",
+          "重要度",
+          "転送先ホスト",
+          "保存世代数"
+        ],
+        "correct": 0,
+        "reasons": [
+          "メール処理など、メッセージの発生元の分類を示す。",
+          "重要度を指定する側はinfoである。",
+          "配送先は規則の出力側で指定する。",
+          "保持するログの世代数を示す記法ではない。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 32,
+        "category": "重要なシステムサービス",
+        "prompt": "電源を切っている間も時刻を保持する機器の時計と、Linuxが稼働中に管理する時刻を比較したい。機器の時計を直接読み取るものはどれか。",
+        "choices": [
+          "timedatectl list-timezones",
+          "hwclock --show",
+          "date -u",
+          "uptime"
+        ],
+        "correct": 1,
+        "reasons": [
+          "利用可能なタイムゾーンを列挙する。",
+          "ハードウェアクロックの時刻を表示する。",
+          "システム時刻をUTCで表示する。",
+          "稼働時間や負荷などを示す。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 33,
+        "category": "ネットワークの基礎",
+        "prompt": "端末を新しい社内LANにつなぐと、IPv4アドレスや既定ゲートウェイが期限付きで自動設定された。この貸し出しを管理する仕組みはどれか。",
+        "choices": [
+          "ARP",
+          "DHCP",
+          "DNS",
+          "NTP"
+        ],
+        "correct": 1,
+        "reasons": [
+          "同じリンク上でIPv4アドレスに対応する機器のアドレスを調べる。",
+          "アドレスのリースや追加の設定情報を提供する。",
+          "名前とアドレスなどの対応を提供する。",
+          "時刻の同期に使う。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 34,
+        "category": "ネットワークの基礎",
+        "prompt": "NetworkManagerで管理しているノートPCで、接続中のものに限らず保存済みの接続プロファイルを端末から一覧表示したい。",
+        "choices": [
+          "nmcli connection show",
+          "nmcli device status",
+          "ip link show",
+          "ip route show"
+        ],
+        "correct": 0,
+        "reasons": [
+          "既定では非アクティブなものも含め接続プロファイルを表示する。",
+          "ネットワーク機器ごとの状態を表示する。",
+          "リンクの属性を確認する。",
+          "現在の経路表を表示する。"
+        ],
+        "reference": "https://networkmanager.dev/docs/api/latest/nmcli.html"
+      },
+      {
+        "number": 35,
+        "category": "ネットワークの基礎",
+        "prompt": "IPv6対応の自作アプリを同じ端末内で動作確認する。IPv4の127.0.0.1に相当するIPv6ループバックアドレスはどれか。",
+        "choices": [
+          "::",
+          "ff02::1",
+          "2001:db8::1",
+          "::1"
+        ],
+        "correct": 3,
+        "reasons": [
+          "未指定アドレスを表す。",
+          "同一リンク上の全ノードを示すマルチキャストである。",
+          "文書用のアドレス範囲に含まれる。",
+          "自分自身を指すIPv6のループバックアドレスである。"
+        ],
+        "reference": "https://www.rfc-editor.org/rfc/rfc4291.html"
+      },
+      {
+        "number": 36,
+        "category": "ネットワークの基礎",
+        "prompt": "社内の機器台帳を整備する。IPアドレスから対応するホスト名を逆引きするとき、DNSで名前を指すレコードはどれか。",
+        "choices": [
+          "MX",
+          "TXT",
+          "PTR",
+          "A"
+        ],
+        "correct": 2,
+        "reasons": [
+          "メール配送先を指定する。",
+          "文字列情報を保持する。",
+          "逆引き用の名前からホスト名を参照する。",
+          "名前にIPv4アドレスを対応付ける。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 37,
+        "category": "セキュリティ",
+        "prompt": "共有端末で通常ユーザーが起動するシェルの資源管理を見直す。Bashのulimitで、プロセスが同時に開けるファイル記述子数の上限に対応する指定はどれか。",
+        "choices": [
+          "-n",
+          "-t",
+          "-s",
+          "-f"
+        ],
+        "correct": 0,
+        "reasons": [
+          "開けるファイル記述子数に対応する。",
+          "CPU時間の上限を扱う。",
+          "スタックサイズを扱う。",
+          "作成するファイルのサイズを扱う。"
+        ],
+        "reference": "https://www.gnu.org/software/bash/manual/bash.html"
+      },
+      {
+        "number": 38,
+        "category": "セキュリティ",
+        "prompt": "社内サーバーの定期点検で、不要になった常駐サービスが現在も動作し、次回起動時の自動起動も有効だと分かった。依存関係と廃止承認を確認済みの場合、両方に対応する方針はどれか。",
+        "choices": [
+          "自動起動だけを無効にする",
+          "ログの保存期間だけを短くする",
+          "稼働中のサービスを停止し自動起動も無効にする",
+          "現在のサービスを停止するだけにする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "現在のプロセスは停止しない。",
+          "サービスの稼働状態は変わらない。",
+          "今の稼働と次回起動時の設定をそれぞれ管理できる。",
+          "次回の自動起動設定が残る。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 39,
+        "category": "セキュリティ",
+        "prompt": "SSHで初めて社内の新サーバーに接続する際、管理者から別の信頼できる経路で受け取った指紋と照合する対象はどれか。",
+        "choices": [
+          "接続先のポート番号",
+          "サーバーのホスト公開鍵",
+          "利用者の公開鍵",
+          "利用者のログイン名"
+        ],
+        "correct": 1,
+        "reasons": [
+          "サービスの通信先を示す番号で身元を証明しない。",
+          "接続先の身元を確認するために指紋を比較する。",
+          "利用者の認証に使う鍵で接続先の鍵とは異なる。",
+          "アカウントの識別子で鍵の指紋ではない。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 40,
+        "category": "セキュリティ",
+        "prompt": "担当者が自分の端末でパスフレーズ付きSSH鍵を使っている。秘密鍵のファイルを配布せず、同じ作業セッション内で署名処理を引き受ける常駐プログラムはどれか。",
+        "choices": [
+          "ssh-add",
+          "ssh-keygen",
+          "scp",
+          "ssh-agent"
+        ],
+        "correct": 3,
+        "reasons": [
+          "エージェントへ鍵を登録するクライアントである。",
+          "鍵の生成や指紋の確認に使う。",
+          "ファイルの転送に使う。",
+          "メモリ上で鍵を管理して署名要求を処理する。"
+        ],
+        "reference": "https://man.openbsd.org/ssh-agent.1"
       }
     ]
   }
