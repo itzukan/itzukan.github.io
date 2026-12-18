@@ -760,6 +760,386 @@ window.itzukanIpaEditions = {
           "通常はローカルのログイン前に表示する。"
         ],
         "reference": "https://man7.org/linux/man-pages/man5/motd.5.html"
+      },
+      {
+        "number": 41,
+        "category": "キャパシティプランニング",
+        "prompt": "業務開始直後のCPU使用率を調べるため、Linuxのvmstatを5秒間隔で実行した。初回を省略する指定はない。CPU欄の最初の行と2行目の集計期間はどう違うか。",
+        "choices": [
+          "どちらも直前5秒間",
+          "最初は直前5秒間、次は起動後全体",
+          "最初は起動後全体、次は直前5秒間",
+          "どちらも起動後全体"
+        ],
+        "correct": 2,
+        "reasons": [
+          "初回のCPU統計は直前5秒間だけに限定されない。",
+          "初回と次回の集計期間が逆である。",
+          "初回のCPU統計は起動からの平均で、それ以降は指定した区間の統計になる。",
+          "2行目からは直前の測定区間が対象になる。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/vmstat.8.html"
+      },
+      {
+        "number": 42,
+        "category": "キャパシティプランニング",
+        "prompt": "8個の論理CPUを持つサーバーで、平均使用率は低いのに処理が遅い。特定のCPUだけに負荷が集中していないか、全CPUを個別に比較するにはどれを使うか。",
+        "choices": [
+          "df -h",
+          "mpstat -P ALL",
+          "free -h",
+          "uptime"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ファイルシステムの使用量を示す。",
+          "全体と各論理CPUの統計を表示する。",
+          "メモリとスワップの集計である。",
+          "システム全体の負荷平均でありCPU別ではない。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man1/mpstat.1.html"
+      },
+      {
+        "number": 43,
+        "category": "キャパシティプランニング",
+        "prompt": "資料庫の空き容量は900 GB。毎月の純増が120 GBで一定のとき、月末に最低300 GBの空きを確保できるのは今から最長何か月か。",
+        "choices": [
+          "5か月",
+          "4か月",
+          "6か月",
+          "7か月"
+        ],
+        "correct": 0,
+        "reasons": [
+          "使える600 GBを月120 GBで割ると5か月になる。",
+          "420 GB残るためさらに1か月分の余裕がある。",
+          "180 GBしか残らず下限を割る。",
+          "60 GBしか残らず予備容量が不足する。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 44,
+        "category": "Linuxカーネル",
+        "prompt": "稼働中のカーネルに対応する外部モジュールを構築する。標準的な配布版で対応する開発用ファイルを導入したとき、/lib/modules/リリース名/ の下でビルド用ツリーを指す名前はどれか。",
+        "choices": [
+          "modules.dep",
+          "modules.alias",
+          "kernel",
+          "build"
+        ],
+        "correct": 3,
+        "reasons": [
+          "依存関係を記すファイルである。",
+          "モジュールの別名をまとめたファイルである。",
+          "導入済みのカーネルモジュールを格納する。",
+          "外部モジュールの構築時に参照するツリーを指す。"
+        ],
+        "reference": "https://docs.kernel.org/kbuild/modules.html"
+      },
+      {
+        "number": 45,
+        "category": "Linuxカーネル",
+        "prompt": "新しい機器のドライバーに別のモジュールが必要である。依存関係の索引を使って必要なモジュールも読み込む標準ツールはどれか。",
+        "choices": [
+          "insmod",
+          "depmod",
+          "lsmod",
+          "modprobe"
+        ],
+        "correct": 3,
+        "reasons": [
+          "指定したモジュールを直接挿入し依存関係は自動解決しない。",
+          "依存情報を生成するが読み込みは行わない。",
+          "読み込み済みの一覧を示す。",
+          "依存関係を解決して必要なものを順に扱う。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/modprobe.8.html"
+      },
+      {
+        "number": 46,
+        "category": "Linuxカーネル",
+        "prompt": "更新前のカーネルで使った構成を調査する。ビルド時にIKCONFIGとIKCONFIG_PROCが有効で必要な機能がロード済みなら、実行中のカーネルの構成を圧縮形式で読める場所はどれか。",
+        "choices": [
+          "/proc/modules",
+          "/proc/version",
+          "/proc/config.gz",
+          "/proc/cmdline"
+        ],
+        "correct": 2,
+        "reasons": [
+          "読み込み中のモジュールを示す。",
+          "カーネル版やコンパイラ情報などを示す。",
+          "組み込まれたビルド設定を公開する。",
+          "起動時に渡した引数を示す。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 47,
+        "category": "システムの起動",
+        "prompt": "二つのsystemdサービスは両方とも起動対象に入っている。集計側から見て、準備サービスの起動処理が終わってから集計を始める順序だけを指定したい。",
+        "choices": [
+          "Requires=",
+          "After=",
+          "Before=",
+          "Wants="
+        ],
+        "correct": 1,
+        "reasons": [
+          "強い依存を表すが単独では順序を指定しない。",
+          "両方が起動する際に指定相手の後に並べる。",
+          "指定相手より先に並べるため逆になる。",
+          "相手も起動対象にするが単独では順序を決めない。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man5/systemd.unit.5.html"
+      },
+      {
+        "number": 48,
+        "category": "システムの起動",
+        "prompt": "従来のSysV initを採用した機器の復旧計画で、initdefaultエントリに指定された既定ランレベルを確認したい。",
+        "choices": [
+          "/etc/inittab",
+          "/etc/fstab",
+          "/etc/default/grub",
+          "/etc/issue"
+        ],
+        "correct": 0,
+        "reasons": [
+          "initの動作や既定ランレベルを記述する。",
+          "マウント設定の一覧である。",
+          "GRUBの設定生成に使う。",
+          "ログイン前の表示文を置く。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 49,
+        "category": "システムの起動",
+        "prompt": "起動時にネットワーク設定が完了してから動かしたいサービスがある。待機用サービスが適切に構成済みの場合、依存関係と起動順の指定に使う同期点はどれか。",
+        "choices": [
+          "network-online.target",
+          "network.target",
+          "local-fs.target",
+          "timers.target"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ネットワーク管理ソフトが接続準備完了と判断するまで待つための同期点である。",
+          "ネットワーク管理の開始を示してもアドレス設定の完了までは保証しない。",
+          "ローカルのファイルシステムに関する同期点である。",
+          "タイマーユニットをまとめるためのターゲットである。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man7/systemd.special.7.html"
+      },
+      {
+        "number": 50,
+        "category": "ファイルシステムとデバイス",
+        "prompt": "Btrfsの親サブボリュームの中に独立した子サブボリュームがある。親だけをスナップショットにした場合、子の資料はどう扱われるか。",
+        "choices": [
+          "子の全ファイルが必ず含まれる",
+          "子の最新の内容が常に反映される",
+          "子があると親の取得は必ず失敗する",
+          "子の内容は含まれず別途取得が必要"
+        ],
+        "correct": 3,
+        "reasons": [
+          "通常の配下ディレクトリとは扱いが異なる。",
+          "子を自動で参照し続ける仕組みではない。",
+          "入れ子そのものは禁止されていない。",
+          "スナップショットはサブボリュームの境界を越えて再帰しない。"
+        ],
+        "reference": "https://btrfs.readthedocs.io/en/latest/Subvolumes.html"
+      },
+      {
+        "number": 51,
+        "category": "ファイルシステムとデバイス",
+        "prompt": "業務データ用のXFSの下にある論理ボリュームを拡張した。増えた領域を既存のXFSで使うための標準的な操作はどれか。",
+        "choices": [
+          "xfs_repairで検査する",
+          "論理ボリュームを再表示するだけ",
+          "マウント状態でxfs_growfsを使う",
+          "resize2fsで拡張する"
+        ],
+        "correct": 2,
+        "reasons": [
+          "整合性の修復用で容量の拡張用ではない。",
+          "下位領域の確認ではXFSのサイズは変わらない。",
+          "拡張済みの下位領域に合わせてXFSを広げる。",
+          "ext系向けである。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/xfs_growfs.8.html"
+      },
+      {
+        "number": 52,
+        "category": "ファイルシステムとデバイス",
+        "prompt": "ディスクの管理表で、GPTの区画自体の識別子と、その中のファイルシステムの識別子を別々に記録する。blkidの出力で区画自体を指すものはどれか。",
+        "choices": [
+          "TYPE",
+          "PARTUUID",
+          "UUID",
+          "LABEL"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ファイルシステムの形式を示す。",
+          "パーティションに付く識別子である。",
+          "この構成ではファイルシステムの識別子である。",
+          "ファイルシステムに付けた名前である。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/blkid.8.html"
+      },
+      {
+        "number": 53,
+        "category": "高度なストレージ管理",
+        "prompt": "LVMの容量調査で、グループ全体ではなく各物理ボリュームの未割り当て領域を比較したい。標準のpvs出力でどの列を見るか。",
+        "choices": [
+          "VG",
+          "Fmt",
+          "PFree",
+          "PSize"
+        ],
+        "correct": 2,
+        "reasons": [
+          "所属するボリュームグループ名を示す。",
+          "メタデータの形式を示す。",
+          "物理ボリュームごとの空き容量を示す。",
+          "割り当て済みの領域を含むサイズである。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/pvs.8.html"
+      },
+      {
+        "number": 54,
+        "category": "高度なストレージ管理",
+        "prompt": "同じ容量のディスクで構成する資料庫で、任意の2台の同時故障に耐えることが必須である。次の標準的な構成のうち要件を満たすものはどれか。",
+        "choices": [
+          "4台のRAID 6",
+          "4台のRAID 5",
+          "2台ずつミラーにした4台のRAID 10",
+          "4台のRAID 0"
+        ],
+        "correct": 0,
+        "reasons": [
+          "二重のパリティにより任意の2台が故障しても復元可能である。",
+          "耐えられるのは1台の故障までである。",
+          "同じミラーの2台が同時に故障すると維持できない。",
+          "冗長性がないため1台の故障にも耐えない。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 55,
+        "category": "ネットワーク構成",
+        "prompt": "IPv6のアドレス更新作業中、ip addrで古いアドレスにdeprecatedと表示された。valid_lftはまだ残っている。通常の送信元選択でどう扱われるか。",
+        "choices": [
+          "常に新規通信の第一候補になる",
+          "既存の通信に使えるが新規通信では優先されにくい",
+          "既に無効で即座に削除された",
+          "重複アドレス検出の進行中である"
+        ],
+        "correct": 1,
+        "reasons": [
+          "利用可能な優先アドレスがあればそちらを選ぶ。",
+          "優先期間は終了していても有効期間は残っている。",
+          "有効期間の終了とは異なる。",
+          "確認中を表す状態はtentativeである。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/ip-address.8.html"
+      },
+      {
+        "number": 56,
+        "category": "ネットワーク構成",
+        "prompt": "Linux端末に複数の経路表がある。送信元アドレスなどに応じてどの表を調べるか、その規則と優先順位を一覧にしたい。",
+        "choices": [
+          "ip route show table main",
+          "ip link show",
+          "ip neigh show",
+          "ip rule show"
+        ],
+        "correct": 3,
+        "reasons": [
+          "主経路表の中身だけを表示する。",
+          "リンクの属性を表示する。",
+          "隣接機器の情報を表示する。",
+          "ポリシールーティングの規則を表示する。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 57,
+        "category": "ネットワーク構成",
+        "prompt": "自社LANの端末で、標準的なEthernetのMTUが1500バイトである。IPv4ヘッダー20バイト、UDPヘッダー8バイトで、追加のヘッダーがない場合、断片化なしで送れるUDPデータの最大長はどれか。",
+        "choices": [
+          "1500バイト",
+          "1472バイト",
+          "1480バイト",
+          "1492バイト"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ヘッダー込みのIPパケットの上限である。",
+          "1500から20と8を差し引く。",
+          "UDPヘッダーの8バイトを含んだ値である。",
+          "IPv4ヘッダーの20バイトを引いていない。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 58,
+        "category": "ネットワーク構成",
+        "prompt": "管理端末の無線LANで、現在接続しているアクセスポイントの識別子や信号強度を確認したい。iwで対象の無線インターフェースに対して使う表示はどれか。",
+        "choices": [
+          "reg get",
+          "list",
+          "event",
+          "link"
+        ],
+        "correct": 3,
+        "reasons": [
+          "無線の規制ドメインを確認する。",
+          "無線機器の対応機能などを表示する。",
+          "発生するイベントを監視するもので現在の接続情報の照会とは異なる。",
+          "現在の接続先や受信信号の状態を確認できる。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 59,
+        "category": "システム保守",
+        "prompt": "バックアップの完了通知だけでは業務再開に必要な時間が分からない。復元にかかる時間と資料の利用可否を確かめる方法はどれか。",
+        "choices": [
+          "隔離した検証先で復元し、所要時間を測って資料の内容を確認する",
+          "バックアップの容量だけを比較する",
+          "保存先の空き容量だけを確認する",
+          "完了通知の到着時刻だけを記録する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "復元手順、所要時間、利用できる状態かをまとめて検証できる。",
+          "復元時の速度や内容は分からない。",
+          "保存余力と復元時間は別の指標である。",
+          "バックアップ終了の時刻から復元時間は測れない。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 60,
+        "category": "システム保守",
+        "prompt": "社内ツールの配布元から、現在のソースに対応する統一diff形式の修正ファイルを入手し、内容もレビューした。この差分を作業用コピーに適用するための専用ツールはどれか。",
+        "choices": [
+          "make",
+          "tar",
+          "patch",
+          "diff"
+        ],
+        "correct": 2,
+        "reasons": [
+          "依存関係に従ってビルド処理を進める。",
+          "複数ファイルを一つのアーカイブにまとめる。",
+          "差分の指示に沿って対象ファイルを更新する。",
+          "二つの版を比較し差分を作る。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
       }
     ]
   }
