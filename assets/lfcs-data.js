@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "書き込みを許すだけでグループ継承は決めない。"
         ],
         "reference": "https://man7.org/linux/man-pages/man7/inode.7.html"
+      },
+      {
+        "number": 61,
+        "category": "運用と配備",
+        "prompt": "4論理CPUのサーバーで、集計サービスにCPUQuota=150%を設定した。他に制限がないとき、CPU時間の上限をどう読むか。",
+        "choices": [
+          "全4個のうち150%なので6個分",
+          "必ず1.5個分を確保する",
+          "特定のCPU一つに固定する",
+          "論理CPU約1.5個分"
+        ],
+        "correct": 3,
+        "reasons": [
+          "全体の容量を基準にした割合ではない。",
+          "上限を設けるだけで最低量は予約しない。",
+          "実行するCPUの番号を指定する設定ではない。",
+          "100%をCPU一つ分として時間を制限する。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/systemd.resource-control.html"
+      },
+      {
+        "number": 62,
+        "category": "運用と配備",
+        "prompt": "手動起動では読める相対パスの帳票テンプレートが、systemdのサービスでは見つからない。プロセスの開始時の作業ディレクトリを確認する項目はどれか。",
+        "choices": [
+          "WorkingDirectory",
+          "User",
+          "StandardOutput",
+          "EnvironmentFile"
+        ],
+        "correct": 0,
+        "reasons": [
+          "相対パスを解釈する起点になる。",
+          "実行するユーザーを指定する。",
+          "標準出力の行き先を指定する。",
+          "環境変数を読み取るファイルを指定する。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html"
+      },
+      {
+        "number": 63,
+        "category": "運用と配備",
+        "prompt": "Dockerで動く集計処理の直近50行だけを一度読みたい。docker logsに付ける指定はどれか。",
+        "choices": [
+          "--since 50m",
+          "--timestamps",
+          "--tail 50",
+          "--follow"
+        ],
+        "correct": 2,
+        "reasons": [
+          "過去50分間が対象で行数は一定しない。",
+          "時刻を付けて表示する。",
+          "末尾から指定した行数を取得する。",
+          "新しい出力も継続して待つ。"
+        ],
+        "reference": "https://docs.docker.com/reference/cli/docker/container/logs/"
+      },
+      {
+        "number": 64,
+        "category": "運用と配備",
+        "prompt": "libvirtで管理する仮想マシンを、今すぐ起動せず次回のホスト起動時に自動で立ち上げる設定にしたい。永続定義済みの仮想マシンに使うvirshの操作はどれか。",
+        "choices": [
+          "start",
+          "autostart",
+          "dominfo",
+          "list"
+        ],
+        "correct": 1,
+        "reasons": [
+          "その場で起動する操作だ。",
+          "ホスト起動に合わせた自動起動を設定する。",
+          "仮想マシンの情報を表示する。",
+          "仮想マシンの一覧を表示する。"
+        ],
+        "reference": "https://libvirt.org/manpages/virsh.html"
+      },
+      {
+        "number": 65,
+        "category": "運用と配備",
+        "prompt": "月次処理と日次処理が同じ親スライスにある。CPUが混み合ったときだけ日次処理に多めに配分し、空いているときには月次処理も余力を使えるようにしたい。どの項目が合うか。",
+        "choices": [
+          "CPUQuota",
+          "CPUWeight",
+          "MemoryHigh",
+          "TasksMax"
+        ],
+        "correct": 1,
+        "reasons": [
+          "CPU時間に上限を設ける。",
+          "競合時の相対的な配分を調整する。",
+          "メモリの使用量に関わる。",
+          "タスク数の上限を決める。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/systemd.resource-control.html"
+      },
+      {
+        "number": 66,
+        "category": "ネットワーク",
+        "prompt": "社内の画像変換サイトで処理時間の差が大きい。同じ重みの配信先のうち、処理中の接続数が最も少ない先をNGINXで優先したい。どの方式か。",
+        "choices": [
+          "ラウンドロビン",
+          "ip_hash",
+          "least_conn",
+          "一台だけを常に使用"
+        ],
+        "correct": 2,
+        "reasons": [
+          "順番に振り分けるため接続数の差を直接見ない。",
+          "接続元IPを基に行き先を選ぶ。",
+          "アクティブな接続数を基に振り分ける。",
+          "複数の配信先の負荷を比較できない。"
+        ],
+        "reference": "https://nginx.org/en/docs/http/load_balancing.html"
+      },
+      {
+        "number": 67,
+        "category": "ネットワーク",
+        "prompt": "NGINXで社内ポータルの特定パスに来たHTTP要求を、別のアプリサーバーへ転送したい。location内で転送先のURLを指定するディレクティブはどれか。",
+        "choices": [
+          "proxy_pass",
+          "proxy_read_timeout",
+          "proxy_buffering",
+          "proxy_set_header"
+        ],
+        "correct": 0,
+        "reasons": [
+          "要求を処理する上流サーバーを指定する。",
+          "上流からの読み取りを待つ時間に関わる。",
+          "応答をバッファにためるかを決める。",
+          "上流へ送るヘッダーを設定する。"
+        ],
+        "reference": "https://nginx.org/en/docs/http/ngx_http_proxy_module.html"
+      },
+      {
+        "number": 68,
+        "category": "ネットワーク",
+        "prompt": "社内アプリの配信先3台の重みを3、1、1とした。すべて正常で重み付きラウンドロビンを使う。長期的に1000件のうち最初の1台へ何件程度が向かうか。",
+        "choices": [
+          "約333件",
+          "300件",
+          "750件",
+          "600件"
+        ],
+        "correct": 3,
+        "reasons": [
+          "全台が同じ重みの場合に近い。",
+          "重み3は30%という意味ではない。",
+          "残り2台の重みを一つしか数えていない。",
+          "重みの合計5のうち3を占めるため約60%だ。"
+        ],
+        "reference": "https://nginx.org/en/docs/http/load_balancing.html"
+      },
+      {
+        "number": 69,
+        "category": "ネットワーク",
+        "prompt": "社内LANでIPv6ルーターから通知される情報をsystemd-networkdが受け入れるか確認したい。Networkセクションのどの項目か。",
+        "choices": [
+          "DNS",
+          "NTP",
+          "IPv6AcceptRA",
+          "Bridge"
+        ],
+        "correct": 2,
+        "reasons": [
+          "名前解決用サーバーを指定する。",
+          "時刻同期先を指定する。",
+          "ルーター広告を受け入れる動作を制御する。",
+          "参加させるブリッジを指定する。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/systemd.network.html"
+      },
+      {
+        "number": 70,
+        "category": "ネットワーク",
+        "prompt": "端末のIPv6アドレスにscope linkと表示された。社内の別拠点との通信を考える際、この表示をどう読むか。",
+        "choices": [
+          "同じリンク内で使うアドレス",
+          "組織の全拠点で一意なアドレス",
+          "端末内だけで使うアドレス",
+          "DNSに登録済みのアドレス"
+        ],
+        "correct": 0,
+        "reasons": [
+          "有効な範囲が接続中のリンクに限られる。",
+          "組織単位の一意性を示していない。",
+          "ホスト内だけならscope hostに相当する。",
+          "スコープから登録状況は分からない。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/ip-address.8.html"
+      },
+      {
+        "number": 71,
+        "category": "ストレージ",
+        "prompt": "ディスクの接続順が変わっても、同じファイルシステムを起動時にマウントしたい。UUIDが重複していないとき、fstabの第1欄に何を書くか。",
+        "choices": [
+          "現在の検出順で付いたデバイス名",
+          "マウント先のディレクトリ名",
+          "ファイルシステムの種類だけ",
+          "UUID=に続けて対象の識別子"
+        ],
+        "correct": 3,
+        "reasons": [
+          "次回も同じ順番とは限らない。",
+          "通常は第2欄に記す。",
+          "同じ種類の別の領域と区別できない。",
+          "検出順で変わり得るデバイス名に依存しない。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man5/fstab.5.html"
+      },
+      {
+        "number": 72,
+        "category": "ストレージ",
+        "prompt": "従来のfsckによる起動時のファイルシステム検査について、fstabで検査対象かどうかや検査順を示す欄はどれか。",
+        "choices": [
+          "第5欄のfs_freq",
+          "第6欄のfs_passno",
+          "第3欄のfs_vfstype",
+          "第2欄のfs_file"
+        ],
+        "correct": 1,
+        "reasons": [
+          "dumpによるバックアップ用の値だ。",
+          "通常はルートに1、ほかの検査対象に2を指定し、0は検査しない。",
+          "ファイルシステムの種類だ。",
+          "マウント先を指定する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man5/fstab.5.html"
+      },
+      {
+        "number": 73,
+        "category": "ストレージ",
+        "prompt": "保守後の確認で、現在のマウント一覧とは別に、起動時の設定ファイルにある項目をfindmntで一覧にしたい。どの指定か。",
+        "choices": [
+          "--fstab",
+          "--kernel",
+          "--tree",
+          "--json"
+        ],
+        "correct": 0,
+        "reasons": [
+          "設定ファイルを情報源にする。",
+          "カーネルが把握するマウント情報を使う。",
+          "階層で表示する指定だ。",
+          "出力形式を変更する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/findmnt.8.html"
+      },
+      {
+        "number": 74,
+        "category": "ストレージ",
+        "prompt": "ディスク交換前に論理セクターと物理セクターのサイズを比較したい。lsblkで入出力の構成情報をまとめて見る指定はどれか。",
+        "choices": [
+          "--fs",
+          "--paths",
+          "--nodeps",
+          "--topology"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ファイルシステムの情報が中心だ。",
+          "デバイス名をフルパスで表示する。",
+          "依存するデバイスを表示対象から外す。",
+          "論理・物理セクターサイズなどを表示する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/lsblk.8.html"
+      },
+      {
+        "number": 75,
+        "category": "基本コマンド",
+        "prompt": "社内サイトの公開証明書が今から7日以内に期限を迎えるか、openssl x509の終了ステータスで判定したい。どれを使うか。",
+        "choices": [
+          "-checkend 7",
+          "-checkend 604800",
+          "-enddate",
+          "-subject"
+        ],
+        "correct": 1,
+        "reasons": [
+          "判定するのは7秒以内だ。",
+          "7日間を秒に直した値で、期間内に期限を迎えると非ゼロになる。",
+          "終了日時を表示するだけで7日以内かは判定しない。",
+          "証明書の主体を表示する。"
+        ],
+        "reference": "https://docs.openssl.org/3.0/man1/openssl-x509/"
+      },
+      {
+        "number": 76,
+        "category": "基本コマンド",
+        "prompt": "週末に何度か再起動したサーバーで、保存済みの各起動のIDと記録の開始・終了時刻を一覧にしたい。journalctlのどの指定か。",
+        "choices": [
+          "--disk-usage",
+          "--reverse",
+          "--list-boots",
+          "--follow"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ジャーナルの使用容量を表示する。",
+          "ログの表示順を逆にする。",
+          "記録が残っている起動ごとの範囲を確認できる。",
+          "新しく届くログの表示を続ける。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/journalctl.html"
+      },
+      {
+        "number": 77,
+        "category": "基本コマンド",
+        "prompt": "手順書の編集前に、現在のGitブランチ名だけを表示したい。通常のブランチをチェックアウトしている。git branchに付ける指定はどれか。",
+        "choices": [
+          "--all",
+          "--remotes",
+          "--show-current",
+          "--verbose"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ローカルとリモート追跡ブランチを一覧にする。",
+          "リモート追跡ブランチを表示する。",
+          "現在のブランチ名を出力する。",
+          "コミット情報などを加えて表示する。"
+        ],
+        "reference": "https://git-scm.com/docs/git-branch"
+      },
+      {
+        "number": 78,
+        "category": "基本コマンド",
+        "prompt": "自動点検でサービスのMainPIDの値だけを取得したい。systemctl showにプロパティ名を指定した後、項目名を省くオプションはどれか。",
+        "choices": [
+          "--all",
+          "--no-pager",
+          "--no-legend",
+          "--value"
+        ],
+        "correct": 3,
+        "reasons": [
+          "空のプロパティなども表示対象にする。",
+          "ページャーを使わず表示する。",
+          "一覧の見出しなどを省く指定だ。",
+          "プロパティ名と等号を省いて値を表示する。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/systemctl.html"
+      },
+      {
+        "number": 79,
+        "category": "ユーザーとグループ",
+        "prompt": "通常ファイルのアクセスACLで、所有者ではない担当者の名前付きユーザー項目が読み書き可、マスクが読み取りのみになっている。担当者の実効権限はどれか。",
+        "choices": [
+          "読み取りのみ",
+          "読み書き両方",
+          "書き込みのみ",
+          "権限なし"
+        ],
+        "correct": 0,
+        "reasons": [
+          "名前付きユーザーの権限はマスクとの共通部分になる。",
+          "書き込みはマスクに含まれない。",
+          "読み取りは両方の項目で許されている。",
+          "共通している読み取りが残る。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man5/acl.5.html"
+      },
+      {
+        "number": 80,
+        "category": "ユーザーとグループ",
+        "prompt": "共有ディレクトリの下に今後作られるファイルへ、チーム用の初期アクセス権を継承させたい。作成時に要求される権限の範囲で使うのはどれか。",
+        "choices": [
+          "親のアクセスACLだけ",
+          "親ディレクトリのデフォルトACL",
+          "既存ファイルのアクセスACL",
+          "親ディレクトリの更新日時"
+        ],
+        "correct": 1,
+        "reasons": [
+          "親ディレクトリ自体へのアクセスを決める。",
+          "新規オブジェクトのアクセスACLを決める基になる。",
+          "ほかの新規ファイルのひな型にはならない。",
+          "継承する権限を記録する項目ではない。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man5/acl.5.html"
       }
     ]
   }
