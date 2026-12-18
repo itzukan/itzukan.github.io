@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "永続領域の確保に使う。"
         ],
         "reference": "https://kubernetes.io/docs/concepts/services-networking/ingress/"
+      },
+      {
+        "number": 61,
+        "category": "ストレージ",
+        "prompt": "写真の変換中にemptyDirへ途中結果を書いた。同じPodのまま変換コンテナだけが再起動した。ファイルの扱いはどうなるか。",
+        "choices": [
+          "再起動後も残る",
+          "再起動時に消える",
+          "別Podにも自動で複製される",
+          "Podを削除しても永久に残る"
+        ],
+        "correct": 0,
+        "reasons": [
+          "emptyDirの寿命はPodに結び付く。",
+          "コンテナ単体の再起動では消去されない。",
+          "別Podには独立した領域が用意される。",
+          "Podがノードから取り除かれるとデータは消える。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/storage/volumes/"
+      },
+      {
+        "number": 62,
+        "category": "サービスとネットワーク",
+        "prompt": "通常のクラスタDNS設定で、shop名前空間のPodからwarehouse名前空間のService「stock」を指定したい。どの短い名前が適切か。",
+        "choices": [
+          "stock.shop",
+          "warehouse.stock",
+          "stock.warehouse",
+          "stock"
+        ],
+        "correct": 2,
+        "reasons": [
+          "shop内の同名サービスを指す。",
+          "サービス名と名前空間が逆だ。",
+          "サービス名の後に対象の名前空間を付ける。",
+          "単独名では通常は自分の名前空間を探す。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/"
+      },
+      {
+        "number": 63,
+        "category": "ワークロードとスケジューリング",
+        "prompt": "夜間集計の通常のJobで、Podが失敗し続けたときの再試行回数に上限を設けたい。どの項目を使うか。",
+        "choices": [
+          "parallelism",
+          "backoffLimit",
+          "completions",
+          "activeDeadlineSeconds"
+        ],
+        "correct": 1,
+        "reasons": [
+          "同時実行するPod数を制御する。",
+          "失敗時の再試行の上限を定める。",
+          "必要な正常完了数を指定する。",
+          "回数ではなく実行時間を制限する。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/job/"
+      },
+      {
+        "number": 64,
+        "category": "クラスタ構成・導入・設定",
+        "prompt": "社内の申請票を新しい種類のリソースとしてKubernetes APIに登録したい。集約APIサーバーを別途開発せずに型を定義する仕組みはどれか。",
+        "choices": [
+          "ConfigMap",
+          "Deployment",
+          "Service",
+          "CustomResourceDefinition"
+        ],
+        "correct": 3,
+        "reasons": [
+          "既存の型で設定を保存する。",
+          "アプリの配備を管理する。",
+          "通信の入口を定める。",
+          "新しいリソースの名前やスキーマを宣言できる。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/"
+      },
+      {
+        "number": 65,
+        "category": "クラスタ構成・導入・設定",
+        "prompt": "運用端末で検証環境と本番環境を使い分ける。kubeconfigのコンテキストにまとめて指定できる組み合わせはどれか。",
+        "choices": [
+          "ノード・Pod・コンテナ",
+          "クラスタ・ユーザー・名前空間",
+          "Service・ポート・プロトコル",
+          "イメージ・タグ・ダイジェスト"
+        ],
+        "correct": 1,
+        "reasons": [
+          "稼働中の処理の階層だ。",
+          "接続先、使用する主体、既定の区画を組にできる。",
+          "通信経路の設定だ。",
+          "配備する成果物を識別する情報だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/"
+      },
+      {
+        "number": 66,
+        "category": "クラスタ構成・導入・設定",
+        "prompt": "棚卸しアプリだけに必要な閲覧権限を付けたい。人のアカウントと区別してPodに割り当てる専用の主体はどれか。",
+        "choices": [
+          "ServiceAccount",
+          "Role",
+          "Secret",
+          "Service"
+        ],
+        "correct": 0,
+        "reasons": [
+          "アプリ用の識別主体に必要な権限だけを結び付けられる。",
+          "許可する操作の定義で実行主体ではない。",
+          "機密データの保管に使う。",
+          "Podへの通信を仲介する。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/security/service-accounts/"
+      },
+      {
+        "number": 67,
+        "category": "クラスタ構成・導入・設定",
+        "prompt": "名前空間内で、新規コンテナのCPU要求が未指定なら既定値を補いたい。どれを設定するか。",
+        "choices": [
+          "ResourceQuotaの合計上限",
+          "Deploymentのreplicas",
+          "LimitRangeのdefaultRequest",
+          "PodのpriorityClassName"
+        ],
+        "correct": 2,
+        "reasons": [
+          "区画全体の消費枠を制限する。",
+          "Podの希望数を指定する。",
+          "作成時に省略された要求量を補える。",
+          "配置の優先度を指定する。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/policy/limit-range/"
+      },
+      {
+        "number": 68,
+        "category": "クラスタ構成・導入・設定",
+        "prompt": "保守チームがリソースに長い作業メモと管理画面のURLを残す。検索用セレクターには使わない。どこに置くのが適切か。",
+        "choices": [
+          "メタデータのアノテーション",
+          "メタデータのラベル",
+          "リソース名",
+          "UID"
+        ],
+        "correct": 0,
+        "reasons": [
+          "選択に使わない付加情報を記録できる。",
+          "選択に使う短い値向けでURLの記号にも制限がある。",
+          "対象そのものを識別する値だ。",
+          "システムが付与する固有識別子だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/"
+      },
+      {
+        "number": 69,
+        "category": "ワークロードとスケジューリング",
+        "prompt": "希望数7のDeploymentでローリング更新中のmaxUnavailableを25%にした。端数処理を含め、更新設定上の利用不可の許容数は何個か。",
+        "choices": [
+          "2個",
+          "6個",
+          "7個",
+          "1個"
+        ],
+        "correct": 3,
+        "reasons": [
+          "切り上げは割合指定のmaxSurgeで使う。",
+          "設定上確保したい利用可能数だ。",
+          "希望する総数だ。",
+          "7の25%は1.75で、この項目は切り捨てる。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+      },
+      {
+        "number": 70,
+        "category": "ワークロードとスケジューリング",
+        "prompt": "ノード選択の必須条件に二つのnodeSelectorTermsがあり、一つ目は東地区かつSSD、二つ目は西地区かつGPUを要求する。東地区のSSD搭載ノードにGPUはない。この条件だけならどうなるか。",
+        "choices": [
+          "二つの組を同時に満たせず候補外",
+          "最後の組だけが有効で候補外",
+          "一つ目を満たすので候補になる",
+          "優先度の加点だけに使われる"
+        ],
+        "correct": 2,
+        "reasons": [
+          "組どうしはANDではない。",
+          "後の組が前の組を上書きしない。",
+          "条件の組どうしはOR、組の中の式どうしはANDだ。",
+          "必須条件なので候補の絞り込みに使う。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/"
+      },
+      {
+        "number": 71,
+        "category": "サービスとネットワーク",
+        "prompt": "外部の在庫システムを、セレクターなしのServiceと手動管理のEndpointSliceで表す。どのラベル値で対応付けるか。",
+        "choices": [
+          "appに担当部署名",
+          "kubernetes.io/service-nameにService名",
+          "kubernetes.io/hostnameにホスト名",
+          "endpointslice.kubernetes.io/managed-byに管理ツール名"
+        ],
+        "correct": 1,
+        "reasons": [
+          "分類用の任意ラベルだ。",
+          "同じ名前空間の対象Serviceに関連付ける。",
+          "ノードの識別に使われる。",
+          "管理者を示す情報で宛先の指定ではない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/service/"
+      },
+      {
+        "number": 72,
+        "category": "サービスとネットワーク",
+        "prompt": "Ingressにホスト名とパスの規則が複数ある。どの規則にも一致しない要求を共通案内ページへ送る宛先を、そのIngressに明示したい。何を指定するか。",
+        "choices": [
+          "ingressClassName",
+          "tlsのsecretName",
+          "各パスのpathType",
+          "defaultBackend"
+        ],
+        "correct": 3,
+        "reasons": [
+          "担当するクラスを示す。",
+          "証明書などを収めたSecretを指定する。",
+          "個別のパスの照合方法を決める。",
+          "一致しない要求の転送先を指定できる。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/ingress/"
+      },
+      {
+        "number": 73,
+        "category": "サービスとネットワーク",
+        "prompt": "一つのServiceに接続先が増え、同じService名を示すEndpointSliceが複数見つかった。接続先全体を把握するにはどう集計するか。",
+        "choices": [
+          "関連する全スライスを合わせて重複を除く",
+          "最も新しい一つだけ読む",
+          "最も件数の多い一つを読む",
+          "スライスの個数を接続先の数とする"
+        ],
+        "correct": 0,
+        "reasons": [
+          "接続先が分割され、更新途中に重複することもある。",
+          "他のスライスにも有効な接続先がある。",
+          "最大のスライスが全件を含む保証はない。",
+          "一つに複数の接続先が入る。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/"
+      },
+      {
+        "number": 74,
+        "category": "ストレージ",
+        "prompt": "利用中のPodが参照しているPVCに削除申請が出た。使用中の保護機能が働くと、要求オブジェクトはどうなるか。",
+        "choices": [
+          "すぐに別のPVCへ置き換わる",
+          "自動でPodが別ノードへ移る",
+          "使用が終わるまで削除完了を待つ",
+          "回収方針が必ずRetainになる"
+        ],
+        "correct": 2,
+        "reasons": [
+          "保護機能は代替領域を作成しない。",
+          "保護の対象は削除処理だ。",
+          "使用中のPVCは保護され、削除処理が保留される。",
+          "PVの回収方針とは別の仕組みだ。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/"
+      },
+      {
+        "number": 75,
+        "category": "トラブルシューティング",
+        "prompt": "設定をConfigMapから環境変数として渡している。ConfigMapを更新しても稼働中の値が古い。新しい値で動かすには何を計画するか。",
+        "choices": [
+          "DNSの更新待ち",
+          "新しいPodへの計画的な入れ替え",
+          "Serviceの再作成",
+          "ファイルの再読込だけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "名前解決は環境変数を書き換えない。",
+          "環境変数は起動時に設定されるため、新しいPodで取り込む。",
+          "通信先を変更しても実行環境は変わらない。",
+          "今回はファイルとして渡していない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/configuration/configmap/"
+      },
+      {
+        "number": 76,
+        "category": "トラブルシューティング",
+        "prompt": "監視画面でノードのReadyがFalseではなくUnknownになった。まず何を調べるか。",
+        "choices": [
+          "ノードからの状態通知が途絶えていないか",
+          "Podの名前が長すぎないか",
+          "Serviceの番号が重複していないか",
+          "Jobの完了数が多すぎないか"
+        ],
+        "correct": 0,
+        "reasons": [
+          "所定の猶予期間内に通知がないと状態を判断できない。",
+          "命名規則の問題は通常作成時に現れる。",
+          "通信設定からノードの生存通知は判断できない。",
+          "完了数はノードの応答状態を示さない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/architecture/nodes/"
+      },
+      {
+        "number": 77,
+        "category": "トラブルシューティング",
+        "prompt": "同じタグのイメージを更新した後、ノードごとに起動したアプリの版が違う。取得方針はIfNotPresentだ。まず何を確認するか。",
+        "choices": [
+          "Podの表示順",
+          "Serviceの接続維持設定",
+          "ボリュームの回収方針",
+          "各ノードで再利用されたイメージの実体"
+        ],
+        "correct": 3,
+        "reasons": [
+          "順番は起動する版を決めない。",
+          "転送先を左右するが起動済みの版は変更しない。",
+          "使用後のストレージの扱いだ。",
+          "ローカルに存在すると取得を省くため、タグが同じでも実体が違い得る。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/containers/images/"
+      },
+      {
+        "number": 78,
+        "category": "トラブルシューティング",
+        "prompt": "配備の更新を一時停止したままテンプレートを数回編集した。既存Podが旧版のままのとき、最初に見る設定はどれか。",
+        "choices": [
+          "Serviceのtype",
+          "PodのDNS設定",
+          "Deploymentのpaused",
+          "ジョブの再試行上限"
+        ],
+        "correct": 2,
+        "reasons": [
+          "公開方式は更新の開始条件ではない。",
+          "名前解決の方法を決める。",
+          "一時停止中の変更は再開まで展開されない。",
+          "Deploymentの更新には適用されない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+      },
+      {
+        "number": 79,
+        "category": "トラブルシューティング",
+        "prompt": "名前空間内でコンテナのメモリ上限を最大1Giに制限している。2Giの上限を明記したPodの作成が拒否された。確認すべき項目はどれか。",
+        "choices": [
+          "ノードの実際の空き容量だけ",
+          "LimitRangeのコンテナ単位の最大値",
+          "Serviceの対象ラベル",
+          "Podの起動ログ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "空きが多くても作成時の制限は別に働く。",
+          "明示した上限も許容範囲の検査対象になる。",
+          "通信先の選択に使う。",
+          "作成段階で拒否されたため起動していない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/policy/limit-range/"
+      },
+      {
+        "number": 80,
+        "category": "トラブルシューティング",
+        "prompt": "集計Jobが再試行上限に達する前にDeadlineExceededで失敗した。実行時間を制限するどの値を確認するか。",
+        "choices": [
+          "completions",
+          "parallelism",
+          "ttlSecondsAfterFinished",
+          "JobのactiveDeadlineSeconds"
+        ],
+        "correct": 3,
+        "reasons": [
+          "成功を必要とする回数だ。",
+          "並列に動かす数だ。",
+          "終了したJobを片付けるまでの時間だ。",
+          "時間制限は再試行回数が残っていても優先される。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/job/"
       }
     ]
   }
