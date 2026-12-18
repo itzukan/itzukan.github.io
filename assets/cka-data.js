@@ -380,6 +380,386 @@ window.itzukanIpaEditions = {
           "所属先を表す。"
         ],
         "reference": "https://kubernetes.io/docs/concepts/architecture/leases/"
+      },
+      {
+        "number": 21,
+        "category": "クラスタ構成・導入・設定",
+        "prompt": "管理画面でDeploymentの変更を申請した。コントロールプレーンでAPIの窓口になるのはどれか。",
+        "choices": [
+          "kubelet",
+          "etcd",
+          "kube-apiserver",
+          "kube-scheduler"
+        ],
+        "correct": 2,
+        "reasons": [
+          "各ノードでコンテナの稼働を管理する。",
+          "クラスタの状態を保存する。",
+          "Kubernetes APIを公開して要求を受ける。",
+          "未配置のPodにノードを選ぶ。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/overview/components/"
+      },
+      {
+        "number": 22,
+        "category": "クラスタ構成・導入・設定",
+        "prompt": "開発用の名前空間だけに効く、Podの一覧取得用の権限定義を作る。利用者との対応付けは別途行う。どれを作るか。",
+        "choices": [
+          "Role",
+          "RoleBinding",
+          "ServiceAccount",
+          "Namespace"
+        ],
+        "correct": 0,
+        "reasons": [
+          "名前空間内で許す操作を定義できる。",
+          "定義した権限と主体を結び付ける。",
+          "処理の実行主体となる。",
+          "対象の区画を定めるが操作は定義しない。"
+        ],
+        "reference": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/"
+      },
+      {
+        "number": 23,
+        "category": "クラスタ構成・導入・設定",
+        "prompt": "担当者に名前を指定したConfigMap一件の読み取りだけを許す。resourceNamesで対象を限定した上で選ぶ動詞はどれか。",
+        "choices": [
+          "list",
+          "watch",
+          "patch",
+          "get"
+        ],
+        "correct": 3,
+        "reasons": [
+          "一覧の取得に使う。",
+          "変更の継続監視に使う。",
+          "内容の一部を更新する。",
+          "指定した一件を取得する。"
+        ],
+        "reference": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/"
+      },
+      {
+        "number": 24,
+        "category": "クラスタ構成・導入・設定",
+        "prompt": "kubeadmの高可用構成で、etcdのホストをコントロールプレーンのマシンと分離したい。どの構成を選ぶか。",
+        "choices": [
+          "積み重ね型etcd構成",
+          "外部etcd構成",
+          "APIの負荷分散だけ",
+          "ワーカーノードの増設だけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "各制御ノードにetcdも置く。",
+          "専用ホストにetcdクラスタを置ける。",
+          "APIの入口をまとめても保存先は移らない。",
+          "アプリの配置先を増やす変更だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/high-availability/"
+      },
+      {
+        "number": 25,
+        "category": "クラスタ構成・導入・設定",
+        "prompt": "クラスタの制御ループを調べている。標準のノードコントローラーなどをまとめて実行するコンポーネントはどれか。",
+        "choices": [
+          "kube-proxy",
+          "kube-controller-manager",
+          "kube-scheduler",
+          "コンテナランタイム"
+        ],
+        "correct": 1,
+        "reasons": [
+          "Serviceの通信処理を担う。",
+          "複数の組み込みコントローラーを動かす。",
+          "配置先を選定する。",
+          "コンテナを実行する。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/overview/components/"
+      },
+      {
+        "number": 26,
+        "category": "ワークロードとスケジューリング",
+        "prompt": "希望数8のDeploymentでmaxSurgeを25%にした。終了処理中のPodを除き、更新中に希望数を超えて追加できる上限は何個か。",
+        "choices": [
+          "6個",
+          "8個",
+          "10個",
+          "2個"
+        ],
+        "correct": 3,
+        "reasons": [
+          "8から2を引いた値だ。",
+          "希望数そのものだ。",
+          "追加枠を含む総数の上限だ。",
+          "8の25%は2で、追加枠を表す。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+      },
+      {
+        "number": 27,
+        "category": "ワークロードとスケジューリング",
+        "prompt": "Deploymentで新しいリビジョンを作る変更はどれか。",
+        "choices": [
+          "Podテンプレートのイメージを変更",
+          "希望レプリカ数だけ変更",
+          "Deployment本体の注釈だけ変更",
+          "Serviceのポートだけ変更"
+        ],
+        "correct": 0,
+        "reasons": [
+          "テンプレートが変わりロールアウトが始まる。",
+          "現在の構成の規模を変える。",
+          "通常の管理メモはPodテンプレートに入らない。",
+          "別リソースの通信設定だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+      },
+      {
+        "number": 28,
+        "category": "ワークロードとスケジューリング",
+        "prompt": "既存PodのCPU要求を差し引いた残りが700mのノードに、要求600m、上限1の単一コンテナPodを置きたい。他の制約がなければどう判断されるか。",
+        "choices": [
+          "上限が残りを超え候補外になる",
+          "要求と上限の合計が必要になる",
+          "要求が収まるので配置候補になる",
+          "実使用量の測定まで保留される"
+        ],
+        "correct": 2,
+        "reasons": [
+          "上限1を予約する計算ではない。",
+          "二つを足して予約しない。",
+          "配置判定では600mを残りと比べる。",
+          "配置前に要求量で判断できる。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/"
+      },
+      {
+        "number": 29,
+        "category": "サービスとネットワーク",
+        "prompt": "社内の外部データベース名をServiceの別名で参照したい。DNSでCNAMEを返す種類はどれか。",
+        "choices": [
+          "NodePort",
+          "LoadBalancer",
+          "通常のClusterIP",
+          "ExternalName"
+        ],
+        "correct": 3,
+        "reasons": [
+          "各ノードのポートで公開する。",
+          "負荷分散の仕組みと連携する。",
+          "仮想IPを割り当てる。",
+          "指定したDNS名への別名を返す。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/service/"
+      },
+      {
+        "number": 30,
+        "category": "サービスとネットワーク",
+        "prompt": "一つのServiceでTCPの443番と8443番を公開する。ポート定義を区別するために必要なのはどれか。",
+        "choices": [
+          "両方に同じ名前を付ける",
+          "別々の名前空間を作る",
+          "各ポートに異なる名前を付ける",
+          "一方をUDPに変える"
+        ],
+        "correct": 2,
+        "reasons": [
+          "定義を区別できない。",
+          "一つのServiceは一つの名前空間に属する。",
+          "複数ポートでは名前で識別できるようにする。",
+          "別の通信方式に変える必要はない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/service/"
+      },
+      {
+        "number": 31,
+        "category": "サービスとネットワーク",
+        "prompt": "Ingressコントローラー導入済みの環境で、同じホストの注文画面と在庫画面をURLのパスで別Serviceへ送る。どこに対応を書くか。",
+        "choices": [
+          "IngressのHTTPパスとバックエンド",
+          "Podの環境変数",
+          "Serviceのセレクター",
+          "DNSのAレコード"
+        ],
+        "correct": 0,
+        "reasons": [
+          "パスごとに宛先のServiceを指定する。",
+          "アプリへ値を渡す設定だ。",
+          "ラベルからPodを選ぶ。",
+          "ホスト名とIPを対応付ける。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/ingress/"
+      },
+      {
+        "number": 32,
+        "category": "サービスとネットワーク",
+        "prompt": "セレクター付きのヘッドレスServiceを使う。準備済みのPodが3個あり、すべてIPv4だけを持つ。通常のDNSのA応答で得たいものはどれか。",
+        "choices": [
+          "単一のService仮想IP",
+          "各PodのIPアドレス",
+          "全ノードの管理用IP",
+          "各Podのポート番号"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ヘッドレスでは割り当てない。",
+          "仮想IPを介さず対象Podのアドレス集合を返す。",
+          "対象はノードではなくPodだ。",
+          "AレコードはIPv4アドレスを返す。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/"
+      },
+      {
+        "number": 33,
+        "category": "ストレージ",
+        "prompt": "同じノード上の複数Podが一つのボリュームを読み書きする。ReadWriteOnceの制限単位は何か。",
+        "choices": [
+          "ノード",
+          "Pod",
+          "コンテナ",
+          "ファイル"
+        ],
+        "correct": 0,
+        "reasons": [
+          "単一ノードからの読み書きを意味する。",
+          "単一Podに絞るモードはReadWriteOncePodだ。",
+          "コンテナ数の上限を指定しない。",
+          "ファイルごとの排他制御ではない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/"
+      },
+      {
+        "number": 34,
+        "category": "ストレージ",
+        "prompt": "動的に確保した領域を、対応ドライバーで後から拡張したい。StorageClassで確認する項目はどれか。",
+        "choices": [
+          "reclaimPolicy",
+          "volumeBindingMode",
+          "allowVolumeExpansion",
+          "mountOptions"
+        ],
+        "correct": 2,
+        "reasons": [
+          "利用終了後の領域の扱いを決める。",
+          "確保やバインドの時期を決める。",
+          "拡張を許す設定で、ドライバー側の対応も必要だ。",
+          "マウント時のオプションを渡す。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/storage/storage-classes/"
+      },
+      {
+        "number": 35,
+        "category": "トラブルシューティング",
+        "prompt": "同じPodでコンテナが一度再起動した。ノードに直前のログが残っている。終了直前のアプリの出力を読むにはどれを選ぶか。",
+        "choices": [
+          "現在の起動分だけのログ",
+          "同じコンテナの前回インスタンスのログ",
+          "Serviceの定義",
+          "ノードの容量情報"
+        ],
+        "correct": 1,
+        "reasons": [
+          "再起動後の記録になる。",
+          "再起動前の標準出力や標準エラーを確認できる。",
+          "通信先の設定しか分からない。",
+          "アプリの出力は含まない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/cluster-administration/logging/"
+      },
+      {
+        "number": 36,
+        "category": "トラブルシューティング",
+        "prompt": "アプリは稼働中だが、依存先の準備が終わるまで通常のServiceの配信先から外れている。再起動せず受付可否を判定する検査はどれか。",
+        "choices": [
+          "livenessProbe",
+          "startupProbe",
+          "CPUの上限",
+          "readinessProbe"
+        ],
+        "correct": 3,
+        "reasons": [
+          "失敗が続くと再起動の対象になる。",
+          "起動完了までの初期検査だ。",
+          "使える計算資源を制限する。",
+          "失敗中は準備未完了として扱う。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/pods/probes/"
+      },
+      {
+        "number": 37,
+        "category": "トラブルシューティング",
+        "prompt": "初期処理に数分かかるアプリで、起動中だけ生存確認の開始を待たせたい。起動成功直後に通常の検査へ移る仕組みはどれか。",
+        "choices": [
+          "readinessProbeだけ",
+          "終了猶予時間",
+          "再起動回数の記録",
+          "startupProbe"
+        ],
+        "correct": 3,
+        "reasons": [
+          "受付可否を変えても生存確認は止まらない。",
+          "停止時の待ち時間だ。",
+          "結果の記録で検査開始は制御しない。",
+          "成功するまで生存確認と準備確認を待たせる。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/pods/probes/"
+      },
+      {
+        "number": 38,
+        "category": "トラブルシューティング",
+        "prompt": "メモリ上限のあるコンテナが再起動した。直前の終了理由がOOMKilledだった。まず何と何を突き合わせるか。",
+        "choices": [
+          "CPU要求量と仮想コア数",
+          "終了付近のメモリ使用量と上限",
+          "Service名とDNS応答",
+          "希望数と更新中の台数"
+        ],
+        "correct": 1,
+        "reasons": [
+          "配置の余裕は分かるがメモリ不足を説明できない。",
+          "メモリ不足に関する終了なので、上限到達やノードの状況を調べる。",
+          "名前解決の調査だ。",
+          "配備の進み具合を見る指標だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/"
+      },
+      {
+        "number": 39,
+        "category": "トラブルシューティング",
+        "prompt": "PodのフェーズはRunningだが、あるコンテナの前回の終了コードを知りたい。どこを見るか。",
+        "choices": [
+          "Podのフェーズだけ",
+          "ノードのReady条件",
+          "対象コンテナの直前の終了状態",
+          "Podのラベル"
+        ],
+        "correct": 2,
+        "reasons": [
+          "Pod全体の大まかな状態しか示さない。",
+          "ノードの健全性を表す。",
+          "終了した実行のコードを確認できる。",
+          "分類用の情報だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/"
+      },
+      {
+        "number": 40,
+        "category": "トラブルシューティング",
+        "prompt": "更新が止まったDeploymentで、進捗期限の超過を確認した。理由がProgressDeadlineExceededの場合、標準のDeploymentコントローラーの動作はどれか。",
+        "choices": [
+          "進捗の失敗を状態に記録する",
+          "必ず旧版に自動で戻す",
+          "希望数を自動でゼロにする",
+          "期限を自動で倍にする"
+        ],
+        "correct": 0,
+        "reasons": [
+          "期限超過を通知する状態になり、対処は管理者などが判断する。",
+          "期限超過だけで自動復元しない。",
+          "失敗の報告は縮退の指示ではない。",
+          "設定値の延長は行わない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
       }
     ]
   }
