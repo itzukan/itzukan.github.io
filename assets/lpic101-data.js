@@ -1520,6 +1520,386 @@ window.itzukanIpaEditions = {
           "配下の各ファイルの使用量も表示する。"
         ],
         "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+      },
+      {
+        "number": 81,
+        "category": "システムアーキテクチャ",
+        "prompt": "研修機のUSBバスごとに、接続した機器のベンダーIDと製品IDを一覧で照合したい。",
+        "choices": [
+          "lspci",
+          "lsblk",
+          "lsmod",
+          "lsusb"
+        ],
+        "correct": 3,
+        "reasons": [
+          "PCIバス上の機器を調べる。",
+          "ブロックデバイスが対象でマウスなどは含まない。",
+          "カーネルモジュールを列挙する。",
+          "USBバスと機器のIDを表示する。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 82,
+        "category": "システムアーキテクチャ",
+        "prompt": "従来のSysV initを使う機器で、直前と現在のランレベルを順に調べるコマンドはどれか。",
+        "choices": [
+          "runlevel",
+          "uptime",
+          "uname",
+          "whoami"
+        ],
+        "correct": 0,
+        "reasons": [
+          "前回と現在のランレベルを表示する。",
+          "稼働時間や負荷を示す。",
+          "カーネルや機種の情報を示す。",
+          "現在の実効ユーザー名を示す。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 83,
+        "category": "Linuxのインストールとパッケージ管理",
+        "prompt": "従来のMBR形式のディスクに基本パーティションを3個作成済み。残る1枠を使い、さらに2個の論理パーティションを置くには何を作るか。",
+        "choices": [
+          "スワップファイル",
+          "マウントポイント",
+          "拡張パーティション",
+          "通常の基本パーティション"
+        ],
+        "correct": 2,
+        "reasons": [
+          "仮想メモリ用のファイルで区画を増やさない。",
+          "ファイルシステムを接続するディレクトリを用意するだけである。",
+          "一つの枠で複数の論理パーティションを収容する。",
+          "最後の枠を使い、論理パーティションの入れ物にならない。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 84,
+        "category": "Linuxのインストールとパッケージ管理",
+        "prompt": "Debian系の作業端末で、導入済みパッケージに含まれるファイルのパスをパッケージ名から列挙したい。dpkgのどのオプションを使うか。",
+        "choices": [
+          "-l",
+          "-L",
+          "-S",
+          "-s"
+        ],
+        "correct": 1,
+        "reasons": [
+          "パッケージを一覧表示する。",
+          "指定パッケージが配置したパスを一覧にする。",
+          "パスのパターンから所有パッケージを逆引きする。",
+          "状態や版などの情報を表示する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man1/dpkg.1.html"
+      },
+      {
+        "number": 85,
+        "category": "Linuxのインストールとパッケージ管理",
+        "prompt": "従来のYUMで配布元の設定を棚卸しする。既定で有効なリポジトリを一覧にするサブコマンドはどれか。",
+        "choices": [
+          "info",
+          "provides",
+          "repolist",
+          "search"
+        ],
+        "correct": 2,
+        "reasons": [
+          "パッケージの詳細を示す。",
+          "ファイルや機能を提供するパッケージを探す。",
+          "有効なリポジトリの識別子や名称を示す。",
+          "語句からパッケージを探す。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 86,
+        "category": "Linuxのインストールとパッケージ管理",
+        "prompt": "同じひな型から複数のLinux仮想マシンを用意する。各ゲストのネットワーク機器を同じ仮想LANで識別するため、仮想NICごとに異なる値を割り当てる項目はどれか。",
+        "choices": [
+          "サブネットマスク",
+          "既定ゲートウェイ",
+          "DNSサーバーのアドレス",
+          "MACアドレス"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ネットワークの範囲を示し複数台で共有できる。",
+          "外部への中継先は複数台で共通にできる。",
+          "名前解決の問い合わせ先は共有できる。",
+          "同じリンク上で各インターフェースを識別する。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 87,
+        "category": "GNUとUnixのコマンド",
+        "prompt": "二つの整列済みの会員番号一覧で、両方にある行だけを抽出したい。各一覧内の重複はなく照合順序も同じとする。",
+        "choices": [
+          "paste",
+          "comm -12",
+          "comm -23",
+          "comm -13"
+        ],
+        "correct": 1,
+        "reasons": [
+          "一致に関係なく同じ行番号の内容を並べる。",
+          "第1・第2列を抑えて共通行の第3列を残す。",
+          "最初の一覧だけにある行を残す。",
+          "二つ目の一覧だけにある行を残す。"
+        ],
+        "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+      },
+      {
+        "number": 88,
+        "category": "GNUとUnixのコマンド",
+        "prompt": "日報は1行1件で各行末に改行がある。GNU wcで件数だけを集計するオプションはどれか。",
+        "choices": [
+          "-l",
+          "-w",
+          "-c",
+          "-m"
+        ],
+        "correct": 0,
+        "reasons": [
+          "改行の数がこの日報の件数になる。",
+          "空白で区切られた単語を数える。",
+          "バイト数を数える。",
+          "文字数を数える。"
+        ],
+        "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+      },
+      {
+        "number": 89,
+        "category": "GNUとUnixのコマンド",
+        "prompt": "受付記録の各行の末尾にある余分な空白を調べるため、GNU catでタブを可視化し、行末にも印を付けたい。",
+        "choices": [
+          "-A",
+          "-n",
+          "-s",
+          "-b"
+        ],
+        "correct": 0,
+        "reasons": [
+          "タブと行末を含む非表示文字を可視化する。",
+          "行番号を付けるだけである。",
+          "連続する空行をまとめる。",
+          "空でない行に番号を付ける。"
+        ],
+        "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+      },
+      {
+        "number": 90,
+        "category": "GNUとUnixのコマンド",
+        "prompt": "Bashの作業用ディレクトリで、ファイル名の先頭がday、続く部分がちょうど1文字、末尾が.txtのものを選ぶパターンはどれか。",
+        "choices": [
+          "day*.txt",
+          "day??.txt",
+          "day[0-9].txt",
+          "day?.txt"
+        ],
+        "correct": 3,
+        "reasons": [
+          "星印は空文字や複数文字にも一致する。",
+          "中間の文字を2文字要求する。",
+          "数字以外の1文字を選べない。",
+          "疑問符は任意の1文字に一致する。"
+        ],
+        "reference": "https://www.gnu.org/software/bash/manual/bash.html"
+      },
+      {
+        "number": 91,
+        "category": "GNUとUnixのコマンド",
+        "prompt": "集計結果をパイプでページャーに渡す。長い出力を端末で前後にスクロールしながら読みたい。",
+        "choices": [
+          "tac",
+          "split",
+          "less",
+          "head"
+        ],
+        "correct": 2,
+        "reasons": [
+          "行を逆順に出力する。",
+          "複数のファイルに分割する。",
+          "対話的にページを前後して読める。",
+          "先頭の指定範囲を出力する。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 92,
+        "category": "GNUとUnixのコマンド",
+        "prompt": "プロセス一覧を定期的に更新しながらCPU使用率順に対話的に並べ替えたい。単独のコマンドとして適切なものはどれか。",
+        "choices": [
+          "uptime",
+          "top",
+          "ps",
+          "pgrep"
+        ],
+        "correct": 1,
+        "reasons": [
+          "システムの負荷を示すが個々の処理は並べない。",
+          "継続表示しながら並べ替えられる。",
+          "実行時点の一覧を出力して終了する。",
+          "条件に合うプロセスのIDなどを返す。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man1/top.1.html"
+      },
+      {
+        "number": 93,
+        "category": "GNUとUnixのコマンド",
+        "prompt": "商品名に含まれるピリオドなどを正規表現の記号として解釈せず、GNU grepで固定文字列として探したい。",
+        "choices": [
+          "-v",
+          "-F",
+          "-E",
+          "-i"
+        ],
+        "correct": 1,
+        "reasons": [
+          "一致しない行を選ぶ。",
+          "検索語を固定文字列として扱う。",
+          "拡張正規表現として扱う。",
+          "英字の大小を区別しなくなる。"
+        ],
+        "reference": "https://www.gnu.org/software/grep/manual/grep.html"
+      },
+      {
+        "number": 94,
+        "category": "GNUとUnixのコマンド",
+        "prompt": "保管済みのtarアーカイブから、展開せずに収録ファイル名を確認する操作を選ぶ。",
+        "choices": [
+          "-c",
+          "-r",
+          "-t",
+          "-x"
+        ],
+        "correct": 2,
+        "reasons": [
+          "新しいアーカイブを作る。",
+          "既存のアーカイブに項目を追加する。",
+          "アーカイブの目録を表示する。",
+          "内容を取り出す操作である。"
+        ],
+        "reference": "https://www.gnu.org/software/tar/manual/tar.html"
+      },
+      {
+        "number": 95,
+        "category": "GNUとUnixのコマンド",
+        "prompt": "viで編集中のメモを保存し、同じ画面で編集を続けたい。通常モードから使うコマンドはどれか。",
+        "choices": [
+          ":w",
+          ":wq",
+          ":q",
+          ":set number"
+        ],
+        "correct": 0,
+        "reasons": [
+          "現在の内容を書き込んで編集を続ける。",
+          "書き込み後に終了する。",
+          "終了を要求し、変更を保存しない。",
+          "行番号の表示を有効にする。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 96,
+        "category": "デバイスとファイルシステム",
+        "prompt": "保守担当者がext4のラベルだけを読み取りたい。引数に対象デバイスだけを指定した場合にラベルを表示する専用ツールはどれか。",
+        "choices": [
+          "e2fsck",
+          "resize2fs",
+          "mke2fs",
+          "e2label"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ファイルシステムの整合性を調べる。",
+          "ファイルシステムのサイズを調整する。",
+          "ファイルシステムを作成する。",
+          "新しいラベルを指定しなければ現在値を表示する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/e2label.8.html"
+      },
+      {
+        "number": 97,
+        "category": "デバイスとファイルシステム",
+        "prompt": "マウント設定表で、起動時のfsckによる検査順序を管理する欄を確認したい。/etc/fstabのどの欄か。",
+        "choices": [
+          "第4フィールド",
+          "第3フィールド",
+          "第6フィールド",
+          "第5フィールド"
+        ],
+        "correct": 2,
+        "reasons": [
+          "マウントオプションを並べる。",
+          "ファイルシステムの種類を指定する。",
+          "検査の順番を示すpass番号を置く。",
+          "dump用の値を置く。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man5/fstab.5.html"
+      },
+      {
+        "number": 98,
+        "category": "デバイスとファイルシステム",
+        "prompt": "資料のシンボリックリンクが相対パスを記録している。リンクを開くとき、そのパスの起点になる場所はどこか。",
+        "choices": [
+          "リンクが置かれたディレクトリ",
+          "利用者のホーム",
+          "作成時の作業ディレクトリ",
+          "常にルートディレクトリ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "リンクを含むディレクトリから参照先をたどる。",
+          "利用者ごとに解決の起点は変わらない。",
+          "作成時の作業場所は保存されない。",
+          "ルートから始めるのは絶対パスの場合である。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man7/symlink.7.html"
+      },
+      {
+        "number": 99,
+        "category": "デバイスとファイルシステム",
+        "prompt": "共同管理する資料の所有者はそのままに、所有グループを変更する専用コマンドを選ぶ。",
+        "choices": [
+          "chmod",
+          "umask",
+          "groups",
+          "chgrp"
+        ],
+        "correct": 3,
+        "reasons": [
+          "権限ビットを変更する。",
+          "新規作成時の権限を制限する。",
+          "ユーザーの所属グループを表示する。",
+          "ファイルの所有グループを変更する。"
+        ],
+        "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+      },
+      {
+        "number": 100,
+        "category": "デバイスとファイルシステム",
+        "prompt": "FHSに沿い、複数のマシンで共有できる、CPUの種類に依存しない読み取り専用の辞書データを配布パッケージに含める。標準的な配置先はどれか。",
+        "choices": [
+          "/boot",
+          "/usr/share",
+          "/var/log",
+          "/run"
+        ],
+        "correct": 1,
+        "reasons": [
+          "起動に必要なファイルを置く。",
+          "アーキテクチャに依存しない読み取り専用データを置く。",
+          "運用中に増えるログを置く。",
+          "起動中の一時的な状態を置く。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
       }
     ]
   }
