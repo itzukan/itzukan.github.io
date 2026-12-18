@@ -760,6 +760,386 @@ window.itzukanIpaEditions = {
           "末尾のスラッシュが余分だ。"
         ],
         "reference": "https://kubernetes.io/docs/concepts/services-networking/ingress/"
+      },
+      {
+        "number": 41,
+        "category": "アプリケーションの設計と構築",
+        "prompt": "棚卸し中だけ毎時の集計を休みたい。現在のJobは最後まで動かし、次回以降の起動を一時停止するにはどうするか。",
+        "choices": [
+          "実行中のJobだけを削除する",
+          "CronJobのsuspendをtrueにする",
+          "同時実行を許可する",
+          "成功履歴の保持数を減らす"
+        ],
+        "correct": 1,
+        "reasons": [
+          "現在の処理が中断され、次回の予定は残る。",
+          "新しい定期起動を止め、開始済みのJobには影響しない。",
+          "重複実行の扱いを変えるだけだ。",
+          "完了済みの記録を整理する設定だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/"
+      },
+      {
+        "number": 42,
+        "category": "観測と保守",
+        "prompt": "初回の索引作成に最大150秒かかる。起動確認の間隔を5秒とし、失敗回数のしきい値と間隔の積で180秒の猶予を見積もる。しきい値はいくつか。",
+        "choices": [
+          "30",
+          "5",
+          "36",
+          "180"
+        ],
+        "correct": 2,
+        "reasons": [
+          "30回分は150秒で余裕がない。",
+          "5回分は25秒だ。",
+          "180秒を5秒で割ると36回になる。",
+          "180回なら900秒になる。"
+        ],
+        "reference": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/"
+      },
+      {
+        "number": 43,
+        "category": "サービスとネットワーク",
+        "prompt": "同一ホストのIngressにPrefixで /shop と /shop/books を登録した。/shop/books/new に一致する規則がこの二つだけなら、どちらが優先されるか。",
+        "choices": [
+          "/shop/books",
+          "/shop",
+          "先に登録した方",
+          "両方に同時転送"
+        ],
+        "correct": 0,
+        "reasons": [
+          "一致するパスのうち長い方が優先される。",
+          "一致するが、より長い一致がある。",
+          "登録順で選ぶ条件ではない。",
+          "複数の一致から転送先を選ぶ。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/ingress/"
+      },
+      {
+        "number": 44,
+        "category": "アプリケーションの設計と構築",
+        "prompt": "通常の初期化コンテナを「設定の準備」「設定の確認」の順に定義した。確認が始まる条件はどれか。",
+        "choices": [
+          "準備が開始した瞬間",
+          "本体が通信可能になったとき",
+          "準備が正常終了したとき",
+          "定義を保存した瞬間"
+        ],
+        "correct": 2,
+        "reasons": [
+          "開始だけでは準備完了を保証できない。",
+          "本体の起動より前に確認する。",
+          "通常の初期化コンテナは定義順に一つずつ完了する。",
+          "保存と実行完了は別だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/pods/init-containers/"
+      },
+      {
+        "number": 45,
+        "category": "アプリケーションの設計と構築",
+        "prompt": "完了数を指定した通常のJobで、必要な成功回数は5回だ。成功3回、失敗1回で再試行は可能だ。あと何回の成功が必要か。",
+        "choices": [
+          "1回",
+          "3回",
+          "5回",
+          "2回"
+        ],
+        "correct": 3,
+        "reasons": [
+          "失敗を完了に含めている。",
+          "失敗が過去の成功を取り消すわけではない。",
+          "すでに成功した分を無視している。",
+          "成功だけを数え、5から3を引く。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/job/"
+      },
+      {
+        "number": 46,
+        "category": "アプリケーションの設計と構築",
+        "prompt": "東京の業務時刻に合わせたCronJobを運用する。管理側のローカル時刻に依存せず、スケジュールの解釈に使う地域を指定する項目はどれか。",
+        "choices": [
+          "timeZone",
+          "schedule",
+          "concurrencyPolicy",
+          "suspend"
+        ],
+        "correct": 0,
+        "reasons": [
+          "Asia/Tokyoなどの時間帯を指定する。",
+          "実行する時刻や曜日を表す。",
+          "複数回の実行が重なる際の扱いだ。",
+          "後続の起動を休止する。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/"
+      },
+      {
+        "number": 47,
+        "category": "アプリケーションの配備",
+        "prompt": "Deploymentが管理するアプリで、Podが一つ終了した。希望数に戻すため、足りないPodを直接作成するのはどれか。",
+        "choices": [
+          "Service",
+          "ReplicaSet",
+          "Ingress",
+          "ConfigMap"
+        ],
+        "correct": 1,
+        "reasons": [
+          "通信先を提供する。",
+          "担当するPodの数を希望数に近づける。",
+          "外部からの経路を扱う。",
+          "設定値を保持する。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/"
+      },
+      {
+        "number": 48,
+        "category": "アプリケーションの配備",
+        "prompt": "希望数が7でmaxSurgeを25%に設定した。ローリング更新時の追加枠は何個か。",
+        "choices": [
+          "1個",
+          "2個",
+          "7個",
+          "9個"
+        ],
+        "correct": 1,
+        "reasons": [
+          "切り捨ては追加枠の計算と異なる。",
+          "7の25%は1.75で、追加枠は端数を切り上げる。",
+          "希望数そのものだ。",
+          "希望数を含めた値で、追加枠だけではない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+      },
+      {
+        "number": 49,
+        "category": "アプリケーションの配備",
+        "prompt": "新旧のアプリを同時に動かせない。計画停止が可能で、Deploymentの更新時には旧版を先に停止したい。どの戦略が適するか。",
+        "choices": [
+          "Recreate",
+          "RollingUpdate",
+          "ReplicaSet",
+          "Readiness Probe"
+        ],
+        "correct": 0,
+        "reasons": [
+          "更新時に旧版を終了してから新版を作る。",
+          "段階的な更新で新旧が並存し得る。",
+          "Pod数を管理するリソースだ。",
+          "要求を受けられるかの検査だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+      },
+      {
+        "number": 50,
+        "category": "アプリケーションの配備",
+        "prompt": "Deploymentの更新が所定の時間内に進まない。進捗不足を状態として報告するまでの期限を決める項目はどれか。",
+        "choices": [
+          "minReadySeconds",
+          "maxSurge",
+          "revisionHistoryLimit",
+          "progressDeadlineSeconds"
+        ],
+        "correct": 3,
+        "reasons": [
+          "Readyを維持する最短時間だ。",
+          "追加できる台数の枠だ。",
+          "保持する過去の版の数だ。",
+          "進展がない場合の報告に使う期限だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+      },
+      {
+        "number": 51,
+        "category": "観測と保守",
+        "prompt": "Podの状態がPendingだ。担当者はこの情報だけで「必ずノードが未決定」と報告してよいか。",
+        "choices": [
+          "必ず未配置だ",
+          "処理が正常終了したと断定できる",
+          "イメージ取得中なども含むため断定できない",
+          "全コンテナが稼働中と断定できる"
+        ],
+        "correct": 2,
+        "reasons": [
+          "配置後の準備時間を含み得る。",
+          "正常終了はSucceededだ。",
+          "受理されてもコンテナの準備が整うまではPendingになり得る。",
+          "起動待ちの可能性がある。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/"
+      },
+      {
+        "number": 52,
+        "category": "観測と保守",
+        "prompt": "一度だけ実行するPodの全コンテナが正常に終了し、再起動の予定もない。該当するフェーズはどれか。",
+        "choices": [
+          "Running",
+          "Failed",
+          "Pending",
+          "Succeeded"
+        ],
+        "correct": 3,
+        "reasons": [
+          "少なくとも一つが稼働中か起動処理中などの状態だ。",
+          "少なくとも一つが失敗して終了した場合だ。",
+          "起動準備が終わっていない。",
+          "全てが成功して終了した状態だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/"
+      },
+      {
+        "number": 53,
+        "category": "環境・設定・セキュリティ",
+        "prompt": "配布イメージの既定の起動コマンドを使い、処理対象の年月を表す引数だけを変更したい。どこを指定するか。",
+        "choices": [
+          "argsだけ",
+          "commandだけ",
+          "imageだけ",
+          "portsだけ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "既定のコマンドを使って新しい引数を渡せる。",
+          "起動するコマンド自体を上書きする。",
+          "利用するイメージを選ぶ欄だ。",
+          "通信ポートの情報を定義する。"
+        ],
+        "reference": "https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/"
+      },
+      {
+        "number": 54,
+        "category": "環境・設定・セキュリティ",
+        "prompt": "環境変数名として使えるキーを持つConfigMapがある。全ての組をまとめてコンテナの環境変数にする項目はどれか。",
+        "choices": [
+          "args",
+          "volumeMounts",
+          "envFrom",
+          "command"
+        ],
+        "correct": 2,
+        "reasons": [
+          "起動引数の指定だ。",
+          "領域をマウントする場所を指定する。",
+          "参照先のキーと値を一括で取り込む。",
+          "実行するコマンドの指定だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/tasks/inject-data-application/define-environment-variable-container/"
+      },
+      {
+        "number": 55,
+        "category": "環境・設定・セキュリティ",
+        "prompt": "画像処理用Podを、SSD搭載を示すラベルのあるノードに限定したい。ラベルの完全一致で指定できる最も単純な項目はどれか。",
+        "choices": [
+          "serviceAccountName",
+          "nodeSelector",
+          "restartPolicy",
+          "imagePullPolicy"
+        ],
+        "correct": 1,
+        "reasons": [
+          "実行主体を選ぶ。",
+          "指定したラベルを持つノードに絞り込む。",
+          "終了したコンテナの再起動を制御する。",
+          "イメージの取得方針だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/"
+      },
+      {
+        "number": 56,
+        "category": "環境・設定・セキュリティ",
+        "prompt": "指定したイメージがノードにあればそのまま使い、なければ取得したい。どの取得方針が合うか。",
+        "choices": [
+          "IfNotPresent",
+          "Always",
+          "Never",
+          "OnFailure"
+        ],
+        "correct": 0,
+        "reasons": [
+          "手元にない場合に取得する。",
+          "起動ごとにレジストリで参照を解決する。",
+          "手元になくても取得しない。",
+          "イメージ取得ではなく再起動の方針だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/containers/images/"
+      },
+      {
+        "number": 57,
+        "category": "環境・設定・セキュリティ",
+        "prompt": "二つの通常コンテナのメモリ要求量が512Miずつある。追加分を含めない合計をGiで示すとどれか。",
+        "choices": [
+          "0.5Gi",
+          "1Gi",
+          "2Gi",
+          "1024Gi"
+        ],
+        "correct": 1,
+        "reasons": [
+          "片方だけの要求量だ。",
+          "1024Miが1Giに相当する。",
+          "合計をさらに2倍している。",
+          "MiからGiへの換算が抜けている。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/"
+      },
+      {
+        "number": 58,
+        "category": "サービスとネットワーク",
+        "prompt": "Serviceの転送候補となるバックエンドのIPアドレスが、現在どのように登録されているか確認したい。何を見るか。",
+        "choices": [
+          "ConfigMap",
+          "StorageClass",
+          "CronJob",
+          "EndpointSlice"
+        ],
+        "correct": 3,
+        "reasons": [
+          "通常の設定値を保持する。",
+          "領域の提供方法を示す。",
+          "定期実行の予定を持つ。",
+          "関連する接続先のアドレスや状態を保持する。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/"
+      },
+      {
+        "number": 59,
+        "category": "サービスとネットワーク",
+        "prompt": "通常のServiceでportを9000とし、targetPortを省略した。転送先に使われる既定のポート番号はどれか。",
+        "choices": [
+          "80",
+          "443",
+          "9000",
+          "8080"
+        ],
+        "correct": 2,
+        "reasons": [
+          "HTTPの慣例から自動決定されない。",
+          "暗号化通信の慣例から選ばれない。",
+          "省略するとportと同じ番号になる。",
+          "アプリでよく使う番号でも既定値ではない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/service/"
+      },
+      {
+        "number": 60,
+        "category": "サービスとネットワーク",
+        "prompt": "IngressのPrefix規則に /shop を指定した。パスの区切りも考慮した場合、この規則に一致するのはどれか。",
+        "choices": [
+          "/shopping",
+          "/Shop/cart",
+          "/store/shop",
+          "/shop/cart"
+        ],
+        "correct": 3,
+        "reasons": [
+          "先頭要素がshoppingで異なる。",
+          "大文字と小文字が異なる。",
+          "先頭要素がstoreだ。",
+          "shopという要素が先頭で一致する。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/ingress/"
       }
     ]
   }
