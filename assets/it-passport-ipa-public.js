@@ -2862,6 +2862,7 @@
       button.append(label, answer);
       button.addEventListener('click', () => {
         answers.push(position);
+        window.itzukanDojoAnswered?.();
         showAnswer(position, true);
         saveRound();
       });

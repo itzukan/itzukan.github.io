@@ -547,6 +547,7 @@ window.createItPassportExam = ({ count = 100, canOpenExam = () => true, series =
     const id = batchMode ? batch?.queue[0] : state?.round[current]?.[0];
     const draft = batchMode ? batch?.draft : state?.review?.draft;
     if (!id || draft == null) return;
+    window.itzukanDojoAnswered?.();
     const question = bank.get(id);
     const correct = question.answer === draft;
     const removed = correct && clearQuestion(id);
@@ -720,8 +721,10 @@ window.createItPassportExam = ({ count = 100, canOpenExam = () => true, series =
     move(next === -1 ? state.answers.indexOf(null) : next);
   });
   submit.addEventListener('click', () => {
-    if (state.answers.includes(null) || !window.confirm('ここで回答を確定し、' + count + '問を採点しますか？')) return;
+    if (!state || state.finished || !state.answers.length || state.answers.includes(null)) return;
+    if (!window.confirm('ここで回答を確定し、' + count + '問を採点しますか？')) return;
     state.finished = true;
+    window.itzukanDojoAnswered?.();
     save();
     showResults();
   });
