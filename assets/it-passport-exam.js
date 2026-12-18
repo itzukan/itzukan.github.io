@@ -324,7 +324,7 @@ window.createItPassportExam = ({ count = 100, canOpenExam = () => true, series =
     get('exam-previous').disabled = state.index === 0;
     get('exam-next').disabled = state.index === count - 1;
     updateProgress();
-    get('exam-progress').focus();
+    window.focusDojoQuestion(get('exam-progress'), get('exam-prompt'));
   }
 
   function renderQuestion(prefix, question, order, selected) {
@@ -515,7 +515,7 @@ window.createItPassportExam = ({ count = 100, canOpenExam = () => true, series =
     if (quickResultOpen) quickResultOpen.hidden = true;
     const quickPrevious = get('exam-review-prev');
     if (quickPrevious) quickPrevious.hidden = mode !== 'quick' || quickPosition === 0;
-    get('exam-review-title').focus();
+    window.focusDojoQuestion(get('exam-review-title'), get('exam-review-prompt'));
   }
 
   function showQuickHistory(position) {
@@ -536,7 +536,7 @@ window.createItPassportExam = ({ count = 100, canOpenExam = () => true, series =
     next.textContent = '次の問題';
     quickResultOpen.hidden = !next.hidden;
     showReviewFeedback(question, answer === question.answer);
-    get('exam-review-remaining').focus();
+    window.focusDojoQuestion(get('exam-review-remaining'), get('exam-review-prompt'));
   }
 
   function gradeReview(event) {

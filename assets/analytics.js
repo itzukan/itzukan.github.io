@@ -79,9 +79,9 @@
     try { return localStorage.getItem(consentKey) === 'granted'; } catch { return false; }
   }
   function setupChoice() {
-    var panel = document.createElement('section');
-    panel.className = 'panel';
-    panel.innerHTML = '<h2>アクセス解析の設定</h2>' +
+    var panel = document.createElement('details');
+    panel.className = 'dojo-analytics';
+    panel.innerHTML = '<summary>アクセス解析の設定</summary>' +
       '<p class="note">許可すると、応用情報を除く資格道場の演習ページで、Google Analytics が利用状況と試験別の初回回答を集計します。回答内容や正誤は送りません。許可せずに学習でき、いつでも撤回できます。</p>' +
       '<p class="note" role="status"></p><div class="actions">' +
       '<button type="button">アクセス解析を許可</button>' +
