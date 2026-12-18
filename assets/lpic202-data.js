@@ -1520,6 +1520,386 @@ window.itzukanIpaEditions = {
           "使用する仮想ネットワークデバイスを指定する。"
         ],
         "reference": "https://openvpn.net/community-docs/community-articles/openvpn-2-6-manual.html"
+      },
+      {
+        "number": 81,
+        "category": "ネットワーククライアント管理",
+        "prompt": "社内ディレクトリで利用者を一元管理している。各Linux端末で利用者が初めてセッションを開始するとき、その端末にホームディレクトリがなければ作成したい。どのPAMモジュールが適しているか。",
+        "choices": [
+          "pam_mkhomedir",
+          "pam_limits",
+          "pam_env",
+          "pam_motd"
+        ],
+        "correct": 0,
+        "reasons": [
+          "セッション開始時にホームディレクトリが存在しなければ作成する。",
+          "プロセス数などの資源制限を適用する。",
+          "環境変数を設定する。ホームのパスを変数に設定してもディレクトリは作成されない。",
+          "ログイン時に案内文を表示する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/pam_mkhomedir.8.html"
+      },
+      {
+        "number": 82,
+        "category": "DNSサーバー",
+        "prompt": "社内の印刷サーバーはアドレスを変更することがある。利用者向けの別名を既存の正式なホスト名に向け、アドレスの管理を正式名側にまとめたい。別名には他のレコードを置かない。何を使うか。",
+        "choices": [
+          "CNAME",
+          "A",
+          "NS",
+          "MX"
+        ],
+        "correct": 0,
+        "reasons": [
+          "別名から正式名を参照できる。",
+          "IPv4アドレスを直接持つため二重管理になる。",
+          "ゾーンの権威サーバーを示す。",
+          "メールの配送先を示す。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 83,
+        "category": "DNSサーバー",
+        "prompt": "BINDのゾーンファイルで相対名を使っている。途中から相対名に補うドメイン名を変更する指令はどれか。",
+        "choices": [
+          "$TTL",
+          "$ORIGIN",
+          "$INCLUDE",
+          "$GENERATE"
+        ],
+        "correct": 1,
+        "reasons": [
+          "レコードの既定の有効期間を指定する。",
+          "以後の相対名を完全な名前にする基点を設定する。",
+          "別ファイルの記述を取り込む。",
+          "番号の範囲から複数レコードを生成する。"
+        ],
+        "reference": "https://bind9.readthedocs.io/en/stable/chapter3.html"
+      },
+      {
+        "number": 84,
+        "category": "Webサービス",
+        "prompt": "Apacheで公開ディレクトリごとの設定を中央で管理する。対象ディレクトリで.htaccess内の指令をどの種類まで認めるか決める項目はどれか。",
+        "choices": [
+          "DirectoryIndex",
+          "AccessFileName",
+          "Options",
+          "AllowOverride"
+        ],
+        "correct": 3,
+        "reasons": [
+          "既定のページ候補を指定する。",
+          "設定ファイルの名前を指定する。",
+          "ディレクトリで有効な機能を選択する。",
+          "ディレクトリごとの設定ファイルに許可する指令の種類を定める。"
+        ],
+        "reference": "https://httpd.apache.org/docs/2.4/mod/core.html#allowoverride"
+      },
+      {
+        "number": 85,
+        "category": "Webサービス",
+        "prompt": "Nginxの更新前に、設定の構文と参照ファイルを開けるかを検査したい。設定内容を標準出力に展開せず、稼働中の設定も変更しない操作はどれか。",
+        "choices": [
+          "nginx -T",
+          "nginx -v",
+          "nginx -t",
+          "nginx -s reload"
+        ],
+        "correct": 2,
+        "reasons": [
+          "検査に加えて設定内容も出力する。",
+          "バージョンを表示する。",
+          "構文と参照ファイルの検査を行う。",
+          "稼働プロセスに再読み込みを要求する。"
+        ],
+        "reference": "https://nginx.org/en/docs/switches.html"
+      },
+      {
+        "number": 86,
+        "category": "Webサービス",
+        "prompt": "Squid 6で本社の上位プロキシを親として登録したい。相手のホスト名や種類、ポートをまとめて指定する指令はどれか。",
+        "choices": [
+          "http_port",
+          "cache_mem",
+          "cache_peer",
+          "access_log"
+        ],
+        "correct": 2,
+        "reasons": [
+          "自分がHTTP要求を受けるポートを指定する。",
+          "オブジェクト用のメモリ量を指定する。",
+          "親や兄弟となるプロキシの情報を定義する。",
+          "アクセスの記録先を指定する。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 87,
+        "category": "ファイル共有",
+        "prompt": "Sambaで新しい共有を定義する。利用者に見せる共有名とサーバー内のディレクトリ名が違う。実際の保存先を指定する項目はどれか。",
+        "choices": [
+          "workgroup",
+          "comment",
+          "directory mask",
+          "path"
+        ],
+        "correct": 3,
+        "reasons": [
+          "所属するワークグループなどを指定する。",
+          "共有の説明を記載する。",
+          "新規ディレクトリの許可ビットを制限する。",
+          "共有に対応するディレクトリを指定する。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 88,
+        "category": "ファイル共有",
+        "prompt": "LinuxのNFSクライアントで、サーバーの一時停止中も処理の待ち時間よりデータの整合性を優先する。要求がタイムアウトしても応答まで再試行し続ける動作を明示するのはどれか。",
+        "choices": [
+          "soft",
+          "hard",
+          "timeo",
+          "rsize"
+        ],
+        "correct": 1,
+        "reasons": [
+          "所定の再試行後にエラーを返す。",
+          "タイムアウト後も要求の再試行を継続する。",
+          "応答を待つ時間を調整する。",
+          "一度に読み取るデータ量に関わる。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man5/nfs.5.html"
+      },
+      {
+        "number": 89,
+        "category": "ネットワーククライアント管理",
+        "prompt": "ISC DHCPで別のネットワークにある既存のDHCPサーバーを利用したい。端末からのブロードキャストを受けてサーバーへ中継する役割はどれか。",
+        "choices": [
+          "DHCPリレー",
+          "DNSフォワーダー",
+          "DHCPクライアント",
+          "NTPサーバー"
+        ],
+        "correct": 0,
+        "reasons": [
+          "端末と別ネットワークのサーバーの間でDHCPメッセージを中継する。",
+          "名前解決の問い合わせを上位へ渡す。",
+          "自端末用のネットワーク設定を取得する。",
+          "機器に時刻情報を提供する。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 90,
+        "category": "ネットワーククライアント管理",
+        "prompt": "OpenLDAPの管理者が引き継いだ環境では、稼働中のサーバー設定をディレクトリのエントリとして管理している。この設定ツリーの基点はどれか。",
+        "choices": [
+          "cn=Monitor",
+          "cn=config",
+          "dc=example,dc=org",
+          "ou=People"
+        ],
+        "correct": 1,
+        "reasons": [
+          "稼働状況などを提供する監視用のツリーである。",
+          "動的設定を保持するツリーの基点である。",
+          "組織のデータ用に使うことがある識別名である。",
+          "人物のエントリをまとめる組織単位の例である。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 91,
+        "category": "ネットワーククライアント管理",
+        "prompt": "PAMを利用する複数のサービスで、利用者の環境変数を同じ規則で設定する。専用のモジュールはどれか。",
+        "choices": [
+          "pam_motd",
+          "pam_limits",
+          "pam_mkhomedir",
+          "pam_env"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ログイン時にメッセージを表示する。",
+          "資源制限を適用する。",
+          "存在しないホームディレクトリを作成する。",
+          "設定ファイルから環境変数を設定できる。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/pam_env.8.html"
+      },
+      {
+        "number": 92,
+        "category": "ネットワーククライアント管理",
+        "prompt": "OpenLDAPで夜間にディレクトリのデータベースを保守する。サーバー停止中にローカルのデータベースからエントリをLDIF形式で書き出す専用ツールはどれか。",
+        "choices": [
+          "slapcat",
+          "slapadd",
+          "slapindex",
+          "ldapsearch"
+        ],
+        "correct": 0,
+        "reasons": [
+          "データベースを直接読みLDIFとして出力する。",
+          "LDIFからデータベースに取り込む。",
+          "検索用の索引を再構築する。",
+          "稼働しているLDAPサーバーに問い合わせる。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 93,
+        "category": "メールサービス",
+        "prompt": "Postfixでローカルの別名ファイルを管理している。テキスト形式の/etc/aliasesを更新した後、対応する索引付き別名データベースを作り直すにはどれを使うか。",
+        "choices": [
+          "postqueue -p",
+          "postconf -m",
+          "newaliases",
+          "doveconf -n"
+        ],
+        "correct": 2,
+        "reasons": [
+          "配送待ちメールを表示する。",
+          "利用できる検索表の種類を表示する。",
+          "設定されたローカル別名データベースを再構築する。",
+          "Dovecotの設定を表示する。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 94,
+        "category": "メールサービス",
+        "prompt": "Sieveで部署宛てのメールを専用フォルダーへ保存し、受信箱にも通常どおり残したい。copy拡張が利用できるとき、fileintoに付けて暗黙のkeepを取り消さない指定はどれか。",
+        "choices": [
+          ":contains",
+          ":is",
+          ":matches",
+          ":copy"
+        ],
+        "correct": 3,
+        "reasons": [
+          "文字列が含まれるかを判定する。",
+          "文字列の一致を判定する。",
+          "パターンとの一致を判定する。",
+          "振り分け後も暗黙の受信箱への保存を維持する。"
+        ],
+        "reference": "https://www.rfc-editor.org/rfc/rfc3894.html"
+      },
+      {
+        "number": 95,
+        "category": "システムセキュリティ",
+        "prompt": "支店のIPv4アドレス設計で、RFC 1918のプライベートアドレス範囲だけで構成されるネットワークを選びたい。どれが該当するか。",
+        "choices": [
+          "172.32.0.0/16",
+          "172.16.0.0/12",
+          "169.254.0.0/16",
+          "192.0.2.0/24"
+        ],
+        "correct": 1,
+        "reasons": [
+          "第2オクテットがプライベート範囲の上限を超える。",
+          "172.16から172.31までのプライベート範囲である。",
+          "IPv4リンクローカル用である。",
+          "文書の例示用に予約された範囲である。"
+        ],
+        "reference": "https://www.rfc-editor.org/rfc/rfc1918.html"
+      },
+      {
+        "number": 96,
+        "category": "システムセキュリティ",
+        "prompt": "IPv6の設計書で、同一リンク内の通信に使い、ルーターが別のリンクへ転送しないリンクローカルユニキャストの範囲を確認する。どれか。",
+        "choices": [
+          "fc00::/7",
+          "ff00::/8",
+          "fe80::/10",
+          "::1/128"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ユニークローカル用で複数リンクにまたがって利用できる。",
+          "マルチキャスト用である。",
+          "リンクローカルユニキャスト用の範囲である。",
+          "自ホストへのループバックである。"
+        ],
+        "reference": "https://www.rfc-editor.org/rfc/rfc4291.html"
+      },
+      {
+        "number": 97,
+        "category": "システムセキュリティ",
+        "prompt": "OpenSSHサーバーで保守作業を担当するアカウントだけにログインを許可したい。利用者名の許可リストを設定する項目はどれか。",
+        "choices": [
+          "AllowUsers",
+          "AllowGroups",
+          "PubkeyAuthentication",
+          "LoginGraceTime"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ログインを認める利用者名のパターンを指定する。",
+          "グループ名を基準にする。",
+          "公開鍵認証を利用するかを決める。",
+          "認証を完了するまでの制限時間を決める。"
+        ],
+        "reference": "https://man.openbsd.org/sshd_config.5"
+      },
+      {
+        "number": 98,
+        "category": "システムセキュリティ",
+        "prompt": "OpenSSHサーバーの設定を変更する前に、正規の保守担当者が作業中の接続を失わないようにする。構文検査を終えた後の確認方法として適切なのはどれか。",
+        "choices": [
+          "反映前の接続だけで作業を続ける",
+          "構文検査の成功だけで完了とする",
+          "サーバーの時刻だけを確認する",
+          "既存の管理接続を保ち、反映後に別の接続でログインを確認する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "既存接続では反映後の新規認証を検証できない。",
+          "構文が正しくても意図した利用者が接続できるとは限らない。",
+          "時刻の確認だけではログインの可否は分からない。",
+          "現在の作業経路を維持しつつ新しい設定での接続可否を確認できる。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 99,
+        "category": "システムセキュリティ",
+        "prompt": "vsftpdで利用者が操作しないまま残った制御セッションを、一定秒数経過後に終了したい。どの設定を確認するか。",
+        "choices": [
+          "data_connection_timeout",
+          "idle_session_timeout",
+          "local_max_rate",
+          "max_clients"
+        ],
+        "correct": 1,
+        "reasons": [
+          "データ転送が進まない時間を制限する。",
+          "次のFTPコマンドを待つ時間を制限する。",
+          "ローカル利用者の転送速度を制限する。",
+          "同時接続数を制限する。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 100,
+        "category": "システムセキュリティ",
+        "prompt": "OpenVPNで、承認された保守用クライアントの接続先としてVPNサーバーのホスト名とポートを登録する。どの項目を使うか。",
+        "choices": [
+          "local",
+          "dev",
+          "remote",
+          "verb"
+        ],
+        "correct": 2,
+        "reasons": [
+          "自端末で使用するローカルアドレスを指定する。",
+          "トンネル用の仮想デバイスを指定する。",
+          "接続する相手のホストやポートを指定する。",
+          "ログの詳しさを指定する。"
+        ],
+        "reference": "https://openvpn.net/community-docs/community-articles/openvpn-2-6-manual.html"
       }
     ]
   }
