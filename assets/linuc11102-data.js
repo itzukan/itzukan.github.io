@@ -228,6 +228,120 @@ window.itzukanIpaEditions = {
           "通信経路などにも左右され、複製先の所在地までは分からない。"
         ],
         "reference": "https://linuc.org/linuc1/range/102.html"
+      },
+      {
+        "number": 13,
+        "category": "1.08.2 終了ステータス",
+        "correct": 2,
+        "prompt": "集計処理の終了ステータスを直後のBashで確認したい。直前のフォアグラウンドパイプラインの結果を示すものはどれか。",
+        "choices": [
+          "$#",
+          "$1",
+          "$?",
+          "$$"
+        ],
+        "reasons": [
+          "位置パラメータの個数を表す。",
+          "最初の位置パラメータを表す。",
+          "直前の終了ステータスを表す。",
+          "シェルのプロセスIDを表す。"
+        ],
+        "reference": "https://linuc.org/linuc1/range/102.html"
+      },
+      {
+        "number": 14,
+        "category": "1.09.2 経路表",
+        "correct": 3,
+        "prompt": "Linux端末のIPv4の既定経路を調べたい。メイン経路表を表示するコマンドはどれか。",
+        "choices": [
+          "ip link",
+          "ip address",
+          "hostname",
+          "ip route"
+        ],
+        "reasons": [
+          "リンクの状態を表示する。",
+          "アドレスの割り当てを表示する。",
+          "ホスト名を表示する。",
+          "通常はメイン経路表を表示しdefaultの行を確認できる。"
+        ],
+        "reference": "https://linuc.org/linuc1/range/102.html"
+      },
+      {
+        "number": 15,
+        "category": "1.10.3 ロケール",
+        "correct": 1,
+        "prompt": "同じ帳票で利用者ごとに日付の表記が異なる。現在のシェルで有効なロケールの各項目を確認するコマンドはどれか。",
+        "choices": [
+          "date",
+          "locale",
+          "who",
+          "pwd"
+        ],
+        "reasons": [
+          "日時を表示する。",
+          "LC_TIMEなどの現在値を一覧表示する。",
+          "ログイン中の利用者を調べる。",
+          "現在のディレクトリを表示する。"
+        ],
+        "reference": "https://linuc.org/linuc1/range/102.html"
+      },
+      {
+        "number": 16,
+        "category": "1.11.2 システムログ",
+        "correct": 0,
+        "prompt": "日次処理の完了メッセージをシェルからsyslogに渡したい。どれを選ぶか。",
+        "choices": [
+          "logger",
+          "journalctl",
+          "tail",
+          "logrotate"
+        ],
+        "reasons": [
+          "システムログにメッセージを送る。",
+          "ジャーナルを検索・表示する。",
+          "ファイル末尾を読む。",
+          "ログの世代を管理する。"
+        ],
+        "reference": "https://linuc.org/linuc1/range/102.html"
+      },
+      {
+        "number": 17,
+        "category": "1.12.3 SSH鍵の管理",
+        "correct": 3,
+        "prompt": "SSHの公開鍵認証で、登録した秘密鍵をメモリ上に保持し、SSHクライアントからの署名要求に応じるプログラムはどれか。",
+        "choices": [
+          "ssh-add",
+          "ssh-keygen",
+          "scp",
+          "ssh-agent"
+        ],
+        "reasons": [
+          "エージェントに鍵を登録するクライアント。",
+          "鍵の作成や管理に使う。",
+          "ファイル転送に使う。",
+          "鍵を保持して署名処理を担当する。"
+        ],
+        "reference": "https://linuc.org/linuc1/range/102.html"
+      },
+      {
+        "number": 18,
+        "category": "1.13.1 仮想化環境",
+        "correct": 2,
+        "prompt": "研修用Linuxの実行環境が仮想マシンかコンテナかを、systemd付属の専用ツールで判別したい。どれか。",
+        "choices": [
+          "lspci",
+          "lsblk",
+          "systemd-detect-virt",
+          "lsusb"
+        ],
+        "reasons": [
+          "PCI機器の一覧を調べる。",
+          "ブロックデバイスを調べる。",
+          "認識可能な仮想化環境の種類を報告する。",
+          "USB機器を列挙する。"
+        ],
+        "reference": "https://linuc.org/linuc1/range/102.html"
       }
     ]
   }
