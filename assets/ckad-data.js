@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "shopという要素が先頭で一致する。"
         ],
         "reference": "https://kubernetes.io/docs/concepts/services-networking/ingress/"
+      },
+      {
+        "number": 61,
+        "category": "アプリケーションの設計と構築",
+        "prompt": "帳票用Jobが終了した後、成功・失敗を問わず1時間は調査用に残し、その後は自動削除の対象にしたい。どの指定が合うか。",
+        "choices": [
+          "実行期限を3600秒にする",
+          "再試行上限を1にする",
+          "並行度を1にする",
+          "終了後のTTLを3600秒にする"
+        ],
+        "correct": 3,
+        "reasons": [
+          "実行時間を制限する設定だ。",
+          "失敗後の試行回数を扱う。",
+          "同時実行数を変えるだけだ。",
+          "終了時点から1時間後に削除対象となる。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/ttlafterfinished/"
+      },
+      {
+        "number": 62,
+        "category": "アプリケーションの設計と構築",
+        "prompt": "同じ通常のPodにある二つのコンテナが、それぞれ全インターフェースの同じTCPポートで待ち受けようとする。特別な共有設定がない場合の設計上の注意はどれか。",
+        "choices": [
+          "待ち受けポートを分ける",
+          "コンテナ名だけを変える",
+          "イメージを別にすれば同じ番号でよい",
+          "起動順を変えれば両方使える"
+        ],
+        "correct": 0,
+        "reasons": [
+          "Pod内ではIPアドレスとポート空間を共有する。",
+          "通信上の待ち受け先は変わらない。",
+          "イメージの違いはポート空間を分けない。",
+          "先に使われたポートとの競合が残る。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/pods/"
+      },
+      {
+        "number": 63,
+        "category": "アプリケーションの設計と構築",
+        "prompt": "定期処理の予定時刻に管理機能が一時停止していた。予定から10分を超えた処理は新たに開始しない要件に合う項目はどれか。",
+        "choices": [
+          "activeDeadlineSeconds",
+          "successfulJobsHistoryLimit",
+          "startingDeadlineSeconds",
+          "concurrencyPolicy"
+        ],
+        "correct": 2,
+        "reasons": [
+          "開始後の実行時間の制限だ。",
+          "成功したJobの履歴件数を決める。",
+          "予定時刻からの開始の遅れを制限する。",
+          "処理が重なる場合の扱いだ。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/"
+      },
+      {
+        "number": 64,
+        "category": "アプリケーションの設計と構築",
+        "prompt": "12区画のデータを処理するJobで、各処理が自分の担当区画を0から11の完了インデックスで識別したい。どの方式か。",
+        "choices": [
+          "NonIndexed",
+          "Indexed",
+          "RollingUpdate",
+          "OrderedReady"
+        ],
+        "correct": 1,
+        "reasons": [
+          "完了に固有の番号を求めない方式だ。",
+          "完了対象ごとに番号を割り当てられる。",
+          "段階的な配備の方式だ。",
+          "StatefulSetのPod管理方針だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/job/"
+      },
+      {
+        "number": 65,
+        "category": "アプリケーションの配備",
+        "prompt": "Deploymentのイメージと資源設定を順に変更し、両方そろった時点で一度だけ新しい版を展開したい。どの運用が合うか。",
+        "choices": [
+          "変更のたびに展開完了を待つ",
+          "ロールアウトを一時停止し、変更後に再開する",
+          "履歴の保持数だけを減らす",
+          "Service名を変更する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "途中の版も展開される。",
+          "停止中のテンプレート変更をまとめて反映できる。",
+          "変更をまとめる機能ではない。",
+          "配備の開始時期を制御しない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+      },
+      {
+        "number": 66,
+        "category": "アプリケーションの配備",
+        "prompt": "既定のOrderedReadyでStatefulSetを0から3台へ増やす。開始番号は0で、最初のPodがまだReadyにならない。通常の次の動きはどれか。",
+        "choices": [
+          "1番と2番をすぐ作る",
+          "2番から先に作る",
+          "0番の準備完了を待つ",
+          "自動的に希望数を1に変える"
+        ],
+        "correct": 2,
+        "reasons": [
+          "並列作成の動作だ。",
+          "既定の作成順とは逆だ。",
+          "先行するPodが稼働し準備を終えてから次を作る。",
+          "準備待ちで希望数は変更されない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/"
+      },
+      {
+        "number": 67,
+        "category": "アプリケーションの配備",
+        "prompt": "Webサービスを平均CPU使用率に応じて自動で増減させたい。Deploymentの希望レプリカ数を調整する仕組みはどれか。",
+        "choices": [
+          "HorizontalPodAutoscaler",
+          "LimitRange",
+          "ResourceQuota",
+          "Service"
+        ],
+        "correct": 0,
+        "reasons": [
+          "測定値と目標を比較して台数を調整する。",
+          "個別の資源量の範囲や既定値を設定する。",
+          "名前空間全体の使用量を制限する。",
+          "要求を受ける接続先を提供する。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/"
+      },
+      {
+        "number": 68,
+        "category": "アプリケーションの配備",
+        "prompt": "自動調整の基本式で、現在4台、平均CPU使用率75%、目標50%だ。全Podの指標がそろい、上限や安定化の影響がないときの計算結果は何台か。",
+        "choices": [
+          "3台",
+          "4台",
+          "8台",
+          "6台"
+        ],
+        "correct": 3,
+        "reasons": [
+          "現在値と目標の比が逆だ。",
+          "目標を上回っている分が反映されていない。",
+          "使用率は目標の2倍ではなく1.5倍だ。",
+          "4に75を50で割った比率を掛ける。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/"
+      },
+      {
+        "number": 69,
+        "category": "観測と保守",
+        "prompt": "HTTPの生存確認がステータス204を返した。別の判定を加えず、このステータスコードだけをKubernetesの成功範囲に照らすとどうなるか。",
+        "choices": [
+          "200だけが成功なので失敗",
+          "本文なしなら必ず失敗",
+          "成功範囲に入る",
+          "本文の長さが必要"
+        ],
+        "correct": 2,
+        "reasons": [
+          "200以外も成功に含む。",
+          "204は本文がなくても成功の範囲だ。",
+          "200以上400未満が成功の範囲だ。",
+          "コードの範囲は本文に依存しない。"
+        ],
+        "reference": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/"
+      },
+      {
+        "number": 70,
+        "category": "観測と保守",
+        "prompt": "PodがRunningなのにWeb要求が届かない。コンテナが起動していることに加え、要求受付の準備状況を調べるにはどの条件を見るか。",
+        "choices": [
+          "Ready",
+          "PodScheduled",
+          "Initialized",
+          "DeletionTimestamp"
+        ],
+        "correct": 0,
+        "reasons": [
+          "通信を受けられる状態かを示す。",
+          "ノードへの割り当てを表す。",
+          "初期化段階の完了を示す。",
+          "削除予定に関する情報で準備状況ではない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/"
+      },
+      {
+        "number": 71,
+        "category": "観測と保守",
+        "prompt": "Podが削除された後も、複数ノードのアプリログを同じ場所で検索したい。どの設計が適切か。",
+        "choices": [
+          "コンテナ内の一時ファイルだけに残す",
+          "各PodのemptyDirだけに残す",
+          "現在のPod名だけを記録する",
+          "ログをPodから独立した保存先に集約する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "コンテナの削除で失われ得る。",
+          "Podの削除に伴い消える。",
+          "ログ本文を保持できない。",
+          "Podの寿命を超えて検索できる。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/cluster-administration/logging/"
+      },
+      {
+        "number": 72,
+        "category": "環境・設定・セキュリティ",
+        "prompt": "ビルド元の長い説明文と管理用URLをDeploymentに付けたい。Podの選別には使わない。適する欄はどれか。",
+        "choices": [
+          "selector",
+          "annotations",
+          "replicas",
+          "ports"
+        ],
+        "correct": 1,
+        "reasons": [
+          "管理対象を選ぶ条件だ。",
+          "選択に使わない補足情報を格納できる。",
+          "希望台数を示す。",
+          "通信ポートの情報だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/"
+      },
+      {
+        "number": 73,
+        "category": "環境・設定・セキュリティ",
+        "prompt": "管理画面で環境が本番かつ役割がWebのPodだけを抽出する。二つのラベル条件を一つのセレクターでカンマ区切りにすると、どう評価されるか。",
+        "choices": [
+          "両方を満たす必要がある",
+          "片方だけでよい",
+          "最後だけを評価する",
+          "先頭だけを評価する"
+        ],
+        "correct": 0,
+        "reasons": [
+          "複数の要件は論理積として評価される。",
+          "論理和にはならない。",
+          "最初の要件も有効だ。",
+          "後の条件も適用される。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/"
+      },
+      {
+        "number": 74,
+        "category": "環境・設定・セキュリティ",
+        "prompt": "SSD搭載ノードを優先するが、空きがなければ通常のノードも候補に残す。配置条件をどう扱うか。",
+        "choices": [
+          "SSDを必須条件にする",
+          "SSDだけをnodeSelectorで指定する",
+          "CPU要求量だけを変える",
+          "ノードアフィニティの優先条件にする"
+        ],
+        "correct": 3,
+        "reasons": [
+          "通常のノードが候補から外れる。",
+          "一致が必須になる。",
+          "記憶装置の種類の希望を表せない。",
+          "候補を限定せず希望を評価できる。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/"
+      },
+      {
+        "number": 75,
+        "category": "環境・設定・セキュリティ",
+        "prompt": "同じアプリの設定を複数版で管理する。immutableにしたConfigMapのデータを改訂したい。旧版を残す方針に合うのはどれか。",
+        "choices": [
+          "旧版のデータを直接書き換える",
+          "別名で新版を作り参照先を更新する",
+          "説明用の注釈だけを変える",
+          "旧版を参照したまま再起動する"
+        ],
+        "correct": 1,
+        "reasons": [
+          "不変に設定されたデータは変更できない。",
+          "旧版を保持しつつ新しい値を利用できる。",
+          "設定の値は変わらない。",
+          "読み取るデータは旧版のままだ。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/configuration/configmap/"
+      },
+      {
+        "number": 76,
+        "category": "環境・設定・セキュリティ",
+        "prompt": "通常のアプリコンテナ2個がCPUを各200m要求し、通常の初期化コンテナ1個が700m要求する。追加負荷を除いたPodの実効CPU要求量はどれか。",
+        "choices": [
+          "1100m",
+          "400m",
+          "700m",
+          "200m"
+        ],
+        "correct": 2,
+        "reasons": [
+          "終了してから本体が動く初期化分まで合算している。",
+          "初期化に必要な量が不足する。",
+          "アプリ合計400mと初期化の最大700mの大きい方を使う。",
+          "本体の片方しか数えていない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/pods/init-containers/"
+      },
+      {
+        "number": 77,
+        "category": "サービスとネットワーク",
+        "prompt": "クラスタ外の既存サービスをクラスタ内の別名からDNSで参照したい。転送プロキシを設けず、外部の名前に対応させるServiceの種類はどれか。",
+        "choices": [
+          "NodePort",
+          "LoadBalancer",
+          "ExternalName",
+          "通常のClusterIP"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ノード上のポートで公開する。",
+          "外部の負荷分散機能を利用する。",
+          "外部のDNS名に別名を対応させる。",
+          "仮想IPを通じた接続が基本だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/service/"
+      },
+      {
+        "number": 78,
+        "category": "サービスとネットワーク",
+        "prompt": "旧版は8080番、新版は9090番で待ち受ける。どちらもPod側で同じポート名webを宣言している。Service一つで各Podの正しい番号へ届けるにはどうするか。",
+        "choices": [
+          "8080に固定する",
+          "9090に固定する",
+          "二つの番号の平均を指定する",
+          "targetPortにwebを指定する"
+        ],
+        "correct": 3,
+        "reasons": [
+          "新版の番号に合わない。",
+          "旧版の番号に合わない。",
+          "どちらの待ち受け先にも合わない。",
+          "名前を各Podのポート番号に解決できる。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/service/"
+      },
+      {
+        "number": 79,
+        "category": "サービスとネットワーク",
+        "prompt": "同じホストの同じ長さのパス /news にExactとPrefixがあり、要求も /news だ。両方が一致するときの優先順位はどれか。",
+        "choices": [
+          "Exactを優先する",
+          "Prefixを優先する",
+          "二つへ交互に送る",
+          "常に既定の転送先に送る"
+        ],
+        "correct": 0,
+        "reasons": [
+          "同じ長さなら完全一致が優先される。",
+          "完全一致より優先されない。",
+          "一致規則の優先順位で選ぶ。",
+          "一致する規則が存在する。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/ingress/"
+      },
+      {
+        "number": 80,
+        "category": "サービスとネットワーク",
+        "prompt": "同じクライアントIPからの要求を、可能な限り同じバックエンドPodに送りたい。Serviceのどの設定を使うか。",
+        "choices": [
+          "sessionAffinityをNoneにする",
+          "sessionAffinityをClientIPにする",
+          "portを変更する",
+          "Service名を短くする"
+        ],
+        "correct": 1,
+        "reasons": [
+          "接続先の固定を求めない設定だ。",
+          "送信元IPに基づく振り分けの固定を指定できる。",
+          "受付番号の変更では固定できない。",
+          "名前の長さは振り分け条件にならない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/service/"
       }
     ]
   }
