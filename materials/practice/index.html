@@ -11,11 +11,6 @@
   <script defer src="/assets/analytics.js"></script>
   <style>
     .series-main { max-width: 52rem; padding-bottom: 2rem; }
-    .series-hero { display:flex; align-items:center; justify-content:center; gap:.8rem; padding:1.5rem 0 .85rem; border-bottom:3px solid var(--display-link,#8beaf6); }
-    .series-hero h1 { margin:0; font-size:clamp(1.85rem,8vw,3rem); line-height:1.15; }
-    .series-roof { display:grid; place-items:center; width:3.4rem; flex:none; }
-    .series-roof::before { content:""; width:100%; height:1.1rem; background:var(--display-link,#8beaf6); clip-path:polygon(19% 0,81% 0,86% 52%,100% 90%,100% 100%,0 100%,0 90%,14% 52%); }
-    .series-roof::after { content:""; width:68%; height:1.25rem; border:2px solid currentColor; border-top:0; background:linear-gradient(90deg,transparent 47%,currentColor 47% 53%,transparent 53%); }
     .series-group { margin-top:1.55rem; }
     .series-group h2 { margin:0 0 .65rem; padding-inline-start:.65rem; border-inline-start:.3rem solid var(--display-link,#8beaf6); font-size:1.25rem; line-height:1.4; }
     .series-list,.series-sublist { list-style:none; margin:0; padding:0; }
@@ -43,9 +38,12 @@
       .exam-row .series-resume { justify-self:start; }
     }
   </style>
+  <link rel="stylesheet" href="/assets/dojo-gate/card.css">
+  <link rel="stylesheet" href="/assets/dojo-directory.css">
+  <script defer src="/assets/dojo-directory.js"></script>
   <script defer src="/assets/dojo-sync.js?v=public-progress-1"></script>
   <script defer src="/assets/dojo-public-progress.js?v=1"></script>
-  <script defer src="/assets/dojo-resume-badges.js?v=2"></script>
+  <script defer src="/assets/dojo-resume-badges.js?v=3"></script>
 <link rel="stylesheet" href="/assets/materials-header.css?v=12"><script defer src="/assets/materials-header.js?v=12"></script><script defer src="/assets/material-pin-sync.js?v=15"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
 <body>
   <header data-library-header class="wrap">
@@ -53,7 +51,20 @@
     <a href="/materials/categories/">カテゴリ別の無料教材</a>
   </header>
   <main class="wrap series-main">
-    <div class="series-hero"><span class="series-roof" aria-hidden="true"></span><h1>IT資格道場</h1></div>
+    <div class="dojo-gate">
+      <h1>IT資格道場</h1>
+      <p id="dojo-size"></p>
+      <div id="dojo-last" hidden>
+        <strong></strong>
+        <small></small>
+        <a>続きから <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div id="dojos" hidden>
+      <label for="dojo-search">試験を探す</label>
+      <input id="dojo-search" type="search" placeholder="試験名・コード（例：AZ-900）">
+      <p id="dojo-matches" role="status"></p>
+    </div>
     <div role="status" id="pin-status"></div>
     <section class="series-group" aria-labelledby="ipa-group">
       <h2 id="ipa-group">IPA試験</h2>

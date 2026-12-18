@@ -13,7 +13,10 @@
       keepalive: body !== undefined && route.startsWith('progress/public-'),
     });
     if (!response.ok) throw Object.assign(new Error('Sync request failed'), { status: response.status });
-    return response.json();
+    const result = await response.json();
+    if (method === 'PUT' && route.startsWith('progress/') && result.version)
+      window.noteDojoRound?.(route.slice('progress/'.length), result.version);
+    return result;
   }
   window.requestDojoSync = requestDojoSync;
 

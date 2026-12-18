@@ -2799,6 +2799,7 @@
       && saved.questions.every(id => bank.has(id)) && saved.answers.every((answer, position) =>
         Number.isInteger(answer) && answer >= 0 && answer < bank.get(saved.questions[position]).choices.length);
     resume.hidden = !valid;
+    if (valid) window.resumeDojoRound?.('public', resume);
   }, message => {
     progressStatus.textContent = message;
     progressStatus.hidden = !message;
