@@ -1520,6 +1520,386 @@ window.itzukanIpaEditions = {
           "名前の長さは振り分け条件にならない。"
         ],
         "reference": "https://kubernetes.io/docs/concepts/services-networking/service/"
+      },
+      {
+        "number": 81,
+        "category": "アプリケーションの設計と構築",
+        "prompt": "日次処理で成功したJobは直近2件、失敗したJobは直近5件を残したい。成功履歴と失敗履歴の上限を順にどうするか。",
+        "choices": [
+          "5と2",
+          "2と5",
+          "7と7",
+          "2と3"
+        ],
+        "correct": 1,
+        "reasons": [
+          "残したい件数が逆だ。",
+          "成功と失敗の保持件数は別々に指定できる。",
+          "合計ではなく結果別の上限を指定する。",
+          "失敗分は成功分との差ではない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/"
+      },
+      {
+        "number": 82,
+        "category": "アプリケーションの設計と構築",
+        "prompt": "ファイル変換Jobが失敗を繰り返している。通常の失敗の再試行に上限を設ける項目はどれか。",
+        "choices": [
+          "parallelism",
+          "completions",
+          "ttlSecondsAfterFinished",
+          "backoffLimit"
+        ],
+        "correct": 3,
+        "reasons": [
+          "同時に実行する数の目標だ。",
+          "必要な成功数だ。",
+          "終了後の保持時間だ。",
+          "失敗時にどこまで再試行するかを定める。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/job/"
+      },
+      {
+        "number": 83,
+        "category": "アプリケーションの設計と構築",
+        "prompt": "バッチの再試行回数とは別に、Job全体の実行時間を最大30分にしたい。何を設定するか。",
+        "choices": [
+          "JobのactiveDeadlineSecondsを1800にする",
+          "終了後のTTLを1800秒にする",
+          "並行度を30にする",
+          "完了数を30にする"
+        ],
+        "correct": 0,
+        "reasons": [
+          "Jobの実行時間に秒単位で制限を設ける。",
+          "完了後に削除対象となる時刻を決める。",
+          "時間ではなく並行実行数を指定する。",
+          "成功が必要な回数の指定だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/job/"
+      },
+      {
+        "number": 84,
+        "category": "アプリケーションの設計と構築",
+        "prompt": "日報の定期作成では、同じ予定時刻の処理がまれに重なっても集計値が二重にならないことが重要だ。適切な設計はどれか。",
+        "choices": [
+          "実行ごとにその日の売上を加算する",
+          "処理ごとに別の日付を割り当てる",
+          "対象日をキーに同じ入力なら同じ日報に更新する",
+          "成功履歴を1件にする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "再実行分が二重に加算される。",
+          "対象日が変わり集計がずれる。",
+          "繰り返し実行しても結果が重複しない。",
+          "Jobの履歴と日報の内容は別だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/"
+      },
+      {
+        "number": 85,
+        "category": "アプリケーションの配備",
+        "prompt": "0番から4番までのStatefulSetでRollingUpdateのpartitionを3に設定した。テンプレート変更で更新対象になる番号はどれか。",
+        "choices": [
+          "4だけ",
+          "0から2",
+          "3と4",
+          "0から4"
+        ],
+        "correct": 2,
+        "reasons": [
+          "境界の3も含む。",
+          "境界より小さい番号は旧版を維持する。",
+          "境界の3以上が更新対象だ。",
+          "更新範囲が限定されている。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/"
+      },
+      {
+        "number": 86,
+        "category": "アプリケーションの配備",
+        "prompt": "計画保守でEviction APIを使う。複数のPodを同時に停止しすぎないよう、アプリごとの許容中断数を定める仕組みはどれか。",
+        "choices": [
+          "PodDisruptionBudget",
+          "CronJob",
+          "ResourceQuota",
+          "Service"
+        ],
+        "correct": 0,
+        "reasons": [
+          "計画的な退避で同時に中断できる範囲を制御する。",
+          "処理の開始予定を管理する。",
+          "資源の使用総量を制限する。",
+          "接続先をまとめる。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/pods/disruptions/"
+      },
+      {
+        "number": 87,
+        "category": "アプリケーションの配備",
+        "prompt": "複数のゾーンにWeb用Podを分散し、ゾーン間で個数が偏りすぎないようにしたい。何を使うか。",
+        "choices": [
+          "イメージ取得方針",
+          "再起動方針",
+          "履歴の保持数",
+          "トポロジー分散制約"
+        ],
+        "correct": 3,
+        "reasons": [
+          "取得のタイミングを制御する。",
+          "終了後の動作を決める。",
+          "過去の版を残す数だ。",
+          "ゾーンなどの領域ごとに配置数の偏りを制御できる。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/"
+      },
+      {
+        "number": 88,
+        "category": "アプリケーションの配備",
+        "prompt": "希望数9のDeploymentでmaxUnavailableは25%だ。更新時に許容する利用不可数は何個か。",
+        "choices": [
+          "3個",
+          "2個",
+          "7個",
+          "9個"
+        ],
+        "correct": 1,
+        "reasons": [
+          "切り上げは追加枠の計算だ。",
+          "9の25%は2.25で、利用不可数は切り捨てる。",
+          "利用可能数の下限に相当する。",
+          "全体の希望数だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+      },
+      {
+        "number": 89,
+        "category": "観測と保守",
+        "prompt": "応答確認は10秒間隔のまま、1回のHTTP検査で応答を待つ上限を3秒にしたい。どの値を3にするか。",
+        "choices": [
+          "timeoutSeconds",
+          "periodSeconds",
+          "failureThreshold",
+          "initialDelaySeconds"
+        ],
+        "correct": 0,
+        "reasons": [
+          "1回の検査の待ち時間を指定する。",
+          "検査間隔まで変わってしまう。",
+          "連続失敗の回数を指定する。",
+          "初回検査までの待ち時間だ。"
+        ],
+        "reference": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/"
+      },
+      {
+        "number": 90,
+        "category": "観測と保守",
+        "prompt": "HTTPを話さない社内サービスの監視で、指定したポートに接続できることだけを調べたい。どの検査が適切か。",
+        "choices": [
+          "HTTP検査",
+          "gRPC検査",
+          "CPU使用率の集計",
+          "TCPソケット検査"
+        ],
+        "correct": 3,
+        "reasons": [
+          "HTTPの応答を必要とする。",
+          "対応するヘルスチェックサービスが必要だ。",
+          "接続できるかは分からない。",
+          "接続の成立を確認できる。"
+        ],
+        "reference": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/"
+      },
+      {
+        "number": 91,
+        "category": "観測と保守",
+        "prompt": "運用画面でPodの状態欄にCrashLoopBackOffと表示された。正式なPodフェーズと区別してどう読むか。",
+        "choices": [
+          "全コンテナが成功終了した",
+          "コンテナの再起動の繰り返しで待ち時間が生じている",
+          "新しいPodフェーズが追加された",
+          "定期Jobの次の開始待ちだ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "正常完了はSucceededだ。",
+          "表示上の状態であり独立したPodフェーズではない。",
+          "画面の状態欄とフェーズは同じとは限らない。",
+          "スケジュールを表す表示ではない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/"
+      },
+      {
+        "number": 92,
+        "category": "環境・設定・セキュリティ",
+        "prompt": "開発用と検証用のクラスタを日々使い分ける。kubeconfigで接続先、利用者、既定の名前空間を一組として切り替える単位はどれか。",
+        "choices": [
+          "cluster",
+          "user",
+          "context",
+          "namespace"
+        ],
+        "correct": 2,
+        "reasons": [
+          "接続先の情報だけでは利用者を選べない。",
+          "利用者の情報だけでは接続先が決まらない。",
+          "三つの参照をまとめて扱える。",
+          "クラスタ内の区分だけを表す。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/"
+      },
+      {
+        "number": 93,
+        "category": "環境・設定・セキュリティ",
+        "prompt": "同じクラスタの開発用と検証用の名前空間に、同じ名前のConfigMapを一つずつ置きたい。名前の規則はどれか。",
+        "choices": [
+          "クラスタで一つに限る",
+          "値の内容が同じ場合だけ使える",
+          "名前空間が違えば同名を使える",
+          "作成日が違う場合だけ使える"
+        ],
+        "correct": 2,
+        "reasons": [
+          "名前空間に属する種類だ。",
+          "名前の範囲は内容に依存しない。",
+          "ConfigMapの名前は名前空間単位で区別される。",
+          "日付は識別条件ではない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/"
+      },
+      {
+        "number": 94,
+        "category": "環境・設定・セキュリティ",
+        "prompt": "ConfigMapをボリュームとして使い、一つのキーだけを指定したファイル名で配置したい。何でキーとファイルの対応を指定するか。",
+        "choices": [
+          "Podの名前",
+          "itemsのkeyとpath",
+          "Serviceのport",
+          "コンテナのargsだけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "設定内のキーを選ぶ項目ではない。",
+          "必要なキーと配置先の相対パスを選べる。",
+          "通信の受付番号だ。",
+          "ボリュームのファイル構成は定義できない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/configuration/configmap/"
+      },
+      {
+        "number": 95,
+        "category": "環境・設定・セキュリティ",
+        "prompt": "設定一覧から環境変数を一括で取り込む際、元のキーを変更せず全ての名前にAPP_を付けたい。どこで指定するか。",
+        "choices": [
+          "ConfigMapの名前だけ",
+          "コンテナ名だけ",
+          "workingDir",
+          "envFromのprefix"
+        ],
+        "correct": 3,
+        "reasons": [
+          "オブジェクト名は各キーに付加されない。",
+          "環境変数の名前は変わらない。",
+          "実行時の作業場所を決める。",
+          "取り込み時に共通の接頭辞を付ける。"
+        ],
+        "reference": "https://kubernetes.io/docs/tasks/inject-data-application/define-environment-variable-container/"
+      },
+      {
+        "number": 96,
+        "category": "環境・設定・セキュリティ",
+        "prompt": "各Podがどのノードで動いているかを起動時の環境変数として受け取りたい。Downward APIで参照する項目はどれか。",
+        "choices": [
+          "spec.nodeName",
+          "metadata.name",
+          "metadata.namespace",
+          "status.podIP"
+        ],
+        "correct": 0,
+        "reasons": [
+          "配置先ノードの名前だ。",
+          "Pod自身の名前だ。",
+          "Podの所属先だ。",
+          "PodのIPアドレスだ。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/workloads/pods/downward-api/"
+      },
+      {
+        "number": 97,
+        "category": "サービスとネットワーク",
+        "prompt": "Ingressでどのホストやパスの規則にも一致しなかった要求に、共通の案内ページを返したい。Ingress側で何を指定するか。",
+        "choices": [
+          "ingressClassName",
+          "TLS証明書の名前",
+          "Podの希望数",
+          "defaultBackend"
+        ],
+        "correct": 3,
+        "reasons": [
+          "担当するクラスを選ぶ。",
+          "通信相手の確認などに使う。",
+          "案内ページへの経路は決まらない。",
+          "規則に一致しない要求の転送先を指定できる。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/ingress/"
+      },
+      {
+        "number": 98,
+        "category": "サービスとネットワーク",
+        "prompt": "外部ロードバランサーを提供するクラウド環境で、Serviceの作成に合わせてその機能を利用したい。どの種類が合うか。",
+        "choices": [
+          "ClusterIP",
+          "ExternalName",
+          "LoadBalancer",
+          "NodePort"
+        ],
+        "correct": 2,
+        "reasons": [
+          "通常はクラスタ内向けの仮想IPを提供する。",
+          "外部のDNS名に対応付ける。",
+          "対応する基盤と連携して外部の負荷分散を利用する。",
+          "ノードのポートを公開するが外部機器の用意までは求めない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/service/"
+      },
+      {
+        "number": 99,
+        "category": "サービスとネットワーク",
+        "prompt": "ノードのIPと共通の割り当てポートを使ってServiceに接続したい。外部ロードバランサーの作成は要求しない。どの種類を選ぶか。",
+        "choices": [
+          "NodePort",
+          "ExternalName",
+          "ClusterIP",
+          "LoadBalancer"
+        ],
+        "correct": 0,
+        "reasons": [
+          "ノード側の共通ポートを接続口にする。",
+          "DNS名への対応を定める。",
+          "ノードの共通ポートを割り当てない。",
+          "外部負荷分散の利用を要求する。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/service/"
+      },
+      {
+        "number": 100,
+        "category": "サービスとネットワーク",
+        "prompt": "UDPで動く計測アプリのServiceを作る。ポート番号は正しいがprotocolを省略した。既定値と必要な変更はどれか。",
+        "choices": [
+          "既定はUDPなので変更不要",
+          "既定はTCPなのでUDPを明示する",
+          "番号から自動判定される",
+          "常に両方が同時に有効になる"
+        ],
+        "correct": 1,
+        "reasons": [
+          "既定のプロトコルが違う。",
+          "番号だけではUDPにならない。",
+          "番号とプロトコルは別項目だ。",
+          "一つのポート定義で両方にはならない。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/service/"
       }
     ]
   }
