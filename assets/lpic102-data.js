@@ -1140,6 +1140,386 @@ window.itzukanIpaEditions = {
           "送信者自身が署名する際などに用いる。"
         ],
         "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 61,
+        "category": "シェルとシェルスクリプト",
+        "prompt": "行数が事前に分からない日報をBashで処理する。各行の末尾には改行がある。次の行の読み取りに成功したときだけ本体を繰り返し、入力の終端で止めたい。条件が成功する間だけ反復する構文はどれか。",
+        "choices": [
+          "if",
+          "case",
+          "while",
+          "until"
+        ],
+        "correct": 2,
+        "reasons": [
+          "条件に応じて分岐するが、自動では繰り返さない。",
+          "値が一致するパターンに応じて処理を選ぶ。",
+          "各回の前に読み取り結果を判定し、成功した間だけ本体を実行できる。",
+          "条件が失敗している間に本体を実行するため、指定した条件では逆の動作になる。"
+        ],
+        "reference": "https://www.gnu.org/software/bash/manual/bash.html"
+      },
+      {
+        "number": 62,
+        "category": "シェルとシェルスクリプト",
+        "prompt": "集計の準備に失敗した場合だけ連絡処理を実行する。Bashで準備処理の終了ステータスが0以外のときだけ右側を実行する演算子はどれか。",
+        "choices": [
+          "縦棒を二つ並べる論理OR",
+          "&&",
+          ";",
+          "単一の縦棒"
+        ],
+        "correct": 0,
+        "reasons": [
+          "左側が失敗した場合に右側を実行する。",
+          "左側が成功した場合に右側を実行する。",
+          "左側の成否で実行を分けない。",
+          "標準出力を次の処理の入力へ渡す。"
+        ],
+        "reference": "https://www.gnu.org/software/bash/manual/bash.html"
+      },
+      {
+        "number": 63,
+        "category": "シェルとシェルスクリプト",
+        "prompt": "自作のシェルスクリプトをLinuxで直接起動する。先頭行のシバンが指定するものはどれか。",
+        "choices": [
+          "処理を開始する時刻",
+          "ファイルの所有者",
+          "作業ディレクトリ",
+          "スクリプトを解釈するプログラム"
+        ],
+        "correct": 3,
+        "reasons": [
+          "定時実行はスケジューラーが管理する。",
+          "所有者はファイルの属性である。",
+          "先頭行の指定で作業場所は切り替わらない。",
+          "カーネルが指定されたインタープリターを起動する。"
+        ],
+        "reference": "https://www.gnu.org/software/bash/manual/bash.html"
+      },
+      {
+        "number": 64,
+        "category": "ユーザーインターフェースとデスクトップ",
+        "prompt": "視覚に頼らずデスクトップを操作したい社員がいる。画面上のボタン名や選択中の項目を音声で伝える支援機能はどれか。",
+        "choices": [
+          "オンスクリーンキーボード",
+          "スクリーンリーダー",
+          "画面拡大鏡",
+          "高コントラスト表示"
+        ],
+        "correct": 1,
+        "reasons": [
+          "画面上でキー入力を行える。",
+          "操作対象の情報を読み上げられる。",
+          "画面の一部を大きく表示する。",
+          "前景色と背景色の差を大きくする。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 65,
+        "category": "管理業務",
+        "prompt": "既存の補助グループ所属をすべて維持して、利用者を新しいプロジェクトの補助グループにも加えたい。usermodでどの指定を選ぶか。",
+        "choices": [
+          "-d",
+          "-aG",
+          "-Gだけ",
+          "-g"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ホームディレクトリを指定する。",
+          "補助グループの一覧に指定した所属を追加する。",
+          "指定した一覧で補助グループ所属を置き換える。",
+          "主グループを指定する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/usermod.8.html"
+      },
+      {
+        "number": 66,
+        "category": "管理業務",
+        "prompt": "研修端末でログインシェルやUIDを変えず、既存のローカル利用者の氏名欄だけを更新する。usermodのどのオプションに氏名を渡すか。",
+        "choices": [
+          "-u",
+          "-l",
+          "-c",
+          "-s"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ユーザーIDを変更する。",
+          "ログイン名を変更する。",
+          "氏名などに使うコメント欄を更新する。",
+          "ログインシェルを変更する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man8/usermod.8.html"
+      },
+      {
+        "number": 67,
+        "category": "管理業務",
+        "prompt": "systemdで定期集計を運用する。次回の起動予定と前回の起動日時を、登録済みの稼働中タイマーについて一覧で確認したい。",
+        "choices": [
+          "systemctl list-timers",
+          "systemctl list-unit-files",
+          "systemctl get-default",
+          "systemctl list-jobs"
+        ],
+        "correct": 0,
+        "reasons": [
+          "タイマーごとの次回と前回の発火時刻を確認できる。",
+          "ユニットファイルの有効化状態などを確認する。",
+          "既定の起動ターゲットを表示する。",
+          "現在処理中や待機中のジョブを表示する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man1/systemctl.1.html"
+      },
+      {
+        "number": 68,
+        "category": "管理業務",
+        "prompt": "海外向け帳票を導入する前に、Linux端末で利用できるロケール名をすべて列挙したい。",
+        "choices": [
+          "locale -m",
+          "locale charmap",
+          "locale",
+          "locale -a"
+        ],
+        "correct": 3,
+        "reasons": [
+          "利用できる文字マップを列挙する。",
+          "現在の文字マップ名を表示する。",
+          "引数なしでは現在のロケール設定を表示する。",
+          "利用可能なロケールを一覧表示する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man1/locale.1.html"
+      },
+      {
+        "number": 69,
+        "category": "重要なシステムサービス",
+        "prompt": "世界各地の店舗のログを同じ時間基準で読みたい。システムのタイムゾーンを変更せず、GNU dateで現在のUTC日時を表示する指定はどれか。",
+        "choices": [
+          "-R",
+          "-I",
+          "+%Z",
+          "-u"
+        ],
+        "correct": 3,
+        "reasons": [
+          "メール向けの書式を指定するがUTCには固定しない。",
+          "ISO形式を指定するが標準では日付だけになる。",
+          "現在のタイムゾーンの略称だけを出力する。",
+          "協定世界時で表示する。"
+        ],
+        "reference": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+      },
+      {
+        "number": 70,
+        "category": "重要なシステムサービス",
+        "prompt": "systemdのジャーナルで、特定のサービスユニットに関係する記録を起動回に限定せずに読みたい。journalctlでユニット名を渡すオプションはどれか。",
+        "choices": [
+          "-n",
+          "-u",
+          "-b",
+          "-p"
+        ],
+        "correct": 1,
+        "reasons": [
+          "表示する直近の件数を指定する。",
+          "指定ユニットに関連する記録を選ぶ。",
+          "起動回で絞り込む。",
+          "優先度で絞り込む。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man1/journalctl.1.html"
+      },
+      {
+        "number": 71,
+        "category": "重要なシステムサービス",
+        "prompt": "社内の通知メールを受け付け、宛先に応じて別のメールサーバーに中継するMTAを選ぶ。どのソフトウェアが当てはまるか。",
+        "choices": [
+          "rsyslog",
+          "chrony",
+          "Postfix",
+          "CUPS"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ログの収集や転送を担う。",
+          "時計の同期を担う。",
+          "メールの受け付けや配送先への転送を担う。",
+          "印刷ジョブの管理を担う。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 72,
+        "category": "重要なシステムサービス",
+        "prompt": "会議資料をCUPSで印刷する。プリンター名と各機器の接続先URIの対応を確認したい。",
+        "choices": [
+          "lpstat -v",
+          "lpstat -c",
+          "lpstat -a",
+          "lpstat -d"
+        ],
+        "correct": 0,
+        "reasons": [
+          "印刷先ごとのデバイスURIを表示する。",
+          "プリンタークラスとその構成を表示する。",
+          "印刷要求を受け付ける状態か表示する。",
+          "システムの既定の印刷先を表示する。"
+        ],
+        "reference": "https://www.cups.org/doc/man-lpstat.html"
+      },
+      {
+        "number": 73,
+        "category": "ネットワークの基礎",
+        "prompt": "本社と支店で使うIPv4アドレスを整理している。RFC 1918のプライベートアドレス範囲に含まれるものはどれか。",
+        "choices": [
+          "172.32.4.8",
+          "169.254.4.8",
+          "172.25.4.8",
+          "172.15.4.8"
+        ],
+        "correct": 2,
+        "reasons": [
+          "第2オクテットが上限の31を超える。",
+          "リンクローカル用でありRFC 1918の範囲外である。",
+          "172.16から172.31までがこのプライベート範囲に入る。",
+          "第2オクテットが下限の16未満である。"
+        ],
+        "reference": "https://www.rfc-editor.org/rfc/rfc1918.html"
+      },
+      {
+        "number": 74,
+        "category": "ネットワークの基礎",
+        "prompt": "自社アプリが、順序保証を必要としない短い計測値をデータグラムとして送る。接続を確立せずに送信し、アプリごとにポート番号を使うプロトコルはどれか。",
+        "choices": [
+          "TCP",
+          "ICMP",
+          "ARP",
+          "UDP"
+        ],
+        "correct": 3,
+        "reasons": [
+          "接続を確立してバイトストリームを送る。",
+          "制御メッセージを扱いアプリ用ポート番号を使わない。",
+          "同じリンク上でIPv4アドレスに対応する機器のアドレスを調べる。",
+          "コネクションレスでポート番号を使用する。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 75,
+        "category": "ネットワークの基礎",
+        "prompt": "社内端末でDNSを使わず、ごく少数のホスト名とIPアドレスの対応を静的に登録したい。NSSはfilesを参照する設定である。",
+        "choices": [
+          "/etc/hosts",
+          "/etc/hostname",
+          "/etc/services",
+          "/etc/resolv.conf"
+        ],
+        "correct": 0,
+        "reasons": [
+          "アドレスとホスト名を行ごとに記載できる。",
+          "端末自身のホスト名を設定する。",
+          "サービス名とポート番号の対応を記載する。",
+          "リゾルバーの問い合わせ先などを設定する。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man5/hosts.5.html"
+      },
+      {
+        "number": 76,
+        "category": "ネットワークの基礎",
+        "prompt": "自分の端末のネットワーク設定を調べる。インターフェースごとに割り当て済みのIPv4アドレスとプレフィックス長を表示するのはどれか。",
+        "choices": [
+          "ip -4 rule show",
+          "ip -4 addr show",
+          "ip link show",
+          "ip neigh show"
+        ],
+        "correct": 1,
+        "reasons": [
+          "経路選択で使うルールを表示する。",
+          "インターフェースに設定されたIPv4アドレスを長さ付きで表示する。",
+          "リンクの状態やMACアドレスなどを示す。",
+          "隣接機器の情報を示す。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 77,
+        "category": "ネットワークの基礎",
+        "prompt": "自社ドメインのメール配送設定を確認する。宛先ドメインのメールを受け取るサーバーとその優先度を記録するDNSレコードはどれか。",
+        "choices": [
+          "MX",
+          "NS",
+          "AAAA",
+          "PTR"
+        ],
+        "correct": 0,
+        "reasons": [
+          "配送先のホスト名と優先度の値を持つ。",
+          "ゾーンの権威DNSサーバーを示す。",
+          "ホスト名に対応するIPv6アドレスを示す。",
+          "逆引きなどで名前を参照する。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+      },
+      {
+        "number": 78,
+        "category": "セキュリティ",
+        "prompt": "保守担当者が自分の端末で、承認済みサーバーへのSSH接続に使うユーザー名とホスト別の設定を自分だけに保存したい。どこに記述するか。",
+        "choices": [
+          "/etc/ssh/sshd_config",
+          "~/.ssh/config",
+          "/etc/ssh/ssh_config",
+          "~/.ssh/known_hosts"
+        ],
+        "correct": 1,
+        "reasons": [
+          "サーバー側の設定である。",
+          "利用者ごとに接続先別のクライアント設定を持てる。",
+          "端末全体のクライアント設定である。",
+          "接続先のホスト公開鍵を記録する。"
+        ],
+        "reference": "https://man.openbsd.org/ssh_config.5"
+      },
+      {
+        "number": 79,
+        "category": "セキュリティ",
+        "prompt": "Linuxで多数のファイルを開く正規の集計処理について、一般利用者がBashで変更できるソフトリミットの上限を決めるものはどれか。",
+        "choices": [
+          "実行中のジョブ数",
+          "ログの保存期間",
+          "ファイルの所有グループ",
+          "同じ資源のハードリミット"
+        ],
+        "correct": 3,
+        "reasons": [
+          "シェルのジョブ数はこの設定上限を決めない。",
+          "保存期間は資源制限の値とは別に決める。",
+          "アクセス権の判断に使われるが制限値の上限ではない。",
+          "特別な権限のない利用者はこの上限までソフトリミットを調整できる。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man2/getrlimit.2.html"
+      },
+      {
+        "number": 80,
+        "category": "セキュリティ",
+        "prompt": "組織で利用していたOpenPGP鍵を予定より早く廃止する。今後の利用を止める意思を既に公開鍵を持つ関係者にも伝えたい。",
+        "choices": [
+          "秘密鍵の保護用パスフレーズを変更する",
+          "新しい鍵を作るだけにする",
+          "失効証明書を適用し失効情報を関係者に配布する",
+          "自分の端末から公開鍵だけを消す"
+        ],
+        "correct": 2,
+        "reasons": [
+          "手元での鍵の保護が変わるだけである。",
+          "新しい鍵の作成だけでは旧鍵の失効を示せない。",
+          "相手が公開鍵の状態を更新して失効を確認できる。",
+          "他の利用者が持つコピーには伝わらない。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
       }
     ]
   }
