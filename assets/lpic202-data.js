@@ -380,6 +380,386 @@ window.itzukanIpaEditions = {
           "複数の回線を論理的に束ねる。"
         ],
         "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 21,
+        "category": "ネットワーククライアント管理",
+        "prompt": "部署のLDAPディレクトリで、基点の部署エントリを除き、直属の子エントリだけを検索したい。ldapsearchの検索範囲に何を指定するか。",
+        "choices": [
+          "base",
+          "sub",
+          "one",
+          "children"
+        ],
+        "correct": 2,
+        "reasons": [
+          "基点だけを対象にする。",
+          "基点とその下の全階層を含む。",
+          "基点の直下の一階層だけを対象にする。",
+          "基点を除く子孫全体が対象で、孫も含む。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man1/ldapsearch.1.html"
+      },
+      {
+        "number": 22,
+        "category": "DNSサーバー",
+        "prompt": "支店の端末が繰り返し問い合わせる外部の名前について、BINDで取得した回答を再利用したい。再問い合わせまでのキャッシュ有効時間の基準はどれか。",
+        "choices": [
+          "MXの優先度",
+          "SOAのSerial",
+          "TTL",
+          "SOAのRetry"
+        ],
+        "correct": 2,
+        "reasons": [
+          "配送先を選ぶ順序に使う。",
+          "ゾーンの版を比較する。",
+          "レコードをキャッシュできる時間を秒単位で示す。",
+          "セカンダリが更新確認に失敗した後の待ち時間である。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 23,
+        "category": "DNSサーバー",
+        "prompt": "社内のDNS管理を分担し、子ゾーンの管理を支店の権威DNSサーバーに委任する。親ゾーンで委任先を示すレコードはどれか。",
+        "choices": [
+          "CNAME",
+          "NS",
+          "PTR",
+          "TXT"
+        ],
+        "correct": 1,
+        "reasons": [
+          "別名に対する正式名を示す。",
+          "子ゾーンを担当するネームサーバーを示す。",
+          "一般に逆引きで名前を示す。",
+          "文字列情報を格納する。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 24,
+        "category": "Webサービス",
+        "prompt": "Apacheで部署のサイトを公開する。ディレクトリへのアクセス時に案内ページを優先し、なければ通常のトップページを返す。候補の順序を定める項目はどれか。",
+        "choices": [
+          "DocumentRoot",
+          "ServerAdmin",
+          "ErrorLog",
+          "DirectoryIndex"
+        ],
+        "correct": 3,
+        "reasons": [
+          "公開するディレクトリの基点を決める。",
+          "管理者の連絡先を示す。",
+          "エラーの記録先を決める。",
+          "先頭から順に既定のファイルを探す。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 25,
+        "category": "Webサービス",
+        "prompt": "Nginxで同じアプリを動かす複数のサーバーを一つの名前でまとめ、複数の転送設定から参照したい。どのブロックでグループを定義するか。",
+        "choices": [
+          "upstream",
+          "location",
+          "events",
+          "types"
+        ],
+        "correct": 0,
+        "reasons": [
+          "転送先のサーバー群を定義できる。",
+          "要求URIに対応する処理を定める。",
+          "接続処理の動作を定める。",
+          "拡張子とメディア型を対応付ける。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 26,
+        "category": "Webサービス",
+        "prompt": "Squidのキャッシュ用メモリ設定を見直す。主に転送中のオブジェクトやよく使うオブジェクトに割り当てるメモリ量の目安はどれか。",
+        "choices": [
+          "cache_mem",
+          "cache_dir",
+          "http_port",
+          "access_log"
+        ],
+        "correct": 0,
+        "reasons": [
+          "オブジェクト用メモリの目安でありプロセス全体の上限ではない。",
+          "ディスク上の保存先や容量を指定する。",
+          "要求を受け付けるポートを決める。",
+          "要求の記録方法を設定する。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 27,
+        "category": "ファイル共有",
+        "prompt": "共有文書の編集中にファイルがロックされた。Sambaサーバー側で現在の接続とロックの一覧を確認するにはどれを使うか。",
+        "choices": [
+          "testparm",
+          "nmblookup",
+          "smbpasswd",
+          "smbstatus"
+        ],
+        "correct": 3,
+        "reasons": [
+          "設定ファイルの整合性を検査する。",
+          "NetBIOS名を問い合わせる。",
+          "利用者のパスワードを管理する。",
+          "セッションやロック中のファイルを表示する。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 28,
+        "category": "ファイル共有",
+        "prompt": "NFSの公開設定を点検する。サーバー上で現在のエクスポート一覧をオプション付きで表示するものはどれか。",
+        "choices": [
+          "mount",
+          "exportfs -v",
+          "df -h",
+          "nfsstat -s"
+        ],
+        "correct": 1,
+        "reasons": [
+          "引数なしではローカルのマウント状況を表示する。",
+          "対象を指定せず詳細表示すると公開条件も確認できる。",
+          "使用量と空き容量を読みやすい単位で示す。",
+          "サーバー側の処理統計を表示する。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 29,
+        "category": "ネットワーククライアント管理",
+        "prompt": "ISC DHCPで支店の端末に、別ネットワークへの通信に使う既定のゲートウェイを配布する。どの項目を設定するか。",
+        "choices": [
+          "option domain-name-servers",
+          "option subnet-mask",
+          "option routers",
+          "option broadcast-address"
+        ],
+        "correct": 2,
+        "reasons": [
+          "名前解決用サーバーを渡す。",
+          "ネットワーク部の範囲を示す。",
+          "端末が利用するルーターのアドレスを渡す。",
+          "ブロードキャスト先を示す。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 30,
+        "category": "ネットワーククライアント管理",
+        "prompt": "LDAPへの登録予定データを、dnと属性名・値の組で表し、標準の交換形式で担当者に渡したい。どの形式を選ぶか。",
+        "choices": [
+          "CSV",
+          "LDIF",
+          "PEM",
+          "INI"
+        ],
+        "correct": 1,
+        "reasons": [
+          "表の列を区切る形式でLDAP固有の変更表現は定めない。",
+          "LDAPのエントリや変更をテキストで表現する。",
+          "証明書などの符号化に用いる。",
+          "一般的なセクション形式の設定に用いる。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 31,
+        "category": "ネットワーククライアント管理",
+        "prompt": "PAMをサービスごとのファイルで管理している。ログイン開始時と終了時に実行する処理はどの種類に分類するか。",
+        "choices": [
+          "account",
+          "auth",
+          "password",
+          "session"
+        ],
+        "correct": 3,
+        "reasons": [
+          "アカウントの利用可否を判断する。",
+          "利用者の本人確認を行う。",
+          "認証情報の更新を行う。",
+          "セッションの開始と終了に伴う処理を担う。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 32,
+        "category": "ネットワーククライアント管理",
+        "prompt": "OpenLDAPの管理者が、ディレクトリ内の資料担当グループを一意に指す名前を台帳に記載する。同じ短い名前のグループが別部署にもある。何を記載するか。",
+        "choices": [
+          "RDN",
+          "属性名cn",
+          "DN",
+          "objectClass"
+        ],
+        "correct": 2,
+        "reasons": [
+          "直属の親の下での相対名なので親が異なる場合に重なる。",
+          "名前を格納する属性の種類しか示さない。",
+          "上位階層を含む識別名でエントリを特定する。",
+          "エントリの構造や属性の種類を規定する。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 33,
+        "category": "メールサービス",
+        "prompt": "Postfixの運用担当が、受信や配送を担う各サービスの起動方法やプロセス数の上限を行ごとに確認する。どのファイルを見るか。",
+        "choices": [
+          "master.cf",
+          "main.cf",
+          "aliases",
+          "resolv.conf"
+        ],
+        "correct": 0,
+        "reasons": [
+          "サービスごとに実行プログラムやプロセス制限を記載する。",
+          "メールシステム全体のパラメーターを設定する。",
+          "ローカルの宛先を別の宛先に展開する。",
+          "名前解決に使うサーバーなどを指定する。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 34,
+        "category": "メールサービス",
+        "prompt": "Postfixのローカル配送で総務の代表名を複数人の宛先に展開したい。標準のローカル別名表を参照する設定はどれか。",
+        "choices": [
+          "myhostname",
+          "relayhost",
+          "mail_owner",
+          "alias_maps"
+        ],
+        "correct": 3,
+        "reasons": [
+          "自ホストの完全修飾名を指定する。",
+          "外部への中継先を指定する。",
+          "メールシステムの所有アカウントを指定する。",
+          "ローカル配送時の別名検索表を指定する。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 35,
+        "category": "メールサービス",
+        "prompt": "メール保管先を移行する。1通ずつ別ファイルに保存し、tmp、new、curで状態を管理する形式はどれか。",
+        "choices": [
+          "mbox",
+          "Maildir",
+          "MIME",
+          "LMTP"
+        ],
+        "correct": 1,
+        "reasons": [
+          "原則として一つのメールボックスを一つのファイルにまとめる。",
+          "受信途中や新着などをディレクトリで分ける。",
+          "本文や添付の表現方法を定める。",
+          "配送時の通信方式を定める。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 36,
+        "category": "メールサービス",
+        "prompt": "Postfixで設定の棚卸しをする。main.cfで明示的に設定されたパラメーターと値を一覧にしたい。どれを選ぶか。",
+        "choices": [
+          "postconf -n",
+          "postconf -d",
+          "postqueue -p",
+          "postconf -m"
+        ],
+        "correct": 0,
+        "reasons": [
+          "main.cfに明記された設定を表示する。",
+          "組み込みの既定値を表示する。",
+          "配送待ちの一覧を表示する。",
+          "利用可能な検索表の種類を表示する。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 37,
+        "category": "システムセキュリティ",
+        "prompt": "自社のLinuxルーターで、監視対象の宛先へOSが選択する経路をパケットを送らず確認したい。宛先を指定する操作はどれか。",
+        "choices": [
+          "ip link show",
+          "ip neigh show",
+          "ip route get",
+          "ip address show"
+        ],
+        "correct": 2,
+        "reasons": [
+          "インターフェースの状態を表示する。",
+          "近隣機器とリンク層アドレスの対応を表示する。",
+          "指定した宛先への経路選択結果を返す。",
+          "自ホストのインターフェースに付いたアドレスを表示する。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 38,
+        "category": "システムセキュリティ",
+        "prompt": "既存のvsftpdサーバーで、許可されたファイル転送の記録を残す。アップロードとダウンロードのログを有効にする項目はどれか。",
+        "choices": [
+          "ftpd_banner",
+          "idle_session_timeout",
+          "local_umask",
+          "xferlog_enable"
+        ],
+        "correct": 3,
+        "reasons": [
+          "接続時の案内文を決める。",
+          "操作のないセッションの待ち時間を決める。",
+          "ローカル利用者が作るファイルの権限に影響する。",
+          "ファイル転送をログに記録する。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 39,
+        "category": "システムセキュリティ",
+        "prompt": "保守担当者がOpenSSHクライアントで接続先ごとに既定の利用者名を設定する。Hostの設定内で指定する項目はどれか。",
+        "choices": [
+          "HostName",
+          "User",
+          "Port",
+          "IdentityFile"
+        ],
+        "correct": 1,
+        "reasons": [
+          "実際に接続するホストを指定する。",
+          "接続先で使うログイン名を指定する。",
+          "接続先のポート番号を指定する。",
+          "認証に使う鍵ファイルの場所を指定する。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
+      },
+      {
+        "number": 40,
+        "category": "システムセキュリティ",
+        "prompt": "社内VPNの保守で、認証局が発行した有効期限内の証明書のうち、廃止済み端末のものを失効として確認したい。OpenVPNで参照する一覧はどれか。",
+        "choices": [
+          "CRL",
+          "CSR",
+          "CA証明書",
+          "接続状態ログ"
+        ],
+        "correct": 0,
+        "reasons": [
+          "認証局が失効させた証明書のシリアル番号などを掲載する。",
+          "証明書の発行を依頼する情報である。",
+          "認証局の公開鍵などを含むが失効一覧ではない。",
+          "現在の接続状況を示すが証明書の失効を証明しない。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-201-202-objectives/"
       }
     ]
   }
