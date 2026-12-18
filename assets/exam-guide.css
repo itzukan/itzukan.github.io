@@ -10,7 +10,6 @@
   cursor: pointer;
 }
 .exam-guide-open { margin: .25rem 0 .65rem; }
-.exam-guide-open::before { content: 'ⓘ'; margin-right: .45em; }
 .exam-guide {
   box-sizing: border-box;
   width: min(32rem, 92vw);

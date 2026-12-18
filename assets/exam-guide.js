@@ -1,4 +1,4 @@
-(() => {
+document.addEventListener('DOMContentLoaded', () => {
   const id = location.pathname.split('/')[2];
   const guide = window.dojoExamGuides?.[id];
   if (!guide || !window.HTMLDialogElement) return;
@@ -32,7 +32,7 @@
     button.type = 'button';
     button.className = 'exam-guide-open';
     button.setAttribute('aria-haspopup', 'dialog');
-    button.textContent = 'この資格で身につくこと';
+    button.innerHTML = '<span aria-hidden="true">ⓘ</span> この資格で身につくこと';
     button.addEventListener('click', () => {
       trigger = button;
       dialog.showModal();
@@ -40,4 +40,4 @@
     });
     settings.prepend(button);
   }
-})();
+}, { once: true });
