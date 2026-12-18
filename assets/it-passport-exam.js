@@ -161,6 +161,9 @@ window.createItPassportExam = ({ count = 100, canOpenExam = () => true, series =
   function save() {
     edits++;
     pending = Boolean(cloud);
+    if (!cloud && (!exercise.hidden || !reviewExercise.hidden)) {
+      window.noteDojoRound?.(series + '-exam', null, exercise.hidden ? batchMode : 'exam');
+    }
     storeLocally();
     updateStatus();
     if (cloud) void flush(cloud);
@@ -229,6 +232,7 @@ window.createItPassportExam = ({ count = 100, canOpenExam = () => true, series =
     open.disabled = unavailable || !canOpenExam();
     reviewResume.hidden = state?.review?.current == null;
     reviewResume.disabled = unavailable;
+    if (answered && !state.finished) window.resumeDojoRound?.('exam', open);
     if (dailyCard) {
       const remaining = dueIds().length;
       const quick = practice?.quick;
@@ -237,6 +241,7 @@ window.createItPassportExam = ({ count = 100, canOpenExam = () => true, series =
       const started = active && active.queue.length < active.total;
       dailyCard.hidden = loadingAccount || bank.size < count || (!quickResult && !remaining);
       dailyOpen.disabled = unavailable;
+      if (started && mode === 'quick') window.resumeDojoRound?.('quick', dailyOpen);
       get('exam-daily-label').textContent = mode === 'quick' ? '教材からランダム出題' : '今日の復習3問';
       dailyOpen.textContent = mode === 'quick'
         ? (started ? '教材3問の続きから' : '教材から3問解く')

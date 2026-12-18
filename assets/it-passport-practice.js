@@ -277,6 +277,7 @@
         resumable = restorePortable(saved);
         get('resume-panel').hidden = false;
         get('resume').hidden = !resumable;
+        if (resumable) window.resumeDojoRound?.(topicMode ? 'topic' : 'practice', get('resume'));
         get('restart-note').hidden = false;
         get('resume-status').textContent = resumable
           ? progressLabel(resumable) + ' · アカウントに保存済み'
@@ -300,6 +301,7 @@
     }
     get('resume-status').textContent = progressLabel(resumable);
     get('resume').hidden = false;
+    window.resumeDojoRound?.(topicMode ? 'topic' : 'practice', get('resume'));
   }
 
   function localResume() {
@@ -414,6 +416,7 @@
         ...(activeTopic ? { topicId: activeTopic } : {}),
       });
       localStorage.setItem(storageKey, value);
+      if (answers.length) window.noteDojoRound?.(series + (topicMode ? '-topic' : ''));
       savedRaw = value;
       status.textContent = '進み具合はこのブラウザに自動で保存されます。';
     } catch {

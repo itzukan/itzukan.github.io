@@ -1,4 +1,24 @@
 (() => {
+  // Keep recency separate from the portable progress format.
+  window.noteDojoRound = (route, version = null, kind = null) => {
+    const owner = version ? 'account.' : 'guest.';
+    try {
+      localStorage.setItem('dojo.recent.' + owner + route, JSON.stringify({time: Date.now(), version, kind}));
+    } catch { /* Progress can still be resumed without recency metadata. */ }
+  };
+
+  const url = new URL(location.href);
+  let requested = url.searchParams.get('dojoResume');
+  window.resumeDojoRound = (kind, button) => {
+    if (requested !== kind || !button || button.hidden || button.disabled) return;
+    requested = null;
+    url.searchParams.delete('dojoResume');
+    history.replaceState(history.state, '', url);
+    queueMicrotask(() => {
+      if (!button.hidden && !button.disabled && !button.closest('[hidden]')) button.click();
+    });
+  };
+
   const guestKey = series => 'itzukan.' + series + '.public.v1';
   function guestSnapshot(series) {
     try { return JSON.parse(localStorage.getItem(guestKey(series))); }
@@ -70,7 +90,10 @@
       render(saved);
       if (!target.key) {
         try {
-          if (snapshot) localStorage.setItem(guestKey(series), JSON.stringify(snapshot));
+          if (snapshot) {
+            localStorage.setItem(guestKey(series), JSON.stringify(snapshot));
+            window.noteDojoRound('public-' + series);
+          }
           else localStorage.removeItem(guestKey(series));
         } catch { report('ブラウザーに進み具合を保存できませんでした。'); }
         return;
