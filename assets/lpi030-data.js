@@ -1520,6 +1520,386 @@ window.itzukanIpaEditions = {
           "取得行数を制限するための句だ。"
         ],
         "reference": "https://www.postgresql.org/docs/current/queries-order.html"
+      },
+      {
+        "number": 81,
+        "category": "Web開発基礎",
+        "prompt": "商店の案内ページを新しいURLへ恒久的に移した。旧URLへのGETに対して、移転先をLocationで示し、恒久移転を伝えるステータスはどれか。",
+        "choices": [
+          "302",
+          "301",
+          "200",
+          "503"
+        ],
+        "correct": 1,
+        "reasons": [
+          "一時的な移転を伝える。",
+          "恒久的な移転を示し、今後は新しいURLを使うよう促せる。",
+          "通常の成功応答であり移転は示さない。",
+          "一時的にサービスを提供できないことを示す。"
+        ],
+        "reference": "https://www.rfc-editor.org/rfc/rfc9110.html"
+      },
+      {
+        "number": 82,
+        "category": "HTML",
+        "prompt": "案内ページを埋め込んだフレーム内で、リンク先もそのフレーム内に表示したい。a要素のtargetに明示する値はどれか。",
+        "choices": [
+          "_blank",
+          "_top",
+          "_self",
+          "_parent"
+        ],
+        "correct": 2,
+        "reasons": [
+          "新しい閲覧領域を開く。",
+          "最上位の閲覧領域を対象にする。",
+          "リンクを置いた現在の閲覧領域が対象になる。",
+          "一つ上の親の閲覧領域を対象にする。"
+        ],
+        "reference": "https://html.spec.whatwg.org/multipage/"
+      },
+      {
+        "number": 83,
+        "category": "CSS",
+        "prompt": "長い予定表で、日付の見出しを最初は通常の位置に置き、スクロールで上端に達したらその区画内で留めたい。上端からの距離を指定した上で選ぶpositionはどれか。",
+        "choices": [
+          "sticky",
+          "fixed",
+          "static",
+          "absolute"
+        ],
+        "correct": 0,
+        "reasons": [
+          "通常の配置を基に、指定した境界で移動を制限できる。",
+          "通常の流れから外れ、初めから固定配置になる。",
+          "スクロールに応じて上端に留まる機能がない。",
+          "通常の流れから外れ、包含ブロックに対する位置を指定する。"
+        ],
+        "reference": "https://www.w3.org/TR/css-position-3/"
+      },
+      {
+        "number": 84,
+        "category": "Web開発基礎",
+        "prompt": "店舗のロゴ画像をブラウザーが保存済みで、有効期限内は再取得せず使える。再訪時の通信量を減らすこの仕組みはどれか。",
+        "choices": [
+          "名前解決",
+          "リダイレクト",
+          "文字エンコーディング",
+          "HTTPキャッシュ"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ホスト名に対応する情報を調べる処理だ。",
+          "別のURLへの移動を案内する。",
+          "文字をバイト列で表す方法だ。",
+          "保存した応答を条件に合わせて再利用する。"
+        ],
+        "reference": "https://www.rfc-editor.org/rfc/rfc9111.html"
+      },
+      {
+        "number": 85,
+        "category": "Web開発基礎",
+        "prompt": "同じWebサーバーで複数の店舗サイトを運営する。アクセス先のホスト名に応じて、同一IPアドレスでも異なるサイトを表示する仕組みはどれか。",
+        "choices": [
+          "名前ベースの仮想ホスト",
+          "メディアクエリ",
+          "ページ内リンク",
+          "画像圧縮"
+        ],
+        "correct": 0,
+        "reasons": [
+          "要求されたホスト名で配信するサイトを選べる。",
+          "画面幅などに応じてCSSを適用する。",
+          "文書内の位置を指定する。",
+          "画像データのサイズを減らす。"
+        ],
+        "reference": "https://www.lpi.org/our-certifications/exam-030-objectives/"
+      },
+      {
+        "number": 86,
+        "category": "HTML",
+        "prompt": "HTML文書の冒頭に置き、ブラウザーが標準モードでページを解釈するための宣言はどれか。",
+        "choices": [
+          "文字コードの宣言",
+          "言語の指定",
+          "DOCTYPE宣言",
+          "title要素"
+        ],
+        "correct": 2,
+        "reasons": [
+          "バイト列をどう文字に変換するか示す。",
+          "文書の主な言語を伝える。",
+          "現行HTMLの文書型宣言は標準モードを選ぶ手掛かりになる。",
+          "文書の題名を表す。"
+        ],
+        "reference": "https://html.spec.whatwg.org/multipage/"
+      },
+      {
+        "number": 87,
+        "category": "HTML",
+        "prompt": "各ページに同じメニューと著作権表示がある。これらを除いたページ固有の中心的な内容を囲むHTML要素はどれか。",
+        "choices": [
+          "head",
+          "main",
+          "nav",
+          "footer"
+        ],
+        "correct": 1,
+        "reasons": [
+          "文書のメタデータを記述する。",
+          "そのページの主要な内容を示す。",
+          "主要な移動先をまとめる。",
+          "末尾の関連情報などを表す。"
+        ],
+        "reference": "https://html.spec.whatwg.org/multipage/"
+      },
+      {
+        "number": 88,
+        "category": "HTML",
+        "prompt": "注文フォームで、利用者が複数の追加サービスを自由に組み合わせられるようにしたい。各項目のオンとオフを個別に切り替えられるinputの型はどれか。",
+        "choices": [
+          "同一グループのradio",
+          "date",
+          "range",
+          "checkbox"
+        ],
+        "correct": 3,
+        "reasons": [
+          "グループ内で一つだけ選ぶ形式だ。",
+          "日付を指定する。",
+          "範囲内の数値を指定する。",
+          "各選択肢を独立に選択、解除できる。"
+        ],
+        "reference": "https://html.spec.whatwg.org/multipage/"
+      },
+      {
+        "number": 89,
+        "category": "CSS",
+        "prompt": "段落のうち、クラス名にnoticeを含むものだけに背景色を付けたい。見出しにも同じクラスを使っている。どのCSSセレクターが適切か。",
+        "choices": [
+          "p, .notice",
+          ".notice p",
+          "p.notice",
+          "p .notice"
+        ],
+        "correct": 2,
+        "reasons": [
+          "すべての段落と指定クラスの両方が対象になる。",
+          "指定クラスの要素の内側にある段落を選ぶ。",
+          "段落要素自身が指定のクラスを持つ場合だけ一致する。",
+          "段落の中にある別の要素を選ぶ。"
+        ],
+        "reference": "https://www.w3.org/TR/selectors-4/"
+      },
+      {
+        "number": 90,
+        "category": "CSS",
+        "prompt": "説明文の行と行の間が詰まって読みにくい。文字サイズを変えずに行の高さを調整するCSSプロパティはどれか。",
+        "choices": [
+          "line-height",
+          "letter-spacing",
+          "text-align",
+          "font-family"
+        ],
+        "correct": 0,
+        "reasons": [
+          "各行の高さを決める基準になる。",
+          "文字同士の間隔を調整する。",
+          "行内での文字の配置を決める。",
+          "書体を指定する。"
+        ],
+        "reference": "https://www.w3.org/TR/CSS2/visudet.html#line-height"
+      },
+      {
+        "number": 91,
+        "category": "CSS",
+        "prompt": "一覧の中で一つのカードだけを通常の位置から少し右にずらしたい。元の場所は確保し、後続要素の配置を変えない。位置の指定に使うpositionの値はどれか。",
+        "choices": [
+          "absolute",
+          "fixed",
+          "static",
+          "relative"
+        ],
+        "correct": 3,
+        "reasons": [
+          "通常の流れから外れるため元の場所を確保しない。",
+          "通常の流れから外れ、基準に対して固定される。",
+          "位置をずらすためのleft指定が効かない。",
+          "通常の配置で場所を確保した後に表示位置をずらせる。"
+        ],
+        "reference": "https://www.w3.org/TR/css-position-3/"
+      },
+      {
+        "number": 92,
+        "category": "JavaScript",
+        "prompt": "HTML文書で外部のJavaScriptファイルを読み込む。script要素にファイルのURLを指定する属性はどれか。",
+        "choices": [
+          "type",
+          "src",
+          "href",
+          "id"
+        ],
+        "correct": 1,
+        "reasons": [
+          "スクリプトの種類を示す。",
+          "実行する外部スクリプトの場所を示す。",
+          "リンク先の指定などに使い、scriptの読込先には使わない。",
+          "文書内で要素を識別する。"
+        ],
+        "reference": "https://html.spec.whatwg.org/multipage/"
+      },
+      {
+        "number": 93,
+        "category": "JavaScript",
+        "prompt": "商品番号を文字列として管理している。JavaScriptで文字列の「12」と数値の12を厳密等価演算子で比べると、結果はどうなるか。",
+        "choices": [
+          "false",
+          "true",
+          "12",
+          "undefined"
+        ],
+        "correct": 0,
+        "reasons": [
+          "厳密等価では型が異なるため一致しない。",
+          "数値への暗黙の変換は行われない。",
+          "比較演算の結果は数値ではない。",
+          "どちらの値も定義されていて比較結果は真偽値になる。"
+        ],
+        "reference": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Guide"
+      },
+      {
+        "number": 94,
+        "category": "JavaScript",
+        "prompt": "JavaScriptで在庫数を表す変数の値は5だ。後置デクリメントの式の結果を別の変数に保存した。保存された値と処理後の在庫数は順にいくつか。",
+        "choices": [
+          "5と5",
+          "4と5",
+          "5と4",
+          "4と4"
+        ],
+        "correct": 2,
+        "reasons": [
+          "元の変数の更新を見落としている。",
+          "元の在庫数は5のままではない。",
+          "後置では減らす前の値を式の結果とし、元の変数は1減る。",
+          "前置で減らした場合の結果だ。"
+        ],
+        "reference": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Guide"
+      },
+      {
+        "number": 95,
+        "category": "JavaScript",
+        "prompt": "JavaScriptで外側のループが3店舗を順に処理し、各店舗で内側のループが4商品の価格を1回ずつ確認する。途中終了がなければ価格確認は全部で何回か。",
+        "choices": [
+          "3回",
+          "12回",
+          "7回",
+          "4回"
+        ],
+        "correct": 1,
+        "reasons": [
+          "店舗ごとに複数の商品を確認する。",
+          "各店舗で4回の処理を3店舗分繰り返す。",
+          "二つの繰り返し回数を足す構造ではない。",
+          "1店舗分しか数えていない。"
+        ],
+        "reference": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Guide"
+      },
+      {
+        "number": 96,
+        "category": "JavaScript",
+        "prompt": "JavaScriptで選択済みのカードにクラスを追加したい。同じ処理が2回呼ばれても選択状態を残すには、クラス名だけを渡してclassListのどれを使うか。",
+        "choices": [
+          "toggle",
+          "remove",
+          "contains",
+          "add"
+        ],
+        "correct": 3,
+        "reasons": [
+          "2回呼ぶと最初の状態に戻る。",
+          "対象のクラスを取り除く。",
+          "存在を確認するだけで追加しない。",
+          "既にあるクラスを再度追加しても状態が保たれる。"
+        ],
+        "reference": "https://developer.mozilla.org/ja/docs/Web/API/DOMTokenList/add"
+      },
+      {
+        "number": 97,
+        "category": "Node.jsとSQL",
+        "prompt": "Node.jsプロジェクトでnpmの通常のローカルインストールを行った。展開された依存パッケージの本体を置く標準的なディレクトリ名はどれか。",
+        "choices": [
+          "public",
+          "node_modules",
+          "package.json",
+          "package-lock.json"
+        ],
+        "correct": 1,
+        "reasons": [
+          "静的ファイルの配信先などに使われる名前だ。",
+          "ローカルに導入したパッケージの実体が置かれる。",
+          "依存関係などを宣言するファイルだ。",
+          "解決された依存関係を記録するファイルだ。"
+        ],
+        "reference": "https://docs.npmjs.com/cli/v11/configuring-npm/folders/"
+      },
+      {
+        "number": 98,
+        "category": "Node.jsとSQL",
+        "prompt": "Expressで通常のURLエンコード形式のPOSTフォームを受け取った。対応するミドルウェアで解析した後、送信された項目を参照する場所はどれか。",
+        "choices": [
+          "req.query",
+          "req.params",
+          "req.method",
+          "req.body"
+        ],
+        "correct": 3,
+        "reasons": [
+          "URLのクエリ部分を扱う。",
+          "名前付きの経路パラメーターを扱う。",
+          "HTTPメソッド名を表す。",
+          "解析されたリクエスト本文が入る。"
+        ],
+        "reference": "https://expressjs.com/en/5x/api.html"
+      },
+      {
+        "number": 99,
+        "category": "Node.jsとSQL",
+        "prompt": "Node.jsのsqlite3で、検索結果を1行ずつ受け取るコールバックを登録したい。複数行を一つの配列にまとめず、該当する各行について呼び出すメソッドはどれか。",
+        "choices": [
+          "all",
+          "close",
+          "each",
+          "get"
+        ],
+        "correct": 2,
+        "reasons": [
+          "全行を一つの配列で受け取る。",
+          "データベース接続を閉じる。",
+          "結果の行ごとにコールバックが呼ばれる。",
+          "最初の1行だけを受け取る。"
+        ],
+        "reference": "https://github.com/TryGhost/node-sqlite3/wiki/API"
+      },
+      {
+        "number": 100,
+        "category": "Node.jsとSQL",
+        "prompt": "新しい備品管理アプリで、まだ存在しない備品表に備品番号や名称の列を定義する。表の構造を新設するSQL文はどれか。",
+        "choices": [
+          "CREATE TABLE",
+          "INSERT",
+          "UPDATE",
+          "SELECT"
+        ],
+        "correct": 0,
+        "reasons": [
+          "表の名前と各列の定義を指定できる。",
+          "既存の表に行を追加する。",
+          "既存行の値を変更する。",
+          "登録済みのデータを検索する。"
+        ],
+        "reference": "https://www.postgresql.org/docs/current/sql-createtable.html"
       }
     ]
   }
