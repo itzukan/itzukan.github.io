@@ -710,7 +710,6 @@ window.createItPassportExam = ({ count = 100, canOpenExam = () => true, series =
   });
   get('exam-question').addEventListener('change', event => {
     state.answers[state.index] = event.target.value;
-    window.itzukanDojoAnswered?.();
     save();
     updateProgress();
   });
@@ -722,8 +721,10 @@ window.createItPassportExam = ({ count = 100, canOpenExam = () => true, series =
     move(next === -1 ? state.answers.indexOf(null) : next);
   });
   submit.addEventListener('click', () => {
-    if (state.answers.includes(null) || !window.confirm('ここで回答を確定し、' + count + '問を採点しますか？')) return;
+    if (!state || state.finished || !state.answers.length || state.answers.includes(null)) return;
+    if (!window.confirm('ここで回答を確定し、' + count + '問を採点しますか？')) return;
     state.finished = true;
+    window.itzukanDojoAnswered?.();
     save();
     showResults();
   });
