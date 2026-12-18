@@ -760,6 +760,386 @@ window.itzukanIpaEditions = {
           "仮想マシンを動かす基盤との連携を担う。"
         ],
         "reference": "https://developer.hashicorp.com/vagrant/docs/synced-folders"
+      },
+      {
+        "number": 41,
+        "category": "コンテナ仮想化",
+        "prompt": "自社のWebアプリはプロセスが動いていても応答が返らないことがある。コンテナ起動後に定期的に応答を確認し、Dockerが正常性を判定できるようにするDockerfileの指令はどれか。",
+        "choices": [
+          "EXPOSE",
+          "HEALTHCHECK",
+          "STOPSIGNAL",
+          "LABEL"
+        ],
+        "correct": 1,
+        "reasons": [
+          "アプリが待ち受けるポートを示すが、応答の確認は行わない。",
+          "定期実行する検査を定義し、その終了状態からコンテナの正常性を判定できる。",
+          "停止時に送るシグナルを指定する。",
+          "イメージに説明などのメタデータを付ける。"
+        ],
+        "reference": "https://docs.docker.com/reference/dockerfile/#healthcheck"
+      },
+      {
+        "number": 42,
+        "category": "仮想マシンの管理",
+        "prompt": "古い業務ソフトの検証用に、手元のx86サーバーとは異なる命令セットのCPU向けに作られたOSを、そのまま動かしたい。QEMUで命令を変換しながら実行する仕組みはどれか。",
+        "choices": [
+          "TCGによるエミュレーション",
+          "KVMによるハードウェア支援だけを使う",
+          "仮想ディスク形式の変換",
+          "仮想CPU数の増加"
+        ],
+        "correct": 0,
+        "reasons": [
+          "異なるCPU向けの命令をホストで実行できる形に変換する。",
+          "異なる命令セットを変換する機能ではない。",
+          "ディスク形式が変わってもプログラムの命令は変換されない。",
+          "処理単位を増やしても異なる命令セットには対応できない。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-305-objectives/"
+      },
+      {
+        "number": 43,
+        "category": "仮想マシンの管理",
+        "prompt": "Xenの構成図で、ゲストのフロントエンドと管理側のバックエンドがデバイスの構成情報や接続状態を共有する階層型の情報ストアはどれか。",
+        "choices": [
+          "Xenのイベントチャネル",
+          "仮想ディスク",
+          "XenStore",
+          "xl"
+        ],
+        "correct": 2,
+        "reasons": [
+          "相手へのイベント通知を担い、構成情報を階層管理しない。",
+          "主にゲストのファイルシステムなどを保持する。",
+          "ドメイン間で設定や状態などの情報を交換する。",
+          "管理者がドメインを操作するツールである。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-305-objectives/"
+      },
+      {
+        "number": 44,
+        "category": "仮想マシンの管理",
+        "prompt": "QEMUで動くVMの設定をレビューする。ゲストに見せるプロセッサーのソケット数、コア数、スレッド数を指定する項目はどれか。",
+        "choices": [
+          "-m",
+          "-smp",
+          "-name",
+          "-boot"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ゲストのメモリ容量を指定する。",
+          "仮想CPU数やCPUトポロジーを指定する。",
+          "仮想マシンの名前を指定する。",
+          "起動デバイスの順序などを指定する。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-305-objectives/"
+      },
+      {
+        "number": 45,
+        "category": "仮想マシンの管理",
+        "prompt": "libvirtで稼働中のVMの次回起動用設定を変更した。現在の設定と混同せず、永続定義のXMLを読み出すvirshの操作はどれか。",
+        "choices": [
+          "稼働中に通常のdumpxmlを使う",
+          "domstateで状態を調べる",
+          "net-dumpxmlを使う",
+          "dumpxmlに--inactiveを付ける"
+        ],
+        "correct": 3,
+        "reasons": [
+          "現在有効な実行時の構成が表示される。",
+          "稼働状態は分かるが構成XMLは出力されない。",
+          "仮想ネットワークの定義が対象である。",
+          "現在の実行状態ではなく次回の起動に使う非稼働時の定義を表示する。"
+        ],
+        "reference": "https://www.libvirt.org/manpages/virsh.html#dumpxml"
+      },
+      {
+        "number": 46,
+        "category": "仮想マシンの管理",
+        "prompt": "libvirtで複数の管理対象ホストを切り替えている。現在のvirsh対話セッションがどの接続先を使用しているか、接続URIそのものを確認したい。どのサブコマンドを使うか。",
+        "choices": [
+          "hostname",
+          "uri",
+          "nodeinfo",
+          "version"
+        ],
+        "correct": 1,
+        "reasons": [
+          "接続先のホスト名のみでURI全体は表示しない。",
+          "現在の接続の正規化されたURIを表示する。",
+          "ホストのCPUやメモリなどを表示する。",
+          "ライブラリやハイパーバイザーの版を表示する。"
+        ],
+        "reference": "https://www.libvirt.org/manpages/virsh.html#uri"
+      },
+      {
+        "number": 47,
+        "category": "仮想マシンの管理",
+        "prompt": "ホストの増設後、各VMに割り当てたメモリ量とは別に、特定のゲストから報告されるメモリ統計を点検したい。対応するバルーンドライバーと統計収集は設定済みである。virshで何を使うか。",
+        "choices": [
+          "domblkstat",
+          "domifstat",
+          "dommemstat",
+          "freecell"
+        ],
+        "correct": 2,
+        "reasons": [
+          "仮想ディスクの入出力統計を表示する。",
+          "ネットワークの通信統計を表示する。",
+          "対象ドメインの利用可能なメモリ統計を取得する。",
+          "ホストのNUMAセルの空きメモリを表示する。"
+        ],
+        "reference": "https://www.libvirt.org/manpages/virsh.html#dommemstat"
+      },
+      {
+        "number": 48,
+        "category": "仮想マシンの管理",
+        "prompt": "libvirtのディレクトリ型ストレージプールに管理者が別のツールでディスクイメージを追加した。ファイルは存在するがボリューム一覧に出てこない。プールの内容を再走査するvirshの操作はどれか。",
+        "choices": [
+          "pool-list",
+          "vol-info",
+          "pool-autostart",
+          "pool-refresh"
+        ],
+        "correct": 3,
+        "reasons": [
+          "プールを一覧表示するだけで内容の再走査を指示しない。",
+          "認識済みボリュームの情報を取得する。",
+          "プールの自動起動を設定する。",
+          "プールを再確認して管理中のボリューム情報を更新する。"
+        ],
+        "reference": "https://www.libvirt.org/manpages/virsh.html#pool-refresh"
+      },
+      {
+        "number": 49,
+        "category": "仮想マシンの管理",
+        "prompt": "停止したVMのディスクを、移行先が受け付けるraw形式の別ファイルとして用意したい。元のqcow2イメージを残したまま形式を変えるqemu-imgのサブコマンドはどれか。",
+        "choices": [
+          "convert",
+          "info",
+          "resize",
+          "compare"
+        ],
+        "correct": 0,
+        "reasons": [
+          "入力を読み指定した出力形式のイメージを作る。",
+          "既存イメージの情報を読み取る。",
+          "仮想容量を変更する。",
+          "二つのイメージの内容を比較する。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-305-objectives/"
+      },
+      {
+        "number": 50,
+        "category": "コンテナ仮想化",
+        "prompt": "コンテナ内からはアプリがプロセス番号1に見え、ホストからは同じプロセスが別の番号に見える。番号の見え方を分けるLinuxの仕組みはどれか。",
+        "choices": [
+          "UTS名前空間",
+          "マウント名前空間",
+          "PID名前空間",
+          "ネットワーク名前空間"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ホスト名などを分ける。",
+          "マウントの一覧を分ける。",
+          "階層ごとにプロセス番号を割り当てられる。",
+          "ネットワーク機器や経路などを分ける。"
+        ],
+        "reference": "https://man7.org/linux/man-pages/man7/pid_namespaces.7.html"
+      },
+      {
+        "number": 51,
+        "category": "コンテナ仮想化",
+        "prompt": "Linuxのコンテナ基盤で、OCIのランタイム仕様に沿ったバンドルからコンテナを生成・実行する低水準ランタイムの例はどれか。",
+        "choices": [
+          "Helm",
+          "Docker Compose",
+          "レジストリ",
+          "runc"
+        ],
+        "correct": 3,
+        "reasons": [
+          "Kubernetesアプリのチャートを管理する。",
+          "複数サービスの構成を扱う。",
+          "イメージなどの保管と配布を担う。",
+          "OCIの仕様に従いコンテナの実行を担う。"
+        ],
+        "reference": "https://www.lpi.org/ja/our-certifications/exam-305-objectives/"
+      },
+      {
+        "number": 52,
+        "category": "コンテナ仮想化",
+        "prompt": "LXDで研修用コンテナを多数管理する。共通のデバイス設定や資源制限をひとまとめにし、複数の既存インスタンスに適用して一元管理したい。何を使うか。",
+        "choices": [
+          "プロファイル",
+          "イメージの別名",
+          "スナップショット",
+          "ストレージプール"
+        ],
+        "correct": 0,
+        "reasons": [
+          "設定とデバイスをまとめて複数のインスタンスから参照できる。",
+          "イメージに分かりやすい参照名を付ける。",
+          "ある時点のインスタンスの状態を保存する。",
+          "ボリュームの格納領域を管理する。"
+        ],
+        "reference": "https://documentation.ubuntu.com/lxd/latest/profiles/"
+      },
+      {
+        "number": 53,
+        "category": "コンテナ仮想化",
+        "prompt": "LXDのコンテナで、CPU数の制限は変えずに使用できるメモリ量の上限を指定したい。どの設定キーが対応するか。",
+        "choices": [
+          "limits.cpu",
+          "limits.memory",
+          "limits.processes",
+          "boot.autostart"
+        ],
+        "correct": 1,
+        "reasons": [
+          "使用するCPUの数や集合を指定する。",
+          "インスタンスが使用できるメモリ量を制限する。",
+          "プロセス数を制限する。",
+          "自動起動の有無を設定する。"
+        ],
+        "reference": "https://documentation.ubuntu.com/lxd/latest/reference/instance_options/"
+      },
+      {
+        "number": 54,
+        "category": "コンテナ仮想化",
+        "prompt": "Dockerの保守担当者が、停止したコンテナの終了コードとマウント情報を、再起動せずに構造化された形式で確認したい。どの操作が適切か。",
+        "choices": [
+          "docker container inspect",
+          "docker container logs",
+          "docker image history",
+          "docker volume ls"
+        ],
+        "correct": 0,
+        "reasons": [
+          "停止したコンテナの状態やマウント情報をJSONで取得できる。",
+          "標準出力や標準エラーなどのログを読む。",
+          "イメージの構築履歴を表示する。",
+          "ボリュームを列挙するが終了コードは得られない。"
+        ],
+        "reference": "https://docs.docker.com/reference/cli/docker/container/inspect/"
+      },
+      {
+        "number": 55,
+        "category": "コンテナ仮想化",
+        "prompt": "Dockerの開発環境でホスト側の既存のソースディレクトリをコンテナ内から直接参照したい。ホストの編集結果をイメージの再構築なしで反映する方式はどれか。",
+        "choices": [
+          "DockerfileのCOPY",
+          "tmpfsマウント",
+          "イメージへのタグ追加",
+          "バインドマウント"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ビルド時点の内容を取り込むため後の変更には追従しない。",
+          "一時的なメモリ上の領域を用意する。",
+          "参照名を追加するだけでホストのファイルは共有しない。",
+          "指定したホストのパスをコンテナのパスに対応付ける。"
+        ],
+        "reference": "https://docs.docker.com/engine/storage/bind-mounts/"
+      },
+      {
+        "number": 56,
+        "category": "コンテナ仮想化",
+        "prompt": "Dockerfileで実行時の既定値を設定したい。起動時に別の値を渡さない限り、アプリが環境変数として受け取れる指令はどれか。",
+        "choices": [
+          "ARG",
+          "ENV",
+          "LABEL",
+          "WORKDIR"
+        ],
+        "correct": 1,
+        "reasons": [
+          "ビルド時の変数であり単独では実行時の環境変数にならない。",
+          "イメージに環境変数の既定値を保存する。",
+          "イメージのメタデータを設定する。",
+          "作業ディレクトリを設定する。"
+        ],
+        "reference": "https://docs.docker.com/reference/dockerfile/#env"
+      },
+      {
+        "number": 57,
+        "category": "コンテナ仮想化",
+        "prompt": "Kubernetesの社内アプリで、更新によりPodのIPが変わっても他のPodから安定した名前で接続させたい。通常のクラスタ内通信用に用意するものはどれか。",
+        "choices": [
+          "ConfigMap",
+          "Job",
+          "ClusterIP型のService",
+          "PersistentVolumeClaim"
+        ],
+        "correct": 2,
+        "reasons": [
+          "アプリの設定値を保持する。",
+          "完了を目標に処理を実行する。",
+          "安定したサービス名と仮想IPで対象のPodに接続できる。",
+          "永続ストレージの割り当てを要求する。"
+        ],
+        "reference": "https://kubernetes.io/docs/concepts/services-networking/service/"
+      },
+      {
+        "number": 58,
+        "category": "仮想マシンのデプロイ",
+        "prompt": "OpenStackの運用分担表で、仮想マシンの起動や配置を担当するコンピュートサービスを選びたい。どれか。",
+        "choices": [
+          "Neutron",
+          "Glance",
+          "Nova",
+          "Cinder"
+        ],
+        "correct": 2,
+        "reasons": [
+          "仮想ネットワークを管理する。",
+          "マシンイメージを管理する。",
+          "仮想マシンなどの計算資源を管理する。",
+          "ブロックストレージを提供する。"
+        ],
+        "reference": "https://docs.openstack.org/nova/latest/"
+      },
+      {
+        "number": 59,
+        "category": "仮想マシンのデプロイ",
+        "prompt": "cloud-initを使うイメージの初回起動テストで、初期設定の完了を確認してからアプリの動作確認を始めたい。外部のテスト処理からゲスト内で実行し、完了まで待機するのはどれか。",
+        "choices": [
+          "cloud-init status --wait",
+          "cloud-init status",
+          "cloud-init --version",
+          "cloud-init analyze show"
+        ],
+        "correct": 0,
+        "reasons": [
+          "初期化の終了まで待って状態を返す。",
+          "待機指定がなく現在の状態を返す。",
+          "インストール済みの版を表示する。",
+          "記録された起動処理の時間を分析する。"
+        ],
+        "reference": "https://cloudinit.readthedocs.io/en/latest/reference/cli.html"
+      },
+      {
+        "number": 60,
+        "category": "仮想マシンのデプロイ",
+        "prompt": "Vagrantの開発用VMで動くWebサービスにホストのブラウザーから接続したい。ホスト側の指定ポートへの通信をゲストのWeb用ポートへ渡す機能はどれか。",
+        "choices": [
+          "Synced Folders",
+          "Box",
+          "Provisioner",
+          "Forwarded Ports"
+        ],
+        "correct": 3,
+        "reasons": [
+          "ファイルの共有を設定する。",
+          "仮想マシンの作成元を提供する。",
+          "パッケージの導入などの初期設定を行う。",
+          "ホストとゲストのポートを対応付けて通信を転送する。"
+        ],
+        "reference": "https://developer.hashicorp.com/vagrant/docs/networking/forwarded_ports"
       }
     ]
   }
