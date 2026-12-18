@@ -380,6 +380,386 @@ window.itzukanIpaEditions = {
           "その他にも読み取りを許す。"
         ],
         "reference": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_basic_system_settings/managing-file-system-permissions_configuring-basic-system-settings"
+      },
+      {
+        "number": 21,
+        "category": "運用と配備",
+        "prompt": "毎朝の集計用OnCalendarタイマーで、サーバー停止中に予定時刻を過ぎた。次にタイマーが有効になったとき、未実行分があれば一度起動したい。使う項目はどれか。",
+        "choices": [
+          "AccuracySec",
+          "RandomizedDelaySec",
+          "Persistent",
+          "Unit"
+        ],
+        "correct": 2,
+        "reasons": [
+          "起動時刻に許す幅を決める。",
+          "起動にランダムな遅延を加える。",
+          "前回の実行時刻を記録し、停止中に過ぎた予定を補える。",
+          "起動対象を指定する。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/systemd.timer.html"
+      },
+      {
+        "number": 22,
+        "category": "運用と配備",
+        "prompt": "常駐サービスが終了コード0で自発的に終了したらそのままにし、コード1で異常終了したら再起動したい。標準の終了判定でRestartに指定する値はどれか。",
+        "choices": [
+          "on-failure",
+          "always",
+          "on-success",
+          "no"
+        ],
+        "correct": 0,
+        "reasons": [
+          "失敗時に再起動し、正常終了では起動し直さない。",
+          "正常終了でも再起動する。",
+          "正常終了したときに再起動する。",
+          "異常終了でも自動再起動しない。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html"
+      },
+      {
+        "number": 23,
+        "category": "運用と配備",
+        "prompt": "自動再起動するサービスで、一時的な障害の直後に負荷が集中しないよう、次の起動までの待ち時間を決めたい。どの項目か。",
+        "choices": [
+          "TimeoutStartSec",
+          "TimeoutStopSec",
+          "RuntimeMaxSec",
+          "RestartSec"
+        ],
+        "correct": 3,
+        "reasons": [
+          "起動完了を待つ上限だ。",
+          "停止処理を待つ上限だ。",
+          "稼働を続けられる時間を制限する。",
+          "自動再起動に入る前の待機時間だ。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html"
+      },
+      {
+        "number": 24,
+        "category": "運用と配備",
+        "prompt": "保守前に、あるtargetからどのユニットが依存関係で引き込まれるかをツリーで確認したい。systemctlのどの操作を使うか。",
+        "choices": [
+          "list-timers",
+          "list-dependencies",
+          "list-jobs",
+          "show-environment"
+        ],
+        "correct": 1,
+        "reasons": [
+          "タイマーの予定を一覧にする。",
+          "指定ユニットの依存関係をたどって表示する。",
+          "現在処理中や待機中のジョブを表示する。",
+          "管理プロセスの環境変数を表示する。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/systemctl.html"
+      },
+      {
+        "number": 25,
+        "category": "運用と配備",
+        "prompt": "所要時間が毎回違う集計処理を、前回の終了から15分後に再実行する。処理が終わるとサービスは非アクティブになる。どこに15分を指定するか。",
+        "choices": [
+          "OnUnitActiveSec",
+          "OnUnitInactiveSec",
+          "OnBootSec",
+          "OnStartupSec"
+        ],
+        "correct": 1,
+        "reasons": [
+          "前回の開始側を基準にするため処理時間の影響を受ける。",
+          "起動対象が最後に非アクティブになった時点が基準だ。",
+          "OSの起動を基準にする。",
+          "サービスマネージャーの起動を基準にする。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/systemd.timer.html"
+      },
+      {
+        "number": 26,
+        "category": "ネットワーク",
+        "prompt": "systemd-networkdを使う端末で、ネットワーク接続の名前、種類、動作状態をまとめて見たい。どれを使うか。",
+        "choices": [
+          "resolvectl statistics",
+          "systemctl list-timers",
+          "timedatectl status",
+          "networkctl list"
+        ],
+        "correct": 3,
+        "reasons": [
+          "名前解決の統計が対象だ。",
+          "定期処理の予定を調べる。",
+          "時刻や同期状態を表示する。",
+          "接続ごとの種類や状態を一覧表示する。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/networkctl.html"
+      },
+      {
+        "number": 27,
+        "category": "ネットワーク",
+        "prompt": "仮想マシンを同じ仮想スイッチに収容したい。systemdの.netdevファイルで、イーサネットフレームをポート間で転送する機器のKindはどれか。",
+        "choices": [
+          "bridge",
+          "bond",
+          "vlan",
+          "dummy"
+        ],
+        "correct": 0,
+        "reasons": [
+          "複数のポートをレイヤー2で接続する。",
+          "複数のリンクを一つの論理回線として束ねる。",
+          "タグで区別する仮想ネットワーク用の機器だ。",
+          "仮想の単独インターフェースでポート間を中継しない。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/systemd.netdev.html"
+      },
+      {
+        "number": 28,
+        "category": "ネットワーク",
+        "prompt": "宛先プレフィックスが同じ静的経路を同じ経路表に二つ登録した。他の条件が同じとき、Metricが100と300なら通常どちらが優先されるか。",
+        "choices": [
+          "300の経路",
+          "必ず交互に使われる",
+          "100の経路",
+          "最後に登録した経路"
+        ],
+        "correct": 2,
+        "reasons": [
+          "値の大きさは回線の速さを表さない。",
+          "異なるメトリックの指定だけで交互にはならない。",
+          "小さいメトリックの経路が優先される。",
+          "登録順でメトリックの優先関係は決まらない。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/systemd.network.html"
+      },
+      {
+        "number": 29,
+        "category": "ネットワーク",
+        "prompt": "社内端末で、特定のホスト名だけが社内DNSの登録と異なるIPに解決される。既定のsystemd-resolvedがDNS問い合わせより先に参照できるローカルの静的対応表はどれか。",
+        "choices": [
+          "/etc/hostname",
+          "/etc/services",
+          "/etc/fstab",
+          "/etc/hosts"
+        ],
+        "correct": 3,
+        "reasons": [
+          "主に端末自身のホスト名を設定する。",
+          "サービス名とポート番号などの対応表だ。",
+          "ファイルシステムの取り付け設定を記録する。",
+          "ホスト名とアドレスの対応を端末ごとに記録できる。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/systemd-resolved.service.html"
+      },
+      {
+        "number": 30,
+        "category": "ネットワーク",
+        "prompt": "支店の端末でsystemd-networkdを使い、DHCPv4だけを有効にしたい。NetworkセクションのDHCPに指定する値はどれか。",
+        "choices": [
+          "yes",
+          "ipv6",
+          "ipv4",
+          "no"
+        ],
+        "correct": 2,
+        "reasons": [
+          "IPv4とIPv6の両方を対象にする。",
+          "DHCPv6だけを対象にする。",
+          "DHCPの対象をIPv4に限定する。",
+          "両方のDHCPを無効にする。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/systemd.network.html"
+      },
+      {
+        "number": 31,
+        "category": "ストレージ",
+        "prompt": "検証用の論理ボリュームを複数作る。仮想容量を最初に全量確保せず、書き込みに応じて共通プールから領域を割り当てたい。どの方式か。",
+        "choices": [
+          "シンプロビジョニング",
+          "通常の厚い割り当て",
+          "ミラーリング",
+          "ストライピング"
+        ],
+        "correct": 0,
+        "reasons": [
+          "実際に使う分に応じてプールから割り当てるため、空きの監視も必要だ。",
+          "作成時に指定容量を確保する。",
+          "同じ内容の複製を保つ仕組みだ。",
+          "複数の領域にデータを分散する方式だ。"
+        ],
+        "reference": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_and_managing_logical_volumes/index"
+      },
+      {
+        "number": 32,
+        "category": "ストレージ",
+        "prompt": "LVMのシンプールでデータ領域には余裕があるのに、領域の対応関係を記録する部分の逼迫が疑われる。どの使用率を確認するか。",
+        "choices": [
+          "Data%",
+          "Meta%",
+          "各ファイルシステムの使用率",
+          "スワップの使用率"
+        ],
+        "correct": 1,
+        "reasons": [
+          "データ本体の使用率を示す。",
+          "プールのメタデータ領域の使用率を示す。",
+          "プールの管理情報の消費量を直接示さない。",
+          "メモリ管理の指標だ。"
+        ],
+        "reference": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_and_managing_logical_volumes/index"
+      },
+      {
+        "number": 33,
+        "category": "ストレージ",
+        "prompt": "アクセス時にマウントする資料庫で、一定時間使われなければ自動的にアンマウントを試みたい。automountユニットのどの項目を使うか。",
+        "choices": [
+          "TimeoutIdleSec",
+          "Where",
+          "DirectoryMode",
+          "Description"
+        ],
+        "correct": 0,
+        "reasons": [
+          "利用のない状態が続いた時間で判定する。",
+          "対象となるディレクトリを指定する。",
+          "自動作成するディレクトリの権限を決める。",
+          "人が読む説明文を付ける。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/systemd.automount.html"
+      },
+      {
+        "number": 34,
+        "category": "ストレージ",
+        "prompt": "二つのスワップ領域のうち、高速な方を先に使いたい。両方に異なる正のPriorityを明示する場合の考え方はどれか。",
+        "choices": [
+          "高速な方の値を小さくする",
+          "同じ値を使う",
+          "高速な方の値を大きくする",
+          "ファイル名の先頭を数字にする"
+        ],
+        "correct": 2,
+        "reasons": [
+          "小さい値は後順位になる。",
+          "同順位になり高速な方だけを優先できない。",
+          "スワップでは大きな優先度の領域が先に使われる。",
+          "名前の並びで明示した優先度は変わらない。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/systemd.swap.html"
+      },
+      {
+        "number": 35,
+        "category": "基本コマンド",
+        "prompt": "管理用リポジトリで、最近のコミットの短い識別子と件名を一行ずつ見たい。git logのどの指定を使うか。",
+        "choices": [
+          "--stat",
+          "--oneline",
+          "--reverse",
+          "--patch"
+        ],
+        "correct": 1,
+        "reasons": [
+          "変更したファイルごとの統計を加える。",
+          "短縮されたコミットIDと件名を簡潔に表示する。",
+          "表示順を反転する。",
+          "変更内容を差分として表示する。"
+        ],
+        "reference": "https://git-scm.com/docs/git-log"
+      },
+      {
+        "number": 36,
+        "category": "基本コマンド",
+        "prompt": "設定変更のレビュー前に、git diffで比較対象に含まれるファイル名だけを一覧にしたい。どのオプションを付けるか。",
+        "choices": [
+          "--name-status",
+          "--stat",
+          "--shortstat",
+          "--name-only"
+        ],
+        "correct": 3,
+        "reasons": [
+          "名前に加えて変更種別も表示する。",
+          "変更量の統計を含める。",
+          "集計行だけになり各ファイル名は分からない。",
+          "差分本文を省きファイル名だけを出す。"
+        ],
+        "reference": "https://git-scm.com/docs/git-diff"
+      },
+      {
+        "number": 37,
+        "category": "基本コマンド",
+        "prompt": "午前9時から9時半までの記録を、日付と時刻を指定してjournalctlで確認したい。開始と終了をそれぞれ指定する組み合わせはどれか。",
+        "choices": [
+          "-n と -r",
+          "-u と -p",
+          "-k と -b",
+          "--since と --until"
+        ],
+        "correct": 3,
+        "reasons": [
+          "件数と並び順を制御する。",
+          "ユニットと重要度で絞る。",
+          "カーネルの記録と起動単位を選ぶ。",
+          "記録を取得する時間範囲を指定できる。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/journalctl.html"
+      },
+      {
+        "number": 38,
+        "category": "基本コマンド",
+        "prompt": "journalctlで重要度を単独の値として「-p err」と指定した。ほかの絞り込みがない場合、対象になる記録はどれか。",
+        "choices": [
+          "errだけ",
+          "errとそれより重大な記録",
+          "warningとinfoだけ",
+          "debugだけ"
+        ],
+        "correct": 1,
+        "reasons": [
+          "単独の値は一段階だけに限定する指定ではない。",
+          "単独指定では指定レベル以上の重大度が含まれる。",
+          "どちらもerrより重大度が低い。",
+          "デバッグ情報だけを選ぶ指定ではない。"
+        ],
+        "reference": "https://www.freedesktop.org/software/systemd/man/latest/journalctl.html"
+      },
+      {
+        "number": 39,
+        "category": "ユーザーとグループ",
+        "prompt": "異なる端末で同じ名前のローカルグループを作成した。数値でグループ所有者を記録する共有領域の移行前に、両端末で対応を照合したい識別子はどれか。",
+        "choices": [
+          "UID",
+          "PID",
+          "GID",
+          "ホームディレクトリ名"
+        ],
+        "correct": 2,
+        "reasons": [
+          "ユーザーの識別番号だ。",
+          "実行中のプロセスの番号だ。",
+          "グループを識別する数値で、同名でも端末ごとに異なる場合がある。",
+          "利用者の作業場所でグループ番号ではない。"
+        ],
+        "reference": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_basic_system_settings/managing-users-and-groups_configuring-basic-system-settings"
+      },
+      {
+        "number": 40,
+        "category": "ユーザーとグループ",
+        "prompt": "共有ディレクトリ内のファイル名を一覧し、各ファイルへパスをたどれるようにしたい。作成や削除は許可しない。拡張ACLがなく、所属グループに必要なディレクトリ権限の最小の組み合わせはどれか。",
+        "choices": [
+          "読み取りと実行",
+          "読み取りだけ",
+          "実行だけ",
+          "読み取り・書き込み・実行"
+        ],
+        "correct": 0,
+        "reasons": [
+          "名前の一覧には読み取り、パスをたどるには実行が必要だ。",
+          "名前を一覧できてもパスをたどる権限がない。",
+          "既知の名前をたどれても一覧は取得できない。",
+          "ディレクトリへの書き込みまで与えるため過剰だ。"
+        ],
+        "reference": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_basic_system_settings/managing-file-system-permissions_configuring-basic-system-settings"
       }
     ]
   }
