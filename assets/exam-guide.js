@@ -20,7 +20,14 @@ document.addEventListener('DOMContentLoaded', () => {
   dialog.querySelector('.exam-guide-name').textContent = guide.role;
   dialog.querySelector('.exam-guide-audience').textContent = guide.audience;
   dialog.querySelector('.exam-guide-example').textContent = guide.example;
-  dialog.querySelector('a').href = guide.url;
+  if (guide.notice) {
+    const notice = document.createElement('p');
+    notice.textContent = guide.notice;
+    dialog.querySelector('.exam-guide-name').after(notice, dialog.querySelector('a'));
+  }
+  const link = dialog.querySelector('a');
+  link.href = guide.url;
+  if (guide.linkLabel) link.textContent = guide.linkLabel;
   dialog.querySelector('button').addEventListener('click', () => dialog.close());
   document.body.append(dialog);
 

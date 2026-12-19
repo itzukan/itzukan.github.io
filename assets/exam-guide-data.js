@@ -69,7 +69,9 @@ window.dojoExamGuides = {
     "role": "失敗しても処理を続けられるアプリを設計できる",
     "audience": "プログラミングの経験があり、AWSでアプリを開発・公開したい人",
     "example": "画像の変換に失敗したとき、再試行で直りそうな一時的な不具合と、ファイル自体の確認が必要な場合を分けて処理を考えられます。",
-    "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-02/developer-associate-02.html"
+    "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/",
+    "notice": "この練習問題は旧試験 DVA-C02 の範囲です。現在の試験 DVA-C03 を受ける方は、AWS公式の出題範囲をご確認ください。",
+    "linkLabel": "現行試験 DVA-C03 のAWS公式出題範囲（別タブ）"
   },
   "cloud-digital-leader": {
     "role": "クラウドを使う理由を身近な例で説明できる",
@@ -276,9 +278,9 @@ window.dojoExamGuides = {
     "url": "https://www.lpi.org/ja/our-certifications/lpic-3-305-overview/"
   },
   "linuc11101": {
-    "role": "Linux環境を整え、繰り返しの操作をまとめられる",
+    "role": "Linuxで必要なファイルや記録を探せる",
     "audience": "自分でLinuxを導入し、コマンドを使いこなしたい人",
-    "example": "必要なソフトをインストールし、複数のファイルを同じ条件で整理する手順をシェルスクリプトにする考え方が分かります。",
+    "example": "名前や更新日時などの条件でファイルを探し、見つけたファイルから特定の言葉を含む行だけを取り出せます。",
     "url": "https://linuc.org/linuc1/range/101.html"
   },
   "linuc11102": {
