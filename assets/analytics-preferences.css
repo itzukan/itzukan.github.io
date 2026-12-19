@@ -1,0 +1,36 @@
+/* Shared nonmodal privacy choices use the same layout as the なぜ sites. */
+.itz-consent-banner {
+  box-sizing: border-box; position: fixed; z-index: 70;
+  inset-inline: calc(var(--itz-visible-left, 0px) + max(.65rem, env(safe-area-inset-left, 0px))) calc(var(--itz-visible-right, 0px) + max(.65rem, env(safe-area-inset-right, 0px)));
+  bottom: calc(var(--itz-visible-bottom, 0px) + max(.65rem, env(safe-area-inset-bottom, 0px)));
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .65rem 1.4rem;
+  width: auto; max-width: 46rem; margin-inline: auto; max-height: 72vh; overflow: auto;
+  padding: .8rem 1rem; border: 1px solid var(--display-border, #344a66); border-radius: .95rem;
+  background: var(--display-raised, #142239); color: var(--display-ink, #f8fafc);
+  font: .875rem/1.55 system-ui, sans-serif; text-align: start;
+  box-shadow: 0 .45rem 1.8rem #0b112055;
+  animation: itz-consent-enter .22s ease-out both;
+}
+.itz-consent-copy h2 { margin: 0 0 .14rem; color: inherit; font-size: .96rem; line-height: 1.4 }
+.itz-consent-copy p { margin: 0; color: var(--display-muted, #cbd5e1) }
+.itz-consent-copy a { color: var(--display-link, #67e8f9); text-underline-offset: .19em; overflow-wrap: anywhere }
+.itz-consent-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; max-width: 28rem }
+.itz-consent-actions button {
+  box-sizing: border-box; min-height: 44px; min-width: 0; margin: 0; padding: .4rem clamp(.55rem, 2vw, .9rem);
+  border: 1px solid var(--display-border, #536782); border-radius: .55rem;
+  color: var(--display-link, #8beaf6); background: var(--display-control, #0e192c);
+  font: inherit; font-weight: 700; cursor: pointer;
+}
+.itz-consent-actions button:hover:not(:disabled) { background: var(--display-selected, #1d3049) }
+.itz-consent-actions button:disabled { opacity: .55; cursor: default }
+.itz-consent-banner a:focus-visible, .itz-consent-actions button:focus-visible {
+  outline: 2px solid var(--display-link, #67e8f9); outline-offset: 2px;
+}
+.itz-consent-banner [data-itz-analytics-status]:not([hidden]) { margin-top: .35rem }
+@keyframes itz-consent-enter { from { transform: translateY(.75rem); opacity: 0 } to { transform: none; opacity: 1 } }
+@media (max-width: 38rem) {
+  .itz-consent-banner { grid-template-columns: minmax(0, 1fr) }
+  .itz-consent-banner .itz-consent-actions { max-width: none }
+}
+@media (prefers-reduced-motion: reduce) { .itz-consent-banner { animation: none } }
+@media print { .itz-consent-banner { display: none } }

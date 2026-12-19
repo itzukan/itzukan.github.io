@@ -275,9 +275,3 @@
 #ipa-prompt, #prompt, #exam-prompt, #exam-review-prompt {
   scroll-margin-top: calc(5rem + env(safe-area-inset-top, 0px));
 }
-.dojo-analytics { margin: 1rem 0; font-size: .875rem; }
-.dojo-analytics > summary {
-  cursor: pointer;
-  color: var(--display-link, #8beaf6);
-  padding: .8rem 0;
-}

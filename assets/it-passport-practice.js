@@ -501,7 +501,7 @@
   }
 
   function practiceAnalyticsEnabled() {
-    return !qa && window.itzukanAnalyticsOptOut === false && typeof window.gtag === 'function';
+    return !qa && window.itzukanAnalyticsOptOut === false && !window["ga-disable-G-J0PDHL2KZL"] && typeof window.gtag === 'function';
   }
 
   function recordDojoVisit() {

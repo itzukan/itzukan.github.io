@@ -1,30 +1,27 @@
 (() => {
   'use strict';
   const key = 'itzukan_ap_practice_analytics_consent_v1';
-  let choice = 'unset';
-  try { choice = localStorage.getItem(key) || 'unset'; } catch {}
-  const allowed = () => choice === 'granted' && navigator.globalPrivacyControl !== true &&
-    navigator.doNotTrack !== '1';
-  window.itzukanAnalyticsConsent = allowed;
-  const status = document.getElementById('ap-analytics-status');
-  const render = () => {
-    status.textContent = allowed() ? 'アクセス解析：許可しています' : 'アクセス解析：無効です';
+  const globalChoiceKey = 'itzukan_analytics_choice_v1';
+  const allowed = () => {
+    try {
+      return localStorage.getItem(globalChoiceKey) !== 'denied' && localStorage.getItem(key) === 'granted' &&
+        navigator.globalPrivacyControl !== true && navigator.doNotTrack !== '1';
+    } catch { return false; }
   };
-  function update(next, save) {
-    const was = choice;
-    choice = next;
-    if (save) {
-      try { localStorage.setItem(key, next); } catch {}
+  window.itzukanAnalyticsConsent = allowed;
+  let previous = allowed();
+  function update() {
+    const next = allowed();
+    if (previous !== next) {
+      previous = next;
+      window.dispatchEvent(new Event('itzukan:ap-consent'));
     }
-    render();
-    if (was !== choice) window.dispatchEvent(new Event('itzukan:ap-consent'));
   }
-  document.getElementById('ap-analytics-allow').addEventListener('click', () => update('granted', true));
-  document.getElementById('ap-analytics-deny').addEventListener('click', () => update('denied', true));
+  window.addEventListener('itzukan:analytics-preferences', update);
   window.addEventListener('storage', event => {
-    if (event.key === key || event.key === null) update(event.newValue || 'unset', false);
+    if (event.key === key || event.key === globalChoiceKey || event.key === null) update();
   });
-  render();
+  window.addEventListener('pageshow', update);
 
   const choices = document.getElementById('ipa-choices');
   const step = document.getElementById('ipa-step');
