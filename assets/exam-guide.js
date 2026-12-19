@@ -14,13 +14,20 @@ document.addEventListener('DOMContentLoaded', () => {
     <p class="exam-guide-name"></p>
     <h3>こんな人に</h3>
     <p class="exam-guide-audience"></p>
-    <h3>仕事での活かし方</h3>
+    <h3>学ぶとできるようになること</h3>
     <p class="exam-guide-example"></p>
     <a target="_blank" rel="noopener noreferrer">公式の試験情報を見る（別タブ）</a>`;
   dialog.querySelector('.exam-guide-name').textContent = guide.role;
   dialog.querySelector('.exam-guide-audience').textContent = guide.audience;
   dialog.querySelector('.exam-guide-example').textContent = guide.example;
-  dialog.querySelector('a').href = guide.url;
+  if (guide.notice) {
+    const notice = document.createElement('p');
+    notice.textContent = guide.notice;
+    dialog.querySelector('.exam-guide-name').after(notice, dialog.querySelector('a'));
+  }
+  const link = dialog.querySelector('a');
+  link.href = guide.url;
+  if (guide.linkLabel) link.textContent = guide.linkLabel;
   dialog.querySelector('button').addEventListener('click', () => dialog.close());
   document.body.append(dialog);
 
