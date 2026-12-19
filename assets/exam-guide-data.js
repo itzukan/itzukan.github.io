@@ -2,129 +2,129 @@ window.dojoExamGuides = {
   "it-passport": {
     "role": "ITとビジネスの基礎知識を証明できる",
     "audience": "学生・社会人を問わず、ITを基礎から学びたい人",
-    "example": "合格すると、ITとビジネスの基礎知識があることを国家試験で証明できます。学習を通じて、ネットやセキュリティの基本が分かり、身近なIT用語を自分の言葉で説明できるようになります。",
+    "example": "合格すると、ITとビジネスの基礎知識を国家試験で証明できます。身近なITの仕組みやリスクを理解し、目的に合った使い方を自分で判断する力が身につきます。",
     "url": "https://www.ipa.go.jp/shiken/kubun/ip.html"
   },
   "fe": {
-    "role": "ITサービスを自分でつくるための土台が身につく",
-    "audience": "アプリやシステムの仕組みを知り、自分でもつくってみたい人",
-    "example": "アプリのデータの保存先や公開範囲、テスト方法を考えられます。基本情報技術者試験に合格すると、システム開発の基礎知識と技能を証明できます。",
+    "role": "ITサービスやシステムをつくる基礎が身につく",
+    "audience": "ITの仕組みを知り、自分でもアプリやシステムをつくってみたい人",
+    "example": "ITの仕組みを理解し、課題を整理して解決策を考えられます。基本情報技術者試験の合格は、開発の基礎知識と技能の証明になります。",
     "url": "https://www.ipa.go.jp/shiken/kubun/fe.html"
   },
   "fe-b": {
-    "role": "プログラムの動きを一行ずつ追える",
-    "audience": "科目Bの擬似言語を読むと、途中で計算が分からなくなる人",
-    "example": "繰り返しのたびに変数の値を表に書き出し、どの条件で処理が終わり、何が出力されるか予測できます。",
+    "role": "問題を分解し、解き方を順序立てて考えられる",
+    "audience": "プログラムを読み解き、自分で解き方を組み立てたい人",
+    "example": "科目Bの擬似言語を通じて、入力が結果に変わるまでの流れを追い、条件が変わっても意図どおりに動くかを筋道立てて確かめられます。",
     "url": "https://www.ipa.go.jp/shiken/kubun/fe.html"
   },
   "fe-b-security": {
-    "role": "情報の扱いで気を付ける点を見抜ける",
+    "role": "状況に応じて情報を守る方法を選べる",
     "audience": "科目Bで、文章からリスクと対策を読み取る力を磨きたい人",
-    "example": "グループで資料を共有するとき、誰が閲覧・編集できるかを読み取り、目的に合う公開範囲を選べます。",
+    "example": "科目Bの事例から、何を守る必要があるか、どこにリスクがあるかを読み取り、利用者の目的に合う対策を選ぶ力を養えます。",
     "url": "https://www.ipa.go.jp/shiken/kubun/fe.html"
   },
   "ap": {
-    "role": "技術・費用・リスクを合わせて判断できる",
+    "role": "技術と目的の両面から解決策を評価できる",
     "audience": "基本的なIT知識から一歩進み、複数の解決策を比べたい人",
-    "example": "学習用サイトを新しくするとき、一度に切り替える案と少しずつ移す案を比べ、費用や停止時間を根拠に選択を説明できます。",
+    "example": "システムを使う人の課題を捉え、設計から運用までを見通して、費用・品質・リスクのどれを重視するか根拠を示して判断できます。",
     "url": "https://www.ipa.go.jp/shiken/kubun/ap.html"
   },
   "sc": {
-    "role": "情報を守る対策の優先順位を決められる",
+    "role": "情報セキュリティのリスクを評価し、対策を組み立てられる",
     "audience": "ネットワークやシステム開発の基礎があり、情報セキュリティを専門的に学びたい人",
-    "example": "情報の誤送信に気づいたとき、被害の拡大を防ぐ対応、事実の確認、再発防止を分けて考えられます。支援士を名乗るには試験合格とは別に登録が必要です。",
+    "example": "情報資産と利用環境に応じて、予防・検知・被害の抑制・復旧を一連のものとして考えられます。支援士を名乗るには試験合格とは別に登録が必要です。",
     "url": "https://www.ipa.go.jp/shiken/kubun/sc.html"
   },
   "aws-cloud-practitioner": {
-    "role": "AWSの仕組みと料金の基本が分かる",
+    "role": "クラウドを使う利点と利用者の責任が分かる",
     "audience": "クラウドを初めて学ぶ学生や、AWSを独学で試してみたい人",
-    "example": "写真をクラウドに保存する例で、保存量やデータ転送が料金にどう関わるか、公開範囲を誰が管理するかを説明できます。",
+    "example": "必要なときに必要な量だけ使う仕組みを理解し、AWSに任せられること、自分で守る情報、費用が変わる要因を説明できます。",
     "url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/"
   },
   "aws-solutions-architect-associate": {
-    "role": "止まりにくさと費用を比べて構成を選べる",
+    "role": "要件に合うクラウド構成を比較できる",
     "audience": "AWSの基本サービスを使ったことがあり、設計の理由まで理解したい人",
-    "example": "イベントの予約サイトでアクセスが急増したとき、負荷を分ける仕組みとサーバーを増減する仕組みの役割を区別できます。",
+    "example": "利用者が増えたときや障害が起きたときの挙動を想像し、安全性・性能・可用性・費用のバランスから設計を選ぶ力を養えます。",
     "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/"
   },
   "aws-ai-practitioner": {
     "role": "AIが得意なことと苦手なことを見分けられる",
     "audience": "AIを使い始めた人や、機械学習と生成AIの違いから学びたい人",
-    "example": "レビューを評価別に分類する場合と要約を書く場合で、どんなAIを選び、結果のどこを人が確かめるべきかを考えられます。",
+    "example": "予測・分類・生成の違いを理解し、どんな課題にAIが役立つか、データの扱いや出力の信頼性にどんな注意が必要かを説明できます。",
     "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html"
   },
   "aws-cloudops-engineer-associate": {
-    "role": "AWSの稼働状況を読み、異常の原因を絞れる",
+    "role": "AWSの状態から安定運用に必要な対応を判断できる",
     "audience": "AWSの運用経験を土台に、監視や復旧の判断を磨きたい人",
-    "example": "サイトが遅くなった時刻と、負荷のグラフやエラー記録を照らし合わせ、まず何を調べるか決められます。",
+    "example": "監視データをもとに負荷や障害の兆候を捉え、復旧を急ぐ場面と、構成の見直しや自動化で再発を防ぐ場面を見分けられます。",
     "url": "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html"
   },
   "aws-data-engineer-associate": {
-    "role": "分析に使えるデータを安定して集められる",
+    "role": "信頼できるデータを継続して届ける仕組みを考えられる",
     "audience": "SQLやデータ加工の経験があり、AWSで継続的な処理を設計したい人",
-    "example": "毎日届く観測データから新しい分だけを取り込み、同じ日付の記録が重複していないか確認する流れを組み立てられます。",
+    "example": "データの発生から分析までを見渡し、量や更新頻度に合わせて取り込み・加工・保存の方式を選び、品質とアクセス管理の要点を説明できます。",
     "url": "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html"
   },
   "aws-developer-associate": {
-    "role": "失敗しても処理を続けられるアプリを設計できる",
+    "role": "クラウドで動くアプリの開発と改善の流れが分かる",
     "audience": "プログラミングの経験があり、AWSでアプリを開発・公開したい人",
-    "example": "画像の変換に失敗したとき、再試行で直りそうな一時的な不具合と、ファイル自体の確認が必要な場合を分けて処理を考えられます。",
+    "example": "AWSのサービスをどう組み合わせるか、データをどう守るか、公開後の不具合をどう見つけて改善するかを、アプリの目的に沿って考えられます。",
     "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/",
     "notice": "この練習問題は旧試験 DVA-C02 の範囲です。現在の試験 DVA-C03 を受ける方は、AWS公式の出題範囲をご確認ください。",
     "linkLabel": "現行試験 DVA-C03 のAWS公式出題範囲（別タブ）"
   },
   "cloud-digital-leader": {
-    "role": "クラウドを使う理由を身近な例で説明できる",
+    "role": "クラウドで何が変わるかを説明できる",
     "audience": "専門的な開発経験がなくても、クラウドで何が変わるか知りたい人",
-    "example": "複数の場所で集めたアンケートを一か所で分析すると、集計の手間や結果を共有する速さがどう変わるか説明できます。",
+    "example": "データ活用やAI、システムの更新が人や組織の課題にどう役立つかを考え、導入の価値と費用・安全面の注意点を伝えられます。",
     "url": "https://cloud.google.com/learn/certification/cloud-digital-leader"
   },
   "professional-cloud-architect": {
-    "role": "目的に合わせてクラウド全体を設計できる",
+    "role": "事業の目標をクラウドの設計に落とし込める",
     "audience": "システム設計とGoogle Cloudの実践経験を深めたい人",
-    "example": "災害時に何時間で再開したいか、どの時点の記録まで戻せればよいかを整理し、データの配置や復旧方式を比較できます。",
+    "example": "利用規模の変化や障害時の影響まで見通し、安全性・費用・移行のしやすさを比較して、なぜその構成を選ぶのか説明できます。",
     "url": "https://cloud.google.com/learn/certification/cloud-architect"
   },
   "professional-cloud-security-engineer": {
-    "role": "重要なデータを誰がどう守るか設計できる",
+    "role": "クラウド全体のリスクに応じて保護策を設計できる",
     "audience": "Google Cloudの運用経験があり、情報保護と監査を専門的に学ぶ人",
-    "example": "個人情報を含むデータについて、閲覧権限、暗号鍵の管理、利用記録の保管をそれぞれどう分担するか検討できます。",
+    "example": "誰がどの情報を扱うかを起点に、認証、通信、データ保護、監査を組み合わせ、管理上の要件を満たす方法を検討できます。",
     "url": "https://cloud.google.com/learn/certification/cloud-security-engineer"
   },
   "professional-cloud-network-engineer": {
-    "role": "通信量や停止の影響から接続方法を選べる",
+    "role": "拠点やクラウドを結ぶ通信網の設計を評価できる",
     "audience": "ネットワーク構築の経験をGoogle Cloudの設計に広げたい人",
-    "example": "離れた拠点とクラウドを結ぶ際に、必要な帯域や予備回線の条件を整理し、VPNと専用接続の違いを説明できます。",
+    "example": "通信の流れをたどり、経路の選び方や負荷の分散が、遅延、障害時のつながりやすさ、通信の保護にどう影響するかを判断できます。",
     "url": "https://cloud.google.com/learn/certification/cloud-network-engineer"
   },
   "professional-cloud-developer": {
-    "role": "待ち時間の少ないアプリの仕組みを考えられる",
+    "role": "規模の変化や障害に強いアプリの構成を考えられる",
     "audience": "アプリ開発経験があり、Google Cloudのサービスを組み合わせたい人",
-    "example": "動画を投稿した直後に受付を知らせ、変換は後から進める仕組みを、処理開始のきっかけとデータの流れに分けて説明できます。",
+    "example": "機能をどう分けて連携させるかを考え、負荷の増減に対応しながらテストや更新を続けやすい設計を選べます。",
     "url": "https://cloud.google.com/learn/certification/cloud-developer"
   },
   "professional-machine-learning-engineer": {
-    "role": "予測の精度が下がった理由を検討できる",
+    "role": "機械学習を継続して役立てるための判断力が身につく",
     "audience": "機械学習モデルの開発経験があり、公開後の品質も管理したい人",
-    "example": "需要予測が外れ始めたとき、学習時と現在のデータの傾向を比べ、モデルの再学習を検討すべきか判断できます。",
+    "example": "課題に合うモデルと評価方法を選び、学習時の精度だけでなく、実際の利用での品質やデータの変化を踏まえて改善策を考えられます。",
     "url": "https://cloud.google.com/learn/certification/machine-learning-engineer"
   },
   "professional-cloud-devops-engineer": {
-    "role": "サービスの安定性を数字で評価できる",
+    "role": "開発の速さとサービスの信頼性を両立する判断ができる",
     "audience": "開発と運用の経験を生かし、信頼性の判断基準を持ちたい人",
-    "example": "目標とする稼働率から許容できる停止時間を求め、新機能の公開と不具合の修正のどちらを優先するか考えられます。",
+    "example": "利用者にとって重要な品質を指標にし、監視結果や変更のリスクから、公開を進めるか安定性の改善を優先するかを判断できます。",
     "url": "https://cloud.google.com/learn/certification/cloud-devops-engineer"
   },
   "professional-data-engineer": {
-    "role": "データが必要になる速さに合わせて処理を選べる",
+    "role": "分析の目的からデータ基盤を設計できる",
     "audience": "データ基盤の設計経験があり、大量データの処理方式を比較したい人",
-    "example": "昨日の集計結果を知りたい場合と、今の混雑状況を知りたい場合で、一括処理と逐次処理を使い分ける理由が分かります。",
+    "example": "データの規模、必要な鮮度、品質、利用できる人の範囲を整理し、収集から保存・分析までの方式を費用や保守性も含めて比較できます。",
     "url": "https://cloud.google.com/learn/certification/data-engineer"
   },
   "associate-data-practitioner": {
-    "role": "ばらばらのデータから傾向を読み取れる",
+    "role": "データを整えて、根拠のある読み取りができる",
     "audience": "表計算から一歩進み、Google Cloudで分析の流れを学びたい人",
-    "example": "気温の記録をまとめる前に単位や欠損を調べ、月ごとの変化と地域差をそれぞれ示すグラフを選べます。",
+    "example": "集めたデータの欠けや偏りに気づき、問いに合った集計や可視化を選んで、結果から何が言えるかを説明できます。",
     "url": "https://cloud.google.com/learn/certification/data-practitioner"
   },
   "generative-ai-leader": {
@@ -134,255 +134,255 @@ window.dojoExamGuides = {
     "url": "https://cloud.google.com/learn/certification/generative-ai-leader"
   },
   "associate-cloud-engineer": {
-    "role": "Google Cloudでアプリを動かす準備が分かる",
+    "role": "クラウド環境を構築し、状態を確かめる基礎が身につく",
     "audience": "実際にクラウドを触りながら環境の構築と管理を学ぶ人",
-    "example": "試作アプリを公開するために、実行環境の選択、利用権限の設定、稼働状況の確認を順に整理できます。",
+    "example": "アプリに必要な計算資源、保存先、通信、権限の関係を理解し、公開後も意図どおり動いているかを確認する観点が分かります。",
     "url": "https://cloud.google.com/learn/certification/cloud-engineer"
   },
   "azure-fundamentals": {
-    "role": "Azureで何を自分で管理するかが分かる",
+    "role": "クラウドの仕組みと利用の選択肢が分かる",
     "audience": "授業や独学でクラウドの基礎を身につけたい人",
-    "example": "Webサイトを作る例で、仮想マシンを使う場合と、サーバーの管理をAzureに任せる場合の違いを説明できます。",
+    "example": "自分で機器を用意する場合とAzureを利用する場合を比べ、必要な機能、管理の分担、費用の違いを説明できます。",
     "url": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-900"
   },
   "azure-data-fundamentals": {
-    "role": "データの使い方に合う保存先を選べる",
+    "role": "データの性質と使い方に合う仕組みを見分けられる",
     "audience": "データベースや分析の用語を基礎から整理したい人",
-    "example": "図書の貸し出しを一件ずつ記録する処理と、一年分の人気ランキングを集計する処理で、求められる仕組みの違いが分かります。",
+    "example": "日々の記録を正確に更新することと、大量の記録から傾向を探すことの違いを理解し、それぞれに適した保存・処理方法を説明できます。",
     "url": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-900"
   },
   "microsoft-security-fundamentals": {
-    "role": "本人確認と情報保護の違いが分かる",
+    "role": "人と情報を守る仕組みの全体像が分かる",
     "audience": "Microsoftのサービスを例にセキュリティの基礎を学ぶ人",
-    "example": "共有ファイルを開く場面で、本人かを確かめる認証と、閲覧や編集を許す範囲を決める認可を区別できます。",
+    "example": "本人確認、アクセス管理、脅威の検知、情報の保護がどう補い合うかを理解し、ルールに沿ってデータを扱う理由を説明できます。",
     "url": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/sc-900"
   },
   "power-platform-fundamentals": {
-    "role": "繰り返す手作業を減らす方法が分かる",
+    "role": "身近な不便をアプリや自動化で解決する道筋が分かる",
     "audience": "プログラムを一から書かずにアプリ作りを試したい人",
-    "example": "サークルの参加申込を例に、入力画面を作る部分と、受付後に確認メールを自動で送る部分を分けて考えられます。",
+    "example": "情報の入力、共有、集計、通知の流れを整理し、どこをアプリで支え、どこを自動化すれば負担を減らせるか考えられます。",
     "url": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/pl-900"
   },
   "copilot-agent-administration": {
-    "role": "AIに参照させる情報の範囲を判断できる",
+    "role": "生成AIを組織で安全に使う条件が分かる",
     "audience": "Microsoft 365とCopilotの管理の基本を知りたい人",
-    "example": "共有資料をもとに答えるエージェントで、誰が利用できるかと、どの資料を参照できるかを別々に点検できます。",
+    "example": "Microsoft 365の利用者、共有データ、AIエージェントの関係を理解し、利用範囲の管理と情報保護に必要な確認事項を整理できます。",
     "url": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/ab-900"
   },
   "azure-infrastructure-solutions": {
     "role": "要件をAzureの設計に落とし込める",
     "audience": "Azureの管理経験があり、構成全体を設計する力を磨きたい人",
-    "example": "既存のシステムを移す際に、通信経路やデータの保存場所、障害時の復旧方法を組み合わせて、条件に合う案を比較できます。",
+    "example": "求められる性能や復旧時間、データ保護の条件から、計算資源・通信・保存先を組み合わせて、長く運用できる構成を比較できます。",
     "url": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-305"
   },
   "azure-administrator": {
-    "role": "Azureの環境を安全に使い続ける方法が分かる",
+    "role": "クラウド環境全体を見て、安全で安定した運用を判断できる",
     "audience": "仮想マシンやネットワークの基礎から、Azureの管理に進みたい人",
-    "example": "共同開発用の仮想マシンで、メンバーに必要な操作だけを許可し、負荷やバックアップの状況を確認する手順を整理できます。",
+    "example": "利用者の権限、ネットワーク、サーバー、データの状態を関連付けて捉え、サービスを使い続けるために何を保護し、どこを見直すべきか考えられます。",
     "url": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/az-104"
   },
   "fabric-data-engineer": {
-    "role": "データの取り込みを途中から再開する仕組みを考えられる",
+    "role": "データを途切れず正確に処理する仕組みを設計できる",
     "audience": "SQLやデータ処理の経験をMicrosoft Fabricで生かしたい人",
-    "example": "毎日の集計が途中で止まったとき、どのデータまで処理済みかを確認し、同じ記録を二重に取り込まない方法を選べます。",
+    "example": "データの量や届くタイミングに合う処理方法を選び、遅延や欠損が起きても正しく再開できるよう、監視と復旧を含めて考えられます。",
     "url": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-700"
   },
   "fabric-analytics-engineer": {
-    "role": "集計する人が変わっても数字がそろうように設計できる",
+    "role": "複数の人が同じ基準で分析できる土台をつくれる",
     "audience": "Fabricで複数のレポートに共通する分析モデルを作りたい人",
-    "example": "月間利用者数を集計するとき、同じ人が何度利用しても一人と数えるルールを、複数のグラフで共有する方法が分かります。",
+    "example": "データ同士の関係と集計ルールを整理し、レポートが変わっても指標の意味がぶれず、必要な人に必要な情報が届く設計を考えられます。",
     "url": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/dp-600"
   },
   "power-bi-data-analyst": {
-    "role": "数字の変化をグラフで説明できる",
+    "role": "知りたいことをデータで確かめ、結果を伝えられる",
     "audience": "表計算やデータ分析を学び、Power BIで結果を伝えたい人",
-    "example": "来場者数が前年からどれだけ変化したかを計算し、日別や会場別に切り替えて、差が大きいところを探せます。",
+    "example": "何と何を比べれば疑問に答えられるかを考え、データの整形、指標の計算、グラフの選択を通して変化の特徴を説明できます。",
     "url": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/pl-300"
   },
   "azure-ai-fundamentals": {
-    "role": "作りたい機能に必要なAIの種類が分かる",
+    "role": "AIで実現したいことを入力と出力から考えられる",
     "audience": "AIを使う側から、簡単な仕組みを作る側へ進みたい人",
-    "example": "写真の中の物を見分ける機能と、写真の説明文を作る機能で、入力や期待する出力がどう違うか説明できます。",
+    "example": "画像や文章を扱うAI、予測や生成を行うAIの特徴を知り、目的に合う機能や、結果を確かめるときの注意点を説明できます。",
     "url": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/ai-901"
   },
   "github-foundations": {
-    "role": "変更を記録して仲間とコードを共有できる",
+    "role": "変更の経緯を残し、共同で開発を進められる",
     "audience": "個人制作や授業でGitHubを使い始める人",
-    "example": "自分の変更を別のブランチに保存し、元のコードとの差を見せながら、プルリクエストで意見をもらう流れが分かります。",
+    "example": "変更を分けて記録する理由や、提案とレビューの役割が分かり、自分の変更をほかの人が理解しやすい形で共有できます。",
     "url": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/gh-900"
   },
   "github-actions": {
-    "role": "コードを変更するたびにテストを自動実行できる",
+    "role": "開発の手順を再現可能な流れに組み立てられる",
     "audience": "GitHubを使っていて、手作業の確認を減らしたい人",
-    "example": "何をきっかけにテストを始め、成功した場合だけ次の処理に進むかを、ワークフローに組み込む方法を学べます。",
+    "example": "テストや配布をいつ、どの順で進めるかを整理し、失敗時の扱いや必要な権限を考えながら自動化する範囲を選べます。",
     "url": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/gh-200"
   },
   "github-copilot": {
-    "role": "AIが提案したコードを自分で確かめられる",
+    "role": "AIの提案を読み解き、採用するか判断できる",
     "audience": "プログラミングを学びながらAIを活用したい人",
-    "example": "関数の目的を言葉で伝え、空のデータや上限値でも想定どおり動くかをテストして、提案を採用できるか判断できます。",
+    "example": "目的や制約を伝えて提案を引き出し、コードの意味を理解したうえで、仕様との一致や安全性をレビューとテストで確かめられます。",
     "url": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/gh-300"
   },
   "github-administration": {
-    "role": "共同開発の権限と変更履歴を管理できる",
+    "role": "共同開発の自由度と安全性を両立するルールを考えられる",
     "audience": "GitHubの組織や複数のリポジトリを管理する経験を深めたい人",
-    "example": "チームの入れ替わりに合わせて閲覧・編集の範囲を見直し、誰がいつ設定を変更したかを監査ログで確認できます。",
+    "example": "組織やチームの役割に応じて、誰がコードを閲覧・変更できるかを整理し、変更の追跡や継続的な管理に必要な仕組みを選べます。",
     "url": "https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/gh-100"
   },
   "terraform-associate-004": {
-    "role": "設定変更の影響を作業前に読み取れる",
+    "role": "インフラの状態と変更の影響をコードから読み取れる",
     "audience": "クラウドの環境をコードで再現したい人",
-    "example": "Terraformの実行計画から、設定だけが変わるものと、作り直しになるものを区別し、変更前に注意すべき点を挙げられます。",
+    "example": "記述した構成と実際の環境、Terraformが記録した状態の関係を理解し、環境を再現したり更新したりするときの注意点を説明できます。",
     "url": "https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-review-004"
   },
   "lpi010": {
-    "role": "Linuxの端末でファイルを扱える",
+    "role": "Linuxとオープンソースの基本が分かる",
     "audience": "授業や自宅のパソコンで初めてLinuxに触れる人",
-    "example": "現在の場所を確認して目的のフォルダーへ移動し、ファイルの一覧から所有者や読み書きできる人を判断できます。",
+    "example": "ソフトウェアを利用・共有する仕組みを知り、ファイルの配置やアクセス権を理解して、目的に応じたコマンドを選べます。",
     "url": "https://www.lpi.org/our-certifications/linux-essentials-overview/"
   },
   "lpi030": {
     "role": "Webページが動く仕組みを説明できる",
     "audience": "初めて自分のWebサイトや簡単なアプリを作りたい人",
-    "example": "申込フォームを例に、HTMLで入力欄を作り、CSSで整え、JavaScriptで入力を確認してサーバーに渡す流れを追えます。",
+    "example": "画面の表示、利用者の操作、サーバーでの処理、データの保存を一つの流れとして理解し、作りたい機能をどこで実現するか考えられます。",
     "url": "https://www.lpi.org/our-certifications/web-development-essentials-overview/"
   },
   "lpic101": {
-    "role": "Linuxの基本操作でファイルやソフトを管理できる",
+    "role": "Linuxの内部構成と基本操作を結び付けられる",
     "audience": "Linuxのコマンドを独学や演習で身につけたい人",
-    "example": "空き容量が減ったとき、どのファイルシステムがいっぱいかを確認し、容量が大きいディレクトリを探せます。",
+    "example": "LPIC-1の101試験では、起動の仕組みやファイルの配置、ソフトウェアの管理を学び、目的に応じて情報を探したり処理したりする力を養えます。",
     "url": "https://www.lpi.org/ja/our-certifications/lpic-1-overview/"
   },
   "lpic102": {
-    "role": "Linuxで決まった時刻に処理を動かせる",
+    "role": "Linuxを複数の人が安定して使える条件が分かる",
     "audience": "コマンド操作からシェルやシステム管理の学習に進む人",
-    "example": "毎晩の自動集計が動かないとき、実行するユーザー、時刻の指定、環境変数の違いを順番に調べられます。",
+    "example": "LPIC-1の102試験では、利用者の設定やシェル、システムサービス、通信とセキュリティの関係を学び、日常の管理に必要な判断力を養えます。",
     "url": "https://www.lpi.org/ja/our-certifications/lpic-1-overview/"
   },
   "lpic201": {
-    "role": "Linuxサーバーが遅くなる原因を絞り込める",
+    "role": "Linuxサーバーの性能と安定性を見通せる",
     "audience": "Linuxの基本管理を経験し、性能や容量の見方を学びたい人",
-    "example": "同じ処理に以前より時間がかかるとき、CPU、メモリ、ディスクの利用状況を比べ、どこに負荷が集中しているかを読み取れます。",
+    "example": "LPIC-2の201試験では、起動、カーネル、ストレージや通信の関係を学び、負荷や障害の兆候から増強や保守の必要性を考えられます。",
     "url": "https://www.lpi.org/ja/our-certifications/lpic-2-overview/"
   },
   "lpic202": {
-    "role": "ネットワークサービスの不調を切り分けられる",
+    "role": "ネットワークサービスを連携させ、安全に提供する考え方が分かる",
     "audience": "Linuxサーバーを管理し、複数のサービスの関係を理解したい人",
-    "example": "Webページが開けないとき、ホスト名からIPアドレスを調べられるか、Webサーバーは応答するかを分けて確認できます。",
+    "example": "LPIC-2の202試験では、名前解決、Web、メール、ファイル共有などの役割と依存関係を理解し、不調の影響範囲や必要な保護策を判断できます。",
     "url": "https://www.lpi.org/ja/our-certifications/lpic-2-overview/"
   },
   "lpic305": {
     "role": "仮想マシンとコンテナを使い分けられる",
     "audience": "Linuxの管理経験を土台に、仮想化技術を深く学びたい人",
-    "example": "一台のパソコンで複数の環境を動かすとき、異なるOSが必要か、どこまで分離したいかを基準に方式を比べられます。",
+    "example": "OSやアプリの要件に応じて、資源の割り当て、環境の分離、移行や管理のしやすさを比較し、仮想化の方式を選ぶ根拠を説明できます。",
     "url": "https://www.lpi.org/ja/our-certifications/lpic-3-305-overview/"
   },
   "linuc11101": {
-    "role": "Linuxで必要なファイルや記録を探せる",
+    "role": "Linuxの仕組みを理解し、必要な情報を自分で探せる",
     "audience": "自分でLinuxを導入し、コマンドを使いこなしたい人",
-    "example": "名前や更新日時などの条件でファイルを探し、見つけたファイルから特定の言葉を含む行だけを取り出せます。",
+    "example": "LinuCレベル1の101試験では、システムの構成と基本操作を結び付けて学びます。ファイルの場所や記録の内容を手がかりに、必要な情報を絞り込めます。",
     "url": "https://linuc.org/linuc1/range/101.html"
   },
   "linuc11102": {
-    "role": "Linuxの通信設定や記録から不調の手がかりを探せる",
+    "role": "Linuxの動作を支える設定と管理のつながりが分かる",
     "audience": "Linuxの基本操作を覚え、日常の管理にも挑戦したい人",
-    "example": "ネットにつながらないとき、端末に設定されたIPアドレスや接続先、サービスのログをどの順で確かめるか整理できます。",
+    "example": "LinuCレベル1の102試験では、利用者やサービス、通信の状態から不調の原因を考える力や、繰り返す処理をシェルスクリプトにまとめる力を養えます。",
     "url": "https://linuc.org/linuc1/range/102.html"
   },
   "lfca": {
     "role": "ITの基盤を支える技術のつながりが分かる",
     "audience": "ITを基礎から学ぶ学生や、独学で学ぶ順番を整理したい人",
-    "example": "小さなWebサイトを公開するまでに、Linux、ネットワーク、クラウド、バージョン管理がどの場面で必要になるか説明できます。",
+    "example": "Linux、ネットワーク、クラウド、セキュリティの役割を関連付けて理解し、身近なサービスが何に支えられ、どこで問題が起き得るかを考えられます。",
     "url": "https://training.linuxfoundation.org/certification/linux-foundation-certified-it-associate-lfca/"
   },
   "lfcs": {
-    "role": "Linuxの設定を確認し、不調からの復旧を進められる",
+    "role": "Linuxの状態を読み取り、安全に管理する力を養える",
     "audience": "Linuxを実際に操作しながら管理の力を試したい人",
-    "example": "再起動後にアプリが動かないとき、サービスの起動設定やログを調べ、必要な保存領域が使える状態か確かめられます。",
+    "example": "利用者、サービス、通信、ストレージの状態を確かめ、必要な設定を選び、変更後に意図した状態になったかを検証する力が身につきます。",
     "url": "https://training.linuxfoundation.org/certification/linux-foundation-certified-sysadmin-lfcs/"
   },
   "kcna": {
-    "role": "コンテナをまとめて動かす仕組みが分かる",
+    "role": "クラウド上でアプリを動かし続ける仕組みが分かる",
     "audience": "コンテナやクラウドネイティブの用語から学びたい人",
-    "example": "アプリを動かしているサーバーの一台が止まったとき、Kubernetesがどうやって必要な数のアプリを維持するか説明できます。",
+    "example": "コンテナ、Kubernetes、監視、自動配備の役割を理解し、アプリの規模や更新頻度が変わっても運用を続けるための工夫を説明できます。",
     "url": "https://www.cncf.io/training/certification/kcna/"
   },
   "cka": {
-    "role": "Kubernetesでアプリが動かない原因を調べられる",
+    "role": "Kubernetesの環境全体を診断し、維持する力を養える",
     "audience": "クラスタの構築や管理を実際に練習したい人",
-    "example": "Podの配置が決まらないとき、ノードの状態や空き容量、イベントの記録を確認して、条件に合わない箇所を探せます。",
+    "example": "クラスタの構成、アプリの配置、通信、ストレージを関連付け、どこに問題があるかを切り分けて、復旧後に確認すべき点を判断できます。",
     "url": "https://www.cncf.io/training/certification/cka/"
   },
   "ckad": {
-    "role": "アプリが通信を受け付けるタイミングを設定できる",
+    "role": "アプリの要件をKubernetesの構成に落とし込める",
     "audience": "自作アプリをKubernetesで動かしたい人",
-    "example": "起動に時間のかかるアプリで、起動が終わったか、利用者のリクエストに応えられるかを別々に確認する設定が分かります。",
+    "example": "アプリが必要とする設定や資源、外部との通信を整理し、動作を観察しながら安全に更新するための設計を考えられます。",
     "url": "https://www.cncf.io/training/certification/ckad/"
   },
   "kcsa": {
     "role": "Kubernetesの安全性を点検する視点が身につく",
     "audience": "コンテナの基本を学び、データや設定の保護に進みたい人",
-    "example": "アプリに必要な操作や通信先を書き出し、許可されている範囲が広すぎないか、どの記録を確認すべきか考えられます。",
+    "example": "コンテナからクラスタ全体まで、どこで何を守るかを理解し、必要最小限の権限や通信の制限、監査がそれぞれ何に役立つかを説明できます。",
     "url": "https://www.cncf.io/training/certification/kcsa/"
   },
   "kca": {
-    "role": "設定の抜け漏れを自動で確認するルールを作れる",
+    "role": "安全な構成の基準を検証できるルールに変えられる",
     "audience": "Kubernetesの設定をKyvernoでチェックしたい人",
-    "example": "必須のラベルがない設定を監査で見つけ、ルールを適用した場合にどのアプリが影響を受けるかを確認できます。",
+    "example": "Kubernetesで守りたい基準を整理し、既定値で補うことと検査で確かめることを分け、変更による影響をテストや監査で評価できます。",
     "url": "https://www.cncf.io/training/certification/kca/"
   },
   "cnpa": {
-    "role": "開発環境を使いやすくする改善点を見つけられる",
+    "role": "開発者が使いやすい共通基盤を考えられる",
     "audience": "複数の人が使う開発基盤の設計を学びたい人",
-    "example": "環境を用意するまでにどこで時間がかかるかを調べ、自分で操作できる仕組みに変えた効果を待ち時間で評価できます。",
+    "example": "開発する人がどこでつまずくかを把握し、共通化する部分と各自に任せる部分を選び、改善の効果を利用状況から判断できます。",
     "url": "https://www.cncf.io/training/certification/cnpa/"
   },
   "cba": {
-    "role": "開発に必要な情報を迷わず探せる形に整理できる",
+    "role": "開発に必要な知識を共有し続ける仕組みを考えられる",
     "audience": "チームのコードや資料をBackstageでまとめたい人",
-    "example": "アプリごとにコードの保管場所、説明書、問い合わせ先を結び付け、初めて参加する人でもたどれるカタログを設計できます。",
+    "example": "ソフトウェアの構成や担当、文書の関係を整理し、初めて参加する人が情報を探し、共通の手順で開発を始められる環境を考えられます。",
     "url": "https://www.cncf.io/training/certification/cba/"
   },
   "cgoa": {
-    "role": "Gitの記録と実際の環境のずれを見つけられる",
+    "role": "環境の変更を追跡し、意図した状態を保つ考え方が分かる",
     "audience": "Gitを使ったことがあり、環境設定の管理にも活用したい人",
-    "example": "設定ファイルに書いた状態と実際に動いている状態が違うとき、変更履歴と同期状況のどちらを確認するか整理できます。",
+    "example": "望ましい構成を記録し、レビューを経て自動で反映する仕組みを理解できます。変更履歴と実際の状態を比べ、ずれが生じた理由を探れます。",
     "url": "https://www.cncf.io/training/certification/cgoa/"
   },
   "ica": {
-    "role": "アプリの新版を少しずつ試す仕組みが分かる",
+    "role": "複数のサービス間の通信を安全に管理する仕組みが分かる",
     "audience": "複数のサービス間の通信をIstioで管理したい人",
-    "example": "一部の通信だけを新版に送り、旧版とエラー率や応答時間を比べて、切り替えを進めるか判断できます。",
+    "example": "通信先の制御、サービス同士の認証、応答の観測を組み合わせ、更新時の影響を抑えたり、不調の原因を絞ったりする考え方を学べます。",
     "url": "https://www.cncf.io/training/certification/ica/"
   },
   "cca": {
-    "role": "コンテナ間の通信を観察し、設定と照らし合わせられる",
+    "role": "コンテナ同士のつながりと通信のルールを読み解ける",
     "audience": "KubernetesのネットワークをCiliumで学びたい人",
-    "example": "自分の環境でどのアプリ同士が通信しているかをHubbleで確認し、必要な通信が許可されているかを点検できます。",
+    "example": "Kubernetesで通信が届く仕組みを理解し、実際の通信の記録と設計を照らし合わせて、必要な接続と制限すべき範囲を判断できます。",
     "url": "https://www.cncf.io/training/certification/cca/"
   },
   "capa": {
-    "role": "テストから公開までの手順を自動化する流れが分かる",
+    "role": "アプリの変更を検証し、段階的に届ける流れを設計できる",
     "audience": "Kubernetesでアプリを繰り返し更新したい人",
-    "example": "テストの実行順を決めるArgo Workflowsと、Gitの設定を環境に反映するArgo CDの役割を区別できます。",
+    "example": "処理の自動化、環境への反映、公開範囲の調整がどう連携するかを理解し、変更の影響を確かめながら配布を進める方法を考えられます。",
     "url": "https://www.cncf.io/training/certification/capa/"
   },
   "otca": {
-    "role": "アプリのどこで待ち時間が生じたか追える",
+    "role": "複数のサービスにまたがる処理の状態を読み解ける",
     "audience": "複数のサービスに分かれた処理の流れを調べたい人",
-    "example": "検索ボタンを押してから結果が出るまでの処理を一つのトレースにつなぎ、どの部分に時間がかかったかを読み取れます。",
+    "example": "数値で全体の変化を捉え、ログや処理の経路を照らし合わせて原因を探るために、どんな記録を集めて関連付ければよいか判断できます。",
     "url": "https://www.cncf.io/training/certification/otca/"
   },
   "prometheus-pca": {
-    "role": "監視の数字から異常の兆しを判断できる",
+    "role": "サービスの状態を数値で捉え、変化の意味を判断できる",
     "audience": "アプリの状態をPrometheusで測りたい人",
-    "example": "リクエストの累計から直近のエラー率を求め、一時的な変動と長引く異常を区別して通知する条件を考えられます。",
+    "example": "測りたい現象に合う指標を選び、時間の経過や通常時との差を読み取って、どんな変化が対応を要するのかを考えられます。",
     "url": "https://www.cncf.io/training/certification/pca/"
   },
   "ccna": {
-    "role": "ネットワークのつながりを理解し、接続の問題を切り分けられる",
+    "role": "ネットワークの仕組みを理解し、接続の問題を切り分けられる",
     "audience": "授業や実習でルーターやスイッチの設定を学ぶ人",
-    "example": "同じ建物で一部の端末だけがつながらないとき、IPアドレス、ネットワークの区分、通信経路のどこを調べるか判断できます。",
+    "example": "端末から接続先までデータが届く道筋を理解し、ネットワークの構成や通信のルールが、つながりやすさと安全性にどう影響するか説明できます。",
     "url": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf"
   },
   "g-kentei": {
