@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
     <p class="exam-guide-name"></p>
     <h3>こんな人に</h3>
     <p class="exam-guide-audience"></p>
-    <h3>仕事での活かし方</h3>
+    <h3>学ぶとできるようになること</h3>
     <p class="exam-guide-example"></p>
     <a target="_blank" rel="noopener noreferrer">公式の試験情報を見る（別タブ）</a>`;
   dialog.querySelector('.exam-guide-name').textContent = guide.role;
