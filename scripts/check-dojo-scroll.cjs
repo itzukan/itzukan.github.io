@@ -39,9 +39,8 @@ async function check() {
       return !prompt.textContent.includes('Step Functions') && document.activeElement === prompt &&
         top >= 40 && top <= 120;
     }, null, { timeout: 2500 });
-    assert.equal(await page.locator('.dojo-analytics:not([open])').count(), 1);
-    await page.tap('.dojo-analytics summary');
-    assert.equal(await page.locator('.dojo-analytics button:visible').count(), 2);
+    assert.equal(await page.locator('.dojo-analytics,.itz-consent-banner').count(), 0);
+    assert.equal(await page.locator('footer a[href="/privacy.html"]').count(), 1);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
   } finally {
     await browser.close();

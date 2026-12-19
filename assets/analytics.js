@@ -78,35 +78,13 @@
   function readChoice() {
     try { return localStorage.getItem(consentKey) === 'granted'; } catch { return false; }
   }
-  function setupChoice() {
-    var panel = document.createElement('details');
-    panel.className = 'dojo-analytics';
-    panel.innerHTML = '<summary>アクセス解析の設定</summary>' +
-      '<p class="note">許可すると、応用情報を除く資格道場の演習ページで、Google Analytics が利用状況と試験別の初回回答を集計します。回答内容や正誤は送りません。許可せずに学習でき、いつでも撤回できます。</p>' +
-      '<p class="note" role="status"></p><div class="actions">' +
-      '<button type="button">アクセス解析を許可</button>' +
-      '<button type="button" class="secondary">拒否・許可を取り消す</button></div>';
-    document.querySelector('main').append(panel);
-    var buttons = panel.querySelectorAll('button');
-    function update(value) {
-      try { localStorage.setItem(consentKey, value); } catch {}
-      sync();
-    }
-    buttons[0].onclick = () => update('granted');
-    buttons[1].onclick = () => update('denied');
-    window.addEventListener('storage', e => {
-      if (e.key === consentKey || e.key === null) sync();
-    });
-    return panel.querySelector('[role=status]');
-  }
-  var statusNode = exam && !apPractice && setupChoice();
+
   var clean = exam && {
     page_location: origin + path, page_referrer: '', page_title: exam,
     send_page_view: ['ap', 'it-passport', 'fe', 'fe-b', 'fe-b-security', 'sc',
       'aws-cloud-practitioner', 'aws-solutions-architect-associate'].includes(exam)
   };
   if (exam) {
-    window.addEventListener('pageshow', sync);
     window.addEventListener('storage', e => {
       if (e.key === key && e.newValue === '1') {
         window.itzukanAnalyticsOptOut = true;
@@ -136,14 +114,17 @@
       markedQa ||= sessionStorage.getItem('itzukan_api_trial_source') === 'itzukan_qa';
     } catch {}
   }
-  var permitted = () => !consentRequired || (
-    (statusNode ? readChoice() : typeof window.itzukanAnalyticsConsent === 'function' && window.itzukanAnalyticsConsent()) &&
+  const globalChoiceKey = "itzukan_analytics_choice_v1";
+  function globallyDenied() {
+    try { return localStorage.getItem(globalChoiceKey) === "denied"; } catch { return false; }
+  }
+  var permitted = () => !globallyDenied() && (!consentRequired || (
+    (exam && !apPractice ? readChoice() : typeof window.itzukanAnalyticsConsent === "function" && window.itzukanAnalyticsConsent()) &&
     (!exam || !window.itzukanAnalyticsOptOut) && navigator.globalPrivacyControl !== true &&
-    navigator.doNotTrack !== '1' && !markedQa);
+    navigator.doNotTrack !== "1" && !markedQa));
   var initialized = false;
   function sync() {
-    if (statusNode) statusNode.textContent = permitted() ? 'アクセス解析：許可しています' : 'アクセス解析：無効です';
-    if (consentRequired) window['ga-disable-G-J0PDHL2KZL'] = !permitted();
+    window['ga-disable-G-J0PDHL2KZL'] = !permitted();
     if (initialized || !permitted()) return;
     initialized = true;
     window.dataLayer = window.dataLayer || [];
@@ -158,6 +139,11 @@
     script.src = 'https://www.googletagmanager.com/gtag/js?id=G-J0PDHL2KZL';
     document.head.appendChild(script);
   }
+  window.addEventListener("itzukan:analytics-preferences", sync);
+  window.addEventListener("storage", event => {
+    if (event.key === null || event.key === globalChoiceKey || (exam && event.key === consentKey)) sync();
+  });
+  window.addEventListener("pageshow", sync);
   sync();
   if (sqlTrial) window.addEventListener('itzukan:sql-consent', sync);
   if (apPractice) {

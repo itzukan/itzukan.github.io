@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>プライバシーポリシー｜IT図鑑（無料サイト）</title>
+<meta name="description" content="IT図鑑（無料サイト）のアクセス解析と設定変更。">
+<link rel="canonical" href="https://free.itzukan.com/privacy.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/materials.css">
+<link rel="stylesheet" href="/assets/analytics-preferences.css?v=1">
+<script defer src="/assets/analytics-preferences.js?v=1"></script>
+<style>
+.itz-privacy { box-sizing: border-box; width: min(100% - 2rem, 53rem); margin: 2.5rem auto; overflow-wrap: anywhere }
+.itz-privacy h1 { font-size: clamp(1.5rem, 5vw, 2.35rem) }
+.itz-privacy [data-itz-privacy-scope] { border: 1px solid var(--display-border,#344a66); border-radius: .85rem; background: var(--display-raised,#142239); margin: .7rem 0; padding: clamp(.85rem,3vw,1.25rem) }
+.itz-privacy h3 { margin: 0 0 .3rem; font-size: 1.05rem }
+.itz-privacy p { margin: .2rem 0 .75rem }
+.itz-privacy [role="status"] { margin: .55rem 0 0; color: var(--display-muted,#cbd5e1); font-size: .9rem }
+</style>
+</head>
+<body>
+<main class="itz-privacy">
+  <a href="/materials/">IT図鑑トップへ戻る</a>
+  <h1>プライバシーポリシー</h1>
+  <section id="analytics" aria-labelledby="analytics-title">
+    <h2 id="analytics-title">アクセス解析</h2>
+    <p>IT図鑑の無料サイトでは、サイト改善のため、Google アナリティクスで一部のページの閲覧や教材へのリンク操作を集計します。Google アナリティクスはブラウザーを識別するため Cookie を使用する場合があります。</p>
+    <p>資格道場、応用情報の過去問演習、SQL無料体験は、それぞれ許可がある場合のみ計測します。演習の回答内容や入力したSQLは、アクセス解析には送りません。Global Privacy Control または Do Not Track が有効な場合、これらの演習の計測は無効です。</p>
+    <p><a href="https://policies.google.com/technologies/partner-sites?hl=ja" rel="noreferrer">Google によるデータの取り扱い</a></p>
+    <p>ここで変更した設定は、このブラウザーの無料サイトにのみ適用されます。有料教材サイトの設定と連動しません。このページは計測対象外です。拒否しても、教材や演習は利用できます。</p>
+    <div data-itz-privacy-scope="general">
+      <h3>通常ページの計測・サイト全体の停止</h3>
+      <p>通常ページの閲覧は、選択前も計測対象です。「すべて拒否する」で無料サイトのアクセス解析を停止できます。「通常ページを許可する」に戻しても、各演習での許可・拒否はそのままです。</p>
+      <div class="itz-consent-actions"><button type="button" data-itz-analytics-choice="granted">通常ページを許可する</button><button type="button" data-itz-analytics-choice="denied">すべて拒否する</button></div>
+      <p data-itz-analytics-status role="status"></p>
+    </div>
+    <div data-itz-privacy-scope="dojo">
+      <h3>資格道場（応用情報を除く）</h3>
+      <p>対象の演習ページの閲覧や、試験別の初回回答などを集計します。</p>
+      <div class="itz-consent-actions"><button type="button" data-itz-analytics-choice="granted">許可する</button><button type="button" data-itz-analytics-choice="denied">許可しない</button></div>
+      <p data-itz-analytics-status role="status"></p>
+    </div>
+    <div data-itz-privacy-scope="ap">
+      <h3>応用情報の過去問演習</h3>
+      <p>対象の演習ページの閲覧や、初回の回答操作などを集計します。</p>
+      <div class="itz-consent-actions"><button type="button" data-itz-analytics-choice="granted">許可する</button><button type="button" data-itz-analytics-choice="denied">許可しない</button></div>
+      <p data-itz-analytics-status role="status"></p>
+    </div>
+    <div data-itz-privacy-scope="sql">
+      <h3>SQL無料体験</h3>
+      <p>無料体験の利用状況や、実習を始めたり完了したりする操作などを集計します。</p>
+      <div class="itz-consent-actions"><button type="button" data-itz-analytics-choice="granted">許可する</button><button type="button" data-itz-analytics-choice="denied">許可しない</button></div>
+      <p data-itz-analytics-status role="status"></p>
+    </div>
+    <noscript><p>設定を変更するには JavaScript が必要です。</p></noscript>
+  </section>
+</main>
+</body>
+</html>

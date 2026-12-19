@@ -34,6 +34,7 @@
   function canMeasure() {
     const query = new URLSearchParams(location.search);
     return window.itzukanAnalyticsOptOut === false &&
+      !window["ga-disable-G-J0PDHL2KZL"] &&
       typeof window.gtag === 'function' &&
       query.get('it_admin') !== '1' &&
       query.get('utm_source')?.trim().toLowerCase() !== 'itzukan_qa' &&
