@@ -63,7 +63,15 @@
   color: var(--gate-label);
   text-decoration: none;
 }
-.dojo-gate a::after { content: ""; position: absolute; inset: 0; }
+.dojo-gate-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.dojo-gate a[hidden] { display: none; }
+.dojo-gate a + a {
+  position: relative;
+  border: 1px solid var(--gate-button);
+  background: var(--gate-bg);
+  color: var(--gate-button);
+}
+.dojo-gate a:first-child::after { content: ""; position: absolute; inset: 0; }
 .dojo-gate a:hover { text-decoration: underline; }
 .dojo-gate a:focus-visible { outline: 3px solid var(--gate-title); outline-offset: 4px; }
 @media (max-width: 540px) {
