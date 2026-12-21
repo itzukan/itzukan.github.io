@@ -1,45 +1,45 @@
 {
   "account": "itzukan",
-  "generatedAt": "2026-12-20T16:02:34.099879+09:00",
+  "generatedAt": "2026-12-21T16:49:10.979832+09:00",
   "periods": {
     "week": {
-      "from": "2026-12-14",
-      "to": "2026-12-20",
+      "from": "2026-12-15",
+      "to": "2026-12-21",
       "items": [
         {
           "url": "https://www.instagram.com/reel/Dg_RBO_PFGn/",
           "publishedAt": "2026-12-16T09:00:37+09:00",
-          "views": 1123,
+          "views": 1135,
           "title": "DBのホスト名「db.internal.example」。AWSのVPCからはIPアドレスを調べられるのに、インターネット側か…"
         },
         {
           "url": "https://www.instagram.com/reel/Dg8sJlBPmK1/",
           "publishedAt": "2026-12-15T08:59:51+09:00",
-          "views": 1095,
+          "views": 1113,
           "title": "自宅のPCがスリープ中。別の端末から起こせる？"
         },
         {
           "url": "https://www.instagram.com/reel/DhB2FerOIhr/",
           "publishedAt": "2026-12-17T09:03:01+09:00",
-          "views": 787,
+          "views": 800,
           "title": "注文数が「0」だったとき、APIごとにエラーの書き方が違うと、受け取る側は毎回読み方を変えることになります。"
         }
       ]
     },
     "month": {
-      "from": "2026-11-21",
-      "to": "2026-12-20",
+      "from": "2026-11-22",
+      "to": "2026-12-21",
       "items": [
         {
           "url": "https://www.instagram.com/reel/DgOWCQys-Re/",
           "publishedAt": "2026-11-27T09:01:36+09:00",
-          "views": 11762,
+          "views": 11764,
           "title": "会社のPCを自宅から操作したい。VPNにつなげば、会社の画面も表示される？💻"
         },
         {
           "url": "https://www.instagram.com/reel/DglhFmFu3WC/",
           "publishedAt": "2026-12-06T09:00:40+09:00",
-          "views": 4023,
+          "views": 4024,
           "title": "同じサーバーなのに、Webと管理用の接続はどうやって区別する？🤔"
         },
         {
@@ -51,25 +51,25 @@
       ]
     },
     "sixMonths": {
-      "from": "2026-06-21",
-      "to": "2026-12-20",
+      "from": "2026-06-22",
+      "to": "2026-12-21",
       "items": [
         {
           "url": "https://www.instagram.com/reel/DfinqZODh4n/",
           "publishedAt": "2026-11-10T09:29:39+09:00",
-          "views": 72042,
+          "views": 72050,
           "title": "自宅にいるのに、"
         },
         {
           "url": "https://www.instagram.com/reel/Df5wwTwAERe/",
           "publishedAt": "2026-11-19T09:11:38+09:00",
-          "views": 15867,
+          "views": 15871,
           "title": "会社PCでWebサイトを開くとき、"
         },
         {
           "url": "https://www.instagram.com/reel/DgOWCQys-Re/",
           "publishedAt": "2026-11-27T09:01:36+09:00",
-          "views": 11762,
+          "views": 11764,
           "title": "会社のPCを自宅から操作したい。VPNにつなげば、会社の画面も表示される？💻"
         }
       ]
