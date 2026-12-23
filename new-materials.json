@@ -1,12 +1,12 @@
 {
   "paths": [
-    "/materials/fe/weighted-proposals/",
-    "/materials/fe/value-chain/",
-    "/materials/fe/three-point-estimate/",
-    "/materials/fe/effort-estimation/",
-    "/materials/fe/competitive-strategy/",
-    "/materials/fe/benchmarking/",
-    "/materials/fe/audit-independence/",
-    "/materials/fe/audit-follow-up/"
+    "/materials/topics/pki-certificate-authority/",
+    "/materials/topics/maximin-strategy/",
+    "/materials/topics/malware-prevention-recovery/",
+    "/materials/topics/byod-rpa-bpm-bpr/",
+    "/materials/topics/aws-storage-s3-ebs-efs/",
+    "/materials/topics/aws-shared-responsibility/",
+    "/materials/topics/aws-region-az/",
+    "/materials/topics/aws-cloudwatch-cloudtrail-config/"
   ]
 }
