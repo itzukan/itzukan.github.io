@@ -3,12 +3,14 @@
 <head><script>(function(){var m=document.cookie.match(/(?:^|;\s*)itzukan_theme_hint=(dark|light)(?:;|$)/);var t=m&&m[1];if(!t)try{t=localStorage.getItem('itzukan-display-theme-hint-v1')||localStorage.getItem('itzukan-guest-display-theme');}catch(e){}if(t==='light'||t==='dark')document.documentElement.dataset.displayTheme=t;})();</script><style>:root[data-display-theme="light"]{background:#f6f8fc;color-scheme:light}</style>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AWS Solutions Architect – Associate 練習問題｜IT図鑑</title>
-  <meta name="description" content="AWS Certified Solutions Architect – Associate（SAA-C03）の4分野を、IT図鑑オリジナル問題と選択肢ごとの解説で練習できます。">
+  <title>AWS SAA-C03の過去問はある？ 無料の模擬問題・解説｜IT図鑑</title>
+  <meta name="description" content="AWS認定ソリューションアーキテクト アソシエイト（SAA-C03）の本試験の過去問は非公開です。公式練習問題とは別のIT図鑑オリジナル模擬問題136問を、無料で解説付きで練習できます。">
   <link rel="canonical" href="https://free.itzukan.com/materials/aws-solutions-architect-associate/practice/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/it-passport-lesson.css">
-  <script defer src="/assets/aws-solutions-architect-associate-data.js?v=55"></script>
+  <script defer src="/assets/aws-solutions-architect-associate-data.js?v=56"></script>
+  <script defer src="/assets/saa-c03-sample.js?v=1"></script>
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
   <script defer src="/assets/dojo-sync.js?v=public-progress-1"></script>
   <link rel="stylesheet" href="/assets/exam-guide.css?v=1">
   <script defer src="/assets/exam-guide-data.js?v=5"></script>
@@ -24,7 +26,17 @@
   <main class="wrap">
     <a class="dojo-series-back" href="/materials/practice/"><span aria-hidden="true">←</span> IT資格道場へ戻る</a>
     <h1>AWS Solutions Architect – Associate 練習問題</h1>
-    <p class="lead">SAA-C03対応・IT図鑑オリジナル136問</p>
+    <p class="lead">AWS認定ソリューションアーキテクト – アソシエイト（SAA-C03）｜無料のオリジナル模擬問題136問</p>
+    <section class="panel" aria-labelledby="saa-sample-title">
+      <h2 id="saa-sample-title">SAA-C03の過去問はある？</h2>
+      <p><strong>AWSは本試験の過去問を一般公開していません。</strong> AWSの<a href="https://aws.amazon.com/jp/certification/certification-prep/">公式練習問題</a>は、試験形式を確認するための問題集です。IT図鑑では、試験範囲に沿って作成したオリジナル模擬問題を無料で解けます。</p>
+      <details id="saa-sample">
+        <summary style="min-block-size:44px;padding-block:10px;cursor:pointer"><strong>ここで無料の模擬問題を1問解く</strong></summary>
+        <div id="saa-sample-question"><p class="note">問題が表示されない場合は、下の出題設定から練習できます。</p></div>
+        <noscript><p>注文DBはAmazon RDS for PostgreSQLです。単一AZの障害でDBが止まるリスクを抑え、自動で待機系に切り替えたい。どの構成が適切？</p><details><summary>答えを見る</summary><p>RDSをMulti-AZ DBインスタンス構成にする。別AZに同期スタンバイを維持し、障害時にRDSがフェイルオーバーします。</p></details></noscript>
+        <p class="note"><a href="#ipa-title">出題設定で5問／全問を選んで練習する →</a></p>
+      </details>
+    </section>
       <section id="ipa-public" data-public-series="aws-solutions-architect-associate" class="panel" aria-labelledby="ipa-title">
         <h2 id="ipa-title">出題設定</h2>
         <div id="ipa-settings">

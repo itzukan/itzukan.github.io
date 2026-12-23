@@ -89,6 +89,8 @@ window.itzukanIpaEditions = {
         ],
         "correct": 1,
         "number": 5,
+        "topic": "S3のVPCエンドポイント",
+        "url": "/materials/topics/s3-endpoint-types/",
         "category": "セキュアなアーキテクチャ"
       },
       {
@@ -606,6 +608,8 @@ window.itzukanIpaEditions = {
       },
       {
         "number": 33,
+        "topic": "AWS PrivateLink",
+        "url": "/materials/topics/privatelink/",
         "category": "セキュアなアーキテクチャ",
         "prompt": "別アカウントのVPCにある社内APIを、自社VPCのプライベートサブネットから呼び出したい。APIはNetwork Load Balancerの背後にあり、ほかのネットワーク宛てに広くルートを開けず、そのサービスだけを利用側へ公開したい。どの構成が適切か。",
         "choices": [
@@ -1362,6 +1366,8 @@ window.itzukanIpaEditions = {
         ],
         "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/privatelink-interface-endpoints.html",
         "number": 72,
+        "topic": "S3のVPCエンドポイント",
+        "url": "/materials/topics/s3-endpoint-types/",
         "category": "セキュアなアーキテクチャ"
       },
       {
@@ -1822,6 +1828,8 @@ window.itzukanIpaEditions = {
       },
       {
         "number": 97,
+        "topic": "S3のVPCエンドポイント",
+        "url": "/materials/topics/s3-endpoint-types/",
         "category": "コストを最適化したアーキテクチャ",
         "prompt": "プライベートサブネットのEC2が同一リージョンのS3から毎日大量の画像を読む。現在はNATゲートウェイを経由している。ほかの外向き通信は維持し、S3分のNAT処理料金をなくすには？",
         "choices": [
