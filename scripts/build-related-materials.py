@@ -261,6 +261,17 @@ GROUPS = {
     'Adjacency representation': 'fe/breadth-first-search fe/binary-tree-traversal fe/time-complexity fe/graph-adjacency',
     'Postfix notation': 'fe/stack-queue fe-b/stack-top fe-b/stack-brackets fe/postfix-notation',
     'Horner': 'fe/horner it-passport/base-conversion fe/time-complexity fe/postfix-notation',
+    'AWS基礎試験の復習': """
+        topics/aws-shared-responsibility topics/aws-region-az topics/aws-storage-s3-ebs-efs
+        topics/aws-cloudwatch-cloudtrail-config topics/aws-budgets-cost-explorer
+    """,
+    'ITパスポート 業務・意思決定': """
+        topics/byod-rpa-bpm-bpr topics/maximin-strategy it-passport/swot it-passport/project-risk-response
+    """,
+    'ITパスポート セキュリティ': """
+        topics/pki-certificate-authority topics/malware-prevention-recovery
+        topics/ransomware-backup fe/digital-signature
+    """,
 }
 
 

@@ -35,7 +35,9 @@ window.itzukanIpaEditions = {
           "EC2のゲストOSとその上のアプリは通常、利用者側が管理します。",
           "回線提供者がゲストOSを保守するわけではありません。",
           "ゲストOSの修正は利用者側の責任です。"
-        ]
+        ],
+        "topic": "AWSの責任共有モデル",
+        "url": "/materials/topics/aws-shared-responsibility/"
       },
       {
         "number": 3,
@@ -53,7 +55,9 @@ window.itzukanIpaEditions = {
           "リレーショナルデータベースのマネージドサービスです。",
           "S3はバケットにオブジェクトを入れ、キーで参照できます。",
           "DNSなどに使うサービスです。"
-        ]
+        ],
+        "topic": "S3・EBS・EFS",
+        "url": "/materials/topics/aws-storage-s3-ebs-efs/"
       },
       {
         "number": 4,
@@ -71,7 +75,9 @@ window.itzukanIpaEditions = {
           "AWS内の操作やAPI呼び出しを記録します。",
           "ドメイン名やDNSに関わるサービスです。",
           "AWS Budgetsで予算としきい値の通知を設定できます。"
-        ]
+        ],
+        "topic": "AWS料金管理",
+        "url": "/materials/topics/aws-budgets-cost-explorer/"
       },
       {
         "number": 5,
@@ -89,7 +95,9 @@ window.itzukanIpaEditions = {
           "障害の影響を分離できません。",
           "独立した障害範囲に配置を分散し、残ったゾーンでサービスを継続できるよう設計します。",
           "同じディスクの故障に備えられません。"
-        ]
+        ],
+        "topic": "リージョンとAZ",
+        "url": "/materials/topics/aws-region-az/"
       },
       {
         "number": 6,
@@ -125,7 +133,9 @@ window.itzukanIpaEditions = {
           "長期保存向けのストレージクラスです。",
           "コンテンツの配信サービスです。",
           "インスタンスの容量を調整する仕組みです。"
-        ]
+        ],
+        "topic": "CloudWatch・CloudTrail・AWS Config",
+        "url": "/materials/topics/aws-cloudwatch-cloudtrail-config/"
       },
       {
         "number": 8,
@@ -162,7 +172,9 @@ window.itzukanIpaEditions = {
           "予算に対する利用料などを監視する機能です。",
           "リソースの設定がいつ変わったかを調べる機能です。"
         ],
-        "reference": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/US_AlarmAtThresholdEC2.html"
+        "reference": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/US_AlarmAtThresholdEC2.html",
+        "topic": "CloudWatch・CloudTrail・AWS Config",
+        "url": "/materials/topics/aws-cloudwatch-cloudtrail-config/"
       },
       {
         "number": 10,
@@ -200,7 +212,9 @@ window.itzukanIpaEditions = {
           "EBSはブロックストレージです。EBSボリュームだけではNFS共有を提供しません。",
           "DynamoDBはキー・バリューやドキュメントを保存するデータベースです。NFSの共有領域にはなりません。"
         ],
-        "reference": "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+        "reference": "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
+        "topic": "S3・EBS・EFS",
+        "url": "/materials/topics/aws-storage-s3-ebs-efs/"
       },
       {
         "number": 12,
@@ -219,7 +233,9 @@ window.itzukanIpaEditions = {
           "対象期間を選び、サービス別にグループ化して、費用の推移と増加したサービスを確認できます。",
           "リソースへのAPI操作を調べる機能です。請求額の推移はコストと使用状況レポートで調べます。"
         ],
-        "reference": "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+        "reference": "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html",
+        "topic": "AWS料金管理",
+        "url": "/materials/topics/aws-budgets-cost-explorer/"
       },
       {
         "number": 13,
@@ -295,7 +311,9 @@ window.itzukanIpaEditions = {
           "利用組織が実行ロールを設定し、関数の処理に必要なオブジェクトへのアクセスだけを許可します。",
           "同じS3でも、必要な権限は関数の用途に応じて異なります。AWSが一律に付与する権限ではありません。"
         ],
-        "reference": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html"
+        "reference": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html",
+        "topic": "AWSの責任共有モデル",
+        "url": "/materials/topics/aws-shared-responsibility/"
       },
       {
         "number": 17,
@@ -352,7 +370,9 @@ window.itzukanIpaEditions = {
           "記録対象の構成変更を追跡できます。記録していた期間について、過去に許可されていた通信のルールを確認できます。",
           "予算と実績の比較や通知に使います。リソース設定の履歴を記録する機能ではありません。"
         ],
-        "reference": "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+        "reference": "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
+        "topic": "CloudWatch・CloudTrail・AWS Config",
+        "url": "/materials/topics/aws-cloudwatch-cloudtrail-config/"
       },
       {
         "number": 20,
@@ -1150,7 +1170,9 @@ window.itzukanIpaEditions = {
           "EC2にアタッチできる永続的なブロックストレージを提供します。",
           "コンテンツを利用者の近くから配信するCDNです。"
         ],
-        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html"
+        "reference": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html",
+        "topic": "S3・EBS・EFS",
+        "url": "/materials/topics/aws-storage-s3-ebs-efs/"
       },
       {
         "number": 62,
@@ -1777,7 +1799,9 @@ window.itzukanIpaEditions = {
           "機械学習で通常の支出パターンからのずれを検出します。請求データの処理後に評価するため、即時通知とは限りません。",
           "複数アカウントの請求をまとめる機能です。"
         ],
-        "reference": "https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html"
+        "reference": "https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html",
+        "topic": "AWS料金管理",
+        "url": "/materials/topics/aws-budgets-cost-explorer/"
       },
       {
         "number": 95,
@@ -1815,7 +1839,9 @@ window.itzukanIpaEditions = {
           "予測は110%です。120%では予算を超える見込みでも通知が遅れます。",
           "予測額を予算と比較します。実績が650ドルでも、予測が1,000ドルを超えれば通知の対象です。"
         ],
-        "reference": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+        "reference": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html",
+        "topic": "AWS料金管理",
+        "url": "/materials/topics/aws-budgets-cost-explorer/"
       },
       {
         "number": 97,
@@ -2043,7 +2069,9 @@ window.itzukanIpaEditions = {
           "普段と異なる支出を検出する機能で、来月の見積もりが目的ではありません。",
           "過去の実績から将来の費用を予測します。予測区間は確定した請求額ではありません。"
         ],
-        "reference": "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-forecast.html"
+        "reference": "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-forecast.html",
+        "topic": "AWS料金管理",
+        "url": "/materials/topics/aws-budgets-cost-explorer/"
       },
       {
         "number": 109,
@@ -2385,7 +2413,9 @@ window.itzukanIpaEditions = {
           "期間とイベントの種類に制限があります。",
           "操作記録はファイルのバックアップとは異なります。"
         ],
-        "reference": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html"
+        "reference": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html",
+        "topic": "CloudWatch・CloudTrail・AWS Config",
+        "url": "/materials/topics/aws-cloudwatch-cloudtrail-config/"
       },
       {
         "number": 127,
@@ -2404,7 +2434,9 @@ window.itzukanIpaEditions = {
           "請求明細は費用を示します。",
           "アプリ内のエラーを記録するものです。"
         ],
-        "reference": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-management-events-with-cloudtrail.html"
+        "reference": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-management-events-with-cloudtrail.html",
+        "topic": "CloudWatch・CloudTrail・AWS Config",
+        "url": "/materials/topics/aws-cloudwatch-cloudtrail-config/"
       },
       {
         "number": 128,
@@ -2423,7 +2455,9 @@ window.itzukanIpaEditions = {
           "オブジェクトの取得はデータ操作です。データイベントの記録には追加料金がかかる場合があります。",
           "バケットの設定変更とオブジェクト取得は別の種類です。"
         ],
-        "reference": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html"
+        "reference": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html",
+        "topic": "CloudWatch・CloudTrail・AWS Config",
+        "url": "/materials/topics/aws-cloudwatch-cloudtrail-config/"
       },
       {
         "number": 129,

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+<head><script>(function(){var m=document.cookie.match(/(?:^|;\s*)itzukan_theme_hint=(dark|light)(?:;|$)/);var t=m&&m[1];if(!t)try{t=localStorage.getItem('itzukan-display-theme-hint-v1')||localStorage.getItem('itzukan-guest-display-theme');}catch(e){}if(t==='light'||t==='dark')document.documentElement.dataset.displayTheme=t;})();</script><style>:root[data-display-theme="light"]{background:#f6f8fc;color-scheme:light}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AWS BudgetsとCost Explorerの違い｜料金を見積もる・調べる・知らせる | IT図鑑</title>
+  <meta name="description" content="来月の料金が心配なとき、見積もり、実績の分析、予算超過通知を使い分けます。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/topics/aws-budgets-cost-explorer/">
+  <link rel="stylesheet" href="/assets/dojo-review-lessons.css?v=1">
+  <script defer src="/assets/dojo-review-lessons.js?v=1"></script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/topic-lessons.css">
+  <script defer src="/assets/analytics.js?v=dojo-review-1"></script>
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+  <link rel="stylesheet" href="/assets/related-materials.css">
+<link rel="stylesheet" href="/assets/materials-header.css?v=12"><script defer src="/assets/materials-header.js?v=11"></script><script defer src="/assets/material-pin-sync.js?v=15"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/topics/#cloud">テーマ別の教材</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="topic-aws-budgets-cost-explorer" data-dojo-review-lesson="topic-aws-budgets-cost-explorer">
+    <p class="topic">クラウド・AWS｜試験対策・無料図解</p>
+    <h1>AWS BudgetsとCost Explorerの違い｜料金を見積もる・調べる・知らせる</h1>
+    <p class="lead">来月の料金が心配なとき、見積もり、実績の分析、予算超過通知を使い分けます。</p>
+    <section class="panel" aria-labelledby="point-title">
+      <h2 id="point-title">💡 問題を解くときの判断ポイント</h2>
+      <p class="callout"><strong>見積もり＝Pricing Calculator、実績や予測の分析＝Cost Explorer、予算と閾値による通知＝Budgets。異常な支出パターンの検出はCost Anomaly Detection。</strong></p>
+      <div class="dojo-review-table"><table class="swot"><thead><tr><th scope="col">やりたいこと</th><th scope="col">サービス</th><th scope="col">例</th></tr></thead><tbody><tr><th scope="row">作る前に見積もる</th><td data-label="サービス">AWS Pricing Calculator</td><td data-label="例">EC2などの想定利用量から概算</td></tr><tr><th scope="row">費用の増えた原因を調べる</th><td data-label="サービス">AWS Cost Explorer</td><td data-label="例">EC2とS3の月別実績を比較</td></tr><tr><th scope="row">予算に達しそうと知らせる</th><td data-label="サービス">AWS Budgets</td><td data-label="例">実績または予測が予算閾値を超えたら通知</td></tr><tr><th scope="row">いつもと違う費用を検知</th><td data-label="サービス">AWS Cost Anomaly Detection</td><td data-label="例">普段と大きく異なる支出の増加</td></tr></tbody></table></div>
+      <p class="note">Budgetsの通知は自動で利用を止めることを保証しません。予算アクションは別に設定し、必要な権限や承認を考えます。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">理解できたか、別の問題で確認</h2>
+      <p>道場の問題を丸暗記せず、考え方を別の状況に当てはめましょう。</p>
+      <form class="quiz" data-answer="2" data-correct="Budgetsで実績が予算の80%に達する閾値を設定できます。" data-retry="図の判断ポイントを見直して、もう一度考えてみましょう。"><fieldset><legend>今月の予算を3万円に決め、実績が2万4千円に達したらメール通知を受けたい。どれを使う？</legend><label><input type="radio" name="answer" value="1" required>AWS Cost Explorerだけ</label><label><input type="radio" name="answer" value="2" required>AWS Budgets</label><label><input type="radio" name="answer" value="3" required>AWS Config</label></fieldset><button type="submit">答えを確認</button><output aria-live="polite"></output></form>
+    </section>
+    <section class="panel" aria-labelledby="retry-title">
+      <h2 id="retry-title">もう一度、道場で解こう</h2>
+      <p>途中の問題がある場合は「続きから」を選べます。AWS試験の問題はIT図鑑オリジナルの模擬問題です。</p>
+      <ul class="dojo-review-return-list"><li><a class="dojo-review-return" data-review-exam="aws-cloud-practitioner" href="/materials/aws-cloud-practitioner/practice/">AWS CLF-C02 模擬問題へ戻る →</a></li><li><a class="dojo-review-return" data-review-exam="aws-solutions-architect-associate" href="/materials/aws-solutions-architect-associate/practice/">AWS SAA-C03 模擬問題へ戻る →</a></li></ul>
+    </section>
+    <section class="panel" aria-labelledby="source-title"><h2 id="source-title">参考資料</h2><ul><li><a href="https://docs.aws.amazon.com/cost-management/latest/userguide/billing-security-logging.html">AWS公式資料 1</a></li><li><a href="https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html">AWS公式資料 2</a></li></ul></section>
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/topics/aws-cloudwatch-cloudtrail-config/" data-analytics-event="material_click" data-material-id="topic-aws-cloudwatch-cloudtrail-config" data-click-location="related_lessons">
+            <strong>CloudWatch・CloudTrail・AWS Configの違い</strong>
+            <span>サーバーが遅い。誰か設定を変えた？ 以前の設定は何だった？ 3つの疑問は異なる情報を見ます。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/topics/aws-storage-s3-ebs-efs/" data-analytics-event="material_click" data-material-id="topic-aws-storage-s3-ebs-efs" data-click-location="related_lessons">
+            <strong>S3・EBS・EFSの違い｜AWSストレージの選び方</strong>
+            <span>写真をキーで取り出す、EC2のディスクを増やす、複数のLinuxサーバーで同じフォルダーを共有する。この3つは別の保存方法が向いています。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/topics/aws-region-az/" data-analytics-event="material_click" data-material-id="topic-aws-region-az" data-click-location="related_lessons">
+            <strong>AWSのリージョンとAZの違い｜障害に備える構成</strong>
+            <span>同じAZにサーバーをまとめると、そのAZの障害で全て影響を受ける可能性があります。障害の範囲を分けて対策を考えます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+<footer class="materials-footer">
+  <nav aria-label="フッターメニュー">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/practice/">IT資格道場</a>
+    <a href="/materials/all/">全教材</a>
+    <a href="https://premium.itzukan.com/">有料教材</a>
+    <a href="https://www.instagram.com/itzukan/">Instagram</a>
+    <a href="https://www.youtube.com/@itzukan">YouTube</a>
+  </nav>
+  <strong id="sister-sites">姉妹サイト</strong>
+  <nav aria-labelledby="sister-sites">
+    <a href="https://nazejinrui.github.io/">なぜ人類：歴史を地図と絵本で読む</a>
+  </nav>
+  <nav aria-label="プライバシー"><a href="/privacy.html">プライバシーポリシー</a></nav>
+  <small>© IT図鑑</small>
+  <link rel="stylesheet" href="/assets/analytics-preferences.css?v=1">
+  <script defer src="/assets/analytics-preferences.js?v=1"></script>
+</footer>
+</body>
+</html>

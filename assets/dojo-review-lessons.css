@@ -1,0 +1,24 @@
+/* Scoped review diagrams, consistent with the lesson theme. */
+.dojo-review-table { max-width:100%; overflow-x:auto; }
+.dojo-review-table table { width:100%; table-layout:fixed; overflow-wrap:anywhere; }
+.dojo-review-table th,.dojo-review-table td { vertical-align:top; line-height:1.55; }
+.dojo-review-return-list { padding:0; list-style:none; display:grid; gap:12px; }
+.dojo-review-return-list a { display:block; border:1px solid var(--display-border,#486986); border-radius:8px; padding:14px; text-align:center; font-weight:bold; background:var(--display-raised,#203550); color:var(--display-link,#a6eafa); }
+@media(max-width:550px){
+  .dojo-review-table table:not(.number-table) thead { position:absolute; width:1px;height:1px; overflow:hidden; clip-path:inset(50%); }
+  .dojo-review-table table:not(.number-table) :is(tbody,tr,th,td) { display:block; width:auto; }
+  .dojo-review-table table:not(.number-table) tr { margin:0 0 12px; border:1px solid var(--display-border,#486986); border-radius:8px; overflow:hidden; }
+  .dojo-review-table table:not(.number-table) td::before { content:attr(data-label); display:block; font-size:.82em; font-weight:bold; opacity:.85; }
+  .dojo-review-table table.number-table :is(td,th) { padding:7px 3px; font-size:.8rem; }
+}
+.review-region { margin:18px 0;padding:14px;border:1px solid var(--display-border,#486986);border-radius:12px; }
+.review-region figcaption { font-weight:700;margin-bottom:12px;text-align:center; }
+.review-az-grid,.review-storage-grid { display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr)); }
+.review-storage-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.review-zone,.review-storage-grid > div { padding:10px;border:1px solid var(--display-border,#486986);border-radius:8px;display:grid;gap:8px;text-align:center;overflow-wrap:anywhere; }
+.review-zone-fail { border-color:#e26a6a; }
+.review-zone-ok { border-color:#37b78b; }
+.review-node { padding:10px 5px;border:1px dashed var(--display-border,#486986);border-radius:5px;background:var(--display-raised,#203550); }
+.review-flow { margin-bottom:0;text-align:center;font-weight:bold; }
+.review-storage-grid b { font-size:.85rem; }
+@media(max-width:550px){.review-storage-grid{grid-template-columns:1fr}.review-zone{font-size:.88rem}}

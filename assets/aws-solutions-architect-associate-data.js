@@ -35,7 +35,9 @@ window.itzukanIpaEditions = {
         ],
         "correct": 2,
         "number": 2,
-        "category": "弾力性に優れたアーキテクチャ"
+        "category": "弾力性に優れたアーキテクチャ",
+        "topic": "リージョンとAZ",
+        "url": "/materials/topics/aws-region-az/"
       },
       {
         "prompt": "画像生成の依頼が昼に集中する。受け付けをすぐ返し、処理側が自分の速度で仕事を取り出せるようにするには？",
@@ -1596,7 +1598,9 @@ window.itzukanIpaEditions = {
         ],
         "reference": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-best-practices.html",
         "number": 84,
-        "category": "コストを最適化したアーキテクチャ"
+        "category": "コストを最適化したアーキテクチャ",
+        "topic": "AWS料金管理",
+        "url": "/materials/topics/aws-budgets-cost-explorer/"
       },
       {
         "prompt": "S3に3年分の設計資料がある。別リージョンへのレプリケーションを有効にすると、新しく保存した資料は複製されたが、設定より前の資料は複製先にない。既存のルールと同じ範囲で古い資料も複製し、結果をレポートで確認するには？",
