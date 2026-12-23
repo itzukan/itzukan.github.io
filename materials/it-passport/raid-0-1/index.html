@@ -3,8 +3,8 @@
 <head><script>(function(){var m=document.cookie.match(/(?:^|;\s*)itzukan_theme_hint=(dark|light)(?:;|$)/);var t=m&&m[1];if(!t)try{t=localStorage.getItem('itzukan-display-theme-hint-v1')||localStorage.getItem('itzukan-guest-display-theme');}catch(e){}if(t==='light'||t==='dark')document.documentElement.dataset.displayTheme=t;})();</script><style>:root[data-display-theme="light"]{background:#f6f8fc;color-scheme:light}</style>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RAID 0とRAID 1の違いとは？｜ITパスポート | IT図鑑</title>
-  <meta name="description" content="RAID 0とRAID 1の違いを図解。RAID 0はストライピングで速度向上、RAID 1はミラーリングで1台の故障に備えます。バックアップとの違いも確認問題で学べます。">
+  <title>RAID 0・RAID 1・RAID 5の違いとは？｜ITパスポート | IT図鑑</title>
+  <meta name="description" content="RAID 0とRAID 1の違いを図解。RAID 0はストライピングで速度向上、RAID 1はミラーリングで1台の故障に備えます。RAID 5の実効容量の計算とバックアップとの違いも学べます。">
   <link rel="canonical" href="https://free.itzukan.com/materials/it-passport/raid-0-1/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/it-passport-lesson.css">
@@ -14,18 +14,20 @@
   <script defer src="/assets/materials-header.js?v=11"></script>
   <script defer src="/assets/material-pin-sync.js?v=15"></script>
   <script defer src="/assets/materials-search.js?v=8"></script>
-  <script defer src="/assets/analytics.js?v=privacy-banner-1"></script>
+  <script defer src="/assets/analytics.js?v=dojo-review-1"></script>
   <script defer src="/assets/it-passport-quiz.js"></script>
   <script defer src="/assets/material-feedback.js"></script>
+  <link rel="stylesheet" href="/assets/dojo-review-lessons.css?v=1">
+  <script defer src="/assets/dojo-review-lessons.js?v=1"></script>
 </head>
 <body>
   <header data-library-header class="wrap">
     <a href="/materials/">IT図鑑トップ</a>
     <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
   </header>
-  <main class="wrap" data-feedback-material="it-passport-raid-0-1">
+  <main class="wrap" data-feedback-material="it-passport-raid-0-1" data-dojo-review-lesson="it-passport-raid-0-1">
     <p class="topic">ITパスポート入門・テクノロジ系</p>
-    <h1>RAID 0とRAID 1の違いとは？</h1>
+    <h1>RAID 0・RAID 1・RAID 5の違いとは？</h1>
     <p class="lead">RAID（レイド）は、複数のディスクをまとめて使う仕組みです。RAID 0（ストライピング）はデータを分散して速度向上を図り、RAID 1（ミラーリング）は同じデータを複製して1台の故障に備えます。写真を2台に置く例で、片方が壊れたときに何が残るかを比べましょう。</p>
     <section class="panel" aria-labelledby="disks-title">
       <h2 id="disks-title">同じデータ A・B・C・D を2台に置く</h2>
@@ -47,6 +49,11 @@
         <li><span aria-hidden="true">🗑️</span><div><strong>② 写真を誤って削除する</strong><small>削除が2台に反映される。</small></div></li>
         <li><span aria-hidden="true">📦</span><div><strong>③ 別のバックアップから復元</strong><small>削除前の写真が別に残っていれば、そこから取り戻せる。</small></div></li>
       </ol>
+    </section>
+    <section class="panel" aria-labelledby="raid5-title">
+      <h2 id="raid5-title">💡 RAID 5の実効容量は？</h2>
+      <p class="callout"><strong>容量が同じディスクN台なら、実効容量は（N−1）×1台の容量（N≧3）。パリティで1台の故障に備える。</strong></p>
+      <p>例：2TBのディスク4台。各ストライプにデータ3ブロックと、欠けたデータを復元できるパリティ1ブロックを置きます。パリティの置き場所は分散します。</p><div class="dojo-review-table"><table class="swot number-table"><thead><tr><th scope="col">ストライプ</th><th scope="col">ディスク1</th><th scope="col">ディスク2</th><th scope="col">ディスク3</th><th scope="col">ディスク4</th></tr></thead><tbody><tr><th scope="row">1</th><td>A</td><td>B</td><td>C</td><td>P1</td></tr><tr><th scope="row">2</th><td>D</td><td>E</td><td>P2</td><td>F</td></tr><tr><th scope="row">3</th><td>G</td><td>P3</td><td>H</td><td>I</td></tr><tr><th scope="row">4</th><td>P4</td><td>J</td><td>K</td><td>L</td></tr></tbody></table></div><p class="note">Pはパリティ。1台分に相当する情報が複数ディスクに分散します。実効容量は（4−1）×2TB＝6TB（形式化や管理領域を除く概算）。2台の同時故障には耐えられません。RAIDはバックアップの代わりになりません。</p>
     </section>
     <section class="panel" aria-labelledby="quiz-title">
       <h2 id="quiz-title">確認問題</h2>
@@ -80,11 +87,13 @@
         <button type="submit">答えを確認</button>
         <output aria-live="polite"></output>
       </form>
+<form class="quiz" data-answer="2" data-correct="1台分に相当する容量をパリティに使うため（5−1）×2TB＝8TBです。" data-retry="図の判断ポイントを見直して、もう一度考えてみましょう。"><fieldset><legend>同じ容量2TBのHDDを5台使いRAID 5を構成したときの実効容量は？</legend><label><input type="radio" name="answer" value="1" required>10TB</label><label><input type="radio" name="answer" value="2" required>8TB</label><label><input type="radio" name="answer" value="3" required>4TB</label></fieldset><button type="submit">答えを確認</button><output aria-live="polite"></output></form>
     </section>
-    <p class="next-lesson"><a href="/materials/it-passport/practice/#setup-title" data-analytics-event="material_click" data-material-id="it-passport-dojo" data-click-location="lesson_end" data-learning-route="it-passport">ITパスポート道場で問題を解く →</a></p>
+    <p class="next-lesson"><a class="dojo-review-return" data-review-exam="it-passport" href="/materials/it-passport/practice/#setup-title" data-analytics-event="material_click" data-material-id="it-passport-dojo" data-click-location="lesson_end" data-learning-route="it-passport">ITパスポート道場で問題を解く →</a></p>
     <p class="next-lesson"><a href="/materials/categories/#it-passport">ITパスポートの教材一覧へ</a></p>
 
     <p class="next-lesson"><a href="/materials/fe/practice/#setup-title" data-analytics-event="material_click" data-material-id="fe-dojo" data-click-location="lesson_end">基本情報道場 科目Aで問題を解く →</a></p>
+    <section class="panel"><h2>参考資料</h2><p><a href="https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2024r06_ip_qs.pdf">IPA 令和6年度 ITパスポート公開問題（問69）</a></p></section>
     <!-- related-materials:start -->
     <section class="related-materials" aria-labelledby="related-title">
       <h2 id="related-title">関連教材</h2>

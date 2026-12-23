@@ -480,9 +480,54 @@
     "searchText": "● 無料図解＋確認問題 ウォーターフォールとアジャイルの違い 社内備品の予約アプリを例に、工程を順に進めるウォーターフォールと、短い単位で作って改善するアジャイルを図解します。 ITパスポート マネジメント系 教材を見る ウォーターフォールとアジャイルの違い 同じ予約アプリを、2つの進め方で作る ウォーターフォールモデル アジャイル開発 途中で「空き時間を一覧で見たい」と言われたら？ 確認問題 ウォーターフォール アジャイル agile waterfall スクラム スプリント 開発プロセス 開発モデル"
   },
   {
+    "path": "/materials/topics/aws-shared-responsibility/",
+    "title": "AWSの責任共有モデルとは？ EC2とS3で誰が守るか",
+    "searchText": "● 無料図解＋確認問題 AWSの責任共有モデルとは？ EC2とS3で誰が守るか EC2でOSを更新するのは誰？ S3の公開設定は誰が決める？ サービスによって利用者の責任範囲が変わります。 クラウド・AWS 教材を見る AWSの責任共有モデルとは？ EC2とS3で誰が守るか 💡 問題を解くときの判断ポイント 理解できたか、別の問題で確認 もう一度、道場で解こう 参考資料 AWS 責任共有モデル EC2 S3 ゲストOS パッチ IAM"
+  },
+  {
+    "path": "/materials/topics/aws-region-az/",
+    "title": "AWSのリージョンとAZの違い｜障害に備える構成",
+    "searchText": "● 無料図解＋確認問題 AWSのリージョンとAZの違い｜障害に備える構成 同じAZにサーバーをまとめると、そのAZの障害で全て影響を受ける可能性があります。障害の範囲を分けて対策を考えます。 クラウド・AWS 教材を見る AWSのリージョンとAZの違い｜障害に備える構成 💡 問題を解くときの判断ポイント 理解できたか、別の問題で確認 もう一度、道場で解こう 参考資料 AWS AZ Availability Zone リージョン 可用性 マルチAZ RDS"
+  },
+  {
+    "path": "/materials/topics/aws-storage-s3-ebs-efs/",
+    "title": "S3・EBS・EFSの違い｜AWSストレージの選び方",
+    "searchText": "● 無料図解＋確認問題 S3・EBS・EFSの違い｜AWSストレージの選び方 写真をキーで取り出す、EC2のディスクを増やす、複数のLinuxサーバーで同じフォルダーを共有する。この3つは別の保存方法が向いています。 クラウド・AWS 教材を見る S3・EBS・EFSの違い｜AWSストレージの選び方 💡 問題を解くときの判断ポイント 理解できたか、別の問題で確認 もう一度、道場で解こう 参考資料 AWS S3 EBS EFS オブジェクト ブロック ファイル ストレージ NFS"
+  },
+  {
+    "path": "/materials/topics/aws-cloudwatch-cloudtrail-config/",
+    "title": "CloudWatch・CloudTrail・AWS Configの違い",
+    "searchText": "● 無料図解＋確認問題 CloudWatch・CloudTrail・AWS Configの違い サーバーが遅い。誰か設定を変えた？ 以前の設定は何だった？ 3つの疑問は異なる情報を見ます。 クラウド・AWS 教材を見る CloudWatch・CloudTrail・AWS Configの違い 💡 問題を解くときの判断ポイント 理解できたか、別の問題で確認 もう一度、道場で解こう 参考資料 CloudWatch CloudTrail AWS Config ログ 監視 操作履歴 構成履歴"
+  },
+  {
+    "path": "/materials/topics/aws-budgets-cost-explorer/",
+    "title": "AWS BudgetsとCost Explorerの違い｜料金を見積もる・調べる・知らせる",
+    "searchText": "● 無料図解＋確認問題 AWS BudgetsとCost Explorerの違い｜料金を見積もる・調べる・知らせる 来月の料金が心配なとき、見積もり、実績の分析、予算超過通知を使い分けます。 クラウド・AWS 教材を見る AWS BudgetsとCost Explorerの違い｜料金を見積もる・調べる・知らせる 💡 問題を解くときの判断ポイント 理解できたか、別の問題で確認 もう一度、道場で解こう 参考資料 AWS Budgets Cost Explorer Pricing Calculator Cost Anomaly Detection 予算 費用"
+  },
+  {
+    "path": "/materials/topics/byod-rpa-bpm-bpr/",
+    "title": "BYODとは？ RPA・BPM・BPRとの違い",
+    "searchText": "● 無料図解＋確認問題 BYODとは？ RPA・BPM・BPRとの違い 職場のIT活用でも、端末の持ち込み、自動化、継続改善、業務の抜本改革は別の考え方です。 ITパスポート 教材を見る BYODとは？ RPA・BPM・BPRとの違い 💡 問題を解くときの判断ポイント 理解できたか、別の問題で確認 もう一度、道場で解こう 参考資料 BYOD RPA BPM BPR 私物端末 業務改革"
+  },
+  {
+    "path": "/materials/topics/maximin-strategy/",
+    "title": "マクシミン戦略とは？ 最悪の利益を比べて選ぶ",
+    "searchText": "● 無料図解＋確認問題 マクシミン戦略とは？ 最悪の利益を比べて選ぶ 新商品AとB。売れた場合はAの利益が大きいけれど、不調なら大きく損をします。最も悪い結果を比較して選ぶ方法を図で確認します。 ITパスポート 教材を見る マクシミン戦略とは？ 最悪の利益を比べて選ぶ 💡 問題を解くときの判断ポイント 理解できたか、別の問題で確認 もう一度、道場で解こう 参考資料 マクシミン maximin 意思決定 利益 最悪 最大 最小"
+  },
+  {
+    "path": "/materials/topics/pki-certificate-authority/",
+    "title": "PKIと認証局（CA）とは？ 公開鍵証明書の役割",
+    "searchText": "● 無料図解＋確認問題 PKIと認証局（CA）とは？ 公開鍵証明書の役割 公開鍵が本当に接続先のものか、どう確認する？ 公開鍵と所有者を結びつける証明書、発行する認証局、検証する利用者の役割を分けます。 ITパスポート 教材を見る PKIと認証局（CA）とは？ 公開鍵証明書の役割 💡 問題を解くときの判断ポイント 理解できたか、別の問題で確認 もう一度、道場で解こう 参考資料 PKI CA 認証局 証明書 公開鍵 デジタル署名 TLS"
+  },
+  {
+    "path": "/materials/topics/malware-prevention-recovery/",
+    "title": "マルウェア感染対策とは？ 感染予防と復旧を分ける",
+    "searchText": "● 無料図解＋確認問題 マルウェア感染対策とは？ 感染予防と復旧を分ける 職場PCがマルウェアに感染する前にできることと、感染した後にデータを取り戻す方法は違います。 ITパスポート 教材を見る マルウェア感染対策とは？ 感染予防と復旧を分ける 💡 問題を解くときの判断ポイント 理解できたか、別の問題で確認 もう一度、道場で解こう 参考資料 マルウェア ランサムウェア ウイルス パッチ バックアップ セキュリティ"
+  },
+  {
     "path": "/materials/it-passport/raid-0-1/",
-    "title": "RAID 0とRAID 1の違いとは？",
-    "searchText": "● 無料図解＋確認問題 RAID 0とRAID 1の違いとは？ 2台のディスクにデータを分けるRAID 0と、同じデータを置くRAID 1を比較。故障時と削除時の違いも確認できます。 ITパスポート テクノロジ系 教材を見る RAID 0とRAID 1の違いとは？ 同じデータ A・B・C・D を2台に置く 誤って削除したとき、別のコピーはある？ 確認問題 RAID0 RAID1 RAID 0 RAID 1 ストライピング ミラーリング ディスク 冗長化 バックアップ"
+    "title": "RAID 0・RAID 1・RAID 5の違いとは？",
+    "searchText": "● 無料図解＋確認問題 RAID 0・RAID 1・RAID 5の違いとは？ 2台のディスクにデータを分けるRAID 0と、同じデータを置くRAID 1を比較。RAID 5の実効容量計算と、バックアップとの違いも確認できます。 ITパスポート テクノロジ系 教材を見る RAID 0・RAID 1・RAID 5の違いとは？ 同じデータ A・B・C・D を2台に置く 誤って削除したとき、別のコピーはある？ 💡 RAID 5の実効容量は？ 確認問題 参考資料 RAID0 RAID1 RAID5 RAID 0 RAID 1 RAID 5 実効容量 パリティ ストライピング ミラーリング ディスク 冗長化 バックアップ"
   },
   {
     "path": "/materials/it-passport/bcp/",

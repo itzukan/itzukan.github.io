@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+<head><script>(function(){var m=document.cookie.match(/(?:^|;\s*)itzukan_theme_hint=(dark|light)(?:;|$)/);var t=m&&m[1];if(!t)try{t=localStorage.getItem('itzukan-display-theme-hint-v1')||localStorage.getItem('itzukan-guest-display-theme');}catch(e){}if(t==='light'||t==='dark')document.documentElement.dataset.displayTheme=t;})();</script><style>:root[data-display-theme="light"]{background:#f6f8fc;color-scheme:light}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PKIと認証局（CA）とは？ 公開鍵証明書の役割 | IT図鑑</title>
+  <meta name="description" content="公開鍵が本当に接続先のものか、どう確認する？ 公開鍵と所有者を結びつける証明書、発行する認証局、検証する利用者の役割を分けます。">
+  <link rel="canonical" href="https://free.itzukan.com/materials/topics/pki-certificate-authority/">
+  <link rel="stylesheet" href="/assets/dojo-review-lessons.css?v=1">
+  <script defer src="/assets/dojo-review-lessons.js?v=1"></script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/it-passport-lesson.css">
+  <link rel="stylesheet" href="/assets/topic-lessons.css">
+  <script defer src="/assets/analytics.js?v=dojo-review-1"></script>
+  <script defer src="/assets/it-passport-quiz.js?v=2"></script>
+  <script defer src="/assets/material-feedback.js"></script>
+  <link rel="stylesheet" href="/assets/related-materials.css">
+<link rel="stylesheet" href="/assets/materials-header.css?v=12"><script defer src="/assets/materials-header.js?v=11"></script><script defer src="/assets/material-pin-sync.js?v=15"></script><script defer src="/assets/materials-search.js?v=8"></script></head>
+<body>
+  <header data-library-header class="wrap">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/categories/#it-passport">ITパスポートの教材</a>
+    <a class="lesson-search-link" href="/materials/#search-materials">教材を検索</a>
+  </header>
+  <main class="wrap" data-feedback-material="topic-pki-certificate-authority" data-dojo-review-lesson="topic-pki-certificate-authority">
+    <p class="topic">ITパスポート｜試験対策・無料図解</p>
+    <h1>PKIと認証局（CA）とは？ 公開鍵証明書の役割</h1>
+    <p class="lead">公開鍵が本当に接続先のものか、どう確認する？ 公開鍵と所有者を結びつける証明書、発行する認証局、検証する利用者の役割を分けます。</p>
+    <section class="panel" aria-labelledby="point-title">
+      <h2 id="point-title">💡 問題を解くときの判断ポイント</h2>
+      <p class="callout"><strong>認証局（CA）は公開鍵証明書の発行・失効などを担い、公開鍵と証明書の主体の対応を信頼して確認できるようにする。</strong></p>
+      <div class="dojo-review-table"><table class="swot"><thead><tr><th scope="col">登場するもの</th><th scope="col">すること</th><th scope="col">何がわかる</th></tr></thead><tbody><tr><th scope="row">証明書を申請する主体</th><td data-label="すること">自分の公開鍵等を提示</td><td data-label="何がわかる">本人性等は証明書種別の検証方法による</td></tr><tr><th scope="row">認証局（CA）</th><td data-label="すること">検証し公開鍵証明書に署名、発行</td><td data-label="何がわかる">公開鍵と主体の結び付きを示す</td></tr><tr><th scope="row">利用者・ブラウザー</th><td data-label="すること">信頼するCAからの連鎖、期限、接続先名等を検証</td><td data-label="何がわかる">証明書が適切か確認</td></tr></tbody></table></div>
+      <p class="note">認証局が利用者の秘密鍵を公開するわけではありません。証明書を使うだけでサイトの内容すべての正当性が保証されるわけでもありません。</p>
+    </section>
+    <section class="panel" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">理解できたか、別の問題で確認</h2>
+      <p>道場の問題を丸暗記せず、考え方を別の状況に当てはめましょう。</p>
+      <form class="quiz" data-answer="1" data-correct="認証局が公開鍵証明書を発行し、利用者は証明書の信頼性を検証します。" data-retry="図の判断ポイントを見直して、もう一度考えてみましょう。"><fieldset><legend>あるWebサイトの証明書について、認証局が果たす役割は？</legend><label><input type="radio" name="answer" value="1" required>公開鍵と主体の結び付きを署名によって示す</label><label><input type="radio" name="answer" value="2" required>秘密鍵をすべて公開する</label><label><input type="radio" name="answer" value="3" required>サイトの文章に誤りがないことを保証する</label></fieldset><button type="submit">答えを確認</button><output aria-live="polite"></output></form>
+    </section>
+    <section class="panel" aria-labelledby="retry-title">
+      <h2 id="retry-title">もう一度、道場で解こう</h2>
+      <p>途中の問題がある場合は「続きから」を選べます。AWS試験の問題はIT図鑑オリジナルの模擬問題です。</p>
+      <ul class="dojo-review-return-list"><li><a class="dojo-review-return" data-review-exam="it-passport" href="/materials/it-passport/practice/">ITパスポート 過去問へ戻る →</a></li></ul>
+    </section>
+    <section class="panel" aria-labelledby="source-title"><h2 id="source-title">参考資料</h2><p><a href="/materials/fe/digital-signature/">デジタル署名との違いを学ぶ →</a></p><ul><li><a href="https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2024r06_ip_qs.pdf">IPA公式資料 1</a></li><li><a href="https://www.ipa.go.jp/shiken/kubun/ip.html">IPA公式資料 2</a></li></ul></section>
+    <!-- related-materials:start -->
+    <section class="related-materials" aria-labelledby="related-title">
+      <h2 id="related-title">関連教材</h2>
+      <p class="related-swipe">横にスワイプして見る →</p>
+      <ul class="related-lessons">
+        <li>
+          <a href="/materials/topics/malware-prevention-recovery/" data-analytics-event="material_click" data-material-id="topic-malware-prevention-recovery" data-click-location="related_lessons">
+            <strong>マルウェア感染対策とは？ 感染予防と復旧を分ける</strong>
+            <span>職場PCがマルウェアに感染する前にできることと、感染した後にデータを取り戻す方法は違います。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/topics/ransomware-backup/" data-analytics-event="material_click" data-material-id="topic-ransomware-backup" data-click-location="related_lessons">
+            <strong>ランサムウェア対策のバックアップ</strong>
+            <span>売上表を例に、同期先にも壊れた状態が反映される場合と、切り離したバックアップから戻せる場合を図解します。</span>
+          </a>
+        </li>
+        <li>
+          <a href="/materials/fe/digital-signature/" data-analytics-event="material_click" data-material-id="fe-digital-signature" data-click-location="related_lessons">
+            <strong>デジタル署名で発行元と改変を確認する</strong>
+            <span>配布ファイルを例に、署名の作成に使う鍵と、受け取った人が検証に使う鍵を図で見比べます。</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- related-materials:end -->
+  </main>
+<footer class="materials-footer">
+  <nav aria-label="フッターメニュー">
+    <a href="/materials/">IT図鑑トップ</a>
+    <a href="/materials/practice/">IT資格道場</a>
+    <a href="/materials/all/">全教材</a>
+    <a href="https://premium.itzukan.com/">有料教材</a>
+    <a href="https://www.instagram.com/itzukan/">Instagram</a>
+    <a href="https://www.youtube.com/@itzukan">YouTube</a>
+  </nav>
+  <strong id="sister-sites">姉妹サイト</strong>
+  <nav aria-labelledby="sister-sites">
+    <a href="https://nazejinrui.github.io/">なぜ人類：歴史を地図と絵本で読む</a>
+  </nav>
+  <nav aria-label="プライバシー"><a href="/privacy.html">プライバシーポリシー</a></nav>
+  <small>© IT図鑑</small>
+  <link rel="stylesheet" href="/assets/analytics-preferences.css?v=1">
+  <script defer src="/assets/analytics-preferences.js?v=1"></script>
+</footer>
+</body>
+</html>
