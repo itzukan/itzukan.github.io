@@ -66,6 +66,12 @@
         const status = node.querySelector('[data-itz-analytics-status]');
         try {
           localStorage.setItem(keys[name],choice);
+          // Remove the pilot's local day markers on explicit withdrawal.
+          if (choice === 'denied' && (name === 'general' || name === 'dojo')) {
+            for (const exam of ['aws-cloud-practitioner', 'aws-solutions-architect-associate']) {
+              try { localStorage.removeItem('itzukan.dojo.answer-day.v1.' + exam); } catch {}
+            }
+          }
           failed = false;
         } catch {
           failed = true;

@@ -17,7 +17,8 @@
     });
     form.addEventListener('submit', event => {
       event.preventDefault();
-      const correct = new FormData(form).get('answer') === form.dataset.answer;
+      const selected = new FormData(form).get('answer');
+      const correct = selected === form.dataset.answer;
       const label = document.createElement('strong');
       label.textContent = correct ? '✓ 正解' : '✕ 不正解';
       const explanation = document.createElement('span');
@@ -25,6 +26,10 @@
         .replace(/^(?:[✓✔]\s*)?(?:正解|不正解|もう一度)[。！!]\s*/, '');
       result.dataset.gradeResult = correct ? 'correct' : 'incorrect';
       result.replaceChildren(label, explanation);
+      if (selected !== null && form.closest('#clf-sample-question') &&
+          form.querySelector('input[name=answer]:checked')?.value === selected) {
+        window.itzukanDojoJourney?.sampleAnswered();
+      }
     });
   }
 
