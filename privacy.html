@@ -9,7 +9,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/materials.css">
 <link rel="stylesheet" href="/assets/analytics-preferences.css?v=1">
-<script defer src="/assets/analytics-preferences.js?v=1"></script>
+<script defer src="/assets/analytics-preferences.js?v=dojo-journey-1"></script>
 <style>
 .itz-privacy { box-sizing: border-box; width: min(100% - 2rem, 53rem); margin: 2.5rem auto; overflow-wrap: anywhere }
 .itz-privacy h1 { font-size: clamp(1.5rem, 5vw, 2.35rem) }
@@ -37,7 +37,8 @@
     </div>
     <div data-itz-privacy-scope="dojo">
       <h3>資格道場（応用情報を除く）</h3>
-      <p>対象の演習ページの閲覧や、試験別の初回回答などを集計します。</p>
+      <p>対象の演習ページの閲覧や、試験別の初回回答などを集計します。AWS CLF-C02・SAA-C03では新しい演習の開始、初回回答、完了、途中再開、別日（日本時間）の回答を区別し、CLF-C02の冒頭の見本問題も開いた回数と回答操作を別に集計します。</p>
+      <p>別日の回答を集計するため、許可中に回答した最後の日付だけをブラウザーに保存します。この日付や問題番号・回答・正誤・氏名などをアクセス解析には送らず、許可しない設定にすると計測を停止します。</p>
       <div class="itz-consent-actions"><button type="button" data-itz-analytics-choice="granted">許可する</button><button type="button" data-itz-analytics-choice="denied">許可しない</button></div>
       <p data-itz-analytics-status role="status"></p>
     </div>

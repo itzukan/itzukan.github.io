@@ -123,9 +123,110 @@
     (!exam || !window.itzukanAnalyticsOptOut) && navigator.globalPrivacyControl !== true &&
     navigator.doNotTrack !== "1" && !markedQa));
   var initialized = false;
+
+  // Pilot on the two AWS public-round pages only. Keep the legacy
+  // dojo_first_answer metric (tab/exam) separate from this fresh-round funnel.
+  var journey = ['aws-cloud-practitioner', 'aws-solutions-architect-associate'].includes(exam)
+    ? createJourney() : null;
+  function createJourney() {
+    var visitSent = false;
+    var round = null;
+    var sampleOpen = false;
+    var sampleAnswer = false;
+    var dayKey = 'itzukan.dojo.answer-day.v1.' + exam;
+    var sample = exam === 'aws-cloud-practitioner' && document.getElementById('clf-sample');
+
+    function emit(event, mode) {
+      if (!initialized || !permitted()) return false;
+      try {
+        window.gtag('event', event, {
+          exam_id: exam, dojo_mode: mode,
+          page_location: clean.page_location, page_referrer: '', page_title: exam
+        });
+        return true;
+      } catch { return false; }
+    }
+
+    function visit() {
+      if (!visitSent) visitSent = emit('dojo_journey_visit', 'public');
+    }
+
+    function openedSample() {
+      if (sample?.open && !sampleOpen) sampleOpen = emit('dojo_sample_open', 'sample');
+    }
+
+    function answeredDay() {
+      if (!initialized || !permitted()) return;
+      // JST calendar date only, no ID, question history, score or answer.
+      // The date is a local de-duplication marker, never sent to GA4.
+      try {
+        var today = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+        var previous = localStorage.getItem(dayKey);
+        if (previous === today) return;
+        localStorage.setItem(dayKey, today);
+        if (emit('dojo_journey_active_day', 'public') &&
+            /^\d{4}-\d{2}-\d{2}$/.test(previous || '') && previous < today) {
+          emit('dojo_journey_return_answer', 'public');
+        }
+      } catch {} // Storage blocked: do not infer a return.
+    }
+
+    if (sample) sample.addEventListener('toggle', openedSample);
+    window.itzukanDojoJourney = {
+      start: function () {
+        round = null;
+        if (visitSent && emit('dojo_journey_start', 'public')) round = { first: false };
+      },
+      resumed: function () {
+        round = null;
+        if (visitSent) emit('dojo_journey_resume', 'public');
+      },
+      answered: function () {
+        if (round && !round.first) {
+          round.first = emit('dojo_journey_first_answer', 'public');
+        }
+        answeredDay();
+      },
+      complete: function () {
+        var finished = round;
+        round = null;
+        if (finished?.first) emit('dojo_journey_complete', 'public');
+      },
+      abandon: function () { round = null; },
+      sampleAnswered: function () {
+        if (!sample?.open || sampleAnswer) return;
+        openedSample();
+        if (sampleOpen) sampleAnswer = emit('dojo_sample_answer', 'sample');
+      }
+    };
+    return {
+      visit: visit,
+      suspend: function () {
+        round = null;
+        // Do not finish an observed round using actions after withdrawal.
+        sampleOpen = false;
+        sampleAnswer = false;
+        if (!markedQa && !window.itzukanAnalyticsOptOut) {
+          try {
+            if (globallyDenied() || localStorage.getItem(consentKey) === 'denied') {
+              localStorage.removeItem(dayKey);
+            }
+          } catch {}
+        }
+      }
+    };
+  }
+
   function sync() {
     window['ga-disable-G-J0PDHL2KZL'] = !permitted();
-    if (initialized || !permitted()) return;
+    if (!permitted()) {
+      journey?.suspend();
+      return;
+    }
+    if (initialized) {
+      journey?.visit();
+      return;
+    }
     initialized = true;
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
@@ -138,6 +239,7 @@
     script.async = true;
     script.src = 'https://www.googletagmanager.com/gtag/js?id=G-J0PDHL2KZL';
     document.head.appendChild(script);
+    journey?.visit();
   }
   window.addEventListener("itzukan:analytics-preferences", sync);
   window.addEventListener("storage", event => {

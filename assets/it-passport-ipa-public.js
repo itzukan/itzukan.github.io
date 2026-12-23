@@ -2813,6 +2813,7 @@ window.focusDojoQuestion = (heading, prompt) => {
     progressStatus.textContent = message;
     progressStatus.hidden = !message;
   }, () => {
+    window.itzukanDojoJourney?.abandon();
     run.hidden = true;
     settings.hidden = false;
     summary.hidden = true;
@@ -2831,6 +2832,7 @@ window.focusDojoQuestion = (heading, prompt) => {
     settings.hidden = true;
     summary.hidden = true;
     showQuestion();
+    window.itzukanDojoJourney?.resumed();
   });
 
   function showQuestion() {
@@ -2873,6 +2875,7 @@ window.focusDojoQuestion = (heading, prompt) => {
         answers.push(position);
         window.itzukanDojoAnswered?.();
         showAnswer(position, true);
+        window.itzukanDojoJourney?.answered();
         saveRound();
       });
       return button;
@@ -2937,8 +2940,10 @@ window.focusDojoQuestion = (heading, prompt) => {
     answers = [];
     settings.hidden = true;
     showQuestion();
+    window.itzukanDojoJourney?.start();
   });
   panel.querySelector('#ipa-exit').addEventListener('click', () => {
+    window.itzukanDojoJourney?.abandon();
     run.hidden = true;
     settings.hidden = false;
     start.focus();
@@ -2957,5 +2962,6 @@ window.focusDojoQuestion = (heading, prompt) => {
     summary.textContent = questions.length + '問完了　' + score + '問正解';
     summary.hidden = false;
     summary.focus();
+    window.itzukanDojoJourney?.complete();
   });
 })();
