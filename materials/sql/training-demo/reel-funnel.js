@@ -18,6 +18,7 @@
     ['sql_where_having', 'where_having'],
     ['sql_monthly_sales', 'monthly_sales'],
     ['sql_home', 'home'],
+    ['premium_catalog', 'catalog'],
   ]);
   const source = sources.get(query.get('from'));
   const storageKey = 'itzukan_sql_reel_trial';
@@ -82,7 +83,7 @@
       if (event.detail?.name === 'sql_demo_finished') track('trial_complete');
     });
     // Earlier funnels count only the completion offer for historical comparisons.
-    const trackedOffers = ['on_where', 'index_search_update'].includes(source) ? offers : [completionOffer];
+    const trackedOffers = ['on_where', 'index_search_update', 'catalog'].includes(source) ? offers : [completionOffer];
     for (const offer of trackedOffers) {
       offer.addEventListener('click', () => {
         if (permitted()) window.gtag('event', `${prefix}_paid_click`, {click_location: offer.dataset.clickLocation});
