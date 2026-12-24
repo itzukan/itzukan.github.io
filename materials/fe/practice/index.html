@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>基本情報技術者試験 科目Aの過去問道場｜無料・解説｜IT図鑑</title>
-  <meta name="description" content="基本情報技術者試験（FE）科目AのIPA公開問題を年度・分野別に5問から無料で練習。選択肢ごとの解説と、IT図鑑オリジナル問題も用意しています。">
+  <meta name="description" content="基本情報技術者試験（FE）科目AのIPA公開過去問を年度・分野別に5問から無料で練習。選択肢ごとの解説と、基数変換の見本問題で復習できます。">
   <link rel="canonical" href="https://free.itzukan.com/materials/fe/practice/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/it-passport-lesson.css">
@@ -29,7 +29,12 @@
   <main class="wrap">
     <a class="dojo-series-back" href="/materials/practice/"><span aria-hidden="true">←</span> IT資格道場へ戻る</a>
     <h1>基本情報 科目A</h1>
-    <p class="lead">基本情報技術者試験（FE）科目AのIPA公開過去問を年度・分野別に無料で練習できます。IT図鑑オリジナル問題も選べます。</p>
+    <nav class="subject-switch" aria-label="基本情報技術者試験の科目">
+      <a href="/materials/fe/practice/" aria-current="page">科目A</a>
+      <a href="/materials/fe-b/practice/">科目B・擬似言語</a>
+      <a href="/materials/fe-b-security/practice/">科目B・情報セキュリティ</a>
+    </nav>
+    <p class="lead">基本情報技術者試験（FE）の科目Aを、IPA公開過去問（令和5〜8年度）とIT図鑑のオリジナル問題で無料練習。年度・分野を選べます。</p>
     <details class="note ipa-system-update" style="margin:0 0 1rem; padding:.65rem .9rem; border:1px solid var(--display-border,#344a66); border-radius:.65rem; overflow-wrap:anywhere;">
       <summary style="cursor:pointer; font-weight:700;">試験日程・2027年度の制度変更（12/23更新）</summary>
       <p>2027年4月からの新制度を予定。2026年12月28日からCBTを一時休止。2027年1月15日から申込受付、1月19日から試験再開の予定です。1月の再開は4月の新制度開始とは別です。年内に申し込んだ受験は再開後の日程に変更できません。申込受付サイトも1月に変更予定のため、最新のIPA案内を確認してください。 科目Aは60問・90分、科目Bは20問・100分のままです。科目Aの分類と科目Bの出題範囲の表記は見直されますが、IPAは知識・技能の範囲自体に変更はないと説明しています。</p>
@@ -101,7 +106,7 @@
         <h2 id="ipa-title">IPA過去問で解く</h2>
         <div id="ipa-settings">
           <div class="actions"><button type="button" id="ipa-resume" hidden>続きから再開</button></div>
-          <p class="note">登録不要。問題文と選択肢はIPA公開問題を読みやすく言い換えています。中分類はIT図鑑による分類です。</p>
+          <p class="note">登録不要。公開過去問から80問（令和5〜8年度）を収録しています。各年度で公開された問題を利用しており、本試験の全出題を収録したものではありません。問題文・選択肢はIT図鑑による言い換え、中分類もIT図鑑による分類です。</p>
           <form id="ipa-options">
             <div class="ipa-filters">
               <label>年度<select id="ipa-year"><option value="all">すべての年度</option><option value="8" selected>令和8年度</option><option value="7">令和7年度</option><option value="6">令和6年度</option><option value="5">令和5年度</option></select></label>
@@ -113,6 +118,27 @@
             <p id="ipa-available" class="note" role="status"></p>
             <div class="actions"><button type="submit" id="ipa-start">過去問を始める</button></div>
           </form>
+          <details class="note" style="margin-top:1rem; overflow-wrap:anywhere;">
+            <summary><strong>解説の見本：令和5年度 科目A 問1（基数変換（16進数の小数））</strong></summary>
+            <p>16進数の小数 0.C を10進数に直すといくつですか？</p>
+            <ol>
+              <li>0.12</li>
+              <li>0.55</li>
+              <li>0.75</li>
+              <li>0.84</li>
+            </ol>
+            <details>
+              <summary>正解と選択肢別の解説を見る</summary>
+              <p><strong>正解：3（0.75）</strong>。Cは12です。小数第1位なので12×(1÷16)＝0.75です。</p>
+              <ul>
+                <li>1：Cが12を表す点は合っていますが、16進数の小数第1位は16分の1の位です。</li>
+                <li>2：Cの値12を16で割ると0.55にはなりません。</li>
+                <li>4：0.84は12÷16の計算結果と一致しません。</li>
+              </ul>
+              <p><a href="/materials/it-passport/base-conversion/">基数変換の図解で復習する</a></p>
+            </details>
+            <p>出典：IPA 令和5年度 科目A 問1（IT図鑑による言い換え・解説）。<a href="https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_a_qs.pdf#page=2">公式問題冊子</a> ・ <a href="https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_a_ans.pdf">公式解答例</a>。見本は演習の得点・進捗に含まれません。</p>
+          </details>
         </div>
         <p class="note" id="ipa-progress-status" role="status" hidden></p>
         <p id="ipa-summary" tabindex="-1" hidden></p>
