@@ -39,6 +39,46 @@
 <h1 id="remote-desktop-title">テレワークで使うリモートデスクトップとは？</h1>
 <p class="lead">リモートデスクトップは、自宅のPCから会社のPCを操作する仕組みです。アプリが動くのは会社のPCです。自宅のPCからキー入力やマウス操作を送ると、会社のPCから画面が届きます。VPNは社内ネットワークにつなぐための仕組みで、会社が許可した構成に応じて併用します。</p>
 <p class="remote-desktop-practice-intro"><a href="https://premium.itzukan.com/courses/vpn-troubleshooting/#sample" data-analytics-event="material_click" data-material-id="network-remote-desktop" data-click-location="remote_desktop_practice_intro">会社PCが開かないとき、どこで止まったか見分けられる？ → 無料で問題を1問試す</a></p>
+<section class="panel remote-access-comparison" aria-labelledby="remote-work-comparison-title">
+  <h2 id="remote-work-comparison-title">リモートワークとリモートデスクトップの違い</h2>
+  <p><strong>リモートワーク（テレワーク）は働き方</strong>、<strong>リモートデスクトップは遠くのPCを操作する技術</strong>です。リモートワークに必ずリモートデスクトップが必要なわけではありません。</p>
+  <figure>
+    <figcaption>同じ在宅勤務でも、アプリが動く場所が違う</figcaption>
+    <div class="remote-access-examples">
+      <section class="remote-access-case">
+        <h3>💻 自宅PCで仕事する</h3>
+        <div class="remote-access-flow">
+          <div class="remote-access-node"><strong>自宅PC</strong><small>ブラウザで会議・資料編集</small></div>
+          <span class="remote-access-arrow" aria-hidden="true">⇄</span>
+          <div class="remote-access-node"><strong>クラウド</strong><small>会議・資料のサービス</small></div>
+        </div>
+        <p>ブラウザで業務を進める例。会社PCを遠隔操作していなくても、リモートワークです。</p>
+      </section>
+      <section class="remote-access-case">
+        <h3>🖥️ 会社PCで仕事する</h3>
+        <div class="remote-access-flow">
+          <div class="remote-access-node"><strong>自宅PC</strong><small>画面を見て操作</small></div>
+          <span class="remote-access-arrow" aria-hidden="true">⇄</span>
+          <div class="remote-access-node"><strong>会社PC</strong><small>業務用アプリを実行</small></div>
+        </div>
+        <p>会社PCでしか使えない業務アプリを、自宅から操作する例。リモートデスクトップを使ったリモートワークです。</p>
+      </section>
+    </div>
+  </figure>
+  <h3>リモートデスクトップのメリット</h3>
+  <ul>
+    <li>会社PCに入っている業務用アプリを、許可された接続先からそのまま操作できる。</li>
+    <li>処理を行うのは接続先のPCなので、自宅PCに同じ業務アプリを用意しなくてもよい場合がある。</li>
+    <li>ファイルの持ち出しを制限できる構成もある。ただしクリップボードやドライブの共有設定次第では手元にコピーできるため、会社のルールが必要。</li>
+  </ul>
+  <h3>使うときの注意点</h3>
+  <ul>
+    <li>通信が不安定だと画面表示や操作が遅れたり、接続が切れたりすることがある。</li>
+    <li>接続先PCが利用可能な状態で、接続権限や許可されたネットワーク経路が必要。Windows Homeは標準機能のリモートデスクトップの接続先（ホスト）にはなれない。</li>
+    <li>リモート操作できること自体が安全を保証するわけではない。会社指定のVPNやゲートウェイなどの接続方法を使う。</li>
+  </ul>
+  <p class="note">参考：<a href="https://telework.mhlw.go.jp/telework/">厚生労働省 テレワーク総合ポータル</a>・<a href="https://learn.microsoft.com/ja-jp/windows-server/remote/remote-desktop-services/clients/remote-desktop-allow-access">Microsoft Learn リモートデスクトップの前提条件</a>・<a href="https://learn.microsoft.com/ja-jp/windows-server/remote/remote-desktop-services/remotepc/understanding-security-warnings">Microsoft Learn 接続時の共有設定と安全性</a></p>
+</section>
 <section class="panel remote-access-comparison" aria-labelledby="remote-access-comparison-title">
   <h2 id="remote-access-comparison-title">リモートアクセスとリモートデスクトップの違い</h2>
   <p><strong>リモートアクセス</strong>は、離れた場所から会社のPCやファイルなどを使うことです。<strong>リモートデスクトップ</strong>は、そのうち離れたPCの画面を見て操作する方法です。</p>
