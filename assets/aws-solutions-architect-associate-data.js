@@ -169,7 +169,9 @@ window.itzukanIpaEditions = {
           "復旧に使える期間は長くなりますが、通常時の読み取り負荷は分散しません。",
           "プライマリが両方を処理するため、負荷の集中が解消されません。"
         ],
-        "reference": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
+        "reference": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html",
+        "topic": "RDS Multi-AZとリードレプリカ",
+        "url": "/materials/topics/aws-region-az/"
       },
       {
         "number": 10,
@@ -1771,7 +1773,9 @@ window.itzukanIpaEditions = {
         ],
         "reference": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html",
         "number": 93,
-        "category": "高パフォーマンスなアーキテクチャ"
+        "category": "高パフォーマンスなアーキテクチャ",
+        "topic": "RDS Multi-AZとリードレプリカ",
+        "url": "/materials/topics/aws-region-az/"
       },
       {
         "prompt": "アカウントAの分析ロールが、アカウントBのS3にある帳票を読む。S3の読み取りは両アカウントで許可済みだが、帳票を暗号化したBのカスタマーマネージドKMSキーで復号する権限がない。必要最小限の追加設定はどれか？",
@@ -2495,7 +2499,9 @@ window.itzukanIpaEditions = {
           "三つのAZに分散し、二つの読み取り可能なインスタンスを持ちます。",
           "この構成の待機先は読み取りに使えません。"
         ],
-        "reference": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html"
+        "reference": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html",
+        "topic": "RDS Multi-AZとリードレプリカ",
+        "url": "/materials/topics/aws-region-az/"
       },
       {
         "number": 132,
