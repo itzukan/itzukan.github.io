@@ -51,6 +51,37 @@
         </figure>
       </div>
     </section>
+    <section class="panel" aria-labelledby="offsite-backup-title">
+      <h2 id="offsite-backup-title">オフサイトバックアップとオフラインバックアップの違い</h2>
+      <div class="backup-comparison">
+        <figure class="backup-case">
+          <figcaption>📍 オフサイト：離れた場所に置く</figcaption>
+          <strong class="backup-node">店舗の売上データ</strong>
+          <div class="backup-path"><span aria-hidden="true">↓</span>別の建物・遠隔地へ保存</div>
+          <strong class="backup-node">遠隔拠点のバックアップ</strong>
+          <p>火災や水害などで店舗と機器を同時に失うリスクを減らします。ただし、普段から同じ権限で書き換えられるなら、離れた場所のコピーもランサムウェアの影響を受ける可能性があります。</p>
+        </figure>
+        <figure class="backup-case">
+          <figcaption>🔌 オフライン：普段は接続を切る</figcaption>
+          <strong class="backup-node">店舗の売上データ</strong>
+          <div class="backup-path"><span aria-hidden="true">⊥</span>バックアップが終わったら切り離す</div>
+          <strong class="backup-node">接続していない外部ドライブ</strong>
+          <p>普段はPCやネットワークから書き込めないため、感染時にコピーまで失うリスクを減らせます。同じ店舗に保管すると火災などの被害は共有するため、保管場所も考えます。</p>
+        </figure>
+      </div>
+      <p class="note">場所が離れていることと、普段は書き込めないことは別の対策です。クラウドに保存しただけでオフラインになるわけではありません。</p>
+    </section>
+    <section class="panel" aria-labelledby="backup-321-title">
+      <h2 id="backup-321-title">ランサムウェア対策のバックアップ方法：3-2-1ルール</h2>
+      <p>重要な売上表を失わないように、コピーの数・保存手段・保管場所を分ける考え方です。</p>
+      <ul class="cards">
+        <li><strong>3：データを合計3つ</strong><p>作業用の売上表と、バックアップ2つを用意します。</p></li>
+        <li><strong>2：異なる2種類の媒体</strong><p>例：PCの内蔵SSDと外付けHDD。1つの機器や同じ種類の障害に頼らないようにします。</p></li>
+        <li><strong>1：1つは離れた場所</strong><p>例：遠隔拠点や世代管理のできるバックアップサービスに保存。保存先の権限も分けます。</p></li>
+      </ul>
+      <p class="note">例：PCで使う原本（1）＋保存時だけ接続する外付けHDD（2）＋遠隔地のバックアップ（3）。ランサムウェア対策ではコピーの1つ以上を普段の環境から切り離すことも重要です。保存したファイルが実際に復元できるか、定期的に確認しましょう。</p>
+      <p><a href="https://www.ipa.go.jp/security/anshin/measures/everyday.html">IPA：日常の情報セキュリティ対策（321ルール） ↗</a></p>
+    </section>
     <section class="panel" aria-labelledby="prepare-title">
       <h2 id="prepare-title">💾 被害が起きる前に、ファイル1件で試す</h2>
       <ol>
@@ -74,6 +105,8 @@
       </form>
     </section>
 
+    <p class="next-lesson"><a href="/materials/fe-b-security/backup-restore/#quiz-title" data-analytics-event="material_click" data-material-id="fe-b-security-backup-restore" data-click-location="lesson_exam_case">基本情報・科目Bのランサムウェア復旧事例で確かめる →</a></p>
+    <p class="next-lesson"><a href="/materials/fe-b-security/practice/?topic=fe-b-security-recovery#setup-title" data-analytics-event="material_click" data-material-id="fe-b-security-dojo" data-click-location="lesson_topic" data-learning-route="fe-b-security">IT資格道場でバックアップ・復旧のオリジナル問題を解く →</a></p>
     <!-- related-materials:start -->
     <section class="related-materials" aria-labelledby="related-title">
       <h2 id="related-title">関連教材</h2>
