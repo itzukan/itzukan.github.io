@@ -487,7 +487,7 @@
   {
     "path": "/materials/topics/aws-region-az/",
     "title": "AWSのリージョンとAZの違い｜障害に備える構成",
-    "searchText": "● 無料図解＋確認問題 AWSのリージョンとAZの違い｜障害に備える構成 同じAZにサーバーをまとめると、そのAZの障害で全て影響を受ける可能性があります。障害の範囲を分けて対策を考えます。 クラウド・AWS 教材を見る AWSのリージョンとAZの違い｜障害に備える構成 💡 問題を解くときの判断ポイント 理解できたか、別の問題で確認 もう一度、道場で解こう 参考資料 AWS AZ Availability Zone リージョン 可用性 マルチAZ RDS"
+    "searchText": "● 無料図解＋確認問題 AWSのリージョンとAZの違い｜障害に備える構成 同じAZにサーバーをまとめると、そのAZの障害で全て影響を受ける可能性があります。障害の範囲を分けて対策を考えます。 クラウド・AWS 教材を見る AWSのリージョンとAZの違い｜障害に備える構成 💡 問題を解くときの判断ポイント 理解できたか、別の問題で確認 もう一度、道場で解こう 参考資料 AWS AZ Availability Zone リージョン 可用性 マルチAZ RDS RDS Multi-AZ DBインスタンス DBクラスター リードレプリカ 非同期複製 読み取り分散 障害対策"
   },
   {
     "path": "/materials/topics/aws-storage-s3-ebs-efs/",
