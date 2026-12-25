@@ -733,7 +733,9 @@ window.itzukanIpaEditions = {
           "HTTPSなどで使う証明書を管理します。S3に保存した資料の暗号化で使うKMSキーは管理しません。",
           "従業員などのサインインやアカウントへのアクセス割り当てを管理します。暗号化キーを作る機能ではありません。"
         ],
-        "reference": "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html"
+        "reference": "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
+        "topic": "S3の暗号化とKMS",
+        "url": "/materials/topics/s3-encryption-keys/"
       },
       {
         "number": 39,
@@ -2375,7 +2377,9 @@ window.itzukanIpaEditions = {
           "旧版を残すための機能です。",
           "属性を追加しても内容は暗号化されません。"
         ],
-        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html"
+        "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html",
+        "topic": "S3の暗号化とKMS",
+        "url": "/materials/topics/s3-encryption-keys/"
       },
       {
         "number": 125,
@@ -2533,7 +2537,9 @@ window.itzukanIpaEditions = {
           "AWSへのリクエストに使う認証情報です。",
           "利用企業が作成し、権限や有効状態などを管理できます。"
         ],
-        "reference": "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html"
+        "reference": "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html",
+        "topic": "S3の暗号化とKMS",
+        "url": "/materials/topics/s3-encryption-keys/"
       },
       {
         "number": 133,

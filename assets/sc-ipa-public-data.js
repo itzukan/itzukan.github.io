@@ -74,7 +74,9 @@ window.itzukanIpaEditions = {
           "属性証明書の発行を指す説明です。",
           "失効情報の管理や有効性の確認に関わる役割です。",
           "RAは申請者の本人確認などを行い、発行申請を審査します。"
-        ]
+        ],
+        "topic": "PKI・登録局・証明書失効リスト",
+        "url": "/materials/topics/pki-certificate-authority/"
       },
       {
         "number": 5,
@@ -976,7 +978,9 @@ window.itzukanIpaEditions = {
           "属性証明書の発行は属性認証局の業務です。",
           "失効情報の管理と利用時の検証は申請者の登録業務とは異なります。",
           "RAは申請者の本人性を確認し、申請を審査します。"
-        ]
+        ],
+        "topic": "PKI・登録局・証明書失効リスト",
+        "url": "/materials/topics/pki-certificate-authority/"
       },
       {
         "number": 4,
@@ -1030,7 +1034,9 @@ window.itzukanIpaEditions = {
           "署名の検証と失効状態の確認は異なります。",
           "CRLは失効情報を提供します。",
           "失効した証明書をシリアル番号で特定できます。"
-        ]
+        ],
+        "topic": "PKI・登録局・証明書失効リスト",
+        "url": "/materials/topics/pki-certificate-authority/"
       },
       {
         "number": 7,
@@ -2341,7 +2347,9 @@ window.itzukanIpaEditions = {
           "属性証明書は属性認証局が扱います。",
           "証明書の有効性の検証は登録手続とは別です。",
           "登録局は申請者の確認と審査を担当します。"
-        ]
+        ],
+        "topic": "PKI・登録局・証明書失効リスト",
+        "url": "/materials/topics/pki-certificate-authority/"
       },
       {
         "number": 3,
@@ -3363,7 +3371,9 @@ window.itzukanIpaEditions = {
           "すべての証明書に一律1年という規則ではありません。",
           "CRLは発行した全証明書の一覧ではありません。",
           "期限内でも秘密鍵の漏えいなどで失効させる場合があり、そのシリアル番号がCRLに載ります。"
-        ]
+        ],
+        "topic": "PKI・登録局・証明書失効リスト",
+        "url": "/materials/topics/pki-certificate-authority/"
       },
       {
         "number": 9,
