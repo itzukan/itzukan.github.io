@@ -42,7 +42,7 @@
         <section class="redaction-example bad">
           <h3>× 黒い四角を重ねただけ</h3>
           <div class="redaction-paper" aria-label="PDFの見た目。担当者名に黒い四角"><strong>担当者名</strong><span class="redaction-bar" aria-hidden="true"></span></div>
-          <p class="redaction-layer"><strong>PDF内部 ↓</strong> 元の文字「サンプル担当」が残り、検索やコピーで見つかる場合がある。</p>
+          <p class="redaction-layer"><strong>PDF内部 ↓</strong> 元の文字「あおば」が残り、検索やコピーで見つかる場合がある。</p>
         </section>
         <section class="redaction-example good">
           <h3>✓ 墨消しを適用して保存</h3>
@@ -60,6 +60,22 @@
       </ol>
       <p><a href="https://helpx.adobe.com/acrobat/desktop/protect-documents/redact-pdfs/redact.html">Adobe公式の操作手順を見る ↗</a></p>
     </section>
+    <section class="panel" aria-labelledby="redaction-undo-title">
+      <h2 id="redaction-undo-title">PDFの墨消しは解除できる？</h2>
+      <ul class="cards">
+        <li><strong>適用前：まだ変更できる</strong><p>消す位置を指定しただけの段階は、元の文字が削除されていません。間違った範囲を指定したら、自分の編集中のPDFで範囲を直してください。</p></li>
+        <li><strong>適用して保存した後：元に戻せない</strong><p>Acrobat Proの墨消しで削除された内容は、共有用PDFだけから復元できません。消しすぎた場合は、保管しておいた原本から共有用PDFを作り直します。</p></li>
+      </ul>
+      <p class="note">単に黒や白の図形で覆ったPDFは、元の情報が残る場合があります。黒塗りの色ではなく、データ自体が削除されているかが大切です。</p>
+      <p><a href="https://helpx.adobe.com/jp/acrobat/desktop/protect-documents/redact-pdfs/redacting-sanitizing.html">Adobe公式：墨消しと非表示情報の削除 ↗</a></p>
+    </section>
+    <section class="panel" aria-labelledby="redaction-free-title">
+      <h2 id="redaction-free-title">無料のPDFツールで墨消しできる？</h2>
+      <p>無料のAcrobat ReaderでPDFに注釈や図形を追加できますが、このページで紹介している機密情報の削除はAcrobat Proの墨消し機能です。見かけだけの黒塗りを共有用に使わないでください。</p>
+      <p>元のWordや表計算ファイルを編集できるなら、共有用のコピーから不要な情報を取り除いて、新たにPDFを作る方法もあります。コメント・文書のプロパティなども確認し、保存した共有用PDFを開き直してください。</p>
+      <p class="note">無料のオンラインツールに機密資料をアップロードする前に、組織で許可された処理先か、元データや非表示情報まで削除できるかを確認しましょう。</p>
+      <p><a href="https://www.adobe.com/jp/acrobat/pdf-reader.html">Adobe公式：Readerと有料版の機能比較 ↗</a> · <a href="https://helpx.adobe.com/jp/acrobat/desktop/protect-documents/redact-pdfs/sanitize.html">Adobe公式：非表示情報の削除 ↗</a></p>
+    </section>
     <section class="panel" aria-labelledby="quiz-title">
       <h2 id="quiz-title">確認問題</h2>
       <form class="quiz" data-answer="2" data-correct="正解。墨消しを適用して元の文字を削除し、非表示の情報も処理した共有用ファイルを確認します。" data-retry="黒く表示されることと、元の文字がPDFから削除されることの違いを図で確認しましょう。">
@@ -73,6 +89,8 @@
         <output aria-live="polite"></output>
       </form>
     </section>
+    <p class="next-lesson"><a href="/materials/fe-b-security/redact-document/#quiz-title" data-analytics-event="material_click" data-material-id="fe-b-security-redact-document" data-click-location="lesson_exam_case">基本情報・科目BのPDF公開事例問題で確かめる →</a></p>
+    <p class="next-lesson"><a href="/materials/fe-b-security/practice/?topic=fe-b-security-data#setup-title" data-analytics-event="material_click" data-material-id="fe-b-security-dojo" data-click-location="lesson_topic" data-learning-route="fe-b-security">IT資格道場で共有・データ保護のオリジナル問題を解く →</a></p>
     <!-- related-materials:start -->
     <section class="related-materials" aria-labelledby="related-title">
       <h2 id="related-title">関連教材</h2>
