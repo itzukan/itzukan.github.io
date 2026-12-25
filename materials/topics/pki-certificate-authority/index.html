@@ -32,6 +32,17 @@
       <div class="dojo-review-table"><table class="swot"><thead><tr><th scope="col">登場するもの</th><th scope="col">すること</th><th scope="col">何がわかる</th></tr></thead><tbody><tr><th scope="row">証明書を申請する主体</th><td data-label="すること">自分の公開鍵等を提示</td><td data-label="何がわかる">本人性等は証明書種別の検証方法による</td></tr><tr><th scope="row">認証局（CA）</th><td data-label="すること">検証し公開鍵証明書に署名、発行</td><td data-label="何がわかる">公開鍵と主体の結び付きを示す</td></tr><tr><th scope="row">利用者・ブラウザー</th><td data-label="すること">信頼するCAからの連鎖、期限、接続先名等を検証</td><td data-label="何がわかる">証明書が適切か確認</td></tr></tbody></table></div>
       <p class="note">認証局が利用者の秘密鍵を公開するわけではありません。証明書を使うだけでサイトの内容すべての正当性が保証されるわけでもありません。</p>
     </section>
+    <section class="panel" aria-labelledby="pki-roles-title">
+      <h2 id="pki-roles-title">登録局（RA）・認証局（CA）・失効リスト（CRL）の違い</h2>
+      <p>新しいWebサイトが公開鍵証明書を申請してから、期限前に秘密鍵の漏えいなどで証明書を使えなくなるまでを追ってみましょう。</p>
+      <div class="dojo-review-table"><table class="swot"><thead><tr><th scope="col">段階</th><th scope="col">担当・仕組み</th><th scope="col">何をする？</th></tr></thead><tbody>
+        <tr><th scope="row">1. 申請する</th><td data-label="担当・仕組み">登録局（RA）</td><td data-label="何をする？">申請者の確認と申請の審査を行う</td></tr>
+        <tr><th scope="row">2. 発行する</th><td data-label="担当・仕組み">認証局（CA）</td><td data-label="何をする？">確認された公開鍵と主体の対応を証明書に記載し、署名する</td></tr>
+        <tr><th scope="row">3. 期限前に失効する</th><td data-label="担当・仕組み">証明書失効リスト（CRL）</td><td data-label="何をする？">失効を示すシリアル番号などを、CA等が署名した一覧で提供する</td></tr>
+      </tbody></table></div>
+      <p class="callout"><strong>覚え方：</strong>RAは申請受付・審査、CAは証明書の発行、CRLは失効済み証明書を確認する一覧。CAが信頼できても、期限前に失効していないかは別に確認します。</p>
+      <p class="note">RAは、CAから申請者の確認などを委任された仕組みです。別組織として必ず置かれるものではありません。失効確認にはOCSPなどの方法もあります。<a href="https://www.rfc-editor.org/rfc/rfc5280.html#section-3">RFC 5280（PKIの構成）</a> ・ <a href="https://www.rfc-editor.org/rfc/rfc5280.html#section-3.3">失効確認</a></p>
+    </section>
     <section class="panel" aria-labelledby="quiz-title">
       <h2 id="quiz-title">理解できたか、別の問題で確認</h2>
       <p>道場の問題を丸暗記せず、考え方を別の状況に当てはめましょう。</p>
@@ -41,6 +52,8 @@
       <h2 id="retry-title">もう一度、道場で解こう</h2>
       <p>途中の問題がある場合は「続きから」を選べます。AWS試験の問題はIT図鑑オリジナルの模擬問題です。</p>
       <ul class="dojo-review-return-list"><li><a class="dojo-review-return" data-review-exam="it-passport" href="/materials/it-passport/practice/">ITパスポート 過去問へ戻る →</a></li></ul>
+      <p class="next-lesson"><a href="/materials/ap/practice/#ipa-public">応用情報技術者試験（令和7年度秋期 午前・問39など） →</a></p>
+      <p class="next-lesson"><a href="/materials/sc/practice/#ipa-public">情報処理安全確保支援士試験（令和7年度秋期 午前Ⅱ・問4など） →</a></p>
     </section>
     <section class="panel" aria-labelledby="source-title"><h2 id="source-title">参考資料</h2><p><a href="/materials/fe/digital-signature/">デジタル署名との違いを学ぶ →</a></p><ul><li><a href="https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2024r06_ip_qs.pdf">IPA公式資料 1</a></li><li><a href="https://www.ipa.go.jp/shiken/kubun/ip.html">IPA公式資料 2</a></li></ul></section>
     <!-- related-materials:start -->
