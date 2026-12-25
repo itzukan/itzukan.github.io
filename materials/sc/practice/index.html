@@ -3,8 +3,8 @@
 <head><script>(function(){var m=document.cookie.match(/(?:^|;\s*)itzukan_theme_hint=(dark|light)(?:;|$)/);var t=m&&m[1];if(!t)try{t=localStorage.getItem('itzukan-display-theme-hint-v1')||localStorage.getItem('itzukan-guest-display-theme');}catch(e){}if(t==='light'||t==='dark')document.documentElement.dataset.displayTheme=t;})();</script><style>:root[data-display-theme="light"]{background:#f6f8fc;color-scheme:light}</style>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>情報処理安全確保支援士の過去問｜IT図鑑</title>
-  <meta name="description" content="令和7年度秋期 情報処理安全確保支援士 午前ⅡのIPA公開問題を、選択肢ごとの解説付きで練習できます。">
+  <title>情報処理安全確保支援士試験（SC）午前Ⅱの過去問道場｜無料・解説｜IT図鑑</title>
+  <meta name="description" content="情報処理安全確保支援士試験（SC）午前ⅡのIPA公開過去問200問を無料で演習。年度を選んで、全選択肢の解説とトランザクションとコミットログの見本問題で復習できます。">
   <link rel="canonical" href="https://free.itzukan.com/materials/sc/practice/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/it-passport-lesson.css">
@@ -23,8 +23,8 @@
   <header data-library-header data-dojo-header class="wrap"><a href="/materials/">IT図鑑トップ</a></header>
   <main class="wrap">
     <a class="dojo-series-back" href="/materials/practice/"><span aria-hidden="true">←</span> IT資格道場へ戻る</a>
-    <h1>情報処理安全確保支援士の過去問</h1>
-    <p class="lead">午前Ⅱ</p>
+    <h1>情報処理安全確保支援士試験（SC）の過去問道場</h1>
+    <p class="lead">午前ⅡのIPA公開過去問200問を無料で練習。年度を選んで解き、全選択肢の解説で理解を確かめられます。</p>
     <details class="note ipa-system-update" style="margin:0 0 1rem; padding:.65rem .9rem; border:1px solid var(--display-border,#344a66); border-radius:.65rem; overflow-wrap:anywhere;">
       <summary style="cursor:pointer; font-weight:700;">試験日程・2027年度の制度変更（12/23更新）</summary>
       <p><strong>令和8年度後期（現行制度）のCBT日程：</strong>2027年2月3日10時〜2月27日17時に申込受付。科目A-1・A-2は2月20日〜3月2日、科目Bは3月16〜28日です。A群・B群は同時に予約し、会場ごとに選べる日時が異なります。<a href="https://www.ipa.go.jp/shiken/2026/r08kou_exam.html" target="_blank" rel="noopener noreferrer">IPA 令和8年度後期試験の受験案内（12/23）</a></p>
@@ -36,7 +36,7 @@
         <h2 id="ipa-title">IPA過去問で解く</h2>
         <div id="ipa-settings">
           <div class="actions"><button type="button" id="ipa-resume" hidden>続きから再開</button></div>
-          <p class="note">登録不要。問題文と選択肢はIPA公開問題を読みやすく言い換えています。</p>
+          <p class="note">登録不要。令和3年度秋期〜令和7年度秋期の掲載8回分、1回25問を収録。問題文と選択肢はIPA公開問題をIT図鑑が読みやすく言い換えています。公開年度・科目は上記の範囲です。</p>
           <form id="ipa-options">
             <div class="ipa-filters">
               <label>年度<select id="ipa-year"><option value="7" selected>令和7年度 秋期</option><option value="6">令和6年度 秋期</option><option value="5.9">令和6年度 春期</option><option value="5">令和5年度 秋期</option><option value="4.9">令和5年度 春期</option><option value="4">令和4年度 秋期</option><option value="3.9">令和4年度 春期</option><option value="3">令和3年度 秋期</option></select></label>
@@ -50,6 +50,28 @@
             <p id="ipa-available" class="note" role="status"></p>
             <div class="actions"><button type="submit" id="ipa-start">過去問を始める</button></div>
           </form>
+          <details class="note" style="margin-top:1rem; overflow-wrap:anywhere;">
+            <summary><strong>解説の見本：令和7年度秋期 午前Ⅱ 問21（トランザクションとコミットログ）</strong></summary>
+            <p>DBMSが、障害後にもコミット済みと判断できるようコミットを完了するのは、どのタイミングですか？</p>
+            <ul>
+              <li>ア：アプリケーションのデータ更新命令が終わった時点</li>
+              <li>イ：チェックポイントの処理が終わった時点</li>
+              <li>ウ：ログバッファにコミット情報を書いた時点</li>
+              <li>エ：永続的なログファイルにコミット情報を書いた時点</li>
+            </ul>
+            <details>
+              <summary>正解と選択肢別の解説を見る</summary>
+              <p><strong>正解：エ</strong>。更新がメモリにあるだけでは電源断で失われます。同期コミットを前提に、永続化したログは再起動時の復旧に使えます。</p>
+              <ul>
+                <li>ア：更新命令の完了だけでは、トランザクション全体が確定していません。</li>
+                <li>イ：チェックポイントは個別トランザクションの完了条件ではありません。</li>
+                <li>ウ：揮発性のバッファだけでは障害時に失われ得ます。</li>
+                <li>エ：コミットの記録が永続化されているため、障害後もログから確定済みと判断できます。</li>
+              </ul>
+              <p><a href="/materials/it-passport/transaction/">COMMIT・ROLLBACKとログの図解で復習 →</a></p>
+            </details>
+            <p>出典：IPA 令和7年度秋期 情報処理安全確保支援士 午前Ⅱ 問21（IT図鑑による言い換え・解説）。<a href="https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_sc_am2_qs.pdf#page=10">公式問題冊子</a> ・ <a href="https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_sc_am2_ans.pdf">公式解答例</a>。見本は演習の得点・進捗に含まれません。</p>
+          </details>
         </div>
         <p class="note" id="ipa-progress-status" role="status" hidden></p>
         <p id="ipa-summary" tabindex="-1" hidden></p>
