@@ -1,41 +1,35 @@
 {
   "account": "itzukan",
-  "generatedAt": "2026-12-26T16:47:17.524469+09:00",
+  "generatedAt": "2026-12-27T16:44:31.224302+09:00",
   "periods": {
     "week": {
-      "from": "2026-12-20",
-      "to": "2026-12-26",
+      "from": "2026-12-21",
+      "to": "2026-12-27",
       "items": [
         {
           "url": "https://www.instagram.com/reel/DhMJEuuOB9Q/",
           "publishedAt": "2026-12-21T09:01:18+09:00",
-          "views": 897,
+          "views": 898,
           "title": "別会社のAWSからAPIを呼ぶなら、VPC同士をつなぐ必要がある？"
         },
         {
           "url": "https://www.instagram.com/reel/DhUO_HOusIc/",
           "publishedAt": "2026-12-24T12:26:49+09:00",
-          "views": 625,
+          "views": 631,
           "title": "ホテルのWi-Fi、アンテナは立っているのにネットが開かない？ Wi-Fiへの接続と、インターネットに出られる状態は別です。施…"
         },
         {
           "url": "https://www.instagram.com/reel/DhWcGWjJ9eT/",
           "publishedAt": "2026-12-25T08:59:59+09:00",
-          "views": 377,
+          "views": 403,
           "title": "昨日まで印刷できたのに、今日は「オフライン」？🖨️"
         }
       ]
     },
     "month": {
-      "from": "2026-11-27",
-      "to": "2026-12-26",
+      "from": "2026-11-28",
+      "to": "2026-12-27",
       "items": [
-        {
-          "url": "https://www.instagram.com/reel/DgOWCQys-Re/",
-          "publishedAt": "2026-11-27T09:01:36+09:00",
-          "views": 11785,
-          "title": "会社のPCを自宅から操作したい。VPNにつなげば、会社の画面も表示される？💻"
-        },
         {
           "url": "https://www.instagram.com/reel/DglhFmFu3WC/",
           "publishedAt": "2026-12-06T09:00:40+09:00",
@@ -47,29 +41,35 @@
           "publishedAt": "2026-11-28T09:01:12+09:00",
           "views": 1810,
           "title": "会社のVPN、つないだままYouTube見ちゃった。これ、会社にわかる？"
+        },
+        {
+          "url": "https://www.instagram.com/reel/Dgi8Q0XJgWR/",
+          "publishedAt": "2026-12-05T09:00:29+09:00",
+          "views": 1457,
+          "title": "ファイアウォールとは、仕組みを説明できますか？🤔"
         }
       ]
     },
     "sixMonths": {
-      "from": "2026-06-27",
-      "to": "2026-12-26",
+      "from": "2026-06-28",
+      "to": "2026-12-27",
       "items": [
         {
           "url": "https://www.instagram.com/reel/DfinqZODh4n/",
           "publishedAt": "2026-11-10T09:29:39+09:00",
-          "views": 72080,
+          "views": 72085,
           "title": "自宅にいるのに、"
         },
         {
           "url": "https://www.instagram.com/reel/Df5wwTwAERe/",
           "publishedAt": "2026-11-19T09:11:38+09:00",
-          "views": 15886,
+          "views": 15889,
           "title": "会社PCでWebサイトを開くとき、"
         },
         {
           "url": "https://www.instagram.com/reel/DgOWCQys-Re/",
           "publishedAt": "2026-11-27T09:01:36+09:00",
-          "views": 11785,
+          "views": 11789,
           "title": "会社のPCを自宅から操作したい。VPNにつなげば、会社の画面も表示される？💻"
         }
       ]
