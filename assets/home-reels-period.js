@@ -61,7 +61,16 @@
       const posted = new Date(row.publishedAt);
       card.querySelector('.home-reels-summary strong').textContent =
         title || (Number.isFinite(posted.getTime()) ? `${day.format(posted)}公開のリール` : 'IT図鑑のリール');
-      links.lastElementChild.remove();
+      if (id === 'DglhFmFu3WC') {
+        const lesson = links.lastElementChild;
+        lesson.href = '/materials/network/port-number/';
+        lesson.textContent = '無料教材でポート番号を学ぶ →';
+        lesson.setAttribute('data-analytics-event', 'material_click');
+        lesson.setAttribute('data-material-id', 'network-port-number');
+        lesson.setAttribute('data-click-location', 'home_reel_port_number');
+      } else {
+        links.lastElementChild.remove();
+      }
     }
     return card;
   }
