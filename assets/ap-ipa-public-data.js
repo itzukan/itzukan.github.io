@@ -710,7 +710,9 @@ window.itzukanIpaEditions = {
           "発行元の信頼性と、個別証明書の失効状態は別に確認します。",
           "全発行証明書の一覧ではありません。",
           "期限前に効力を失った証明書のシリアル番号を確認できるようにします。"
-        ]
+        ],
+        "topic": "PKI・登録局・証明書失効リスト",
+        "url": "/materials/topics/pki-certificate-authority/"
       },
       {
         "number": 40,

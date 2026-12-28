@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SSE-S3とSSE-KMSの違い | IT図鑑</title>
-  <meta name="description" content="S3に置くバックアップを暗号化し、鍵の権限を誰が管理するかを考えます。">
+  <meta name="description" content="SSE-S3・SSE-KMS・クライアント側暗号化の違いを、鍵の管理者と復号の権限から図解。CLF-C02の模擬問題にもつながります。">
   <link rel="canonical" href="https://free.itzukan.com/materials/topics/s3-encryption-keys/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/it-passport-lesson.css">
@@ -23,18 +23,34 @@
   <main class="wrap" data-feedback-material="topic-s3-encryption-keys">
     <p class="topic">クラウド・AWS</p>
     <h1>SSE-S3とSSE-KMSの違い</h1>
-    <p class="lead">S3に置くバックアップを暗号化し、鍵の権限を誰が管理するかを考えます。</p>
-    <section class="panel topic-figure" aria-labelledby="diagram-title">
-      <h2 id="diagram-title">図で仕組みを理解しよう</h2>
-      <ul class="parallel">
-        <li><span class="topic-icon" aria-hidden="true">🪣</span><strong>S3に保存</strong></li>
-        <li><span class="topic-icon" aria-hidden="true">🔑</span><strong>SSE-S3</strong><small>S3管理の鍵</small></li>
-        <li><span class="topic-icon" aria-hidden="true">🛡️</span><strong>SSE-KMS</strong><small>KMSの鍵と利用権限を確認</small></li>
-      </ul>
-    </section>
+    <p class="lead">SSE-S3・SSE-KMS・クライアント側暗号化の違いを、鍵の管理者と復号の権限から図解。CLF-C02の模擬問題にもつながります。</p>
     <section class="panel" aria-labelledby="point-title">
-      <h2 id="point-title">ポイント</h2>
-      <p>SSE-KMSではKMSの鍵ポリシーやIAMによる権限、CloudTrailの記録、KMSの費用や制限も検討します。データを読み出す権限と、鍵を使う権限は別です。</p>
+      <h2 id="point-title">💡 まず覚える判断ポイント</h2>
+      <p class="callout"><strong>SSE-S3なら鍵をS3に任せる。SSE-KMSならKMSで鍵を使う権限を管理できる。</strong></p>
+      <p>SSEはServer-Side Encryption（サーバー側暗号化）。どちらもS3に届いたデータを保存時に暗号化します。新規オブジェクトは標準でSSE-S3が適用されます（別の方式を指定した場合を除く）。</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px">
+        <figure style="margin:0"><svg viewBox="0 0 310 230" role="img" aria-label="SSE-S3：ファイルをS3に送り、S3管理の鍵で暗号化して保存" style="width:100%;height:auto">
+          <rect width="310" height="230" rx="14" fill="#132842"/><g font-family="sans-serif" font-size="15" text-anchor="middle" fill="#f3f7ff">
+          <text x="155" y="25" font-weight="bold" font-size="19">SSE-S3</text><path d="M29 45h38l12 12v40H29z" fill="#f0f6ff"/><path d="M37 68h33m-33 9h33m-33 9h22" stroke="#4c6580" stroke-width="2"/><text x="54" y="114">元ファイル</text>
+          <path d="M90 77h72" stroke="#a5d5fa" stroke-width="3"/><path d="M162 77l-10-6v12z" fill="#a5d5fa"/><text x="126" y="66" font-size="12">送信</text>
+          <rect x="176" y="39" width="113" height="145" rx="9" stroke="#8dcaf4" fill="#1f4567"/><text x="232" y="62">Amazon S3</text>
+          <circle cx="208" cy="89" r="9" stroke="#f4c55f" stroke-width="5" fill="none"/><path d="M217 89h47v8h-7v-8" stroke="#f4c55f" stroke-width="5" fill="none"/><text x="232" y="119" font-size="13">S3管理の鍵</text>
+          <path d="M232 125v16m-5-6l5 6 5-6" stroke="#a5d5fa" stroke-width="2" fill="none"/><rect x="194" y="145" width="76" height="27" rx="3" fill="#336347"/><text x="232" y="163" font-size="12">暗号化済み</text><text x="155" y="211" font-size="13">鍵を利用者が直接管理しない</text></g></svg><figcaption>シンプルに保存時の暗号化を使う。</figcaption></figure>
+        <figure style="margin:0"><svg viewBox="0 0 310 230" role="img" aria-label="SSE-KMS：S3がKMSの鍵で保護されたデータキーを使ってファイルを暗号化して保存" style="width:100%;height:auto">
+          <rect width="310" height="230" rx="14" fill="#132842"/><g font-family="sans-serif" font-size="15" text-anchor="middle" fill="#f3f7ff"><text x="155" y="25" font-size="19" font-weight="bold">SSE-KMS</text>
+          <path d="M24 61h30l10 10v43H24z" fill="#f0f6ff"/><path d="M30 82h27m-27 9h27m-27 9h18" stroke="#4c6580" stroke-width="2"/><text x="45" y="130" font-size="12">元ファイル</text>
+          <path d="M72 88h31" stroke="#a5d5fa" stroke-width="3"/><path d="M103 88l-8-5v10z" fill="#a5d5fa"/>
+          <rect x="111" y="58" width="90" height="116" rx="8" fill="#1f4567" stroke="#8dcaf4"/><text x="156" y="80">S3</text><text x="156" y="100" font-size="12">データキー</text><path d="M156 107v24" stroke="#a5d5fa" stroke-width="2"/><path d="M156 131l-5-7h10z" fill="#a5d5fa"/><rect x="119" y="137" width="74" height="25" rx="4" fill="#336347"/><text x="156" y="154" font-size="12">暗号化済み</text>
+          <rect x="220" y="50" width="78" height="82" rx="8" fill="#6f5123" stroke="#f4c55f"/><text x="259" y="73">KMS</text><circle cx="246" cy="94" r="7" stroke="#f4c55f" stroke-width="4" fill="none"/><path d="M253 94h26" stroke="#f4c55f" stroke-width="4"/><text x="259" y="119" font-size="12">KMSキー</text>
+          <path d="M220 85h-13v20h-6" stroke="#f4c55f" stroke-width="2" fill="none"/><path d="M201 105l7-5v10z" fill="#f4c55f"/><text x="155" y="195" font-size="13">データキーをKMSキーで保護</text><text x="155" y="213" font-size="13">鍵の使用権限も管理できる</text></g></svg><figcaption>カスタマーマネージドキーなら利用者がキーポリシーを設計する。</figcaption></figure>
+      </div>
+      <h3>どこで暗号化する？</h3>
+      <p>端末を離れる前から暗号文にしたいなら、クライアント側暗号化を選びます。</p>
+      <svg viewBox="0 0 300 106" role="img" aria-label="クライアント側暗号化は端末内で暗号化し、暗号文をS3へ送る" style="width:100%;max-width:490px;height:auto;display:block;margin:auto"><rect width="300" height="106" rx="12" fill="#132842"/><g fill="#f3f7ff" font-family="sans-serif" text-anchor="middle" font-size="12"><rect x="9" y="12" width="120" height="82" rx="8" fill="#1f4567" stroke="#8dcaf4"/><text x="69" y="29">端末内</text><rect x="19" y="39" width="43" height="30" rx="4" fill="#426485"/><text x="40" y="58">原文</text><path d="M64 54h12" stroke="#f4c55f" stroke-width="2"/><path d="M76 54l-6-5v10z" fill="#f4c55f"/><rect x="78" y="39" width="42" height="30" rx="4" fill="#336347"/><text x="99" y="58">暗号文</text><text x="69" y="85">送信前に暗号化</text><path d="M137 54h90" stroke="#a5d5fa" stroke-width="3"/><path d="M227 54l-8-6v12z" fill="#a5d5fa"/><text x="180" y="42">暗号文を送る</text><rect x="235" y="30" width="54" height="49" rx="7" fill="#336347"/><text x="262" y="59">S3</text></g></svg>
+      <h3>読み取れるのはどのロール？</h3>
+      <ul><li>✓ S3読み取り（s3:GetObject）とKMS復号（kms:Decrypt）が有効に許可されている → 読める（ほかの制限がない場合）。</li><li>✕ S3読み取りだけ許可、KMS復号権限なし → SSE-KMSのデータは読めない。</li></ul>
+      <p>書き込みでは通常、kms:GenerateDataKey も必要です。SSE-KMSにはKMSリクエスト料金や制限があり、バケットのデフォルト暗号化を変更しても以前のオブジェクトには自動で適用されません。</p>
+      <p>参考：<a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/specifying-s3-encryption.html">SSE-S3</a>／<a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html">SSE-KMS</a>／<a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html">暗号化の種類</a>／<a href="https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html">KMSキーの種類</a></p>
     </section>
     <section class="panel" aria-labelledby="quiz-title">
       <h2 id="quiz-title">確認問題</h2>
@@ -49,6 +65,7 @@
       </form>
       <noscript><details><summary>答えを見る</summary><p>KMS側で鍵を利用できるかも確認する</p></details></noscript>
     </section>
+    <section class="panel"><h2>道場でもう一度挑戦</h2><p>鍵の管理者、復号の権限、暗号化する場所の違いを、別の状況で確かめましょう。</p><a href="/materials/aws-cloud-practitioner/practice/">AWS CLF-C02 無料模擬問題133問 →</a></section>
     <p><a href="/materials/topics/#cloud">クラウド・AWSのほかの教材を見る →</a></p>
   <p class="related-instagram">🎬 <a href="https://www.instagram.com/reel/DeL1GMTiT52/" target="_blank" rel="noopener noreferrer" data-analytics-event="related_reel_click" data-material-id="topic-s3-encryption-keys">関連するInstagram解説を見る ↗</a></p>
 

@@ -102,6 +102,26 @@ COMMIT;</code></pre>
       </details>
     </section>
 
+    <section class="panel" aria-labelledby="transaction-log-title">
+      <h2 id="transaction-log-title">コミットした注文は、停電後も残る？</h2>
+      <p>注文と在庫の両方を書き換えたあと、いつ「注文確定」と答えてよいのでしょう。障害から復旧できるよう、データベースでは変更内容や確定の記録をログに残します。</p>
+      <figure class="transaction-flow">
+        <div class="duo transaction-outcomes">
+          <div class="transaction-card rollback">
+            <h3>ログがメモリにある段階</h3>
+            <dl><dt>ログバッファ（メモリ）</dt><dd>注文・在庫の変更を記録</dd><dt>永続ストレージ</dt><dd>コミットの記録はまだない</dd></dl>
+            <p class="note">この段階で停電すると、メモリの内容が失われる可能性があります。</p>
+          </div>
+          <div class="transaction-card success">
+            <h3>ログを永続化した段階</h3>
+            <dl><dt>永続ストレージ上のログ</dt><dd>変更内容とコミットの記録あり</dd><dt>データファイル</dt><dd>まだ書き込みが済んでいなくても、ログで復旧できる</dd></dl>
+            <p class="note">通常の同期コミットなら、再起動時に確定済みの変更を再現できます。</p>
+          </div>
+        </div>
+        <figcaption class="callout">WAL（Write-Ahead Logging、先行書き込みログ）は、データファイルを更新する前に、その変更をログへ記録して永続化する仕組みです。<a href="https://www.postgresql.org/docs/current/wal-intro.html">PostgreSQL公式の解説</a></figcaption>
+      </figure>
+    </section>
+
     <section class="panel" aria-labelledby="transaction-quiz-title">
       <h2 id="transaction-quiz-title">確認問題</h2>
       <form class="quiz" data-answer="rollback" data-correct="正解。取り消し（ロールバック）には ROLLBACK を使います。このトランザクションで先に登録した注文も取り消されます。在庫は3個のままです。" data-retry="注文登録と在庫更新をセットにしたので、失敗したときは両方が元の状態に戻る操作を選びます。">
@@ -118,6 +138,7 @@ COMMIT;</code></pre>
 
     <p class="next-lesson"><a href="/materials/it-passport/practice/#setup-title" data-analytics-event="material_click" data-material-id="it-passport-dojo" data-click-location="lesson_end" data-learning-route="it-passport">ITパスポート道場で問題を解く →</a></p>
     <p class="next-lesson"><a href="/materials/fe/practice/#setup-title" data-analytics-event="material_click" data-material-id="fe-dojo" data-click-location="lesson_end">基本情報道場 科目Aで問題を解く →</a></p>
+    <p class="next-lesson"><a href="/materials/sc/practice/#ipa-public">情報処理安全確保支援士試験の過去問道場へ（令和7年度秋期 午前Ⅱ・問21など） →</a></p>
     <!-- related-materials:start -->
     <section class="related-materials" aria-labelledby="related-title">
       <h2 id="related-title">関連教材</h2>
