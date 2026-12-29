@@ -3,8 +3,8 @@
 <head><script>(function(){var m=document.cookie.match(/(?:^|;\s*)itzukan_theme_hint=(dark|light)(?:;|$)/);var t=m&&m[1];if(!t)try{t=localStorage.getItem('itzukan-display-theme-hint-v1')||localStorage.getItem('itzukan-guest-display-theme');}catch(e){}if(t==='light'||t==='dark')document.documentElement.dataset.displayTheme=t;})();</script><style>:root[data-display-theme="light"]{background:#f6f8fc;color-scheme:light}</style>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RAID 0・RAID 1・RAID 5の違いとは？｜ITパスポート | IT図鑑</title>
-  <meta name="description" content="RAID 0とRAID 1の違いを図解。RAID 0はストライピングで速度向上、RAID 1はミラーリングで1台の故障に備えます。RAID 5の実効容量の計算とバックアップとの違いも学べます。">
+  <title>RAID 0・1・5・10の違い｜使える容量・故障時の比較 | IT図鑑</title>
+  <meta name="description" content="RAID 0・1・5・10の違いを、2TBのディスクを使った容量と故障時の例で比較。ホットスペアとバックアップの違いも解説し、ITパスポートの確認問題で練習できます。">
   <link rel="canonical" href="https://free.itzukan.com/materials/it-passport/raid-0-1/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/it-passport-lesson.css">
@@ -29,6 +29,19 @@
     <p class="topic">ITパスポート入門・テクノロジ系</p>
     <h1>RAID 0・RAID 1・RAID 5の違いとは？</h1>
     <p class="lead">RAID（レイド）は、複数のディスクをまとめて使う仕組みです。RAID 0（ストライピング）はデータを分散して速度向上を図り、RAID 1（ミラーリング）は同じデータを複製して1台の故障に備えます。写真を2台に置く例で、片方が壊れたときに何が残るかを比べましょう。</p>
+    <section class="panel" aria-labelledby="compare-raid">
+      <h2 id="compare-raid">💡 RAID 0・1・5・10をひと目で比較</h2>
+      <p>1台2TBの同容量ディスクで構成したときの実効容量の概算です。</p>
+      <ul class="cards">
+        <li><strong>RAID 0｜分散</strong><p>💽 2台 → 4TB<br>✕ 1台故障すると全体を読めなくなる。容量と速度を重視。</p></li>
+        <li><strong>RAID 1｜複製</strong><p>💽 2台 → 2TB<br>✓ 1台故障してももう1台に同じデータが残る。</p></li>
+        <li><strong>RAID 5｜パリティ</strong><p>💽 3台 → 4TB<br>✓ 1台の故障から復元可能。3台以上が必要。</p></li>
+        <li><strong>RAID 10｜複製＋分散</strong><p>💽 4台 → 4TB<br>✓ 1台の故障に耐える。複製ペアの両方が故障するとデータを失う。</p></li>
+      </ul>
+      <h3>RAID 0にホットスペア（予備ディスク）を付ければ直る？</h3>
+      <p>ホットスペアは故障したディスクの代わりに使う予備です。RAID 1やRAID 5などは、残った情報から再構築できます。RAID 0には失った断片を復元する情報がないため、予備があっても元のデータは戻りません。別のバックアップが必要です。</p>
+      <p class="note"><a href="https://www.ibm.com/docs/en/power10/9786-22H?topic=overview-raid-level-summary">RAIDレベルの比較（IBM）</a> · <a href="https://www.ibm.com/support/pages/node/808314">ホットスペアの解説（IBM）</a></p>
+    </section>
     <section class="panel" aria-labelledby="disks-title">
       <h2 id="disks-title">同じデータ A・B・C・D を2台に置く</h2>
       <p class="callout"><strong>💡 RAID 0は分けて置くストライピング。RAID 1は同じ内容を置くミラーリング。</strong></p>
