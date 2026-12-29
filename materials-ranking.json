@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-28T08:22:20+00:00",
+  "generatedAt": "2026-12-29T08:29:09+00:00",
   "popular": [
     {
       "id": "network-intro",
       "rank": 1
     },
     {
-      "id": "network-firewall",
+      "id": "api-intro",
       "rank": 2
     },
     {
-      "id": "api-intro",
-      "rank": 3
+      "id": "security-intro",
+      "rank": 2
     }
   ]
 }
