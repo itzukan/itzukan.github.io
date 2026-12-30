@@ -37,4 +37,23 @@ for(const [q,tag] of [['?from=sql_intro_group_by','sql_lesson=group_by'],['?from
  const x=make({query:q});assert.ok(x.complete.href.includes(tag),q);assert.ok(x.events.every(e=>!e[1].startsWith(prefix)));
 }
 let f=make({storageFail:true});f.learn('sql_run');f.learn('sql_run');assert.equal(f.events.filter(e=>e[1]===prefix+'first_run').length,1);
-console.log('PASS catalogue source, stale reel, full funnel events, both offers, duplicates, consent/withdrawal, admin/QA/DNT/GPC/local, legacy sources, storage failure');
+// The normalization lesson must not inherit a recent SQL Reel campaign.
+const normPrefix='sql_lesson_normalization_';
+for (const oldReel of [false,true]) {
+ const n=make({query:'?from=sql_intro_normalization',oldReel});
+ assert.equal(n.first.href,paid+'?sql_lesson=normalization#sql30CurriculumTitle');
+ assert.equal(n.complete.href,paid+'?sql_lesson=normalization');
+ assert.equal(n.ss.has('itzukan_sql_reel_trial'),false);
+ for(const event of ['sql_run','sql_run','sql_correct','sql_correct','sql_demo_finished']) n.learn(event);
+ n.first.click(); n.complete.click();
+ assert.deepEqual(n.events.map(x=>x[1]),['trial_view','first_run','first_ok','trial_complete','paid_click','paid_click'].map(x=>normPrefix+x));
+ assert.deepEqual(n.events.filter(x=>x[1]===normPrefix+'paid_click').map(x=>x[2].click_location),['sql_demo_first_correct','sql_demo_complete']);
+ assert.ok(n.events.every(x=>x[1].length<=40));
+}
+for (const opts of [{choice:false},{qa:true},{dnt:true},{gpc:true},{origin:'http://localhost'}]) {
+ const n=make({query:'?from=sql_intro_normalization',oldReel:true,...opts});
+ n.learn('sql_run'); n.learn('sql_correct'); n.learn('sql_demo_finished'); n.first.click?.(); n.complete.click?.();
+ assert.equal(n.events.length,0);
+ assert.equal(n.ss.has('itzukan_sql_reel_trial'),false);
+}
+console.log('PASS catalogue and normalization source, stale reel, full funnel events, both offers, duplicates, consent/withdrawal, admin/QA/DNT/GPC/local, legacy sources, storage failure');
