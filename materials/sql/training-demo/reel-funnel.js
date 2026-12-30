@@ -11,6 +11,7 @@
   const tagged = Object.entries(campaign).every(([name, value]) => query.get(name) === value);
   const sources = new Map([
     ['sql_intro_primary_foreign_key', 'keys'],
+    ['sql_intro_normalization', 'normalization'],
     ['sql_intro_left_join', 'left_join'],
     ['sql_left_join_on_where', 'on_where'],
     ['sql_index_search_update', 'index_search_update'],
@@ -83,7 +84,7 @@
       if (event.detail?.name === 'sql_demo_finished') track('trial_complete');
     });
     // Earlier funnels count only the completion offer for historical comparisons.
-    const trackedOffers = ['on_where', 'index_search_update', 'catalog'].includes(source) ? offers : [completionOffer];
+    const trackedOffers = ['on_where', 'index_search_update', 'catalog', 'normalization'].includes(source) ? offers : [completionOffer];
     for (const offer of trackedOffers) {
       offer.addEventListener('click', () => {
         if (permitted()) window.gtag('event', `${prefix}_paid_click`, {click_location: offer.dataset.clickLocation});
