@@ -45,6 +45,7 @@
     label:has(input:checked) { border-color: #8beaf6; background: var(--display-raised, #174457); }
     input { accent-color: #8beaf6; }
     .check { margin-top: 12px; padding: 8px 14px; min-height: 44px; border: 0; border-radius: 8px; background: #8beaf6; color: #0b1120; font: inherit; font-weight: 800; cursor: pointer; }
+    .sql-trial-link { display: inline-flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; max-width: 100%; }
     .result:not(:empty) { margin-top: 8px; padding: 8px 10px; border-inline-start: 3px solid #8beaf6; background: var(--display-control, #101a2e); }
     :focus-visible { outline: 2px solid #fbd38d; outline-offset: 3px; }
     footer { border-top: 1px solid #31465d; padding: 14px 0 24px; font-size: .9rem; }
@@ -123,6 +124,11 @@
         <p class="result" id="result" role="status"></p>
       </form>
       <noscript><details><summary>答えを見る</summary><p>商品表の商品ID 102の行で商品名を変更します。注文表は商品IDを使って参照します。</p></details></noscript>
+    </section>
+    <section class="panel" aria-labelledby="normalization-sql-trial-title" id="normalization-sql-trial">
+      <h2 id="normalization-sql-trial-title">表を分けたら、どうやって商品名を表示する？</h2>
+      <p>注文表と商品表をJOINして商品名を取得してみよう。登録不要、ブラウザでSQLを実行して答え合わせできます。</p>
+      <a class="check sql-trial-link" href="/materials/sql/training-demo/" data-analytics-event="material_click" data-material-id="sql30-demo" data-click-location="normalization_quiz_join">SQL練習3問を無料で試す →</a>
     </section>
     <p class="next-lesson"><a href="/materials/it-passport/practice/#setup-title" data-analytics-event="material_click" data-material-id="it-passport-dojo" data-click-location="lesson_end" data-learning-route="it-passport">ITパスポートの問題を10問解く →</a></p>
 
