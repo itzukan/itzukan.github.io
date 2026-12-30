@@ -1,34 +1,34 @@
 {
   "account": "itzukan",
-  "generatedAt": "2026-12-29T17:48:12.562774+09:00",
+  "generatedAt": "2026-12-30T17:33:25.256819+09:00",
   "periods": {
     "week": {
-      "from": "2026-12-23",
-      "to": "2026-12-29",
+      "from": "2026-12-24",
+      "to": "2026-12-30",
       "items": [
         {
           "url": "https://www.instagram.com/reel/DheKfdjP0dx/",
           "publishedAt": "2026-12-28T08:59:56+09:00",
-          "views": 1066,
+          "views": 1093,
           "title": "S3・EBS・EFS、全部ストレージなのに何が違う？"
         },
         {
           "url": "https://www.instagram.com/reel/DhUO_HOusIc/",
           "publishedAt": "2026-12-24T12:26:49+09:00",
-          "views": 646,
+          "views": 650,
           "title": "ホテルのWi-Fi、アンテナは立っているのにネットが開かない？ Wi-Fiへの接続と、インターネットに出られる状態は別です。施…"
         },
         {
-          "url": "https://www.instagram.com/reel/DhWcGWjJ9eT/",
-          "publishedAt": "2026-12-25T08:59:59+09:00",
-          "views": 432,
-          "title": "昨日まで印刷できたのに、今日は「オフライン」？🖨️"
+          "url": "https://www.instagram.com/reel/DhjUFe9vLRB/",
+          "publishedAt": "2026-12-30T08:59:59+09:00",
+          "views": 650,
+          "title": "東京リージョン内の例。リージョンは地理上の区域、AZ（Availability Zone）は独立した設備群。EC2を同じAZ内…"
         }
       ]
     },
     "month": {
-      "from": "2026-11-30",
-      "to": "2026-12-29",
+      "from": "2026-12-01",
+      "to": "2026-12-30",
       "items": [
         {
           "url": "https://www.instagram.com/reel/DglhFmFu3WC/",
@@ -45,19 +45,19 @@
         {
           "url": "https://www.instagram.com/reel/Dg_RBO_PFGn/",
           "publishedAt": "2026-12-16T09:00:37+09:00",
-          "views": 1163,
+          "views": 1166,
           "title": "DBのホスト名「db.internal.example」。AWSのVPCからはIPアドレスを調べられるのに、インターネット側か…"
         }
       ]
     },
     "sixMonths": {
-      "from": "2026-06-30",
-      "to": "2026-12-29",
+      "from": "2026-07-01",
+      "to": "2026-12-30",
       "items": [
         {
           "url": "https://www.instagram.com/reel/DfinqZODh4n/",
           "publishedAt": "2026-11-10T09:29:39+09:00",
-          "views": 72104,
+          "views": 72113,
           "title": "自宅にいるのに、"
         },
         {
@@ -69,7 +69,7 @@
         {
           "url": "https://www.instagram.com/reel/DgOWCQys-Re/",
           "publishedAt": "2026-11-27T09:01:36+09:00",
-          "views": 11798,
+          "views": 11806,
           "title": "会社のPCを自宅から操作したい。VPNにつなげば、会社の画面も表示される？💻"
         }
       ]
