@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-30T08:03:18+00:00",
+  "generatedAt": "2026-12-31T08:04:16+00:00",
   "popular": [
     {
       "id": "network-intro",
       "rank": 1
     },
     {
-      "id": "api-intro",
+      "id": "it-passport-raid-0-1",
       "rank": 2
     },
     {
-      "id": "security-intro",
-      "rank": 2
+      "id": "api-intro",
+      "rank": 3
     }
   ]
 }
