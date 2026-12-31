@@ -527,7 +527,7 @@
   {
     "path": "/materials/it-passport/raid-0-1/",
     "title": "RAID 0・RAID 1・RAID 5の違いとは？",
-    "searchText": "● 無料図解＋確認問題 RAID 0・RAID 1・RAID 5の違いとは？ 2台のディスクにデータを分けるRAID 0と、同じデータを置くRAID 1を比較。RAID 5の実効容量計算と、バックアップとの違いも確認できます。 ITパスポート テクノロジ系 教材を見る RAID 0・RAID 1・RAID 5の違いとは？ 💡 RAID 0・1・5・10をひと目で比較 RAID 0にホットスペア（予備ディスク）を付ければ直る？ 同じデータ A・B・C・D を2台に置く 誤って削除したとき、別のコピーはある？ 💡 RAID 5の実効容量は？ 確認問題 参考資料 RAID0 RAID1 RAID5 RAID 0 RAID 1 RAID 5 実効容量 パリティ ストライピング ミラーリング ディスク 冗長化 バックアップ"
+    "searchText": "● 無料図解＋確認問題 RAID 0・RAID 1・RAID 5の違いとは？ 2台のディスクにデータを分けるRAID 0と、同じデータを置くRAID 1を比較。RAID 5の実効容量計算と、バックアップとの違いも確認できます。 ITパスポート テクノロジ系 教材を見る RAID 0・RAID 1・RAID 5の違いとは？ 💡 RAID 0・1・5・10をひと目で比較 RAID 0にホットスペア（予備ディスク）を付ければ直る？ 同じデータ A・B・C・D を2台に置く 誤って削除したとき、別のコピーはある？ 💡 RAID 5の実効容量は？ 確認問題 条件が変わっても解ける？ 参考資料 RAID0 RAID1 RAID5 RAID 0 RAID 1 RAID 5 実効容量 パリティ ストライピング ミラーリング ディスク 冗長化 バックアップ"
   },
   {
     "path": "/materials/it-passport/bcp/",
@@ -732,7 +732,7 @@
   {
     "path": "/materials/fe/left-join/",
     "title": "🔗 基本情報技術者試験 LEFT JOINとINNER JOINの違い",
-    "searchText": "● 無料図解＋確認問題 🔗 基本情報技術者試験 LEFT JOINとINNER JOINの違い 顧客と注文を結合し、一致しないときや複数あるときに残る行を見ます。 科目A 教材を見る LEFT JOINとINNER JOINの違い 🔗 INNER JOINとLEFT JOINの違い 確認問題 注文がない顧客をSQLで探してみよう 基本情報 科目A FE SQL レフトジョイン 外部結合 DB"
+    "searchText": "● 無料図解＋確認問題 🔗 基本情報技術者試験 LEFT JOINとINNER JOINの違い 顧客と注文を結合し、一致しないときや複数あるときに残る行を見ます。 科目A 教材を見る LEFT JOINとINNER JOINの違い 🔗 INNER JOINとLEFT JOINの違い 確認問題 条件が変わっても解ける？ 注文がない顧客をSQLで探してみよう 基本情報 科目A FE SQL レフトジョイン 外部結合 DB"
   },
   {
     "path": "/materials/fe/cache-hit/",
