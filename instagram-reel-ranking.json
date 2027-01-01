@@ -1,39 +1,39 @@
 {
   "account": "itzukan",
-  "generatedAt": "2026-12-31T17:33:09.265627+09:00",
+  "generatedAt": "2027-01-01T17:52:43.391288+09:00",
   "periods": {
     "week": {
-      "from": "2026-12-25",
-      "to": "2026-12-31",
+      "from": "2026-12-26",
+      "to": "2027-01-01",
       "items": [
+        {
+          "url": "https://www.instagram.com/reel/DhodqlisHgC/",
+          "publishedAt": "2027-01-01T08:59:58+09:00",
+          "views": 1191,
+          "title": "TCPは順序ある信頼性の高いバイトストリームを提供。UDP自体は到達・順序・再送を保証しません。欠落時の違いを動画で比較。アプ…"
+        },
         {
           "url": "https://www.instagram.com/reel/DheKfdjP0dx/",
           "publishedAt": "2026-12-28T08:59:56+09:00",
-          "views": 1105,
+          "views": 1123,
           "title": "S3・EBS・EFS、全部ストレージなのに何が違う？"
         },
         {
           "url": "https://www.instagram.com/reel/DhjUFe9vLRB/",
           "publishedAt": "2026-12-30T08:59:59+09:00",
-          "views": 799,
+          "views": 819,
           "title": "東京リージョン内の例。リージョンは地理上の区域、AZ（Availability Zone）は独立した設備群。EC2を同じAZ内…"
-        },
-        {
-          "url": "https://www.instagram.com/reel/DhgvSwivaxn/",
-          "publishedAt": "2026-12-29T09:00:05+09:00",
-          "views": 636,
-          "title": "NASのディスクが1台壊れたら、大切な写真は残る？"
         }
       ]
     },
     "month": {
-      "from": "2026-12-02",
-      "to": "2026-12-31",
+      "from": "2026-12-03",
+      "to": "2027-01-01",
       "items": [
         {
           "url": "https://www.instagram.com/reel/DglhFmFu3WC/",
           "publishedAt": "2026-12-06T09:00:40+09:00",
-          "views": 4030,
+          "views": 4032,
           "title": "同じサーバーなのに、Webと管理用の接続はどうやって区別する？🤔"
         },
         {
@@ -43,33 +43,33 @@
           "title": "ファイアウォールとは、仕組みを説明できますか？🤔"
         },
         {
-          "url": "https://www.instagram.com/reel/Dg_RBO_PFGn/",
-          "publishedAt": "2026-12-16T09:00:37+09:00",
-          "views": 1167,
-          "title": "DBのホスト名「db.internal.example」。AWSのVPCからはIPアドレスを調べられるのに、インターネット側か…"
+          "url": "https://www.instagram.com/reel/DhodqlisHgC/",
+          "publishedAt": "2027-01-01T08:59:58+09:00",
+          "views": 1191,
+          "title": "TCPは順序ある信頼性の高いバイトストリームを提供。UDP自体は到達・順序・再送を保証しません。欠落時の違いを動画で比較。アプ…"
         }
       ]
     },
     "sixMonths": {
-      "from": "2026-07-01",
-      "to": "2026-12-31",
+      "from": "2026-07-02",
+      "to": "2027-01-01",
       "items": [
         {
           "url": "https://www.instagram.com/reel/DfinqZODh4n/",
           "publishedAt": "2026-11-10T09:29:39+09:00",
-          "views": 72117,
+          "views": 72125,
           "title": "自宅にいるのに、"
         },
         {
           "url": "https://www.instagram.com/reel/Df5wwTwAERe/",
           "publishedAt": "2026-11-19T09:11:38+09:00",
-          "views": 15897,
+          "views": 15902,
           "title": "会社PCでWebサイトを開くとき、"
         },
         {
           "url": "https://www.instagram.com/reel/DgOWCQys-Re/",
           "publishedAt": "2026-11-27T09:01:36+09:00",
-          "views": 11811,
+          "views": 11812,
           "title": "会社のPCを自宅から操作したい。VPNにつなげば、会社の画面も表示される？💻"
         }
       ]
