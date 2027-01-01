@@ -34,3 +34,5 @@ jobs:
             BASE_SHA=HEAD^
           fi
           python3 scripts/prepare-free-materials.py --base "$BASE_SHA" --check
+          node scripts/check-understanding-check.cjs
+          node scripts/check-sql-catalogue-funnel.cjs
