@@ -43,6 +43,12 @@ window.itzukanUnderstandingBank = [
     ],
     "reAns": 2,
     "reWhy": "残った正常なディスクに同じ内容があるため読み出せます。RAID 1が備えるのはディスク故障で、誤削除の復元とは別です。",
+    "nextFree": {
+      "title": "バックアップ先まで考える",
+      "detail": "RAID 1はディスク故障への備えで、バックアップとは別です。機器ごと使えなくなった場合に、どのコピーから復元するかを3-2-1ルールの図解と確認問題で考えよう。",
+      "label": "バックアップの図解・確認問題へ",
+      "url": "/materials/topics/ransomware-backup/#backup-321-title"
+    },
     "pack": "ストレージ・バックアップの苦手克服",
     "packDetails": [
       "RAIDの故障と削除を見分ける",
@@ -104,6 +110,12 @@ window.itzukanUnderstandingBank = [
     ],
     "reAns": 1,
     "reWhy": "ペン3行、定規1行、ノート・消しゴムは各1行（販売側NULL）。3＋1＋1＋1＝6行です。左の各行を残すが、一致が複数なら複数行になる、というルールは同じです。",
+    "nextFree": {
+      "title": "自分でLEFT JOINを書いてみる",
+      "detail": "行数を考えられたら、次は注文のない顧客の名前をSQLで探そう。無料3問のうち、今のテーマに合う第11問から始められます。実行・答え合わせまで登録不要です。",
+      "label": "無料SQL演習・第11問へ",
+      "url": "/materials/sql/training-demo/?mission=11&from=understanding_join"
+    },
     "pack": "データベース応用の苦手克服",
     "packDetails": [
       "表の結合・NULLの扱い",
@@ -165,6 +177,12 @@ window.itzukanUnderstandingBank = [
     ],
     "reAns": 2,
     "reWhy": "取得にはS3とKMSそれぞれの権限が必要です。今回不足しているのはS3側。どちらか一方の許可だけでは取得できません。",
+    "nextFree": {
+      "title": "ほかのAWSセキュリティ問題に挑戦する",
+      "detail": "S3とKMSを別々に確認できたら、ほかのサービスやアクセス権限でも考え方を使ってみよう。SAA-C03のオリジナル模擬問題で「セキュアなアーキテクチャ」を選んで練習できます。",
+      "label": "AWS SAAの無料模擬問題へ",
+      "url": "/materials/aws-solutions-architect-associate/practice/#ipa-public"
+    },
     "pack": "AWSセキュリティの苦手克服",
     "packDetails": [
       "SSE-S3とSSE-KMSの使い分け",

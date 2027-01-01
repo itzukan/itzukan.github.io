@@ -56,4 +56,21 @@ for (const opts of [{choice:false},{qa:true},{dnt:true},{gpc:true},{origin:'http
  assert.equal(n.events.length,0);
  assert.equal(n.ss.has('itzukan_sql_reel_trial'),false);
 }
+// The understanding diagnostic uses the same consent and separation as the lesson funnels.
+for (const oldReel of [false,true]) {
+ const d=make({query:'?from=understanding_join&mission=11',oldReel});
+ assert.equal(d.first.href,paid+'?sql_lesson=diag_join#sql30CurriculumTitle');
+ assert.equal(d.complete.href,paid+'?sql_lesson=diag_join');
+ assert.equal(d.ss.has('itzukan_sql_reel_trial'),false);
+ for(const event of ['sql_run','sql_run','sql_correct','sql_correct','sql_demo_finished'])d.learn(event);
+ d.first.click();d.complete.click();
+ assert.deepEqual(d.events.map(x=>x[1]),['trial_view','first_run','first_ok','trial_complete','paid_click','paid_click'].map(x=>'sql_lesson_diag_join_'+x));
+ assert.deepEqual(d.events.filter(x=>x[1]==='sql_lesson_diag_join_paid_click').map(x=>x[2].click_location),['sql_demo_first_correct','sql_demo_complete']);
+ assert.ok(d.events.every(x=>x[1].length<=40));
+}
+for (const opts of [{choice:false},{qa:true},{dnt:true},{gpc:true},{origin:'http://localhost'},{query:'?from=understanding_join&utm_medium=qa'}]) {
+ const d=make({query:'?from=understanding_join&mission=11',oldReel:true,...opts});
+ d.learn('sql_run');d.learn('sql_correct');d.learn('sql_demo_finished');d.first.click?.();d.complete.click?.();assert.equal(d.events.length,0);
+ assert.equal(d.ss.has('itzukan_sql_reel_trial'),false);
+}
 console.log('PASS catalogue and normalization source, stale reel, full funnel events, both offers, duplicates, consent/withdrawal, admin/QA/DNT/GPC/local, legacy sources, storage failure');
